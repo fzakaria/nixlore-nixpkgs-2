@@ -1,69 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ptrhlm" <ptrhlm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc48, gcc49: apply upstream fix for gcc-11
-Date: Wed, 22 Sep 2021 18:22:32 +0000
-Message-ID: <138979.patch.1db5bd741232@nixpkgs.nixlore.dev>
-In-Reply-To: <138979@nixpkgs.nixlore.dev>
-References: <138979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] illum: 0.4 -> 0.5
+Date: Wed, 22 Sep 2021 18:22:35 +0000
+Message-ID: <138980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138979/commits/1db5bd7412325f212bb958787ea4de450536caa8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138980
+X-GitHub-Login: ptrhlm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails against gcc-11 as:
+###### Motivation for this change
 
-```
-../../gcc-4.8.5/gcc/reload1.c:89:24:
-  error: use of an operand of type 'bool' in 'operator++' is forbidden in C++17
-   89 |   (this_target_reload->x_spill_indirect_levels)
-      |   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
-```
+Recently,`illum` has been often breaking for me and I noticed there is a newer version (which I hope fixes the issue).
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/gcc/4.8/default.nix |  7 +++++++
- pkgs/development/compilers/gcc/4.9/default.nix | 11 ++++++++++-
- 2 files changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 98332290a078..e1c441e7afe0 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -86,6 +86,13 @@ let majorVersion = "4";
-         ../struct-ucontext-4.8.patch
-         ../sigsegv-not-declared.patch
-         ../res_state-not-declared.patch
-+        # gcc-11 compatibility
-+        (fetchpatch {
-+          name = "gcc4-char-reload.patch";
-+          url = "https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d57c99458933a21fdf94f508191f145ad8d5ec58";
-+          includes = [ "gcc/reload.h" ];
-+          sha256 = "sha256-66AMP7/ajunGKAN5WJz/yPn42URZ2KN51yPrFdsxEuM=";
-+        })
-       ];
- 
-     javaEcj = fetchurl {
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 2b81e1c3e0b9..3b92ecddc08a 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -100,7 +100,16 @@ let majorVersion = "4";
-           { commit = "1e961ed49b18e176c7457f53df2433421387c23b"; sha256 = "04dnqqs4qsvz4g8cq6db5id41kzys7hzhcaycwmc9rpqygs2ajwz"; }
-           { commit = "e137c72d099f9b3b47f4cc718aa11eab14df1a9c"; sha256 = "1ms0dmz74yf6kwgjfs4d2fhj8y6mcp2n184r3jk44wx2xc24vgb2"; }]
- 
--      ++ [ ../libsanitizer-no-cyclades-9.patch ];
-+      ++ [
-+        ../libsanitizer-no-cyclades-9.patch
-+        # gcc-11 compatibility
-+        (fetchpatch {
-+          name = "gcc4-char-reload.patch";
-+          url = "https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d57c99458933a21fdf94f508191f145ad8d5ec58";
-+          includes = [ "gcc/reload.h" ];
-+          sha256 = "sha256-66AMP7/ajunGKAN5WJz/yPn42URZ2KN51yPrFdsxEuM=";
-+        })
-+      ];
- 
-     javaEcj = fetchurl {
-       # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
+GitHub: https://github.com/NixOS/nixpkgs/pull/138980
+base-commit: 06f968ff54343e588f07c18db41c59e80677e49f
