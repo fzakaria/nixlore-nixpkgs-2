@@ -1,33 +1,23 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Popups are broken in Jetbrains applications
-Date: Wed, 22 Sep 2021 16:32:59 +0000
-Message-ID: <138310.c925093423@nixpkgs.nixlore.dev>
-In-Reply-To: <138310@nixpkgs.nixlore.dev>
-References: <138310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbfd: add libintl dependency for darwin.
+Date: Wed, 22 Sep 2021 16:33:45 +0000
+Message-ID: <138545.rc714119023@nixpkgs.nixlore.dev>
+In-Reply-To: <138545.rc713511521@nixpkgs.nixlore.dev>
+References: <138545@nixpkgs.nixlore.dev> <138545.rc713511521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138310#issuecomment-925093423
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r714119023
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now I've solved my problem by manual downgrade:
+> diff --git a/pkgs/development/libraries/libbfd/default.nix b/pkgs/development/libraries/libbfd/default.nix
+> @@ -32,7 +32,7 @@ stdenv.mkDerivation {
+>  
+>    strictDeps = true;
+>    nativeBuildInputs = [ autoreconfHook bison ];
+> -  buildInputs = [ libiberty zlib.dev ];
+> +  buildInputs = [ libiberty zlib ] ++ lib.optionals stdenv.isDarwin [ gettext ];
 
-```
-  nixpkgs = {
-    overlays = [
-      (self: super: {
-        old-idea = pkgs.jetbrains.idea-ultimate.overrideDerivation
-          (old: {
-            name = "idea-ultimate-2021.2";
-            src = pkgs.fetchurl {
-              url = "https://download.jetbrains.com/idea/ideaIU-2021.2-no-jbr.tar.gz";
-              sha256 = "0gbx1ngf8i2a0dvysw5g0ikakq4a7gghb4rjk7c99jwzwq9hckjm"; 
-            };
-          });
-      })
-    ];
-```
-
-Though, probably, it should be done in nixpkgs for all the `jetbrains.*` packages.
+ok, switched to libintl
