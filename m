@@ -1,36 +1,51 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conmon: 2.0.29 -> 2.0.30
-Date: Wed, 22 Sep 2021 21:13:54 +0000
-Message-ID: <139011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conmon: 2.0.29 -> 2.0.30
+Date: Wed, 22 Sep 2021 21:13:55 +0000
+Message-ID: <139011.patch.e28643aa3d72@nixpkgs.nixlore.dev>
+In-Reply-To: <139011@nixpkgs.nixlore.dev>
+References: <139011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139011/commits/e28643aa3d72b1380bf7d5a0d98745802f7374bc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/conmon/releases/tag/v2.0.30
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139011
-base-commit: fd25863788e13c599b27d4bfdee82c6b79662c56
+ pkgs/applications/virtualization/conmon/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
+index b560b02d435c..fbbc59359db8 100644
+--- a/pkgs/applications/virtualization/conmon/default.nix
++++ b/pkgs/applications/virtualization/conmon/default.nix
+@@ -4,23 +4,24 @@
+ , pkg-config
+ , glib
+ , glibc
++, libseccomp
+ , systemd
+ , nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "conmon";
+-  version = "2.0.29";
++  version = "2.0.30";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Idt+bN9Lf6GEjdGC/sM9Ln1ohXhUy78CrmJxSDA2Y0o=";
++    sha256 = "sha256-NZMuHhQyo+95QTJcR79cyZr86ytkbo4nmaqTF0Bdt+s=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ glib systemd ]
++  buildInputs = [ glib libseccomp systemd ]
+   ++ lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
+ 
+   # manpage requires building the vendored go-md2man
