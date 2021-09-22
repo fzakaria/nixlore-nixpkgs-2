@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sslmate: 1.8.0 -> 1.9.0
-Date: Wed, 22 Sep 2021 23:17:36 +0000
-Message-ID: <139031.patch.deed63400fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <139031@nixpkgs.nixlore.dev>
-References: <139031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: 1.6.5 -> 1.6.6
+Date: Wed, 22 Sep 2021 23:26:03 +0000
+Message-ID: <139032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139031/commits/deed63400fbd9d312769f686d8a307648c2a94c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139032
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sslmate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump to latest version. Upstream note included with release:
 
-diff --git a/pkgs/development/tools/sslmate/default.nix b/pkgs/development/tools/sslmate/default.nix
-index 2371600a7f4f..146ff9df76c2 100644
---- a/pkgs/development/tools/sslmate/default.nix
-+++ b/pkgs/development/tools/sslmate/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sslmate";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchurl {
-     url = "https://packages.sslmate.com/other/${pname}-${version}.tar.gz";
--    sha256 = "sha256-A1TkGi6b1psWflN0ogM1r/pYSVXcOi6aQEb6xtOsAsk=";
-+    sha256 = "sha256-PkASJIRJH1kXjegOFMz36QzqT+qUBWslx/iavjFoW5g=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+> This is a patch release incorporating a mitigation against the [security issue reported on September 20th, 2021](https://www.zerotier.com/2021/09/21/incident-response-to-september-20th-2021/). It's not absolutely required (as the issue was mitigated in our hosted roots) but is **highly recommended** for all users.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139032
+base-commit: ed4f741c9c7ff7d2283d216debd3a721fd1b6ec2
