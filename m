@@ -1,94 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.simple-rest-client: init at 1.0.8
-Date: Wed, 22 Sep 2021 13:21:29 +0000
-Message-ID: <138944.patch.787af490214e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] faraday-cli: init at 2.0.2
+Date: Wed, 22 Sep 2021 13:21:30 +0000
+Message-ID: <138944.patch.60218ef0bcca@nixpkgs.nixlore.dev>
 In-Reply-To: <138944@nixpkgs.nixlore.dev>
 References: <138944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138944/commits/787af490214e142ee836b959b560d12bd8a87272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138944/commits/60218ef0bccae93d65c967a4edc7c1f4cbcc3d86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../simple-rest-client/default.nix            | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/simple-rest-client/default.nix
+ pkgs/tools/security/faraday-cli/default.nix | 46 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/faraday-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/simple-rest-client/default.nix b/pkgs/development/python-modules/simple-rest-client/default.nix
+diff --git a/pkgs/tools/security/faraday-cli/default.nix b/pkgs/tools/security/faraday-cli/default.nix
 new file mode 100644
-index 000000000000..b9b1cbe7b058
+index 000000000000..c220fe4ded0f
 --- /dev/null
-+++ b/pkgs/development/python-modules/simple-rest-client/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/tools/security/faraday-cli/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
-+, asynctest
-+, buildPythonPackage
 +, fetchFromGitHub
-+, httpx
-+, pytest-asyncio
-+, pytest-httpserver
-+, pytestCheckHook
-+, python-slugify
-+, python-status
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "simple-rest-client";
-+  version = "1.0.8";
++python3.pkgs.buildPythonApplication rec {
++  pname = "faraday-cli";
++  version = "2.0.2";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = python3.pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "allisson";
-+    repo = "python-simple-rest-client";
-+    rev = version;
-+    sha256 = "12qxhrjhlbyyr1pkvwfkcxbsmyns5b0mfdn42vz310za5x76ldj3";
++    owner = "infobyte";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1jq8sim0b6k830lv1qzbrd1mx0nc2x1jq24fbama76gzqlb2axi7";
 +  };
 +
-+  propagatedBuildInputs = [
-+    httpx
-+    python-slugify
-+    python-status
++  propagatedBuildInputs = with python3.pkgs; [
++    click
++    colorama
++    faraday-plugins
++    jsonschema
++    pyyaml
++    simple-rest-client
++    tabulate
++    validators
++    spinners
++    termcolor
++    cmd2
++    log-symbols
++    arrow
 +  ];
 +
-+  checkInputs = [
-+    asynctest
-+    pytest-asyncio
-+    pytest-httpserver
-+    pytestCheckHook
-+  ];
++  # Tests requires credentials
++  doCheck = false;
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pytest-runner" ""
-+    substituteInPlace pytest.ini \
-+      --replace " --cov=simple_rest_client --cov-report=term-missing" ""
-+  '';
-+
-+  pythonImportsCheck = [ "simple_rest_client" ];
++  pythonImportsCheck = [ "faraday_cli" ];
 +
 +  meta = with lib; {
-+    description = "Simple REST client for Python";
-+    homepage = "https://github.com/allisson/python-simple-rest-client";
-+    license = with licenses; [ mit ];
++    description = "Command Line Interface for Faraday";
++    homepage = "https://github.com/infobyte/faraday-cli";
++    license = with licenses; [ gpl3Only ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 61cd9554abcf..a92fceabef15 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8232,6 +8232,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e7fbd3653863..c10e67929bd5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4980,6 +4980,8 @@ with pkgs;
  
-   simplekml = callPackage ../development/python-modules/simplekml { };
+   fabric-installer = callPackage ../tools/games/minecraft/fabric-installer { };
  
-+  simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
++  faraday-cli = callPackage ../tools/security/faraday-cli { };
 +
-   simple-salesforce = callPackage ../development/python-modules/simple-salesforce { };
+   fastlane = callPackage ../tools/admin/fastlane { };
  
-   simple-websocket-server = callPackage ../development/python-modules/simple-websocket-server { };
+   fatresize = callPackage ../tools/filesystems/fatresize {};
