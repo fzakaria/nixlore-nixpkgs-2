@@ -1,40 +1,35 @@
-From: "mrckndt" <mrckndt@users.noreply.github.com>
+From: "ilpianista" <ilpianista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flatpaks with `DBusActivatable=true` fail to start through menu
-Date: Wed, 22 Sep 2021 15:01:20 +0000
-Message-ID: <138956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
+Date: Wed, 22 Sep 2021 15:06:46 +0000
+Message-ID: <138849.rc714041225@nixpkgs.nixlore.dev>
+In-Reply-To: <138849.rc713923427@nixpkgs.nixlore.dev>
+References: <138849@nixpkgs.nixlore.dev> <138849.rc713923427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138956
-X-GitHub-Login: mrckndt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r714041225
+X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to start a flatpak which contains `DBusActivatable=true` in its .desktop file it refuses to start (tested in GNOME shell). Commenting out `DBusActivatable=true` (tested in copied .desktop to home dir) or just `flatpak run ....` seems to work fine.
+> diff --git a/pkgs/development/python-modules/molecule-docker/default.nix b/pkgs/development/python-modules/molecule-docker/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    requests
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    setuptools-scm
+> +  ];
+> +
+> +  checkPhase = "true";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install e.g. org.gnome.Geary
-2. Run it from GNOME shell
+The tests needs `ansible-playbook` to run, but if I add it, then I get:
 
-### Expected behavior
-Flatpak should open.
-
-### Notify maintainers
-@jtojnar
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 5.12.13-xanmod1-cacule, NixOS, 21.05.3294.3397f0ede9e (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3294.3397f0ede9e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+Found duplicated packages in closure for dependency 'ansible':
+  ansible 2.9.26 (/nix/store/w2bi455gbz60j04k72qf3d0crjnd8am7-python3.8-ansible-2.9.26/lib/python3.8/site-packages)
+  ansible 3.4.0 (/nix/store/izy6iilv0iv679slin9yzipfqrrkfdlr-python3.8-ansible-3.4.0/lib/python3.8/site-packages)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/138956
+Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
+```
