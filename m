@@ -1,30 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 15:59:47 +0000
-Message-ID: <138178.rc714091033@nixpkgs.nixlore.dev>
-In-Reply-To: <138178.patch.82c748b8f954@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev> <138178.patch.82c748b8f954@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 16:13:09 +0000
+Message-ID: <138178.c925078084@nixpkgs.nixlore.dev>
+In-Reply-To: <138178@nixpkgs.nixlore.dev>
+References: <138178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#discussion_r714091033
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-925078084
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/0001-nss_module.c-try-loading-NSS-modules-from-run-nss-mo.patch b/pkgs/development/libraries/glibc/0001-nss_module.c-try-loading-NSS-modules-from-run-nss-mo.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +     handle = __libc_dlopen (shlib_name);
-> ++
-> ++    /* After loading from the default locations, try loading from
-> ++       /run/nss-modules, to allow loading NixOS-provided NSS modules. */
-> ++    if(handle == NULL)
-> ++      {
-> ++        const char *nix_glibc_nss_path = "/run/nss-modules/lib/";
+:-1: on this, nscd is still the best solution with the fewest problems.
 
-Alternative:
-```suggestion
-+        const char *nix_glibc_nss_path = "/nix/var/nix/profiles/system/sw/lib/nss/";
-```
+@flokli 
+
+Responding to your comment on #111194:
+
+> #138178 re-rolls parts of this, by loading nss modules from /run/nss-modules. I didn't add the complicated "multiple paths, separated by colons, read from an environment variable".
+>
+> We can probably get along with a static set of paths to look in.
+
+Unfortunately I don't think we can, since NSS modules are not always ABI-compatible. At least, I had segfaults mixing NSS modules from different glibc releases. In general, if you have a `libnss_foo` that dynamically links against glibc X, you can't load it into the address space of a program that uses glibc Y. Moving away from nscd also breaks 32-bit apps on 64-bit systems.
+
+I also think the approach in #111194 is much better since it makes the set of NSS modules user-configurable, which is a strict improvement over the current situation in glibc where only root can provide NSS modules.
