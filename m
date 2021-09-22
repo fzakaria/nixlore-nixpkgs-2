@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 20.1.8 -> {20.1.17, 20.2.14, 21.1.7}
-Date: Tue, 21 Sep 2021 20:19:36 +0000
-Message-ID: <124378.c924353137@nixpkgs.nixlore.dev>
-In-Reply-To: <124378@nixpkgs.nixlore.dev>
-References: <124378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libredirect: Fix redirects not working for subprocesses
+Date: Wed, 22 Sep 2021 12:19:14 +0000
+Message-ID: <124157.c924876369@nixpkgs.nixlore.dev>
+In-Reply-To: <124157@nixpkgs.nixlore.dev>
+References: <124157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#issuecomment-924353137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-924876369
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First ofborg needs to be green before we can merge anything.
+I'd love to see this backported to 21.05.
+It blocks integration tests that use Haskell's `mongoDB` library. (yes, really)
+See https://github.com/NorfairKing/sydtest/commit/fce7178b30ad0db997bdbb4603966373e855b5c0
+
+Explanation of the mess here: https://github.com/NorfairKing/sydtest/commit/adda3fbe8a01854119c4e82ea02143cbeb887b97
