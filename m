@@ -1,93 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argyllcms: 2.2.0 -> 2.2.1
-Date: Wed, 22 Sep 2021 19:09:18 +0000
-Message-ID: <138953.c925231000@nixpkgs.nixlore.dev>
-In-Reply-To: <138953@nixpkgs.nixlore.dev>
-References: <138953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.logs: also build the optional `logs.browser` library
+Date: Wed, 22 Sep 2021 19:10:18 +0000
+Message-ID: <138992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138953#issuecomment-925231000
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138992
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+Use `logs` in a web browser.
 
-- displaycal
-- libsForQt512.discover
-- libsForQt514.discover
+###### Things done
 
-  69 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adapta-gtk-theme
-- argyllcms
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cinnamon-settings-daemon
-- colord
-- colord-gtk
-- darktable
-- diffoscope
-- eolie
-- fwupd
-- gnome-firmware-updater
-- gnome.gnome-color-manager
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-disk-utility
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-settings-daemon (gnome.gnome_settings_daemon)
-- gnome.gnome-settings-daemon338 (pantheon.gnome-settings-daemon)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-software
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter338 (pantheon.mutter)
-- gnome.pomodoro
-- simple-scan (gnome.simple-scan)
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnomeExtensions.system-monitor
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- monitor
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- vimix-gtk-themes
-- weston
-- westonLite
-- whitesur-gtk-theme
-- xdg-desktop-portal-gtk
-- xiccd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/138992
+base-commit: c5ccc212ebdef7c01c9c960e2f304a1e80234f52
