@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Wed, 22 Sep 2021 12:18:36 +0000
-Message-ID: <137601.rc713881469@nixpkgs.nixlore.dev>
-In-Reply-To: <137601.rc713389859@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev> <137601.rc713389859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] symengine: 0.7.0 -> 0.8.1
+Date: Wed, 22 Sep 2021 13:38:09 +0000
+Message-ID: <137709.c924939532@nixpkgs.nixlore.dev>
+In-Reply-To: <137709@nixpkgs.nixlore.dev>
+References: <137709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#discussion_r713881469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137709#issuecomment-924939532
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/etc-files.section.md b/doc/builders/packages/etc-files.section.md
-> @@ -0,0 +1,17 @@
-> [...]
-> +❯ nix-shell -p iana-etc
-> +
-> +[nix-shell:~]$ env | grep NIX_ETC
-> +NIX_ETC_SERVICES=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/services
-> +NIX_ETC_PROTOCOLS=/nix/store/aj866hr8fad8flnggwdhrldm0g799ccz-iana-etc-20210225/etc/protocols
-> +```
-> +
-> +Nixpkg's version of [glibc](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.glibc.x86_64-linux) has been patched to check for the existence of these environment variables. If the environment variable are *not set*, then it will attempt to find the files at the default location within _/etc_.
+Both major changes look good to me.
 
-yeah, I would do that.
+> - Let 0 * real be exactly 0 (fix `#1559`) - `#1769`
+> - Return SYMENGINE_NOT_IMPLEMENTED in basic_solve_poly - `#1668`
+
+Build result looks good, cannot test deep.
+
+---
+
+Result of `nixpkgs-review pr 137709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python38Packages.symengine
+- python39Packages.symengine
+- symengine
