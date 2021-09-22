@@ -1,34 +1,45 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argyllcms: delete gcc5 patch
-Date: Wed, 22 Sep 2021 19:34:18 +0000
-Message-ID: <138996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argyllcms: delete gcc5 patch
+Date: Wed, 22 Sep 2021 19:34:19 +0000
+Message-ID: <138996.patch.27ee8262e7e2@nixpkgs.nixlore.dev>
+In-Reply-To: <138996@nixpkgs.nixlore.dev>
+References: <138996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138996/commits/27ee8262e7e224abd92024ba7829d84e79c179ca
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/138996
-base-commit: 4a590071475e16b9725a7645190392cb06fd9edd
+ pkgs/tools/graphics/argyllcms/gcc5.patch | 20 --------------------
+ 1 file changed, 20 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/argyllcms/gcc5.patch
+
+diff --git a/pkgs/tools/graphics/argyllcms/gcc5.patch b/pkgs/tools/graphics/argyllcms/gcc5.patch
+deleted file mode 100644
+index 28067455c33e..000000000000
+--- a/pkgs/tools/graphics/argyllcms/gcc5.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-Description: Fix FTBFS with GCC 5
+-Author: James Cowgill <james410@cowgill.org.uk>
+-Bug-Debian: https://bugs.debian.org/777779
+-Forwarded: no
+----
+-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+---- a/icc/icc.h
+-+++ b/icc/icc.h
+-@@ -100,7 +100,11 @@
+- #define CF64PREC "LL"		/* Constant precision specifier */
+- 
+- #ifndef ATTRIBUTE_NORETURN
+-+#ifdef _MSC_VER
+- # define ATTRIBUTE_NORETURN __declspec(noreturn)
+-+#else
+-+# define ATTRIBUTE_NORETURN __attribute__((noreturn))
+-+#endif
+- #endif
+- 
+- #else  /* !__STDC_VERSION__ */
