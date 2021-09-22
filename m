@@ -1,17 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libredirect: Fix redirects not working for subprocesses
-Date: Wed, 22 Sep 2021 12:30:58 +0000
-Message-ID: <124157.c924884825@nixpkgs.nixlore.dev>
+Date: Wed, 22 Sep 2021 12:35:43 +0000
+Message-ID: <124157.c924888628@nixpkgs.nixlore.dev>
 In-Reply-To: <124157@nixpkgs.nixlore.dev>
 References: <124157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-924884825
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-924888628
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anybody have objections to backporting it?
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-To me so far this counts as a bugfix. I will create the backport label, if you have objections, please comment on the PR that will be created by the backport bot.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-124157-to-release-21.05 origin/release-21.05
+cd .worktree/backport-124157-to-release-21.05
+git checkout -b backport-124157-to-release-21.05
+ancref=$(git merge-base dcd65ace3c6cbb48511ebc25de5df31cb8483b6a fc5196c2f089e1483429aecd8dff56387a444e6b)
+git cherry-pick -x $ancref..fc5196c2f089e1483429aecd8dff56387a444e6b
+```
