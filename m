@@ -1,27 +1,31 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npiet: init at 1.3f
-Date: Wed, 22 Sep 2021 20:42:00 +0000
-Message-ID: <139000.rc714295233@nixpkgs.nixlore.dev>
-In-Reply-To: <139000.rc714292588@nixpkgs.nixlore.dev>
-References: <139000@nixpkgs.nixlore.dev> <139000.rc714292588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Wed, 22 Sep 2021 20:42:09 +0000
+Message-ID: <138894.rc714295386@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.patch.447e08c3dad8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139000#discussion_r714295233
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714295386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/npiet/default.nix b/pkgs/development/interpreters/npiet/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -17,17 +55,34 @@ stdenv.mkDerivation rec {
 > [...]
-> +    sha256 = "sha256-Le2FYGKr1zWZ6F4edozmvGC6LbItx9aptidj3KBLhVo=";
-> +  };
-> +
-> +  buildInputs = [ gd giflib libpng ];
-> +
-> +  nativeBuildInputs = [ groff ];
-> +
-> +  prePatch = ''
+>  
+> -  nativeBuildInputs = [ autoreconfHook ];
+> +  nativeBuildInputs = [ autoreconfHook openjdk perl ant rdeps ];
+>    buildInputs = [ libewf afflib openssl zlib ];
+>  
+> -  # Hack to fix the RPATH.
+> +  # Hack to fix the RPATH
+>    preFixup = "rm -rf */.libs";
 
-Thank you, I committed your suggestion.
+```suggestion
+  preFixup = ''
+    rm -r */.libs
+  '';
+```
