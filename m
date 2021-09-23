@@ -1,47 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pantheon.switchboard-plug-keyboard: 2.5.0 -> 2.5.1
-Date: Thu, 23 Sep 2021 01:29:16 +0000
-Message-ID: <139057.patch.6c6ad98728ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pantheon.switchboard-plug-mouse-touchpad: 6.0.0 -> 6.1.0
+Date: Thu, 23 Sep 2021 01:29:17 +0000
+Message-ID: <139057.patch.6632becbe02c@nixpkgs.nixlore.dev>
 In-Reply-To: <139057@nixpkgs.nixlore.dev>
 References: <139057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057/commits/6c6ad98728ca12fa4091d0dfb2d80314defece77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057/commits/6632becbe02c7538a484758f3b57ac0fa19179d2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apps/switchboard-plugs/keyboard/default.nix        | 10 ++--------
+ .../apps/switchboard-plugs/mouse-touchpad/default.nix  | 10 ++--------
  1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-index d8023a1bf37c..26476d4fe0a6 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-@@ -21,22 +21,16 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
+index ca0319a5498d..dda4fa8a3a20 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
+@@ -21,13 +21,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-keyboard";
--  version = "2.5.0";
-+  version = "2.5.1";
+   pname = "switchboard-plug-mouse-touchpad";
+-  version = "6.0.0";
++  version = "6.1.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "1nsy9fh6qj5kyg22bs1hm6kpsvarwc63q0hl0nbwymvnhfjf6swp";
-+    sha256 = "1p1l7dx5v1zzz89hhhkm6n3ls7ig4cf2prh1099f1c054qiy9b0y";
+-    sha256 = "19kiwrdpan8hr5r79y591591qjx7pm3x814xfkg9vi11ndbcrznr";
++    sha256 = "0nqgbpk1knvbj5xa078i0ka6lzqmaaa873gwj3mhjr5q2gzkw7y5";
    };
  
-   patches = [
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/switchboard-plug-keyboard/pull/377
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-keyboard/commit/6d8bcadba05b4ee1115b891448b0de31bcba3749.patch";
--      sha256 = "1bppxakj71r3cfy8sw19xbyngb7r6nyirc4g6pjf02cdidhw3v8l";
--    })
-     ./0001-Remove-Install-Unlisted-Engines-function.patch
-     (substituteAll {
+   passthru = {
+@@ -60,12 +60,6 @@ stdenv.mkDerivation rec {
        src = ./fix-paths.patch;
+       touchegg = touchegg;
+     })
+-    # Upstream code not respecting our localedir
+-    # https://github.com/elementary/switchboard-plug-mouse-touchpad/pull/185
+-    (fetchpatch {
+-      url = "https://github.com/elementary/switchboard-plug-mouse-touchpad/commit/a6f84dc08be5dc6f7535082bacfa24e2dff4ef67.patch";
+-      sha256 = "0fxl894dzw1f84n36mb9y7gshs69xcb0samvs2gsa0pcdlzfp3cy";
+-    })
+   ];
+ 
+   meta = with lib; {
