@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: pull in libgcc if not using gcc for compilation
-Date: Tue, 14 Sep 2021 18:38:36 +0000
-Message-ID: <123420.c919416699@nixpkgs.nixlore.dev>
-In-Reply-To: <123420@nixpkgs.nixlore.dev>
-References: <123420@nixpkgs.nixlore.dev>
+Subject: Re: Installation Iso dropping into grub prompt on boot
+Date: Thu, 23 Sep 2021 16:00:33 +0000
+Message-ID: <123376.c925947737@nixpkgs.nixlore.dev>
+In-Reply-To: <123376@nixpkgs.nixlore.dev>
+References: <123376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123420#issuecomment-919416699
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-925947737
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that's what I would have done as well as a first stab; Can't test anything on aarch64-darwin anyways.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-21-05-on-hetzner-cloud/15158/5
