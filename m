@@ -1,15 +1,18 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
-Date: Thu, 23 Sep 2021 07:06:51 +0000
-Message-ID: <138875.merged.1632380811@nixpkgs.nixlore.dev>
-In-Reply-To: <138875@nixpkgs.nixlore.dev>
-References: <138875@nixpkgs.nixlore.dev>
+Subject: Re: Discourse NixOS test keeps restarting discourse
+Date: Thu, 23 Sep 2021 07:10:39 +0000
+Message-ID: <138844.c925557211@nixpkgs.nixlore.dev>
+In-Reply-To: <138844@nixpkgs.nixlore.dev>
+References: <138844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138844#issuecomment-925557211
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d481f7286a70a27fda957e74bc9abe438df7ed1.
+> updates themes and regenerates missing optimized images
+
+I think it was that: I remember seeing lots of imagemagick processes running in parallel.
+I had considered Discourse for a quick demo in a talk on NixOS, because it was taking >20min to start the service, in the end I opted for Jitsi Meet.
