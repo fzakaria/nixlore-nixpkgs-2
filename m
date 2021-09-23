@@ -1,20 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [wpa_supplicant] Missing dbus dependency in service file...?
-Date: Thu, 23 Sep 2021 00:26:35 +0000
-Message-ID: <138900.c925424578@nixpkgs.nixlore.dev>
-In-Reply-To: <138900@nixpkgs.nixlore.dev>
-References: <138900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [backport release-21.05] ghc 8.10.7: init
+Date: Thu, 23 Sep 2021 00:31:42 +0000
+Message-ID: <139037.merged.1632357102@nixpkgs.nixlore.dev>
+In-Reply-To: <139037@nixpkgs.nixlore.dev>
+References: <139037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138900#issuecomment-925424578
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139037
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I import aarch64-installer.nix to build rpi img, I think that's the reason wpa service masked...
-I need do more research instead of assume module is broken.
-
-I just curious why wpa service not depends on dbus, but you have already answered.
-
-Thanks for helping again!
+Merged into release-21.05 as 2350b8c3282c6258164693f9585c7d1685bb698a.
