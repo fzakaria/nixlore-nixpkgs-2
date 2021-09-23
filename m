@@ -1,22 +1,27 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: fix app_id by moving bin/.plasmashell-wrapped to
-Date: Thu, 23 Sep 2021 20:06:51 +0000
-Message-ID: <139213.rc715115633@nixpkgs.nixlore.dev>
-In-Reply-To: <139213.rc715083804@nixpkgs.nixlore.dev>
-References: <139213@nixpkgs.nixlore.dev> <139213.rc715083804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.priority: remove patch
+Date: Thu, 23 Sep 2021 20:07:37 +0000
+Message-ID: <139217.c926117055@nixpkgs.nixlore.dev>
+In-Reply-To: <139217@nixpkgs.nixlore.dev>
+References: <139217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139213#discussion_r715115633
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139217#issuecomment-926117055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-> @@ -59,6 +59,13 @@ mkDerivation {
->        --replace 'query_qmake(QtBinariesDir QT_INSTALL_BINS)' 'set(QtBinariesDir "${lib.getBin qttools}/bin")'
->    '';
->  
-> +  postFixup = ''
+Result of `nixpkgs-review pr 139217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think they're using `/proc/self/exe` (or similar) instead of `argv[0]`
+  2 packages marked as broken and skipped:
+
+- python38Packages.aioh2
+- python39Packages.aioh2
+
+  4 packages built:
+
+- python38Packages.hypercorn
+- python38Packages.priority
+- python39Packages.hypercorn
+- python39Packages.priority
