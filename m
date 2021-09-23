@@ -1,15 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] create-amis.sh: configure from env and work with ZFS AMIs
-Date: Wed, 22 Sep 2021 23:32:07 +0000
-Message-ID: <137929.c925401503@nixpkgs.nixlore.dev>
-In-Reply-To: <137929@nixpkgs.nixlore.dev>
-References: <137929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {pv,mosh}: fix on aarch64-darwin
+Date: Thu, 23 Sep 2021 01:06:24 +0000
+Message-ID: <137605.rc714409826@nixpkgs.nixlore.dev>
+In-Reply-To: <137605.rc710483663@nixpkgs.nixlore.dev>
+References: <137605@nixpkgs.nixlore.dev> <137605.rc710483663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137929#issuecomment-925401503
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137605#discussion_r714409826
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of force pushes the last few hours as I was trying to work out the root cause of the wrong disk seeming to expand on boot. Someone fixing the typo in the last commit seems to have fixed it. Updated the OP with test AMIs to help reviewers.
+> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+> @@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    postPatch = ''
+> +    # Fix build with Xcode 12.5 toolchain/case-insensitive filesystems
+> +    # Backport of https://github.com/mobile-shell/mosh/commit/12199114fe4234f791ef4c306163901643b40538;
+> +    # remove on next upstream release.
+> +    patch -p0 < ${fetchpatch {
+> +      url = "https://raw.githubusercontent.com/macports/macports-ports/70ca3f65e622c17582fd938602d800157ed951c3/net/mosh/files/patch-version-subdir.diff";
+> +      sha256 = "1yyh6d07y9zbdx4fb0r56zkq9nd9knwzj22v4dfi55k4k42qxapd";
+> +    }}
+
+There's nothing "unclean" about `-p0`. But as I said, you can do what you like.
