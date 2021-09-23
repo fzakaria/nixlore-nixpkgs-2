@@ -1,35 +1,87 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] tix: fix build on darwin
-Date: Thu, 23 Sep 2021 07:57:34 +0000
-Message-ID: <139114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tk: fix missing definition in macOS header
+Date: Thu, 23 Sep 2021 07:57:35 +0000
+Message-ID: <139114.patch.a86e1f5dac8a@nixpkgs.nixlore.dev>
+In-Reply-To: <139114@nixpkgs.nixlore.dev>
+References: <139114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139114/commits/a86e1f5dac8aac6629cacc9ccf99725d082e1f02
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-For https://github.com/NixOS/nixpkgs/pull/138268
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139114
-base-commit: bfc4b6b621dcbf7a64e0745be678267083492226
+ pkgs/development/libraries/tk/8.5.nix | 20 +++++++++++++++++++-
+ pkgs/development/libraries/tk/8.6.nix | 21 +++++++++++++++++++--
+ 2 files changed, 38 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/tk/8.5.nix b/pkgs/development/libraries/tk/8.5.nix
+index 3058af46ab57..c5d5c478c670 100644
+--- a/pkgs/development/libraries/tk/8.5.nix
++++ b/pkgs/development/libraries/tk/8.5.nix
+@@ -1,4 +1,11 @@
+-{ callPackage, fetchurl, tcl, ... } @ args:
++{ lib
++, stdenv
++, callPackage
++, fetchurl
++, fetchpatch
++, tcl
++, ...
++} @ args:
+ 
+ callPackage ./generic.nix (args // {
+ 
+@@ -7,4 +14,15 @@ callPackage ./generic.nix (args // {
+     sha256 = "0an3wqkjzlyyq6l9l3nawz76axsrsppbyylx0zk9lkv7llrala03";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    # Define MODULE_SCOPE before including tkPort.h
++    # https://core.tcl-lang.org/tk/info/dba9f5ce3b
++    (fetchpatch {
++      name = "module_scope.patch";
++      url = "https://core.tcl-lang.org/tk/vpatch?from=ef6c6960c53ea30c&to=9b8aa74eebed509a";
++      extraPrefix = "";
++      sha256 = "0crhf4zrzdpc1jdgyv6l6mxqgmny12r3i39y1i0j8q3pbqkd04bv";
++    })
++  ];
++
+ })
+diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+index 33e3f8e41675..c4825d2ccf9d 100644
+--- a/pkgs/development/libraries/tk/8.6.nix
++++ b/pkgs/development/libraries/tk/8.6.nix
+@@ -1,4 +1,11 @@
+-{ callPackage, fetchurl, tcl, lib, stdenv, ... } @ args:
++{ lib
++, stdenv
++, callPackage
++, fetchurl
++, fetchpatch
++, tcl
++, ...
++} @ args:
+ 
+ callPackage ./generic.nix (args // {
+ 
+@@ -7,6 +14,16 @@ callPackage ./generic.nix (args // {
+     sha256 = "1gh9k7l76qg9l0sb78ijw9xz4xl1af47aqbdifb6mjpf3cbsnv00";
+   };
+ 
+-  patches = [ ./different-prefix-with-tcl.patch ] ++ lib.optionals stdenv.isDarwin [ ./Fix-bad-install_name-for-libtk8.6.dylib.patch ];
++  patches = [ ./different-prefix-with-tcl.patch ] ++ lib.optionals stdenv.isDarwin [
++    ./Fix-bad-install_name-for-libtk8.6.dylib.patch
++    # Define MODULE_SCOPE before including tkPort.h
++    # https://core.tcl-lang.org/tk/info/dba9f5ce3b
++    (fetchpatch {
++      name = "module_scope.patch";
++      url = "https://core.tcl-lang.org/tk/vpatch?from=ef6c6960c53ea30c&to=9b8aa74eebed509a";
++      extraPrefix = "";
++      sha256 = "0crhf4zrzdpc1jdgyv6l6mxqgmny12r3i39y1i0j8q3pbqkd04bv";
++    })
++  ];
+ 
+ })
