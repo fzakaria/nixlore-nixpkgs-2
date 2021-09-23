@@ -1,26 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
-Date: Thu, 23 Sep 2021 18:59:19 +0000
-Message-ID: <139201.rc715072007@nixpkgs.nixlore.dev>
-In-Reply-To: <139201.patch.ed8c4e01d985@nixpkgs.nixlore.dev>
-References: <139201@nixpkgs.nixlore.dev> <139201.patch.ed8c4e01d985@nixpkgs.nixlore.dev>
+Subject: Re: setting `dev.i915.perf_stream_paranoid` via `boot.kernel.sysctl` doesn't persist reboots
+Date: Thu, 23 Sep 2021 18:59:27 +0000
+Message-ID: <139182.c926074036@nixpkgs.nixlore.dev>
+In-Reply-To: <139182@nixpkgs.nixlore.dev>
+References: <139182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#discussion_r715072007
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139182#issuecomment-926074036
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-> @@ -2,20 +2,21 @@
->  , fetchFromGitHub, bundlerEnv, callPackage
->  
->  , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
-> -, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, libpsl
-> -, redis, postgresql, which, brotli, procps, rsync, nodePackages, v8
-> +, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, jhead
-> +, libpsl, redis, postgresql, which, brotli, procps, rsync
-> +, nodePackages, v8
+> does doing `sudo sysctl -w dev.i915.perf_stream_paranoid=0` manually work
 
-If the inputs would be one per line you would have a very nice diff.
+Yeah, it does
+
+> `repeat 10000 { cat /proc/sys/dev/i915/ }` run this in zsh and rebuild and then check the output to check if the file disappears at some point
+>
+> sadly inotifywait does not work on /proc files therefore we cant use this command
+> `$(nix-build '<nixos>' -A inotify-tools)/bin/inotifywait -m /proc/sys/vm/swappiness`
+
+I tried the `repeat` command a few times but didn't see any errors
+
+> looks like this is a issue on other distros too
+> https://forum.manjaro.org/t/cant-change-dev-i915-perf-stream-paranoid-to-0/66339
+>
+> the command run by the systemd service can be run manually by doing
+> `$(nix-build '<nixos>' -A systemd)/lib/systemd/systemd-sysctl`
+
+Oh that's unfortunate. That command does work, though I have to run it as root. It appears to run without root but won't actually affect anything.
+
+> if this is an upstream issue and can't be fixed on our side then at least this should work
+>
+> ```nix
+> networking.localCommands = ''
+>   ${pkgs.procps}/bin/sysctl -w dev.i915.perf_stream_paranoid=0
+> '';
+> ```
+This does indeed work. Thank you!
