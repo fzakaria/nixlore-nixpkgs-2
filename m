@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.sopel: 7.1.3 -> 7.1.4
-Date: Thu, 23 Sep 2021 00:03:04 +0000
-Message-ID: <139039.patch.f2ea59cf306a@nixpkgs.nixlore.dev>
-In-Reply-To: <139039@nixpkgs.nixlore.dev>
-References: <139039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: init at 1.0.5
+Date: Thu, 23 Sep 2021 00:06:38 +0000
+Message-ID: <139018.rc714392003@nixpkgs.nixlore.dev>
+In-Reply-To: <139018.patch.9f08c2d4b9e0@nixpkgs.nixlore.dev>
+References: <139018@nixpkgs.nixlore.dev> <139018.patch.9f08c2d4b9e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139039/commits/f2ea59cf306a25b742b617c3c6dbddc597c3ee2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139018#discussion_r714392003
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sopel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "sha256-pa9i65ndx8LMTMRXyL2GXCauM6Q8gAb16zGOylQFwL0=";
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    make install PREFIX=$out
+> +    runHook postInstall
+> +  '';
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index d4052d8b12c8..ec4947ebfc45 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "sopel";
--  version = "7.1.3";
-+  version = "7.1.4";
-   disabled = isPyPy;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0f9e673a7eac9dd3619c2e398e58fa2d8117afca5adb550ba07c66e16a90dbdb";
-+    sha256 = "d778ec2b92866eddf97d0809968bc5f9887cb5a000a518a4b67d8eb999cb775c";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+  installFlags = [ "PREFIX=$(out)" ];
+```
