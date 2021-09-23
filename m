@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc*: Use 8.10.7 bindist for bootstrapping.
-Date: Thu, 23 Sep 2021 18:38:36 +0000
-Message-ID: <139176.merged.1632422316@nixpkgs.nixlore.dev>
-In-Reply-To: <139176@nixpkgs.nixlore.dev>
-References: <139176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: add build option for JPEG XL image format
+Date: Thu, 23 Sep 2021 18:39:28 +0000
+Message-ID: <139160.c926061669@nixpkgs.nixlore.dev>
+In-Reply-To: <139160@nixpkgs.nixlore.dev>
+References: <139160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139176
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139160#issuecomment-926061669
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 628d864ba292690ad6a7ccfa76f9ed24c641242e.
+Yeah makes sense to remove it on IM6 then. It's hardly used anymore anyways.
