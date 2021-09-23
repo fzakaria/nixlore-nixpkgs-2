@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.mechanize: 0.4.6 -> 0.4.7
-Date: Thu, 23 Sep 2021 17:54:06 +0000
-Message-ID: <139205.patch.a34d3583930a@nixpkgs.nixlore.dev>
-In-Reply-To: <139205@nixpkgs.nixlore.dev>
-References: <139205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc*: Use 8.10.7 bindist for bootstrapping.
+Date: Thu, 23 Sep 2021 17:56:15 +0000
+Message-ID: <139176.rc715029079@nixpkgs.nixlore.dev>
+In-Reply-To: <139176.rc714871291@nixpkgs.nixlore.dev>
+References: <139176@nixpkgs.nixlore.dev> <139176.rc714871291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139205/commits/a34d3583930abb8b6a26012d68c3471ecd8e1d32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139176#discussion_r715029079
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mechanize/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -71,29 +71,27 @@ in {
+> [...]
+> -          packages.ghc8107BinaryMinimal
+> +      bootPkgs =
+>          # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+> +        # the oldest ghc with aarch64-darwin support is 8.10.5
+>          # Musl bindists do not exist for ghc 8.6.5, so we use 8.10.* for them
+> -        else if stdenv.isAarch64 || stdenv.targetPlatform.isMusl then
+> -          packages.ghc8102BinaryMinimal
+> +        if stdenv.isAarch64 || stdenv.targetPlatform.isMusl then
 
-diff --git a/pkgs/development/python-modules/mechanize/default.nix b/pkgs/development/python-modules/mechanize/default.nix
-index 5309855fb49e..aa309ff33cea 100644
---- a/pkgs/development/python-modules/mechanize/default.nix
-+++ b/pkgs/development/python-modules/mechanize/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "mechanize";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d16cea241253b5eb6380bf8a46627cad91d1f2c3f93a33279a31ce276d6c5d44";
-+    sha256 = "1773a8f5818398e0010e781dc0f942cd88b107a57424c904d545cd827c216809";
-   };
- 
-   propagatedBuildInputs = [ html5lib ];
+Yes, I think I did that wrong in https://github.com/NixOS/nixpkgs/commit/8b15fccf8ae1dfb0c9404e46b9b008d15f6a372d
+
+I wasn't sure of it back at the time: https://github.com/NixOS/nixpkgs/pull/129289#issue-936602440
+
+> ###### Extra review needed for
+>
+> * My usage of `buildPlatform`, `targetPlatform` etc.
