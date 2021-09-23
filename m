@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.awscrt: 0.12.0 -> 0.12.2
-Date: Thu, 23 Sep 2021 06:22:39 +0000
-Message-ID: <139099.r761624895@nixpkgs.nixlore.dev>
-In-Reply-To: <139099@nixpkgs.nixlore.dev>
-References: <139099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.0 -> 0.32.1
+Date: Thu, 23 Sep 2021 06:23:29 +0000
+Message-ID: <139096.merged.1632378209@nixpkgs.nixlore.dev>
+In-Reply-To: <139096@nixpkgs.nixlore.dev>
+References: <139096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139099#pullrequestreview-761624895
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139096
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 139099 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.awscrt
-- python39Packages.awscrt
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as f3294eddec064a0e13f118c0a6ded4e8a874c2a4.
