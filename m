@@ -1,43 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] webkitgtk_4_1: init
-Date: Thu, 23 Sep 2021 11:29:18 +0000
-Message-ID: <139144.patch.9c00a39c6b61@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_sysprof:_3.40.1_=E2=86=92_3.42.0?=
+Date: Thu, 23 Sep 2021 11:29:19 +0000
+Message-ID: <139144.patch.8bd329bfd3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/9c00a39c6b6198ad43376d2666a0306218bfcee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/8bd329bfd3ad5e1b6cb9bd51d15e2a1c75f69ed3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.1 ABI version is the same as 4.0 but it links against libsoup 3.0 ABI.
+https://ftp.gnome.org/pub/GNOME/sources/sysprof/3.42/sysprof-3.42.0.news
 ---
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../development/tools/profiling/sysprof/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c0e912b202d7..33c5a11f00b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17831,7 +17831,7 @@ with pkgs;
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index 6ceda016045b..7bcf387202ef 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , desktop-file-utils
+ , fetchurl
++, fetchpatch
+ , gettext
+ , glib
+ , gtk3
+@@ -21,15 +22,23 @@
  
-   libsoup = callPackage ../development/libraries/libsoup { };
+ stdenv.mkDerivation rec {
+   pname = "sysprof";
+-  version = "3.40.1";
++  version = "3.42.0";
  
--  libsoup3 = callPackage ../development/libraries/libsoup/3.x.nix { };
-+  libsoup_3 = callPackage ../development/libraries/libsoup/3.x.nix { };
+   outputs = [ "out" "lib" "dev" ];
  
-   libspectrum = callPackage ../development/libraries/libspectrum { };
- 
-@@ -19671,6 +19671,10 @@ with pkgs;
-     inherit (darwin) apple_sdk;
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0dvlzjwi3a4g37cpyhqpf41f5hypf0gim1jw9wqlv30flbb00l62";
++    sha256 = "PBbgPv3+XT5xxNI5xndBrTf3LOiXHi9/rxaNvV6T6IY=";
    };
  
-+  webkitgtk_4_1 = webkitgtk.override {
-+    libsoup = libsoup_3;
-+  };
++  patches = [
++    # Fix missing unistd.h include.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/sysprof/commit/b113c89af1de2f87589175795a197f6384852a78.patch";
++      sha256 = "3Q8d6IZYNJl/vbyzRgoRR2sdl4aRkbcKPeVjSSqxb98=";
++    })
++  ];
 +
-   websocketpp = callPackage ../development/libraries/websocket++ { };
- 
-   webrtc-audio-processing = callPackage ../development/libraries/webrtc-audio-processing { };
+   nativeBuildInputs = [
+     desktop-file-utils
+     gettext
