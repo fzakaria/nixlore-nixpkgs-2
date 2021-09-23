@@ -1,42 +1,39 @@
 From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] KDE-frameworks: 5.85 -> 5.86
-Date: Thu, 23 Sep 2021 14:41:14 +0000
-Message-ID: <137669.c925880222@nixpkgs.nixlore.dev>
+Date: Thu, 23 Sep 2021 14:58:01 +0000
+Message-ID: <137669.c925894906@nixpkgs.nixlore.dev>
 In-Reply-To: <137669@nixpkgs.nixlore.dev>
 References: <137669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137669#issuecomment-925880222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137669#issuecomment-925894906
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to add `zstd` to `karchive` to get rid of:
-```
--- The following features have been disabled:
- * LibZstd, Support for zstd compressed files and data streams
-```
-
+…and another one to satisfy a runtime requirement of `kcontacts`:
 ```diff
-diff --git a/pkgs/development/libraries/kde-frameworks/karchive.nix b/pkgs/development/libraries/kde-frameworks/karchive.nix
-index 3602cb7b061..bd010f3f11c 100644
---- a/pkgs/development/libraries/kde-frameworks/karchive.nix
-+++ b/pkgs/development/libraries/kde-frameworks/karchive.nix
-@@ -1,13 +1,13 @@
+diff --git a/pkgs/development/libraries/kde-frameworks/kcontacts.nix b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
+index 74b6652aee2..56887b775f4 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcontacts.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
+@@ -1,6 +1,6 @@
  {
-   mkDerivation,
-   extra-cmake-modules,
--  bzip2, xz, qtbase, zlib,
-+  bzip2, xz, qtbase, zlib, zstd
+   mkDerivation, lib,
+-  extra-cmake-modules,
++  extra-cmake-modules, isocodes,
+   kcoreaddons, kconfig, kcodecs, ki18n, qtbase,
  }:
  
- mkDerivation {
-   name = "karchive";
+@@ -9,6 +9,9 @@ mkDerivation {
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+   };
++  propagatedBuildInputs = [
++    isocodes
++  ];
    nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ bzip2 xz zlib ];
-+  buildInputs = [ bzip2 xz zlib zstd ];
-   propagatedBuildInputs = [ qtbase ];
+   buildInputs = [ kcoreaddons kconfig kcodecs ki18n qtbase ];
    outputs = [ "out" "dev" ];
- }
 ```
