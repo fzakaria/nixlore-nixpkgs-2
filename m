@@ -1,27 +1,18 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.spacy: 3.0.6 -> 3.1.3, python3Packages.thinc: 8.0.3 -> 8.0.10
-Date: Thu, 23 Sep 2021 21:06:34 +0000
-Message-ID: <139142.rc715154945@nixpkgs.nixlore.dev>
-In-Reply-To: <139142.rc714749723@nixpkgs.nixlore.dev>
-References: <139142@nixpkgs.nixlore.dev> <139142.rc714749723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gigalixir: init 1.2.3
+Date: Thu, 23 Sep 2021 21:06:46 +0000
+Message-ID: <139212.c926159730@nixpkgs.nixlore.dev>
+In-Reply-To: <139212@nixpkgs.nixlore.dev>
+References: <139212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139142#discussion_r715154945
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212#issuecomment-926159730
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-> @@ -42,18 +45,21 @@ buildPythonPackage rec {
-> [...]
-> -  ] ++ lib.optional (pythonOlder "3.4") pathlib;
-> +    wasabi
-> +  ] ++ lib.optionals (pythonOlder "3.8") [
-> +    typing-extensions
-> +  ];
->  
->    checkInputs = [
->      pytest
+>  [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate
+> Not sure why this doesn't fail on linux (doesn't run?).
 
-And if we cannot activate tests then we might as well get rid of the commented out checkPhase and also remove checkInputs.
+Seems a certificate issue. Could be a local issue. It is working here. But I don't have a Mac to test.
