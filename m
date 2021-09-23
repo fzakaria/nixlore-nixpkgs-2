@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upwork: 5.6.7.13 -> 5.6.8.0
-Date: Thu, 23 Sep 2021 00:30:06 +0000
-Message-ID: <136244.merged.1632357006@nixpkgs.nixlore.dev>
-In-Reply-To: <136244@nixpkgs.nixlore.dev>
-References: <136244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.furo: 2021.8.11b42 -> 2021.9.22
+Date: Thu, 23 Sep 2021 10:38:01 +0000
+Message-ID: <136241.c925695109@nixpkgs.nixlore.dev>
+In-Reply-To: <136241@nixpkgs.nixlore.dev>
+References: <136241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136244
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136241#issuecomment-925695109
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef52b7b2692d3a37907cf0c367809501a0562e9.
+Updated to the latest version.
