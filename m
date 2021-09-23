@@ -1,182 +1,78 @@
 From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildDotnetModule: init
-Date: Thu, 23 Sep 2021 19:59:05 +0000
-Message-ID: <139222.patch.b41e7b572ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildDotnetModule: add documentation
+Date: Thu, 23 Sep 2021 19:59:06 +0000
+Message-ID: <139222.patch.a87e6645dd58@nixpkgs.nixlore.dev>
 In-Reply-To: <139222@nixpkgs.nixlore.dev>
 References: <139222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139222/commits/b41e7b572ca46d906cdf976c0db1c924e63bc6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139222/commits/a87e6645dd580baac85314fceb67431293054fec
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-dotnet-module/default.nix           | 144 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   1 +
- 2 files changed, 145 insertions(+)
- create mode 100644 pkgs/build-support/build-dotnet-module/default.nix
+ doc/languages-frameworks/dotnet.section.md | 38 ++++++++++++++++++++--
+ doc/languages-frameworks/index.xml         |  1 +
+ 2 files changed, 37 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
-new file mode 100644
-index 000000000000..0c1a1f686e7e
---- /dev/null
-+++ b/pkgs/build-support/build-dotnet-module/default.nix
-@@ -0,0 +1,144 @@
-+{ lib, stdenv, makeWrapper, dotnetCorePackages, dotnetPackages, cacert, linkFarmFromDrvs, fetchurl }:
-+
-+{ name ? "${args.pname}-${args.version}"
-+, enableParallelBuilding ? true
-+# Flags to pass to `makeWrapper`. This is done to avoid double wrapping.
-+, makeWrapperArgs ? []
-+
-+# Flags to pass to `dotnet restore`.
-+, dotnetRestoreFlags ? []
-+# Flags to pass to `dotnet build`.
-+, dotnetBuildFlags ? []
-+# Flags to pass to `dotnet install`.
-+, dotnetInstallFlags ? []
-+# Flags to pass to dotnet in all phases.
-+, dotnetFlags ? []
-+
-+# The binaries that should get installed to `$out/bin`, relative to `$out/lib/$pname/`. These get wrapped accordingly.
-+# Unfortunately, dotnet has no method for doing this automatically.
-+# If unset, all executables in the projects root will get installed. This may cause bloat!
-+, executables ? null
-+# The packages project file, which contains instructions on how to compile it.
-+, projectFile ? null
-+# The NuGet dependency file. This locks all NuGet dependency versions, as otherwise they cannot be deterministically fetched.
-+# This can be generated using the `nuget-to-nix` tool.
-+, nugetDeps ? null
-+# Libraries that need to be available at runtime should be passed through this.
-+# These get wrapped into `LD_LIBRARY_PATH`.
-+, runtimeDeps ? []
-+
-+# The type of build to perform. This is passed to `dotnet` with the `--configuration` flag. Possible values are `Release`, `Debug`, etc.
-+, buildType ? "Release"
-+# The dotnet SDK to use.
-+, dotnet-sdk ? dotnetCorePackages.sdk_5_0
-+# The dotnet runtime to use.
-+, dotnet-runtime ? dotnetCorePackages.net_5_0
-+, ... } @ args:
-+
-+assert projectFile == null -> throw "Defining the `projectFile` attribute is required. This is usually an `.csproj`, or `.sln` file.";
-+
-+# TODO: Automatically generate a dependency file when a lockfile is present.
-+# This file is unfortunately almost never present, as Microsoft recommands not to push this in upstream repositories.
-+assert nugetDeps == null -> throw "Defining the `nugetDeps` attribute is required, as to lock the NuGet dependencies. This file can be generated using the `nuget-to-nix` tool.";
-+
-+let
-+  _nugetDeps = linkFarmFromDrvs "${name}-nuget-deps" (import nugetDeps {
-+    fetchNuGet = { name, version, sha256 }: fetchurl {
-+      name = "nuget-${name}-${version}.nupkg";
-+      url = "https://www.nuget.org/api/v2/package/${name}/${version}";
-+      inherit sha256;
-+    };
-+  });
-+
-+  package = stdenv.mkDerivation (args // {
-+    nativeBuildInputs = args.nativeBuildInputs or [] ++ [ dotnet-sdk dotnetPackages.Nuget cacert makeWrapper ];
-+
-+    # Stripping breaks the executable
-+    dontStrip = true;
-+
-+    DOTNET_NOLOGO = true; # This disables the welcome message.
-+    DOTNET_CLI_TELEMETRY_OPTOUT = true;
-+
-+    configurePhase = args.configurePhase or ''
-+      runHook preConfigure
-+
-+      export HOME=$(mktemp -d)
-+
-+      nuget sources Add -Name nixos -Source "$PWD/nixos"
-+      nuget init "${_nugetDeps}" "$PWD/nixos"
-+
-+      # This is required due to https://github.com/NuGet/Home/issues/4413.
-+      mkdir -p $HOME/.nuget/NuGet
-+      cp $HOME/.config/NuGet/NuGet.Config $HOME/.nuget/NuGet
-+
-+      dotnet restore ${lib.escapeShellArg projectFile} \
-+        ${lib.optionalString (!enableParallelBuilding) "--disable-parallel"} \
-+        -p:ContinuousIntegrationBuild=true \
-+        -p:Deterministic=true \
-+        --source "$PWD/nixos" \
-+        "''${dotnetRestoreFlags[@]}" \
-+        "''${dotnetFlags[@]}"
-+
-+      runHook postConfigure
-+    '';
-+
-+    buildPhase = args.buildPhase or ''
-+      runHook preBuild
-+
-+      dotnet build ${lib.escapeShellArg projectFile} \
-+        -maxcpucount:${if enableParallelBuilding then "$NIX_BUILD_CORES" else "1"} \
-+        -p:BuildInParallel=${if enableParallelBuilding then "true" else "false"} \
-+        -p:ContinuousIntegrationBuild=true \
-+        -p:Deterministic=true \
-+        -p:Version=${args.version} \
-+        --configuration ${buildType} \
-+        --no-restore \
-+        "''${dotnetBuildFlags[@]}"  \
-+        "''${dotnetFlags[@]}"
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = args.installPhase or ''
-+      runHook preInstall
-+
-+      dotnet publish ${lib.escapeShellArg projectFile} \
-+        -p:ContinuousIntegrationBuild=true \
-+        -p:Deterministic=true \
-+        --output $out/lib/${args.pname} \
-+        --configuration ${buildType} \
-+        --no-build \
-+        --no-self-contained \
-+        "''${dotnetInstallFlags[@]}"  \
-+        "''${dotnetFlags[@]}"
-+    '' + (if executables != null then ''
-+      for executable in ''${executables}; do
-+        execPath="$out/lib/${args.pname}/$executable"
-+
-+        if [[ -f "$execPath" && -x "$execPath" ]]; then
-+          makeWrapper "$execPath" "$out/bin/$(basename "$executable")" \
-+            --set DOTNET_ROOT "${dotnet-runtime}" \
-+            --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDeps}" \
-+            "''${gappsWrapperArgs[@]}" \
-+            ''${makeWrapperArgs}
-+        else
-+          echo "Specified binary \"$executable\" is either not an executable, or does not exist!"
-+          exit 1
-+        fi
-+      done
-+    '' else ''
-+      for executable in $out/lib/${args.pname}/*; do
-+        if [[ -f "$executable" && -x "$executable" && "$executable" != *"dll"* ]]; then
-+          makeWrapper "$executable" "$out/bin/$(basename "$executable")" \
-+            --set DOTNET_ROOT "${dotnet-runtime}" \
-+            --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeDeps}" \
-+            "''${gappsWrapperArgs[@]}" \
-+            ''${makeWrapperArgs}
-+        fi
-+      done
-+    '') + ''
-+      runHook postInstall
-+    '';
-+  });
-+in
-+  package
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2361851b5017..9b1e82673375 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -593,6 +593,7 @@ with pkgs;
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index 1bcb6e45210e..738d7bad271e 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -70,6 +70,40 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
  
-   fetchNuGet = callPackage ../build-support/fetchnuget { };
-   buildDotnetPackage = callPackage ../build-support/build-dotnet-package { };
-+  buildDotnetModule = callPackage ../build-support/build-dotnet-module { };
-   nuget-to-nix = callPackage ../build-support/nuget-to-nix { };
+ ## Packaging a Dotnet Application {#packaging-a-dotnet-application}
  
-   fetchgx = callPackage ../build-support/fetchgx { };
+-Ideally, we would like to build against the sdk, then only have the dotnet runtime available in the runtime closure.
++To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
++
++* `projectFile` has to be used for specifying the dotnet project file relative to the source root. These usually have `.sln` or `.csproj` file extensions.
++* `nugetDeps` has to be used to specify the NuGet dependency file. Unfortunately, these cannot be deterministically fetched without a lockfile. This file should be generated using `nuget-to-nix` tool, which is available in nixpkgs.
++* `executables` is used to specify which executables get wrapped to `$out/bin`, relative to `$out/lib/$pname`. If this is unset, all executables generated will get installed. If you do not want to install any, set this to `[]`.
++* `runtimeDeps` is used to wrap libraries into `LD_LIBRARY_PATH`. This is how dotnet usually handles runtime dependencies.
++* `buildType` is used to change the type of build. Possible values are `Release`, `Debug`, etc. By default, this is set to `Release`.
++* `dotnet-sdk` is useful in cases where you need to change what dotnet SDK is being used.
++* `dotnet-runtime` is useful in cases where you need to change what dotnet runtime is being used.
++* `dotnetRestoreFlags` can be used to pass flags to `dotnet restore`.
++* `dotnetBuildFlags` can be used to pass flags to `dotnet build`.
++* `dotnetInstallFlags` can be used to pass flags to `dotnet install`.
++* `dotnetFlags` can be used to pass flags to all of the above phases.
++
++Here is an example `default.nix`, using some of the previously discussed arguments:
++```nix
++{ lib, buildDotnetModule, dotnetCorePackages, ffmpeg }:
++
++buildDotnetModule rec {
++  pname = "someDotnetApplication";
++  version = "0.1";
++
++  src = ./.;
++
++  projectFile = "src/project.sln";
++  nugetDeps = ./deps.nix; # File generated with `nuget-to-nix path/to/src > deps.nix`.
+ 
+-TODO: Create closure-friendly way to package dotnet applications
++  dotnet-sdk = dotnetCorePackages.sdk_3_1;
++  dotnet-runtime = dotnetCorePackages.net_5_0;
++  dotnetFlags = [ "--runtime linux-x64" ];
++
++  executables = [ "foo" ]; # This wraps "$out/lib/$pname/foo" to `$out/bin/foo`.
++  executables = []; # Don't install any executables.
++
++  runtimeDeps = [ ffmpeg ]; # This will wrap ffmpeg's library path into `LD_LIBRARY_PATH`.
++}
++```
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+index b010f27cac02..f221693e764c 100644
+--- a/doc/languages-frameworks/index.xml
++++ b/doc/languages-frameworks/index.xml
+@@ -12,6 +12,7 @@
+  <xi:include href="coq.section.xml" />
+  <xi:include href="crystal.section.xml" />
+  <xi:include href="dhall.section.xml" />
++ <xi:include href="dotnet.section.xml" />
+  <xi:include href="emscripten.section.xml" />
+  <xi:include href="gnome.section.xml" />
+  <xi:include href="go.section.xml" />
