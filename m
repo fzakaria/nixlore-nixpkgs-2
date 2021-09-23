@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplctag: 2.3.7 -> 2.4.0
-Date: Thu, 23 Sep 2021 02:46:00 +0000
-Message-ID: <139070.patch.4dca3642cfad@nixpkgs.nixlore.dev>
-In-Reply-To: <139070@nixpkgs.nixlore.dev>
-References: <139070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iqueue: init at 0.1.0
+Date: Thu, 23 Sep 2021 02:48:48 +0000
+Message-ID: <139064.rc714437163@nixpkgs.nixlore.dev>
+In-Reply-To: <139064.patch.1c7f6562e20a@nixpkgs.nixlore.dev>
+References: <139064@nixpkgs.nixlore.dev> <139064.patch.1c7f6562e20a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139070/commits/4dca3642cfad9a656ed9a39e35b79e3c8dd86b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139064#discussion_r714437163
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libplctag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/iqueue/default.nix b/pkgs/development/libraries/iqueue/default.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, stdenv, fetchurl, pkg-config, libbsd, microsoft_gsl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "iqueue";
+> +  version = "0.1.0";
+> +  src = fetchurl {
+> +    url = "https://github.com/twosigma/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256:0049fnr02k15gr21adav33swrwxrpbananilnrp63vp5zs5v9m4x";
 
-diff --git a/pkgs/development/libraries/libplctag/default.nix b/pkgs/development/libraries/libplctag/default.nix
-index 6ca637a5b515..f16e6eba0d9a 100644
---- a/pkgs/development/libraries/libplctag/default.nix
-+++ b/pkgs/development/libraries/libplctag/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libplctag";
--  version = "2.3.7";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "libplctag";
-     repo = "libplctag";
-     rev = "v${version}";
--    sha256 = "sha256-AGU1/56OO96njWLSS91HBSe2tFXBwKzJMSh2/m6Fv0E=";
-+    sha256 = "sha256-ClNLU1BPNemUOu+nMHujFYQSE+wnYuUPhHytjD8snb4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+    sha256 = "0049fnr02k15gr21adav33swrwxrpbananilnrp63vp5zs5v9m4x";
+```
