@@ -1,27 +1,17 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] roc-toolkit: init at master
-Date: Thu, 23 Sep 2021 17:56:01 +0000
-Message-ID: <139054.rc715028912@nixpkgs.nixlore.dev>
-In-Reply-To: <139054.rc714430531@nixpkgs.nixlore.dev>
-References: <139054@nixpkgs.nixlore.dev> <139054.rc714430531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.4.0 -> 7.5.0
+Date: Thu, 23 Sep 2021 18:20:39 +0000
+Message-ID: <138909.c926049146@nixpkgs.nixlore.dev>
+In-Reply-To: <138909@nixpkgs.nixlore.dev>
+References: <138909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#discussion_r715028912
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138909#issuecomment-926049146
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/roc-toolkit/default.nix b/pkgs/applications/audio/roc-toolkit/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "roc-streaming";
-> +    repo = "roc-toolkit";
-> +    rev = "c89687330bfce6f4dce79826f7a235b581f2b49d";
-> +    sha256 = "1j2gqfpsh0hrwrwvanv6b893b9pds93rv7bl7am2050j3jqmfjrw";
-> +  };
-> +
-> +  prefixKey = "--prefix=";
+`fly` is just the cli client for concourse. Ultimately we're not deciding the actual concourse version anyone runs.
 
-The default is missing the `--` and compilation fails.
+Honestly it's a bit of an odd situation, because `fly` refuses to make any mutating changes to a concourse with a mismatched minor version number. It actually provides a `fly sync` command to download a new replacement binary of the right version _from_ the concourse instance, which makes me feel a little sick honestly but anyway.. the result is that the "version" that we choose to ship doesn't matter that much, because a heavy concourse user is continually having to use a version-overridden derivation  matching the current concourse instance they're trying to interact with. Or be sloppy and just use `fly sync`.
