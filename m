@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.wadllib: 1.3.5 -> 1.3.6
-Date: Thu, 23 Sep 2021 05:15:57 +0000
-Message-ID: <139091.patch.1dbe047a58a0@nixpkgs.nixlore.dev>
-In-Reply-To: <139091@nixpkgs.nixlore.dev>
-References: <139091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.5.30 -> 1.5.31
+Date: Thu, 23 Sep 2021 05:18:06 +0000
+Message-ID: <139058.c925513558@nixpkgs.nixlore.dev>
+In-Reply-To: <139058@nixpkgs.nixlore.dev>
+References: <139058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139091/commits/1dbe047a58a07a1eacd30ec331a6001546ba740f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139058#issuecomment-925513558
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wadllib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139058` at 143e73b2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/wadllib/default.nix b/pkgs/development/python-modules/wadllib/default.nix
-index fcddf538d88d..b169a93ff87f 100644
---- a/pkgs/development/python-modules/wadllib/default.nix
-+++ b/pkgs/development/python-modules/wadllib/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "wadllib";
--  version = "1.3.5";
-+  version = "1.3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "84fecbaec2fef5ae2d7717a8115d271f18c6b5441eac861c58be8ca57f63c1d3";
-+    sha256 = "acd9ad6a2c1007d34ca208e1da6341bbca1804c0e6850f954db04bdd7666c5fc";
-   };
- 
-   propagatedBuildInputs = [ setuptools lazr-uri ];
+  1 package built successfully:
+
+- kotlin
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/kotlin/default.nix:15:3:
+```
+   |
+15 |   installPhase = ''
+   |   ^
+```
