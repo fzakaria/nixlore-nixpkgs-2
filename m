@@ -1,15 +1,35 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove superfluous sha256:, convert hash = "sha256:..." to sha256 = "sha256:..."
-Date: Thu, 23 Sep 2021 16:27:19 +0000
-Message-ID: <139171.c925969477@nixpkgs.nixlore.dev>
-In-Reply-To: <139171@nixpkgs.nixlore.dev>
-References: <139171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meli: alpha-0.6.2 -> alpha-0.7.1
+Date: Thu, 23 Sep 2021 16:30:19 +0000
+Message-ID: <139191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139171#issuecomment-925969477
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139191
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the point of removing these exactly? The reason why I've started putting some in my recent updates is because I've used `lib.fakeSha256` to get the correct sha to use. The output printed by Nix contains the `sha256:` prefix. So IMHO, you are bound to having some prefixes like that reappear. (In general, I'm not in favor of treewide PRs that implement a formatting change without a linter to ensure it stays like this.)
+###### Motivation for this change
+Upgrade to [alpha-0.7.1](https://github.com/meli/meli/releases/tag/alpha-0.7.1) thus fixing build error seen in #139171.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139191
+base-commit: c93472b02ca7750ad146f355142d5536fdbb8626
