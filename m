@@ -1,36 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.scrapy-deltafetch: 1.2.1 -> 2.0.1
-Date: Thu, 23 Sep 2021 23:13:57 +0000
-Message-ID: <139248.patch.a3937bf3b8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <139248@nixpkgs.nixlore.dev>
-References: <139248@nixpkgs.nixlore.dev>
+Subject: supertag fails to compile
+Date: Thu, 23 Sep 2021 23:16:01 +0000
+Message-ID: <139249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139248/commits/a3937bf3b8cb8ba09333646c947529084f9b58c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139249
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrapy-deltafetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/scrapy-deltafetch/default.nix b/pkgs/development/python-modules/scrapy-deltafetch/default.nix
-index 006c8ed03023..95091a0be765 100644
---- a/pkgs/development/python-modules/scrapy-deltafetch/default.nix
-+++ b/pkgs/development/python-modules/scrapy-deltafetch/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "scrapy-deltafetch";
--  version = "1.2.1";
-+  version = "2.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1m511psddvlapg492ny36l8rzy7z4i39yx6a1agxzfz6s9b83fq8";
-+    sha256 = "13f7968bd0ffae133e2a1dede215e683b8c95285f046260603a5c3e25f2d57b0";
-   };
- 
-   propagatedBuildInputs = [ bsddb3 scrapy ];
+```
+error: builder for '/nix/store/wxwd5b1zyylvzbjmrs35gy40g3fhb085-supertag-0.1.4.drv' failed with exit code 101;
+       last 10 log lines:
+       >
+       > error: aborting due to 27 previous errors
+       >
+       > Some errors have detailed explanations: E0277, E0308.
+       > For more information about an error, try `rustc --explain E0277`.
+       > error: could not compile `lexical-core`
+       >
+       > To learn more, run the command again with --verbose.
+       > warning: build failed, waiting for other jobs to finish...
+       > error: build failed
+       For full logs, run 'nix log /nix/store/wxwd5b1zyylvzbjmrs35gy40g3fhb085-supertag-0.1.4.drv'.
+```
+
+### Notify maintainers
+
+@oxzi 
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.5, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
+ - channels(root): `"home-manager, nixos-21.11pre294801.432fc2d9a67"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139249
