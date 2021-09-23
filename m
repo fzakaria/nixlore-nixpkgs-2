@@ -1,24 +1,134 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Pantheon updates 2021-09-22
+Subject: [PATCH 1/2] haskell.compiler.ghc*: use pname instead of name
 Date: Thu, 23 Sep 2021 13:38:35 +0000
-Message-ID: <139057.rc714806893@nixpkgs.nixlore.dev>
-In-Reply-To: <139057.rc714798542@nixpkgs.nixlore.dev>
-References: <139057@nixpkgs.nixlore.dev> <139057.rc714798542@nixpkgs.nixlore.dev>
+Message-ID: <139164.patch.d3d698203642@nixpkgs.nixlore.dev>
+In-Reply-To: <139164@nixpkgs.nixlore.dev>
+References: <139164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057#discussion_r714806893
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139164/commits/d3d6982036420c5866649b7326032ffd585b3a21
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/mouse-touchpad/default.nix
-> @@ -60,12 +60,6 @@ stdenv.mkDerivation rec {
->        src = ./fix-paths.patch;
->        touchegg = touchegg;
->      })
-> -    # Upstream code not respecting our localedir
-> -    # https://github.com/elementary/switchboard-plug-mouse-touchpad/pull/185
-> -    (fetchpatch {
+This also means the -binary suffix is moved *before* the version which
+prevents builtins.parseDrvName from interpreting it as part of the version.
+---
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 3 +--
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 3 +--
+ pkgs/development/compilers/ghc/8.10.7.nix        | 2 +-
+ pkgs/development/compilers/ghc/8.6.5-binary.nix  | 3 +--
+ pkgs/development/compilers/ghc/8.8.4.nix         | 2 +-
+ pkgs/development/compilers/ghc/9.0.1.nix         | 2 +-
+ pkgs/development/compilers/ghc/9.2.1.nix         | 2 +-
+ pkgs/development/compilers/ghc/head.nix          | 2 +-
+ 8 files changed, 8 insertions(+), 11 deletions(-)
 
-https://github.com/NixOS/nixpkgs/pull/139163
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index b571149e5967..aba238c1d069 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -138,8 +138,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   inherit version;
+-
+-  name = "ghc-${version}-binary";
++  pname = "ghc-binary";
+ 
+   src = fetchurl binDistUsed.src;
+ 
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index 34bb25e8983e..7ae101a5f50c 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -152,8 +152,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   inherit version;
+-
+-  name = "ghc-${version}-binary";
++  pname = "ghc-binary";
+ 
+   src = fetchurl binDistUsed.src;
+ 
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 411146569ab0..1f8135a2954b 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -144,7 +144,7 @@ let
+ in
+ stdenv.mkDerivation (rec {
+   version = "8.10.7";
+-  name = "${targetPrefix}ghc-${version}";
++  pname = "${targetPrefix}ghc";
+ 
+   src = fetchurl {
+     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index d30275dee124..b1126fda7d26 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -34,8 +34,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   version = "8.6.5";
+-
+-  name = "ghc-${version}-binary";
++  pname = "ghc-binary";
+ 
+   # https://downloads.haskell.org/~ghc/8.6.5/
+   src = fetchurl ({
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index e2a65a19791b..184102fb7610 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -152,7 +152,7 @@ let
+ in
+ stdenv.mkDerivation (rec {
+   version = "8.8.4";
+-  name = "${targetPrefix}ghc-${version}";
++  pname = "${targetPrefix}ghc";
+ 
+   src = fetchurl {
+     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index af740c01f5bf..b629e386cc0b 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -138,7 +138,7 @@ let
+ in
+ stdenv.mkDerivation (rec {
+   version = "9.0.1";
+-  name = "${targetPrefix}ghc-${version}";
++  pname = "${targetPrefix}ghc";
+ 
+   src = fetchurl {
+     url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
+diff --git a/pkgs/development/compilers/ghc/9.2.1.nix b/pkgs/development/compilers/ghc/9.2.1.nix
+index cffd91d695da..f6c6520dfb4d 100644
+--- a/pkgs/development/compilers/ghc/9.2.1.nix
++++ b/pkgs/development/compilers/ghc/9.2.1.nix
+@@ -137,7 +137,7 @@ let
+ in
+ stdenv.mkDerivation (rec {
+   version = "9.2.0.20210821";
+-  name = "${targetPrefix}ghc-${version}";
++  pname = "${targetPrefix}ghc";
+ 
+   src = fetchurl {
+     url = "https://downloads.haskell.org/ghc/9.2.1-rc1/ghc-${version}-src.tar.xz";
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index cb2cd79a482c..c34b0bbc190b 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -149,7 +149,7 @@ in
+ stdenv.mkDerivation (rec {
+   inherit version;
+   inherit (src) rev;
+-  name = "${targetPrefix}ghc-${version}";
++  pname = "${targetPrefix}ghc";
+ 
+   src = fetchgit {
+     url = "https://gitlab.haskell.org/ghc/ghc.git/";
