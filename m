@@ -1,60 +1,27 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: add build option for JPEG XL image format
-Date: Thu, 23 Sep 2021 13:30:43 +0000
-Message-ID: <139160.patch.7dc974999e95@nixpkgs.nixlore.dev>
-In-Reply-To: <139160@nixpkgs.nixlore.dev>
-References: <139160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] tix: fix build on darwin
+Date: Thu, 23 Sep 2021 13:31:02 +0000
+Message-ID: <139114.rc714799906@nixpkgs.nixlore.dev>
+In-Reply-To: <139114.rc714615243@nixpkgs.nixlore.dev>
+References: <139114@nixpkgs.nixlore.dev> <139114.rc714615243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139160/commits/7dc974999e955bfdfd9a1fcfda96c22258277ac3
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139114#discussion_r714799906
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 5 +++--
- pkgs/top-level/all-packages.nix                | 1 +
- 2 files changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+> @@ -7,6 +14,16 @@ callPackage ./generic.nix (args // {
+> [...]
+> +    # https://core.tcl-lang.org/tk/info/dba9f5ce3b
+> +    (fetchpatch {
+> +      name = "module_scope.patch";
+> +      url = "https://core.tcl-lang.org/tk/vpatch?from=ef6c6960c53ea30c&to=9b8aa74eebed509a";
+> +      extraPrefix = "";
+> +      sha256 = "0crhf4zrzdpc1jdgyv6l6mxqgmny12r3i39y1i0j8q3pbqkd04bv";
+> +    })
+> +  ];
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index c74fa150921e..40c3246a095d 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, libtool
- , bzip2, zlib, libX11, libXext, libXt, fontconfig, freetype, ghostscript, libjpeg, djvulibre
--, lcms2, openexr, libpng, liblqr1, librsvg, libtiff, libxml2, openjpeg, libwebp, libheif
-+, lcms2, openexr, libjxl, libpng, liblqr1, librsvg, libtiff, libxml2, openjpeg, libwebp, libheif
- , ApplicationServices
- , Foundation
- , testVersion, imagemagick
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-     ++ (if arch != null then [ "--with-gcc-arch=${arch}" ] else [ "--without-gcc-arch" ])
-     ++ lib.optional (librsvg != null) "--with-rsvg"
-     ++ lib.optional (liblqr1 != null) "--with-lqr"
-+    ++ lib.optional (libjxl != null) "--with-jxl"
-     ++ lib.optionals (ghostscript != null)
-       [ "--with-gs-font-dir=${ghostscript}/share/ghostscript/fonts"
-         "--with-gslib"
-@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs =
-     [ zlib fontconfig freetype ghostscript
--      liblqr1 libpng libtiff libxml2 libheif djvulibre
-+      libjxl liblqr1 libpng libtiff libxml2 libheif djvulibre
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isMinGW)
-       [ openexr librsvg openjpeg ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd52d542eee0..a91c1ea8ee5c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25263,6 +25263,7 @@ with pkgs;
-     djvulibre = null;
-     lcms2 = null;
-     openexr = null;
-+    libjxl = null;
-     libpng = null;
-     liblqr1 = null;
-     librsvg = null;
+Can you do a PR with that change against staging?
