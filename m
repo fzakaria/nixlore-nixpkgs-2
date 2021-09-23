@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gigalixir: init 1.2.3
-Date: Thu, 23 Sep 2021 21:00:14 +0000
-Message-ID: <139212.rc715151174@nixpkgs.nixlore.dev>
-In-Reply-To: <139212.rc715085605@nixpkgs.nixlore.dev>
-References: <139212@nixpkgs.nixlore.dev> <139212.rc715085605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.priority: remove patch
+Date: Thu, 23 Sep 2021 21:03:37 +0000
+Message-ID: <139217.r762501197@nixpkgs.nixlore.dev>
+In-Reply-To: <139217@nixpkgs.nixlore.dev>
+References: <139217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212#discussion_r715151174
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139217#pullrequestreview-762501197
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gigalixir/default.nix b/pkgs/development/python-modules/gigalixir/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    qrcode
-> +    pyopenssl
-> +  ];
-> +
-> +  checkInputs = [
-> +    httpretty
-> +    sure
-> +    pytest-runner
+Approved.
 
-Done
+Is there a reason the patch is no longer needed?
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
