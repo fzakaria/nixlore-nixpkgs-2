@@ -1,15 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: patch CVE-2021-38171 and CVE-2021-38291
-Date: Thu, 23 Sep 2021 13:27:29 +0000
-Message-ID: <138952.merged.1632403649@nixpkgs.nixlore.dev>
-In-Reply-To: <138952@nixpkgs.nixlore.dev>
-References: <138952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.libarcus: fix build against protobuf 3.18+
+Date: Thu, 23 Sep 2021 13:28:56 +0000
+Message-ID: <138565.c925817463@nixpkgs.nixlore.dev>
+In-Reply-To: <138565@nixpkgs.nixlore.dev>
+References: <138565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138565#issuecomment-925817463
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e727c3d7cda622071dfac77b97639d1d5b1c2747.
+I'm going to merge this as is; the patch looks good, so if cura builds then let's roll with it.
