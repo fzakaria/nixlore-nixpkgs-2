@@ -1,27 +1,19 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] runescape: init at 2.2.9
-Date: Thu, 23 Sep 2021 20:00:56 +0000
-Message-ID: <139193.rc715112090@nixpkgs.nixlore.dev>
-In-Reply-To: <139193.rc715089293@nixpkgs.nixlore.dev>
-References: <139193@nixpkgs.nixlore.dev> <139193.rc715089293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xandikos: disable failing tests
+Date: Thu, 23 Sep 2021 20:03:28 +0000
+Message-ID: <139173.c926114379@nixpkgs.nixlore.dev>
+In-Reply-To: <139173@nixpkgs.nixlore.dev>
+References: <139173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193#discussion_r715112090
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139173#issuecomment-926114379
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/runescape3/default.nix b/pkgs/games/runescape3/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://content.runescape.com/downloads/ubuntu/pool/non-free/r/${pname}/${pname}_${version}_amd64.deb";
-> +    sha256 = "0r5v1pwh0aas31b1d3pkrc8lqmqz9b4fml2b4kxmg5xzp677h271";
-> +  };
-> +
-> +  runescape = stdenv.mkDerivation {
-> +    name = pname;
-> +    system = "x86_64-linux";
+Result of `nixpkgs-review pr 139173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Are you referencing line 19 or something else @SuperSandro2000 ? Did I specify system incorrectly?
+  1 package built:
+
+- xandikos
