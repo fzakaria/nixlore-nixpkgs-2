@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
-Date: Thu, 23 Sep 2021 17:33:35 +0000
-Message-ID: <139201.c926016839@nixpkgs.nixlore.dev>
-In-Reply-To: <139201@nixpkgs.nixlore.dev>
-References: <139201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] imagemagick: 7.1.0-6 -> 7.1.0-8
+Date: Thu, 23 Sep 2021 17:37:29 +0000
+Message-ID: <139198.merged.1632418649@nixpkgs.nixlore.dev>
+In-Reply-To: <139198@nixpkgs.nixlore.dev>
+References: <139198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#issuecomment-926016839
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139198
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139201` at faf1653e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- discourse
-- discourseAllPlugins
-
---------
-
-Result of `nixpkgs-review pr 139201` at faf1653e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- discourse
-- discourseAllPlugins
+Merged into release-21.05 as 056a3c1fae30d06d14b171b9023743c21a23ec1a.
