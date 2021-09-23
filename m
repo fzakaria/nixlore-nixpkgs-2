@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/trafficserver: avoid builtins.readFile
-Date: Thu, 23 Sep 2021 07:01:14 +0000
-Message-ID: <138964.c925551884@nixpkgs.nixlore.dev>
-In-Reply-To: <138964@nixpkgs.nixlore.dev>
-References: <138964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.Theano: don't reference nvidia_x11
+Date: Thu, 23 Sep 2021 07:06:51 +0000
+Message-ID: <138875.merged.1632380811@nixpkgs.nixlore.dev>
+In-Reply-To: <138875@nixpkgs.nixlore.dev>
+References: <138875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138964#issuecomment-925551884
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138875
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test trafficserver
+Merged into master as 0d481f7286a70a27fda957e74bc9abe438df7ed1.
