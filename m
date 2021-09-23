@@ -1,50 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heisenbridge: 1.1.2 -> 1.2.0
-Date: Thu, 23 Sep 2021 16:22:03 +0000
-Message-ID: <139165.c925965658@nixpkgs.nixlore.dev>
-In-Reply-To: <139165@nixpkgs.nixlore.dev>
-References: <139165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: add build option for JPEG XL image format
+Date: Thu, 23 Sep 2021 16:23:12 +0000
+Message-ID: <139160.c925966499@nixpkgs.nixlore.dev>
+In-Reply-To: <139160@nixpkgs.nixlore.dev>
+References: <139160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139165#issuecomment-925965658
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139160#issuecomment-925966499
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139165` at 2f04ac85 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Mh how would I verify that `imagemagick6` builds with JXL support? I did:
 
-  1 package built successfully:
-
-- heisenbridge
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/servers/heisenbridge/default.nix:22:0:
 ```
-   |
-22 |     description = "A bouncer-style Matrix-IRC bridge.";
-   | ^
+$ nix build --impure --expr 'let pkgs = import ./. { }; in pkgs.imagemagick.override { inherit (pkgs) libjxl; }'
+
+$ ./result/bin/identify -list format | rg JXL
+      JXL* rw-   JPEG XL (ISO/IEC 18181)
+
+$ nix build --impure --expr 'let pkgs = import ./. { }; in pkgs.imagemagick6.override { inherit (pkgs) libjxl; }'
+
+$ ./result/bin/identify -list format | rg JXL
 ```
---------
 
-Result of `nixpkgs-review pr 139165` at 2f04ac85 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- heisenbridge
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/servers/heisenbridge/default.nix:22:0:
-```
-   |
-22 |     description = "A bouncer-style Matrix-IRC bridge.";
-   | ^
-```
+But it couldn't find anything for the latter output.
