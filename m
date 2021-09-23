@@ -1,19 +1,35 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xandikos: disable failing tests
-Date: Thu, 23 Sep 2021 15:22:30 +0000
-Message-ID: <139173.r762173969@nixpkgs.nixlore.dev>
-In-Reply-To: <139173@nixpkgs.nixlore.dev>
-References: <139173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mautrix: 0.10.6 -> 0.10.8
+Date: Thu, 23 Sep 2021 15:23:03 +0000
+Message-ID: <139178.c925917112@nixpkgs.nixlore.dev>
+In-Reply-To: <139178@nixpkgs.nixlore.dev>
+References: <139178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139173#pullrequestreview-762173969
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139178#issuecomment-925917112
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 139178` at 4fce4bfd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks.
+  5 packages built successfully:
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+- mautrix-facebook
+- mautrix-signal
+- mautrix-telegram
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
+
+--------
+
+Result of `nixpkgs-review pr 139178` at 4fce4bfd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- mautrix-facebook
+- mautrix-signal
+- mautrix-telegram
+- python38Packages.mautrix (python38Packages.mautrix-appservice)
+- python39Packages.mautrix (python39Packages.mautrix-appservice)
