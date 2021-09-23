@@ -1,108 +1,86 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.gigalixir: init 1.2.3
-Date: Thu, 23 Sep 2021 19:04:09 +0000
-Message-ID: <139212.patch.7dad6965ddc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rollbar: init 0.16.2
+Date: Thu, 23 Sep 2021 19:04:10 +0000
+Message-ID: <139212.patch.c0b0beb28ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <139212@nixpkgs.nixlore.dev>
 References: <139212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212/commits/7dad6965ddc958a19299d7b615bbb5dace6ac2e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212/commits/c0b0beb28ae718d4468c2f0e3978f637753ad69e
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gigalixir/default.nix      | 55 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
+ .../python-modules/rollbar/default.nix        | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/gigalixir/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rollbar/default.nix
 
-diff --git a/pkgs/development/python-modules/gigalixir/default.nix b/pkgs/development/python-modules/gigalixir/default.nix
+diff --git a/pkgs/development/python-modules/rollbar/default.nix b/pkgs/development/python-modules/rollbar/default.nix
 new file mode 100644
-index 000000000000..089c4240f293
+index 000000000000..60787d5158ad
 --- /dev/null
-+++ b/pkgs/development/python-modules/gigalixir/default.nix
-@@ -0,0 +1,55 @@
-+{ buildPythonApplication
-+, click
++++ b/pkgs/development/python-modules/rollbar/default.nix
+@@ -0,0 +1,47 @@
++{ aiocontextvars
++, blinker
++, buildPythonPackage
 +, fetchPypi
-+, git
-+, httpretty
++, httpx
 +, lib
-+, qrcode
-+, pygments
-+, pyopenssl
++, mock
 +, pytestCheckHook
 +, requests
-+, rollbar
-+, stripe
-+, sure
++, six
++, unittest2
++, webob
 +}:
 +
-+buildPythonApplication rec {
-+  pname = "gigalixir";
-+  version = "1.2.3";
++buildPythonPackage rec {
++  pname = "rollbar";
++  version = "0.16.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1b7a9aed7e61a3828f5a11774803edc39358e2ac463b3b5e52af267f3420dc66";
++    sha256 = "aa3b570062dd8dfb0e11537ba858f9e1633a604680e062a525434b8245540f87";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "'pytest-runner'," ""
-+  '';
-+
 +  propagatedBuildInputs = [
-+    click
 +    requests
-+    stripe
-+    rollbar
-+    pygments
-+    qrcode
-+    pyopenssl
++    six
 +  ];
 +
 +  checkInputs = [
-+    httpretty
-+    sure
++    webob
++    blinker
++    unittest2
++    mock
++    httpx
++    aiocontextvars
 +    pytestCheckHook
-+    git
 +  ];
 +
-+  pythonImportsCheck = [ "gigalixir" ];
++  pythonImportsCheck = [ "rollbar" ];
 +
 +  meta = with lib; {
-+    description = "Gigalixir Command-Line Interface";
-+    homepage = "https://github.com/gigalixir/gigalixir-cli";
++    description = "Error tracking and logging from Python to Rollbar";
++    homepage = "https://github.com/rollbar/pyrollbar";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ superherointj ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2361851b5017..d646c0d71726 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24080,6 +24080,8 @@ with pkgs;
- 
-   fnott = callPackage ../applications/misc/fnott { };
- 
-+  gigalixir = with python3Packages; toPythonApplication gigalixir;
-+
-   go-libp2p-daemon = callPackage ../servers/go-libp2p-daemon { };
- 
-   go-motion = callPackage ../development/tools/go-motion { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f138448c155f..e34e8060aec4 100644
+index e34e8060aec4..db176df215a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2960,6 +2960,8 @@ in {
+@@ -7945,6 +7945,8 @@ in {
  
-   gidgethub = callPackage ../development/python-modules/gidgethub { };
+   rokuecp = callPackage ../development/python-modules/rokuecp { };
  
-+  gigalixir = callPackage ../development/python-modules/gigalixir { };
++  rollbar = callPackage ../development/python-modules/rollbar { };
 +
-   gin-config = callPackage ../development/python-modules/gin-config { };
+   roman = callPackage ../development/python-modules/roman { };
  
-   gios = callPackage ../development/python-modules/gios { };
+   roombapy = callPackage ../development/python-modules/roombapy { };
