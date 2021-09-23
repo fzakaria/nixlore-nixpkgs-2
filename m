@@ -1,42 +1,133 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_001/100]_gi-docgen:_2021.5_=E2=86=92_2021.7?=
-Date: Thu, 23 Sep 2021 11:28:45 +0000
-Message-ID: <139144.patch.1beca619ac35@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_002/100]_gtk4:_4.2.1_=E2=86=92_4.4.0?=
+Date: Thu, 23 Sep 2021 11:28:46 +0000
+Message-ID: <139144.patch.c037929980ec@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/1beca619ac359ab5bc9719388c0d8b2a818fcc4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/c037929980ecbcb46c9fcf19d5e821d1956d0f98
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gi-docgen/-/tags/2021.6
-https://gitlab.gnome.org/GNOME/gi-docgen/-/tags/2021.7
----
- pkgs/development/tools/documentation/gi-docgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/gtk/-/blob/4.4.0/NEWS
 
-diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
-index 2218b441476e..7e8c61e1c8d2 100644
---- a/pkgs/development/tools/documentation/gi-docgen/default.nix
-+++ b/pkgs/development/tools/documentation/gi-docgen/default.nix
-@@ -7,7 +7,7 @@
+https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/3391
+- ffmpeg is experimental (no audio support), let’s just use GStreamer
+- vulkan is experimental and can cause crashes in inspector, let’s disable it by default
+---
+ pkgs/development/libraries/gtk/4.x.nix | 28 ++++++++++++--------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 8791d24ad361..78d9174d0953 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -19,15 +19,11 @@
+ , gdk-pixbuf
+ , gobject-introspection
+ , fribidi
++, harfbuzz
+ , xorg
+ , epoxy
+-, json-glib
+ , libxkbcommon
+ , libxml2
+-, librest
+-, libsoup
+-, ffmpeg
+-, gmp
+ , gnome
+ , gsettings-desktop-schemas
+ , gst_all_1
+@@ -37,6 +33,8 @@
+ , x11Support ? stdenv.isLinux
+ , waylandSupport ? stdenv.isLinux
+ , libGL
++# experimental and can cause crashes in inspector
++, vulkanSupport ? false
+ , vulkan-loader
+ , vulkan-headers
+ , wayland
+@@ -61,7 +59,7 @@ in
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gi-docgen";
--  version = "2021.5";
-+  version = "2021.7";
+ stdenv.mkDerivation rec {
+   pname = "gtk4";
+-  version = "4.2.1";
++  version = "4.4.0";
  
-   format = "other";
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -73,7 +71,7 @@ stdenv.mkDerivation rec {
  
-@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "1fz6r6mkp4fw1mn6gn9745wcdcqg7696bbwvdcnmhinlhrcnaiz6";
-+    sha256 = "i2s4JXg+D9sYq1QwVcDRLIr9qnRmzHC+cBInHv4SXHI=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    sha256 = "AjFpd13kPwof3gZvvBnXhUXqanViwZFavem4rkpzCeY=";
++    sha256 = "4KFQj0QWhsOiDf7EivUzsZpLLgF8GOruMdzNt9KSUFs=";
    };
  
    nativeBuildInputs = [
+@@ -86,27 +84,25 @@ stdenv.mkDerivation rec {
+     python3
+     sassc
+     gi-docgen
++    libxml2 # for xmllint
+   ] ++ setupHooks;
+ 
+   buildInputs = [
+     libxkbcommon
+     epoxy
+-    json-glib
+     isocodes
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
++  ] ++ lib.optionals vulkanSupport [
+     vulkan-headers
+   ] ++ [
+-    librest
+-    libsoup
+-    ffmpeg
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-bad
+     fribidi
++    harfbuzz
+   ] ++ (with xorg; [
+     libICE
+     libSM
+-    libXcomposite
+     libXcursor
++    libXdamage
+     libXi
+     libXrandr
+     libXrender
+@@ -134,7 +130,7 @@ stdenv.mkDerivation rec {
+     glib
+     graphene
+     pango
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
++  ] ++ lib.optionals vulkanSupport [
+     vulkan-loader
+   ] ++ [
+     # Required for GSettings schemas at runtime.
+@@ -148,10 +144,11 @@ stdenv.mkDerivation rec {
+     "-Dbuild-tests=false"
+     "-Dtracker=${if trackerSupport then "enabled" else "disabled"}"
+     "-Dbroadway-backend=${lib.boolToString broadwaySupport}"
++  ] ++ lib.optionals vulkanSupport [
++    "-Dvulkan=enabled"
+   ] ++ lib.optionals (!cupsSupport) [
+     "-Dprint-cups=disabled"
+   ] ++ lib.optionals stdenv.isDarwin [
+-    "-Dvulkan=disabled"
+     "-Dmedia-gstreamer=disabled" # requires gstreamer-gl
+   ] ++ lib.optionals (!x11Support) [
+     "-Dx11-backend=false"
+@@ -168,6 +165,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     files=(
+       build-aux/meson/post-install.py
++      build-aux/meson/gen-demo-header.py
+       demos/gtk-demo/geninclude.py
+       gdk/broadway/gen-c-array.py
+       gdk/gen-gdk-gresources-xml.py
