@@ -1,30 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bluescreen303" <bluescreen303@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.commoncode: 21.8.27 -> 21.8.31
-Date: Thu, 23 Sep 2021 06:23:53 +0000
-Message-ID: <139101.r761625527@nixpkgs.nixlore.dev>
-In-Reply-To: <139101@nixpkgs.nixlore.dev>
-References: <139101@nixpkgs.nixlore.dev>
+Subject: azure-functions-core-tools unable to interface with azure
+Date: Thu, 23 Sep 2021 06:31:04 +0000
+Message-ID: <139102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139101#pullrequestreview-761625527
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139102
+X-GitHub-Login: bluescreen303
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-LGTM
+Azure Functions Core Tools in nixpkgs is great for developing Functions locally, however all functionality to get/publish settings from a Function running on Azure or to publish an app itself doesn't seem to work.
 
-failures are broken on target branch
+### Steps To Reproduce
+Steps to reproduce the behavior:
 ```
-https://github.com/NixOS/nixpkgs/pull/139101
+$ az functionapp show --resource-group foobar --name foobar
+```
+_output that shows that azure cli is logged in and able to see the functionapp resource_
+```
+$ func azure functionapp fetch-app-settings foobar
+```
+_No such ffile or directory_
 
-2 packages failed to build:
-python38Packages.scancode-toolkit python39Packages.scancode-toolkit
+### Expected behavior
 
-18 packages built:
-python38Packages.commoncode python38Packages.debian-inspector python38Packages.extractcode python38Packages.extractcode-7z python38Packages.extractcode-libarchive python38Packages.plugincode python38Packages.tern python38Packages.typecode python38Packages.typecode-libmagic python39Packages.commoncode python39Packages.debian-inspector python39Packages.extractcode python39Packages.extractcode-7z python39Packages.extractcode-libarchive python39Packages.plugincode python39Packages.tern python39Packages.typecode python39Packages.typecode-libmagic
+this should have responded with the app settings for the _foobar_ function
+
+### Notify maintainers
+
+@jshcmpbll 
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.1, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - nixpkgs: `/home/mathijs/Projects/nixpkgs`
+
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- azure-functions-core-tools
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139102
