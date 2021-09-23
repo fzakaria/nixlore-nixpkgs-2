@@ -1,40 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.mne-python: 0.23.3 -> 0.23.4
-Date: Thu, 23 Sep 2021 18:06:26 +0000
-Message-ID: <139206.patch.9f07894ef017@nixpkgs.nixlore.dev>
-In-Reply-To: <139206@nixpkgs.nixlore.dev>
-References: <139206@nixpkgs.nixlore.dev>
+Subject: Re: setting `dev.i915.perf_stream_paranoid` via `boot.kernel.sysctl` doesn't persist reboots
+Date: Thu, 23 Sep 2021 18:08:58 +0000
+Message-ID: <139182.c926040775@nixpkgs.nixlore.dev>
+In-Reply-To: <139182@nixpkgs.nixlore.dev>
+References: <139182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139206/commits/9f07894ef01700ca8f36f76b0a27fc686e45326a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139182#issuecomment-926040775
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mne-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mne-python/default.nix b/pkgs/development/python-modules/mne-python/default.nix
-index 912c2c52ea8e..8e17eacbf7b5 100644
---- a/pkgs/development/python-modules/mne-python/default.nix
-+++ b/pkgs/development/python-modules/mne-python/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "mne-python";
--  version = "0.23.3";
-+  version = "0.23.4";
- 
-   disabled = isPy27;
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "mne-tools";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1pil4vy4grg49i5xcrqmi43vf40lk5p4sbj5bl0fjixkklavwmhj";
-+    sha256 = "1kik52ssa6difkqz8xnvrcbpp4p7792hj1rcgyypb4q7sc048aqy";
-   };
- 
-   propagatedBuildInputs = [ numpy scipy ];
+if this is an upstream issue and can't be fixed on our side then at least this should work
+```nix
+networking.localCommands = ''
+  ${pkgs.procps}/bin/sysctl -w dev.i915.perf_stream_paranoid=0
+'';
+```
