@@ -1,19 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Roc Toolkit
-Date: Thu, 23 Sep 2021 10:55:18 +0000
-Message-ID: <129567.c925704968@nixpkgs.nixlore.dev>
-In-Reply-To: <129567@nixpkgs.nixlore.dev>
-References: <129567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Firejail module: exposed wrappedBins
+Date: Thu, 23 Sep 2021 14:37:16 +0000
+Message-ID: <129700.c925876790@nixpkgs.nixlore.dev>
+In-Reply-To: <129700@nixpkgs.nixlore.dev>
+References: <129700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129567#issuecomment-925704968
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129700#issuecomment-925876790
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iclanzan AFAIK pipewire still relies on all the dependency modules being listed first in the config file so the roc module should be listed near the end, definitely after `libpipewire-module-protocol-native`.
+Yeah, the motivation was to be able to use the wrapped binary elsewhere (mainly in `makeDesktopItem` or to edit an existing deskop item). 
 
-Also if you only add the roc module to your nixos config it won't work as that replaces the entire array from the config file. You'll have to check the modules that are loaded in the default config from the pipewire module or from upstream git and replicate them in the same order in your nixos configuration if that is the case.
+However, I think a better solution would be to expose this as function in all-packages (ie a function which wraps a program with firejail). Though something feels a bit wrong with this approach as it would require that [the firejail wrapper](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/firejail.nix#L84) be enabled in order for this function to work properly.
 
-I think there was some talk about letting modules request their dependencies to be loaded on demand but I don't know how far that plan went.
+Side note: Is there any reason in particular why the firejail package is both added to systemPackages and the security wrapper?
