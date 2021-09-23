@@ -1,36 +1,38 @@
-From: "dfordivam" <dfordivam@users.noreply.github.com>
+From: "Divam" <dfordivam@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [backport release-21.05] ghcjs 8.10.7: init
-Date: Thu, 23 Sep 2021 01:18:22 +0000
-Message-ID: <139055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] haskellPackages.ghcjs-base: 0.2.0.0 -> 0.2.0.3
+Date: Thu, 23 Sep 2021 01:18:23 +0000
+Message-ID: <139055.patch.68580f080641@nixpkgs.nixlore.dev>
+In-Reply-To: <139055@nixpkgs.nixlore.dev>
+References: <139055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139055/commits/68580f08064122feb0fa71d18398bc964237daab
 X-GitHub-Login: dfordivam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backporting the changes added in https://github.com/NixOS/nixpkgs/pull/137066
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit c8b255cf25574808d81cc2a3b6195cc9592956eb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139055
-base-commit: 2350b8c3282c6258164693f9585c7d1685bb698a
+ pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix b/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix
+index 4fff32759d38..ca0086a918ab 100644
+--- a/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix
++++ b/pkgs/development/compilers/ghcjs-ng/ghcjs-base.nix
+@@ -8,11 +8,11 @@
+ }:
+ mkDerivation {
+   pname = "ghcjs-base";
+-  version = "0.2.0.0";
++  version = "0.2.0.3";
+   src = fetchgit {
+     url = "git://github.com/ghcjs/ghcjs-base";
+-    sha256 = "0qr05m0djll3x38dhl85pl798arsndmwfhil8yklhb70lxrbvfrs";
+-    rev = "01014ade3f8f5ae677df192d7c2a208bd795b96c";
++    sha256 = "15fdkjv0l7hpbbsn5238xxgzfdg61g666nzbv2sgxkwryn5rycv0";
++    rev = "85e31beab9beffc3ea91b954b61a5d04e708b8f2";
+   };
+   libraryHaskellDepends = [
+     aeson attoparsec base binary bytestring containers deepseq dlist
