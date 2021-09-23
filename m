@@ -1,39 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] KDE-frameworks: 5.85 -> 5.86
-Date: Thu, 23 Sep 2021 14:58:01 +0000
-Message-ID: <137669.c925894906@nixpkgs.nixlore.dev>
-In-Reply-To: <137669@nixpkgs.nixlore.dev>
-References: <137669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-6 -> 7.1.0-8
+Date: Thu, 23 Sep 2021 16:07:34 +0000
+Message-ID: <138031.c925953734@nixpkgs.nixlore.dev>
+In-Reply-To: <138031@nixpkgs.nixlore.dev>
+References: <138031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137669#issuecomment-925894906
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138031#issuecomment-925953734
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…and another one to satisfy a runtime requirement of `kcontacts`:
-```diff
-diff --git a/pkgs/development/libraries/kde-frameworks/kcontacts.nix b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-index 74b6652aee2..56887b775f4 100644
---- a/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kcontacts.nix
-@@ -1,6 +1,6 @@
- {
-   mkDerivation, lib,
--  extra-cmake-modules,
-+  extra-cmake-modules, isocodes,
-   kcoreaddons, kconfig, kcodecs, ki18n, qtbase,
- }:
- 
-@@ -9,6 +9,9 @@ mkDerivation {
-   meta = {
-     license = [ lib.licenses.lgpl21 ];
-   };
-+  propagatedBuildInputs = [
-+    isocodes
-+  ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ kcoreaddons kconfig kcodecs ki18n qtbase ];
-   outputs = [ "out" "dev" ];
-```
+@ofborg build imagemagick_light imagemagick imagemagickBig python38.pkgs.Wand python39.pkgs.Wand
