@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16-shell-preview: 0.3.0 -> 1.0.0
-Date: Thu, 23 Sep 2021 00:43:45 +0000
-Message-ID: <136649.merged.1632357825@nixpkgs.nixlore.dev>
-In-Reply-To: <136649@nixpkgs.nixlore.dev>
-References: <136649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: change timer wantedBy to timers.target & add snapshotOnBoot
+Date: Thu, 23 Sep 2021 02:49:07 +0000
+Message-ID: <136925.rc714437255@nixpkgs.nixlore.dev>
+In-Reply-To: <136925.rc713759425@nixpkgs.nixlore.dev>
+References: <136925@nixpkgs.nixlore.dev> <136925.rc713759425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136649
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136925#discussion_r714437255
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25d61847411eb8107813e592f84a620b2c95e1b7.
+> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+> @@ -9,6 +9,14 @@ in
+>  {
+>    options.services.snapper = {
+>  
+> +    snapshotOnBoot = mkOption {
+
+changed the option to snapshotRootOnBoot, if someone wants to implement snapshotting all profiles on boot then they may do it in a separate pr
