@@ -1,72 +1,36 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libsoup: 2.72.0 -> 2.74.0
+Subject: [PATCH 0/1] unifi6: 6.2.26 -> 6.4.54
 Date: Thu, 23 Sep 2021 11:28:53 +0000
-Message-ID: <139144.patch.9c578fc1263c@nixpkgs.nixlore.dev>
-In-Reply-To: <139144@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev>
+Message-ID: <139145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/9c578fc1263c9e8ea9b6585d9baa45f15a40bd60
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139145
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/libsoup/-/blob/2.74.0/NEWS
----
- .../development/libraries/libsoup/default.nix | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
-index 0cc4c8b3453a..0bbfa5017d1b 100644
---- a/pkgs/development/libraries/libsoup/default.nix
-+++ b/pkgs/development/libraries/libsoup/default.nix
-@@ -18,26 +18,17 @@
- , libpsl
- , python3
- , brotli
--, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "2.72.0";
-+  version = "2.74.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "11skbyw2pw32178q3h8pi7xqa41b2x4k6q4k9f75zxmh8s23y30p";
-+    sha256 = "sha256-M7HU4NY5RWxnXCJ4d+lKgHjXMSM+LVdonBGrzvfTxI4=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # https://gitlab.gnome.org/GNOME/libsoup/-/issues/222
--      url = "https://gitlab.gnome.org/GNOME/libsoup/commit/b5e4f15a09d197b6a9b4b2d78b33779f27d828af.patch";
--      sha256 = "1hqk8lqzc200hi0nwbwq9qm6f03z296cnd79d4ql30683s80xqws";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs libsoup/
-   '';
-@@ -71,10 +62,18 @@ stdenv.mkDerivation rec {
-     "-Dsysprof=disabled"
-   ];
- 
-+  NIX_CFLAGS_COMPILE = "-lpthread";
-+
-   doCheck = false; # ERROR:../tests/socket-test.c:37:do_unconnected_socket_test: assertion failed (res == SOUP_STATUS_OK): (2 == 200)
- 
-+  postPatch = ''
-+    patchShebangs libsoup/
-+  '';
-+
-   passthru = {
--    propagatedUserEnvPackages = [ glib-networking.out ];
-+    propagatedUserEnvPackages = [
-+      glib-networking.out
-+    ];
-     updateScript = gnome.updateScript {
-       packageName = pname;
-       versionPolicy = "odd-unstable";
+https://community.ui.com/releases/UniFi-Network-Application-6-4-54/c1be3b7f-44c4-4d6f-af1e-707bf017110d
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139145
+base-commit: 29d3066ca12b8ed04073135c7ab78bde303b838b
