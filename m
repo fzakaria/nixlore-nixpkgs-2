@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [backport release-21.05] ghc 8.10.7: init
-Date: Thu, 23 Sep 2021 00:31:42 +0000
-Message-ID: <139037.merged.1632357102@nixpkgs.nixlore.dev>
-In-Reply-To: <139037@nixpkgs.nixlore.dev>
-References: <139037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.60.1 -> 1.60.2
+Date: Thu, 23 Sep 2021 00:33:25 +0000
+Message-ID: <139041.c925427522@nixpkgs.nixlore.dev>
+In-Reply-To: <139041@nixpkgs.nixlore.dev>
+References: <139041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139037
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139041#issuecomment-925427522
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 2350b8c3282c6258164693f9585c7d1685bb698a.
+Result of `nixpkgs-review pr 139041` at a946fb97 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+
+--------
+
+Result of `nixpkgs-review pr 139041` at a946fb97 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- vscode
+- vscode-with-extensions
