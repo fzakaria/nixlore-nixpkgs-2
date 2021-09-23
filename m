@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.priority: fix build, refactor package
-Date: Thu, 23 Sep 2021 21:30:32 +0000
-Message-ID: <138598.merged.1632432632@nixpkgs.nixlore.dev>
-In-Reply-To: <138598@nixpkgs.nixlore.dev>
-References: <138598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.nltk: 3.6.2 -> 3.6.3
+Date: Thu, 23 Sep 2021 21:35:11 +0000
+Message-ID: <139034.r762525382@nixpkgs.nixlore.dev>
+In-Reply-To: <139034@nixpkgs.nixlore.dev>
+References: <139034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138598
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139034#pullrequestreview-762525382
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 972780a09b97b089f51297992bcd9c5a793a513b.
+Approved.
+
+`nixpkgs-review` reveals no new failures on nixos x86_64, already broken on macos.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
