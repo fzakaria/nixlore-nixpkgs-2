@@ -1,10 +1,12 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "Jon Roberts" <jon@emptyflask.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 1password-gui 8.1.1 -> 8.2.0
-Date: Thu, 23 Sep 2021 21:44:32 +0000
-Message-ID: <139235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 1password-gui 8.1.1 -> 8.2.0
+Date: Thu, 23 Sep 2021 21:44:33 +0000
+Message-ID: <139235.patch.994305b3c340@nixpkgs.nixlore.dev>
+In-Reply-To: <139235@nixpkgs.nixlore.dev>
+References: <139235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139235/commits/994305b3c3401c8f5898df2842dabb92d424b46d
 X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +17,25 @@ outdated.
 
 this is the current stable release, and fixes a bug that hangs if a user
 has 2FA enabled.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139235
-base-commit: 972780a09b97b089f51297992bcd9c5a793a513b
+ pkgs/applications/misc/1password-gui/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+index 486fb6b5f9ce..991eee431672 100644
+--- a/pkgs/applications/misc/1password-gui/default.nix
++++ b/pkgs/applications/misc/1password-gui/default.nix
+@@ -33,11 +33,11 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "1password";
+-  version = "8.1.1";
++  version = "8.2.0";
+ 
+   src = fetchurl {
+     url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
+-    sha256 = "0y39sfhj9xrgprh01i9apzfkqzm6pdhjc8x59x5p5djjjvxbcwmy";
++    sha256 = "1hnpvvval8a9ny5x5zffn5lf5qrwc4hcs3jvhqmd7m4adh2i6y2i";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
