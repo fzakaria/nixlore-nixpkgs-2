@@ -1,89 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: fix app_id by moving bin/.plasmashell-wrapped to
-Date: Thu, 23 Sep 2021 20:17:53 +0000
-Message-ID: <139213.c926123644@nixpkgs.nixlore.dev>
-In-Reply-To: <139213@nixpkgs.nixlore.dev>
-References: <139213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
+Date: Thu, 23 Sep 2021 20:18:08 +0000
+Message-ID: <139225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139213#issuecomment-926123644
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139225
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to test: 
-put this in `flake.nix` and run `nix run --no-write-lock-file` 
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:Artturin/nixpkgs/plasmashellid";
-    nixpkgs1.url = "github:Artturin/nixpkgs/plasmawayland";
-  };
+###### Motivation for this change
+Backport of #138981 without the reversion as that was already done on this branch in #138851
 
-  outputs = inputs@{ self, nixpkgs, nixpkgs1 }: {
+###### Things done
 
-    nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ({ pkgs, ... }: {
-          disabledModules = [ "services/x11/desktop-managers/plasma5.nix" ];
-          imports = [
-            "${inputs.nixpkgs1}/nixos/modules/services/x11/desktop-managers/plasma5.nix"
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-            ## For virtualisation settings
-            "${inputs.nixpkgs}/nixos/modules/virtualisation/qemu-vm.nix"
-          ];
-          environment.systemPackages = with pkgs; [
-            libnotify
-          ];
-
-          services.xserver = {
-            enable = true;
-            displayManager.sddm = {
-              enable = true;
-              settings.Wayland.SessionDir = 
-                "${pkgs.plasma5Packages.plasma-workspace}/share/wayland-sessions";
-            };
-            desktopManager.plasma5 = {
-              enable = true;
-              runUsingSystemd = true;
-            };
-          };
-
-          # Documentation for these is in nixos/modules/virtualisation/qemu-vm.nix
-          virtualisation = {
-            memorySize = 1024 * 3;
-            diskSize = 1024 * 4;
-            cores = 4;
-            msize = 104857600;
-          };
-
-          boot.tmpOnTmpfs = true;
-          documentation.enable = false;
-          users.mutableUsers = false;
-          users.defaultUserShell = pkgs.zsh;
-          users.users.root = {
-            password = "root";
-          };
-          users.users.user = {
-            password = "user";
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-          };
-        })
-      ];
-    };
-    # So that we can just run 'nix run' instead of
-    # 'nix build ".#nixosConfigurations.vm.config.system.build.vm" && ./result/bin/run-nixos-vm'
-    defaultPackage.x86_64-linux = self.nixosConfigurations.vm.config.system.build.vm;
-    defaultApp.x86_64-linux = {
-      type = "app";
-      program = "${self.defaultPackage.x86_64-linux}/bin/run-nixos-vm";
-    };
-  };
-}
-```
-
-then in a terminal in the vm run `notify-send test`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139225
+base-commit: 94d0274f26fe8159bff2925e7d24bd6244c575ec
