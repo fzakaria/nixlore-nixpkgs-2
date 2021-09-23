@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigtool: 4a3719b4 -> 2a13539d
-Date: Thu, 23 Sep 2021 09:48:05 +0000
-Message-ID: <138453.c925660983@nixpkgs.nixlore.dev>
-In-Reply-To: <138453@nixpkgs.nixlore.dev>
-References: <138453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: add desktop file for coqide
+Date: Thu, 23 Sep 2021 12:04:51 +0000
+Message-ID: <138072.c925747732@nixpkgs.nixlore.dev>
+In-Reply-To: <138072@nixpkgs.nixlore.dev>
+References: <138072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453#issuecomment-925660983
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138072#issuecomment-925747732
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build darwin.sigtool
+@vbgl could you merge this please?
