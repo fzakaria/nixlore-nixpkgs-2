@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 0.2.1 -> 0.5.2.1-1
-Date: Thu, 23 Sep 2021 10:50:09 +0000
-Message-ID: <117646.c925701872@nixpkgs.nixlore.dev>
-In-Reply-To: <117646@nixpkgs.nixlore.dev>
-References: <117646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild: Added a version check
+Date: Thu, 23 Sep 2021 10:50:10 +0000
+Message-ID: <117707.c925701883@nixpkgs.nixlore.dev>
+In-Reply-To: <117707@nixpkgs.nixlore.dev>
+References: <117707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117646#issuecomment-925701872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117707#issuecomment-925701883
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
