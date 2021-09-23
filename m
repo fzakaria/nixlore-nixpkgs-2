@@ -1,61 +1,37 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] gnome.gnome-todo: 40.0 -> 41.0
-Date: Thu, 23 Sep 2021 11:29:11 +0000
-Message-ID: <139144.patch.aac7e4643e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gnome.gnome-weather: 40.1 -> 41.0
+Date: Thu, 23 Sep 2021 11:29:12 +0000
+Message-ID: <139144.patch.3a22f6f94743@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/aac7e4643e73365303e548544e3b660134e16b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/3a22f6f94743e936b9a06b0a29a67105138a46e6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/gnome-todo/-/blob/41.0/NEWS
+- https://gitlab.gnome.org/GNOME/gnome-weather/-/blob/41.0/NEWS
 ---
- pkgs/desktops/gnome/apps/gnome-todo/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/desktops/gnome/apps/gnome-weather/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-todo/default.nix b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-index ae1334cd562b..cfa77fadb79d 100644
---- a/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-@@ -21,15 +21,16 @@
- , libical
- , librest
- , json-glib
-+, itstool
- }:
+diff --git a/pkgs/desktops/gnome/apps/gnome-weather/default.nix b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
+index 17e98bb2a569..aa192a6a3b65 100644
+--- a/pkgs/desktops/gnome/apps/gnome-weather/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
+@@ -19,11 +19,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-todo";
--  version = "40.0";
+   pname = "gnome-weather";
+-  version = "40.1";
 +  version = "41.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "aAl8lvBnXHFCZn0QQ0ToNHLdf8xTj+wKzb9gJrucobE=";
-+    sha256 = "1r94880d4khbjhhfnhaba3y3d4hv2bri82rzfzxn27s5iybpqras";
+     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "PREUTEeXxG0gaMPd9c4rwDD8oPJyzwPyGMT0baO3PE0=";
++    sha256 = "1vidwq768xnrnr24jcfbpwjczz7vm5zmaiv41nb75q4p8avlwqg5";
    };
  
    nativeBuildInputs = [
-@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
-     gettext
-     python3
-     wrapGAppsHook
-+    itstool
-   ];
- 
-   buildInputs = [
-@@ -62,10 +64,6 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     chmod +x build-aux/meson/meson_post_install.py
-     patchShebangs build-aux/meson/meson_post_install.py
--
--    # https://gitlab.gnome.org/GNOME/gnome-todo/merge_requests/103
--    substituteInPlace src/meson.build \
--      --replace 'Gtk-3.0' 'Gtk-4.0'
-   '';
- 
-   passthru = {
