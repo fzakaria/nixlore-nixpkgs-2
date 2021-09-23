@@ -1,21 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopenuv: 2.2.0 -> 2.2.1
-Date: Thu, 23 Sep 2021 06:35:26 +0000
-Message-ID: <138747.r761632244@nixpkgs.nixlore.dev>
-In-Reply-To: <138747@nixpkgs.nixlore.dev>
-References: <138747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] py-slvs: Init at 1.0.1
+Date: Thu, 23 Sep 2021 06:36:44 +0000
+Message-ID: <138630.c925540876@nixpkgs.nixlore.dev>
+In-Reply-To: <138630@nixpkgs.nixlore.dev>
+References: <138630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138747#pullrequestreview-761632244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138630#issuecomment-925540876
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am not building from source, because I have no idea how to build the native component sweat_smile
 
-LGTM
-
-Result of nixpkgs-review pr 138747 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+you will mostly like need to expose these dependencies https://github.com/realthunder/slvs_py/blob/master/pyobject.toml, and pull from source
