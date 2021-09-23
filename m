@@ -1,85 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-workspace: fix app_id by moving bin/.plasmashell-wrapped to
-Date: Thu, 23 Sep 2021 20:41:25 +0000
-Message-ID: <139213.c926137835@nixpkgs.nixlore.dev>
-In-Reply-To: <139213@nixpkgs.nixlore.dev>
-References: <139213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gigalixir: init 1.2.3
+Date: Thu, 23 Sep 2021 20:42:01 +0000
+Message-ID: <139212.c926138186@nixpkgs.nixlore.dev>
+In-Reply-To: <139212@nixpkgs.nixlore.dev>
+References: <139212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139213#issuecomment-926137835
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212#issuecomment-926138186
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139213` at b6b6dfa2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  34 packages skipped due to time constraints:
-
-- kdev-php
-- kdev-python
-- kdevelop
-- kdevelop-unwrapped
-- libsForQt512.kde-cli-tools
-- libsForQt512.kdeplasma-addons
-- libsForQt512.khotkeys
-- libsForQt512.kinfocenter
-- libsForQt512.kmenuedit
-- libsForQt512.krohnkite
-- ...
-
-  16 packages built successfully:
-
-- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
-- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
-- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
-- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
-- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
-- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
-- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
-- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
-- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
-- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
-- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
-- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
-- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
-- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
-- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
-- wacomtablet
-
---------
-
-Result of `nixpkgs-review pr 139213` at b6b6dfa2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  33 packages skipped due to time constraints:
-
-- kdev-php
-- kdev-python
-- kdevelop-unwrapped
-- libsForQt512.kde-cli-tools
-- libsForQt512.kdeplasma-addons
-- libsForQt512.khotkeys
-- libsForQt512.kinfocenter
-- libsForQt512.kmenuedit
-- libsForQt512.krohnkite
-- libsForQt512.kwin-dynamic-workspaces
-- ...
-
-  16 packages built successfully:
-
-- libsForQt5.kde-cli-tools (libsForQt515.kde-cli-tools ,plasma5Packages.kde-cli-tools)
-- libsForQt5.kdeplasma-addons (libsForQt515.kdeplasma-addons ,plasma5Packages.kdeplasma-addons)
-- libsForQt5.khotkeys (libsForQt515.khotkeys ,plasma5Packages.khotkeys)
-- libsForQt5.kinfocenter (libsForQt515.kinfocenter ,plasma5Packages.kinfocenter)
-- libsForQt5.kmenuedit (libsForQt515.kmenuedit ,plasma5Packages.kmenuedit)
-- libsForQt5.krohnkite (libsForQt515.krohnkite ,plasma5Packages.krohnkite)
-- libsForQt5.kwin-dynamic-workspaces (libsForQt515.kwin-dynamic-workspaces ,plasma5Packages.kwin-dynamic-workspaces)
-- libsForQt5.kwin-tiling (libsForQt515.kwin-tiling ,plasma5Packages.kwin-tiling)
-- libsForQt5.parachute (libsForQt515.parachute ,plasma5Packages.parachute)
-- libsForQt5.plasma-browser-integration (libsForQt515.plasma-browser-integration ,plasma5Packages.plasma-browser-integration)
-- libsForQt5.plasma-desktop (libsForQt515.plasma-desktop ,plasma5Packages.plasma-desktop)
-- libsForQt5.plasma-disks (libsForQt515.plasma-disks ,plasma5Packages.plasma-disks)
-- libsForQt5.plasma-workspace (libsForQt515.plasma-workspace ,plasma5Packages.plasma-workspace)
-- libsForQt5.powerdevil (libsForQt515.powerdevil ,plasma5Packages.powerdevil)
-- libsForQt5.systemsettings (libsForQt515.systemsettings ,plasma5Packages.systemsettings)
-- wacomtablet
+On macos 10.15:
+```
+builder for '/nix/store/xafbna5861brq4l8qp6hixjd1ms9py1z-gigalixir-1.2.3.drv' failed with exit code 1; last 10 log lines:
+      resp = self.send(prep, **send_kwargs)
+    File "/nix/store/cvv6agb0fs9cp9bpqcivm3zkp50a4baq-python3.8-requests-2.26.0/lib/python3.8/site-packages/requests/sessions.py", line 655, in send
+      r = adapter.send(request, **kwargs)
+    File "/nix/store/cvv6agb0fs9cp9bpqcivm3zkp50a4baq-python3.8-requests-2.26.0/lib/python3.8/site-packages/requests/adapters.py", line 516, in send
+      raise ConnectionError(e, request=request)
+  requests.exceptions.ConnectionError: HTTPSConnectionPool(host='api.rollbar.com', port=443): Max retries exceeded with url: /api/1/item/ (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x10515caf0>: Failed to establish a new connection: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1131)'))
+  ERROR    gigalixir-cli:__init__.py:88 ('Connection aborted.', OSError(57, 'Socket is not connected'))
+  =========================== short test summary info ============================
+  FAILED test/test_gigalixir.py::test_rollback_without_version - assert '' == '...
+  ========================= 1 failed, 53 passed in 1.56s =========================
+```
+Not sure why this doesn't fail on linux (doesn't run?).
