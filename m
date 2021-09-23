@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Wed, 22 Sep 2021 20:59:58 +0000
-Message-ID: <135601.c925325763@nixpkgs.nixlore.dev>
-In-Reply-To: <135601@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
+Date: Thu, 23 Sep 2021 16:21:15 +0000
+Message-ID: <135877.c925965003@nixpkgs.nixlore.dev>
+In-Reply-To: <135877@nixpkgs.nixlore.dev>
+References: <135877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#issuecomment-925325763
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-925965003
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good. You forgot to actually set yourself as the maintainer, though.
+@erdnaxe -- #138453 is merged now so, assuming it sticks, I think we are now ready to try out the rest of the plan that you outlined!
