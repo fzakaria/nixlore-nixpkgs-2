@@ -1,161 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alternateved" <alternateved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.carbon-now-cli: init at 1.4.0
-Date: Thu, 23 Sep 2021 12:45:48 +0000
-Message-ID: <139151.c925778513@nixpkgs.nixlore.dev>
-In-Reply-To: <139151@nixpkgs.nixlore.dev>
-References: <139151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_discord:_0.0.15_=E2=86=92_0.0.16?=
+Date: Thu, 23 Sep 2021 12:49:13 +0000
+Message-ID: <139157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139151#issuecomment-925778513
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139157
+X-GitHub-Login: alternateved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139151` at e0609ea9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+Update Discord desktop application.
 
-- netlify-cli <https://gist.github.com/fdb3979af9cb29b61804af9fa0400e99>
+###### Things done
 
-  1 package skipped due to time constraints:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- lumo
-
-  8 packages built successfully:
-
-- deltachat-desktop
-- fast-cli
-- joplin
-- postcss-cli
-- shepherd
-- vimPlugins.coc-prettier
-- vimPlugins.coc-stylelint
-- vscode-extensions.vadimcn.vscode-lldb
-
-  5 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `lib`.
-Near pkgs/development/node-packages/node-packages.nix:3:54:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                                      ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:34:14:
-```
-   |
-34 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/node-packages/node-packages.nix:3:46:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                              ^
-```
-- warning: unused-argument
-
-Unused argument: `nix-gitignore`.
-Near pkgs/development/node-packages/node-packages.nix:3:31:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                               ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:34:14:
-```
-   |
-34 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 139151` at e0609ea9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- fast-cli <https://gist.github.com/fab91a668b1eda6b4224e6c53298f14d>
-- joplin <https://gist.github.com/46624524b0b99ed6203e3ab38bab54ef>
-- netlify-cli <https://gist.github.com/b76aae1fd20215b0a82af904ff3bddc5>
-
-  1 package skipped due to time constraints:
-
-- lumo
-
-  6 packages built successfully:
-
-- deltachat-desktop
-- postcss-cli
-- shepherd
-- vimPlugins.coc-prettier
-- vimPlugins.coc-stylelint
-- vscode-extensions.vadimcn.vscode-lldb
-
-  5 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `nix-gitignore`.
-Near pkgs/development/node-packages/node-packages.nix:3:31:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                               ^
-```
-- warning: unused-argument
-
-Unused argument: `lib`.
-Near pkgs/development/node-packages/node-packages.nix:3:54:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/node-packages/node-packages.nix:3:46:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:34:14:
-```
-   |
-34 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:34:14:
-```
-   |
-34 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139157
+base-commit: b2391a51d25aa45679192abaf6b77b87fecfac93
