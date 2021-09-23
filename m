@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mstone" <mstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.1.1.11_=E2=86=92_20?= =?utf-8?q?21.1.1.12?=
-Date: Thu, 23 Sep 2021 15:31:21 +0000
-Message-ID: <138333.merged.1632411081@nixpkgs.nixlore.dev>
-In-Reply-To: <138333@nixpkgs.nixlore.dev>
-References: <138333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sigtool: 4a3719b4 -> 2a13539d
+Date: Thu, 23 Sep 2021 15:31:52 +0000
+Message-ID: <138453.c925924237@nixpkgs.nixlore.dev>
+In-Reply-To: <138453@nixpkgs.nixlore.dev>
+References: <138453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138453#issuecomment-925924237
+X-GitHub-Login: mstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5ff5a4f672392f119cd956372c828bc59bdf0f2.
+Thanks, @SuperSandro2000, @alyssais, @thefloweringash, @erdnaxe for all your help getting this done!
