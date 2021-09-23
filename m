@@ -1,24 +1,20 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia: driver/library version mismatch
-Date: Thu, 23 Sep 2021 09:33:58 +0000
-Message-ID: <138943.c925650227@nixpkgs.nixlore.dev>
-In-Reply-To: <138943@nixpkgs.nixlore.dev>
-References: <138943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] roc-toolkit: init at master
+Date: Thu, 23 Sep 2021 09:53:02 +0000
+Message-ID: <139054.c925664139@nixpkgs.nixlore.dev>
+In-Reply-To: <139054@nixpkgs.nixlore.dev>
+References: <139054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138943#issuecomment-925650227
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#issuecomment-925664139
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In my experience this means "time to reboot". This happens when your running kernel is using a different nvidia driver than the driver you have most recently done a nixos-rebuild with.
+I've found a working derivation with the dependencies (including openfec) and pulseaudio modules:
+https://github.com/vkleen/machines/blob/c3ca8298c6807b81565c4ca12f5f631616272edb/pkgs/applications/audio/misc/roc-toolkit/default.nix
 
-No, it's not. 
+Perhaps you can use something from that and credit the author or maybe the author is willing to contribute themselves ;)
 
-```
->:/ uptime 
- 12:32:57  up   0:00,  1 user,  load average: 0,82, 0,19, 0,06
->:/ nvidia-smi 
-Failed to initialize NVML: Driver/library version mismatch
-```
+/cc @vkleen
