@@ -1,55 +1,69 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_gnome.mutter:_40.4_=E2=86=92_41.0?=
-Date: Thu, 23 Sep 2021 11:29:49 +0000
-Message-ID: <139144.patch.a467a2e3eb1d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_066/100]_umockdev:_0.15.4_=E2=86=92_0.16.3?=
+Date: Thu, 23 Sep 2021 11:29:50 +0000
+Message-ID: <139144.patch.a25fb7a91166@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/a467a2e3eb1d56538171ebdd1e55eebe6d712c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/a25fb7a91166cbe8423343dd11da522881011604
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/blob/41.0/NEWS
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/umockdev/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 3336cfab730e..78b90a379c38 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -14,6 +14,7 @@
- , zenity
- , libcanberra
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index 2dac161bb4a4..d432fd158892 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -2,11 +2,11 @@
+ , lib
+ , docbook-xsl-nons
+ , fetchurl
+-, fetchpatch
+ , glib
+ , gobject-introspection
+ , gtk-doc
+ , libgudev
++, libpcap
+ , meson
  , ninja
-+, xvfb-run
- , xkeyboard_config
- , libxkbfile
- , libXdamage
-@@ -45,13 +46,13 @@
+ , pkg-config
+@@ -19,23 +19,15 @@
  
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "40.4";
-+  version = "41.0";
+ stdenv.mkDerivation rec {
+   pname = "umockdev";
+-  version = "0.15.4";
++  version = "0.16.3";
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "bin" "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-pxwVnNKshKZ32l+nrMSUg7Jifa13L4gPiJ645FMKHiM=";
-+    sha256 = "sha256-+oChp0QETYjr/Wd/8DID1ncF7SzWJOoGy7i1iUjN+J4=";
+     url = "https://github.com/martinpitt/umockdev/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "09k8jwvsphd97hcagf0zaf0hwzlzq2r8jfgbmvj55k7ylrg8hjxg";
++    sha256 = "TjHxqtz8mPhzpsMb5lXWdj8hx/whsadTfor4S2x4U2M=";
    };
  
-   patches = [
-@@ -90,6 +91,7 @@ let self = stdenv.mkDerivation rec {
-     mesa # needed for gbm
-     meson
-     ninja
-+    xvfb-run
-     pkg-config
-     python3
-     wrapGAppsHook
+-  patches = [
+-    # Fix build with Vala 0.52
+-    (fetchpatch {
+-      url = "https://github.com/martinpitt/umockdev/commit/a236f0b55fbb6ff50a6429da9d404703d6637d94.patch";
+-      sha256 = "sZs9Ove1r7te/a9vmWUmFetLVhyzhHmx7ijhkK/2S5o=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     docbook-xsl-nons
+     gobject-introspection
+@@ -50,6 +42,7 @@ stdenv.mkDerivation rec {
+     glib
+     systemd
+     libgudev
++    libpcap
+   ];
+ 
+   checkInputs = [
