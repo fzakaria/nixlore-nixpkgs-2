@@ -1,37 +1,90 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bashate: 2.0.0 -> 2.1.0
-Date: Thu, 23 Sep 2021 04:21:39 +0000
-Message-ID: <139083.patch.cbc705bb3d69@nixpkgs.nixlore.dev>
-In-Reply-To: <139083@nixpkgs.nixlore.dev>
-References: <139083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mechanize: 0.4.6 -> 0.4.7
+Date: Thu, 23 Sep 2021 04:23:29 +0000
+Message-ID: <139078.c925498346@nixpkgs.nixlore.dev>
+In-Reply-To: <139078@nixpkgs.nixlore.dev>
+References: <139078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139083/commits/cbc705bb3d69bd696ef472bebd451f567ebe13a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139078#issuecomment-925498346
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bashate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139078` at 9c41b720 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/bashate/default.nix b/pkgs/development/tools/bashate/default.nix
-index cc5d3aca2c3b..76e523170ca7 100644
---- a/pkgs/development/tools/bashate/default.nix
-+++ b/pkgs/development/tools/bashate/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonApplication rec {
-   pname = "bashate";
--  version = "2.0.0";
-+  version = "2.1.0";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05qsaaqfpvr6h4g19prbkpznwb9a4dwzyzivdzh9x80cgkq0r6gb";
-+    sha256 = "a0df143639715dc2fb6cf9aa6907e4a372d6f0a43afeffc55c5fb3ecfe3523c8";
-   };
- 
-   propagatedBuildInputs = [
+  10 packages built successfully:
+
+- calibre
+- kmymoney
+- python38Packages.mechanize
+- python38Packages.suseapi
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.mechanize
+- python39Packages.suseapi
+- python39Packages.weboob
+- python39Packages.woob
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/mechanize/default.nix:20:3:
+```
+   |
+20 |   meta = with lib; {
+   |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/mechanize/default.nix:21:0:
+```
+   |
+21 |     description = "Stateful programmatic web browsing in Python";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 139078` at 9c41b720 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built successfully:
+
+- calibre
+- kmymoney
+- python38Packages.mechanize
+- python38Packages.suseapi
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.mechanize
+- python39Packages.suseapi
+- python39Packages.weboob
+- python39Packages.woob
+
+  2 suggestions:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/mechanize/default.nix:21:0:
+```
+   |
+21 |     description = "Stateful programmatic web browsing in Python";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/mechanize/default.nix:20:3:
+```
+   |
+20 |   meta = with lib; {
+   |   ^
+```
