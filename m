@@ -1,36 +1,38 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlsh: 4.9.3 -> 4.10.0
-Date: Thu, 23 Sep 2021 21:41:50 +0000
-Message-ID: <139233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlsh: 4.9.3 -> 4.10.0
+Date: Thu, 23 Sep 2021 21:41:51 +0000
+Message-ID: <139233.patch.fda09976e7c8@nixpkgs.nixlore.dev>
+In-Reply-To: <139233@nixpkgs.nixlore.dev>
+References: <139233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139233/commits/fda09976e7c89353ccc47e4b064cd6569c8139da
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139233
-base-commit: 972780a09b97b089f51297992bcd9c5a793a513b
+ pkgs/development/python-modules/tlsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
+index ac17be723d1e..dfa7a95e3970 100644
+--- a/pkgs/development/python-modules/tlsh/default.nix
++++ b/pkgs/development/python-modules/tlsh/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "tlsh";
+-  version = "4.9.3";
++  version = "4.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "trendmicro";
+     repo = "tlsh";
+     rev = version;
+-    sha256 = "sha256-12bhxJTJJWzoiWt4YwhcdwHDvJNoBenWl3l26SFuIGU=";
++    sha256 = "sha256-9Vkj7a5xU/coFyM/8i8JB0DdnbgDAEMOjmmMF8ckKuE=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
