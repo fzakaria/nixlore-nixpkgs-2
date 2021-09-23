@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide NSS modules globally, make nscd unnecessary
-Date: Wed, 22 Sep 2021 20:57:50 +0000
-Message-ID: <138178.c925324531@nixpkgs.nixlore.dev>
-In-Reply-To: <138178@nixpkgs.nixlore.dev>
-References: <138178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.cx_Freeze: 6.7 -> 6.8
+Date: Thu, 23 Sep 2021 01:19:44 +0000
+Message-ID: <138352.c925442653@nixpkgs.nixlore.dev>
+In-Reply-To: <138352@nixpkgs.nixlore.dev>
+References: <138352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138178#issuecomment-925324531
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138352#issuecomment-925442653
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some of our nscd problems might be fixed by switching to unscd.
-
-It seems unscd doesn't help for our usecase - see https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-856228888 for an attempt.
+Possibly, it looks like `substituteInPlace` would need to be replaced with a patch though.
