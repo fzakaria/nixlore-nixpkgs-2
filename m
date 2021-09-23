@@ -1,40 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.casbin: 1.7.0 -> 1.8.1
-Date: Thu, 23 Sep 2021 12:27:15 +0000
-Message-ID: <139153.patch.d59279752293@nixpkgs.nixlore.dev>
-In-Reply-To: <139153@nixpkgs.nixlore.dev>
-References: <139153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spacy: 3.0.6 -> 3.1.3, python3Packages.thinc: 8.0.3 -> 8.0.10
+Date: Thu, 23 Sep 2021 12:28:15 +0000
+Message-ID: <139142.c925763651@nixpkgs.nixlore.dev>
+In-Reply-To: <139142@nixpkgs.nixlore.dev>
+References: <139142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139153/commits/d59279752293329f429576da93ec005b8da59815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139142#issuecomment-925763651
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139142` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index d88a431bc6f2..5dcdf1cf3f25 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.7.0";
-+  version = "1.8.1";
- 
-   disabled = isPy27;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "v${version}";
--    sha256 = "1qwns8ph8w5bb26hzkk1dadm2bjq74g65wm6g971llb5jdq9a8z9";
-+    sha256 = "16s1bd8z400cmwz0igai9fdv9qlafwp2fllhy84cfi90yxwh1flp";
-   };
- 
-   propagatedBuildInputs = [
+  8 packages built:
+
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.thinc
