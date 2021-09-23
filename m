@@ -1,30 +1,29 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pantheon.switchboard-plug-keyboard: remove fetchpatch from input
-Date: Thu, 23 Sep 2021 13:38:27 +0000
-Message-ID: <139163.patch.fa24e51b7230@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] panthoen.elementary-greeter: remove fetchpatch from input
+Date: Thu, 23 Sep 2021 13:38:28 +0000
+Message-ID: <139163.patch.3c6559d673b3@nixpkgs.nixlore.dev>
 In-Reply-To: <139163@nixpkgs.nixlore.dev>
 References: <139163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163/commits/fa24e51b723072180c3c9bb7a8c0af42286401fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163/commits/3c6559d673b374d7420f13469860e41b34f131c2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/switchboard-plugs/keyboard/default.nix         | 1 -
+ pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-index 26476d4fe0a6..c3860ba22789 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index f68898239aad..e85acf39e722 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
  , fetchFromGitHub
- , nix-update-script
- , pantheon
 -, fetchpatch
+ , nix-update-script
+ , linkFarm
  , substituteAll
- , meson
- , ninja
