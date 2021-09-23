@@ -1,46 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kubernetes: fix build, refactor
-Date: Thu, 23 Sep 2021 20:49:25 +0000
-Message-ID: <139224.c926142922@nixpkgs.nixlore.dev>
-In-Reply-To: <139224@nixpkgs.nixlore.dev>
-References: <139224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-key-confirmer: init at 0.1
+Date: Thu, 23 Sep 2021 20:49:34 +0000
+Message-ID: <139228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139224#issuecomment-926142922
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139228
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139224` at c9dcfe33 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+This PR adds the quite new [ssh-key-confirm](https://github.com/benjojo/ssh-key-confirmer) tool in its first release to the nixpkgs.
 
-  2 packages failed to build:
+###### Things done
 
-- python38Packages.rl-coach <https://gist.github.com/46feb78b3b2e32088d01b8aa7fbad2b9>
-- python39Packages.rl-coach <https://gist.github.com/72124fbfcd7842446bd730506d16886d>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages built successfully:
-
-- python38Packages.kubernetes
-- python38Packages.openshift
-- python39Packages.kubernetes
-- python39Packages.openshift
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 139224` at c9dcfe33 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages skipped due to time constraints:
-
-- python38Packages.rl-coach
-- python39Packages.rl-coach
-
-  4 packages built successfully:
-
-- python38Packages.kubernetes
-- python38Packages.openshift
-- python39Packages.kubernetes
-- python39Packages.openshift
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139228
+base-commit: e782199039dde97231cca3c9a958211857bf0a4d
