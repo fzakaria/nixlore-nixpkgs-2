@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [backport release-21.05] ghcjs 8.10.7: init
-Date: Thu, 23 Sep 2021 01:55:10 +0000
-Message-ID: <139055.r761537367@nixpkgs.nixlore.dev>
-In-Reply-To: <139055@nixpkgs.nixlore.dev>
-References: <139055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.16.1 -> 0.17.0
+Date: Thu, 23 Sep 2021 01:57:23 +0000
+Message-ID: <139024.c925453006@nixpkgs.nixlore.dev>
+In-Reply-To: <139024@nixpkgs.nixlore.dev>
+References: <139024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139055#pullrequestreview-761537367
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139024#issuecomment-925453006
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 139024` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+  1 package built:
+
+- gleam
