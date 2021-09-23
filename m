@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.05] fragments: init at 1.5
-Date: Wed, 22 Sep 2021 20:32:21 +0000
-Message-ID: <137369.merged.1632342741@nixpkgs.nixlore.dev>
-In-Reply-To: <137369@nixpkgs.nixlore.dev>
-References: <137369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ghcjs: init at 8.10.7
+Date: Thu, 23 Sep 2021 00:54:08 +0000
+Message-ID: <137066.c925433980@nixpkgs.nixlore.dev>
+In-Reply-To: <137066@nixpkgs.nixlore.dev>
+References: <137066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137369
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137066#issuecomment-925433980
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 5c8efd0034e2f7565ff81a8897ca9dd761889265.
+@angerman yeah we should very soon ™ be able to build GHC itself, RTS, base by themselves for regular GHC, and I hope that will be the case for GHCJS too.
