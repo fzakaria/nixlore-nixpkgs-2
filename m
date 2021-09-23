@@ -1,19 +1,25 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Firejail module: exposed wrappedBins
-Date: Thu, 23 Sep 2021 14:37:16 +0000
-Message-ID: <129700.c925876790@nixpkgs.nixlore.dev>
-In-Reply-To: <129700@nixpkgs.nixlore.dev>
-References: <129700@nixpkgs.nixlore.dev>
+Subject: Re: Roc Toolkit
+Date: Thu, 23 Sep 2021 17:54:25 +0000
+Message-ID: <129567.c926030824@nixpkgs.nixlore.dev>
+In-Reply-To: <129567@nixpkgs.nixlore.dev>
+References: <129567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129700#issuecomment-925876790
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129567#issuecomment-926030824
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the motivation was to be able to use the wrapped binary elsewhere (mainly in `makeDesktopItem` or to edit an existing deskop item). 
+> Could you provide an example please? roc-toolkit doesn't seem to contain pulseaudio modules
 
-However, I think a better solution would be to expose this as function in all-packages (ie a function which wraps a program with firejail). Though something feels a bit wrong with this approach as it would require that [the firejail wrapper](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/firejail.nix#L84) be enabled in order for this function to work properly.
+I used `roc-send -d pulseaudio` and `roc-recv -d pulseaudio` as per the examples at [roc-send](https://roc-streaming.org/toolkit/docs/manuals/roc_send.html) and [roc-recv](https://roc-streaming.org/toolkit/docs/manuals/roc_recv.html).
 
-Side note: Is there any reason in particular why the firejail package is both added to systemPackages and the security wrapper?
+> pipewire still relies on all the dependency modules being listed first in the config file so the roc module should be listed near the end, definitely after libpipewire-module-protocol-native.
+
+I didn’t realize the order mattered. I’ll experiment some more and report back.
+
+> if you only add the roc module to your nixos config it won't work as that replaces the entire array from the config file.
+
+Yup, I had included all modules as they appeared in the original derivation.
