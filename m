@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.240 -> 0.0.241
-Date: Thu, 23 Sep 2021 19:52:06 +0000
-Message-ID: <139013.merged.1632426726@nixpkgs.nixlore.dev>
-In-Reply-To: <139013@nixpkgs.nixlore.dev>
-References: <139013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gd: 2.3.3 -> 2.3.2 + patch for partial CVE-2021-40812 fix
+Date: Thu, 23 Sep 2021 20:00:47 +0000
+Message-ID: <138981.merged.1632427247@nixpkgs.nixlore.dev>
+In-Reply-To: <138981@nixpkgs.nixlore.dev>
+References: <138981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139013
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138981
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3dad30d49c8dcca4c5d79e34ae93d83f506f5a9.
+Merged into staging as efac8b1fd90d0d74e6ef6c0fe3115d1fc834f255.
