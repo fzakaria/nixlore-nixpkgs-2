@@ -1,24 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Pantheon updates 2021-09-22
-Date: Thu, 23 Sep 2021 13:38:40 +0000
-Message-ID: <139057.rc714806974@nixpkgs.nixlore.dev>
-In-Reply-To: <139057.rc714798650@nixpkgs.nixlore.dev>
-References: <139057@nixpkgs.nixlore.dev> <139057.rc714798650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi6: 6.2.26 -> 6.4.54
+Date: Thu, 23 Sep 2021 13:45:24 +0000
+Message-ID: <139145.r762042609@nixpkgs.nixlore.dev>
+In-Reply-To: <139145@nixpkgs.nixlore.dev>
+References: <139145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057#discussion_r714806974
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139145#pullrequestreview-762042609
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-> @@ -89,12 +89,6 @@ stdenv.mkDerivation rec {
->    ];
->  
->    patches = [
-> -    # Upstream code not respecting our localedir
-> -    # https://github.com/elementary/greeter/pull/545
-> -    (fetchpatch {
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/139163
+Builds for me, thank you.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
