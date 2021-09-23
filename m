@@ -1,60 +1,49 @@
-From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yarn2nix doesn't use .npmrc settings
-Date: Thu, 23 Sep 2021 20:45:42 +0000
-Message-ID: <139227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.priority: remove patch
+Date: Thu, 23 Sep 2021 20:45:58 +0000
+Message-ID: <139217.c926141038@nixpkgs.nixlore.dev>
+In-Reply-To: <139217@nixpkgs.nixlore.dev>
+References: <139217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139227
-X-GitHub-Login: loafofpiecrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139217#issuecomment-926141038
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `mkYarnPackage` function doesn't apply settings from `.npmrc`. I use font awesome pro, which requires setting an authentication token in `.npmrc`. When I try to build a package depending on it, I get a 401 because the auth token isn't included in the request.
+Result of `nixpkgs-review pr 139217` at f599141c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit: Looks like the real issue is actually getting Nix to include the auth token header when downloading packages to the nix store.
+  2 packages failed to build:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `.npmrc` to your repo with similar contents:
-```
-@fortawesome:registry=https://npm.fontawesome.com/
-//npm.fontawesome.com/:_authToken=TOKEN
-```
-2. Add font awesome pro as dependency. ([instructions](https://fontawesome.com/v5.15/how-to-use/on-the-web/setup/using-package-managers#installing-pro))
-3. Try to build the package with `mkYarnPackage`
+- python38Packages.aioh2 <https://gist.github.com/4e49136fee23b9d1d8c4776fa9bfe93d>
+- python39Packages.aioh2 <https://gist.github.com/615b8ad26bfc13b87742b7ca0f20d1b9>
 
-I know reproducing this exact situation may be unreasonable since it's a paid package, so there's probably a similar test you could run.
+  4 packages built successfully:
 
-### Expected behavior
-All settings in `.npmrc` applied when building a yarn package.
+- python38Packages.hypercorn
+- python38Packages.priority
+- python39Packages.hypercorn
+- python39Packages.priority
 
-### Additional context
-In the code, looks like yarn2nix may just need to copy over `.npmrc` during the buildPhase.
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-### Notify maintainers
-@Stunkymonkey @happysalada 
+--------
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+Result of `nixpkgs-review pr 139217` at f599141c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```console
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.6.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210802_47e96bb`
- - channels(taylor@outschool.com): `"darwin, nixpkgs-21.11pre312229.08ef0f28e3a"`
-warning: warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
- - nixpkgs: `/Users/taylor@outschool.com/.nix-defexpr/channels/nixpkgs`
-```
+  2 packages failed to build:
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [ mkYarnPackage ]
-```
+- python38Packages.aioh2 <https://gist.github.com/ae4c89ed8007ff5efe28586ac4ef6ec1>
+- python39Packages.aioh2 <https://gist.github.com/faf5ef0cdbfb8c1d34ab376f8438beeb>
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139227
+  4 packages built successfully:
+
+- python38Packages.hypercorn
+- python38Packages.priority
+- python39Packages.hypercorn
+- python39Packages.priority
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
