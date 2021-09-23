@@ -1,38 +1,36 @@
-From: "hqurve" <hqurve@outlook.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-for-linux: add wrapGAppsHook
-Date: Thu, 23 Sep 2021 14:41:57 +0000
-Message-ID: <139175.patch.15fe6fc11921@nixpkgs.nixlore.dev>
-In-Reply-To: <139175@nixpkgs.nixlore.dev>
-References: <139175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.compiler.ghc*: Use 8.10.7 bindist for bootstrapping.
+Date: Thu, 23 Sep 2021 14:43:47 +0000
+Message-ID: <139176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139175/commits/15fe6fc11921ec37bd1ea2fadc2fdd82d66808f4
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139176
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/whatsapp-for-linux/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-index 298a22409744..4e61f39cac58 100644
---- a/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/whatsapp-for-linux/default.nix
-@@ -8,6 +8,7 @@
- , libappindicator-gtk3
- , gst_all_1
- , pcre
-+, wrapGAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
+#138524, rebased on top of haskell-updates with a few cleanups.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139176
+base-commit: 998e40ce389553bd3682386b8406dda406706ea4
