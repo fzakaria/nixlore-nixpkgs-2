@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.ibm-watson: 5.2.3 -> 5.3.0
-Date: Thu, 23 Sep 2021 16:05:05 +0000
-Message-ID: <139184.patch.2cd68467c71b@nixpkgs.nixlore.dev>
-In-Reply-To: <139184@nixpkgs.nixlore.dev>
-References: <139184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdu: 5.7.0 -> 5.8.0
+Date: Thu, 23 Sep 2021 16:07:09 +0000
+Message-ID: <139185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139184/commits/2cd68467c71b2b7b1b3f676ab3b525aa0a08e727
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ibm-watson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 5.8.0
 
-diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
-index 9e5198a1cb30..a0c12758069b 100644
---- a/pkgs/development/python-modules/ibm-watson/default.nix
-+++ b/pkgs/development/python-modules/ibm-watson/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "ibm-watson";
--  version = "5.2.3";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "watson-developer-cloud";
-     repo = "python-sdk";
-     rev = "v${version}";
--    sha256 = "0i0zs38hqgh2510b3690nrq2pvx7wcdlv9iyjgsrfl7gid8qi3ng";
-+    sha256 = "0g63h7rf0710bxcsr115857bvz69sl2g5d13k5a7qi7hjh33bxrk";
-   };
- 
-   checkInputs = [
+Change log: https://github.com/dundee/gdu/releases/tag/v5.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139185
+base-commit: 51bcdc4cdaac48535dabf0ad4642a66774c609ed
