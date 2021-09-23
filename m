@@ -1,47 +1,51 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "gabysbrain" <gabysbrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: 1.1.2 -> 1.2.0
-Date: Thu, 23 Sep 2021 13:47:29 +0000
-Message-ID: <139165.patch.2f04ac8561df@nixpkgs.nixlore.dev>
-In-Reply-To: <139165@nixpkgs.nixlore.dev>
-References: <139165@nixpkgs.nixlore.dev>
+Subject: imagej crashes on startup
+Date: Thu, 23 Sep 2021 13:49:54 +0000
+Message-ID: <139166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139165/commits/2f04ac8561df0a8ace7b9bffebc99b5de3eb2c86
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139166
+X-GitHub-Login: gabysbrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See release notes https://github.com/hifi/heisenbridge/releases/tag/v1.2.0
+### Describe the bug
+A clear and concise description of what the bug is.
 
-Adds the mautrix-python dependency
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install imagej: `nix-env -iA nixos.imagej`
+2. run imagej: `imagej`
+
+### Expected behavior
+The application should start
+
+### Screenshots
+```
+> imagej
+Exception in thread "main" java.lang.StringIndexOutOfBoundsException: begin 0, end 3, length 2
+	at java.base/java.lang.String.checkBoundsBeginEnd(String.java:3751)
+	at java.base/java.lang.String.substring(String.java:1907)
+	at ij.ImageJ.main(ImageJ.java:659)
+```
+
+### Notify maintainers
+@yuriaisaka
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.64, NixOS, 21.05.3248.6120ac5cd20 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"agenix, home-manager-21.05, nixos-21.05.3248.6120ac5cd20"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/servers/heisenbridge/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index 620cf5209ee4..37b95cf8c942 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -2,18 +2,19 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "heisenbridge";
--  version = "1.1.2";
-+  version = "1.2.0";
- 
-   # Use the release tarball because it has the version set correctly using the
-   # version.txt file.
-   src = fetchurl {
-     url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-${version}.tar.gz";
--    sha256 = "sha256-hY0dB4QT9W18ubUytvJwRUWKpNQMpyYdSLbmu+c8BCo=";
-+    sha256 = "sha256-xSqtgUlB7/4QWsq5+8YhxxfQyufpuscIIROJnlnFZn0=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-     aiohttp
-     irc
-+    mautrix
-     pyyaml
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/139166
