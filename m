@@ -1,26 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
-Date: Thu, 23 Sep 2021 19:22:02 +0000
-Message-ID: <139201.rc715086920@nixpkgs.nixlore.dev>
-In-Reply-To: <139201.rc715072007@nixpkgs.nixlore.dev>
-References: <139201@nixpkgs.nixlore.dev> <139201.rc715072007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: fix app_id by moving bin/.plasmashell-wrapped to
+Date: Thu, 23 Sep 2021 19:22:37 +0000
+Message-ID: <139213.rc715087369@nixpkgs.nixlore.dev>
+In-Reply-To: <139213.rc715083804@nixpkgs.nixlore.dev>
+References: <139213@nixpkgs.nixlore.dev> <139213.rc715083804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#discussion_r715086920
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139213#discussion_r715087369
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-> @@ -2,20 +2,21 @@
->  , fetchFromGitHub, bundlerEnv, callPackage
+> diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+> @@ -59,6 +59,13 @@ mkDerivation {
+>        --replace 'query_qmake(QtBinariesDir QT_INSTALL_BINS)' 'set(QtBinariesDir "${lib.getBin qttools}/bin")'
+>    '';
 >  
->  , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
-> -, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, libpsl
-> -, redis, postgresql, which, brotli, procps, rsync, nodePackages, v8
-> +, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, jhead
-> +, libpsl, redis, postgresql, which, brotli, procps, rsync
-> +, nodePackages, v8
+> +  postFixup = ''
 
-Yeah, it it would be, but the list would also be much longer, so it's a trade-off. I don't think the dependencies are updated frequently enough that the slight ugliness is cause for concern. If that changes, however, it could be worth rewriting it.
+the exec already has -a but for some reason (atleast) wayland programs dont honor it always 
+```
+exec -a "$0" "/nix/store/xpabq70sg4sjpzxz0755sbrmqrwq2q6z-plasma-workspace-5.22.4/bin/.plasmashell-wrapped"  "$@"
+```
+
+see this [comment](https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-926084703) for what i think would be a good solution for all programs
