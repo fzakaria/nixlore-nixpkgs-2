@@ -1,31 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pantheon.epiphany: remove fixme
-Date: Thu, 23 Sep 2021 01:29:12 +0000
-Message-ID: <139057.patch.4788070d4872@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pantheon.sideload: 6.0.1 -> 6.0.2
+Date: Thu, 23 Sep 2021 01:29:13 +0000
+Message-ID: <139057.patch.8ffb81729cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <139057@nixpkgs.nixlore.dev>
 References: <139057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057/commits/4788070d4872fbba66287ccdbc9187d18784405c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139057/commits/8ffb81729cf77922703aa2f1a4b6e83ee8ff4fdb
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are fixing the tab styling issues on their GTK theme and no actual things to do here.
 ---
- pkgs/desktops/gnome/core/epiphany/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/desktops/pantheon/apps/sideload/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index 3f25e303dc1e..6f673d632267 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -48,7 +48,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/pantheon/apps/sideload/default.nix b/pkgs/desktops/pantheon/apps/sideload/default.nix
+index fad1186578cf..df152afc1a0c 100644
+--- a/pkgs/desktops/pantheon/apps/sideload/default.nix
++++ b/pkgs/desktops/pantheon/apps/sideload/default.nix
+@@ -23,13 +23,13 @@
  
-   patches = lib.optionals withPantheon [
-     # https://github.com/elementary/browser
--    # FIXME: Update the patches when https://github.com/elementary/browser/pull/41 merged
-     ./dark-style.patch
-     ./navigation-buttons.patch
-   ];
+ stdenv.mkDerivation rec {
+   pname = "sideload";
+-  version = "6.0.1";
++  version = "6.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "0mwcaayzcm5pjcwdd61can93y66jiz4wyz9wr8j5fbns5hbk3z5m";
++    sha256 = "0abpcawmmv5mgzk2i5n9rlairmjr2v9rg9b8c9g7xa085s496bi9";
+   };
+ 
+   passthru = {
