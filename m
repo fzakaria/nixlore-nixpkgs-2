@@ -1,40 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.awscrt: 0.12.0 -> 0.12.2
-Date: Thu, 23 Sep 2021 11:27:35 +0000
-Message-ID: <139143.patch.a26496bb5226@nixpkgs.nixlore.dev>
-In-Reply-To: <139143@nixpkgs.nixlore.dev>
-References: <139143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
+Date: Thu, 23 Sep 2021 11:28:44 +0000
+Message-ID: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139143/commits/a26496bb5226caa7bf04527549c291a6a0ea85e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://discourse.gnome.org/t/gnome-41-released/7603/1
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index fa29e9f636e3..b6f44308b5ce 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.12.0";
-+  version = "0.12.2";
- 
-   buildInputs = lib.optionals stdenv.isDarwin
-     (with darwin.apple_sdk.frameworks; [ CoreFoundation Security ]);
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "65fa09ce78902319392bbb62991ddd3b33cebc0e3bbc81ad2c176072ab40de52";
-+    sha256 = "c3a5aabac3d5dd5560f147fc8758034fa17bbd2d06793f6e6a30d99eeab2cbda";
-   };
- 
-   meta = with lib; {
+cc @NixOS/gnome 
+
+https://github.com/NixOS/nixpkgs/projects/41
+https://hydra.nixos.org/jobset/nixpkgs/gnome
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139144
+base-commit: d8db07defaf58376a52c22bcc8848429ad4fb0b5
