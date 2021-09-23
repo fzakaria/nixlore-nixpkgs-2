@@ -1,78 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "billewanick" <billewanick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.django_environ: 0.5.0 -> 0.7.0
-Date: Thu, 23 Sep 2021 14:33:41 +0000
-Message-ID: <139167.c925873564@nixpkgs.nixlore.dev>
-In-Reply-To: <139167@nixpkgs.nixlore.dev>
-References: <139167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Lemmy module with database
+Date: Thu, 23 Sep 2021 14:34:13 +0000
+Message-ID: <139174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139167#issuecomment-925873564
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174
+X-GitHub-Login: billewanick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139167` at bf8d4178 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Adding a module for lemmy package, including server, ui, and database.
 
-  4 packages built successfully:
+###### Motivation for this change
 
-- python38Packages.django_environ
-- python38Packages.django_guardian
-- python39Packages.django_environ
-- python39Packages.django_guardian
+###### Things done
 
-  2 suggestions:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/django_environ/default.nix:21:3:
-```
-   |
-21 |   meta = with lib; {
-   |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/django_environ/default.nix:22:0:
-```
-   |
-22 |     description = "Utilize environment variables to configure your Django application";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 139167` at bf8d4178 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python38Packages.django_environ
-- python38Packages.django_guardian
-- python39Packages.django_environ
-- python39Packages.django_guardian
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/django_environ/default.nix:21:3:
-```
-   |
-21 |   meta = with lib; {
-   |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/django_environ/default.nix:22:0:
-```
-   |
-22 |     description = "Utilize environment variables to configure your Django application";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139174
+base-commit: 8a896d686d17531fa4f7afb930b3b9e0a8a5c63e
