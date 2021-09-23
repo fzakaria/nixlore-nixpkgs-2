@@ -1,35 +1,54 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
-Date: Thu, 23 Sep 2021 20:18:08 +0000
-Message-ID: <139225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
+Date: Thu, 23 Sep 2021 20:18:09 +0000
+Message-ID: <139225.patch.f303ebf548fd@nixpkgs.nixlore.dev>
+In-Reply-To: <139225@nixpkgs.nixlore.dev>
+References: <139225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139225/commits/f303ebf548fde7b87efb75575d9e73237d79d368
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #138981 without the reversion as that was already done on this branch in #138851
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4afafc0893ebc86f036404966e594632514e01b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139225
-base-commit: 94d0274f26fe8159bff2925e7d24bd6244c575ec
+ pkgs/development/libraries/gd/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
+index 36a930956033..3a64cc563979 100644
+--- a/pkgs/development/libraries/gd/default.nix
++++ b/pkgs/development/libraries/gd/default.nix
+@@ -14,25 +14,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gd";
+-  version = "2.3.0";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/libgd/libgd/releases/download/${pname}-${version}/libgd-${version}.tar.xz";
+-    sha256 = "0n5czhxzinvjvmhkf5l9fwjdx5ip69k5k7pj6zwb6zs1k9dibngc";
++    sha256 = "1yypywkh8vphcy4qqpf51kxpb0a3r7rjqk3fc61rpn70hiq092j7";
+   };
+ 
+   hardeningDisable = [ "format" ];
+   patches = [
+-    # Fixes an issue where some other packages would fail to build
+-    # their documentation with an error like:
+-    # "Error: Problem doing text layout"
+-    #
+-    # Can be removed if Wayland can still be built successfully with
+-    # documentation.
+     (fetchpatch {
+-      url = "https://github.com/libgd/libgd/commit/3dd0e308cbd2c24fde2fc9e9b707181252a2de95.patch";
+-      excludes = [ "tests/gdimagestringft/.gitignore" ];
+-      sha256 = "12iqlanl9czig9d7c3rvizrigw2iacimnmimfcny392dv9iazhl1";
++      name = "CVE-2021-40812.partial.patch";
++      url = "https://github.com/libgd/libgd/commit/6f5136821be86e7068fcdf651ae9420b5d42e9a9.patch";
++      sha256 = "11rvhd23bl05ksj8z39hwrhqqjm66svr4hl3y230wrc64rvnd2d2";
+     })
+   ];
+ 
