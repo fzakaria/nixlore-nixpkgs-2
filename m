@@ -1,48 +1,72 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: supertag fails to compile
-Date: Thu, 23 Sep 2021 23:16:01 +0000
-Message-ID: <139249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.robotframework-requests: 0.9.1 -> 0.9.2
+Date: Thu, 23 Sep 2021 23:18:06 +0000
+Message-ID: <139246.c926229319@nixpkgs.nixlore.dev>
+In-Reply-To: <139246@nixpkgs.nixlore.dev>
+References: <139246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139249
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139246#issuecomment-926229319
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 139246` at 1fcb23cd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  2 packages built successfully:
+
+- python38Packages.robotframework-requests
+- python39Packages.robotframework-requests
+
+  2 suggestions:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/robotframework-requests/default.nix:23:0:
 ```
-error: builder for '/nix/store/wxwd5b1zyylvzbjmrs35gy40g3fhb085-supertag-0.1.4.drv' failed with exit code 101;
-       last 10 log lines:
-       >
-       > error: aborting due to 27 previous errors
-       >
-       > Some errors have detailed explanations: E0277, E0308.
-       > For more information about an error, try `rustc --explain E0277`.
-       > error: could not compile `lexical-core`
-       >
-       > To learn more, run the command again with --verbose.
-       > warning: build failed, waiting for other jobs to finish...
-       > error: build failed
-       For full logs, run 'nix log /nix/store/wxwd5b1zyylvzbjmrs35gy40g3fhb085-supertag-0.1.4.drv'.
+   |
+23 |     description = "Robot Framework keyword library wrapper around the HTTP client library requests";
+   | ^
 ```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-### Notify maintainers
+Package does not have a maintainer. Consider adding yourself?
 
-@oxzi 
-
-### Metadata
-
+Near pkgs/development/python-modules/robotframework-requests/default.nix:22:3:
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.5, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
- - channels(root): `"home-manager, nixos-21.11pre294801.432fc2d9a67"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+   |
+22 |   meta = with lib; {
+   |   ^
 ```
+--------
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139249
+Result of `nixpkgs-review pr 139246` at 1fcb23cd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.robotframework-requests
+- python39Packages.robotframework-requests
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/robotframework-requests/default.nix:22:3:
+```
+   |
+22 |   meta = with lib; {
+   |   ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/robotframework-requests/default.nix:23:0:
+```
+   |
+23 |     description = "Robot Framework keyword library wrapper around the HTTP client library requests";
+   | ^
+```
