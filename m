@@ -1,17 +1,26 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cvxopt: 1.2.6 -> 1.2.7
-Date: Thu, 23 Sep 2021 20:39:35 +0000
-Message-ID: <138881.r762479484@nixpkgs.nixlore.dev>
-In-Reply-To: <138881@nixpkgs.nixlore.dev>
-References: <138881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.d-bus: Fix for GHC 8.10.1+
+Date: Thu, 23 Sep 2021 21:07:58 +0000
+Message-ID: <138937.rc715155763@nixpkgs.nixlore.dev>
+In-Reply-To: <138937.patch.2a194d990f76@nixpkgs.nixlore.dev>
+References: <138937@nixpkgs.nixlore.dev> <138937.patch.2a194d990f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138881#pullrequestreview-762479484
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138937#discussion_r715155763
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -612,6 +612,24 @@ self: super: {
+>      '';
+>    });
+>  
+> +  d-bus = let
+> +    # The latest stack release is missing necessary patches for recent compilers
 
-Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>
+```suggestion
+    # The latest release on hackage is missing necessary patches for recent compilers
+```
+This lib is not on stackage.
