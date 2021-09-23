@@ -1,57 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_018/100]_gnome.sushi:_3.38.1_=E2=86=92_41.0?=
-Date: Thu, 23 Sep 2021 11:29:02 +0000
-Message-ID: <139144.patch.8b61a0811882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_gnome.cheese:_3.38.0_=E2=86=92_41.0?=
+Date: Thu, 23 Sep 2021 11:29:03 +0000
+Message-ID: <139144.patch.6fe6ba7737ee@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/8b61a08118829b5bd33f01504d24672e5875fd21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/6fe6ba7737eed11d16b3f7c731883e2c431ec42f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/core/sushi/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/desktops/gnome/apps/cheese/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/sushi/default.nix b/pkgs/desktops/gnome/core/sushi/default.nix
-index cd93094120db..f08f51512c47 100644
---- a/pkgs/desktops/gnome/core/sushi/default.nix
-+++ b/pkgs/desktops/gnome/core/sushi/default.nix
-@@ -8,8 +8,7 @@
- , gnome
- , gtksourceview4
- , gjs
--, webkitgtk
--, libmusicbrainz5
-+, webkitgtk_4_1
- , icu
+diff --git a/pkgs/desktops/gnome/apps/cheese/default.nix b/pkgs/desktops/gnome/apps/cheese/default.nix
+index 71a582993abf..38754a556938 100644
+--- a/pkgs/desktops/gnome/apps/cheese/default.nix
++++ b/pkgs/desktops/gnome/apps/cheese/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , gettext
+ , fetchurl
+-, fetchpatch
  , wrapGAppsHook
- , gst_all_1
-@@ -23,11 +22,11 @@
+ , gnome-video-effects
+ , libcanberra-gtk3
+@@ -35,23 +34,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "sushi";
--  version = "3.38.1";
+   pname = "cheese";
+-  version = "3.38.0";
 +  version = "41.0";
  
+   outputs = [ "out" "man" "devdoc" ];
+ 
    src = fetchurl {
--    url = "mirror://gnome/sources/sushi/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "8+bRDIFVKNA6Zl+v0VwHGeAXqBOXWzrzIHYZnjeIiOk=";
-+    url = "mirror://gnome/sources/sushi/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "m3UlaQzkNmJO+gpgV3NJNDLNDva49GSYLouETtqYmO4=";
+-    url = "mirror://gnome/sources/cheese/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0vyim2avlgq3a48rgdfz5g21kqk11mfb53b2l883340v88mp7ll8";
++    url = "mirror://gnome/sources/cheese/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "EG8d9n4c9Bwqp5yZveZ2rskA2wNstSX6EIObBhh9Ivk=";
    };
  
+-  patches = [
+-    # Fix build with latest Vala or GLib
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/cheese/commit/7cf6268e54620bbbe5e6e61800c50fb0cb4bea57.patch";
+-      sha256 = "WJgGNrpZLTahe7Sxr8HdTl+4Mf4VcmJb6DdiInlDcT4=";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-@@ -49,8 +48,7 @@ stdenv.mkDerivation rec {
-     gtksourceview4
-     gdk-pixbuf
-     librsvg
--    libmusicbrainz5
--    webkitgtk
-+    webkitgtk_4_1
-     epoxy
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
+     appstream-glib
+     docbook_xml_dtd_43
