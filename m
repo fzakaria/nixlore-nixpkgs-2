@@ -1,26 +1,15 @@
-From: "mfsch" <mfsch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect documentation for networking.wireless.iwd.settings option
-Date: Thu, 23 Sep 2021 19:40:26 +0000
-Message-ID: <139218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pikepdf: 3.0.0 -> 3.1.0
+Date: Thu, 23 Sep 2021 19:41:47 +0000
+Message-ID: <139216.merged.1632426107@nixpkgs.nixlore.dev>
+In-Reply-To: <139216@nixpkgs.nixlore.dev>
+References: <139216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139218
-X-GitHub-Login: mfsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-From what I understand, the documentation of the new `networking.wireless.iwd.settings` option is not quite correct.
-
-The linked [wiki page](https://iwd.wiki.kernel.org/networkconfigurationsettings) describes configuration options for individual networks in `/var/lib/iwd/*` while the derivation creates `/etc/iwd/main.conf`. I don’t think there’s a wiki page for those options, but they are described on a [man page](https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/src/iwd.config.rst).
-
-In the provided examples, I think the `AutoConnect` option only applies to individual networks and doesn’t do anything in `main.conf`.
-
-### Notify maintainers
-
-@mic92 @dtzWill
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139218
+Merged into master as 37ba1f220f3d5d56b01316249425104d608109b8.
