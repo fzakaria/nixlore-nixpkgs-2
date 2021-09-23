@@ -1,28 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: add build option for JPEG XL image format
-Date: Thu, 23 Sep 2021 16:23:12 +0000
-Message-ID: <139160.c925966499@nixpkgs.nixlore.dev>
-In-Reply-To: <139160@nixpkgs.nixlore.dev>
-References: <139160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry2nix: 1.16.1 -> 1.20.0 (21.05)
+Date: Thu, 23 Sep 2021 16:26:50 +0000
+Message-ID: <139190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139160#issuecomment-925966499
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139190
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mh how would I verify that `imagemagick6` builds with JXL support? I did:
+###### Motivation for this change
 
-```
-$ nix build --impure --expr 'let pkgs = import ./. { }; in pkgs.imagemagick.override { inherit (pkgs) libjxl; }'
+###### Things done
 
-$ ./result/bin/identify -list format | rg JXL
-      JXL* rw-   JPEG XL (ISO/IEC 18181)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-$ nix build --impure --expr 'let pkgs = import ./. { }; in pkgs.imagemagick6.override { inherit (pkgs) libjxl; }'
-
-$ ./result/bin/identify -list format | rg JXL
-```
-
-But it couldn't find anything for the latter output.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139190
+base-commit: d28990704dda276ee04c4dd48e5c25031e543cd3
