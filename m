@@ -1,22 +1,27 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] roc-toolkit: init at master
-Date: Thu, 23 Sep 2021 21:56:29 +0000
-Message-ID: <139054.rc715182868@nixpkgs.nixlore.dev>
-In-Reply-To: <139054.rc714425273@nixpkgs.nixlore.dev>
-References: <139054@nixpkgs.nixlore.dev> <139054.rc714425273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Thu, 23 Sep 2021 21:58:44 +0000
+Message-ID: <138894.rc715183998@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc714294236@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc714294236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#discussion_r715182868
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r715183998
+X-GitHub-Login: gfrascadorio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4623,6 +4623,12 @@
->      githubId = 3661115;
->      name = "Ingo Blechschmidt";
->    };
-> +  iclanzan = {
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -17,17 +55,34 @@ stdenv.mkDerivation rec {
+> [...]
+> +    cp -r ${rdeps}/bindings/java/lib source/bindings/java
+> +    chmod -R 755 source/bindings/java
+> +    mkdir -p source/case-uco/java
+> +    cp -r ${rdeps}/case-uco/java/lib source/case-uco/java
+> +    chmod -R 755 source/case-uco/java
+> +    mkdir -p $IVY_HOME
+> +    cp -r ${rdeps}/lib $IVY_HOME
+> +    chmod -R 755 $IVY_HOME
 
-Just separate commit, or separate PR too?
+done.
