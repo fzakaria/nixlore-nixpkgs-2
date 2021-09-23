@@ -1,27 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Thu, 23 Sep 2021 15:15:22 +0000
-Message-ID: <138343.rc714901518@nixpkgs.nixlore.dev>
-In-Reply-To: <138343.rc713107866@nixpkgs.nixlore.dev>
-References: <138343@nixpkgs.nixlore.dev> <138343.rc713107866@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.1.1.11_=E2=86=92_20?= =?utf-8?q?21.1.1.12?=
+Date: Thu, 23 Sep 2021 15:31:21 +0000
+Message-ID: <138333.merged.1632411081@nixpkgs.nixlore.dev>
+In-Reply-To: <138333@nixpkgs.nixlore.dev>
+References: <138333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#discussion_r714901518
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-> @@ -1,43 +1,100 @@
-> [...]
-> +      mkdir -p $out
-> +      rm "bin/"*.bat
-> +      mv * $out
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
-> -    sha256 = "sha256-Je69ubsuFl5LqO+/j/lDxF1Pw52//CwcqgWejdgTZ18=";
-> +      for p in $(ls $out/bin/) ; do
-
-This causes a build issue.
+Merged into master as f5ff5a4f672392f119cd956372c828bc59bdf0f2.
