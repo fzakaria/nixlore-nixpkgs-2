@@ -1,32 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-16_x: 16.9.1 -> 16.10.0
-Date: Thu, 23 Sep 2021 09:22:54 +0000
-Message-ID: <139135.patch.76ba113d7160@nixpkgs.nixlore.dev>
-In-Reply-To: <139135@nixpkgs.nixlore.dev>
-References: <139135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] tix: fix build on darwin
+Date: Thu, 23 Sep 2021 09:26:03 +0000
+Message-ID: <139114.rc714621619@nixpkgs.nixlore.dev>
+In-Reply-To: <139114.rc714615243@nixpkgs.nixlore.dev>
+References: <139114@nixpkgs.nixlore.dev> <139114.rc714615243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139135/commits/76ba113d716004273d26ecf5a61e5f89cd7c41d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139114#discussion_r714621619
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/tk/8.6.nix b/pkgs/development/libraries/tk/8.6.nix
+> @@ -7,6 +14,16 @@ callPackage ./generic.nix (args // {
+> [...]
+> +    # https://core.tcl-lang.org/tk/info/dba9f5ce3b
+> +    (fetchpatch {
+> +      name = "module_scope.patch";
+> +      url = "https://core.tcl-lang.org/tk/vpatch?from=ef6c6960c53ea30c&to=9b8aa74eebed509a";
+> +      extraPrefix = "";
+> +      sha256 = "0crhf4zrzdpc1jdgyv6l6mxqgmny12r3i39y1i0j8q3pbqkd04bv";
+> +    })
+> +  ];
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 2b2b042ac680..f89f98f63200 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.9.1";
--    sha256 = "070k8i9a65r03xdchr200qixv053mim5irfvgg4pl3h57k2hxxcp";
-+    version = "16.10.0";
-+    sha256 = "04krpy0r8msv64rcf0vy2l2yzf0a401km8p5p7h12j9b4g51mp4p";
-     patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
-   }
+I tested with the patch on linux but made it conditional after seeing the 1000+ rebuilds. Guess that's not too much, I'll apply unconditionally.
