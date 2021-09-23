@@ -1,27 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Thu, 23 Sep 2021 13:17:54 +0000
-Message-ID: <138894.rc714787566@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc714295497@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc714295497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.d-bus: Fix for GHC 8.10.1+
+Date: Thu, 23 Sep 2021 13:24:12 +0000
+Message-ID: <138937.rc714793337@nixpkgs.nixlore.dev>
+In-Reply-To: <138937.rc713898163@nixpkgs.nixlore.dev>
+References: <138937@nixpkgs.nixlore.dev> <138937.rc713898163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714787566
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138937#discussion_r714793337
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
-> +        cp -r bindings/java/lib $out/bindings/java
-> +        mkdir -m 755 -p $out/case-uco/java
-> +        cp -r case-uco/java/lib $out/case-uco/java
-> +        cp -r $IVY_HOME/lib $out
-> +        chmod -R 755 $out/lib
-> +    '';
-> +    outputHashMode = "recursive";
-> +    outputHash = "sha256:0fq7v6zlgybg4v6k9wqjlk4gaqgjrpihbnr182vaqriihflav2s8";
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -605,6 +605,19 @@ self: super: {
+>      '';
+>    });
+>  
+> +  d-bus = let
+> +    # Unreleased version for reasons...
 
-I see quite a few packages where we do, as we should as long as that's the stable Nix default for output.
+I have created an issue for this and added its link to the file.
