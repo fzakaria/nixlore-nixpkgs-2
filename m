@@ -1,40 +1,36 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pontos: switch to poetry-core
-Date: Thu, 23 Sep 2021 19:48:38 +0000
-Message-ID: <139219.patch.917fa7aeff1e@nixpkgs.nixlore.dev>
-In-Reply-To: <139219@nixpkgs.nixlore.dev>
-References: <139219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [21.05] chromium: 93.0.4577.82 -> 94.0.4606.54
+Date: Thu, 23 Sep 2021 19:49:41 +0000
+Message-ID: <139220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139219/commits/917fa7aeff1e708c8309086bffe68a69de2d3c67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139220
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 1a67c4a2154d..1264e40f30d1 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, poetry
-+, poetry-core
- , pytestCheckHook
- , pythonOlder
- , colorful
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    poetry
-+    poetry-core
-   ];
- 
-   propagatedBuildInputs = [
+Backport of #138843.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139220
+base-commit: 056a3c1fae30d06d14b171b9023743c21a23ec1a
