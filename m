@@ -1,27 +1,21 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cli-helpers: 2.1.0 -> 2.2.0
-Date: Thu, 23 Sep 2021 06:29:37 +0000
-Message-ID: <138865.r761628794@nixpkgs.nixlore.dev>
-In-Reply-To: <138865@nixpkgs.nixlore.dev>
-References: <138865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mkdocs:_1.2.1_->_1.2.2_pymdown-extensions:_init?= =?utf-8?q?_at_8.2_mkdocs-materia=E2=80=A6?=
+Date: Thu, 23 Sep 2021 06:31:18 +0000
+Message-ID: <138807.r761629743@nixpkgs.nixlore.dev>
+In-Reply-To: <138807@nixpkgs.nixlore.dev>
+References: <138807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138865#pullrequestreview-761628794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138807#pullrequestreview-761629743
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-regression in pgcli
-
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
 ```
- https://github.com/NixOS/nixpkgs/pull/138865
-
-2 packages failed to build:
-pgcli python38Packages.pgcli
-
-4 packages built:
-litecli mycli python38Packages.cli-helpers python39Packages.cli-helpers
+<pkg-name>: <subject-line>
 ```
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+
+in your case, please have a commit per new package
