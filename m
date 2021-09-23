@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.7.1 -> 0.8.1
-Date: Thu, 23 Sep 2021 01:30:58 +0000
-Message-ID: <139030.merged.1632360658@nixpkgs.nixlore.dev>
-In-Reply-To: <139030@nixpkgs.nixlore.dev>
-References: <139030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 0.16.1 -> 0.17.0
+Date: Thu, 23 Sep 2021 01:32:25 +0000
+Message-ID: <139024.c925446151@nixpkgs.nixlore.dev>
+In-Reply-To: <139024@nixpkgs.nixlore.dev>
+References: <139024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139024#issuecomment-925446151
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77eb0d932086c27267a21d484267fbde1b628f05.
+release notes https://gleam.run/news/gleam-v0.17-released/
