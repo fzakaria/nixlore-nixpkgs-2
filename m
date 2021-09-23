@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.5.20 -> 0.5.22
-Date: Thu, 23 Sep 2021 14:24:16 +0000
-Message-ID: <133719.merged.1632407056@nixpkgs.nixlore.dev>
-In-Reply-To: <133719@nixpkgs.nixlore.dev>
-References: <133719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/libreddit: service hardening and test
+Date: Thu, 23 Sep 2021 21:28:12 +0000
+Message-ID: <133771.c926174891@nixpkgs.nixlore.dev>
+In-Reply-To: <133771@nixpkgs.nixlore.dev>
+References: <133771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133719
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133771#issuecomment-926174891
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f2b8b7b634dc704cdb6eefde9f44ea9425525f0.
+Any update?
