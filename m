@@ -1,42 +1,59 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pantheon.wingpanel-indicator-sound: pin vala version
-Date: Thu, 23 Sep 2021 13:38:30 +0000
-Message-ID: <139163.patch.220f1573eda5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pantheon.gala: 6.0.1 -> 6.2.0
+Date: Thu, 23 Sep 2021 13:38:31 +0000
+Message-ID: <139163.patch.7dd555c5acff@nixpkgs.nixlore.dev>
 In-Reply-To: <139163@nixpkgs.nixlore.dev>
 References: <139163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163/commits/220f1573eda50e5c872cb8b754c50bd09778f7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163/commits/7dd555c5acff8266b7e2cf7b84dc4ede4aff70fe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/desktop/wingpanel-indicators/sound/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/desktop/gala/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-index fcaf06de0113..55f27d606467 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 280a6a07576d..3f674075133e 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv
+ , fetchFromGitHub
+ , nix-update-script
+-, fetchpatch
+ , pantheon
+ , pkg-config
  , meson
- , python3
- , ninja
--, vala
-+, vala_0_52
- , gtk3
- , granite
- , wingpanel
-@@ -50,7 +50,9 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     python3
--    vala
-+    # Does not build with vala 0.54
-+    # https://github.com/elementary/wingpanel-indicator-sound/issues/219
-+    vala_0_52
+@@ -30,13 +29,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gala";
+-  version = "6.0.1";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "0xp9vviamzdwlcnx4836sxaz2pyfkxswgvjm73ppn7fkdm0zjpzx";
++    sha256 = "1yxsfshahaxiqs5waj4v96rhjhdgyd1za4pwlg3vqq51p75k2b1g";
+   };
+ 
+   passthru = {
+@@ -75,12 +74,6 @@ stdenv.mkDerivation rec {
    ];
  
-   buildInputs = [
+   patches = [
+-    # Upstream code not respecting our localedir
+-    # https://github.com/elementary/gala/pull/1205
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/605aa10ea2a78650e001b2a247c5f7afce478b05.patch";
+-      sha256 = "0bg67wzrnmx8nlw93i35vhyfx8al0bj0lacgci98vwlp2m1jgbd2";
+-    })
+     ./plugins-dir.patch
+   ];
+ 
