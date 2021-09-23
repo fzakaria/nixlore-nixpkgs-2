@@ -1,58 +1,52 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-functions-core-tools unable to interface with azure
-Date: Thu, 23 Sep 2021 06:31:04 +0000
-Message-ID: <139102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dictdDBs.wiktionary: 20210901 -> 20210920
+Date: Thu, 23 Sep 2021 06:40:32 +0000
+Message-ID: <139094.c925542760@nixpkgs.nixlore.dev>
+In-Reply-To: <139094@nixpkgs.nixlore.dev>
+References: <139094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139102
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139094#issuecomment-925542760
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 139094` at 435b3894 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Azure Functions Core Tools in nixpkgs is great for developing Functions locally, however all functionality to get/publish settings from a Function running on Azure or to publish an app itself doesn't seem to work.
+  1 package built successfully:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+- dictdDBs.wiktionary
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/dict/wiktionary/default.nix:17:3:
 ```
-$ az functionapp show --resource-group foobar --name foobar
+   |
+17 |   installPhase = ''
+   |   ^
 ```
-_output that shows that azure cli is logged in and able to see the functionapp resource_
+--------
+
+Result of `nixpkgs-review pr 139094` at 435b3894 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dictdDBs.wiktionary
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/dict/wiktionary/default.nix:17:3:
 ```
-$ func azure functionapp fetch-app-settings foobar
+   |
+17 |   installPhase = ''
+   |   ^
 ```
-_No such ffile or directory_
-
-### Expected behavior
-
-this should have responded with the app settings for the _foobar_ function
-
-### Notify maintainers
-
-@jshcmpbll 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - nixpkgs: `/home/mathijs/Projects/nixpkgs`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- azure-functions-core-tools
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139102
