@@ -1,36 +1,101 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dictdDBs.wiktionary: 20210901 -> 20210920
-Date: Thu, 23 Sep 2021 05:36:01 +0000
-Message-ID: <139094.patch.435b3894c495@nixpkgs.nixlore.dev>
-In-Reply-To: <139094@nixpkgs.nixlore.dev>
-References: <139094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.wadllib: 1.3.5 -> 1.3.6
+Date: Thu, 23 Sep 2021 05:39:38 +0000
+Message-ID: <139091.c925519484@nixpkgs.nixlore.dev>
+In-Reply-To: <139091@nixpkgs.nixlore.dev>
+References: <139091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139094/commits/435b3894c495ca7ebccee4b212f1f9259c7f42dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139091#issuecomment-925519484
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dict/wiktionary/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139091` at 1dbe047a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/dict/wiktionary/default.nix b/pkgs/servers/dict/wiktionary/default.nix
-index faf87a904831..98e223010480 100644
---- a/pkgs/servers/dict/wiktionary/default.nix
-+++ b/pkgs/servers/dict/wiktionary/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dict-db-wiktionary";
--  version = "20210901";
-+  version = "20210920";
- 
-   src = fetchurl {
-     url = "https://dumps.wikimedia.org/enwiktionary/${version}/enwiktionary-${version}-pages-articles.xml.bz2";
--    sha256 = "S87E0aAFITOTugvsXOmbq8+P/LS2J+GmFvJYeYj79PM=";
-+    sha256 = "UeufbpSpRL+JrU3SkhxzWJncEsrM1es88grRmFwGABk=";
-   };
- 
-   # script in nixpkgs does not support python2
+  1 package failed to build:
+
+- devpi-client <https://gist.github.com/7ec46684ab83f6ebe2d182ca7a95cfa5>
+
+  19 packages built successfully:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- flatpak-builder
+- haskellPackages.cabal2nix-unstable
+- hydra-unstable
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python38Packages.breezy
+- python38Packages.check-manifest
+- python38Packages.launchpadlib
+- python38Packages.lazr-restfulclient
+- python38Packages.wadllib
+- python39Packages.check-manifest
+- python39Packages.launchpadlib
+- python39Packages.lazr-restfulclient
+- python39Packages.wadllib
+- vcstool
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/wadllib/default.nix:25:5:
+```
+   |
+25 |     license = licenses.lgpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 139091` at 1dbe047a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- devpi-client <https://gist.github.com/dc52a66c56408fc9fe2b94fdf5bec5b9>
+
+  19 packages built successfully:
+
+- breezy (python39Packages.breezy)
+- cabal2nix
+- dep2nix
+- flatpak-builder
+- haskellPackages.cabal2nix-unstable
+- hydra-unstable
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python38Packages.breezy
+- python38Packages.check-manifest
+- python38Packages.launchpadlib
+- python38Packages.lazr-restfulclient
+- python38Packages.wadllib
+- python39Packages.check-manifest
+- python39Packages.launchpadlib
+- python39Packages.lazr-restfulclient
+- python39Packages.wadllib
+- vcstool
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/wadllib/default.nix:25:5:
+```
+   |
+25 |     license = licenses.lgpl3;
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
