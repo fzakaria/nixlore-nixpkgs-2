@@ -1,39 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecfg: 0.20.0 -> 0.21.0
-Date: Thu, 23 Sep 2021 01:57:22 +0000
-Message-ID: <139062.patch.46ac74d06b45@nixpkgs.nixlore.dev>
-In-Reply-To: <139062@nixpkgs.nixlore.dev>
-References: <139062@nixpkgs.nixlore.dev>
+Subject: Packaging request: Gigalixir CLI
+Date: Thu, 23 Sep 2021 02:00:35 +0000
+Message-ID: <139063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139062/commits/46ac74d06b45fec0e66f7dccdbb041b6a9320678
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139063
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubecfg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Gigalixir is a hosting provider for Elixir apps. Its CLI is currently available on PyPi https://pypi.org/project/gigalixir/
 
-diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-index 7c04f6e9eb94..61e291340568 100644
---- a/pkgs/applications/networking/cluster/kubecfg/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecfg/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildGoPackage, fetchFromGitHub, ... }:
- 
--let version = "0.20.0"; in
-+let version = "0.21.0"; in
- 
- buildGoPackage {
-   pname = "kubecfg";
-@@ -10,7 +10,7 @@ buildGoPackage {
-     owner = "bitnami";
-     repo = "kubecfg";
-     rev = "v${version}";
--    sha256 = "sha256-7lBIqaozVBoiYYOTqAxq9h2N+Y3JFwLaunCykILOmPU=";
-+    sha256 = "sha256-Wu7+Xmb7ha3OG37DzLg2+/Sr9hB5oD3OIkC9h9Fa4QA=";
-   };
- 
-   goPackagePath = "github.com/bitnami/kubecfg";
+* homepage URL: https://www.gigalixir.com/
+* source URL: https://github.com/gigalixir/gigalixir-cli
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139063
