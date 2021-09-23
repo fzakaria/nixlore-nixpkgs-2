@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-machete: switch to github version to enable tests
-Date: Thu, 23 Sep 2021 12:59:19 +0000
-Message-ID: <139021.merged.1632401959@nixpkgs.nixlore.dev>
-In-Reply-To: <139021@nixpkgs.nixlore.dev>
-References: <139021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-unbound-exporter: unstable-2021-03-17 -> unstable-2021-09-18
+Date: Thu, 23 Sep 2021 13:00:18 +0000
+Message-ID: <139035.c925794047@nixpkgs.nixlore.dev>
+In-Reply-To: <139035@nixpkgs.nixlore.dev>
+References: <139035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139035#issuecomment-925794047
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5d01eecbadf616282b0bc321d86fdc52d7fd7a.
+https://github.com/svartalf/unbound-telemetry/compare/7f1b6d4e9e4b6a3216a78c23df745bcf8fc84021...master
