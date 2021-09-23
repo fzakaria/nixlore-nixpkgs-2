@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "elliot-u410" <elliot-u410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] helm: fix #79177 on linux
-Date: Thu, 23 Sep 2021 15:57:14 +0000
-Message-ID: <137146.c925945111@nixpkgs.nixlore.dev>
-In-Reply-To: <137146@nixpkgs.nixlore.dev>
-References: <137146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
+Date: Thu, 23 Sep 2021 23:07:00 +0000
+Message-ID: <137342.c926224789@nixpkgs.nixlore.dev>
+In-Reply-To: <137342@nixpkgs.nixlore.dev>
+References: <137342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137146#issuecomment-925945111
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342#issuecomment-926224789
+X-GitHub-Login: elliot-u410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Can someone test on Darwin?
+@SuperSandro2000 @r-rmcgibbo This should be all set!
