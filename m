@@ -1,30 +1,29 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add pycurl
-Date: Thu, 23 Sep 2021 08:39:12 +0000
-Message-ID: <139125.patch.8f5bbfe69781@nixpkgs.nixlore.dev>
-In-Reply-To: <139125@nixpkgs.nixlore.dev>
-References: <139125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.deemix: 3.4.4 -> 3.5.1
+Date: Thu, 23 Sep 2021 08:39:20 +0000
+Message-ID: <139108.c925611476@nixpkgs.nixlore.dev>
+In-Reply-To: <139108@nixpkgs.nixlore.dev>
+References: <139108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139125/commits/8f5bbfe6978155d8c965cd81efeb36411b8240db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139108#issuecomment-925611476
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/moonraker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 139108` at fde56dbd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/moonraker/default.nix b/pkgs/servers/moonraker/default.nix
-index 8a3a54bc65ae..00d721be2e83 100644
---- a/pkgs/servers/moonraker/default.nix
-+++ b/pkgs/servers/moonraker/default.nix
-@@ -11,6 +11,7 @@ let
-     inotify-simple
-     libnacl
-     paho-mqtt
-+    pycurl
-   ]);
- in stdenvNoCC.mkDerivation rec {
-   pname = "moonraker";
+  2 packages built successfully:
+
+- python38Packages.deemix
+- python39Packages.deemix
+
+--------
+
+Result of `nixpkgs-review pr 139108` at fde56dbd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.deemix
+- python39Packages.deemix
