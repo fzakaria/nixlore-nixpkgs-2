@@ -1,100 +1,84 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_gcr:_3.40.0_=E2=86=92_3.41.0?=
-Date: Thu, 23 Sep 2021 11:30:01 +0000
-Message-ID: <139144.patch.44c652961bcc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_gnome.yelp:_40.3_=E2=86=92_41.1?=
+Date: Thu, 23 Sep 2021 11:30:02 +0000
+Message-ID: <139144.patch.afcfdd462efe@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/44c652961bccb5395d056e9a00ec755c6ce84f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/afcfdd462efefcf4e281dc60fbbbec8834576064
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://ftp.gnome.org/pub/GNOME/sources/yelp/41/yelp-41.beta.news
+https://ftp.gnome.org/pub/GNOME/sources/yelp/41/yelp-41.beta2.news
+https://ftp.gnome.org/pub/GNOME/sources/yelp/41/yelp-41.0.news
+https://ftp.gnome.org/pub/GNOME/sources/yelp/41/yelp-41.1.news
 ---
- pkgs/development/libraries/gcr/default.nix | 34 ++++++++++++++--------
- 1 file changed, 22 insertions(+), 12 deletions(-)
+ pkgs/desktops/gnome/core/yelp/default.nix | 44 +++++++++++++++++------
+ 1 file changed, 34 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/gcr/default.nix b/pkgs/development/libraries/gcr/default.nix
-index 37238a5f59ec..9c97faaa45cb 100644
---- a/pkgs/development/libraries/gcr/default.nix
-+++ b/pkgs/development/libraries/gcr/default.nix
-@@ -11,6 +11,9 @@
- , libtasn1
- , gtk3
- , pango
-+, libsecret
-+, openssh
-+, systemd
- , gobject-introspection
- , makeWrapper
- , libxslt
-@@ -22,22 +25,15 @@
+diff --git a/pkgs/desktops/gnome/core/yelp/default.nix b/pkgs/desktops/gnome/core/yelp/default.nix
+index 746866fc9c20..b1e094292bf1 100644
+--- a/pkgs/desktops/gnome/core/yelp/default.nix
++++ b/pkgs/desktops/gnome/core/yelp/default.nix
+@@ -1,23 +1,47 @@
+-{ lib, stdenv, gettext, fetchurl, webkitgtk, pkg-config, gtk3, glib
+-, gnome, sqlite
+-, itstool, libxml2, libxslt, gst_all_1
+-, wrapGAppsHook }:
++{ lib
++, stdenv
++, gettext
++, fetchurl
++, webkitgtk_4_1
++, pkg-config
++, gtk3
++, glib
++, gnome
++, sqlite
++, itstool
++, libxml2
++, libxslt
++, gst_all_1
++, wrapGAppsHook
++}:
  
  stdenv.mkDerivation rec {
-   pname = "gcr";
--  version = "3.40.0";
-+  version = "3.41.0";
-+
-+  outputs = [ "out" "dev" ];
+   pname = "yelp";
+-  version = "40.3";
++  version = "41.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "udNkWl/ZU6VChcxk1PwEZzZGPb1NzCXK9ce1m+0wJ/U=";
-+    sha256 = "CQn8SeqK1IMtJ1ZP8v0dxmZpbioHxzlBxIgp5gVy2gE=";
+     url = "mirror://gnome/sources/yelp/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-oXOEeFHyYYm+eOy7EAFdU52Mzv/Hwj6GNUkrw62l7iM=";
++    sha256 = "sha256-RWpkFWR7zusBWbkLNVP/MocozymmCPzggCQjJQTMuHQ=";
    };
  
--  postPatch = ''
--    patchShebangs build/ gcr/fixtures/
--
--    chmod +x meson_post_install.py
--    patchShebangs meson_post_install.py
--  '';
--
--  outputs = [ "out" "dev" ];
--
-   nativeBuildInputs = [
-     pkg-config
-     meson
-@@ -56,6 +52,9 @@ stdenv.mkDerivation rec {
-     libgcrypt
-     libtasn1
-     pango
-+    libsecret
-+    openssh
-+    systemd
+-  nativeBuildInputs = [ pkg-config gettext itstool wrapGAppsHook ];
++  nativeBuildInputs = [
++    pkg-config
++    gettext
++    itstool
++    wrapGAppsHook
++  ];
++
+   buildInputs = [
+-    gtk3 glib webkitgtk sqlite
+-    libxml2 libxslt gnome.yelp-xsl
++    gtk3
++    glib
++    webkitgtk_4_1
++    sqlite
++    libxml2
++    libxslt
++    gnome.yelp-xsl
+     gnome.adwaita-icon-theme
+-    gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
    ];
  
-   propagatedBuildInputs = [
-@@ -70,10 +69,22 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dgtk_doc=false"
-+    # We are still using ssh-agent from gnome-keyring.
-+    # https://github.com/NixOS/nixpkgs/issues/140824
-+    "-Dssh_agent=false"
-   ];
- 
-   doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
- 
-+  PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
-+
-+  postPatch = ''
-+    patchShebangs build/ gcr/fixtures/
-+
-+    chmod +x meson_post_install.py
-+    patchShebangs meson_post_install.py
-+  '';
-+
-   preFixup = ''
-     wrapProgram "$out/bin/gcr-viewer" \
-       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-@@ -82,7 +93,6 @@ stdenv.mkDerivation rec {
    passthru = {
-     updateScript = gnome.updateScript {
-       packageName = pname;
--      versionPolicy = "odd-unstable";
-     };
-   };
- 
