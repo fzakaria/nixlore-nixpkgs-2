@@ -1,53 +1,47 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hedgedoc: 1.8.2 -> 1.9.0, fixes CVE-2021-39175
-Date: Thu, 23 Sep 2021 22:06:18 +0000
-Message-ID: <139238.patch.4eb0a2b3cbb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yarn2nix: run `nix-prefetch-git` with `--fetch-submodules`
+Date: Thu, 23 Sep 2021 22:06:19 +0000
+Message-ID: <139238.patch.c20fbabd9bf3@nixpkgs.nixlore.dev>
 In-Reply-To: <139238@nixpkgs.nixlore.dev>
 References: <139238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139238/commits/4eb0a2b3cbb7f94114364680100129e7b4920bfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139238/commits/c20fbabd9bf3f6e5c1cefb79ad5aa0da7681c8a7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/hedgedoc/hedgedoc/releases/tag/1.9.0
+`pkgs.fetchgit` uses `fetchSubmodules = true;` by default, however
+`nix-prefetch-git` doesn't. This means that hashes for a Git repository
+with fetched submodules will be wrong in `yarn.nix`.
 
-As documented in the Nix expression, I unfortunately had to patch
-`yarn.lock` manually (the `yarn.nix` result isn't affected by this). By
-adding a `git+https`-prefix to
-`midi "https://github.com/paulrosen/MIDI.js.git#abcjs"` in the lock-file
-I ensured that `yarn` actually uses the `MIDI.js` from the offline-cache
-from `yarn2nix` rather than trying to download a tarball from GitHub.
+Considering that this got unnoticed before, it seems as if this case is
+an exception to a certain degree.
 
-Also, this release contains a fix for CVE-2021-39175 which doesn't seem
-to be backported to 1.8. To quote NVD[1]:
+An exemplary problem is the last `hedgedoc` update[1] where
+`js-sequence-diagrams` - a Git repo with submodules - from upstream's
+package.json caused a hash mismatch. This got unnoticed because
+`nix-build --check` doesn't seem to reveal these issues for fixed-output
+derivations.
 
-> In versions prior to 1.9.0, an unauthenticated attacker can inject
-> arbitrary JavaScript into the speaker-notes of the slide-mode feature
-> by embedding an iframe hosting the malicious code into the slides or by
-> embedding the HedgeDoc instance into another page.
+[1] https://github.com/NixOS/nixpkgs/pull/139238
 
-Even though it "only" has a medium rating by NVD (6.1), this seems
-rather problematic to me (also, GitHub rates this as "High"), so it's
-actually a candidate for a backport.
-
-[1] https://nvd.nist.gov/vuln/detail/CVE-2021-39175
-
-(cherry picked from commit 0a10c17c8d01e5f9fefa3d6dbb7802a3cbce7e23)
+(cherry picked from commit 46c98ae1327b7d14af1927fda971762e5ee53dfe)
 ---
- pkgs/servers/web-apps/hedgedoc/default.nix  |   20 +-
- pkgs/servers/web-apps/hedgedoc/package.json |   56 +-
- pkgs/servers/web-apps/hedgedoc/yarn.lock    | 4961 ++++++++++---------
- pkgs/servers/web-apps/hedgedoc/yarn.nix     | 3914 ++++++++-------
- 4 files changed, 4518 insertions(+), 4433 deletions(-)
+ .../tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 651733 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.nix b/pkgs/servers/web-apps/hedgedoc/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4eb0a2b3cbb7f94114364680100129e7b4920bfb.patch
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+index cebe7c715d1b..144f1fdc9877 100644
+--- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
++++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/generateNix.js
+@@ -33,7 +33,7 @@ const { execFileSync } = require('child_process')
+ 
+ function prefetchgit(url, rev) {
+   return JSON.parse(
+-    execFileSync("nix-prefetch-git", ["--rev", rev, url], {
++    execFileSync("nix-prefetch-git", ["--rev", rev, url, "--fetch-submodules"], {
+       stdio: [ "ignore", "pipe", "ignore" ],
+       timeout: 60000,
+     })
