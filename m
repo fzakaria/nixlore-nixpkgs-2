@@ -1,39 +1,32 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libgudev: 236 -> 237
+Subject: [PATCH 1/1] unifi6: 6.2.26 -> 6.4.54
 Date: Thu, 23 Sep 2021 11:28:54 +0000
-Message-ID: <139144.patch.9dbc996429d9@nixpkgs.nixlore.dev>
-In-Reply-To: <139144@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev>
+Message-ID: <139145.patch.4424a001140d@nixpkgs.nixlore.dev>
+In-Reply-To: <139145@nixpkgs.nixlore.dev>
+References: <139145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/9dbc996429d9a2a07be707f4023a5ca2b78893b4
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139145/commits/4424a001140dd376598bad4a8031d48acc84cf52
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/libgudev/-/blob/237/NEWS
 ---
- pkgs/development/libraries/libgudev/default.nix | 4 ++--
+ pkgs/servers/unifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index 6fd108b3b7a6..87061ae6559a 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgudev";
--  version = "236";
-+  version = "237";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "094mgjmwgsgqrr1i0vd20ynvlkihvs3vgbmpbrhswjsrdp86j0z5";
-+    sha256 = "1al6nr492nzbm8ql02xhzwci2kwb1advnkaky3j9636jf08v41hd";
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index 070324a5a15a..d2cbf8c0d520 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -52,7 +52,7 @@ in rec {
    };
  
-   nativeBuildInputs = [
+   unifi6 = generic {
+-    version = "6.2.26";
+-    sha256 = "15mwl02v50j30vvsmky9kp42i04y38kipapczyi5srhbd9jddyh3";
++    version = "6.4.54";
++    sha256 = "05z0r47p6cl7yi7f9a40xrsr61ndm2904vway59q1acws5i5mm9g";
+   };
+ }
