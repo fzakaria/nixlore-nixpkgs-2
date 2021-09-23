@@ -1,76 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pantheon.elementary-photos: 2.7.1 -> 2.7.2
-Date: Thu, 23 Sep 2021 13:38:32 +0000
-Message-ID: <139163.patch.6adf8ac2815e@nixpkgs.nixlore.dev>
-In-Reply-To: <139163@nixpkgs.nixlore.dev>
-References: <139163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.compiler.ghc*: refactor how derivation names work
+Date: Thu, 23 Sep 2021 13:38:34 +0000
+Message-ID: <139164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163/commits/6adf8ac2815e1e58a1ada7b72be46303abefc4d0
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139164
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../apps/elementary-photos/default.nix        | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-index d1206c9d0ae0..61ec86dec44e 100644
---- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-@@ -1,12 +1,11 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pantheon
- , meson
- , ninja
- , pkg-config
--, vala
-+, vala_0_52
- , desktop-file-utils
- , gtk3
- , libaccounts-glib
-@@ -35,7 +34,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-photos";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   repoName = "photos";
- 
-@@ -43,18 +42,9 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "1dql14k43rv3in451amiwv4z71hz3ailx67hd8gw1ka3yw12128p";
-+    sha256 = "1zq9zfsc987vvrzadw9xqi3rlbi4jv2s82axkgy7ijm3ibi58ddc";
-   };
- 
--  patches = [
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/photos/pull/629
--    (fetchpatch {
--      url = "https://github.com/elementary/photos/commit/e5230a4305381734e93f1e3d1177da21a8a4121b.patch";
--      sha256 = "1igqq51sj1sx6rl8yrw037jsgnaxfwzfs0m6pqzb9q4jvfdimzfi";
--    })
--  ];
--
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = "pantheon.${pname}";
-@@ -68,7 +58,9 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     python3
--    vala
-+    # Does not build with vala 0.54
-+    # https://github.com/elementary/photos/issues/638
-+    vala_0_52
-     wrapGAppsHook
-   ];
- 
+* Use `pname` and `version` everywhere
+* Move `-binary` suffix *before* the version in order to not confuse `parseDrvName` etc.
+* Add `variantSuffix` as contributed by @nh2 (with a fix for GHC HEAD which no longer has `integer-simple`, but bignum backend `native`)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139164
+base-commit: 14d020bf067d32b08afa94bff1303d488816b04d
