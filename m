@@ -1,35 +1,63 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-key-confirmer: init at 0.1
-Date: Thu, 23 Sep 2021 20:49:34 +0000
-Message-ID: <139228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssh-key-confirmer: init at 0.1
+Date: Thu, 23 Sep 2021 20:49:35 +0000
+Message-ID: <139228.patch.c48c82533b47@nixpkgs.nixlore.dev>
+In-Reply-To: <139228@nixpkgs.nixlore.dev>
+References: <139228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139228/commits/c48c82533b4701e9e40c30339a0bcf96cef3f239
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR adds the quite new [ssh-key-confirm](https://github.com/benjojo/ssh-key-confirmer) tool in its first release to the nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139228
-base-commit: e782199039dde97231cca3c9a958211857bf0a4d
+ .../networking/ssh-key-confirmer/default.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/networking/ssh-key-confirmer/default.nix
+
+diff --git a/pkgs/tools/networking/ssh-key-confirmer/default.nix b/pkgs/tools/networking/ssh-key-confirmer/default.nix
+new file mode 100644
+index 000000000000..c7a90aee5236
+--- /dev/null
++++ b/pkgs/tools/networking/ssh-key-confirmer/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, buildGoModule }:
++
++buildGoModule rec {
++  pname = "ssh-key-confirmer";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "benjojo";
++    repo = "ssh-key-confirmer";
++    rev = "v${version}";
++    sha256 = "18whj9ds3rpjj5b71lbadi37ps99v13nnmkn3vq28x6cqfdy6w09";
++  };
++
++  vendorSha256 = "0v9yw6v8fj6dqgbkks4pnmvxx9b7jqdy7bn7ywddk396sbsxjiqa";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Test ssh login key acceptance without having the private key";
++    homepage = "https://github.com/benjojo/ssh-key-confirmer";
++    license = licenses.mit;
++    maintainers = with maintainers; [ oxzi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6faddfc54371..9e06f11722d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1828,6 +1828,8 @@ with pkgs;
+ 
+   ssh-import-id = python3Packages.callPackage ../tools/admin/ssh-import-id { };
+ 
++  ssh-key-confirmer = callPackage ../tools/networking/ssh-key-confirmer { };
++
+   sshchecker = callPackage ../tools/security/sshchecker { };
+ 
+   titaniumenv = callPackage ../development/mobile/titaniumenv { };
