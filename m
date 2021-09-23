@@ -1,15 +1,15 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] imagemagick: 7.1.0-6 -> 7.1.0-8
-Date: Thu, 23 Sep 2021 17:37:29 +0000
-Message-ID: <139198.merged.1632418649@nixpkgs.nixlore.dev>
-In-Reply-To: <139198@nixpkgs.nixlore.dev>
-References: <139198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: alpha-0.6.2 -> alpha-0.7.1
+Date: Thu, 23 Sep 2021 17:38:49 +0000
+Message-ID: <139191.merged.1632418729@nixpkgs.nixlore.dev>
+In-Reply-To: <139191@nixpkgs.nixlore.dev>
+References: <139191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139191
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 056a3c1fae30d06d14b171b9023743c21a23ec1a.
+Merged into master as f0f08efd5f0f0a81d8cd4ef916690dd3c7d2e95d.
