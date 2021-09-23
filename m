@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.6.3 -> 3.7.0
-Date: Thu, 23 Sep 2021 19:29:10 +0000
-Message-ID: <139189.merged.1632425350@nixpkgs.nixlore.dev>
-In-Reply-To: <139189@nixpkgs.nixlore.dev>
-References: <139189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.auth0-python: 3.17.0 -> 3.18.0
+Date: Thu, 23 Sep 2021 19:29:19 +0000
+Message-ID: <139215.c926093952@nixpkgs.nixlore.dev>
+In-Reply-To: <139215@nixpkgs.nixlore.dev>
+References: <139215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139215#issuecomment-926093952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d2ed13aaa8bee5b6a3a81118fa4fd6978df2c13.
+Result of `nixpkgs-review pr 139215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.auth0-python
+- python39Packages.auth0-python
