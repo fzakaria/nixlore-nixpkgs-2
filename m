@@ -1,36 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi6: 6.2.26 -> 6.4.54
-Date: Thu, 23 Sep 2021 11:28:53 +0000
-Message-ID: <139145@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] libgudev: 236 -> 237
+Date: Thu, 23 Sep 2021 11:28:54 +0000
+Message-ID: <139144.patch.9dbc996429d9@nixpkgs.nixlore.dev>
+In-Reply-To: <139144@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139145
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/9dbc996429d9a2a07be707f4023a5ca2b78893b4
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://community.ui.com/releases/UniFi-Network-Application-6-4-54/c1be3b7f-44c4-4d6f-af1e-707bf017110d
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- https://gitlab.gnome.org/GNOME/libgudev/-/blob/237/NEWS
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139145
-base-commit: 29d3066ca12b8ed04073135c7ab78bde303b838b
+ pkgs/development/libraries/libgudev/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+index 6fd108b3b7a6..87061ae6559a 100644
+--- a/pkgs/development/libraries/libgudev/default.nix
++++ b/pkgs/development/libraries/libgudev/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgudev";
+-  version = "236";
++  version = "237";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "094mgjmwgsgqrr1i0vd20ynvlkihvs3vgbmpbrhswjsrdp86j0z5";
++    sha256 = "1al6nr492nzbm8ql02xhzwci2kwb1advnkaky3j9636jf08v41hd";
+   };
+ 
+   nativeBuildInputs = [
