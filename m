@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_discord:_0.0.15_=E2=86=92_0.0.16?=
-Date: Thu, 23 Sep 2021 12:51:26 +0000
-Message-ID: <139157.closed.1632401486@nixpkgs.nixlore.dev>
-In-Reply-To: <139157@nixpkgs.nixlore.dev>
-References: <139157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.6.0 -> 0.6.1
+Date: Thu, 23 Sep 2021 12:53:29 +0000
+Message-ID: <139085.merged.1632401609@nixpkgs.nixlore.dev>
+In-Reply-To: <139085@nixpkgs.nixlore.dev>
+References: <139085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139085
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 05b0520c693e8754e657952a38dfd96c19e3f7cd.
