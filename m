@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pymatgen: 2022.0.12 -> 2022.0.14
-Date: Thu, 23 Sep 2021 20:59:04 +0000
-Message-ID: <139229.patch.d2ae043202c5@nixpkgs.nixlore.dev>
-In-Reply-To: <139229@nixpkgs.nixlore.dev>
-References: <139229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gigalixir: init 1.2.3
+Date: Thu, 23 Sep 2021 21:00:14 +0000
+Message-ID: <139212.rc715151174@nixpkgs.nixlore.dev>
+In-Reply-To: <139212.rc715085605@nixpkgs.nixlore.dev>
+References: <139212@nixpkgs.nixlore.dev> <139212.rc715085605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139229/commits/d2ae043202c50efbe8ecca61f2e1b308e846a813
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212#discussion_r715151174
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymatgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/gigalixir/default.nix b/pkgs/development/python-modules/gigalixir/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    qrcode
+> +    pyopenssl
+> +  ];
+> +
+> +  checkInputs = [
+> +    httpretty
+> +    sure
+> +    pytest-runner
 
-diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
-index 56e436e96d2c..cc262e004fd3 100644
---- a/pkgs/development/python-modules/pymatgen/default.nix
-+++ b/pkgs/development/python-modules/pymatgen/default.nix
-@@ -21,11 +21,11 @@
- 
- buildPythonPackage rec {
-   pname = "pymatgen";
--  version = "2022.0.12";
-+  version = "2022.0.14";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bad712c883a12d774a8a58c35abc5d582c5e5eafdbb5351dc06ebe98c28bd135";
-+    sha256 = "03d24ebafc21becab376c26de09437dd5cfb7bda7099046194e95b4c9fa35209";
-   };
- 
-   nativeBuildInputs = [ glibcLocales ];
+Done
