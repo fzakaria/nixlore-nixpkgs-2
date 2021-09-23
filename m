@@ -1,45 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.auth0-python: 3.17.0 -> 3.18.0
-Date: Thu, 23 Sep 2021 19:16:21 +0000
-Message-ID: <139215.patch.e1c56ff290fe@nixpkgs.nixlore.dev>
-In-Reply-To: <139215@nixpkgs.nixlore.dev>
-References: <139215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: fix app_id by moving bin/.plasmashell-wrapped to
+Date: Thu, 23 Sep 2021 19:17:20 +0000
+Message-ID: <139213.rc715083804@nixpkgs.nixlore.dev>
+In-Reply-To: <139213.patch.50b663f754d8@nixpkgs.nixlore.dev>
+References: <139213@nixpkgs.nixlore.dev> <139213.patch.50b663f754d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139215/commits/e1c56ff290fe78847082dacc1ea33aaa564e2098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139213#discussion_r715083804
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/auth0-python/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
+> @@ -59,6 +59,13 @@ mkDerivation {
+>        --replace 'query_qmake(QtBinariesDir QT_INSTALL_BINS)' 'set(QtBinariesDir "${lib.getBin qttools}/bin")'
+>    '';
+>  
+> +  postFixup = ''
 
-diff --git a/pkgs/development/python-modules/auth0-python/default.nix b/pkgs/development/python-modules/auth0-python/default.nix
-index 6d47f95e7564..41e0ede31c5d 100644
---- a/pkgs/development/python-modules/auth0-python/default.nix
-+++ b/pkgs/development/python-modules/auth0-python/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "auth0-python";
--  version = "3.17.0";
-+  version = "3.18.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7b21bf91859ea56ac3b665efe5e73340c65dfd30de01081ff334a18a35a188a6";
-+    sha256 = "sha256-jitJF+puXaLv3qyJOjLFetzxRpnlbi4BKS0TzDmCRe8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -30,6 +30,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # tries to ping websites (e.g. google.com)
-     "can_timeout"
-+    "test_options_are_created_by_default"
-+    "test_options_are_used_and_override"
-   ];
- 
-   pythonImportsCheck = [ "auth0" ];
+Can't we add argv0 to makeWrapper?
+
+Also this needs a comment.
