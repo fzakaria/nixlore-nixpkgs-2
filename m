@@ -1,26 +1,17 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Waydroid
-Date: Thu, 23 Sep 2021 10:20:22 +0000
-Message-ID: <139140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.24.2.4973-2b1b51db9 -> 1.24.3.5033-757abe6b4
+Date: Thu, 23 Sep 2021 10:22:03 +0000
+Message-ID: <139139.r761835940@nixpkgs.nixlore.dev>
+In-Reply-To: <139139@nixpkgs.nixlore.dev>
+References: <139139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139140
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139139#pullrequestreview-761835940
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Waydroid uses Linux namespaces (user, pid, uts, net, mount, ipc) to run a full Android system in a container and provide Android applications on any GNU/Linux-based platform.
+Approved.
 
-The Android inside the container has direct access to needed hardwares.
-
-**Metadata**
-
-* homepage URL: https://waydro.id/
-* source URL: https://github.com/waydroid/waydroid
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139140
+Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
