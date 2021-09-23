@@ -1,35 +1,174 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "GRBurst" <GRBurst@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] runescape: init at 2.2.9
-Date: Thu, 23 Sep 2021 16:38:39 +0000
-Message-ID: <139193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] RuneScape: init at 2.2.7
+Date: Thu, 23 Sep 2021 16:38:40 +0000
+Message-ID: <139193.patch.d24380d4f751@nixpkgs.nixlore.dev>
+In-Reply-To: <139193@nixpkgs.nixlore.dev>
+References: <139193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193/commits/d24380d4f751129166f18c6dcf81b60738e4c528
 X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Playing Runescape on NixOS. I've been using it locally for quite some time now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: GRBurst <GRBurst@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139193
-base-commit: c93472b02ca7750ad146f355142d5536fdbb8626
+ pkgs/games/runescape3/default.nix | 134 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |   2 +
+ 2 files changed, 136 insertions(+)
+ create mode 100644 pkgs/games/runescape3/default.nix
+
+diff --git a/pkgs/games/runescape3/default.nix b/pkgs/games/runescape3/default.nix
+new file mode 100644
+index 000000000000..7667aa3fe2ad
+--- /dev/null
++++ b/pkgs/games/runescape3/default.nix
+@@ -0,0 +1,134 @@
++{ stdenv, buildFHSUserEnv, dpkg, glibc, gcc-unwrapped, autoPatchelfHook, fetchurl, wrapGAppsHook
++  , xlibs, gnome2, xorg
++  , libSM, libXxf86vm, libX11, glib, pango, gdk_pixbuf, cairo, gtk2-x11, zlib, libcap_progs, openssl, openssl_1_0_2
++  , libpulseaudio
++  , SDL2, xorg_sys_opengl, libGL
++}:
++let
++
++  # Please keep the version x.y.0.z and do not update to x.y.76.z because the
++  # source of the latter disappears much faster.
++  version = "2.2.7";
++
++  src = fetchurl {
++    url = "https://content.runescape.com/downloads/ubuntu/pool/non-free/r/runescape-launcher/runescape-launcher_2.2.7_amd64.deb";
++    sha256 = "0m5ydk7aynkdaxifh8pwn1ckanibnf50i4p3vv2159cqpzpf6wgc";
++  };
++
++  runescape = stdenv.mkDerivation {
++    # name = "runescape-launcher-${version}";
++    name = "runescape-launcher";
++    system = "x86_64-linux";
++
++    inherit src;
++
++    # Required for compilation
++    nativeBuildInputs = [
++      autoPatchelfHook # Automatically setup the loader, and do the magic
++      wrapGAppsHook
++      dpkg
++    ];
++
++    # Required at running time
++    buildInputs = [
++      glibc
++      gcc-unwrapped
++      libSM
++      libXxf86vm
++      libX11
++      glib
++      pango
++      gdk_pixbuf
++      cairo
++      gtk2-x11
++      zlib
++      libcap_progs
++      openssl
++    ];
++
++    runtimeDependencies = [
++      libpulseaudio.out
++
++      libGL.out
++      SDL2.out
++      xorg_sys_opengl.out
++      openssl.out
++      zlib.out
++    ];
++
++    unpackPhase = "true";
++
++    preBuildPhase = ''
++      export DH_VERBOSE=1
++    '';
++
++    envVarsWithXmodifiers = ''
++      export MESA_GLSL_CACHE_DIR=~/Jagex
++      export GDK_SCALE=2
++      unset XMODIFIERS
++    '';
++
++    # setcap cap_setfcap+ep /usr/share/games/runescape-launcher/runescape 
++    # Extract and copy executable in $out/bin
++    installPhase = ''
++      mkdir -p $out/bin $out/share
++      dpkg -x $src $out
++
++      substituteInPlace $out/usr/bin/runescape-launcher \
++        --replace "/bin/sh" "/usr/bin/env sh" \
++        --replace "unset XMODIFIERS" "$envVarsWithXmodifiers" \
++        --replace "/usr/share/games/runescape-launcher/runescape" "$out/share/games/runescape-launcher/runescape"
++
++      cp -r $out/usr/bin $out/
++      cp -r $out/usr/share $out/
++
++      rm -rf $out/usr
++    '';
++
++
++    meta = with stdenv.lib; {
++      description = "Launcher for RuneScape 3, the current main RuneScape";
++      homepage = "https://www.runescape.com/";
++      license = licenses.unfree;
++      maintainers = with stdenv.lib.maintainers; [ grburst ];
++      platforms = [ "x86_64-linux" ];
++    };
++  };
++
++in
++
++  /*
++  * We can patch the runescape launcher, but it downloads a client at runtime and checks it for changes.
++  * For that we need use a buildFHSUserEnv.
++  */
++  buildFHSUserEnv {
++   name = "RuneScape";
++   targetPkgs = pkgs: [
++     runescape
++     dpkg glibc gcc-unwrapped
++     libSM libXxf86vm libX11 glib pango gdk_pixbuf cairo gtk2-x11 zlib libcap_progs openssl openssl_1_0_2
++     libpulseaudio
++     xorg.libX11
++     SDL2 xorg_sys_opengl libGL
++   ];
++   multiPkgs = pkgs: [ libGL ];
++   runScript = "runescape-launcher";
++}
++
++# rs2client
++
++# missing libs:
++# > ldd rs2client | grep 'not found' | cut -d '=' -f1
++# => libSDL2-2.0.so.0 libGL.so.1 libcrypto.so.1.1 libssl.so.1.1 libz.so.1 
++
++# get missing libs:
++# > for dep in libSDL2-2.0.so.0 libGL.so.1 libcrypto.so.1.1 libssl.so.1.1 libz.so.1 ; do echo "~ $dep ~"; nix-locate -1 -w lib/${dep}; echo " "; done
++# => SDL2 xorg_sys_opengl libglvnd openssl zlib
++
++# library paths
++# > run nix repl '<nixpkgs>'
++# >> with pkgs; lib.makeLibraryPath [ SDL2 xorg_sys_opengl libglvnd openssl zlib ]
++
++# patch
++# > nix-shell -p binutils stdenv wget dpkg nix-index stdenv.cc
++# >> patchelf  --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" --set-rpath "/nix/store/h4bjldjkw2mkmw478vbl3c4d8bg6zhfr-SDL2-2.0.12/lib:/nix/store/18wjma10bj945s84ign49386pixlsrhm-xorg-sys-opengl-3/lib:/nix/store/bnydnhhi4vib1f17han6bdjm8f08hjz2-libglvnd-1.2.0/lib:/nix/store/s54w52i1my3039krfvhyizwpbxcmiadi-openssl-1.1.1f/lib:/nix/store/hk87010wz87bqvg5az5vzpsxhq9bl9ky-zlib-1.2.11/lib" ~/Jagex/launcher/rs2client
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d15d6d068c39..c98a5d0316a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8803,6 +8803,8 @@ with pkgs;
+ 
+   runelite = callPackage ../games/runelite { };
+ 
++  runescape = callPackage ../games/runescape3 { };
++
+   runningx = callPackage ../tools/X11/runningx { };
+ 
+   rund = callPackage ../development/tools/rund { };
