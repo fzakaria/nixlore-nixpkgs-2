@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.furo: 2021.8.11b42 -> 2021.9.22
-Date: Thu, 23 Sep 2021 12:54:22 +0000
-Message-ID: <136241.merged.1632401662@nixpkgs.nixlore.dev>
-In-Reply-To: <136241@nixpkgs.nixlore.dev>
-References: <136241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogun: remove non-distributable SVMlight code
+Date: Thu, 23 Sep 2021 16:39:17 +0000
+Message-ID: <136526.c925978252@nixpkgs.nixlore.dev>
+In-Reply-To: <136526@nixpkgs.nixlore.dev>
+References: <136526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136526#issuecomment-925978252
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a62206401f0bc77fecdcce301bea6c1681cac159.
+Should it be backported to 21.05, or there is no need since 21.11 is close?
