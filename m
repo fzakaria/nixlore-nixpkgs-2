@@ -1,16 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Thu, 23 Sep 2021 10:15:25 +0000
-Message-ID: <126411.c925679863@nixpkgs.nixlore.dev>
+Date: Thu, 23 Sep 2021 17:57:13 +0000
+Message-ID: <126411.c926032677@nixpkgs.nixlore.dev>
 In-Reply-To: <126411@nixpkgs.nixlore.dev>
 References: <126411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#issuecomment-925679863
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#issuecomment-926032677
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for libtiff: https://github.com/nixos/nixpkgs/commit/a43eecc11c9b86ad770c2eba235e635357c187bc
-(This is what macports does)
+Huh, not sure why I didn't run into it. I've had many issues with version files. Thanks!
