@@ -1,38 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] es *beat6: Fix build on aarch64
-Date: Thu, 23 Sep 2021 16:43:54 +0000
-Message-ID: <139194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] es *beat6: Fix build on aarch64
+Date: Thu, 23 Sep 2021 16:43:55 +0000
+Message-ID: <139194.patch.68a8d86415c3@nixpkgs.nixlore.dev>
+In-Reply-To: <139194@nixpkgs.nixlore.dev>
+References: <139194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139194/commits/68a8d86415c3de64a9ba311058bdb8fda7f930dd
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix a build.
-
-Sorry for butchering the commit title format. There's no better way, because it's really a bunch of attrs.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139194
-base-commit: c93472b02ca7750ad146f355142d5536fdbb8626
+ pkgs/misc/logging/beats/6.x.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/logging/beats/6.x.nix b/pkgs/misc/logging/beats/6.x.nix
+index 81b8ba0ab5bf..1808197498b5 100644
+--- a/pkgs/misc/logging/beats/6.x.nix
++++ b/pkgs/misc/logging/beats/6.x.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, elk6Version, buildGoPackage, libpcap, nixosTests, systemd }:
++{ lib, fetchFromGitHub, fetchpatch, elk6Version, buildGoPackage, libpcap, nixosTests, systemd }:
+ 
+ let beat = package : extraArgs : buildGoPackage (rec {
+       name = "${package}-${version}";
+@@ -15,6 +15,14 @@ let beat = package : extraArgs : buildGoPackage (rec {
+ 
+       subPackages = [ package ];
+ 
++      patches = [
++        (fetchpatch {
++          # Build fix for aarch64, possibly other systems, merged in beats 7.x https://github.com/elastic/beats/pull/9493
++          url = "https://github.com/elastic/beats/commit/5d796571de1aa2a299393d2045dacc2efac41a04.diff";
++          sha256 = "sha256:0b79fljbi5xd3h8iiv1m38ad0zhmj09f187asc0m9rxlqrz2l9r2";
++        })
++      ];
++
+       meta = with lib; {
+         homepage = "https://www.elastic.co/products/beats";
+         license = licenses.asl20;
