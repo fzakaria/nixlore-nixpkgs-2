@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: patch CVE-2021-38171 and CVE-2021-38291
-Date: Thu, 23 Sep 2021 13:31:56 +0000
-Message-ID: <138952.c925819767@nixpkgs.nixlore.dev>
-In-Reply-To: <138952@nixpkgs.nixlore.dev>
-References: <138952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.d-bus: Fix for GHC 8.10.1+
+Date: Thu, 23 Sep 2021 13:32:17 +0000
+Message-ID: <138937.c925820065@nixpkgs.nixlore.dev>
+In-Reply-To: <138937@nixpkgs.nixlore.dev>
+References: <138937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138952#issuecomment-925819767
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138937#issuecomment-925820065
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #139161 for `staging-21.05`.
+I updated `hackage-packages.nix` using `./maintainers/scripts/haskell/regenerate-hackage-packages.sh`, but I did not update stackage nor hackage.
