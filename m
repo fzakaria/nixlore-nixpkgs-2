@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cvxopt: 1.2.6 -> 1.2.7
-Date: Thu, 23 Sep 2021 21:46:42 +0000
-Message-ID: <138881.merged.1632433602@nixpkgs.nixlore.dev>
-In-Reply-To: <138881@nixpkgs.nixlore.dev>
-References: <138881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2021.9.0 -> 2021.9.1
+Date: Thu, 23 Sep 2021 21:54:23 +0000
+Message-ID: <138640.merged.1632434063@nixpkgs.nixlore.dev>
+In-Reply-To: <138640@nixpkgs.nixlore.dev>
+References: <138640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138881
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138640
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 991e9c9d8dce020ed4650cfd910e7a2e5bcb1f95.
+Merged into master as ab485b4d98527aeb3fa443a11f18dbed3be5d74c.
