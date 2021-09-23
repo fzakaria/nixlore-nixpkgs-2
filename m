@@ -1,27 +1,21 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] roc-toolkit: init at master
-Date: Thu, 23 Sep 2021 02:23:27 +0000
-Message-ID: <139054.rc714430531@nixpkgs.nixlore.dev>
-In-Reply-To: <139054.patch.9cfc320df4b0@nixpkgs.nixlore.dev>
-References: <139054@nixpkgs.nixlore.dev> <139054.patch.9cfc320df4b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: unbreak on darwin
+Date: Thu, 23 Sep 2021 02:23:51 +0000
+Message-ID: <138783.c925461846@nixpkgs.nixlore.dev>
+In-Reply-To: <138783@nixpkgs.nixlore.dev>
+References: <138783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#discussion_r714430531
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138783#issuecomment-925461846
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/roc-toolkit/default.nix b/pkgs/applications/audio/roc-toolkit/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "roc-streaming";
-> +    repo = "roc-toolkit";
-> +    rev = "c89687330bfce6f4dce79826f7a235b581f2b49d";
-> +    sha256 = "1j2gqfpsh0hrwrwvanv6b893b9pds93rv7bl7am2050j3jqmfjrw";
-> +  };
-> +
-> +  prefixKey = "--prefix=";
+I have to say I'm stuck on this one.
+the reference to the function happens here https://github.com/racket/gui/blob/master/gui-lib/mred/private/wx/gtk/gl-context.rkt
+It's coming from this library https://github.com/kazzmir/x11-racket
+talking about being based on x11r6. I have no idea what the r6 stands for though.  The repo for our x11 is here https://gitlab.freedesktop.org/xorg/lib/libx11 and the version is 1.7.2.
+I thought it might be a wrong reference. i.e. that we might be using something called x11 which isn't the intended thing, however if x11 is not libX11 I really don't know what is.
 
-This is the default, you shouldn't to set this explicitly
+In order to mover forward, we could perhaps add a comment saying that drracket is broken with this cryptic error. Since the other applications work, it would still be better I think.
