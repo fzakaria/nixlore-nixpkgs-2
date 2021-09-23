@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.libarcus: fix build against protobuf 3.18+
-Date: Thu, 23 Sep 2021 05:04:02 +0000
-Message-ID: <138565.c925509116@nixpkgs.nixlore.dev>
-In-Reply-To: <138565@nixpkgs.nixlore.dev>
-References: <138565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Thu, 23 Sep 2021 05:30:31 +0000
+Message-ID: <138894.rc714481170@nixpkgs.nixlore.dev>
+In-Reply-To: <138894.rc714295497@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev> <138894.rc714295497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138565#issuecomment-925509116
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r714481170
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner I found a more surgical patch on Vcpkg. Built cura, not sure what to test though.
+> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
+> @@ -1,9 +1,47 @@
+> [...]
+> +        cp -r bindings/java/lib $out/bindings/java
+> +        mkdir -m 755 -p $out/case-uco/java
+> +        cp -r case-uco/java/lib $out/case-uco/java
+> +        cp -r $IVY_HOME/lib $out
+> +        chmod -R 755 $out/lib
+> +    '';
+> +    outputHashMode = "recursive";
+> +    outputHash = "sha256:0fq7v6zlgybg4v6k9wqjlk4gaqgjrpihbnr182vaqriihflav2s8";
+
+That depends on the encoding base, apprently, and right now Nix itself prefers printing hashes in `sha256:` prefixed format.
