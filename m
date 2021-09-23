@@ -1,37 +1,45 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] gnome.gnome-weather: 40.1 -> 41.0
-Date: Thu, 23 Sep 2021 11:29:12 +0000
-Message-ID: <139144.patch.3a22f6f94743@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] libvirt-glib: fix build with GLib 2.70
+Date: Thu, 23 Sep 2021 11:29:13 +0000
+Message-ID: <139144.patch.55e489985574@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/3a22f6f94743e936b9a06b0a29a67105138a46e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/55e4899855743e51576a0a641ebec5f4055e4840
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/gnome-weather/-/blob/41.0/NEWS
 ---
- pkgs/desktops/gnome/apps/gnome-weather/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libvirt-glib/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-weather/default.nix b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-index 17e98bb2a569..aa192a6a3b65 100644
---- a/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-weather/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-weather";
--  version = "40.1";
-+  version = "41.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-weather/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "PREUTEeXxG0gaMPd9c4rwDD8oPJyzwPyGMT0baO3PE0=";
-+    sha256 = "1vidwq768xnrnr24jcfbpwjczz7vm5zmaiv41nb75q4p8avlwqg5";
+diff --git a/pkgs/development/libraries/libvirt-glib/default.nix b/pkgs/development/libraries/libvirt-glib/default.nix
+index 6c2cb095a818..f86edf1bfbcb 100644
+--- a/pkgs/development/libraries/libvirt-glib/default.nix
++++ b/pkgs/development/libraries/libvirt-glib/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -25,6 +26,14 @@ stdenv.mkDerivation rec {
+     sha256 = "hCP3Bp2qR2MHMh0cEeLswoU0DNMsqfwFIHdihD7erL0=";
    };
  
++  patches = [
++    # Fix build with GLib 2.70
++    (fetchpatch {
++      url = "https://gitlab.com/libvirt/libvirt-glib/-/commit/9a34c4ea55e0246c34896e48b8ecd637bc559ac7.patch";
++      sha256 = "UU70uTi55EzPMuLYVKRzpVcd3WogeAtWAWEC2hWlR7k=";
++    })
++  ];
++
    nativeBuildInputs = [
+     meson
+     ninja
