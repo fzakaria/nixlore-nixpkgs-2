@@ -1,31 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mandoc: 1.14.5 -> 1.14.6
-Date: Thu, 23 Sep 2021 19:18:31 +0000
-Message-ID: <138560.rc715084550@nixpkgs.nixlore.dev>
-In-Reply-To: <138560.patch.03480209d911@nixpkgs.nixlore.dev>
-References: <138560@nixpkgs.nixlore.dev> <138560.patch.03480209d911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: init at 2.2.0
+Date: Thu, 23 Sep 2021 19:19:47 +0000
+Message-ID: <138975.rc715085354@nixpkgs.nixlore.dev>
+In-Reply-To: <138975.rc714300483@nixpkgs.nixlore.dev>
+References: <138975@nixpkgs.nixlore.dev> <138975.rc714300483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138560#discussion_r715084550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138975#discussion_r715085354
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
-> @@ -1,41 +1,73 @@
+> diff --git a/pkgs/os-specific/linux/sydbox/default.nix b/pkgs/os-specific/linux/sydbox/default.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> -    echo $configureLocal > configure.local
-> +    printf '%s' "$configureLocal" > configure.local
->    '';
->  
-> +  doCheck = executableCross;
-> +  checkTarget = "regress";
-> +  checkInputs = [ perl ];
-> +  preCheck = "patchShebangs regress/regress.pl";
+> +    make -C syd check
+> +  '';
+> +
+> +  postInstall = if installTests then ''
+> +    moveToOutput bin/syd-test $installedTests
+> +  '' else ''
+> +    # Tests are installed despite --disable-installed-tests
+> +    rm -f -r $out/bin/syd-test $out/libexec
 
-```suggestion
-  postPatch = ''
-    patchShebangs regress/regress.pl
-  '';
-```
+I usually add `-f` when using `rm` non‐interactively as it may otherwise prompt for confirmation when deleting files not marked as writable.
+
+Is there a reason for omitting it?
