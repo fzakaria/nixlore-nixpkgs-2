@@ -1,76 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] bolt: fix tests
-Date: Thu, 23 Sep 2021 11:30:05 +0000
-Message-ID: <139144.patch.e50d5470e134@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] evolution: 3.40.4 -> 3.42.0
+Date: Thu, 23 Sep 2021 11:30:06 +0000
+Message-ID: <139144.patch.f77e76341f41@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/e50d5470e134b406d8c2f7e1843b8945c3786211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/f77e76341f4162b19acaad48e792645f184a24ea
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer umockdev pre-creates directories which leads to conflicts when the testsuite tries to create them as well.
 ---
- pkgs/os-specific/linux/bolt/default.nix | 35 +++++++++++++++----------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bolt/default.nix b/pkgs/os-specific/linux/bolt/default.nix
-index d38a97387f5a..dd9436d9b0ea 100644
---- a/pkgs/os-specific/linux/bolt/default.nix
-+++ b/pkgs/os-specific/linux/bolt/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , meson
- , ninja
- , pkg-config
-@@ -30,6 +31,25 @@ stdenv.mkDerivation rec {
-     sha256 = "1phgp8fs0dlj74kbkqlvfniwc32daz47b3pvsxlfxqzyrp77xrfm";
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index 638d60777712..564a4c5499ea 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -42,11 +42,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evolution";
+-  version = "3.40.4";
++  version = "3.42.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "BYXp36VQQOySNTWgRIdiRl2J4zE1Cawya76Eal1mA3Q=";
++    sha256 = "0yj2hifis5m2cy59skn07d8n69444vlsw62ildr1fv67zxbblib8";
    };
  
-+  patches = [
-+    # meson install tries to create /var/lib/boltd
-+    ./0001-skip-mkdir.patch
-+
-+    # https://github.com/NixOS/nixpkgs/issues/104429
-+    # Upstream issue: https://gitlab.freedesktop.org/bolt/bolt/-/issues/167
-+    (fetchpatch {
-+      name = "disable-atime-tests.diff";
-+      url = "https://gitlab.freedesktop.org/roberth/bolt/-/commit/1f672a7de2ebc4dd51590bb90f3b873a8ac0f4e6.diff";
-+      sha256 = "134f5s6kjqs6612pwq5pm1miy58crn1kxbyyqhzjnzmf9m57fnc8";
-+    })
-+
-+    # Fix tests with newer umockdev
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/bolt/bolt/-/commit/130e09d1c7ff02c09e4ad1c9c36e9940b68e58d8.patch";
-+      sha256 = "HycuM7z4VvtBuZZLU68tBxGT1YjaqJRS4sKyoTGHZEk=";
-+    })
-+  ];
-+
    nativeBuildInputs = [
-     asciidoc
-     docbook_xml_dtd_45
-@@ -61,19 +81,6 @@ stdenv.mkDerivation rec {
-       (p: [ p.pygobject3 p.dbus-python p.python-dbusmock ]))
-   ];
- 
--  patches = [
--    # meson install tries to create /var/lib/boltd
--    ./0001-skip-mkdir.patch
--
--    # https://github.com/NixOS/nixpkgs/issues/104429
--    # Upstream issue: https://gitlab.freedesktop.org/bolt/bolt/-/issues/167
--    (fetchpatch {
--      name = "disable-atime-tests.diff";
--      url = "https://gitlab.freedesktop.org/roberth/bolt/-/commit/1f672a7de2ebc4dd51590bb90f3b873a8ac0f4e6.diff";
--      sha256 = "134f5s6kjqs6612pwq5pm1miy58crn1kxbyyqhzjnzmf9m57fnc8";
--    })
--    ];
--
-   postPatch = ''
-     patchShebangs scripts tests
-   '';
