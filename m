@@ -1,16 +1,31 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] runescape: init at 2.2.9
-Date: Thu, 23 Sep 2021 16:55:55 +0000
-Message-ID: <139193.c925989822@nixpkgs.nixlore.dev>
-In-Reply-To: <139193@nixpkgs.nixlore.dev>
-References: <139193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.6.3 -> 3.7.0
+Date: Thu, 23 Sep 2021 16:56:13 +0000
+Message-ID: <139189.c925990024@nixpkgs.nixlore.dev>
+In-Reply-To: <139189@nixpkgs.nixlore.dev>
+References: <139189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193#issuecomment-925989822
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139189#issuecomment-925990024
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this game runs pretty well on my machine.
-However, there are buttons that try to open a browser from within the game (so from OpenGL), e.g. to make some in-game purchases, but I couldn't get it to work. Any advise?
+Result of `nixpkgs-review pr 139189` at bbdb3460 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- helmfile
+- kubernetes-helm
+- nixos-install-tools
+
+--------
+
+Result of `nixpkgs-review pr 139189` at bbdb3460 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- helmfile
+- kubernetes-helm
+- nixos-install-tools
