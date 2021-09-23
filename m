@@ -1,27 +1,22 @@
-From: "gfrascadorio" <gfrascadorio@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
-Date: Thu, 23 Sep 2021 21:54:30 +0000
-Message-ID: <138894.rc715181949@nixpkgs.nixlore.dev>
-In-Reply-To: <138894.rc713707852@nixpkgs.nixlore.dev>
-References: <138894@nixpkgs.nixlore.dev> <138894.rc713707852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] roc-toolkit: init at master
+Date: Thu, 23 Sep 2021 21:56:29 +0000
+Message-ID: <139054.rc715182868@nixpkgs.nixlore.dev>
+In-Reply-To: <139054.rc714425273@nixpkgs.nixlore.dev>
+References: <139054@nixpkgs.nixlore.dev> <139054.rc714425273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894#discussion_r715181949
-X-GitHub-Login: gfrascadorio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#discussion_r715182868
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/sleuthkit/default.nix b/pkgs/tools/system/sleuthkit/default.nix
-> @@ -1,9 +1,47 @@
-> [...]
-> +        owner = "sleuthkit";
-> +        repo = "sleuthkit";
-> +        rev = "${pname}-${version}";
-> +        sha256 = "sha256:1dh06k8grrj3wcx3h9m490p69bw41dz6cv8j5j1drpldmv67k3ki";
-> +    };
-> +
-> +    IVY_HOME = "/build/.ant";
-> +    phases = "unpackPhase buildPhase installPhase";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4623,6 +4623,12 @@
+>      githubId = 3661115;
+>      name = "Ingo Blechschmidt";
+>    };
+> +  iclanzan = {
 
-Ok. I've unset phases and used dontConfigure = true;
+Just separate commit, or separate PR too?
