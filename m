@@ -1,73 +1,30 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] atkmm_2_36: init at 2.36.1
-Date: Thu, 23 Sep 2021 11:30:11 +0000
-Message-ID: <139144.patch.66c6489fd917@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] atkmm: freeze
+Date: Thu, 23 Sep 2021 11:30:12 +0000
+Message-ID: <139144.patch.9915ee8c3ffe@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/66c6489fd9171e2d5564f04ff5f05a4eeb5fbd32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/9915ee8c3ffe145e0d8ea9f607378e2d18b82f91
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.gnome.org/GNOME/atkmm/-/blob/2.36.1/NEWS
 ---
- pkgs/development/libraries/atkmm/2.36.nix | 33 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/atkmm/2.36.nix
+ pkgs/development/libraries/atkmm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/atkmm/2.36.nix b/pkgs/development/libraries/atkmm/2.36.nix
-new file mode 100644
-index 000000000000..03dd009d2641
---- /dev/null
-+++ b/pkgs/development/libraries/atkmm/2.36.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchurl, atk, glibmm_2_68, pkg-config, gnome, meson, ninja, python3 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "atkmm";
-+  version = "2.36.1";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "sha256-4RMkv+0bbjMKAtslzswUXcoD+w3/R/BxDIXjF2h9pFg=";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  propagatedBuildInputs = [ atk glibmm_2_68 ];
-+
-+  nativeBuildInputs = [ pkg-config meson ninja python3 ];
-+
-+  doCheck = true;
-+
-+  passthru = {
-+    updateScript = gnome.updateScript {
-+      packageName = pname;
-+      versionPolicy = "odd-unstable";
-+    };
-+  };
-+
-+  meta = {
-+    description = "C++ wrappers for ATK accessibility toolkit";
-+    license = lib.licenses.lgpl21Plus;
-+    homepage = "https://gtkmm.org";
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68e194349c02..81b1a182177a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16355,6 +16355,8 @@ with pkgs;
+diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
+index 0657a340d0b6..7e3cecf12a92 100644
+--- a/pkgs/development/libraries/atkmm/default.nix
++++ b/pkgs/development/libraries/atkmm/default.nix
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+     updateScript = gnome.updateScript {
+       packageName = pname;
+       versionPolicy = "odd-unstable";
++      freeze = true;
+     };
+   };
  
-   atkmm = callPackage ../development/libraries/atkmm { };
- 
-+  atkmm_2_36 = callPackage ../development/libraries/atkmm/2.36.nix { };
-+
-   pixman = callPackage ../development/libraries/pixman { };
- 
-   cairo = callPackage ../development/libraries/cairo { };
