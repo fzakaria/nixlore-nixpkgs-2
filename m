@@ -1,69 +1,65 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_umockdev:_0.15.4_=E2=86=92_0.16.3?=
-Date: Thu, 23 Sep 2021 11:29:50 +0000
-Message-ID: <139144.patch.a25fb7a91166@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nv-codec-headers-11: init at 11.1.5.0
+Date: Thu, 23 Sep 2021 11:29:51 +0000
+Message-ID: <139144.patch.fc18bab5661f@nixpkgs.nixlore.dev>
 In-Reply-To: <139144@nixpkgs.nixlore.dev>
 References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/a25fb7a91166cbe8423343dd11da522881011604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144/commits/fc18bab5661ff55e485247f11352d23978699844
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/umockdev/default.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ .../libraries/nv-codec-headers/11_x.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/nv-codec-headers/11_x.nix
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index 2dac161bb4a4..d432fd158892 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -2,11 +2,11 @@
- , lib
- , docbook-xsl-nons
- , fetchurl
--, fetchpatch
- , glib
- , gobject-introspection
- , gtk-doc
- , libgudev
-+, libpcap
- , meson
- , ninja
- , pkg-config
-@@ -19,23 +19,15 @@
+diff --git a/pkgs/development/libraries/nv-codec-headers/11_x.nix b/pkgs/development/libraries/nv-codec-headers/11_x.nix
+new file mode 100644
+index 000000000000..a4bdd600282d
+--- /dev/null
++++ b/pkgs/development/libraries/nv-codec-headers/11_x.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, lib
++, fetchgit
++}:
++
++stdenv.mkDerivation rec {
++  pname = "nv-codec-headers";
++  version = "11.1.5.0";
++
++  src = fetchgit {
++    url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
++    rev = "n${version}";
++    sha256 = "5d6LCKQB31UZ0veanSeKJVrPkJ8o2nvQWRfIG8YuekM=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++  ];
++
++  meta = with lib; {
++    description = "FFmpeg version of headers for NVENC";
++    homepage = "https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git";
++    license = licenses.mit;
++    maintainers = with maintainers; [ MP2E ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33c5a11f00b6..68e194349c02 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18439,6 +18439,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "umockdev";
--  version = "0.15.4";
-+  version = "0.16.3";
+   nv-codec-headers = callPackage ../development/libraries/nv-codec-headers { };
+   nv-codec-headers-10 = callPackage ../development/libraries/nv-codec-headers/10_x.nix { };
++  nv-codec-headers-11 = callPackage ../development/libraries/nv-codec-headers/11_x.nix { };
  
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://github.com/martinpitt/umockdev/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "09k8jwvsphd97hcagf0zaf0hwzlzq2r8jfgbmvj55k7ylrg8hjxg";
-+    sha256 = "TjHxqtz8mPhzpsMb5lXWdj8hx/whsadTfor4S2x4U2M=";
-   };
- 
--  patches = [
--    # Fix build with Vala 0.52
--    (fetchpatch {
--      url = "https://github.com/martinpitt/umockdev/commit/a236f0b55fbb6ff50a6429da9d404703d6637d94.patch";
--      sha256 = "sZs9Ove1r7te/a9vmWUmFetLVhyzhHmx7ijhkK/2S5o=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     docbook-xsl-nons
-     gobject-introspection
-@@ -50,6 +42,7 @@ stdenv.mkDerivation rec {
-     glib
-     systemd
-     libgudev
-+    libpcap
-   ];
- 
-   checkInputs = [
+   mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
+     let
