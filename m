@@ -1,39 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lowdown: 0.8.6 -> 0.9.0
-Date: Thu, 23 Sep 2021 21:42:20 +0000
-Message-ID: <139234.patch.6f1bc58a3a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixUnstable: 2.4pre20210922 -> 2.4pre20211001
+Date: Thu, 23 Sep 2021 21:42:21 +0000
+Message-ID: <139234.patch.6e42c432be3b@nixpkgs.nixlore.dev>
 In-Reply-To: <139234@nixpkgs.nixlore.dev>
 References: <139234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139234/commits/6f1bc58a3a1aa1ebcb9a5f378164982152f1e7f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139234/commits/6e42c432be3bf8a84f5e1b392afbc2e3afc3a5c3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kristapsdz/lowdown/blob/0b85e777f3cdacf4210f0d624a0ceec8df612e05/versions.xml#L1126-L1166
+Contains a fix for lowdown 0.9.0.
 ---
- pkgs/tools/typesetting/lowdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-index 6800e6bccd8f..bbdb9c9b14f2 100644
---- a/pkgs/tools/typesetting/lowdown/default.nix
-+++ b/pkgs/tools/typesetting/lowdown/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index fd85cd2e72ae..c7b22d2d8678 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -234,13 +234,13 @@ in rec {
+   nixUnstable = lib.lowPrio (callPackage common rec {
+     pname = "nix";
+     version = "2.4${suffix}";
+-    suffix = "pre20210922_${lib.substring 0 7 src.rev}";
++    suffix = "pre20211001_${lib.substring 0 7 src.rev}";
  
- stdenv.mkDerivation rec {
-   pname = "lowdown";
--  version = "0.8.6";
-+  version = "0.9.0";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "bcd73ebf60bb9ba6cb09f8df4366d5474c16e4a4";
+-      sha256 = "sha256-wRbz8c22tlRn2/va/yOoLJijdJn+JJqLRDPRlifaEEA=";
++      rev = "4f496150eb4e0012914c11f0a3ff4df2412b1d09";
++      sha256 = "00hxxk66f068588ymv60ygib6vgk7c97s9yia3qd561679rq3nsj";
+     };
  
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    sha512 = "3lvy23zg0hpixrf06g8hh15h2c9wwa0wa95vh2hp924kdi2akqcp2i313chycx1cmmg379w4v80ha2726ala69zxzk42y6djc8vm3xd";
-+    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
-   };
- 
-   nativeBuildInputs = [ which ]
+     boehmgc = boehmgc_nixUnstable;
