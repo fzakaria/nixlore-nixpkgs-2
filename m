@@ -1,40 +1,47 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heisenbridge: 1.1.2 -> 1.2.0
-Date: Thu, 23 Sep 2021 13:47:28 +0000
-Message-ID: <139165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heisenbridge: 1.1.2 -> 1.2.0
+Date: Thu, 23 Sep 2021 13:47:29 +0000
+Message-ID: <139165.patch.2f04ac8561df@nixpkgs.nixlore.dev>
+In-Reply-To: <139165@nixpkgs.nixlore.dev>
+References: <139165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139165/commits/2f04ac8561df0a8ace7b9bffebc99b5de3eb2c86
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See release notes https://github.com/hifi/heisenbridge/releases/tag/v1.2.0
 
 Adds the mautrix-python dependency
-
-###### Things done
-
-I'm running this on my server with no issues
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139165
-base-commit: 5e7817e75241e547db34d9da2bc8fea44d217562
+ pkgs/servers/heisenbridge/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index 620cf5209ee4..37b95cf8c942 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -2,18 +2,19 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "heisenbridge";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   # Use the release tarball because it has the version set correctly using the
+   # version.txt file.
+   src = fetchurl {
+     url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-${version}.tar.gz";
+-    sha256 = "sha256-hY0dB4QT9W18ubUytvJwRUWKpNQMpyYdSLbmu+c8BCo=";
++    sha256 = "sha256-xSqtgUlB7/4QWsq5+8YhxxfQyufpuscIIROJnlnFZn0=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+     aiohttp
+     irc
++    mautrix
+     pyyaml
+   ];
+ 
