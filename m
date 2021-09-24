@@ -1,32 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: remove broken symlink
-Date: Fri, 24 Sep 2021 00:40:38 +0000
-Message-ID: <139259.patch.4d440e908975@nixpkgs.nixlore.dev>
-In-Reply-To: <139259@nixpkgs.nixlore.dev>
-References: <139259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-osc: init at 1.7.7
+Date: Fri, 24 Sep 2021 00:45:31 +0000
+Message-ID: <139252.rc715245463@nixpkgs.nixlore.dev>
+In-Reply-To: <139252.patch.3cfee020814c@nixpkgs.nixlore.dev>
+References: <139252@nixpkgs.nixlore.dev> <139252.patch.3cfee020814c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139259/commits/4d440e9089750762b8060abbd3264e15155de8a6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139252#discussion_r715245463
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are removing the file this links to so let’s remove the link as well.
----
- pkgs/servers/sql/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/python-osc/default.nix b/pkgs/development/python-modules/python-osc/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "pythonosc" ];
+> +
+> +  meta = with lib; {
+> +    description = "Open Sound Control server and client in pure python";
+> +    homepage = "https://github.com/attwad/python-osc";
+> +    license = licenses.unlicense;
+> +    maintainers = with maintainers; [ "anirrudh" ];
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index a49c0549a668..cab0b70b64df 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -92,7 +92,7 @@ common = rec { # attributes common to both builds
-     # Remove Development components. Need to use libmysqlclient.
-     rm "$out"/lib/mysql/plugin/daemon_example.ini
-     rm "$out"/lib/{libmariadbclient.a,libmysqlclient.a,libmysqlclient_r.a,libmysqlservices.a}
--    rm "$out"/bin/{mariadb_config,mysql_config}
-+    rm "$out"/bin/{mariadb-config,mariadb_config,mysql_config}
-     rm -r $out/include
-     rm -r $out/lib/pkgconfig
-     rm -rf "$out"/share/aclocal
+```suggestion
+    maintainers = with maintainers; [ anirrudh ];
+```
