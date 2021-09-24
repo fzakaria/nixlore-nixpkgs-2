@@ -1,39 +1,37 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.paramcoq:_1.1.2_=E2=86=92_1.1.3?=
-Date: Fri, 24 Sep 2021 10:10:18 +0000
-Message-ID: <139302.patch.c970fa207ae2@nixpkgs.nixlore.dev>
-In-Reply-To: <139302@nixpkgs.nixlore.dev>
-References: <139302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport: 7.1.2 -> 7.1.3
+Date: Fri, 24 Sep 2021 10:11:30 +0000
+Message-ID: <139303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139302/commits/c970fa207ae249a0ace8bd05839c76250c5fdd67
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139303
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/paramcoq/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 7.1.3
 
-diff --git a/pkgs/development/coq-modules/paramcoq/default.nix b/pkgs/development/coq-modules/paramcoq/default.nix
-index 8f2ef30d37cc..e39fdc25eab6 100644
---- a/pkgs/development/coq-modules/paramcoq/default.nix
-+++ b/pkgs/development/coq-modules/paramcoq/default.nix
-@@ -3,9 +3,13 @@
- with lib; mkCoqDerivation {
-   pname = "paramcoq";
-   inherit version;
--  defaultVersion = if versions.range "8.7" "8.13" coq.coq-version
--    then "1.1.2+coq${coq.coq-version}" else null;
--  displayVersion = { paramcoq = "1.1.2"; };
-+  defaultVersion = with versions; switch coq.version [
-+    { case = range "8.13" "8.14"; out = "1.1.3+coq${coq.coq-version}"; }
-+    { case = range "8.7"  "8.13"; out = "1.1.2+coq${coq.coq-version}"; }
-+  ] null;
-+  displayVersion = { paramcoq = "..."; };
-+  release."1.1.3+coq8.14".sha256 = "00zqq9dc2p5v0ib1jgizl25xkwxrs9mrlylvy0zvb96dpridjc71";
-+  release."1.1.3+coq8.13".sha256 = "06ndly736k4pmdn4baqa7fblp6lx7a9pxm9gvz1vzd6ic51825wp";
-   release."1.1.2+coq8.13".sha256 = "02vnf8p04ynf3qk8myvjzsbga15395235mpdpj54pvxis3h5qq22";
-   release."1.1.2+coq8.12".sha256 = "0qd72r45if4h7c256qdfiimv75zyrs0w0xqij3m866jxaq591v4i";
-   release."1.1.2+coq8.11".sha256 = "09c6813988nvq4fpa45s33k70plnhxsblhm7cxxkg0i37mhvigsa";
+Change log: https://github.com/gravitational/teleport/releases/tag/v7.1.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139303
+base-commit: b20c1840861f842c8852dfdf1f1dd461a77e6eee
