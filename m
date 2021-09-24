@@ -1,57 +1,36 @@
-From: "dbusan" <dbusan@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnuradio 3.8 installation not detecting other installed gr-packages
-Date: Fri, 24 Sep 2021 16:01:56 +0000
-Message-ID: <139334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psi-notify: init at 1.2.1
+Date: Fri, 24 Sep 2021 16:10:18 +0000
+Message-ID: <139335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139334
-X-GitHub-Login: dbusan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139335
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am having trouble running gnuradio3_8 with support for available extra packages. Not sure if I am doing something wrong. I tried on Ubuntu 20.04 under WSL2. I also tried on a fresh Ubuntu 20.04 VM running inside Vmware player with the same results.
-```nix-env -iA nixpkgs.gnuradio3_8 nixpkgs.gnuradio3_8.pkgs.limesdr``` installs successfully and I can successfully run gnuradio, however I cannot see the limesdr sink/source blocks. It seems that the GRC_BLOCKS_PATH is missing the other store paths where the plugins are installed because it only looks for blocks in one location:
-```gnuradio-companion
-<<< Welcome to GNU Radio Companion 3.8.3.1 >>>
-Block paths:
-/nix/store/r5imq1hzdcvw19i31234xv01ncsa94nf-gnuradio-3.8.3.1/share/gnuradio/grc/blocks
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install gnuradio3.8 and limesdr with ```nix-env -iA nixpkgs.gnuradio3_8 nixpkgs.gnuradio3_8.pkgs.limesdr```
-2. run gnuradio-companion
-3. limesdr sink/sources are missing
+###### Motivation for this change
 
-### Expected behavior
-Expected to see additional installed packages.
+New package I use.
 
-### Additional context
-I also tried installing all packages with ```nix-env -iA nixpkgs.gnuradio3_8.pkgs``` but that doesn't run at all. Attempting to run gnuradio-companion fails with the error message ```Cannot import gnuradio```.
+###### Things done
 
-### Notify maintainers
-@doronbehar @bjornfor @fpletz
-
-### Metadata
-#### Ubuntu 20.04 WSL2 metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 5.10.16.3-microsoft-standard-WSL2, Ubuntu, 20.04.3 LTS (Focal Fossa)`
-- multi-user?: `no`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.3.15`
-- channels(user): `"nixpkgs-21.11pre317666.1a56d76d718"`
-- nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`  
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: gnuradio3_8
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139334
+GitHub: https://github.com/NixOS/nixpkgs/pull/139335
+base-commit: 4d1c0ead245e30d72e5263b69f007c9992e0c9f2
