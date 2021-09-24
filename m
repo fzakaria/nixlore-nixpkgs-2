@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mandoc: 1.14.5 -> 1.14.6
-Date: Fri, 24 Sep 2021 15:22:43 +0000
-Message-ID: <138560.c926713635@nixpkgs.nixlore.dev>
-In-Reply-To: <138560@nixpkgs.nixlore.dev>
-References: <138560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: add build for JNI libraries
+Date: Fri, 24 Sep 2021 15:37:54 +0000
+Message-ID: <138894.merged.1632497874@nixpkgs.nixlore.dev>
+In-Reply-To: <138894@nixpkgs.nixlore.dev>
+References: <138894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138560#issuecomment-926713635
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138894
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bb010g I think these are valid concerns, I'll move the module in a separate PR, so we can discuss things further.
-
-I'd like to merge mandoc in so it gets into the next staging-next iteration, merging only the packaging stuff should be fine by you if I don't misread you, right?
+Merged into master as dd4beee6238608784d16363fa86158fe99bed191.
