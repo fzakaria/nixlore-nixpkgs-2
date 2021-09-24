@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update rebuild amount
-Date: Fri, 24 Sep 2021 08:06:57 +0000
-Message-ID: <137695.merged.1632470817@nixpkgs.nixlore.dev>
-In-Reply-To: <137695@nixpkgs.nixlore.dev>
-References: <137695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.scp: 0.14.0 -> 0.14.1
+Date: Fri, 24 Sep 2021 10:02:41 +0000
+Message-ID: <137634.r762905919@nixpkgs.nixlore.dev>
+In-Reply-To: <137634@nixpkgs.nixlore.dev>
+References: <137634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137695
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137634#pullrequestreview-762905919
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39e8ec2db68b863543bd377e44fbe02f8d05864e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
