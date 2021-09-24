@@ -1,31 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shnarazk" <shnarazk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloak: init at 0.2.0
-Date: Fri, 24 Sep 2021 08:55:36 +0000
-Message-ID: <139296.rc715438077@nixpkgs.nixlore.dev>
-In-Reply-To: <139296.patch.25c840ed1bde@nixpkgs.nixlore.dev>
-References: <139296@nixpkgs.nixlore.dev> <139296.patch.25c840ed1bde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissat: init at 2.0.1
+Date: Fri, 24 Sep 2021 09:02:00 +0000
+Message-ID: <139294.rc715442624@nixpkgs.nixlore.dev>
+In-Reply-To: <139294.rc715408505@nixpkgs.nixlore.dev>
+References: <139294@nixpkgs.nixlore.dev> <139294.rc715408505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139296#discussion_r715438077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139294#discussion_r715442624
+X-GitHub-Login: shnarazk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cloak/default.nix b/pkgs/applications/misc/cloak/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "139z2ga0q7a0vwfnn5hpzsz5yrrrr7rgyd32yvfj5sxiywkmczs7";
-> +  };
+> diff --git a/pkgs/applications/science/logic/kissat/default.nix b/pkgs/applications/science/logic/kissat/default.nix
+> @@ -0,0 +1,55 @@
+> +{ lib, stdenv, fetchFromGitHub, drat-trim }:
 > +
-> +  cargoSha256 = "0af38wgwmsamnx63dwfm2nrkd8wmky3ai7zwy0knmifgkn4b7yyj";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/evansmurithi/${pname}";
+> +stdenv.mkDerivation rec {
+> +  pname = "kissat";
+> +  version = "2.0.1-abfa45f";
 
-Personally I not a fan of using vars in parts which are used by humans. Makes it hard to get to the homepage from the terminal.
-
-```suggestion
-    homepage = "https://github.com/evansmurithi/cloak";
-```
+There's no official (or tag) release yet. I can't guarantee but I think this commit is the only one for 2.0.1. So I'd like to take 'kissat-2.0.1'.
