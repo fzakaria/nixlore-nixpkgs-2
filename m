@@ -1,35 +1,43 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] ungoogled-chromium: 93.0.4577.82 -> 94.0.4606.54
-Date: Fri, 24 Sep 2021 22:46:45 +0000
-Message-ID: <139358.c926957015@nixpkgs.nixlore.dev>
-In-Reply-To: <139358@nixpkgs.nixlore.dev>
-References: <139358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-smarttub: 0.0.25 -> 0.0.27
+Date: Fri, 24 Sep 2021 22:47:28 +0000
+Message-ID: <139359.c926957197@nixpkgs.nixlore.dev>
+In-Reply-To: <139359@nixpkgs.nixlore.dev>
+References: <139359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139358#issuecomment-926957015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139359#issuecomment-926957197
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139358` at 0f19ca83 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139359` at fe82c623 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  1 package failed to build:
 
-- chromium <https://gist.github.com/af1fee7e2d77c8745d6158f0ed3d2576>
-- puppeteer-cli <https://gist.github.com/f686a156aeba436db762882cc6869739>
-- ungoogled-chromium <https://gist.github.com/82ca6d1e29725505430f51f8f5d9fd3a>
+- home-assistant <https://gist.github.com/e5ea0703bdd97d7c3c09996e251c6539>
 
-  1 suggestion:
+  2 packages built successfully:
 
-- warning: unused-argument
+- python38Packages.python-smarttub
+- python39Packages.python-smarttub
 
-Unused argument: `chromiumVersionAtLeast`.
-Near pkgs/applications/networking/browsers/chromium/browser.nix:2:12:
-```
-  |
-2 | , channel, chromiumVersionAtLeast
-  |            ^
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 139359` at fe82c623 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/ab341e5c79ba8843ba6c1c156d46f97e>
+
+  2 packages built successfully:
+
+- python38Packages.python-smarttub
+- python39Packages.python-smarttub
+
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
 Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
