@@ -1,66 +1,39 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apostrophe: 2.4 -> 2.5
-Date: Fri, 24 Sep 2021 14:32:59 +0000
-Message-ID: <139331.patch.94e37b12a74d@nixpkgs.nixlore.dev>
-In-Reply-To: <139331@nixpkgs.nixlore.dev>
-References: <139331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.pyroute2: 0.6.4 -> 0.6.5
+Date: Fri, 24 Sep 2021 14:34:12 +0000
+Message-ID: <139313.c926676781@nixpkgs.nixlore.dev>
+In-Reply-To: <139313@nixpkgs.nixlore.dev>
+References: <139313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139331/commits/94e37b12a74daa849a286172e2c621560ccc26fb
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139313#issuecomment-926676781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/apostrophe/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 139313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/apostrophe/default.nix b/pkgs/applications/editors/apostrophe/default.nix
-index df0be4ccfbea..e5cfeb964bd7 100644
---- a/pkgs/applications/editors/apostrophe/default.nix
-+++ b/pkgs/applications/editors/apostrophe/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, fetchFromGitLab, meson, ninja, cmake
-+{ lib, stdenv, fetchFromGitLab, meson, ninja
- , wrapGAppsHook, pkg-config, desktop-file-utils
- , appstream-glib, pythonPackages, glib, gobject-introspection
- , gtk3, webkitgtk, glib-networking, gnome, gspell, texlive
--, shared-mime-info, libhandy, fira
-+, shared-mime-info, libhandy, fira, sassc
- }:
- 
- let
-@@ -13,18 +13,18 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "apostrophe";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchFromGitLab {
--    owner  = "somas";
-+    owner  = "World";
-     repo   = pname;
-     domain = "gitlab.gnome.org";
-     rev    = "v${version}";
--    sha256 = "1qzy3zhi18wf42m034s8kcmx9gl05j620x3hf6rnycq2fvy7g4gz";
-+    sha256 = "06yfiflmj3ip7ppcz41nb3xpgb5ggw5h74w0v87yaqqkq7qh31lp";
-   };
- 
--  nativeBuildInputs = [ meson ninja cmake pkg-config desktop-file-utils
--    appstream-glib wrapGAppsHook ];
-+  nativeBuildInputs = [ meson ninja pkg-config desktop-file-utils
-+    appstream-glib wrapGAppsHook sassc ];
- 
-   buildInputs = [ glib pythonEnv gobject-introspection gtk3
-     gnome.adwaita-icon-theme webkitgtk gspell texlive
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "https://gitlab.gnome.org/somas/apostrophe";
-+    homepage = "https://gitlab.gnome.org/World/apostrophe";
-     description = "A distraction free Markdown editor for GNU/Linux";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
+  21 packages built:
+
+- home-assistant
+- python38Packages.aiodiscover
+- python38Packages.pyroute2
+- python38Packages.pyroute2-core
+- python38Packages.pyroute2-ethtool
+- python38Packages.pyroute2-ipdb
+- python38Packages.pyroute2-ipset
+- python38Packages.pyroute2-ndb
+- python38Packages.pyroute2-nftables
+- python38Packages.pyroute2-nslink
+- python38Packages.pyroute2-protocols
+- python39Packages.aiodiscover
+- python39Packages.pyroute2
+- python39Packages.pyroute2-core
+- python39Packages.pyroute2-ethtool
+- python39Packages.pyroute2-ipdb
+- python39Packages.pyroute2-ipset
+- python39Packages.pyroute2-ndb
+- python39Packages.pyroute2-nftables
+- python39Packages.pyroute2-nslink
+- python39Packages.pyroute2-protocols
