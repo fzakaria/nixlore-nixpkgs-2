@@ -1,68 +1,80 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.zc_buildout: 2.13.4 -> 3.0.0b2
-Date: Fri, 24 Sep 2021 11:40:52 +0000
-Message-ID: <139316.patch.0f37973306a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.zc_buildout: renamed to zc-buildout
+Date: Fri, 24 Sep 2021 11:40:53 +0000
+Message-ID: <139316.patch.f92139a5dab1@nixpkgs.nixlore.dev>
 In-Reply-To: <139316@nixpkgs.nixlore.dev>
 References: <139316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139316/commits/0f37973306a31e377515ba1257008c15e2d7834f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139316/commits/f92139a5dab1a5c4df4b3b700cb089df1cfc2f35
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/buildout/default.nix       | 35 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/buildout/default.nix          | 2 +-
+ pkgs/development/python-modules/z3c-checkversions/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix                             | 2 +-
+ pkgs/top-level/python-packages.nix                            | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
-index 796eaa18259f..0b20eea257f7 100644
+index 0b20eea257f7..3cf2c1712fb3 100644
 --- a/pkgs/development/python-modules/buildout/default.nix
 +++ b/pkgs/development/python-modules/buildout/default.nix
-@@ -1,18 +1,37 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, pip
-+, setuptools
-+, wheel
-+}:
+@@ -7,7 +7,7 @@
+ }:
  
  buildPythonPackage rec {
--  pname = "zc.buildout";
--  version = "2.13.4";
-+  pname = "zc_buildout";
-+  version = "3.0.0b2";
+-  pname = "zc_buildout";
++  pname = "zc-buildout";
+   version = "3.0.0b2";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "b978b2f9317b317ee4191f78fcc4f05b1ac41bdaaae47f0956f14c8285feef63";
-+  src = fetchFromGitHub {
-+    owner = "buildout";
-+    repo = "buildout";
-+    rev = version;
-+    sha256 = "01sj09xx5kmkzynhq1xd8ahn6xqybfi8lrqjqr5lr45aaxjk2pid";
+   src = fetchFromGitHub {
+diff --git a/pkgs/development/python-modules/z3c-checkversions/default.nix b/pkgs/development/python-modules/z3c-checkversions/default.nix
+index 8610306ea6f2..b8c684295a6f 100644
+--- a/pkgs/development/python-modules/z3c-checkversions/default.nix
++++ b/pkgs/development/python-modules/z3c-checkversions/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , python
+-, zc_buildout
++, zc-buildout
+ , zope_testrunner
+ }:
+ 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     sha256 = "b45bd22ae01ed60933694fb5abede1ff71fe8ffa79b37082b2fcf38a2f0dec9d";
    };
  
-+  propagatedBuildInputs = [
-+    setuptools
-+    pip
-+    wheel
-+  ];
-+
-+  doCheck = false; # Missing package & BLOCKED on "zc.recipe.egg"
-+
-+  pythonImportsCheck = [ "zc.buildout" ];
-+
-   meta = with lib; {
--    homepage = "http://www.buildout.org";
-     description = "A software build and configuration system";
-+    downloadPage = "https://github.com/buildout/buildout";
-+    homepage = "https://www.buildout.org";
-     license = licenses.zpl21;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ superherointj ];
-   };
- }
+-  propagatedBuildInputs = [ zc_buildout ];
++  propagatedBuildInputs = [ zc-buildout ];
+   checkInputs = [ zope_testrunner ];
+   doCheck = !python.pkgs.isPy27;
+   checkPhase = ''
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9e24ea29e7f2..bd3e315f0863 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -84,5 +84,5 @@ mapAliases ({
+   tvnamer = throw "python3Packages.tvnamer was moved to tvnamer"; # 2021-07-05
+   WazeRouteCalculator = wazeroutecalculator; # 2021-09-29
+   websocket_client = websocket-client;
+-  zc_buildout221 = zc_buildout; # added 2021-07-21
++  zc-buildout221 = zc-buildout; # added 2021-07-21
+ })
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c5f8b2f32de1..ccffb1fe5daa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10011,7 +10011,7 @@ in {
+ 
+   zarr = callPackage ../development/python-modules/zarr { };
+ 
+-  zc_buildout = callPackage ../development/python-modules/buildout { };
++  zc-buildout = callPackage ../development/python-modules/buildout { };
+ 
+   zc_buildout_nix = callPackage ../development/python-modules/buildout-nix { };
+ 
