@@ -1,38 +1,35 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] treewide: fixes for protobuf 3.18+
-Date: Fri, 24 Sep 2021 17:31:34 +0000
-Message-ID: <139338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] caffe: fix build with protobuf 3.18+
+Date: Fri, 24 Sep 2021 17:31:35 +0000
+Message-ID: <139338.patch.e12802213e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <139338@nixpkgs.nixlore.dev>
+References: <139338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139338/commits/e12802213e5ee50ff95eac9fd25d6a4a3338abb4
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Protobuf 3.18 finally removed the deprecated two-argument version of SetTotalBytesLimit. Trivially patch the remaining offenders.
-
-###### Motivation for this change
-
-Fixup some individual packages overlooked in https://github.com/NixOS/nixpkgs/pull/138268
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139338
-base-commit: 2ad729547db233161407f3af22566e67628dd63f
+ pkgs/applications/science/math/caffe/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/caffe/default.nix b/pkgs/applications/science/math/caffe/default.nix
+index 08bf84be7c89..462a05d300ce 100644
+--- a/pkgs/applications/science/math/caffe/default.nix
++++ b/pkgs/applications/science/math/caffe/default.nix
+@@ -91,7 +91,11 @@ stdenv.mkDerivation rec {
+     inherit (python.sourceVersion) major minor;  # Should be changed in case of PyPy
+   });
+ 
+-  postPatch = lib.optionalString (cudaSupport && lib.versionAtLeast cudatoolkit.version "9.0") ''
++  postPatch = ''
++    substituteInPlace src/caffe/util/io.cpp --replace \
++      'SetTotalBytesLimit(kProtoReadBytesLimit, 536870912)' \
++      'SetTotalBytesLimit(kProtoReadBytesLimit)'
++  '' + lib.optionalString (cudaSupport && lib.versionAtLeast cudatoolkit.version "9.0") ''
+     # CUDA 9.0 doesn't support sm_20
+     sed -i 's,20 21(20) ,,' cmake/Cuda.cmake
+   '';
