@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: 1.0.3.1 -> 1.0.3.2
-Date: Fri, 24 Sep 2021 17:49:33 +0000
-Message-ID: <138250.c926814239@nixpkgs.nixlore.dev>
-In-Reply-To: <138250@nixpkgs.nixlore.dev>
-References: <138250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.flocq:_3.3.1_=E2=86=92_3.4.2?=
+Date: Fri, 24 Sep 2021 19:39:00 +0000
+Message-ID: <138326.merged.1632512340@nixpkgs.nixlore.dev>
+In-Reply-To: <138326@nixpkgs.nixlore.dev>
+References: <138326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138250#issuecomment-926814239
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138326
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #139340 for `release-21.05`.
+Merged into master as 6c3324e245a25d9f3417e2f5e7c9c01aadbf7127.
