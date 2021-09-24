@@ -1,49 +1,67 @@
 From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] prisma-engines: #135934 follow-up corrections
-Date: Fri, 24 Sep 2021 09:09:03 +0000
-Message-ID: <139298.patch.464043876d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nodesPackages.prisma: #135934 follow-up corrections
+Date: Fri, 24 Sep 2021 09:09:04 +0000
+Message-ID: <139298.patch.ad8e9c02575a@nixpkgs.nixlore.dev>
 In-Reply-To: <139298@nixpkgs.nixlore.dev>
 References: <139298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298/commits/464043876d671f51d30c08753b5e7303f6b1a101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298/commits/ad8e9c02575aac1be1eac8c2bddcdd291dcf0edd
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/prisma-engines/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/node-packages/default.nix             | 10 +++++-----
+ .../tools/database/prisma-engines/default.nix          |  7 +++++--
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 8ad9f2e54a2e..560165eaa7f0 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -271,11 +271,11 @@ let
+       nativeBuildInputs = [ pkgs.makeWrapper ];
+       postInstall = with pkgs; ''
+         wrapProgram "$out/bin/prisma" \
+-          --prefix PRISMA_MIGRATION_ENGINE_BINARY : "${prisma-engines}/bin/migration-engine" \
+-          --prefix PRISMA_QUERY_ENGINE_BINARY : "${prisma-engines}/bin/query-engine" \
+-          --prefix PRISMA_QUERY_ENGINE_LIBRARY : "${lib.getLib prisma-engines}/libquery_engine.so.node"
+-          --prefix PRISMA_INTROSPECTION_ENGINE_BINARY : "${prisma-engines}/bin/introspection-engine" \
+-          --prefix PRISMA_FMT_BINARY : "${prisma-engines}/bin/prisma-fmt"
++          --set PRISMA_MIGRATION_ENGINE_BINARY ${prisma-engines}/bin/migration-engine \
++          --set PRISMA_QUERY_ENGINE_BINARY ${prisma-engines}/bin/query-engine \
++          --set PRISMA_QUERY_ENGINE_LIBRARY ${lib.getLib prisma-engines}/lib/libquery_engine.node \
++          --set PRISMA_INTROSPECTION_ENGINE_BINARY ${prisma-engines}/bin/introspection-engine \
++          --set PRISMA_FMT_BINARY ${prisma-engines}/bin/prisma-fmt
+       '';
+     };
+ 
 diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-index a7021411b4c3..3f54428bb9b1 100644
+index 3f54428bb9b1..51369e094493 100644
 --- a/pkgs/development/tools/database/prisma-engines/default.nix
 +++ b/pkgs/development/tools/database/prisma-engines/default.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "prisma";
-     repo = "prisma-engines";
-     rev = version;
--    sha256 = "sha256-i4r+TRC8454awbqe35Kg3M9xN2NnP8Sbd/dITtm9MDg=";
-+    sha256 = "sha256-39+pEjve7evxcjcBK1JLTRNNjfUMoCgSgtYcdJ3zIKE=";
-   };
+@@ -4,9 +4,12 @@
+ , pkg-config
+ , protobuf
+ , rustPlatform
++, stdenv
+ }:
  
-   cargoPatches = [
-@@ -28,8 +28,6 @@ rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++let
++  node-api-lib = (if stdenv.isDarwin then "libquery_engine.dylib" else "libquery_engine.so");
++in rustPlatform.buildRustPackage rec {
+   pname = "prisma-engines";
+   version = "2.30.2";
  
-   cargoSha256 = "sha256-BldEj8+tzY0dIA/fdrPLsFn3ZdfoGq6GsomCUhQBoLM=";
- 
--  outputs = [ "out" "lib" "bin" ];
--
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl protobuf ];
- 
-@@ -45,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+@@ -43,7 +46,7 @@ rustPlatform.buildRustPackage rec {
    '';
  
    postInstall = ''
--    cp target/release/libquery_engine.so $out/lib/libquery_engine.so.node
-+    cp target/x86_64-unknown-linux-gnu/release/libquery_engine.so $out/lib/libquery_engine.so.node
+-    cp target/x86_64-unknown-linux-gnu/release/libquery_engine.so $out/lib/libquery_engine.so.node
++    mv $out/lib/${node-api-lib} $out/lib/libquery_engine.node
    '';
  
    # Tests are long to compile
