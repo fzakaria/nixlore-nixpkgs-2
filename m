@@ -1,15 +1,54 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] hedgedoc: 1.8.2 -> 1.9.0, fixes CVE-2021-39175
-Date: Fri, 24 Sep 2021 11:15:20 +0000
-Message-ID: <139238.c926545362@nixpkgs.nixlore.dev>
-In-Reply-To: <139238@nixpkgs.nixlore.dev>
-References: <139238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.awscrt: 0.12.2 -> 0.12.3
+Date: Fri, 24 Sep 2021 11:20:26 +0000
+Message-ID: <139304.c926547990@nixpkgs.nixlore.dev>
+In-Reply-To: <139304@nixpkgs.nixlore.dev>
+References: <139304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139238#issuecomment-926545362
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139304#issuecomment-926547990
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this is weird. Can anybody please check the result of `nix-build /nix/store/zr0dr0cczfgbdyl3y08mipv90wz8xl52-js-sequence-diagrams-bda0e49.drv --check` here?
+Result of `nixpkgs-review pr 139304` at d49c3d09 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.awscrt
+- python39Packages.awscrt
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/awscrt/default.nix:31:0:
+```
+   |
+31 |     description = "Python bindings for the AWS Common Runtime";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 139304` at d49c3d09 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.awscrt
+- python39Packages.awscrt
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/awscrt/default.nix:31:0:
+```
+   |
+31 |     description = "Python bindings for the AWS Common Runtime";
+   | ^
+```
