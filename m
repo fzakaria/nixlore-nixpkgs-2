@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Fri, 24 Sep 2021 08:05:13 +0000
-Message-ID: <133431.c926430335@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Fri, 24 Sep 2021 08:41:43 +0000
+Message-ID: <133189.c926453452@nixpkgs.nixlore.dev>
+In-Reply-To: <133189@nixpkgs.nixlore.dev>
+References: <133189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-926430335
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-926453452
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+@mweinelt what change do you require?
