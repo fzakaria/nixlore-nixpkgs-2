@@ -1,28 +1,29 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kissat: init at 2.0.1
-Date: Fri, 24 Sep 2021 08:13:16 +0000
-Message-ID: <139294.rc715408505@nixpkgs.nixlore.dev>
-In-Reply-To: <139294.patch.4de6574fb8d6@nixpkgs.nixlore.dev>
-References: <139294@nixpkgs.nixlore.dev> <139294.patch.4de6574fb8d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysyncobj: 0.3.8 -> 0.3.10
+Date: Fri, 24 Sep 2021 08:13:50 +0000
+Message-ID: <139290.c926436019@nixpkgs.nixlore.dev>
+In-Reply-To: <139290@nixpkgs.nixlore.dev>
+References: <139290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139294#discussion_r715408505
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139290#issuecomment-926436019
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/kissat/default.nix b/pkgs/applications/science/logic/kissat/default.nix
-> @@ -0,0 +1,55 @@
-> +{ lib, stdenv, fetchFromGitHub, drat-trim }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "kissat";
-> +  version = "2.0.1-abfa45f";
+Result of `nixpkgs-review pr 139290` at affa5e38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will `2.0.1` always point to this commit? If yes, maybe:
-```suggestion
-  version = "2.0.1";
-```
+  2 packages built successfully:
 
-(I cannot make my mind if https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming allows doing `2.0.1-abfa45f` or not)
+- python38Packages.pysyncobj
+- python39Packages.pysyncobj
+
+--------
+
+Result of `nixpkgs-review pr 139290` at affa5e38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pysyncobj
+- python39Packages.pysyncobj
