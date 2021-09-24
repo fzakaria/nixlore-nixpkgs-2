@@ -1,32 +1,36 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-output-monitor: 1.0.3.2 -> 1.0.3.3
-Date: Fri, 24 Sep 2021 16:20:58 +0000
-Message-ID: <139336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-output-monitor: 1.0.3.2 -> 1.0.3.3
+Date: Fri, 24 Sep 2021 16:20:59 +0000
+Message-ID: <139336.patch.f779a0ff0349@nixpkgs.nixlore.dev>
+In-Reply-To: <139336@nixpkgs.nixlore.dev>
+References: <139336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139336/commits/f779a0ff03497e83dab5b04182c13cd2ef347274
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139336
-base-commit: d0220562772b787d58c48df3434f36da1f552bdc
+ pkgs/tools/nix/nix-output-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/nix/nix-output-monitor/default.nix b/pkgs/tools/nix/nix-output-monitor/default.nix
+index 94c5f0afb2c6..a94ae45ccea5 100644
+--- a/pkgs/tools/nix/nix-output-monitor/default.nix
++++ b/pkgs/tools/nix/nix-output-monitor/default.nix
+@@ -5,11 +5,11 @@
+ }:
+ mkDerivation rec {
+   pname = "nix-output-monitor";
+-  version = "1.0.3.2";
++  version = "1.0.3.3";
+   src = fetchFromGitHub {
+     owner = "maralorn";
+     repo = "nix-output-monitor";
+-    sha256 = "0srfclmqrqcx8b756yxww24ya0xn2ajxbgj07mcvdvwbwl09pys8";
++    sha256 = "1x26s9gzcygn96600g0r1a1sxqav6c38iq981rhmc808mqlyxmp8";
+     rev = "v${version}";
+   };
+   isLibrary = true;
