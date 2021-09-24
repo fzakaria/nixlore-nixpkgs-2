@@ -1,48 +1,25 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "loafofpiecrust" <loafofpiecrust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Fri, 24 Sep 2021 02:00:37 +0000
-Message-ID: <139268.patch.45a92bffbab9@nixpkgs.nixlore.dev>
-In-Reply-To: <139268@nixpkgs.nixlore.dev>
-References: <139268@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix doesn't use .npmrc settings
+Date: Fri, 24 Sep 2021 02:03:52 +0000
+Message-ID: <139227.c926287692@nixpkgs.nixlore.dev>
+In-Reply-To: <139227@nixpkgs.nixlore.dev>
+References: <139227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139268/commits/45a92bffbab9aedba36fdb9bdae672ed237f7da8
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139227#issuecomment-926287692
+X-GitHub-Login: loafofpiecrust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ceres-solver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@happysalada Thanks for the quick response. I'm using yarn.lock directly, no intermediate yarn.nix. I read the doc you sent, and I've tried adding preBuild to the pkgConfig for the fontawesome packages where I copy in the .npmrc. I also tried adding yarnPreBuild to do the same. Here's the gist of it:
 
-diff --git a/pkgs/development/libraries/ceres-solver/default.nix b/pkgs/development/libraries/ceres-solver/default.nix
-index 3ae3ca353c87..f5c000f2271e 100644
---- a/pkgs/development/libraries/ceres-solver/default.nix
-+++ b/pkgs/development/libraries/ceres-solver/default.nix
-@@ -2,14 +2,12 @@
- , stdenv
- , fetchpatch
- , fetchurl
--
- , blas
- , cmake
- , eigen
- , gflags
- , glog
- , suitesparse
--
- , runTests ? false
- , enableStatic ? stdenv.hostPlatform.isStatic
- , withBlas ? true
-@@ -42,7 +40,9 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ eigen glog ]
-   ++ lib.optionals withBlas [ blas suitesparse ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}" ];
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=${if enableStatic then "OFF" else "ON"}"
-+  ];
- 
-   # The Basel BUILD file conflicts with the cmake build directory on
-   # case-insensitive filesystems, eg. darwin.
+```nix
+yarnPreBuild = ''
+  cp ${./.npmrc} ./.npmrc
+'';
+```
+
+Neither worked. Maybe I'm putting it in the wrong place, or maybe I need to tweak a different setting to get the build to use the auth token header rather than .npmrc here? 
+
+How would you configure one package to use an auth token header when fetching it? It's fine if it's in the derivation for now, I can figure out how to manage the secret after I just get *something* to work.
