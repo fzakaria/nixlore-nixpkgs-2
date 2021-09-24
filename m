@@ -1,26 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fountains: 0.2.1 -> 1.0.0, python3Packages.bitlist: 0.4.0 -> 0.5.1
-Date: Fri, 24 Sep 2021 09:32:07 +0000
-Message-ID: <139300.c926486290@nixpkgs.nixlore.dev>
-In-Reply-To: <139300@nixpkgs.nixlore.dev>
-References: <139300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigtool: 0.1.0 -> 0.1.2
+Date: Fri, 24 Sep 2021 09:33:44 +0000
+Message-ID: <139272.c926487267@nixpkgs.nixlore.dev>
+In-Reply-To: <139272@nixpkgs.nixlore.dev>
+References: <139272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139300#issuecomment-926486290
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139272#issuecomment-926487267
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This seems to be a combination of two bugs.
 
-  8 packages built:
-
-- python38Packages.bitlist
-- python38Packages.fe25519
-- python38Packages.fountains
-- python38Packages.ge25519
-- python39Packages.bitlist
-- python39Packages.fe25519
-- python39Packages.fountains
-- python39Packages.ge25519
+The first, is that the bootstrap tools contain x86_64 for `sh`, which must be coming from from `stdenv.shell`. Unfortunately this is also part of the current bootstrap tools. Either the aarch64-darwin builders have rosetta installed, or there's an impurity which means this shell isn't used.
+```
+❯ curl -sL http://tarballs.nixos.org/stdenv-darwin/aarch64/20acd4c4f14040485f40e55c0a76c186aa8ca4f3/sh | file -
+/dev/stdin: Mach-O 64-bit x86_64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|PIE>
+```
+The second was a bug in the cpu subtype handling from https://github.com/thefloweringash/sigtool/pull/6. There seems to be some metadata in the top byte that must not be passed to codesign_allocate. Fixed in `v0.1.2`.
