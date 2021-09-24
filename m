@@ -1,19 +1,36 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: add webroots to ReadWritePaths
-Date: Fri, 24 Sep 2021 12:47:07 +0000
-Message-ID: <139311.c926597331@nixpkgs.nixlore.dev>
-In-Reply-To: <139311@nixpkgs.nixlore.dev>
-References: <139311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/nix-daemon: Explain nice level limitations
+Date: Fri, 24 Sep 2021 12:53:58 +0000
+Message-ID: <139325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139311#issuecomment-926597331
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139325
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test isn't failing on my computer[1] but is failing on ofborg. I'm confused, I don't understand what's happening.
+###### Motivation for this change
 
-I think that's about as far as I'll push this PR. Feel free to push/rebase on my branch to fix this issue.
+See #138741.
 
-[1] The current `master` requires a mass rebuild I'm not willing to do. I tested that commit on top of `nixos-unstable`. The issue might come from there.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139325
+base-commit: a11b2cdb2a972fcc4204ca3d32414ddc9c888956
