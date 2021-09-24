@@ -1,32 +1,23 @@
-From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestsum: fix package name in ldflags
-Date: Fri, 24 Sep 2021 23:56:13 +0000
-Message-ID: <139366.patch.b7d6c64871a6@nixpkgs.nixlore.dev>
-In-Reply-To: <139366@nixpkgs.nixlore.dev>
-References: <139366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: split out dependencies
+Date: Fri, 24 Sep 2021 23:57:24 +0000
+Message-ID: <139347.rc715956755@nixpkgs.nixlore.dev>
+In-Reply-To: <139347.rc715955222@nixpkgs.nixlore.dev>
+References: <139347@nixpkgs.nixlore.dev> <139347.rc715955222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139366/commits/b7d6c64871a68f76979015b7434233d84370686e
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#discussion_r715956755
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
----
- pkgs/development/tools/gotestsum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libbpkg/default.nix b/pkgs/development/libraries/libbpkg/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv
+> +, build2
+> +, fetchurl
+> +, libbutl
+> +
 
-diff --git a/pkgs/development/tools/gotestsum/default.nix b/pkgs/development/tools/gotestsum/default.nix
-index 161aba5d68f6..5ab7497c9a22 100644
---- a/pkgs/development/tools/gotestsum/default.nix
-+++ b/pkgs/development/tools/gotestsum/default.nix
-@@ -15,7 +15,7 @@ buildGoModule rec {
- 
-   doCheck = false;
- 
--  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
-+  ldflags = [ "-s" "-w" "-X gotest.tools/gotestsum/cmd.version=${version}" ];
- 
-   subPackages = [ "." ];
- 
+I like an empty line to separate packages from options, but I don't feel strongly about it. I'll remove them.
