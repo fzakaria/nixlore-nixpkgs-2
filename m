@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.velbus-aio: 2021.9.2 -> 2021.9.4
-Date: Fri, 24 Sep 2021 22:04:00 +0000
-Message-ID: <139356.patch.3512d59e6c26@nixpkgs.nixlore.dev>
-In-Reply-To: <139356@nixpkgs.nixlore.dev>
-References: <139356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysiaalarm: 3.0.0 -> 3.0.1
+Date: Fri, 24 Sep 2021 22:04:13 +0000
+Message-ID: <139352.c926943081@nixpkgs.nixlore.dev>
+In-Reply-To: <139352@nixpkgs.nixlore.dev>
+References: <139352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139356/commits/3512d59e6c263adc82dabfe6effaa59d18fcd79c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139352#issuecomment-926943081
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/velbus-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139352` at bb083e62 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
-index d4ddd6fa3cc8..b9d6b7151665 100644
---- a/pkgs/development/python-modules/velbus-aio/default.nix
-+++ b/pkgs/development/python-modules/velbus-aio/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "velbus-aio";
--  version = "2021.9.2";
-+  version = "2021.9.4";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Cereal2nd";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-pFVhWrMygCwAsAYPnqtoaPcgh6y0Tf9vROYfn0M+g2E=";
-+    sha256 = "sha256-WywJ70tVniUX9RZTh9aswHgCEvWTggzABhSWoSRydUc=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages failed to build:
+
+- home-assistant <https://gist.github.com/1c911c572a59b43e8410e99bb09b7028>
+- python39Packages.pysiaalarm <https://gist.github.com/ba284f9364abe91cece77dbb8fb6f330>
+
+  1 package built successfully:
+
+- python38Packages.pysiaalarm
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
