@@ -1,15 +1,15 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Fri, 24 Sep 2021 19:20:40 +0000
-Message-ID: <136655.merged.1632511240@nixpkgs.nixlore.dev>
+Date: Fri, 24 Sep 2021 19:21:06 +0000
+Message-ID: <136655.c926866654@nixpkgs.nixlore.dev>
 In-Reply-To: <136655@nixpkgs.nixlore.dev>
 References: <136655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-926866654
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156414ecbfe001cc97b975400b17b64eff3f0762.
+@samuela thanks for your hard work and patience :heart:
