@@ -1,19 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove superfluous sha256:, convert hash = "sha256:..." to sha256 = "sha256:..."
-Date: Fri, 24 Sep 2021 12:38:54 +0000
-Message-ID: <139171.c926592397@nixpkgs.nixlore.dev>
-In-Reply-To: <139171@nixpkgs.nixlore.dev>
-References: <139171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerotierone: 1.6.5 -> 1.6.6
+Date: Fri, 24 Sep 2021 12:39:08 +0000
+Message-ID: <139106.c926592501@nixpkgs.nixlore.dev>
+In-Reply-To: <139106@nixpkgs.nixlore.dev>
+References: <139106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139171#issuecomment-926592397
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139106#issuecomment-926592501
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having to argue with people over and over that they shouldn't do X or Y and they start to argue that somewhere in the code it is still done prevents actual work from being done.
+It seems somewhat inconsistently done, but can you please change the PR title to
 
-I'm glad you understand this.
+`[Backport release-21.05] zerotierone: 1.6.5 -> 1.6.6`
 
-When someone does bring up the subject (understandably), you could just reply that the hash format is irrelevant.
+No need to rename/amend the commit...
