@@ -1,17 +1,19 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-mail: 4.12.2 -> 4.12.7
-Date: Thu, 23 Sep 2021 21:45:05 +0000
-Message-ID: <136403.r762531753@nixpkgs.nixlore.dev>
-In-Reply-To: <136403@nixpkgs.nixlore.dev>
-References: <136403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.bin.core: remove format -> engine links
+Date: Fri, 24 Sep 2021 02:25:42 +0000
+Message-ID: <136293.r762643496@nixpkgs.nixlore.dev>
+In-Reply-To: <136293@nixpkgs.nixlore.dev>
+References: <136293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136403#pullrequestreview-762531753
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136293#pullrequestreview-762643496
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>
+Well done!
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
