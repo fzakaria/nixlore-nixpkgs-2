@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firejail: Remove symlink check patch"
-Date: Fri, 24 Sep 2021 12:08:50 +0000
-Message-ID: <139297.c926574517@nixpkgs.nixlore.dev>
-In-Reply-To: <139297@nixpkgs.nixlore.dev>
-References: <139297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsh: 4.9.3 -> 4.10.0
+Date: Fri, 24 Sep 2021 12:19:35 +0000
+Message-ID: <139233.c926581040@nixpkgs.nixlore.dev>
+In-Reply-To: <139233@nixpkgs.nixlore.dev>
+References: <139233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139297#issuecomment-926574517
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139233#issuecomment-926581040
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS `/etc/hosts` is always a root owned symlink into read-only root owned store file. Outside NixOS you need non-trivial manual actions to get setuid firejail from Nixpkgs. In what circumstances you are unsure about the impact?
+@figsoda I am only updating this package due to some interest in the Summer of Nix, I have no personal investment in it.
