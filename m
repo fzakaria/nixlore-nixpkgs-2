@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-bin: 1.9.0 -> 1.9.1
-Date: Fri, 24 Sep 2021 07:08:24 +0000
-Message-ID: <139264.c926397837@nixpkgs.nixlore.dev>
-In-Reply-To: <139264@nixpkgs.nixlore.dev>
-References: <139264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] eigen: 3.3.9 -> 3.4.0
+Date: Fri, 24 Sep 2021 07:13:39 +0000
+Message-ID: <139281.c926400708@nixpkgs.nixlore.dev>
+In-Reply-To: <139281@nixpkgs.nixlore.dev>
+References: <139281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139264#issuecomment-926397837
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139281#issuecomment-926400708
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the commit message should have been `python3Packages.pytorch-bin: 1.9.0 -> 1.9.1`. Ooops
+@ofborg build openscad
