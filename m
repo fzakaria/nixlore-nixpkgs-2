@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Fri, 24 Sep 2021 20:01:59 +0000
-Message-ID: <136039.c926887556@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 8.3.0 -> 8.3.1
+Date: Fri, 24 Sep 2021 20:26:55 +0000
+Message-ID: <135955.c926900265@nixpkgs.nixlore.dev>
+In-Reply-To: <135955@nixpkgs.nixlore.dev>
+References: <135955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-926887556
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135955#issuecomment-926900265
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@ofborg eval
