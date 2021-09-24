@@ -1,85 +1,110 @@
 From: "Griffin Smith" <root@gws.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.apispec-webframeworks: Init at 0.5.2
-Date: Fri, 24 Sep 2021 14:10:35 +0000
-Message-ID: <139330.patch.c00a37053fe5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.dataclasses-jsonschema: Init at 2.14.1
+Date: Fri, 24 Sep 2021 14:10:36 +0000
+Message-ID: <139330.patch.115729312762@nixpkgs.nixlore.dev>
 In-Reply-To: <139330@nixpkgs.nixlore.dev>
 References: <139330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330/commits/c00a37053fe5ba5ff01f65bbb97d6b2d7417bf1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330/commits/1157293127620f8f71c4026fc3507f8114c430d4
 X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apispec-webframeworks/default.nix         | 46 +++++++++++++++++++
+ .../dataclasses-jsonschema/default.nix        | 71 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/apispec-webframeworks/default.nix
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dataclasses-jsonschema/default.nix
 
-diff --git a/pkgs/development/python-modules/apispec-webframeworks/default.nix b/pkgs/development/python-modules/apispec-webframeworks/default.nix
+diff --git a/pkgs/development/python-modules/dataclasses-jsonschema/default.nix b/pkgs/development/python-modules/dataclasses-jsonschema/default.nix
 new file mode 100644
-index 000000000000..7f7bc85105d1
+index 000000000000..3ecf29b1f693
 --- /dev/null
-+++ b/pkgs/development/python-modules/apispec-webframeworks/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/dataclasses-jsonschema/default.nix
+@@ -0,0 +1,71 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
++, pythonOlder
++, isPy3k
++, dataclasses
++, python-dateutil
++, jsonschema
++, typing-extensions
++, pytest
++, flake8
++, mypy
 +, apispec
-+, pytestCheckHook
-+, mock
++, apispec-webframeworks
 +, flask
-+, tornado
-+, bottle
++, pytest-runner
 +, setuptools-scm
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apispec-webframeworks";
-+  version = "0.5.2";
++  pname = "dataclasses-jsonschema";
++  version = "2.14.1";
++  disabled = !isPy3k;
 +
-+  src = fetchFromGitHub {
-+    owner = "marshmallow-code";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0jdyqa78681208k6pxs7j0sbiwjv0bklysyjqgixkxyf2ac6c8q7";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "153v7vkkhqhiz7mzxbslbgqp2z7xcgh9hvg3lyppjaigi3pa22sg";
 +  };
 +
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace ", 'pytest-ordering'" ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools-scm
++    pytest-runner
++  ];
++
 +  propagatedBuildInputs = [
-+    apispec
++    python-dateutil
++    jsonschema
++  ] ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ]
++    ++ lib.optionals (pythonOlder "3.7") [ dataclasses ];
++
++  disabledTests = [
++    "embeddable"
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
-+    mock
++    mypy
++    apispec
++    apispec-webframeworks
 +    flask
-+    tornado
-+    bottle
 +  ];
 +
 +  pythonImportsCheck = [
-+    "apispec_webframeworks.flask"
++    "dataclasses_jsonschema"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Web framework plugins for apispec";
-+    homepage = "https://github.com/marshmallow-code/apispec-webframeworks";
++    description = "JSON schema generation from dataclasses";
++    homepage = "https://github.com/s-knibbs/dataclasses-jsonschema";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ glittershark ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 972cdf86dc20..88b6431a724b 100644
+index 88b6431a724b..d3be3db058fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -525,6 +525,8 @@ in {
+@@ -1912,6 +1912,8 @@ in {
  
-   apispec = callPackage ../development/python-modules/apispec { };
+   dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
  
-+  apispec-webframeworks = callPackage ../development/python-modules/apispec-webframeworks { };
++  dataclasses-jsonschema = callPackage ../development/python-modules/dataclasses-jsonschema { };
 +
-   aplpy = callPackage ../development/python-modules/aplpy { };
+   datadiff = callPackage ../development/python-modules/datadiff { };
  
-   appdirs = callPackage ../development/python-modules/appdirs { };
+   datadog = callPackage ../development/python-modules/datadog { };
