@@ -1,15 +1,27 @@
 From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shotcut: 21.03.21 -> 21.09.20 and clarify license
-Date: Fri, 24 Sep 2021 11:57:24 +0000
-Message-ID: <138015.c926568013@nixpkgs.nixlore.dev>
-In-Reply-To: <138015@nixpkgs.nixlore.dev>
-References: <138015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] align: init at 1.1.3
+Date: Fri, 24 Sep 2021 11:59:19 +0000
+Message-ID: <137893.rc715551561@nixpkgs.nixlore.dev>
+In-Reply-To: <137893.rc710360750@nixpkgs.nixlore.dev>
+References: <137893@nixpkgs.nixlore.dev> <137893.rc710360750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138015#issuecomment-926568013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137893#discussion_r715551561
 X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated; re-tested a handful of things (import `mp4`, import `jpg`, blur filter, playlist, crop, rearrange, save, load, export); seems to work fine.
+> diff --git a/pkgs/tools/text/align/default.nix b/pkgs/tools/text/align/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    inherit owner rev;
+> +    repo = pname;
+> +    sha256 = "17gs3417633z71kc6l5zqg4b3rjhpn2v8qs8rnfrk4nbwzz4nrq3";
+> +  };
+> +
+> +  doCheck = true;
+> +
+
+why?
