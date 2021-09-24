@@ -1,26 +1,31 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.pytest-xdist is non-deterministic
-Date: Fri, 24 Sep 2021 08:48:16 +0000
-Message-ID: <139292.c926457714@nixpkgs.nixlore.dev>
-In-Reply-To: <139292@nixpkgs.nixlore.dev>
-References: <139292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloak: init at 0.2.0
+Date: Fri, 24 Sep 2021 08:55:36 +0000
+Message-ID: <139296.rc715438077@nixpkgs.nixlore.dev>
+In-Reply-To: <139296.patch.25c840ed1bde@nixpkgs.nixlore.dev>
+References: <139296@nixpkgs.nixlore.dev> <139296.patch.25c840ed1bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139292#issuecomment-926457714
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139296#discussion_r715438077
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the only change is timestamp difference:
+> diff --git a/pkgs/applications/misc/cloak/default.nix b/pkgs/applications/misc/cloak/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "139z2ga0q7a0vwfnn5hpzsz5yrrrr7rgyd32yvfj5sxiywkmczs7";
+> +  };
+> +
+> +  cargoSha256 = "0af38wgwmsamnx63dwfm2nrkd8wmky3ai7zwy0knmifgkn4b7yyj";
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/evansmurithi/${pname}";
 
-```
---- /dev/fd/63  2021-09-24 09:46:15.642812835 +0100
-+++ /dev/fd/62  2021-09-24 09:46:15.642812835 +0100
-@@ -1,5 +1,5 @@
- magic b'610d0d0a'
--moddate b'bd103561' (Sun Sep  5 19:47:25 2021)
-+moddate b'ae814d61' (Fri Sep 24 08:43:42 2021)
-```
+Personally I not a fan of using vars in parts which are used by humans. Makes it hard to get to the homepage from the terminal.
 
-Python-3.9 should already honor `SOURCE_DATE_EPOCH`. I wonder why it does not work here.
+```suggestion
+    homepage = "https://github.com/evansmurithi/cloak";
+```
