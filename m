@@ -1,21 +1,35 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: mark packages as broken when generating package sets
-Date: Fri, 24 Sep 2021 22:38:13 +0000
-Message-ID: <139312.c926954722@nixpkgs.nixlore.dev>
-In-Reply-To: <139312@nixpkgs.nixlore.dev>
-References: <139312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: split out dependencies
+Date: Fri, 24 Sep 2021 22:39:24 +0000
+Message-ID: <139347.c926955033@nixpkgs.nixlore.dev>
+In-Reply-To: <139347@nixpkgs.nixlore.dev>
+References: <139347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139312#issuecomment-926954722
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#issuecomment-926955033
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am interested in unifying across ecosystems, but there are some
-particulars with the R package repositories and I wonder how to handle
-them with the vim-plugins update code. Firstly, the package index does
-not provide sha256 hashes only md5, so we currently fetch each package
-and hash it ourselves. Secondly the BIOC releases are against specific R
-versions, and AFAIK the map between them is only queriable via the
-BiocManager R package.
+Result of `nixpkgs-review pr 139347` at 6cdbc72e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- build2
+- libpkgconf
+
+--------
+
+Result of `nixpkgs-review pr 139347` at 6cdbc72e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built successfully:
+
+- bdep
+- bpkg
+- build2
+- libbpkg
+- libbutl
+- libodb
+- libodb-sqlite
+- libpkgconf
