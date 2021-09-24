@@ -1,41 +1,30 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "puzzlewolf" <mail@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watson: Install fish completions.
-Date: Fri, 24 Sep 2021 18:23:53 +0000
-Message-ID: <139342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watson: Install fish completions.
+Date: Fri, 24 Sep 2021 18:23:54 +0000
+Message-ID: <139342.patch.d9ef3f10e9dc@nixpkgs.nixlore.dev>
+In-Reply-To: <139342@nixpkgs.nixlore.dev>
+References: <139342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139342/commits/d9ef3f10e9dcf4ad1cdd55c186c9ae25773446e4
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the fish-shell completions provided by upstream. I am using them and they seem to work fine :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- watson
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139342
-base-commit: 2ad729547db233161407f3af22566e67628dd63f
+ pkgs/applications/office/watson/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
+index ff458cedba10..7584debc20f2 100644
+--- a/pkgs/applications/office/watson/default.nix
++++ b/pkgs/applications/office/watson/default.nix
+@@ -30,6 +30,7 @@ in with python.pkgs; buildPythonApplication rec {
+   postInstall = ''
+     installShellCompletion --bash --name watson watson.completion
+     installShellCompletion --zsh --name _watson watson.zsh-completion
++    installShellCompletion --fish watson.fish
+   '';
+ 
+   checkInputs = [ pytestCheckHook pytest-mock mock pytest-datafiles ];
