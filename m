@@ -1,15 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update rebuild amount
-Date: Fri, 24 Sep 2021 04:44:36 +0000
-Message-ID: <137695.c926340160@nixpkgs.nixlore.dev>
-In-Reply-To: <137695@nixpkgs.nixlore.dev>
-References: <137695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libquotient: 0.6.8 -> 0.6.9
+Date: Fri, 24 Sep 2021 07:03:21 +0000
+Message-ID: <137840.c926394939@nixpkgs.nixlore.dev>
+In-Reply-To: <137840@nixpkgs.nixlore.dev>
+References: <137840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137695#issuecomment-926340160
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137840#issuecomment-926394939
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like ofborg is complaining about the tabs in this file. Would you mind either converting to spaces, or adding an editorconfig entry for it with `indent_style = tab`?
+Result of `nixpkgs-review pr 137840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- libquotient
+- neochat
+- quaternion
