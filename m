@@ -1,69 +1,68 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.threadloop: init 1.0.2
-Date: Fri, 24 Sep 2021 11:40:51 +0000
-Message-ID: <139316.patch.f5a5a3e95c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.zc_buildout: 2.13.4 -> 3.0.0b2
+Date: Fri, 24 Sep 2021 11:40:52 +0000
+Message-ID: <139316.patch.0f37973306a3@nixpkgs.nixlore.dev>
 In-Reply-To: <139316@nixpkgs.nixlore.dev>
 References: <139316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139316/commits/f5a5a3e95c3b403fe0dd61bdb219cfbc99d0d978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139316/commits/0f37973306a31e377515ba1257008c15e2d7834f
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/threadloop/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/threadloop/default.nix
+ .../python-modules/buildout/default.nix       | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/threadloop/default.nix b/pkgs/development/python-modules/threadloop/default.nix
-new file mode 100644
-index 000000000000..4a4a781cac93
---- /dev/null
-+++ b/pkgs/development/python-modules/threadloop/default.nix
-@@ -0,0 +1,30 @@
+diff --git a/pkgs/development/python-modules/buildout/default.nix b/pkgs/development/python-modules/buildout/default.nix
+index 796eaa18259f..0b20eea257f7 100644
+--- a/pkgs/development/python-modules/buildout/default.nix
++++ b/pkgs/development/python-modules/buildout/default.nix
+@@ -1,18 +1,37 @@
+-{ lib, buildPythonPackage, fetchPypi }:
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, lib
-+, tornado
++, pip
++, setuptools
++, wheel
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "threadloop";
-+  version = "1.0.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8b180aac31013de13c2ad5c834819771992d350267bddb854613ae77ef571944";
-+  };
-+
-+  propagatedBuildInputs = [
-+    tornado
-+  ];
-+
-+  doCheck = false; # ImportError: cannot import name 'ThreadLoop' from 'threadloop'
-+
-+  pythonImportsCheck = [ "threadloop" ];
-+
-+  meta = with lib; {
-+    description = "A library to run tornado coroutines from synchronous Python";
-+    homepage = "https://github.com/GoodPete/threadloop";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ superherointj ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6bdfa2c8ca8c..c5f8b2f32de1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9122,6 +9122,8 @@ in {
-     inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreFoundation CoreGraphics CoreVideo;
+ 
+ buildPythonPackage rec {
+-  pname = "zc.buildout";
+-  version = "2.13.4";
++  pname = "zc_buildout";
++  version = "3.0.0b2";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b978b2f9317b317ee4191f78fcc4f05b1ac41bdaaae47f0956f14c8285feef63";
++  src = fetchFromGitHub {
++    owner = "buildout";
++    repo = "buildout";
++    rev = version;
++    sha256 = "01sj09xx5kmkzynhq1xd8ahn6xqybfi8lrqjqr5lr45aaxjk2pid";
    };
  
-+  threadloop = callPackage ../development/python-modules/threadloop { };
++  propagatedBuildInputs = [
++    setuptools
++    pip
++    wheel
++  ];
 +
-   threadpool = callPackage ../development/python-modules/threadpool { };
- 
-   threadpoolctl = callPackage ../development/python-modules/threadpoolctl { };
++  doCheck = false; # Missing package & BLOCKED on "zc.recipe.egg"
++
++  pythonImportsCheck = [ "zc.buildout" ];
++
+   meta = with lib; {
+-    homepage = "http://www.buildout.org";
+     description = "A software build and configuration system";
++    downloadPage = "https://github.com/buildout/buildout";
++    homepage = "https://www.buildout.org";
+     license = licenses.zpl21;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ superherointj ];
+   };
+ }
