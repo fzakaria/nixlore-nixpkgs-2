@@ -1,31 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceres-solver: 2.0.0 split outputs, build dynamic, default with blas
-Date: Fri, 24 Sep 2021 04:41:17 +0000
-Message-ID: <139268.c926336658@nixpkgs.nixlore.dev>
-In-Reply-To: <139268@nixpkgs.nixlore.dev>
-References: <139268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.hvac: 0.11.0 -> 0.11.2
+Date: Fri, 24 Sep 2021 04:42:44 +0000
+Message-ID: <139282.c926337531@nixpkgs.nixlore.dev>
+In-Reply-To: <139282@nixpkgs.nixlore.dev>
+References: <139282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139268#issuecomment-926336658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139282#issuecomment-926337531
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139268` at 8e127e05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- openmvs <https://gist.github.com/ea01f7756fd553e76513bf6ed7f0b26a>
-
-  1 package skipped due to time constraints:
-
-- colmapWithCuda
+Result of `nixpkgs-review pr 139282` at e31a829e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built successfully:
 
-- ceres-solver
-- colmap
+- python38Packages.hvac
+- python39Packages.hvac
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/hvac/default.nix:33:5:
+```
+   |
+33 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 139282` at e31a829e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.hvac
+- python39Packages.hvac
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/hvac/default.nix:33:5:
+```
+   |
+33 |     maintainers = with maintainers; [ ];
+   |     ^
+```
