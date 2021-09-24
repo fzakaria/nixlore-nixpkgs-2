@@ -1,12 +1,12 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] runescape: init at 2.2.9
-Date: Fri, 24 Sep 2021 08:05:09 +0000
-Message-ID: <139193.rc715403009@nixpkgs.nixlore.dev>
-In-Reply-To: <139193.patch.c3a65628794a@nixpkgs.nixlore.dev>
-References: <139193@nixpkgs.nixlore.dev> <139193.patch.c3a65628794a@nixpkgs.nixlore.dev>
+Date: Fri, 24 Sep 2021 08:11:07 +0000
+Message-ID: <139193.rc715407111@nixpkgs.nixlore.dev>
+In-Reply-To: <139193.rc715403009@nixpkgs.nixlore.dev>
+References: <139193@nixpkgs.nixlore.dev> <139193.rc715403009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193#discussion_r715403009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193#discussion_r715407111
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  runescape = stdenv.mkDerivation {
 > +    name = pname;
 
-Maybe it would be cleaner to move `pname` and `version` directly here.
-```diff
--    name = pname;
-+    pname = "runescape-launcher";
-+    version = "2.2.9";
-```
-
-Doing this will result in name = pname + version.
+See https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming
