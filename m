@@ -1,32 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: relax voluptuous constraint
-Date: Fri, 24 Sep 2021 18:31:36 +0000
-Message-ID: <139343.patch.5282622cf542@nixpkgs.nixlore.dev>
-In-Reply-To: <139343@nixpkgs.nixlore.dev>
-References: <139343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.26.0 -> 2.27.0
+Date: Fri, 24 Sep 2021 18:37:43 +0000
+Message-ID: <139341.c926843239@nixpkgs.nixlore.dev>
+In-Reply-To: <139341@nixpkgs.nixlore.dev>
+References: <139341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139343/commits/5282622cf542bf05e7892f256410402847f75276
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139341#issuecomment-926843239
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 139341` at 1e4ccb74 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 27c34e10e382..e6ec3db38d2c 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -177,7 +177,8 @@ in with py.pkgs; buildPythonApplication rec {
-       --replace "cryptography==3.3.2" "cryptography" \
-       --replace "pip>=8.0.3,<20.3" "pip" \
-       --replace "requests==2.25.1" "requests>=2.25.1" \
--      --replace "ruamel.yaml==0.15.100" "ruamel.yaml"
-+      --replace "ruamel.yaml==0.15.100" "ruamel.yaml" \
-+      --replace "voluptuous==0.12.1" "voluptuous==0.12.2"
-     substituteInPlace tests/test_config.py --replace '"/usr"' '"/build/media"'
-   '';
- 
+  2 packages built successfully:
+
+- python38Packages.pyupgrade
+- pyupgrade (python39Packages.pyupgrade)
+
+--------
+
+Result of `nixpkgs-review pr 139341` at 1e4ccb74 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pyupgrade
+- pyupgrade (python39Packages.pyupgrade)
