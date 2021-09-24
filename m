@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SkySkimmer" <SkySkimmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/lock-kernel-modules: use `udevadm settle`"
-Date: Fri, 24 Sep 2021 06:54:12 +0000
-Message-ID: <138473.closed.1632466452@nixpkgs.nixlore.dev>
-In-Reply-To: <138473@nixpkgs.nixlore.dev>
-References: <138473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Fri, 24 Sep 2021 09:53:26 +0000
+Message-ID: <138274.c926499340@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138473
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-926499340
+X-GitHub-Login: SkySkimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe we should just make a rc2 with the unicode files generated dynamically.
