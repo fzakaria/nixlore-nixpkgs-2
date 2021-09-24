@@ -1,80 +1,122 @@
 From: "Griffin Smith" <root@gws.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.reprint: Init at 0.6.0
-Date: Fri, 24 Sep 2021 14:10:37 +0000
-Message-ID: <139330.patch.2b29dcc8d3b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.taskcat: Init at 0.9.29
+Date: Fri, 24 Sep 2021 14:10:38 +0000
+Message-ID: <139330.patch.3da043fd1b02@nixpkgs.nixlore.dev>
 In-Reply-To: <139330@nixpkgs.nixlore.dev>
 References: <139330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330/commits/2b29dcc8d3b12aa4aff49c4007dbcc8ea1f8f766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330/commits/3da043fd1b02e3403cc3df68852e600d8b0cab5f
 X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/reprint/default.nix        | 41 +++++++++++++++++++
+ .../python-modules/taskcat/default.nix        | 83 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/reprint/default.nix
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/taskcat/default.nix
 
-diff --git a/pkgs/development/python-modules/reprint/default.nix b/pkgs/development/python-modules/reprint/default.nix
+diff --git a/pkgs/development/python-modules/taskcat/default.nix b/pkgs/development/python-modules/taskcat/default.nix
 new file mode 100644
-index 000000000000..e59cb13eb026
+index 000000000000..f2da8365e4d6
 --- /dev/null
-+++ b/pkgs/development/python-modules/reprint/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/taskcat/default.nix
+@@ -0,0 +1,83 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, six
-+, backports_shutil_get_terminal_size
-+, colorama
++, isPy3k
++, reprint
++, mock
++, tabulate
++, cfn-lint
++, setuptools
++, boto3
++, botocore
++, yattag
++, pyyaml
++, jinja2
++, requests
++, jsonschema
++, docker
++, dulwich
++, dataclasses-jsonschema
++, pip
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "reprint";
-+  version = "0.6.0";
++  pname = "taskcat";
++  version = "0.9.29";
++  disabled = !isPy3k;
 +
 +  src = fetchFromGitHub {
-+    owner = "Yinzo";
++    owner = "aws-quickstart";
 +    repo = pname;
-+    rev = "${version}";
-+    sha256 = "0jqqskpsi2d0953l4bwyd1id3nx3sqmhscfhq18z9gnwcbbl5lgp";
++    rev = version;
++    sha256 = "1yi442xs628vibjss4v3ffglgpgkqzdmln7295jcgy5r3zg1f6br";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace ", 'backports.shutil_get_terminal_size'" ""
++    substituteInPlace requirements.txt \
++      --replace "jinja2>=2.10.0,<3.0" jinja2 \
++      --replace "docker~=4.0" docker \
++      --replace "mock>=2.0.0,<3.0" mock
 +  '';
 +
 +  propagatedBuildInputs = [
-+    six
-+    backports_shutil_get_terminal_size
-+    colorama
++    reprint
++    mock
++    tabulate
++    cfn-lint
++    setuptools
++    boto3
++    botocore
++    yattag
++    pyyaml
++    jinja2
++    requests
++    jsonschema
++    docker
++    dulwich
++    dataclasses-jsonschema
++    pip
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  # These tests try to connect to a docker daemon
++  disabledTests = [
++    "test_package"
++    "test_nested_submodules"
++    "test_amiupdater_region_regex_matches_all_published_regions"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "reprint"
++    "taskcat"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A Python 2/3 module for binding variables and refreshing multi-line output in terminal.";
-+    homepage = "https://github.com/Yinzo/reprint";
++    description = "Test all the CloudFormation things! (with TaskCat)";
++    homepage = "https://github.com/aws-quickstart/taskcat";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ glittershark ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3be3db058fc..95899619357f 100644
+index 95899619357f..0dc13e4c34f1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8074,6 +8074,8 @@ in {
+@@ -9080,6 +9080,8 @@ in {
  
-   repoze_who = callPackage ../development/python-modules/repoze_who { };
+   tappy = callPackage ../development/python-modules/tappy { };
  
-+  reprint = callPackage ../development/python-modules/reprint { };
++  taskcat = callPackage ../development/python-modules/taskcat { };
 +
-   reproject = callPackage ../development/python-modules/reproject { };
+   tasklib = callPackage ../development/python-modules/tasklib { };
  
-   requests-aws4auth = callPackage ../development/python-modules/requests-aws4auth { };
+   taskw = callPackage ../development/python-modules/taskw { };
