@@ -1,15 +1,17 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.taskcat: Init at 0.9.25
-Date: Fri, 24 Sep 2021 14:10:53 +0000
-Message-ID: <139330.c926657118@nixpkgs.nixlore.dev>
-In-Reply-To: <139330@nixpkgs.nixlore.dev>
-References: <139330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.60.1 -> 1.60.2
+Date: Fri, 24 Sep 2021 14:21:21 +0000
+Message-ID: <139283.c926665324@nixpkgs.nixlore.dev>
+In-Reply-To: <139283@nixpkgs.nixlore.dev>
+References: <139283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139330#issuecomment-926657118
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139283#issuecomment-926665324
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @cript0nauta for the marshmallow bump
+Wait a minute! You're not @samuela! 
+
+(How come the bottom two hashes haven't changed?)
