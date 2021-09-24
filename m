@@ -1,31 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 24 Sep 2021 22:34:36 +0000
-Message-ID: <139363.patch.3d650ad7d17f@nixpkgs.nixlore.dev>
-In-Reply-To: <139363@nixpkgs.nixlore.dev>
-References: <139363@nixpkgs.nixlore.dev>
+Subject: Re: Gnuradio 3.8 installation not detecting other installed gr-packages
+Date: Fri, 24 Sep 2021 22:35:22 +0000
+Message-ID: <139334.c926953934@nixpkgs.nixlore.dev>
+In-Reply-To: <139334@nixpkgs.nixlore.dev>
+References: <139334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139363/commits/3d650ad7d17f49b9b5f8ae64c3463d410d6b0b43
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139334#issuecomment-926953934
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm not sure how it'll be most comfortable for you on Ubuntu WSL to do this, but you will need an expression like in @bjornfor's comment. Note the difference - what you did was installing two packages but you did not make `gnuradio` aware of the other package[1], with `gnuradio.override { extraPackages = [];}` you create a derivation of gnuradio that has `GRC_BLOCKS_PATH` set properly.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b1363880f9f8..67c550d6f557 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -411,7 +411,7 @@
-     "intesishome" = ps: with ps; [ pyintesishome ];
-     "ios" = ps: with ps; [ aiohttp-cors ifaddr zeroconf ];
-     "iota" = ps: with ps; [ ]; # missing inputs: pyota
--    "iotawatt" = ps: with ps; [ ]; # missing inputs: iotawattpy
-+    "iotawatt" = ps: with ps; [ iotawattpy ];
-     "iperf3" = ps: with ps; [ ]; # missing inputs: iperf3
-     "ipma" = ps: with ps; [ pyipma ];
-     "ipp" = ps: with ps; [ pyipp ];
+[1]: It's an unintuitive behavior people new to the Nix world are surprised to confront.
+
+`nix-env` is deprecated in favor of declarative ways to install packages for your system, such as [home-manager](https://nix-community.github.io/home-manager) which will allow you to write such an expression and install and update it with a command like `home-manager switch`.
+
+I'd also consider using the new Nix command line interface of what we call `nixUnstable`. You can install it with:
+
+https://github.com/numtide/nix-unstable-installer
+
+And then install `gnuradio3_8` with the following command:
+```
+nix profile install --impure --expr 'with (import <nixpkgs>{}); gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
+```
+I think with `nix-env` you can also install that wrapped gnuradio3_8 derivation with (untested):
+```
+nix-env -f<nixpkgs> -E 'gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
+```
