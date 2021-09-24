@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: enable enableUnifiedCgroupHierarchy
-Date: Fri, 24 Sep 2021 07:16:03 +0000
-Message-ID: <134365.c926402093@nixpkgs.nixlore.dev>
-In-Reply-To: <134365@nixpkgs.nixlore.dev>
-References: <134365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mypy:_0.812_=E2=86=92_0.910?=
+Date: Fri, 24 Sep 2021 18:11:33 +0000
+Message-ID: <134312.c926827963@nixpkgs.nixlore.dev>
+In-Reply-To: <134312@nixpkgs.nixlore.dev>
+References: <134312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134365#issuecomment-926402093
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134312#issuecomment-926827963
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would need to dig up the kubeadm docs but I think this is also needed for containerd.
+Closes https://github.com/NixOS/nixpkgs/issues/139319
