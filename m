@@ -1,15 +1,19 @@
-From: "anirrudh" <anirrudh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-osc: init at 1.7.7
-Date: Fri, 24 Sep 2021 07:06:40 +0000
-Message-ID: <139252.c926396838@nixpkgs.nixlore.dev>
-In-Reply-To: <139252@nixpkgs.nixlore.dev>
-References: <139252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.parts: 1.1.0 -> 1.1.2
+Date: Fri, 24 Sep 2021 07:06:43 +0000
+Message-ID: <139214.r762752983@nixpkgs.nixlore.dev>
+In-Reply-To: <139214@nixpkgs.nixlore.dev>
+References: <139214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139252#issuecomment-926396838
-X-GitHub-Login: anirrudh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139214#pullrequestreview-762752983
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolutely! I'll build a new derivation and PR it in with tests running tomorrow.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
