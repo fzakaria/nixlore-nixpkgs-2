@@ -1,23 +1,23 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build2: split out dependencies
-Date: Fri, 24 Sep 2021 23:49:56 +0000
-Message-ID: <139347.rc715955222@nixpkgs.nixlore.dev>
+Date: Fri, 24 Sep 2021 23:50:14 +0000
+Message-ID: <139347.rc715955294@nixpkgs.nixlore.dev>
 In-Reply-To: <139347.patch.3332be9a8b0a@nixpkgs.nixlore.dev>
 References: <139347@nixpkgs.nixlore.dev> <139347.patch.3332be9a8b0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#discussion_r715955222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#discussion_r715955294
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbpkg/default.nix b/pkgs/development/libraries/libbpkg/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/development/libraries/libbutl/default.nix b/pkgs/development/libraries/libbutl/default.nix
+> @@ -0,0 +1,55 @@
 > +{ lib, stdenv
 > +, build2
 > +, fetchurl
-> +, libbutl
+> +, libuuid
 > +
 
 ```suggestion
