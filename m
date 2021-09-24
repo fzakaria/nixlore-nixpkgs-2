@@ -1,15 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: disable blanket -Werror (fix gcc-11 build)
-Date: Fri, 24 Sep 2021 04:39:54 +0000
-Message-ID: <138920.merged.1632458394@nixpkgs.nixlore.dev>
-In-Reply-To: <138920@nixpkgs.nixlore.dev>
-References: <138920@nixpkgs.nixlore.dev>
+Subject: Re: can't install vscode
+Date: Fri, 24 Sep 2021 04:41:04 +0000
+Message-ID: <138729.c926336594@nixpkgs.nixlore.dev>
+In-Reply-To: <138729@nixpkgs.nixlore.dev>
+References: <138729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138920
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138729#issuecomment-926336594
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c55739ccd975744dd55afb9e30ef4e9f58d641.
+The postpatch should be made linux only
+Or investigate how the darwin src differs from the linux src and see if the same patches can be applied there
