@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaldi: fix build
-Date: Fri, 24 Sep 2021 10:26:00 +0000
-Message-ID: <139299.rc715498044@nixpkgs.nixlore.dev>
-In-Reply-To: <139299.patch.c1d266076501@nixpkgs.nixlore.dev>
-References: <139299@nixpkgs.nixlore.dev> <139299.patch.c1d266076501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mypy-boto3-s3: 1.18.46 -> 1.18.47
+Date: Fri, 24 Sep 2021 10:28:35 +0000
+Message-ID: <139301.merged.1632479315@nixpkgs.nixlore.dev>
+In-Reply-To: <139301@nixpkgs.nixlore.dev>
+References: <139301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139299#discussion_r715498044
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
-> @@ -54,6 +54,9 @@ stdenv.mkDerivation {
->        # fix up this call:
->        # https://github.com/kaldi-asr/kaldi/blob/c9d8b9ad3fef89237ba5517617d977b7d70a7ed5/cmake/VersionHelper.cmake#L8
->        echo 0
-> +    elif [[ "$1" == "rev-parse" ]]; then
-> +      echo 0bca6e76d24647427356dc242b0adbf3b5f1a8d9
-
-```suggestion
-      echo ${openfst.rev}
-```
+Merged into master as 9555665fba22a8af1b1c7f09f43fd1a656d228bb.
