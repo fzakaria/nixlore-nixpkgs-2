@@ -1,40 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.tinydb: 4.5.1 -> 4.5.2
-Date: Fri, 24 Sep 2021 01:15:48 +0000
-Message-ID: <139263.patch.346117904c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <139263@nixpkgs.nixlore.dev>
-References: <139263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch-bin: 1.9.0 -> 1.9.1
+Date: Fri, 24 Sep 2021 01:18:56 +0000
+Message-ID: <139264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139263/commits/346117904c6b2167ea602d47fd87a75063646cb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139264
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tinydb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/tinydb/default.nix b/pkgs/development/python-modules/tinydb/default.nix
-index 118317781281..958624f80935 100644
---- a/pkgs/development/python-modules/tinydb/default.nix
-+++ b/pkgs/development/python-modules/tinydb/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tinydb";
--  version = "4.5.1";
-+  version = "4.5.2";
-   disabled = pythonOlder "3.5";
-   format = "pyproject";
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "msiemens";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1p0whrljjh7cpigr1glszssxsi6adi4cj7y3976q8sj9z47bdx8a";
-+    sha256 = "0gyc9rk1adw4gynwnv4kfas0hxv1cql0sm5b3fsms39088ha894l";
-   };
- 
-   nativeBuildInputs = [
+This is an update due to a bug fix of pytorch.
+https://github.com/pytorch/pytorch/releases/tag/v1.9.1
+
+torchvision is updating in this pr to depend on a specific pytorch-version.
+If we update separately, the dependency will be broken.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139264
+base-commit: 188dad47cacac62e9404dd9738722ae824189fe6
