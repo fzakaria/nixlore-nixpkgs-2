@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "junjihashimoto" <junjihashimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-smi: 4.3.1 -> 4.1.0
-Date: Fri, 24 Sep 2021 05:50:39 +0000
-Message-ID: <139278.c926364015@nixpkgs.nixlore.dev>
-In-Reply-To: <139278@nixpkgs.nixlore.dev>
-References: <139278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch-bin: 1.9.0 -> 1.9.1
+Date: Fri, 24 Sep 2021 06:11:42 +0000
+Message-ID: <139264.c926372979@nixpkgs.nixlore.dev>
+In-Reply-To: <139264@nixpkgs.nixlore.dev>
+References: <139264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139278#issuecomment-926364015
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139264#issuecomment-926372979
+X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's unstable, the current tag is more recent than what the bot is trying to bump to. It looks like upstream stopped creating releases on github and just pushes the tags now.
+Thanks for your quick reviewing!
