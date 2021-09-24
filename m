@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0-r?= =?utf-8?q?c2_=E2=86=92_4.13.0?=
-Date: Fri, 24 Sep 2021 20:34:00 +0000
-Message-ID: <139349.c926903811@nixpkgs.nixlore.dev>
-In-Reply-To: <139349@nixpkgs.nixlore.dev>
-References: <139349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sasquatch: drop blanket -Werror (fix gcc-11 build)
+Date: Fri, 24 Sep 2021 20:57:01 +0000
+Message-ID: <139350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139349#issuecomment-926903811
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139350
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_13.utop
+Noticed build failure on gcc-11:
+
+    $ nix-build -E 'with import ./.{}; sasquatch.override { stdenv = gcc11Stdenv; }'
+    unsquashfs.c:1908:5:
+      error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+     1908 |     if(swap)
+          |     ^~
+
+Let's defer warning squashing and code fixes to upstream.
+
+Cc @Pamplemousse
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139350
+base-commit: ad6254f6747d2ebe9ed9729d3ce4ae47d8f85aa5
