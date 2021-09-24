@@ -1,20 +1,20 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neworking.defaultGateway6 is not stateful across reboots
-Date: Fri, 24 Sep 2021 22:20:29 +0000
-Message-ID: <138838.c926949090@nixpkgs.nixlore.dev>
-In-Reply-To: <138838@nixpkgs.nixlore.dev>
-References: <138838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: do not allow underscores in hostname
+Date: Fri, 24 Sep 2021 23:48:20 +0000
+Message-ID: <138978.c926972742@nixpkgs.nixlore.dev>
+In-Reply-To: <138978@nixpkgs.nixlore.dev>
+References: <138978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138838#issuecomment-926949090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138978#issuecomment-926972742
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the `network-setup.service` should set it on boot 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/tasks/network-interfaces-scripted.nix#L91
-
-does the entry get made if you restart the service manually `sudo systemctl restart network-setup.service`
-
-and check the status of the service before and after `systemctl status network-setup.service`
+```
+nix-build nixos/tests/ipv6.nix
+error: A definition for option `networking.hostName' is not of type `string matching the pattern ^$|^[[:alnum:]]([[:alnum:]-]{0,61}[[:alnum:]])?$'. Definition values:
+       - In `<unknown-file>': "client_defaults"
+(use '--show-trace' to show detailed location information)
+```
