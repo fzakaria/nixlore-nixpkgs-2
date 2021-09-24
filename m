@@ -1,65 +1,55 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openvino: fix build with protobuf 3.18+
-Date: Fri, 24 Sep 2021 17:31:37 +0000
-Message-ID: <139338.patch.0c3509447090@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cntk: fix build with protobuf 3.18+
+Date: Fri, 24 Sep 2021 17:31:38 +0000
+Message-ID: <139338.patch.813c400edc08@nixpkgs.nixlore.dev>
 In-Reply-To: <139338@nixpkgs.nixlore.dev>
 References: <139338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139338/commits/0c350944709004cf29645601d6e886dcaeba6a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139338/commits/813c400edc0802a16c9c4b305f111b7f9b22c537
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/openvino/default.nix            | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+ .../science/math/cntk/default.nix             | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/development/libraries/openvino/default.nix b/pkgs/development/libraries/openvino/default.nix
-index b4e487887999..86bc3b0d009c 100644
---- a/pkgs/development/libraries/openvino/default.nix
-+++ b/pkgs/development/libraries/openvino/default.nix
-@@ -3,6 +3,7 @@
- , autoPatchelfHook
- , stdenv
- , fetchFromGitHub
+diff --git a/pkgs/applications/science/math/cntk/default.nix b/pkgs/applications/science/math/cntk/default.nix
+index c007490c94d0..ba2225b903fa 100644
+--- a/pkgs/applications/science/math/cntk/default.nix
++++ b/pkgs/applications/science/math/cntk/default.nix
+@@ -1,4 +1,5 @@
+ { lib, stdenv, fetchgit, fetchFromGitHub, cmake
 +, fetchpatch
- , cmake
- , git
- , protobuf
-@@ -10,17 +11,29 @@
- , opencv
- , unzip
- , shellcheck
-+, srcOnly
- , python
- , enablePython ? false
- }:
- 
- let
- 
--  onnx_src = fetchFromGitHub {
--    owner = "onnx";
--    repo = "onnx";
--    rev = "v1.8.1";
--    sha256 = "+1zNnZ4lAyVYRptfk0PV7koIX9FqcfD1Ah33qj/G2rA=";
-+  onnx_src = srcOnly {
-+    name = "onnx-patched";
-+    src = fetchFromGitHub {
-+      owner = "onnx";
-+      repo = "onnx";
-+      rev = "v1.8.1";
-+      sha256 = "+1zNnZ4lAyVYRptfk0PV7koIX9FqcfD1Ah33qj/G2rA=";
-+    };
-+    patches = [
-+      # Fix build with protobuf 3.18+
-+      # Remove with onnx 1.9 release
-+      (fetchpatch {
-+        url = "https://github.com/onnx/onnx/commit/d3bc82770474761571f950347560d62a35d519d7.patch";
-+        sha256 = "0vdsrklkzhdjaj8wdsl4icn93q3961g8dx35zvff0nhpr08wjb7y";
-+      })
-+    ];
+ , openblas, blas, lapack, opencv3, libzip, boost, protobuf, mpi
+ , onebitSGDSupport ? false
+ , cudaSupport ? false, addOpenGLRunpath, cudatoolkit, nvidia_x11
+@@ -28,6 +29,26 @@ in stdenv.mkDerivation rec {
+     sha256 = "18l9k7s966a26ywcf7flqyhm61788pcb9fj3wk61jrmgkhy2pcns";
    };
  
- in
++  patches = [
++    # Fix build with protobuf 3.18+
++    # Remove with onnx submodule bump to 1.9+
++    (fetchpatch {
++      url = "https://github.com/onnx/onnx/commit/d3bc82770474761571f950347560d62a35d519d7.patch";
++      extraPrefix = "Source/CNTKv2LibraryDll/proto/onnx/onnx_repo/";
++      stripLen = 1;
++      sha256 = "00raqj8wx30b06ky6cdp5vvc1mrzs7hglyi6h58hchw5lhrwkzxp";
++    })
++  ];
++
++  postPatch = ''
++    # Fix build with protobuf 3.18+
++    substituteInPlace Source/CNTKv2LibraryDll/Serialization.cpp \
++      --replace 'SetTotalBytesLimit(INT_MAX, INT_MAX)' \
++                'SetTotalBytesLimit(INT_MAX)' \
++      --replace 'SetTotalBytesLimit(limit, limit)' \
++                'SetTotalBytesLimit(limit)'
++  '';
++
+   nativeBuildInputs = [ cmake ] ++ lib.optional cudaSupport addOpenGLRunpath;
+ 
+   # Force OpenMPI to use g++ in PATH.
