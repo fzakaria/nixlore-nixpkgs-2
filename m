@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Fri, 24 Sep 2021 23:38:23 +0000
-Message-ID: <139174.rc715952781@nixpkgs.nixlore.dev>
+Date: Fri, 24 Sep 2021 23:38:47 +0000
+Message-ID: <139174.rc715952884@nixpkgs.nixlore.dev>
 In-Reply-To: <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
 References: <139174@nixpkgs.nixlore.dev> <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r715952781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r715952884
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
 > @@ -0,0 +1,142 @@
 > [...]
-> +with lib;
-> +let
 > +  cfg = config.services.lemmy;
 > +  settingsFormat = pkgs.formats.json { };
 > +in
 > +{
 > +  options.services.lemmy = {
 > +    enable = mkEnableOption "Enable lemmy server";
+> +
+> +    config = mkOption {
 
-The text "Enable " is redundant here and should be removed.
+By convention we call this `settings` in NixOS.
