@@ -1,27 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] runescape: init at 2.2.9
-Date: Fri, 24 Sep 2021 07:56:40 +0000
-Message-ID: <139193.rc715397609@nixpkgs.nixlore.dev>
-In-Reply-To: <139193.rc715089293@nixpkgs.nixlore.dev>
-References: <139193@nixpkgs.nixlore.dev> <139193.rc715089293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: 92.0 -> 92.0.1
+Date: Fri, 24 Sep 2021 08:02:10 +0000
+Message-ID: <139104.c926428298@nixpkgs.nixlore.dev>
+In-Reply-To: <139104@nixpkgs.nixlore.dev>
+References: <139104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139193#discussion_r715397609
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139104#issuecomment-926428298
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/runescape3/default.nix b/pkgs/games/runescape3/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://content.runescape.com/downloads/ubuntu/pool/non-free/r/${pname}/${pname}_${version}_amd64.deb";
-> +    sha256 = "0r5v1pwh0aas31b1d3pkrc8lqmqz9b4fml2b4kxmg5xzp677h271";
-> +  };
-> +
-> +  runescape = stdenv.mkDerivation {
-> +    name = pname;
-> +    system = "x86_64-linux";
-
-I believe you should remove the `system` here as it is already defined in `meta.platforms`.
+Release notes are up now, no security fixes apparently.
