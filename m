@@ -1,17 +1,19 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: 1.0.3.2 -> 1.0.3.3
-Date: Fri, 24 Sep 2021 16:49:39 +0000
-Message-ID: <139336.r763287626@nixpkgs.nixlore.dev>
-In-Reply-To: <139336@nixpkgs.nixlore.dev>
-References: <139336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-notify: init at 1.2.1
+Date: Fri, 24 Sep 2021 16:50:10 +0000
+Message-ID: <139335.c926777336@nixpkgs.nixlore.dev>
+In-Reply-To: <139335@nixpkgs.nixlore.dev>
+References: <139335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139336#pullrequestreview-763287626
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139335#issuecomment-926777336
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 139335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+  1 package built:
+
+- psi-notify
