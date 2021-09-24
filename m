@@ -1,35 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioymaps: 1.1.0 -> 1.2.0
-Date: Fri, 24 Sep 2021 20:06:54 +0000
-Message-ID: <139348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioymaps: 1.1.0 -> 1.2.0
+Date: Fri, 24 Sep 2021 20:06:55 +0000
+Message-ID: <139348.patch.78d06ff3f353@nixpkgs.nixlore.dev>
+In-Reply-To: <139348@nixpkgs.nixlore.dev>
+References: <139348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139348/commits/78d06ff3f35376e0f104b6b1a92a2630572d1df8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139348
-base-commit: 61b6c38caace69f148b20ac3c4f2615f7f3b0b5d
+ pkgs/development/python-modules/aioymaps/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioymaps/default.nix b/pkgs/development/python-modules/aioymaps/default.nix
+index 4a6d806dee1d..01765f6eedff 100644
+--- a/pkgs/development/python-modules/aioymaps/default.nix
++++ b/pkgs/development/python-modules/aioymaps/default.nix
+@@ -7,12 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioymaps";
+-  version = "1.1.0";
++  version = "1.2.0";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1rvgf4flvnpjj0sm14xlnfmmnlmkz6xq5h5mfb14amkfy76za3jm";
++    sha256 = "sha256-YkSoxYf/Ti/gc1BFSYR24P3OzDrmcGWKhcOcrGpkRjU=";
+   };
+ 
+   propagatedBuildInputs = [
