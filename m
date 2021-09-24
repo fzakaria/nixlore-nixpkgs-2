@@ -1,27 +1,29 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysiaalarm: 3.0.0 -> 3.0.1
-Date: Fri, 24 Sep 2021 22:04:13 +0000
-Message-ID: <139352.c926943081@nixpkgs.nixlore.dev>
-In-Reply-To: <139352@nixpkgs.nixlore.dev>
-References: <139352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-api, vikunja-frontend: 0.18.0 -> 0.18.1
+Date: Fri, 24 Sep 2021 22:06:26 +0000
+Message-ID: <139351.c926943942@nixpkgs.nixlore.dev>
+In-Reply-To: <139351@nixpkgs.nixlore.dev>
+References: <139351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139352#issuecomment-926943081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139351#issuecomment-926943942
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139352` at bb083e62 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139351` at 81d89a1d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  2 packages built successfully:
 
-- home-assistant <https://gist.github.com/1c911c572a59b43e8410e99bb09b7028>
-- python39Packages.pysiaalarm <https://gist.github.com/ba284f9364abe91cece77dbb8fb6f330>
+- vikunja-api
+- vikunja-frontend
 
-  1 package built successfully:
+--------
 
-- python38Packages.pysiaalarm
+Result of `nixpkgs-review pr 139351` at 81d89a1d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  2 packages built successfully:
+
+- vikunja-api
+- vikunja-frontend
