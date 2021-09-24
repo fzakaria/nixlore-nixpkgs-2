@@ -1,41 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sasquatch: drop blanket -Werror (fix gcc-11 build)
-Date: Fri, 24 Sep 2021 20:57:02 +0000
-Message-ID: <139350.patch.0322f7b62eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <139350@nixpkgs.nixlore.dev>
-References: <139350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vikunja-api, vikunja-frontend: 0.18.0 -> 0.18.1
+Date: Fri, 24 Sep 2021 21:00:45 +0000
+Message-ID: <139351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139350/commits/0322f7b62eb9d4643bbe3e2aae756f915733eb73
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139351
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed build failure on gcc-11:
+###### Motivation for this change
+https://kolaente.dev/vikunja/api/src/tag/v0.18.1/CHANGELOG.md
+https://kolaente.dev/vikunja/frontend/src/tag/v0.18.1/CHANGELOG.md
 
-    $ nix-build -E 'with import ./.{}; sasquatch.override { stdenv = gcc11Stdenv; }'
-    unsquashfs.c:1908:5:
-      error: this 'if' clause does not guard... [-Werror=misleading-indentation]
-     1908 |     if(swap)
-          |     ^~
+###### Things done
 
-Let's defer warning squashing and code fixes to upstream.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/filesystems/sasquatch/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/sasquatch/default.nix b/pkgs/tools/filesystems/sasquatch/default.nix
-index 238223c4981e..017fda14cc65 100644
---- a/pkgs/tools/filesystems/sasquatch/default.nix
-+++ b/pkgs/tools/filesystems/sasquatch/default.nix
-@@ -43,6 +43,9 @@ stdenv.mkDerivation rec {
-   patchFlags = [ "-p0" ];
- 
-   postPatch = ''
-+    # Drop blanket -Werror to avoid build failure on fresh toolchains
-+    # like gcc-11.
-+    substituteInPlace squashfs-tools/Makefile --replace ' -Werror' ' '
-     cd squashfs-tools
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/139351
+base-commit: d08244d50ea6696a9fdf297fa2d81a30072ca039
