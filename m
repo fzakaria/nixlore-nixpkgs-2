@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Fri, 24 Sep 2021 23:50:24 +0000
-Message-ID: <139174.rc715955329@nixpkgs.nixlore.dev>
+Date: Fri, 24 Sep 2021 23:52:29 +0000
+Message-ID: <139174.rc715955718@nixpkgs.nixlore.dev>
 In-Reply-To: <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
 References: <139174@nixpkgs.nixlore.dev> <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r715955329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r715955718
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
 > @@ -0,0 +1,142 @@
 > [...]
-> +      rate_limit.image_per_second = mkDefault 3600;
+> +        StateDirectory = "lemmy";
+> +
+> +        ExecStart = "${pkgs.lemmy-server}/bin/lemmy_server";
+> +      };
 > +    };
 > +
-> +    # TODO: Check if this can't be put under /var/lib
-> +    environment.etc."lemmy.json".source =
-> +      settingsFormat.generate "config.hjson" cfg.settings;
-> +
-> +    services.postgresql.enable = true;
+> +    # TODO: make this configurable
+> +    systemd.services.lemmy-postgresql = {
 
-- Does this software work with MariaDB as well?
-- What if the database runs on a different server?
+Run this the `postgres` user to avoid `sudo`. Look at some other modules so see how others do it.
