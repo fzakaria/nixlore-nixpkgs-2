@@ -1,40 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.awscrt: 0.12.2 -> 0.12.3
-Date: Fri, 24 Sep 2021 10:24:14 +0000
-Message-ID: <139304.patch.d49c3d09bebe@nixpkgs.nixlore.dev>
-In-Reply-To: <139304@nixpkgs.nixlore.dev>
-References: <139304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaldi: fix build
+Date: Fri, 24 Sep 2021 10:26:00 +0000
+Message-ID: <139299.rc715498044@nixpkgs.nixlore.dev>
+In-Reply-To: <139299.patch.c1d266076501@nixpkgs.nixlore.dev>
+References: <139299@nixpkgs.nixlore.dev> <139299.patch.c1d266076501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139304/commits/d49c3d09bebeec287bb53c4cb020de299ed280f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139299#discussion_r715498044
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/audio/kaldi/default.nix b/pkgs/tools/audio/kaldi/default.nix
+> @@ -54,6 +54,9 @@ stdenv.mkDerivation {
+>        # fix up this call:
+>        # https://github.com/kaldi-asr/kaldi/blob/c9d8b9ad3fef89237ba5517617d977b7d70a7ed5/cmake/VersionHelper.cmake#L8
+>        echo 0
+> +    elif [[ "$1" == "rev-parse" ]]; then
+> +      echo 0bca6e76d24647427356dc242b0adbf3b5f1a8d9
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index b6f44308b5ce..82e046c7b378 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.12.2";
-+  version = "0.12.3";
- 
-   buildInputs = lib.optionals stdenv.isDarwin
-     (with darwin.apple_sdk.frameworks; [ CoreFoundation Security ]);
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c3a5aabac3d5dd5560f147fc8758034fa17bbd2d06793f6e6a30d99eeab2cbda";
-+    sha256 = "441262c36b450286132fde7f110823f7ae7ae909c0f6483a0a2d56150b62f2b5";
-   };
- 
-   meta = with lib; {
+```suggestion
+      echo ${openfst.rev}
+```
