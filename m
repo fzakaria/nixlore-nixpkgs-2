@@ -1,37 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zola doesn't build on my M1 Darwin
-Date: Fri, 24 Sep 2021 20:32:23 +0000
-Message-ID: <139208.c926902985@nixpkgs.nixlore.dev>
-In-Reply-To: <139208@nixpkgs.nixlore.dev>
-References: <139208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0-r?= =?utf-8?q?c2_=E2=86=92_4.13.0?=
+Date: Fri, 24 Sep 2021 20:34:00 +0000
+Message-ID: <139349.c926903811@nixpkgs.nixlore.dev>
+In-Reply-To: <139349@nixpkgs.nixlore.dev>
+References: <139349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139208#issuecomment-926902985
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139349#issuecomment-926903811
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you (or anyone with access to aarch64-darwin) try another run against my branch?
-
-```
-{
-  description = "issue-139208";
-
-  inputs.flake-utils.url = "github:numtide/flake-utils";
-  inputs.nixpkgs.url = "github:0x4A6F/nixpkgs/master-139208";
-
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let pkgs = nixpkgs.legacyPackages.${system}; in
-      rec {
-        devShell = pkgs.mkShell
-          {
-            buildInputs = with pkgs; [
-              zola
-            ];
-          };
-      }
-    );
-}
-```
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_13.utop
