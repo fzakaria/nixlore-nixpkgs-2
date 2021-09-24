@@ -1,46 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Pantheon updates 2021-09-23
-Date: Fri, 24 Sep 2021 01:32:02 +0000
-Message-ID: <139163.c926278405@nixpkgs.nixlore.dev>
-In-Reply-To: <139163@nixpkgs.nixlore.dev>
-References: <139163@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix doesn't use .npmrc settings
+Date: Fri, 24 Sep 2021 01:36:24 +0000
+Message-ID: <139227.c926279647@nixpkgs.nixlore.dev>
+In-Reply-To: <139227@nixpkgs.nixlore.dev>
+References: <139227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139163#issuecomment-926278405
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139227#issuecomment-926279647
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Hey, thanks for reporting this!
 
-  24 packages built:
+Are you using mkYarnPackage with a yarn.nix file ? Or are you trying to use the `yarn.lock` directly ?
 
-- monitor
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-photos
-- pantheon.elementary-session-settings
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-
----
-
-@ofborg test pantheon
+I think yarn.nix will try to just fetch that dependendency without any secrets. This seems to be a case where you need to override the definition for that dependency with your own.
+Could you use an approach similar to the one described in https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#overriding-dependency-behavior
+Unfortunately I don't see a way where you don't have to include your token in the override. Perhaps you don't commit that file to git and just show a template for others who want to do the same ?
