@@ -1,30 +1,35 @@
-From: "Julius de Bruijn" <julius+github@nauk.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] prisma: add pimeys as maintainer
-Date: Fri, 24 Sep 2021 09:09:05 +0000
-Message-ID: <139298.patch.a0fab9a9710d@nixpkgs.nixlore.dev>
-In-Reply-To: <139298@nixpkgs.nixlore.dev>
-References: <139298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloak: init at 0.2.0
+Date: Fri, 24 Sep 2021 09:09:59 +0000
+Message-ID: <139296.r762845213@nixpkgs.nixlore.dev>
+In-Reply-To: <139296@nixpkgs.nixlore.dev>
+References: <139296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298/commits/a0fab9a9710d332c1e3bede6003e59b0efafbbec
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139296#pullrequestreview-762845213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/prisma-engines/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
-index 51369e094493..a2f4471ec52a 100644
---- a/pkgs/development/tools/database/prisma-engines/default.nix
-+++ b/pkgs/development/tools/database/prisma-engines/default.nix
-@@ -57,6 +57,6 @@ in rustPlatform.buildRustPackage rec {
-     homepage = "https://www.prisma.io/";
-     license = licenses.asl20;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ pamplemousse ];
-+    maintainers = with maintainers; [ pamplemousse pimeys ];
-   };
- }
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/139296#issuecomment-926470667)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-139296]$ ./results/cloak/bin/cloak help
+cloak 0.2.0
+Evans Murithi <murithievans80@gmail.com>
+A Command Line OTP (One Time Password) Authenticator application.
+[...]
+```
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
