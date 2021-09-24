@@ -1,22 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sygnal
-Date: Fri, 24 Sep 2021 12:58:13 +0000
-Message-ID: <137092.c926604474@nixpkgs.nixlore.dev>
-In-Reply-To: <137092@nixpkgs.nixlore.dev>
-References: <137092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foreman: 0.78.0 -> 0.87.2
+Date: Fri, 24 Sep 2021 13:41:34 +0000
+Message-ID: <137086.c926634168@nixpkgs.nixlore.dev>
+In-Reply-To: <137086@nixpkgs.nixlore.dev>
+References: <137086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137092#issuecomment-926604474
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086#issuecomment-926634168
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For tests, [`pushkin`](https://github.com/Nordeus/pushkin) and [`hyper`](https://github.com/python-hyper/hyper/) dependencies are blocking, it's missing & unmaintained/dead projects. ~~`mypy` needs an update too.~~
-
-I was able to build it without tests. But I need you @Kloenk to try it!
-
-Import `python3Packages.sygnal` from https://github.com/superherointj/nixpkgs/tree/package-pythonPackages.sygnal-0.10.1
-
-@Kloenk I need your feedback here. Is it working for you?
-Only after you confirm I can propose a PR with tests disabled (after `jaeger-client` #139316 is merged).
+@zimbatm the `PLATFORM` change in Gemfile.lock seems to now prevent starting foreman in anything other than x86_64-linux.
+```
+$ foreman --help
+Traceback (most recent call last):
+	3: from /nix/store/7g9fqv28yfhv8r74gm13pj15wrckvxgp-foreman-0.87.2/bin/foreman:19:in `<main>'
+	2: from /nix/store/s153awgiyhpwvwr02nlwkpygj3lnyb58-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler.rb:143:in `setup'
+	1: from /nix/store/s153awgiyhpwvwr02nlwkpygj3lnyb58-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/definition.rb:431:in `validate_runtime!'
+/nix/store/s153awgiyhpwvwr02nlwkpygj3lnyb58-bundler-2.2.24/lib/ruby/gems/2.7.0/gems/bundler-2.2.24/lib/bundler/definition.rb:462:in `validate_platforms!': Your bundle only supports platforms ["x86_64-linux"] but your local platform is arm64-darwin-20. Add the current platform to the lockfile with `bundle lock --add-platform arm64-darwin-20` and try again. (Bundler::ProductionError)
+```
+Is that a product of bundling with bundler 2.2 rather than 2.1, or something else?
