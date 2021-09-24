@@ -1,40 +1,71 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.tornado_5: 5.1.1 -> 6.1
-Date: Fri, 24 Sep 2021 01:56:24 +0000
-Message-ID: <139267.patch.82600cea8143@nixpkgs.nixlore.dev>
-In-Reply-To: <139267@nixpkgs.nixlore.dev>
-References: <139267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: remove broken symlink
+Date: Fri, 24 Sep 2021 01:58:18 +0000
+Message-ID: <139259.c926285938@nixpkgs.nixlore.dev>
+In-Reply-To: <139259@nixpkgs.nixlore.dev>
+References: <139259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139267/commits/82600cea8143db20da3bd151d6b2f2b6d2e6597d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139259#issuecomment-926285938
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tornado/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139259` at 4d440e90 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tornado/5.nix b/pkgs/development/python-modules/tornado/5.nix
-index 2905f89dc0cc..aaca330ae9b1 100644
---- a/pkgs/development/python-modules/tornado/5.nix
-+++ b/pkgs/development/python-modules/tornado/5.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "tornado";
--  version = "5.1.1";
-+  version = "6.1";
- 
-   propagatedBuildInputs = lib.optionals isPy27 [ backports_abc certifi singledispatch backports_ssl_match_hostname futures ];
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4e5158d97583502a7e2739951553cbd88a72076f152b4b11b64b9a10c4c49409";
-+    sha256 = "33c6e81d7bd55b468d2e793517c909b139960b6c790a60b7991b9b6b76fb9791";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  1 package failed to build:
+
+- unixODBCDrivers.mysql <https://gist.github.com/8d8b59e5aa065b6808407fad08d7f1de>
+
+  120 packages skipped due to time constraints:
+
+- calligra
+- diesel-cli
+- digikam
+- kmymoney
+- libsForQt5.akonadi (libsForQt515.akonadi ,plasma5Packages.akonadi)
+- libsForQt5.akonadi-calendar (libsForQt515.akonadi-calendar ,plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-contacts (libsForQt515.akonadi-contacts ,plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-import-wizard (libsForQt515.akonadi-import-wizard ,plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadi-mime (libsForQt515.akonadi-mime ,plasma5Packages.akonadi-mime)
+- ...
+
+  2 packages built successfully:
+
+- automysqlbackup
+- mariadb
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 139259` at 4d440e90 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- unixODBCDrivers.mysql <https://gist.github.com/263ea6d305623c292dddd85eac386424>
+
+  122 packages skipped due to time constraints:
+
+- calligra
+- diesel-cli
+- digikam
+- kmymoney
+- libsForQt5.akonadi (libsForQt515.akonadi ,plasma5Packages.akonadi)
+- libsForQt5.akonadi-calendar (libsForQt515.akonadi-calendar ,plasma5Packages.akonadi-calendar)
+- libsForQt5.akonadi-calendar-tools (libsForQt515.akonadi-calendar-tools ,plasma5Packages.akonadi-calendar-tools)
+- libsForQt5.akonadi-contacts (libsForQt515.akonadi-contacts ,plasma5Packages.akonadi-contacts)
+- libsForQt5.akonadi-import-wizard (libsForQt515.akonadi-import-wizard ,plasma5Packages.akonadi-import-wizard)
+- libsForQt5.akonadi-mime (libsForQt515.akonadi-mime ,plasma5Packages.akonadi-mime)
+- ...
+
+  2 packages built successfully:
+
+- automysqlbackup
+- mariadb
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
