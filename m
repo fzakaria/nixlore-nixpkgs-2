@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioapns: init 2.0.2
-Date: Fri, 24 Sep 2021 21:18:12 +0000
-Message-ID: <139322.merged.1632518292@nixpkgs.nixlore.dev>
-In-Reply-To: <139322@nixpkgs.nixlore.dev>
-References: <139322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsh: 4.9.3 -> 4.10.0
+Date: Fri, 24 Sep 2021 21:20:20 +0000
+Message-ID: <139233.c926925913@nixpkgs.nixlore.dev>
+In-Reply-To: <139233@nixpkgs.nixlore.dev>
+References: <139233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139322
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139233#issuecomment-926925913
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 617420edc2c2eda475c5c76d038da642d4145616.
+Result of `nixpkgs-review pr 139233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- diffoscope
+- diffoscopeMinimal
+- python38Packages.telfhash
+- python38Packages.tlsh
+- python39Packages.telfhash
+- python39Packages.tlsh
