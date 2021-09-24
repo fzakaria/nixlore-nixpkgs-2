@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokart: 0.2.0 -> 0.3.0
-Date: Fri, 24 Sep 2021 07:48:25 +0000
-Message-ID: <139291.c926420238@nixpkgs.nixlore.dev>
-In-Reply-To: <139291@nixpkgs.nixlore.dev>
-References: <139291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.0.6954 -> 1.0.7047
+Date: Fri, 24 Sep 2021 07:49:32 +0000
+Message-ID: <139279.r762786006@nixpkgs.nixlore.dev>
+In-Reply-To: <139279@nixpkgs.nixlore.dev>
+References: <139279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139291#issuecomment-926420238
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139279#pullrequestreview-762786006
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gokart
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
