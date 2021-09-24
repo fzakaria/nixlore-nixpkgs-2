@@ -1,31 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Fri, 24 Sep 2021 23:49:14 +0000
-Message-ID: <139174.rc715955055@nixpkgs.nixlore.dev>
-In-Reply-To: <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
-References: <139174@nixpkgs.nixlore.dev> <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: split out dependencies
+Date: Fri, 24 Sep 2021 23:49:56 +0000
+Message-ID: <139347.rc715955222@nixpkgs.nixlore.dev>
+In-Reply-To: <139347.patch.3332be9a8b0a@nixpkgs.nixlore.dev>
+References: <139347@nixpkgs.nixlore.dev> <139347.patch.3332be9a8b0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r715955055
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#discussion_r715955222
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +      default = { };
-> +      description = "Lemmy configuration";
-> +    };
+> diff --git a/pkgs/development/libraries/libbpkg/default.nix b/pkgs/development/libraries/libbpkg/default.nix
+> @@ -0,0 +1,48 @@
+> +{ lib, stdenv
+> +, build2
+> +, fetchurl
+> +, libbutl
 > +
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    services.lemmy.settings = {
 
 ```suggestion
-    services.lemmy.settings = mapAttrs (name: mkDefault) {
 ```
-
-Avoid RSI . Type `mkDefault` once only. 😉
