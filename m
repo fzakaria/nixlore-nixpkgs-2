@@ -1,15 +1,15 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taskwarrior-tui: 0.10.4 -> 0.13.12
-Date: Sat, 18 Sep 2021 00:55:07 +0000
-Message-ID: <119806.closed.1631926507@nixpkgs.nixlore.dev>
-In-Reply-To: <119806@nixpkgs.nixlore.dev>
-References: <119806@nixpkgs.nixlore.dev>
+Subject: Re: unable to resume from suspend
+Date: Fri, 24 Sep 2021 23:31:27 +0000
+Message-ID: <119843.c926969249@nixpkgs.nixlore.dev>
+In-Reply-To: <119843@nixpkgs.nixlore.dev>
+References: <119843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119806
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119843#issuecomment-926969249
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i think have this same issue and using zram helps
