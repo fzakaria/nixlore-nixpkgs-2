@@ -1,21 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.66.0 -> 0.67.0
-Date: Fri, 24 Sep 2021 19:42:17 +0000
-Message-ID: <138389.c926877557@nixpkgs.nixlore.dev>
-In-Reply-To: <138389@nixpkgs.nixlore.dev>
-References: <138389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ng: fix redis connection
+Date: Fri, 24 Sep 2021 21:53:14 +0000
+Message-ID: <138438.c926939138@nixpkgs.nixlore.dev>
+In-Reply-To: <138438@nixpkgs.nixlore.dev>
+References: <138438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138389#issuecomment-926877557
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138438#issuecomment-926939138
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138389` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- eksctl
-
-and `eksctl --help` works and prints help information.
+I just had a look at the initial pr (#123046) and aarch64 tests failed there too, so it’s not a regression. If I find the time, I’ll look more at the failures.
