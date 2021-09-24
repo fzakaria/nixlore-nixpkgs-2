@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove superfluous sha256:, convert hash = "sha256:..." to sha256 = "sha256:..."
-Date: Fri, 24 Sep 2021 12:24:20 +0000
-Message-ID: <139171.closed.1632486260@nixpkgs.nixlore.dev>
-In-Reply-To: <139171@nixpkgs.nixlore.dev>
-References: <139171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioapns: init 2.0.2
+Date: Fri, 24 Sep 2021 12:25:57 +0000
+Message-ID: <139322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139322
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+* python3Packages.aioapns: init 2.0.2
+
+This is a dependency of `sygnal` (#137092).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139322
+base-commit: b22fec9cffe761f376a46f43522b6b1e309f6858
