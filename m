@@ -1,15 +1,105 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Thu, 23 Sep 2021 17:57:13 +0000
-Message-ID: <126411.c926032677@nixpkgs.nixlore.dev>
-In-Reply-To: <126411@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev>
+Subject: Re: The rust writer is broken on darwin
+Date: Fri, 24 Sep 2021 13:25:19 +0000
+Message-ID: <126182.c926622764@nixpkgs.nixlore.dev>
+In-Reply-To: <126182@nixpkgs.nixlore.dev>
+References: <126182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#issuecomment-926032677
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126182#issuecomment-926622764
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, not sure why I didn't run into it. I've had many issues with version files. Thanks!
+I'm facing this issue trying to build `/nix/store/v2bwcrzn84yr8prxji6hv1nd0bxiy969-python3.9-wasmer-1.0.0.drv` from https://github.com/NixOS/nixpkgs/archive/7e9b0dff974c89e070da1ad85713ff3c20b0ca97.tar.gz on macOS Big Sur.
+
+(wasmer is a dependency of FastAPI, which is the package I'm actually interested in)
+
+Logs:
+```
+building '/nix/store/v2bwcrzn84yr8prxji6hv1nd0bxiy969-python3.9-wasmer-1.0.0.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pip-build-hook
+Using pipBuildPhase
+Using pipShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+unpacking sources
+unpacking source archive /nix/store/9zvkiba4c935s0df3i6h6lb2vzq7v83a-source
+source root is source
+Executing cargoSetupPostUnpackHook
+unpacking source archive /nix/store/3df709v9ghjb7awmpdll9w8la0ygq756-wasmer-1.0.0-vendor.tar.gz
+Finished cargoSetupPostUnpackHook
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/wasi.wasm
+patching sources
+Executing cargoSetupPostPatchHook
+Validating consistency between /private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source//Cargo.lock and /private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/wasmer-1.0.0-vendor.tar.gz/Cargo.lock
+Finished cargoSetupPostPatchHook
+configuring
+no configure script, doing nothing
+building
+Executing maturinBuildHook
+/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/packages/api /private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source
+++ env CC_x86_64-apple-darwin=/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc CXX_x86_64-apple-darwin=/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/c++ CC_x86_64-apple-darwin=/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc CXX_x86_64-apple-darwin=/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/c++ maturin build '--cargo-extra-args=-j 4 --frozen' --target x86_64-apple-darwin --manylinux off --strip --release
+🔗 Found pyo3 bindings
+🐍 Found CPython 3.9 at python3.9
+   Compiling proc-macro2 v1.0.24
+   Compiling unicode-xid v0.2.1
+   Compiling syn v1.0.58
+   Compiling libc v0.2.82
+   Compiling autocfg v1.0.1
+error: linking with `/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc` failed: exit code: 1
+  |
+  = note: "/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc" "-m64" "-arch" "x86_64" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.0.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.1.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.10.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.11.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.12.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.13.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.14.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.15.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.2.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.3.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.4.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.5.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.6.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.7.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.8.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.build_script_build.81541xyr-cgu.9.rcgu.o" "-o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/syn-8f894c30041b4e5c/build_script_build-8f894c30041b4e5c.2pgqwvmk64jkgjej.rcgu.o" "-Wl,-dead_strip" "-nodefaultlibs" "-L" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/deps" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libstd-351eea491abe4434.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-5aaa4a9e35148ca2.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libobject-3c363f1c75138766.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libaddr2line-80cce18fbd9a62fa.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libgimli-b559ce52f8e8c310.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-bacdd33101496d8b.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-50c1e0544758a9b9.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-400cf8ef953fa406.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libunwind-d523776aee41e7a3.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-0d288267983a5503.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liblibc-5768a81ce4924201.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liballoc-f050e0eba5670fa0.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-618d97e25269c450.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcore-f02aead32a1ff31d.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-07b5b6ec8d6718bf.rlib" "-lSystem" "-lresolv" "-lc" "-lm" "-liconv"
+  = note: ld: library not found for -liconv
+          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+          
+
+
+error: aborting due to previous error
+
+
+error: linking with `/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc` failed: exit code: 1
+  |
+  = note: "/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc" "-m64" "-arch" "x86_64" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.0.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.1.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.10.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.11.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.12.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.13.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.14.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.15.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.2.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c0error: could not compile `syn`
+
+To learn more, run the command again with --verbose.
+warning: build failed, waiting for other jobs to finish...
+0617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.3.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.4.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.5.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.6.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.7.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.8.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.build_script_build.5gmvz36p-cgu.9.rcgu.o" "-o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/libc-c00617729c310c3b/build_script_build-c00617729c310c3b.24whofwxkdkqxbfw.rcgu.o" "-Wl,-dead_strip" "-nodefaultlibs" "-L" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/deps" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libstd-351eea491abe4434.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-5aaa4a9e35148ca2.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libobject-3c363f1c75138766.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libaddr2line-80cce18fbd9a62fa.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libgimli-b559ce52f8e8c310.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-bacdd33101496d8b.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-50c1e0544758a9b9.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-400cf8ef953fa406.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libunwind-d523776aee41e7a3.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-0d288267983a5503.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liblibc-5768a81ce4924201.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liballoc-f050e0eba5670fa0.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-618d97e25269c450.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcore-f02aead32a1ff31d.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-07b5b6ec8d6718bf.rlib" "-lSystem" "-lresolv" "-lc" "-lm" "-liconv"
+  = note: ld: library not found for -liconv
+          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+          
+
+
+error: aborting due to previous error
+
+
+error: linking with `/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc` failed: exit code: 1
+  |
+  = note: "/nix/store/9qiazds7s6qqmkqhvqgrygz74x7bvqhm-clang-wrapper-7.1.0/bin/cc" "-m64" "-arch" "x86_64" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.0.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.1.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.10.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.11.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.12.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.13.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.14.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.15.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.2.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.3.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.4.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.5.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.6.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.7.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.8.rcgu.o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.build_script_build.bb892tiu-cgu.9.rcgu.o" "-o" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/build/proc-macro2-ef29c1df49f510b9/build_script_build-ef29c1df49f510b9.2ks6tr1vb9j3i6q4.rcgu.o" "-Wl,-dead_strip" "-nodefaultlibs" "-L" "/private/tmp/nix-build-python3.9-wasmer-1.0.0.drv-0/source/target/release/deps" "-L" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libstd-351eea491abe4434.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-5aaa4a9e35148ca2.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libobject-3c363f1c75138766.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libaddr2line-80cce18fbd9a62fa.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libgimli-b559ce52f8e8c310.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-bacdd33101496d8b.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-50c1e0544758a9b9.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-400cf8ef953fa406.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libunwind-d523776aee41e7a3.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-0d288267983a5503.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liblibc-5768a81ce4924201.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/liballoc-f050e0eba5670fa0.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-618d97e25269c450.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcore-f02aead32a1ff31d.rlib" "/nix/store/arlm9vp4a8bqzp43pw1gncmf40cc74sc-rustc-1.52.1/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-07b5b6ec8d6718bf.rlib" "-lSystem" "-lresolv" "-lc" "-lm" "-liconv"
+  = note: ld: library not found for -liconv
+          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+          
+
+
+error: aborting due to previous error
+
+
+error: build failed
+💥 maturin failed
+  Caused by: Failed to build a native library through cargo
+  Caused by: Cargo build finished with "exit code: 101": `cargo rustc --message-format json --manifest-path Cargo.toml -j 4 --frozen --target x86_64-apple-darwin --release --lib -- -C link-arg=-undefined -C link-arg=dynamic_lookup -C link-arg=-s`
+builder for '/nix/store/v2bwcrzn84yr8prxji6hv1nd0bxiy969-python3.9-wasmer-1.0.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/gw6y9r885xapm3539pyg3hl8qqngrq0c-python3.9-fastdiff-0.2.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/j0vc6n9i9xignhhnfd2gzxkg7qzbfbmy-python3.9-snapshottest-0.6.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ycidhfn238l4dvgv43sxd2biqgn99wis-python3.9-graphene-3.0.0b7.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hfb313qn6bw3dv3ydxjniq6rg5chm4h4-python3.9-starlette-0.14.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/96ws5fvqs0p46bzqyzrbg2hs0plx95ln-python3.9-fastapi-0.65.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/96ws5fvqs0p46bzqyzrbg2hs0plx95ln-python3.9-fastapi-0.65.0.drv' failed
+```
