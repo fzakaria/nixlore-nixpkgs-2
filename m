@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package requests: freepn
-Date: Mon, 20 Sep 2021 13:53:05 +0000
-Message-ID: <115426.closed.1632145985@nixpkgs.nixlore.dev>
-In-Reply-To: <115426@nixpkgs.nixlore.dev>
-References: <115426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: 2.2.7 -> 3.0.5
+Date: Fri, 24 Sep 2021 22:22:37 +0000
+Message-ID: <115419.c926949839@nixpkgs.nixlore.dev>
+In-Reply-To: <115419@nixpkgs.nixlore.dev>
+References: <115419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115426
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115419#issuecomment-926949839
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Proposed `autogen` fix for guile-3 as https://github.com/NixOS/nixpkgs/pull/139361
