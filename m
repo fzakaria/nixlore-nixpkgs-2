@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] at-spi2-core: 2.40.2 -> 2.40.3
-Date: Wed, 22 Sep 2021 16:50:42 +0000
-Message-ID: <131793.closed.1632329442@nixpkgs.nixlore.dev>
-In-Reply-To: <131793@nixpkgs.nixlore.dev>
-References: <131793@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Tutanota
+Date: Sat, 25 Sep 2021 17:04:19 +0000
+Message-ID: <131829.c927152226@nixpkgs.nixlore.dev>
+In-Reply-To: <131829@nixpkgs.nixlore.dev>
+References: <131829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131793
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131829#issuecomment-927152226
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/139454
