@@ -1,36 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django-filter: 2.4.0 -> 21.1
-Date: Sat, 25 Sep 2021 04:38:10 +0000
-Message-ID: <139380.patch.d17b2a7ef11c@nixpkgs.nixlore.dev>
-In-Reply-To: <139380@nixpkgs.nixlore.dev>
-References: <139380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.filetype: 1.0.7 -> 1.0.8
+Date: Sat, 25 Sep 2021 04:47:28 +0000
+Message-ID: <139377.c927010144@nixpkgs.nixlore.dev>
+In-Reply-To: <139377@nixpkgs.nixlore.dev>
+References: <139377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139380/commits/d17b2a7ef11c735c5abe27638be7884ed342ddbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139377#issuecomment-927010144
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-filter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139377` at 5b2139ea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
-index 00c260946cce..ea7c0a1ed8a4 100644
---- a/pkgs/development/python-modules/django-filter/default.nix
-+++ b/pkgs/development/python-modules/django-filter/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-filter";
--  version = "2.4.0";
-+  version = "21.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "84e9d5bb93f237e451db814ed422a3a625751cbc9968b484ecc74964a8696b06";
-+    sha256 = "632a251fa8f1aadb4b8cceff932bb52fe2f826dd7dfe7f3eac40e5c463d6836e";
-   };
- 
-   propagatedBuildInputs = [ django ];
+  11 packages built successfully:
+
+- abcde
+- gpodder
+- mirage-im
+- octoprint
+- papis (python39Packages.papis)
+- python38Packages.eyeD3
+- python38Packages.filetype
+- python38Packages.papis
+- python39Packages.eyeD3
+- python39Packages.filetype
+- terraform-compliance
+
+--------
+
+Result of `nixpkgs-review pr 139377` at 5b2139ea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built successfully:
+
+- abcde
+- gpodder
+- mirage-im
+- octoprint
+- papis (python39Packages.papis)
+- python38Packages.eyeD3
+- python38Packages.filetype
+- python38Packages.papis
+- python39Packages.eyeD3
+- python39Packages.filetype
+- terraform-compliance
