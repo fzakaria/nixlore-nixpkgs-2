@@ -1,37 +1,252 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.zodbpickle: 2.0.0 -> 2.1.0
-Date: Sat, 25 Sep 2021 08:26:57 +0000
-Message-ID: <139397.patch.87744d16d9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <139397@nixpkgs.nixlore.dev>
-References: <139397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mop: fix build on bash-5
+Date: Sat, 25 Sep 2021 08:30:54 +0000
+Message-ID: <139392.c927088145@nixpkgs.nixlore.dev>
+In-Reply-To: <139392@nixpkgs.nixlore.dev>
+References: <139392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139397/commits/87744d16d9ced21da75d8059951e1ee0fefebf43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139392#issuecomment-927088145
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zodbpickle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139392` at bb068499 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/zodbpickle/default.nix b/pkgs/development/python-modules/zodbpickle/default.nix
-index 9a0727c82e90..30916a4022b9 100644
---- a/pkgs/development/python-modules/zodbpickle/default.nix
-+++ b/pkgs/development/python-modules/zodbpickle/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "zodbpickle";
--  version = "2.0.0";
-+  version = "2.1.0";
-   disabled = isPyPy; # https://github.com/zopefoundation/zodbpickle/issues/10
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0fb7c7pnz86pcs6qqwlyw72vnijc04ns2h1zfrm0h7yl8q7r7ng0";
-+    sha256 = "ca6a89b55fd1298bf4a9bc9b5640805792e4c27ebf0153a194ec63b8ec1df2a8";
-   };
- 
-   # fails..
+  1 package built successfully:
+
+- mop
+
+  11 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './LICENSE'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './sorter.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/go-packages/generic/default.nix:257:5:
+```
+    |
+257 |     meta = {
+    |     ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './cnn_market.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './CHANGELOG'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './yahoo_quotes.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './.gitignore'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './README.md'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './Makefile'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './profile.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './layout.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 139392` at bb068499 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- mop
+
+  11 suggestions:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './LICENSE'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './Makefile'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './CHANGELOG'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/go-packages/generic/default.nix:257:5:
+```
+    |
+257 |     meta = {
+    |     ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './yahoo_quotes.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './sorter.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './cnn_market.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './README.md'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './layout.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './.gitignore'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'michaeldv/termbox-go' doesn't match anything in file './profile.go'
+Near pkgs/applications/misc/mop/default.nix:30:0:
+```
+   |
+30 |     description = "Simple stock tracker implemented in go";
+   | ^
+```
