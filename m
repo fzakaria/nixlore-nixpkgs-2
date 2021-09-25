@@ -1,36 +1,63 @@
-From: "dbusan" <dbusan@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnuradio 3.8 installation not detecting other installed gr-packages
-Date: Sat, 25 Sep 2021 01:35:37 +0000
-Message-ID: <139334.c926990442@nixpkgs.nixlore.dev>
-In-Reply-To: <139334@nixpkgs.nixlore.dev>
-References: <139334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigtool: 0.1.0 -> 0.1.2
+Date: Sat, 25 Sep 2021 01:35:48 +0000
+Message-ID: <139272.c926990455@nixpkgs.nixlore.dev>
+In-Reply-To: <139272@nixpkgs.nixlore.dev>
+References: <139272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139334#issuecomment-926990442
-X-GitHub-Login: dbusan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139272#issuecomment-926990455
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor thank you for your help. If I was using nix only (not nixOS), where would my configuration.nix file be located? I tried finding an answer on google, but I could not get a straight answer.
-
-@doronbehar That is very helpful and insightful! You are correct, this is my first go at using nix at all.
-
-I was able to successfully get gnuradio with limesdr installed after removing my old /nix installation and installing the **nix-unstable-installer**. I did have to create a ```~/.config/nix/nix.conf``` file and add ```experimental-features = nix-command ca-references``` inside it to get the above command to work within WSL2.
-For reference, I am using WSL2 with GWSL to run Gnuradio under windows, and whilst I cannot use the LimeSDR sink/source directly under there, I can use this technique to install other pkgs to work with Gnuradio. It is fairly straightforward to replace the LimeSDR source with a UDP source or something else and keep most of my flowgraphs the same.
-
-Regarding the final mention:
-
-> I think with `nix-env` you can also install that wrapped gnuradio3_8 derivation with (untested):
->
-> ```
-> nix-env -f<nixpkgs> -E 'gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
-> ```
-This is probably something of my doing, but this command fails with with the following error.
-```@console
-dbusan@ubuntu:~$ nix-env -f<nixpkgs> -E 'gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
-bash: nixpkgs: No such file or directory
+There are a couple of errors on darwin-x86_64 those seem unrelated though
 ```
-Finally, I will investigate home-manager as well; but from my perspective, using the **nix-unstable-installer** along with the proposed install command solved my issue.
+error: builder for '/nix/store/c5ha99chbxbz23r52kxy01bpz091vxcp-ocaml4.10.2-cairo2-0.6.2.drv' failed with
+exit code 1;
+       last 10 log lines:
+       > ld: warning: building for macOS, but linking in object file (/nix/store/wxic85l63rrwrmsm7j4mdn21p
+wviyqg4-ocaml-4.10.2/lib/ocaml/str.a(str.o)) built for free standing
+       > ld: warning: building for macOS, but linking in object file (/nix/store/wxic85l63rrwrmsm7j4mdn21p
+wviyqg4-ocaml-4.10.2/lib/ocaml/unix.a(unixLabels.o)) built for free standing
+       > ld: warning: building for macOS, but linking in object file (/nix/store/wxic85l63rrwrmsm7j4mdn21p
+wviyqg4-ocaml-4.10.2/lib/ocaml/unix.a(unix.o)) built for free standing
+       >        clang src/cairo_stubs.o
+       > clang-7: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-li
+ne-argument]
+       >   ocamlmklib src/dllcairo_stubs.so,src/libcairo_stubs.a (exit 2)
+       > (cd _build/default && /nix/store/wxic85l63rrwrmsm7j4mdn21pwviyqg4-ocaml-4.10.2/bin/ocamlmklib.opt
+ -g -o src/cairo_stubs src/cairo_stubs.o -L/nix/store/87zdmq8zzfa5ziwk3rpd3zcfvnvkkhc2-freetype-2.11.0/lib
+ -lfreetype -L/nix/store/4xm5n60w0pjkmyfq0xgx529i8vmss1p4-fontconfig-2.13.94-lib/lib -L/nix/store/87zdmq8z
+zfa5ziwk3rpd3zcfvnvkkhc2-freetype-2.11.0/lib -lfontconfig -lfreetype -L/nix/store/bk0gd6aqcdv69zj31j2z4a80
+wing4z72-cairo-1.16.0/lib -lcairo)
+       > ld: file not found: /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Applicati
+onServices for architecture x86_64
+       > clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+       >
+       For full logs, run 'nix log /nix/store/c5ha99chbxbz23r52kxy01bpz091vxcp-ocaml4.10.2-cairo2-0.6.2.dr
+v'.
+```
+this one just seems like a straightforward missing application framework.
 
-Thank you for your help.
+and
+
+```
+error: builder for '/nix/store/nb6dj5yq7gr74kwzsadhf1yhki7lcwjx-python3.9-beautifulsoup4-4.10.0.drv' faile
+d with exit code 1;
+       last 10 log lines:
+       >         soup = self.soup(markup)
+       > >       self.assertEqual('Sacr\xe9 bleu!', soup.root.string)
+       > E       AttributeError: 'NoneType' object has no attribute 'string'
+       >
+       > bs4/testing.py:1002: AttributeError
+       > =========================== short test summary info ============================
+       > FAILED bs4/tests/test_lxml.py::LXMLTreeBuilderSmokeTest::test_real_hebrew_document
+       > FAILED bs4/tests/test_lxml.py::LXMLTreeBuilderSmokeTest::test_smart_quotes_converted_on_the_way_i
+n
+       > FAILED bs4/tests/test_lxml.py::LXMLXMLTreeBuilderSmokeTest::test_can_parse_unicode_document
+       > ======================== 3 failed, 514 passed in 8.02s =========================
+       For full logs, run 'nix log /nix/store/nb6dj5yq7gr74kwzsadhf1yhki7lcwjx-python3.9-beautifulsoup4-4.
+10.0.drv'.
+```
