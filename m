@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] comby: 1.5.1 -> 1.7.0
-Date: Sat, 25 Sep 2021 12:26:20 +0000
-Message-ID: <139408.rc716035519@nixpkgs.nixlore.dev>
+Date: Sat, 25 Sep 2021 12:33:57 +0000
+Message-ID: <139408.rc716036343@nixpkgs.nixlore.dev>
 In-Reply-To: <139408.rc716028777@nixpkgs.nixlore.dev>
 References: <139408@nixpkgs.nixlore.dev> <139408.rc716028777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139408#discussion_r716035519
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139408#discussion_r716036343
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "test_cli" ""
 > +    rm test/common/{test_cli_list,test_cli_helper,test_cli}.ml
 
-you're right of course.
-the build phase produces a binary somewhere in a `_build` directory. it's just a matter of testing different paths I think.
-the installPhase seems to know where that binary is and move it into the $out.
+I'm just surprised that the location in the `_build` directory is not the location that the tests expect. I would assume that it is the standard OCaml stuff. Ah well. If you do figure it out I'd be happy to approve a follow-up patch 🙂
