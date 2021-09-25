@@ -1,16 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.svgcairo: Fix build by correcting cpp options
-Date: Sat, 25 Sep 2021 19:36:12 +0000
-Message-ID: <139465.c927173074@nixpkgs.nixlore.dev>
-In-Reply-To: <139465@nixpkgs.nixlore.dev>
-References: <139465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 0.6.5 -> 0.6.6
+Date: Sat, 25 Sep 2021 19:39:00 +0000
+Message-ID: <139462.c927173415@nixpkgs.nixlore.dev>
+In-Reply-To: <139462@nixpkgs.nixlore.dev>
+References: <139462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139465#issuecomment-927173074
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139462#issuecomment-927173415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Please prefix the commit message with `haskellPackages.svgcairo`
-* Can you run `./maintainers/scripts/haskell/regenerate-hackage-packages.sh` and amend the result to properly update `hackage-packages.nix`?
+Result of `nixpkgs-review pr 139462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sqlfluff
