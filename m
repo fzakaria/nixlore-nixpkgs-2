@@ -1,107 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.renault-api: init at 0.1.4
-Date: Sat, 25 Sep 2021 08:15:12 +0000
-Message-ID: <139395.patch.f6ce10aac7c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant: update component-packages
+Date: Sat, 25 Sep 2021 08:15:13 +0000
+Message-ID: <139395.patch.9aa02e78e14a@nixpkgs.nixlore.dev>
 In-Reply-To: <139395@nixpkgs.nixlore.dev>
 References: <139395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139395/commits/f6ce10aac7c645f637997412c193eaea323499a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139395/commits/9aa02e78e14a0ff1994574c50377184abf7237ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/renault-api/default.nix    | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/renault-api/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
-new file mode 100644
-index 000000000000..9508a86e33b6
---- /dev/null
-+++ b/pkgs/development/python-modules/renault-api/default.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, aiohttp
-+, aioresponses
-+, buildPythonPackage
-+, click
-+, dateparser
-+, fetchFromGitHub
-+, fetchpatch
-+, marshmallow-dataclass
-+, poetry-core
-+, pyjwt
-+, pythonOlder
-+, pytest-asyncio
-+, pytestCheckHook
-+, tabulate
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "renault-api";
-+  version = "0.1.4";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "hacf-fr";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "049kh63yk0r0falqbl5akcwgzqjrkqqhf9y537rrlzc85ihf28b8";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    click
-+    dateparser
-+    marshmallow-dataclass
-+    pyjwt
-+    tabulate
-+  ];
-+
-+  checkInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  patches = [
-+    # Switch to poetry-core, https://github.com/hacf-fr/renault-api/pull/371
-+    (fetchpatch {
-+      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/hacf-fr/renault-api/commit/5457a612b9ff9f323e8449cbe9dbce465bd65a79.patch";
-+      sha256 = "0ds9m4j2qpv0nyg9p8dk9klnarl8wckwclddgnii6h47qci362yy";
-+    })
-+  ];
-+
-+  pythonImportsCheck = [ "renault_api" ];
-+
-+  meta = with lib; {
-+    description = "Python library to interact with the Renault API";
-+    homepage = "https://github.com/hacf-fr/renault-api";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 55e192dc86f3..2b016095095a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7799,6 +7799,8 @@ in {
- 
-   remarshal = callPackage ../development/python-modules/remarshal { };
- 
-+  renault-api = callPackage ../development/python-modules/renault-api { };
-+
-   rencode = callPackage ../development/python-modules/rencode { };
- 
-   reparser = callPackage ../development/python-modules/reparser { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index b1363880f9f8..c9e605c96fd0 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -703,7 +703,7 @@
+     "remember_the_milk" = ps: with ps; [ httplib2 ]; # missing inputs: RtmAPI
+     "remote" = ps: with ps; [ ];
+     "remote_rpi_gpio" = ps: with ps; [ ]; # missing inputs: gpiozero
+-    "renault" = ps: with ps; [ ]; # missing inputs: renault-api
++    "renault" = ps: with ps; [ renault-api ];
+     "repetier" = ps: with ps; [ ]; # missing inputs: pyrepetier
+     "rest" = ps: with ps; [ jsonpath xmltodict ];
+     "rest_command" = ps: with ps; [ ];
