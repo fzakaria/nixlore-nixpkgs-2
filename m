@@ -1,22 +1,34 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: use libiconv on Darwin
-Date: Sat, 25 Sep 2021 19:06:48 +0000
-Message-ID: <137870.rc716085862@nixpkgs.nixlore.dev>
-In-Reply-To: <137870.rc710488323@nixpkgs.nixlore.dev>
-References: <137870@nixpkgs.nixlore.dev> <137870.rc710488323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {id3lib,game-music-emu,mpd,a52dec,yabai,handbrake,cmus}: fix on aarch64-darwin
+Date: Sat, 25 Sep 2021 19:18:40 +0000
+Message-ID: <137942.c927170833@nixpkgs.nixlore.dev>
+In-Reply-To: <137942@nixpkgs.nixlore.dev>
+References: <137942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#discussion_r716085862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137942#issuecomment-927170833
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17759,6 +17759,7 @@ with pkgs;
->  
->    libxml2 = callPackage ../development/libraries/libxml2 {
->      python = python3;
-> +    inherit (darwin) libiconv;
+It looks like the VideoToolbox dependency was present before b725cd70c941c2d1754f48a3a4a75e1f6111b826, so I guess this is a case of the updated version depending on things that aren't in the old headers we use for `x86_64-darwin`. Maybe we could drop VideoToolbox support for non-Apple Silicon? That's not very satisfying though.
 
-This is fairly commonly used in `all-packages.nix` for cases where the dependency is only used on Darwin, I figured it's a little clearer this way rather than relying on the conditional/stubbed-out package (iconv is part of glibc). Maybe the other cases should be changed too though? I'm not aware of any particular standard one way or the other for this.
+@risicle Could you check if it works with this (possibly evil, this doesn't seem to be done in-tree at present) change?
+
+```patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aca7715bc5a..ab9c66af554 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25580,7 +25580,8 @@ with pkgs;
+   lxdvdrip = callPackage ../applications/video/lxdvdrip { };
+ 
+   handbrake = callPackage ../applications/video/handbrake {
+-    inherit (darwin.apple_sdk.frameworks) AudioToolbox Foundation VideoToolbox;
++    inherit (darwin.apple_sdk.frameworks) AudioToolbox Foundation;
++    inherit (darwin.apple_sdk_11_0.frameworks) VideoToolbox;
+     inherit (darwin) libobjc;
+   };
+ 
+```
