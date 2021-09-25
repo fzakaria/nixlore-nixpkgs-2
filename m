@@ -1,30 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable mythicbeastsdns tests
-Date: Sat, 25 Sep 2021 13:04:58 +0000
-Message-ID: <139434.patch.36e96619438b@nixpkgs.nixlore.dev>
-In-Reply-To: <139434@nixpkgs.nixlore.dev>
-References: <139434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nomad_1_0: 1.0.10 -> 1.0.11, nomad_1_1: 1.1.4 -> 1.1.5
+Date: Sat, 25 Sep 2021 13:08:47 +0000
+Message-ID: <139435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139434/commits/36e96619438ba8a08f6080dbb53ab34aa1bb63f1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139435
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+See commit messages for links to changelogs.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 27c34e10e382..cb019b92fdc7 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -518,6 +518,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "my"
-     "myq"
-     "mysensors"
-+    "mythicbeastsdns"
-     "nam"
-     "namecheapdns"
-     "neato"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139435
+base-commit: 9e2e902c19e175a86fd7470c507b7588d01322ea
