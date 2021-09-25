@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airthings: init at 0.0.1
-Date: Sat, 25 Sep 2021 00:02:18 +0000
-Message-ID: <139365.c926975600@nixpkgs.nixlore.dev>
-In-Reply-To: <139365@nixpkgs.nixlore.dev>
-References: <139365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: fixes for protobuf 3.18+
+Date: Sat, 25 Sep 2021 00:34:08 +0000
+Message-ID: <139338.r763542318@nixpkgs.nixlore.dev>
+In-Reply-To: <139338@nixpkgs.nixlore.dev>
+References: <139338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139365#issuecomment-926975600
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139338#pullrequestreview-763542318
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139365` at 0855b1ef run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+LGTM, `nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
 
-- python38Packages.airthings
-- python39Packages.airthings
-
---------
-
-Result of `nixpkgs-review pr 139365` at 0855b1ef run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.airthings
-- python39Packages.airthings
+Reviewed-by: risicle <risicle@users.noreply.github.com>
