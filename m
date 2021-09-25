@@ -1,38 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easyeffects: 6.0.3 -> 6.1.2
-Date: Sat, 25 Sep 2021 19:14:02 +0000
-Message-ID: <139464.patch.e6411bd57a28@nixpkgs.nixlore.dev>
-In-Reply-To: <139464@nixpkgs.nixlore.dev>
-References: <139464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlbuild: isStatic -> isMusl for the "pie" hardening check
+Date: Sat, 25 Sep 2021 19:17:08 +0000
+Message-ID: <139345.c927170645@nixpkgs.nixlore.dev>
+In-Reply-To: <139345@nixpkgs.nixlore.dev>
+References: <139345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139464/commits/e6411bd57a288bbd2b768ba429c66a08c9923f81
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139345#issuecomment-927170645
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/easyeffects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/easyeffects/default.nix b/pkgs/applications/audio/easyeffects/default.nix
-index 1e85d57c3f79..b281c030967f 100644
---- a/pkgs/applications/audio/easyeffects/default.nix
-+++ b/pkgs/applications/audio/easyeffects/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "easyeffects";
--  version = "6.0.3";
-+  version = "6.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "wwmm";
-     repo = "easyeffects";
-     rev = "v${version}";
--    sha256 = "sha256-GzqPC/m/HMthLMamhJ4EXX6fxZYscdX1QmXgqHOPEcg=";
-+    sha256 = "sha256-ENSvlLhMP+23pg+e+Q1WrpGZtIkrE4ReI5xBBAN9HLM=";
-   };
- 
-   nativeBuildInputs = [
+I tried the staging branch without this fix and still couldn't compile ocamlbuild
