@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pydoods: init at 1.0.2
-Date: Sat, 25 Sep 2021 22:18:12 +0000
-Message-ID: <139479.c927190226@nixpkgs.nixlore.dev>
-In-Reply-To: <139479@nixpkgs.nixlore.dev>
-References: <139479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] hedgedoc: 1.8.2 -> 1.9.0, fixes CVE-2021-39175
+Date: Sat, 25 Sep 2021 22:19:37 +0000
+Message-ID: <139238.c927190394@nixpkgs.nixlore.dev>
+In-Reply-To: <139238@nixpkgs.nixlore.dev>
+References: <139238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139479#issuecomment-927190226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139238#issuecomment-927190394
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+OK, the overall cause is that the store-path with the new hash (i.e. the store-path that doesn't mismatch) is missing a submodule while the problematic store-path doesn't.
 
-  2 packages built:
-
-- python38Packages.pydoods
-- python39Packages.pydoods
+However, both stem from the same derivation (`/nix/store/zr0dr0cczfgbdyl3y08mipv90wz8xl52-js-sequence-diagrams-bda0e49.drv`). Not sure how that's possible so far, but I'll see.
