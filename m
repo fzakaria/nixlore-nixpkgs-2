@@ -1,23 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.phonenumbers: 8.12.32 -> 8.12.33
-Date: Sat, 25 Sep 2021 10:59:22 +0000
-Message-ID: <139414.c927104399@nixpkgs.nixlore.dev>
-In-Reply-To: <139414@nixpkgs.nixlore.dev>
-References: <139414@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: Session Crash when i try to take a screenshot
+Date: Sat, 25 Sep 2021 11:02:06 +0000
+Message-ID: <139404.c927104699@nixpkgs.nixlore.dev>
+In-Reply-To: <139404@nixpkgs.nixlore.dev>
+References: <139404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139414#issuecomment-927104399
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139404#issuecomment-927104699
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139414` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The issue is introduced in [elementary/gala: Add initial support for Mutter 40](https://github.com/elementary/gala/pull/980) (though we are using Mutter 3.38).
 
-  5 packages built:
+I will try to patch gala if possible, ~~or revert gala to a legacy version when I failed to do so~~.
 
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- mautrix-signal
-- python38Packages.phonenumbers
-- python39Packages.phonenumbers
+---
+
+Can confirm that the issue can be reproduced and by reverting the [elementary/gala: Add initial support for Mutter 40](https://github.com/elementary/gala/pull/980) change the issue can be fixed. I will submit a PR in 48 hours.
