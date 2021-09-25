@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-container: 2.7.1 -> 2.8.0
-Date: Sat, 25 Sep 2021 04:00:45 +0000
-Message-ID: <139378.patch.cc52fdf55cf1@nixpkgs.nixlore.dev>
-In-Reply-To: <139378@nixpkgs.nixlore.dev>
-References: <139378@nixpkgs.nixlore.dev>
+Subject: Re: Zola doesn't build on my M1 Darwin
+Date: Sat, 25 Sep 2021 04:08:13 +0000
+Message-ID: <139208.c927006837@nixpkgs.nixlore.dev>
+In-Reply-To: <139208@nixpkgs.nixlore.dev>
+References: <139208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139378/commits/cc52fdf55cf1824f0dfd2b4332c190a3f6d85ce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139208#issuecomment-927006837
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index fccae98ac064..9bac30fd3c13 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.7.1";
-+  version = "2.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-nMUMGFU383TC7cXkj6EHaEe4HHS5NzcLBIxp1xgWUzg=";
-+    sha256 = "f58192b534b5324c874547835808ed7d5c116e986f07e57b27b0ac5e12baddca";
-   };
- 
-   propagatedBuildInputs = [ google-api-core grpc-google-iam-v1 libcst proto-plus ];
+>>> $ nix-shell -p zola
+error: missing bootstrap url for platform aarch64-apple-darwin
+(use '--show-trace' to show detailed location information)
+
+is coming from https://github.com/NixOS/nixpkgs/blob/2491eb3bdcaf23a2af625d8698470f2a0eac6e72/pkgs/development/compilers/rust/bootstrap.nix#L8
+
+and since the flake works you should update your channels
