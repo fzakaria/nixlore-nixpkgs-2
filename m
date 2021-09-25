@@ -1,74 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.niluclient: init at 0.1.2
-Date: Sat, 25 Sep 2021 13:16:33 +0000
-Message-ID: <139436.patch.048af0cd5ff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Sat, 25 Sep 2021 13:16:34 +0000
+Message-ID: <139436.patch.539b9b26aa70@nixpkgs.nixlore.dev>
 In-Reply-To: <139436@nixpkgs.nixlore.dev>
 References: <139436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139436/commits/048af0cd5ff53c31eff561b25b9b558e62f82817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139436/commits/539b9b26aa702e5114595ecb58ae36ebde6ee62b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/niluclient/default.nix     | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/niluclient/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/niluclient/default.nix b/pkgs/development/python-modules/niluclient/default.nix
-new file mode 100644
-index 000000000000..7f6aa69da61e
---- /dev/null
-+++ b/pkgs/development/python-modules/niluclient/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "niluclient";
-+  version = "0.1.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "11ymn0cr4lchrcnf2xxlgljw223gwln01gxwr7mcgf95yc4006iq";
-+  };
-+
-+  propagatedBuildInputs = [
-+    requests
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "niluclient" ];
-+
-+  meta = with lib; {
-+    description = "Python client for getting air pollution data from NILU sensor stations";
-+    homepage = "https://github.com/hfurubotten/niluclient";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 50803af17df7..52c8e83ca964 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4923,6 +4923,8 @@ in {
- 
-   nilearn = callPackage ../development/python-modules/nilearn { };
- 
-+  niluclient = callPackage ../development/python-modules/niluclient { };
-+
-   nimfa = callPackage ../development/python-modules/nimfa { };
- 
-   nine = callPackage ../development/python-modules/nine { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index b1363880f9f8..0e504f38ac85 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -574,7 +574,7 @@
+     "nfandroidtv" = ps: with ps; [ ]; # missing inputs: notifications-android-tv
+     "nightscout" = ps: with ps; [ ]; # missing inputs: py-nightscout
+     "niko_home_control" = ps: with ps; [ ]; # missing inputs: niko-home-control
+-    "nilu" = ps: with ps; [ ]; # missing inputs: niluclient
++    "nilu" = ps: with ps; [ niluclient ];
+     "nissan_leaf" = ps: with ps; [ ]; # missing inputs: pycarwings2
+     "nmap_tracker" = ps: with ps; [ aiohttp-cors getmac ifaddr netmap ]; # missing inputs: mac-vendor-lookup
+     "nmbs" = ps: with ps; [ ]; # missing inputs: pyrail
