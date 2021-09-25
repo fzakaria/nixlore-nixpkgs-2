@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.translatepy: 2.0 -> 2.1
-Date: Sat, 25 Sep 2021 11:08:23 +0000
-Message-ID: <139419.patch.d7b9b6457152@nixpkgs.nixlore.dev>
-In-Reply-To: <139419@nixpkgs.nixlore.dev>
-References: <139419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prisma: #135934 follow-up corrections
+Date: Sat, 25 Sep 2021 11:09:48 +0000
+Message-ID: <139298.c927105593@nixpkgs.nixlore.dev>
+In-Reply-To: <139298@nixpkgs.nixlore.dev>
+References: <139298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139419/commits/d7b9b64571528a20d4e9c6e5a6b61975184a1a50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298#issuecomment-927105593
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/translatepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@happysalada sure thing. Also, what I'm thinking about as a next step is to somehow get the `prisma` package out from the autoupdates, because every time you update `prisma` you must set the `prisma-engines` to the same version.
 
-diff --git a/pkgs/development/python-modules/translatepy/default.nix b/pkgs/development/python-modules/translatepy/default.nix
-index 8428f0b06e4c..b472042dd65a 100644
---- a/pkgs/development/python-modules/translatepy/default.nix
-+++ b/pkgs/development/python-modules/translatepy/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "translatepy";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Animenosekai";
-     repo = "translate";
-     rev = "v${version}";
--    sha256 = "Rt6FvB4kZVaB/jxxqOHsnkReTFCCyiEaZf240n0zVZs=";
-+    sha256 = "0xj97s6zglvq2894wpq3xbjxgfkrfk2414vmcszap8h9j2zxz8gf";
-   };
- 
-   propagatedBuildInputs = [
+So this needs more work, but for now it should give you a working `prisma` binary and you can do a `shell.nix`, setting the env vars to the `prisma-engines` install location to get a working dev env.
