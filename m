@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudatoolkit_11_{3,4}: init at 11.{3,4}.1
-Date: Fri, 24 Sep 2021 19:22:32 +0000
-Message-ID: <136655.c926867438@nixpkgs.nixlore.dev>
-In-Reply-To: <136655@nixpkgs.nixlore.dev>
-References: <136655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchipfs: support api/v0/get
+Date: Sat, 25 Sep 2021 05:44:57 +0000
+Message-ID: <136688.c927015392@nixpkgs.nixlore.dev>
+In-Reply-To: <136688@nixpkgs.nixlore.dev>
+References: <136688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136655#issuecomment-926867438
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136688#issuecomment-927015392
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-burns no problem, happy to help! And thanks for all your assistance getting this reviewed and merged!
+The fetcher test pr has been merged
