@@ -1,51 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpio: clean up the nix expression
-Date: Sat, 25 Sep 2021 17:42:45 +0000
-Message-ID: <139458.patch.c3330fa752d2@nixpkgs.nixlore.dev>
-In-Reply-To: <139458@nixpkgs.nixlore.dev>
-References: <139458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kwin: unwrap executable name for resource name
+Date: Sat, 25 Sep 2021 17:42:47 +0000
+Message-ID: <139459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139458/commits/c3330fa752d2fa06d6f8ad68d535152fb9d1d778
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139459
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/cpio/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/archivers/cpio/default.nix b/pkgs/tools/archivers/cpio/default.nix
-index 7aeeef7322ee..5b57dc20e3bf 100644
---- a/pkgs/tools/archivers/cpio/default.nix
-+++ b/pkgs/tools/archivers/cpio/default.nix
-@@ -1,13 +1,11 @@
- { lib, stdenv, fetchurl, fetchpatch }:
- 
--let
-+stdenv.mkDerivation rec {
-+  pname = "cpio";
-   version = "2.13";
--  name = "cpio-${version}";
--in stdenv.mkDerivation {
--  inherit name;
- 
-   src = fetchurl {
--    url = "mirror://gnu/cpio/${name}.tar.bz2";
-+    url = "mirror://gnu/cpio/cpio-${version}.tar.bz2";
-     sha256 = "0vbgnhkawdllgnkdn6zn1f56fczwk0518krakz2qbwhxmv2vvdga";
-   };
- 
-@@ -26,9 +24,9 @@ in stdenv.mkDerivation {
-         "0pidkbxalpj5yz4fr95x8h0rizgjij0xgvjgirfkjk460giawwg6")
-   ];
- 
--  preConfigure = if stdenv.isCygwin then ''
-+  preConfigure = lib.optionalString stdenv.isCygwin ''
-     sed -i gnu/fpending.h -e 's,include <stdio_ext.h>,,'
--  '' else null;
-+  '';
- 
-   enableParallelBuilding = true;
- 
+Meant to fix #118650, but doesn't helps for some reason
+
+app_id is fixed, but notifications still works incorrectly
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139459
+base-commit: 0435e9318dab3a2935ecab9384589833b1392bb3
