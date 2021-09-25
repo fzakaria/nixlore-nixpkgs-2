@@ -1,15 +1,19 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foreman: 0.78.0 -> 0.87.2
-Date: Sat, 25 Sep 2021 18:59:37 +0000
-Message-ID: <137086.c927168347@nixpkgs.nixlore.dev>
-In-Reply-To: <137086@nixpkgs.nixlore.dev>
-References: <137086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: fixup sandbox dns resolution failure
+Date: Sat, 25 Sep 2021 22:25:43 +0000
+Message-ID: <137197.r763633737@nixpkgs.nixlore.dev>
+In-Reply-To: <137197@nixpkgs.nixlore.dev>
+References: <137197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086#issuecomment-927168347
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137197#pullrequestreview-763633737
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks - looks promising. I'm away for a week though, will try it on my return
+Approved.
+
+Test fails on the commit introducing it, and passes with the patched nix.
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
