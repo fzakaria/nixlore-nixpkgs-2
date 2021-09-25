@@ -1,17 +1,36 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: supertag fails to compile
-Date: Sat, 25 Sep 2021 00:45:19 +0000
-Message-ID: <139249.c926983759@nixpkgs.nixlore.dev>
-In-Reply-To: <139249@nixpkgs.nixlore.dev>
-References: <139249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnome: Fix broken .gnome-shell-wrapped wrapper
+Date: Sat, 25 Sep 2021 00:59:17 +0000
+Message-ID: <139367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139249#issuecomment-926983759
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139367
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is due to supertag using an old version of lexical-core which is incompatible with new versions of rust, which is fixed upstream in rust-lexical [here](https://github.com/Alexhuszagh/rust-lexical/pull/56), but supertag hasn't updated its dependencies and made a new release yet
-A easy fix would be to patch its Cargo.lock to use a newer version of lexical-core
-[hydra failure](https://hydra.nixos.org/build/154309677/nixlog/1) if anyone is interested
+###### Motivation for this change
+
+The `owner` and `group` options are required after #126289.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139367
+base-commit: 5cdf7377c1af74b3a609fd8e523707b488250070
