@@ -1,38 +1,25 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wifite2: add pixiewps dependency
-Date: Sat, 25 Sep 2021 06:14:29 +0000
-Message-ID: <139387.patch.88cdb0a3c041@nixpkgs.nixlore.dev>
-In-Reply-To: <139387@nixpkgs.nixlore.dev>
-References: <139387@nixpkgs.nixlore.dev>
+Subject: Re: Gnuradio 3.8 installation not detecting other installed gr-packages
+Date: Sat, 25 Sep 2021 06:14:59 +0000
+Message-ID: <139334.c927018385@nixpkgs.nixlore.dev>
+In-Reply-To: <139334@nixpkgs.nixlore.dev>
+References: <139334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139387/commits/88cdb0a3c041ab6a401c6776de548e72bb332e22
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139334#issuecomment-927018385
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wifite2/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+>     bash: nixpkgs: No such file or directory
 
-diff --git a/pkgs/tools/networking/wifite2/default.nix b/pkgs/tools/networking/wifite2/default.nix
-index 2482c1749959..8a4b5f2e0514 100644
---- a/pkgs/tools/networking/wifite2/default.nix
-+++ b/pkgs/tools/networking/wifite2/default.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub, fetchpatch, python3, wirelesstools
- , aircrack-ng, wireshark-cli, reaverwps-t6x, cowpatty, hashcat, hcxtools
--, hcxdumptool, pyrit, which, bully }:
-+, hcxdumptool, pyrit, which, bully, pixiewps }:
- 
- python3.pkgs.buildPythonApplication rec {
-   version = "2.5.7";
-@@ -36,6 +36,7 @@ python3.pkgs.buildPythonApplication rec {
-     pyrit
-     which
-     bully
-+    pixiewps
-   ];
- 
-   postFixup = let
+That might be due to `NIX_PATH` not set properly. For your setup I'd use:
+```
+export NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz"
+```
+Note that `nix-env` without `-f<nixpkgs>` uses `~/.nix-defexpr` regardless of `$NIX_PATH`.
+
+> I cannot use the LimeSDR sink/source directly under there
+
+If you install `gnuradio` with the `--expr` command, what does the `Block paths:` message says when you launch it?
