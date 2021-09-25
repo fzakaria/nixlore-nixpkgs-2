@@ -1,31 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 25 Sep 2021 10:39:28 +0000
-Message-ID: <139416.patch.6c2cf957df58@nixpkgs.nixlore.dev>
-In-Reply-To: <139416@nixpkgs.nixlore.dev>
-References: <139416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.qcelemental: 0.22.0 -> 0.23.0
+Date: Sat, 25 Sep 2021 10:41:00 +0000
+Message-ID: <139406.c927102415@nixpkgs.nixlore.dev>
+In-Reply-To: <139406@nixpkgs.nixlore.dev>
+References: <139406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139416/commits/6c2cf957df585a077d08ae35e7b7efbc9706401b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139406#issuecomment-927102415
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 139406` at 421dbf53 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c41791a90540..c248e29fc717 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -20,7 +20,7 @@
-     "airly" = ps: with ps; [ airly ];
-     "airnow" = ps: with ps; [ pyairnow ];
-     "airthings" = ps: with ps; [ airthings-cloud ];
--    "airtouch4" = ps: with ps; [ ]; # missing inputs: airtouch4pyapi
-+    "airtouch4" = ps: with ps; [ airtouch4pyapi ];
-     "airvisual" = ps: with ps; [ pyairvisual ];
-     "aladdin_connect" = ps: with ps; [ aladdin-connect ];
-     "alarm_control_panel" = ps: with ps; [ ];
+  2 packages built successfully:
+
+- python38Packages.qcelemental
+- python39Packages.qcelemental
+
+--------
+
+Result of `nixpkgs-review pr 139406` at 421dbf53 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.qcelemental
+- python38Packages.qcengine
+- python39Packages.qcelemental
+- python39Packages.qcengine
