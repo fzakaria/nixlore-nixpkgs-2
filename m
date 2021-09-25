@@ -1,46 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 94.0.4606.54 -> 94.0.4606.61
-Date: Sat, 25 Sep 2021 10:32:29 +0000
-Message-ID: <139415.patch.d66e4eea8550@nixpkgs.nixlore.dev>
-In-Reply-To: <139415@nixpkgs.nixlore.dev>
-References: <139415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.puremagic: 1.10 -> 1.11
+Date: Sat, 25 Sep 2021 10:37:21 +0000
+Message-ID: <139409.c927102040@nixpkgs.nixlore.dev>
+In-Reply-To: <139409@nixpkgs.nixlore.dev>
+References: <139409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139415/commits/d66e4eea8550cc10d2f579b4e821639d44deae01
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139409#issuecomment-927102040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 139409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index d7f29c4fefa2..c789e04957aa 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "94.0.4606.54",
--    "sha256": "0p8kfnyhykbv1cylsx4hj2qdzqr2xdql9rhpva8bfla2w9hr8g83",
--    "sha256bin64": "0lq34l00zrr92g882xzqwq1lf2vf12x1mwidrr2qh6fz7v5418d3",
-+    "version": "94.0.4606.61",
-+    "sha256": "1gxrxmd2almwf067zycilyxkmc0d62h99ln8wp3n3i02bi9xnik4",
-+    "sha256bin64": "116xrf8hcprbdpdx6a4xysac2phyvw88vs3n1bs24ly6pxydsasz",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
-@@ -55,8 +55,8 @@
-         "sha256": "031znmkbm504iim5jvg3gmazj4qnkfc7zg8aymjsij18fhf7piz0"
-       },
-       "ungoogled-patches": {
--        "rev": "94.0.4606.54-1",
--        "sha256": "0phy87fiqdgikgl60yap7n1mvyvsidgznqp06j86287iihml3z2m"
-+        "rev": "94.0.4606.61-1",
-+        "sha256": "1sb6n3dnp8d1bzhyl9d8yc0x9imyccnwxf1fqzv7vs3fd6dgcprp"
-       }
-     }
-   }
+  3 packages built:
+
+- opsdroid
+- python38Packages.puremagic
+- python39Packages.puremagic
