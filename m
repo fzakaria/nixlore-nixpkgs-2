@@ -1,58 +1,36 @@
-From: "Alex Martens" <alexmgit@protonmail.com>
+From: "dbusan" <dbusan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextpnr: add gowin arch
-Date: Sat, 25 Sep 2021 01:30:26 +0000
-Message-ID: <139370.patch.58de41d80223@nixpkgs.nixlore.dev>
-In-Reply-To: <139370@nixpkgs.nixlore.dev>
-References: <139370@nixpkgs.nixlore.dev>
+Subject: Re: Gnuradio 3.8 installation not detecting other installed gr-packages
+Date: Sat, 25 Sep 2021 01:35:37 +0000
+Message-ID: <139334.c926990442@nixpkgs.nixlore.dev>
+In-Reply-To: <139334@nixpkgs.nixlore.dev>
+References: <139334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139370/commits/58de41d80223222fbc5c1b32def98a9c2b42f353
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139334#issuecomment-926990442
+X-GitHub-Login: dbusan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/nextpnr/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+@bjornfor thank you for your help. If I was using nix only (not nixOS), where would my configuration.nix file be located? I tried finding an answer on google, but I could not get a straight answer.
 
-diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
-index bb233e34c195..07d301187a8e 100644
---- a/pkgs/development/compilers/nextpnr/default.nix
-+++ b/pkgs/development/compilers/nextpnr/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, cmake
--, boost, python3, eigen
-+, boost, python3, eigen, python3Packages
- , icestorm, trellis
- , llvmPackages
- 
-@@ -39,17 +39,18 @@ stdenv.mkDerivation rec {
-      = [ cmake ]
-     ++ (lib.optional enableGui wrapQtAppsHook);
-   buildInputs
--     = [ boostPython python3 eigen ]
-+     = [ boostPython python3 eigen python3Packages.apycula ]
-     ++ (lib.optional enableGui qtbase)
-     ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
- 
-   cmakeFlags =
-     [ "-DCURRENT_GIT_VERSION=${lib.substring 0 7 (lib.elemAt srcs 0).rev}"
--      "-DARCH=generic;ice40;ecp5"
-+      "-DARCH=generic;ice40;ecp5;gowin"
-       "-DBUILD_TESTS=ON"
-       "-DICESTORM_INSTALL_PREFIX=${icestorm}"
-       "-DTRELLIS_INSTALL_PREFIX=${trellis}"
-       "-DTRELLIS_LIBDIR=${trellis}/lib/trellis"
-+      "-DGOWIN_BBA_EXECUTABLE=${python3Packages.apycula}/bin/gowin_bba"
-       "-DUSE_OPENMP=ON"
-       # warning: high RAM usage
-       "-DSERIALIZE_CHIPDBS=OFF"
-@@ -74,6 +75,7 @@ stdenv.mkDerivation rec {
-     wrapQtApp $out/bin/nextpnr-generic
-     wrapQtApp $out/bin/nextpnr-ice40
-     wrapQtApp $out/bin/nextpnr-ecp5
-+    wrapQtApp $out/bin/nextpnr-gowin
-   '';
- 
-   meta = with lib; {
+@doronbehar That is very helpful and insightful! You are correct, this is my first go at using nix at all.
+
+I was able to successfully get gnuradio with limesdr installed after removing my old /nix installation and installing the **nix-unstable-installer**. I did have to create a ```~/.config/nix/nix.conf``` file and add ```experimental-features = nix-command ca-references``` inside it to get the above command to work within WSL2.
+For reference, I am using WSL2 with GWSL to run Gnuradio under windows, and whilst I cannot use the LimeSDR sink/source directly under there, I can use this technique to install other pkgs to work with Gnuradio. It is fairly straightforward to replace the LimeSDR source with a UDP source or something else and keep most of my flowgraphs the same.
+
+Regarding the final mention:
+
+> I think with `nix-env` you can also install that wrapped gnuradio3_8 derivation with (untested):
+>
+> ```
+> nix-env -f<nixpkgs> -E 'gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
+> ```
+This is probably something of my doing, but this command fails with with the following error.
+```@console
+dbusan@ubuntu:~$ nix-env -f<nixpkgs> -E 'gnuradio3_8.override { extraPackages = [ gnuradio3_8.pkgs.limesdr ]; }'
+bash: nixpkgs: No such file or directory
+```
+Finally, I will investigate home-manager as well; but from my perspective, using the **nix-unstable-installer** along with the proposed install command solved my issue.
+
+Thank you for your help.
