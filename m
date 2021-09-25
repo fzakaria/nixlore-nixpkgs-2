@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiopvapi: init at 1.6.14
-Date: Sat, 25 Sep 2021 11:20:54 +0000
-Message-ID: <139402.c927106752@nixpkgs.nixlore.dev>
-In-Reply-To: <139402@nixpkgs.nixlore.dev>
-References: <139402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prisma: #135934 follow-up corrections
+Date: Sat, 25 Sep 2021 11:23:25 +0000
+Message-ID: <139298.c927107027@nixpkgs.nixlore.dev>
+In-Reply-To: <139298@nixpkgs.nixlore.dev>
+References: <139298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139402#issuecomment-927106752
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298#issuecomment-927107027
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yeah, just running the generator is not that much fun. I went running for one hour and came back to see it still running.
 
-  3 packages built:
+So, if somebody now accidentally updates all packages, the prisma version might be different than engines, leading to a system with undefined behavior. It should not be super broken, but definitely not very nice...
 
-- home-assistant
-- python38Packages.aiopvapi
-- python39Packages.aiopvapi
+I'm doing soon another PR to 3.1.1 version and fixing the patching system in the engines, but after that I'd like to find a good way to have the prisma and prisma-engines packages in the system, that is easy to update together when a new version gets out, and not having an accidental update of only the js library...
