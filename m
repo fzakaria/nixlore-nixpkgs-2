@@ -1,54 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixUnstable: 2.4pre20210908_3c56f62 -> 2.4pre20210922_bcd73eb
-Date: Sat, 25 Sep 2021 16:06:00 +0000
-Message-ID: <139446.c927142197@nixpkgs.nixlore.dev>
-In-Reply-To: <139446@nixpkgs.nixlore.dev>
-References: <139446@nixpkgs.nixlore.dev>
+Subject: Re: networking.tempAddresses = "disabled" and networking.networkmanager
+Date: Sat, 25 Sep 2021 16:11:50 +0000
+Message-ID: <139306.c927143036@nixpkgs.nixlore.dev>
+In-Reply-To: <139306@nixpkgs.nixlore.dev>
+References: <139306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139446#issuecomment-927142197
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139306#issuecomment-927143036
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139446` at 9e29f211 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- hydra-unstable
-- nix-update
-- nixUnstable
-- nixpkgs-review
-
---------
-
-Result of `nixpkgs-review pr 139446` at 9e29f211 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- hydra-unstable
-- nix-update
-- nixUnstable
-- nixpkgs-review
-
-  2 suggestions:
-
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/tools/package-management/nix/default.nix:205:15:
+oh yeah, lots of 
 ```
-    |
-205 |         url = https://github.com/hercules-ci/nix/raw/5c58d84a76d96f269e3ff1e72c9c9ba5f68576af/boehmgc-coroutine-sp-fallback.diff;
-    |               ^
+ Sep 25 17:39:30 HOSTNAME sudo[3524]:  USERNAME : TTY=pts/0 ; PWD=/home/USERNAME ; USER=root ; COMMAND=/n
+ ix/store/wv35g5lff84rray15zlzarcqi9fxzz84-bash-4.4-p23/bin/sh -c echo 2 > /proc/sys/net/ipv6/conf/INTERFACE/use_tempaddr
 ```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/package-management/nix/default.nix:67:17:
-```
-   |
-67 |                 ./aws-sdk-cpp-TransferManager-ContentEncoding.patch
-   |                 ^
-```
+for INTERFACES I actually use and do not use
