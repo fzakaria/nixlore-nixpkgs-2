@@ -1,15 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: split out dependencies
-Date: Sat, 25 Sep 2021 21:17:53 +0000
-Message-ID: <139347.c927184099@nixpkgs.nixlore.dev>
-In-Reply-To: <139347@nixpkgs.nixlore.dev>
-References: <139347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: mark packages as broken when generating package sets
+Date: Sat, 25 Sep 2021 21:18:26 +0000
+Message-ID: <139312.c927184160@nixpkgs.nixlore.dev>
+In-Reply-To: <139312@nixpkgs.nixlore.dev>
+References: <139312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139347#issuecomment-927184099
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139312#issuecomment-927184160
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I can do that. Build2.bootstrap references build2's passthru, so I think build2+build2.bootstrap+libbutl would all have to be added in a single commit at the start for them to pass eval. But all the other packages can be added in separate followup commits if that would be clearer.
+Great, I'll take a look at it. My priority atm is to get the current
+tree in a more robust state where we have regular automatic updates and
+hydra builds. We're not too far off this and I can take a look at
+refactoring using other frameworks afterwards.
+
+Good suggestion to mention where overrides go, I'll add a section to the
+docs.
