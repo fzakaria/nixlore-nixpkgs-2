@@ -1,17 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quilt: wrap all required inputs
-Date: Sat, 25 Sep 2021 20:11:00 +0000
-Message-ID: <138866.c927177121@nixpkgs.nixlore.dev>
-In-Reply-To: <138866@nixpkgs.nixlore.dev>
-References: <138866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: propagate important meta attrs to FHSEnv wrapper
+Date: Sat, 25 Sep 2021 20:29:55 +0000
+Message-ID: <139004.rc716094536@nixpkgs.nixlore.dev>
+In-Reply-To: <139004.rc715080922@nixpkgs.nixlore.dev>
+References: <139004@nixpkgs.nixlore.dev> <139004.rc715080922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138866#issuecomment-927177121
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139004#discussion_r716094536
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing, I was just trying the bot and I am not sure why you were selected by it.
+> diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
+> @@ -121,4 +121,16 @@ in buildFHSUserEnv {
+> [...]
+> +      homepage
+> +      description
+> +      platforms
+> +      license
+> +      maintainers
+> +      broken;
+> +
+> +    mainProgram = "lutris";
 
-Yes, I thought about adding myself as maintainer, but I wasn't sure about the rules about it. I will add myself then.
+Lots of stuff in there that shouldn't be propagated to the wrapper.
