@@ -1,19 +1,34 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prisma: #135934 follow-up corrections
-Date: Sat, 25 Sep 2021 11:23:25 +0000
-Message-ID: <139298.c927107027@nixpkgs.nixlore.dev>
-In-Reply-To: <139298@nixpkgs.nixlore.dev>
-References: <139298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navi: 2.16.0 -> 2.17.0
+Date: Sat, 25 Sep 2021 11:23:40 +0000
+Message-ID: <139421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139298#issuecomment-927107027
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139421
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, just running the generator is not that much fun. I went running for one hour and came back to see it still running.
+###### Motivation for this change
+New release: https://github.com/denisidoro/navi/releases/tag/v2.17.0
 
-So, if somebody now accidentally updates all packages, the prisma version might be different than engines, leading to a system with undefined behavior. It should not be super broken, but definitely not very nice...
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'm doing soon another PR to 3.1.1 version and fixing the patching system in the engines, but after that I'd like to find a good way to have the prisma and prisma-engines packages in the system, that is easy to update together when a new version gets out, and not having an accidental update of only the js library...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139421
+base-commit: f05a99e116df08af551c7c49e7d4aa4020d43acd
