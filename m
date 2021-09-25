@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iotawattpy: init at 0.1.0
-Date: Sat, 25 Sep 2021 23:20:31 +0000
-Message-ID: <139363.merged.1632612031@nixpkgs.nixlore.dev>
-In-Reply-To: <139363@nixpkgs.nixlore.dev>
-References: <139363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] hedgedoc: 1.8.2 -> 1.9.0, fixes CVE-2021-39175
+Date: Sat, 25 Sep 2021 23:21:23 +0000
+Message-ID: <139238.c927197327@nixpkgs.nixlore.dev>
+In-Reply-To: <139238@nixpkgs.nixlore.dev>
+References: <139238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139363
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139238#issuecomment-927197327
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35fdce99c43ea7a1a0e96793f4cebed085b5e0e0.
+This now contains the changes from #139489 as well, so we should wait until this is also merged :)
