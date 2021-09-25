@@ -1,17 +1,20 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: simplify source path handling
-Date: Sat, 25 Sep 2021 13:23:23 +0000
-Message-ID: <139431.r763591921@nixpkgs.nixlore.dev>
-In-Reply-To: <139431@nixpkgs.nixlore.dev>
-References: <139431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.niluclient: init at 0.1.2
+Date: Sat, 25 Sep 2021 13:23:50 +0000
+Message-ID: <139436.c927120670@nixpkgs.nixlore.dev>
+In-Reply-To: <139436@nixpkgs.nixlore.dev>
+References: <139436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139431#pullrequestreview-763591921
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139436#issuecomment-927120670
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 139436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: andir <andir@users.noreply.github.com>
+  2 packages built:
+
+- python38Packages.niluclient
+- python39Packages.niluclient
