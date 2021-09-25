@@ -1,41 +1,35 @@
-From: "Split7fire" <Split7fire@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gobject-introspection fails to crossbuild: tests failing
-Date: Sat, 25 Sep 2021 14:14:44 +0000
-Message-ID: <139442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfsprogs: unstable-2021-05-07 -> unstable-2021-08-24
+Date: Sat, 25 Sep 2021 14:16:44 +0000
+Message-ID: <139443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139442
-X-GitHub-Login: Split7fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139443
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm trying to crosscompile qt5 on linux. I use pkgsCross.mingwW64.buildPackages.qt5.full and pkgsCross.mingwW64.buildPackages.gcc. While gobject-introspection crossbuild fine, gitypelibtest fails. This is output I get:
-`GI_TYPELIB_PATH=/build/gobject-introspection-1.68.0/build/gir:/build/gobject-introspection-1.68.0/build/tests:/build/gobject-introspection-1.68.0/build/tests/scanner MALLOC_PERTURB_=73 LD_LIBRARY_PATH=/build/gobject-introspection-1.68.0/build/tests/scanner /build/gobject-introspection-1.68.0/build/tests/repository/gitypelibtest
- ✀  
-stderr:
+###### Motivation for this change
+There have been a couple fixes since the version from May.
 
-** (process:3454): WARNING **: 13:57:22.620: Failed to load shared library '/nix/store/4ky10n38z8g0834b27xx68mwx8dpjsr9-gobject-introspection-1.68.0/lib/libregress-1.0.so' referenced by the typelib: /nix/store/4ky10n38z8g0834b27xx68mwx8dpjsr9-gobject-introspection-1.68.0/lib/libregress-1.0.so: cannot open shared object file: No such file or directory
-` 
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start building pkgsCross.mingwW64.buildPackages.qt5.full and pkgsCross.mingwW64.buildPackages.gcc on linux x64.
-
-### Expected behavior
-Qt5 crosscompiled fine.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 5.13.13-zen1, NixOS, 21.05.3314.83413f47809 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3314.83413f47809"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139442
+GitHub: https://github.com/NixOS/nixpkgs/pull/139443
+base-commit: 4be93515614857491efe5ec00eba8105b893cce3
