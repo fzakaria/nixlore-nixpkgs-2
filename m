@@ -1,65 +1,38 @@
-From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.svgcairo: Fix build by correcting cpp options
-Date: Sat, 25 Sep 2021 19:27:08 +0000
-Message-ID: <139465.patch.afd1e21fe443@nixpkgs.nixlore.dev>
-In-Reply-To: <139465@nixpkgs.nixlore.dev>
-References: <139465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sssd: Add secrets handling
+Date: Sat, 25 Sep 2021 19:31:14 +0000
+Message-ID: <139466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139465/commits/afd1e21fe443220abd65534e82ce97c3a86d6074
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an open pull request that fixes the build but it's been sitting there
-for a while, the fix is in a single commit so just applying the commit as a
-patch. This will also allow us to fix ghc-vis later.
----
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 2 --
- 3 files changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Currently, it is not possible to supply sensitive credentials like
+`ldap_default_authtok` without writing them to the nix store. This
+This commit introduces a new option `environmentFile` where those
+credentials can be supplied via environment substitution.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 88dbf081c6ce..73831e717df7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1250,6 +1250,12 @@ self: super: {
-   gi-cairo-render = doJailbreak super.gi-cairo-render;
-   gi-cairo-connector = doJailbreak super.gi-cairo-connector;
- 
-+  # Remove when https://github.com/gtk2hs/svgcairo/pull/10 gets merged.
-+  svgcairo = appendPatch super.svgcairo (pkgs.fetchpatch {
-+    url = "https://github.com/gtk2hs/svgcairo/commit/df6c6172b52ecbd32007529d86ba9913ba001306.patch";
-+    sha256 = "128qrns56y139vfzg1rbyqfi2xn8gxsmpnxv3zqf4v5spsnprxwh";
-+  });
-+
-   # Missing -Iinclude parameter to doc-tests (pull has been accepted, so should be resolved when 0.5.3 released)
-   # https://github.com/lehins/massiv/pull/104
-   massiv = dontCheck super.massiv;
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index eaba58319fe4..aa1b33cad3f0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4621,7 +4621,6 @@ broken-packages:
-   - SVD2HS
-   - svfactor
-   - svg-builder-fork
--  - svgcairo
-   - svgutils
-   - svm-light-utils
-   - svm-simple
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 745e0a8c7162..d655adb8d73d 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -257179,8 +257179,6 @@ self: {
-        libraryPkgconfigDepends = [ librsvg ];
-        description = "Binding to the libsvg-cairo library";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {inherit (pkgs) librsvg;};
- 
-   "svgone" = callPackage
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139466
+base-commit: 054b18dcde8d52d9a4e904767fd31b2dc66a31bc
