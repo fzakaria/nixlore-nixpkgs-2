@@ -1,42 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: add pipewire dependency
-Date: Sat, 25 Sep 2021 09:40:10 +0000
-Message-ID: <139407.patch.29efb76ab648@nixpkgs.nixlore.dev>
-In-Reply-To: <139407@nixpkgs.nixlore.dev>
-References: <139407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] comby: 1.5.1 -> 1.7.0
+Date: Sat, 25 Sep 2021 09:40:44 +0000
+Message-ID: <139408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139407/commits/29efb76ab6480426ce8c1f7bd8e341f0249a61cc
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139408
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chromium derivation already depends on pipewire. This is required to
-share your screen on wayland
----
- .../networking/browsers/google-chrome/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 34cc5bb9160a..03bdb84f4384 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -6,7 +6,7 @@
- , alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
- , dbus, gtk3, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
- , libkrb5, libdrm, mesa
--, libxkbcommon, wayland # ozone/wayland
-+, libxkbcommon, pipewire, wayland # ozone/wayland
- 
- # Command line programs
- , coreutils
-@@ -67,7 +67,7 @@ let
-     flac harfbuzz icu libpng opusWithCustomModes snappy speechd
-     bzip2 libcap at-spi2-atk at-spi2-core
-     libkrb5 libdrm mesa coreutils
--    libxkbcommon wayland
-+    libxkbcommon pipewire wayland
-   ] ++ optional pulseSupport libpulseaudio
-     ++ optional libvaSupport libva
-     ++ optional vulkanSupport vulkan-loader
+upstream update.
+
+I've disable 3 tests that include a relative path to the comby binary in them.
+I would be happy to enable them again, I just didn't know how to do it. Those test include a reference to the built binary. I didn't know what to replace that path with
+https://github.com/comby-tools/comby/blob/ae770938a4f13e5965fa6a84bcc58d02bc105398/test/common/test_cli.ml#L6
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139408
+base-commit: c92f96b079bc9710234cfd7054c605a9d2c2bd2c
