@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xml2rfc: 3.9.1 -> 3.10.0
-Date: Sat, 25 Sep 2021 20:09:15 +0000
-Message-ID: <139468.c927176958@nixpkgs.nixlore.dev>
-In-Reply-To: <139468@nixpkgs.nixlore.dev>
-References: <139468@nixpkgs.nixlore.dev>
+Subject: Re: Remove `nixpkgs.config.pulseaudio`; build packages with Pulse support by default
+Date: Sat, 25 Sep 2021 20:10:27 +0000
+Message-ID: <139344.c927177065@nixpkgs.nixlore.dev>
+In-Reply-To: <139344@nixpkgs.nixlore.dev>
+References: <139344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139468#issuecomment-927176958
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139344#issuecomment-927177065
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139468` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.xml2rfc
-- xml2rfc (python39Packages.xml2rfc)
+I think the point of having this was because some people didn't want any semblance of pulseaudio on their system. Overriding every one of those packages is a lot more work and breaks behaviors from the past.
