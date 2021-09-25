@@ -1,19 +1,22 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotestsum: fix package name in ldflags
-Date: Sat, 25 Sep 2021 01:16:31 +0000
-Message-ID: <139366.c926988297@nixpkgs.nixlore.dev>
+Date: Sat, 25 Sep 2021 01:16:52 +0000
+Message-ID: <139366.r763547334@nixpkgs.nixlore.dev>
 In-Reply-To: <139366@nixpkgs.nixlore.dev>
 References: <139366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139366#issuecomment-926988297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139366#pullrequestreview-763547334
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139366` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+```ShellSession
+[nix-shell:~/.cache/nixpkgs-review/pr-139366]$ gotestsum --version
+gotestsum version 1.7.0
+```
 
-- gotestsum
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
