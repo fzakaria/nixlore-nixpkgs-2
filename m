@@ -1,24 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.fountains: 1.0.0 -> 1.1.0
-Date: Sat, 25 Sep 2021 07:28:31 +0000
-Message-ID: <139389.c927034788@nixpkgs.nixlore.dev>
-In-Reply-To: <139389@nixpkgs.nixlore.dev>
-References: <139389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.p1monitor: init at 1.0.0
+Date: Sat, 25 Sep 2021 07:29:39 +0000
+Message-ID: <139364.c927036620@nixpkgs.nixlore.dev>
+In-Reply-To: <139364@nixpkgs.nixlore.dev>
+References: <139364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139389#issuecomment-927034788
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139364#issuecomment-927036620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139389` at 29ba0603 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139364` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built successfully:
+  3 packages built:
 
-- python38Packages.fe25519
-- python38Packages.fountains
-- python38Packages.ge25519
-- python39Packages.fe25519
-- python39Packages.fountains
-- python39Packages.ge25519
+- home-assistant
+- python38Packages.p1monitor
+- python39Packages.p1monitor
