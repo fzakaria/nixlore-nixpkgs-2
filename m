@@ -1,17 +1,25 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 6.0.3 -> 6.1.2
-Date: Sat, 25 Sep 2021 19:59:57 +0000
-Message-ID: <139464.r763626544@nixpkgs.nixlore.dev>
-In-Reply-To: <139464@nixpkgs.nixlore.dev>
-References: <139464@nixpkgs.nixlore.dev>
+Subject: Texinfo failing to download on staging
+Date: Sat, 25 Sep 2021 20:00:18 +0000
+Message-ID: <139470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139464#pullrequestreview-763626544
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139470
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Since https://github.com/NixOS/nixpkgs/pull/138063:
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+https://hydra.nixos.org/build/153907889/nixlog/3
+
+```
+error: unable to download 'https://ftpmirror.gnu.org/texinfo/texinfo-6.8.tar.xz': Couldn't resolve host name (6)
+builder for '/nix/store/8x8fismhjkqwcl5qc2rq2zpm70sm9vv7-texinfo-6.8.tar.xz.drv' failed with exit code 1
+```
+
+cc @trofi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139470
