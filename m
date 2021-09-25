@@ -1,17 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: remove build references from cross compiles
-Date: Sat, 25 Sep 2021 21:03:17 +0000
-Message-ID: <138368.c927182531@nixpkgs.nixlore.dev>
-In-Reply-To: <138368@nixpkgs.nixlore.dev>
-References: <138368@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[21.05]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.6?= =?utf-8?q?3.01?=
+Date: Sat, 25 Sep 2021 21:48:49 +0000
+Message-ID: <138132.c927186980@nixpkgs.nixlore.dev>
+In-Reply-To: <138132@nixpkgs.nixlore.dev>
+References: <138132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138368#issuecomment-927182531
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138132#issuecomment-927186980
+X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we just always do this, and add the baseruby to disallowedRequisites to enforce it?
-
-baseruby isn't passed in the case of a native compile without `useRailsExpress`, so it still needs to at least be partially conditional. Do you mean we can just unconditionally sed out the `CONFIG["BASERUBY"]` lines because they presumably won't exist anyway? And likewise with the other coreutils entries?
+I've been running with `linuxPackages` since Friday evening, and not seen any issues, even running some games. I've not tested cuda or a variety of GPUs of course, but I don't think we've been trying to assert function for the whole range of GPUs/features supported by the driver in the past.
