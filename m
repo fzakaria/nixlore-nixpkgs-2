@@ -1,17 +1,16 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertag: fix build caused by outdated lexical-core
-Date: Sat, 25 Sep 2021 01:37:02 +0000
-Message-ID: <139368.r763549192@nixpkgs.nixlore.dev>
-In-Reply-To: <139368@nixpkgs.nixlore.dev>
-References: <139368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigtool: 0.1.0 -> 0.1.2
+Date: Sat, 25 Sep 2021 01:38:05 +0000
+Message-ID: <139272.c926990736@nixpkgs.nixlore.dev>
+In-Reply-To: <139272@nixpkgs.nixlore.dev>
+References: <139272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139368#pullrequestreview-763549192
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139272#issuecomment-926990736
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: suhr <suhr@users.noreply.github.com>
+I think we are good to merge here.
+The darwin evaluation took a lot longer than expected (and is still not finished, but 80/82 there)
