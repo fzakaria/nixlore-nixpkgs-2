@@ -1,64 +1,36 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pipewire: 0.3.37 -> 0.3.38
-Date: Sat, 25 Sep 2021 16:34:56 +0000
-Message-ID: <139451.patch.56ebbc49e79e@nixpkgs.nixlore.dev>
-In-Reply-To: <139451@nixpkgs.nixlore.dev>
-References: <139451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsce/asvetliakov.vscode-neovim: init at 0.0.82
+Date: Sat, 25 Sep 2021 16:35:23 +0000
+Message-ID: <139452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139451/commits/56ebbc49e79ebd15d29d961c571e976ec8bc0d04
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139452
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index b8e82723f765..96040bf9e6b6 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -24,6 +24,7 @@
- , vulkan-loader
- , webrtc-audio-processing
- , ncurses
-+, readline81 # meson can't find <7 as those versions don't have a .pc file
- , makeFontsConf
- , callPackage
- , nixosTests
-@@ -61,7 +62,7 @@ let
- 
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.37";
-+    version = "0.3.38";
- 
-     outputs = [
-       "out"
-@@ -80,7 +81,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-bN73G2XYEWJF60D55WCpsbMW54wce7rCgEUo/DUmm20=";
-+      sha256 = "sha256-QENz4MVyKuPJynA+NBdmKa6g1GrcRg9vzXLJ1/i3VJU=";
-     };
- 
-     patches = [
-@@ -118,6 +119,7 @@ let
-       libusb1
-       libsndfile
-       ncurses
-+      readline81
-       udev
-       vulkan-headers
-       vulkan-loader
-@@ -134,7 +136,6 @@ let
- 
-     mesonFlags = [
-       "-Ddocs=enabled"
--      "-Dexamples=${mesonEnable withMediaSession}" # only needed for `pipewire-media-session`
-       "-Dudevrulesdir=lib/udev/rules.d"
-       "-Dinstalled_tests=enabled"
-       "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+We have `vscodevim` but not `vscode-neovim`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139452
+base-commit: e9540c5f121d77c68de0f2156cb6f9869d95a6f8
