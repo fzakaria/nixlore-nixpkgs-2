@@ -1,24 +1,43 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-functions-core-tools unable to interface with azure
-Date: Sat, 25 Sep 2021 17:40:35 +0000
-Message-ID: <139102.c927157201@nixpkgs.nixlore.dev>
-In-Reply-To: <139102@nixpkgs.nixlore.dev>
-References: <139102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cpio: add two subsequent upstream patches
+Date: Sat, 25 Sep 2021 17:42:43 +0000
+Message-ID: <139458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139102#issuecomment-927157201
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139458
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the culprit: https://github.com/Azure/azure-functions-core-tools/blob/dev/src/Azure.Functions.Cli/Common/CommandChecker.cs#L16
+###### Motivation for this change
 
-`/bin/bash` of course does not exist. When I manually link `/bin/bash` to where bash is located, things start working, but of course that's not a solution for nixos. This would just be a simple `patchPhase` with a `substituteInPlace`, but then I noticed the package in nixos does not compile from sources :(
+Fixes https://github.com/NixOS/nixpkgs/issues/139399
 
-Then I thought of trying to patch some binary file to change "/bin/bash\0" to "/bin/sh\0\0\0" (keep length the same).
-However, I did not find any binary blobs in the zip that contain /bin/bash so it's probably encoded or compressed somehow into a binary blob.
+###### Rebuild plan
+I thought we could do a quick `staging-next` iteration just with this, possibly at once with some other high-priority fix if they're found.  (But nothing caught _my_ attention in current `master..staging`.)
 
-So I think the only fix here is to build the package from source.
+###### Things done
 
-As a workaround, it might be possible to wrap `func` in some mount-namespace trick where it will find `/bin/bash`, but that sounds awfully hacky.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I checked that `pkgsi686Linux.linux` build is fixed by this.
+- - -
+Originally I wanted to just take some version from git, but that turned out to be complicated.  Without tarball we'd also be missing gnulib, and its version even changed since the last release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139458
+base-commit: c6b76c16a45a561af542a408a8cf85382738bd31
