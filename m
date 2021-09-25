@@ -1,42 +1,83 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.puremagic: remove patching
-Date: Sat, 25 Sep 2021 09:47:41 +0000
-Message-ID: <139409.patch.06517475069b@nixpkgs.nixlore.dev>
-In-Reply-To: <139409@nixpkgs.nixlore.dev>
-References: <139409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ConvertASN1: 0.27 -> 0.33
+Date: Sat, 25 Sep 2021 09:48:22 +0000
+Message-ID: <139401.c927096666@nixpkgs.nixlore.dev>
+In-Reply-To: <139401@nixpkgs.nixlore.dev>
+References: <139401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139409/commits/06517475069b6d798aab7e8bf9214e0c81c7d06c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139401#issuecomment-927096666
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/puremagic/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 139401` at ccb5c228 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/puremagic/default.nix b/pkgs/development/python-modules/puremagic/default.nix
-index 9ed842586369..25c79a83c437 100644
---- a/pkgs/development/python-modules/puremagic/default.nix
-+++ b/pkgs/development/python-modules/puremagic/default.nix
-@@ -1,4 +1,6 @@
--{ lib, buildPythonPackage, fetchPypi
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
- }:
- 
- buildPythonPackage rec {
-@@ -10,11 +12,6 @@ buildPythonPackage rec {
-     sha256 = "09d762b9d83c65a83617ee57a3532eb10663f394c1caf81390516c5b1cc0fc6b";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"argparse"' ""
--  '';
--
-   # test data not included on pypi
-   doCheck = false;
- 
+  1 package failed to build:
+
+- openxpki <https://gist.github.com/6a4de56c1ad82336d3c5b42ce828b67c>
+
+  22 packages built successfully:
+
+- john
+- lbdb
+- perl532Packages.CatalystAuthenticationStoreLDAP
+- perl532Packages.ConvertASN1
+- perl532Packages.CryptPKCS10
+- perl532Packages.CryptPerl
+- perl532Packages.CryptX509
+- perl532Packages.NetLDAP (perl532Packages.perlldap)
+- perl532Packages.NetLDAPServer
+- perl532Packages.NetLDAPServerTest
+- perl534Packages.CatalystAuthenticationStoreLDAP
+- perl534Packages.ConvertASN1
+- perl534Packages.CryptPKCS10
+- perl534Packages.CryptPerl
+- perl534Packages.CryptX509
+- perl534Packages.NetLDAP (perl534Packages.perlldap)
+- perl534Packages.NetLDAPServer
+- perl534Packages.NetLDAPServerTest
+- rt
+- shelldap
+- smokeping
+- sympa
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 139401` at ccb5c228 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- openxpki <https://gist.github.com/986bc733dbc3f2623a086356294b0607>
+
+  22 packages built successfully:
+
+- john
+- lbdb
+- perl532Packages.CatalystAuthenticationStoreLDAP
+- perl532Packages.ConvertASN1
+- perl532Packages.CryptPKCS10
+- perl532Packages.CryptPerl
+- perl532Packages.CryptX509
+- perl532Packages.NetLDAP (perl532Packages.perlldap)
+- perl532Packages.NetLDAPServer
+- perl532Packages.NetLDAPServerTest
+- perl534Packages.CatalystAuthenticationStoreLDAP
+- perl534Packages.ConvertASN1
+- perl534Packages.CryptPKCS10
+- perl534Packages.CryptPerl
+- perl534Packages.CryptX509
+- perl534Packages.NetLDAP (perl534Packages.perlldap)
+- perl534Packages.NetLDAPServer
+- perl534Packages.NetLDAPServerTest
+- rt
+- shelldap
+- smokeping
+- sympa
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
