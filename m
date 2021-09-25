@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Sat, 25 Sep 2021 14:17:31 +0000
-Message-ID: <137438.c927127897@nixpkgs.nixlore.dev>
-In-Reply-To: <137438@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foreman: 0.78.0 -> 0.87.2
+Date: Sat, 25 Sep 2021 17:13:44 +0000
+Message-ID: <137086.c927153484@nixpkgs.nixlore.dev>
+In-Reply-To: <137086@nixpkgs.nixlore.dev>
+References: <137086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-927127897
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137086#issuecomment-927153484
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@jdelStrother can you try this PR? https://github.com/NixOS/nixpkgs/pull/139456 Looks like bundler has changed.
