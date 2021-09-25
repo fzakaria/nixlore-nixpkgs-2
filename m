@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutter: 2.0.2 -> 2.0.3
-Date: Sat, 25 Sep 2021 18:32:00 +0000
-Message-ID: <139460.c927164680@nixpkgs.nixlore.dev>
-In-Reply-To: <139460@nixpkgs.nixlore.dev>
-References: <139460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpio: add two subsequent upstream patches
+Date: Sat, 25 Sep 2021 18:32:53 +0000
+Message-ID: <139458.merged.1632594773@nixpkgs.nixlore.dev>
+In-Reply-To: <139458@nixpkgs.nixlore.dev>
+References: <139458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139460#issuecomment-927164680
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139458
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139460` at 1ae69f0d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- cutter
-- rizin
+Merged into staging-next as 6ad44fc9dfba166f288ac734c1840aaa95b21414.
