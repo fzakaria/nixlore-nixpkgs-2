@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0-r?= =?utf-8?q?c2_=E2=86=92_4.13.0?=
-Date: Sat, 25 Sep 2021 20:26:38 +0000
-Message-ID: <139349.merged.1632601598@nixpkgs.nixlore.dev>
-In-Reply-To: <139349@nixpkgs.nixlore.dev>
-References: <139349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.zodbpickle: 2.0.0 -> 2.1.0
+Date: Sat, 25 Sep 2021 20:26:59 +0000
+Message-ID: <139397.r763628049@nixpkgs.nixlore.dev>
+In-Reply-To: <139397@nixpkgs.nixlore.dev>
+References: <139397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139349
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139397#pullrequestreview-763628049
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 450c0ab5e7686b8a595024a91a9b5a29d2209765.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
