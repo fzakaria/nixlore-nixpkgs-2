@@ -1,31 +1,40 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <neko@hydev.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tdesktop: 3.1.0 -> 3.1.1
-Date: Sat, 25 Sep 2021 12:07:55 +0000
-Message-ID: <139428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tdesktop: 3.1.0 -> 3.1.1
+Date: Sat, 25 Sep 2021 12:07:56 +0000
+Message-ID: <139428.patch.847bfb3df34b@nixpkgs.nixlore.dev>
+In-Reply-To: <139428@nixpkgs.nixlore.dev>
+References: <139428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139428/commits/847bfb3df34b42daca5203c4828af57a46538d8f
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139428
-base-commit: f05a99e116df08af551c7c49e7d4aa4020d43acd
+ .../instant-messengers/telegram/tdesktop/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 1d015990b996..669e7de99fb8 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -60,7 +60,7 @@ let
+ in
+ mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "3.1.0";
++  version = "3.1.1";
+   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
+ 
+   # Telegram-Desktop with submodules
+@@ -69,7 +69,7 @@ mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0507qdkz8gn0gyyhxsy4mc4rs2r94s1ipqfxrc6ghgj43jkrklx3";
++    sha256 = "0h4g8lw9hf9pwmdljavflyn9g9jvjvany7y4vji0qcc1kd99vsnp";
+   };
+ 
+   postPatch = ''
