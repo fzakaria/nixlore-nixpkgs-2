@@ -1,26 +1,19 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix libnvidia-container when running x-server on intel
-Date: Fri, 24 Sep 2021 11:16:39 +0000
-Message-ID: <132655.rc715527079@nixpkgs.nixlore.dev>
-In-Reply-To: <132655.rc715422350@nixpkgs.nixlore.dev>
-References: <132655@nixpkgs.nixlore.dev> <132655.rc715422350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkShellMinimal: Create an ultra minimal nix-shell
+Date: Sat, 25 Sep 2021 05:16:20 +0000
+Message-ID: <132617.c927012944@nixpkgs.nixlore.dev>
+In-Reply-To: <132617@nixpkgs.nixlore.dev>
+References: <132617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132655#discussion_r715527079
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132617#issuecomment-927012944
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/libnvidia-container/default.nix b/pkgs/applications/virtualization/libnvidia-container/default.nix
-> @@ -7,6 +7,7 @@
->  , libseccomp
->  , rpcsvc-proto
->  , libtirpc
-> +, nvidia_x11
+This is nice to see, I just recently copied a version of this into my repo after reading the related blog post. A thought, related to some open questions:
 
-Hm. That's somewhat confusing. This option should generate these directories.
-https://github.com/NixOS/nixpkgs/blob/ed4771d6e23001d55bf6b422699ad798dcd61d77/nixos/modules/hardware/video/nvidia.nix#L336
-Maybe you have conflicting definitions in your configuration.nix?
-Could you maybe share a minimal example to reproduce the issue?
-As far as I understand this should already work and makes this workaround less attractive.
+Could this either be (1) more flexible, allowing the user to opt-in to things like completions, or (2) be the basis of a number of functions, similar to some of the pkgs/trivial functions that often minimally build upon each other?
+
+Along those lines, if this is added to nixpkgs, the API sort of immediately becomes somewhat frozen. Not sure if @zimbatm and @fzakaria chatted? Is there a ton of benefit to this being in nixpkgs vs outside? With flakes and an external repo, one would be free to alter the API, basically at any time.
