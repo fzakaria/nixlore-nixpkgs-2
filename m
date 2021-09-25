@@ -1,30 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: enable renault tests
-Date: Sat, 25 Sep 2021 08:15:14 +0000
-Message-ID: <139395.patch.b9317c9ed1c9@nixpkgs.nixlore.dev>
-In-Reply-To: <139395@nixpkgs.nixlore.dev>
-References: <139395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python39Packages.phik: fix build
+Date: Sat, 25 Sep 2021 08:21:41 +0000
+Message-ID: <139396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139395/commits/b9317c9ed1c9261e3fbde8d16fac60ec665b02e5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139396
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Before the change `phik `failed to fetch the wheel:
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 27c34e10e382..07a0e47b6034 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -575,6 +575,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "recorder"
-     "reddit"
-     "remote"
-+    "renault"
-     "rest"
-     "rest_command"
-     "rflink"
+    error: cannot download phik-0.12.0-py3-none-any.whl from any mirror
+
+Looking at https://pypi.org/project/phik/#modal-close there is a setuptools
+style package:
+
+     phik-0.12.0.tar.gz (44.2 kB)
+
+This change pulls it in and adds enough dependencies to build shared library.
+
+Closes: https://github.com/NixOS/nixpkgs/issues/138328
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139396
+base-commit: 828a3b5d93bdd545370d3741599dc36a8c20904a
