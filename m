@@ -1,54 +1,50 @@
-From: "Alex Martens" <alexmgit@protonmail.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saleae-logic-2: add desktop item
-Date: Sat, 25 Sep 2021 15:37:22 +0000
-Message-ID: <139447.patch.c4035d7234d3@nixpkgs.nixlore.dev>
-In-Reply-To: <139447@nixpkgs.nixlore.dev>
-References: <139447@nixpkgs.nixlore.dev>
+Subject: Re: networking.tempAddresses = "disabled" and networking.networkmanager
+Date: Sat, 25 Sep 2021 15:38:54 +0000
+Message-ID: <139306.c927138443@nixpkgs.nixlore.dev>
+In-Reply-To: <139306@nixpkgs.nixlore.dev>
+References: <139306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139447/commits/c4035d7234d3b020e230f1094ae1e5efd64d7aa0
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139306#issuecomment-927138443
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/saleae-logic-2/default.nix          | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+setting it to `"default"` seems to not change the ipv6 address, so I guess it does not...
 
-diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-index 80c722221164..6318dbb3ff63 100644
---- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
-+++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, appimageTools, gtk3 }:
-+{ lib, fetchurl, makeDesktopItem, appimageTools, gtk3 }:
- let
-   name = "saleae-logic-2";
-   version = "2.3.37";
-@@ -6,6 +6,15 @@ let
-     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
-     sha256 = "0jclzd4s1r6h2p1r0vhmzz3jnwpp7d41g70lcamrsxidxrmm8d45";
-   };
-+  desktopItem = makeDesktopItem {
-+    inherit name;
-+    exec = name;
-+    icon = "Logic";
-+    comment = "Software for Saleae logic analyzers";
-+    desktopName = "Saleae Logic";
-+    genericName = "Logic analyzer";
-+    categories = "Development";
-+  };
- in
- appimageTools.wrapType2 {
-   inherit name src;
-@@ -17,6 +26,9 @@ appimageTools.wrapType2 {
-       ''
-         mkdir -p $out/etc/udev/rules.d
-         cp ${appimageContents}/resources/linux/99-SaleaeLogic.rules $out/etc/udev/rules.d/
-+        mkdir -p $out/share/pixmaps
-+        ln -s ${desktopItem}/share/applications $out/share/
-+        cp ${appimageContents}/usr/share/icons/hicolor/256x256/apps/Logic.png $out/share/pixmaps/Logic.png
-       '';
- 
-   profile = ''
+I think the problem is that the udev rule is not applied for some reason. 
+/etc/udev/rules.d/98-ipv6-privacy-extensions.rules
+```
+# enable and prefer IPv6 privacy addresses by default
+ACTION=="add", SUBSYSTEM=="net", RUN+="/nix/store/wv35g5lff84rray15zlzarcqi9fxzz84-bash-4.4-p23/bin/sh -c 'echo 2 > /proc/sys/net/ipv6/conf/%k/use_tempaddr'"
+```
+which is what I would expect for this setting but
+cat /proc/sys/net/ipv6/conf/default/use_tempaddr
+`0`
+(same for the interface I use)
+Lastly the contents of are what I would expect
+```
+[main]
+dhcp=internal
+dns=default
+firewall-backend=iptables
+plugins=keyfile
+rc-manager=resolvconf
+
+[keyfile]
+
+
+[logging]
+audit=no
+level=WARN
+
+[connection]
+ethernet.cloned-mac-address=preserve
+wifi.cloned-mac-address=preserve
+
+[device]
+wifi.backend=wpa_supplicant
+wifi.scan-rand-mac-address=yes
+```
