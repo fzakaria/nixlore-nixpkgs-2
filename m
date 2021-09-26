@@ -1,42 +1,27 @@
-From: "ajs124" <git@ajs124.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2021a -> 2021b
-Date: Sun, 26 Sep 2021 22:21:12 +0000
-Message-ID: <139576.patch.ec96691d7819@nixpkgs.nixlore.dev>
-In-Reply-To: <139576@nixpkgs.nixlore.dev>
-References: <139576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbqn: init at unstable-2021-09-03
+Date: Sun, 26 Sep 2021 22:22:46 +0000
+Message-ID: <139572.rc716271017@nixpkgs.nixlore.dev>
+In-Reply-To: <139572.r763735286@nixpkgs.nixlore.dev>
+References: <139572@nixpkgs.nixlore.dev> <139572.r763735286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139576/commits/ec96691d781934fa65fa7cac02473721d3e812e0
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139572#discussion_r716271017
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/dbqn/default.nix b/pkgs/development/interpreters/dbqn/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    "$out/bin/dbqn" ./test/test | tee /dev/stderr | grep -v "Passed all" && exit 1
+> +
+> +    runHook postInstallCheck
+> +  '';
+> +
+> +  meta = {
+> +    description = "A BQN implementation based on dzaima/APL"
+> +      + lib.optionalString useNativeImage ", natively compiled as a GraalVM native image";
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index aa3d9e787b68..16dc88deddce 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2021a";
-+  version = "2021b";
- 
-   srcs =
-     [ (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--        sha256 = "022fn6gkmp7pamlgab04x0dm5hnyn2m2fcnyr3pvm36612xd5rrr";
-+        sha256 = "1dyyqcxwhk7bx9lzlxg10rn3i0c12i0d2ngzgcmzxpsrvgdydnak";
-       })
-       (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--        sha256 = "1l02b0jiwp3fl0xd6227i69d26rmx3yrnq0ssq9vvdmm4jhvyipb";
-+        sha256 = "0qdkr02dkyhiqflwgq7dvv87c2qi5dm5yny2kwaxva59h7iczblr";
-       })
-     ];
- 
+`natively ` is redundant.
