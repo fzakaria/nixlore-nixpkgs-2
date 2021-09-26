@@ -1,93 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nfroger" <nfroger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyatmo: 5.2.3 -> 6.0.0
-Date: Sun, 26 Sep 2021 10:31:32 +0000
-Message-ID: <139525.patch.2da3b4a4667d@nixpkgs.nixlore.dev>
-In-Reply-To: <139525@nixpkgs.nixlore.dev>
-References: <139525@nixpkgs.nixlore.dev>
+Subject: wg-quick doesn't work with systemd-resolved
+Date: Sun, 26 Sep 2021 10:41:43 +0000
+Message-ID: <139526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139525/commits/2da3b4a4667dacd5f7b44dcc7cccc4fb315c375c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139526
+X-GitHub-Login: nfroger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyatmo/default.nix         | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+### Describe the bug
+If using systemd-resolved and using DNS in a Wireguard config, wg-quick will fail to add the DNS server because it uses the ``resolvconf`` command to do so. Because systemd-resolved overrides the ``resolvconf`` command with its own implementation and wg-quick calls the openresolv version of ``resolvconf``, applying a Wireguard config fails.
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index e2c6d8e37fdb..5476cda31a18 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -1,35 +1,37 @@
- { lib
-+, aiohttp
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
--, aiohttp
--, oauthlib
--, requests
--, requests_oauthlib
- , freezegun
-+, oauthlib
- , pytest-asyncio
- , pytest-mock
- , pytestCheckHook
-+, pythonOlder
-+, requests
-+, requests_oauthlib
- , requests-mock
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "5.2.3";
--  disabled = pythonOlder "3.7";
-+  version = "6.0.0";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "jabesq";
-     repo = "pyatmo";
-     rev = "v${version}";
--    sha256 = "1w9rhh85z9m3c4rbz6zxlrxglsm5sk5d6796dsj1p1l3b3ad476z";
-+    sha256 = "sha256-PFVa2koLaoiaZ9uqSeFwLy/nVHCQBOlRXNsRmgXrWIo=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "oauthlib~=3.1" "oauthlib" \
--      --replace "requests~=2.24" "requests"
--  '';
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = [
-     aiohttp
-@@ -46,12 +48,18 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "oauthlib~=3.1" "oauthlib" \
-+      --replace "requests~=2.24" "requests"
-+  '';
-+
-   pythonImportsCheck = [ "pyatmo" ];
- 
-   meta = with lib; {
-     description = "Simple API to access Netatmo weather station data";
-+    homepage = "https://github.com/jabesq/pyatmo";
-     license = licenses.mit;
--    homepage = "https://github.com/jabesq/netatmo-api-python";
-     maintainers = with maintainers; [ delroth ];
-   };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable systemd-resolved with ``services.resolved.enable = true;``
+2. Run ``wg-quick up {path to config}`` with a Wireguard config file with a DNS entry
+
+### Expected behavior
+wg-quick is supposed to call systemd-resolved's ``resolvconf`` command instead of openresolv's when systemd-resolved is enabled.
+
+### Notify maintainers
+
+@elseym @ericsagnes @mic92 @zx2c4 @globin @ma27 @d-xo
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.66, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139526
