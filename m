@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Texinfo failing to download on staging
-Date: Sun, 26 Sep 2021 08:30:41 +0000
-Message-ID: <139470.c927259283@nixpkgs.nixlore.dev>
-In-Reply-To: <139470@nixpkgs.nixlore.dev>
-References: <139470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yeelight: 0.7.4 -> 0.7.5
+Date: Sun, 26 Sep 2021 08:33:40 +0000
+Message-ID: <139288.merged.1632645220@nixpkgs.nixlore.dev>
+In-Reply-To: <139288@nixpkgs.nixlore.dev>
+References: <139288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139470#issuecomment-927259283
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139288
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would using `nixUnstable` instead of `nix` on hydra builder be an option until `nix` is fixed? (AFAIU `nixUnstable` already has the fix). Or too risky to get bugs creep in?
+Merged into master as a34025f81e3f74a27000b36fcd90409520291d43.
