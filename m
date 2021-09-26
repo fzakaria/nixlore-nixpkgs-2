@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.iminuit: 2.8.2 -> 2.8.3
-Date: Sun, 26 Sep 2021 02:57:23 +0000
-Message-ID: <139186.closed.1632625043@nixpkgs.nixlore.dev>
-In-Reply-To: <139186@nixpkgs.nixlore.dev>
-References: <139186@nixpkgs.nixlore.dev>
+Subject: Re: go_1_17 cannot build with -race
+Date: Sun, 26 Sep 2021 02:57:45 +0000
+Message-ID: <139496.c927219499@nixpkgs.nixlore.dev>
+In-Reply-To: <139496@nixpkgs.nixlore.dev>
+References: <139496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139186
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139496#issuecomment-927219499
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @NixOS/golang , hopefully that's the right way to ping the Nix Go maintainers?...
