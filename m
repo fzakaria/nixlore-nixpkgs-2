@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sks: 1.1.6 -> unstable-2021-02-04; use ocaml 4.10
-Date: Fri, 24 Sep 2021 11:07:56 +0000
-Message-ID: <117032.merged.1632481676@nixpkgs.nixlore.dev>
-In-Reply-To: <117032@nixpkgs.nixlore.dev>
-References: <117032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unoconv: improve expression
+Date: Sun, 26 Sep 2021 18:15:48 +0000
+Message-ID: <117033.c927347889@nixpkgs.nixlore.dev>
+In-Reply-To: <117033@nixpkgs.nixlore.dev>
+References: <117033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117032
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117033#issuecomment-927347889
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbdfc16b984c5cc85909bbd0b70280fe53f086bb.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
