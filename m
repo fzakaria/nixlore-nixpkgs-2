@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add g810-led
-Date: Sun, 26 Sep 2021 18:16:18 +0000
-Message-ID: <117951.c927347978@nixpkgs.nixlore.dev>
-In-Reply-To: <117951@nixpkgs.nixlore.dev>
-References: <117951@nixpkgs.nixlore.dev>
+Subject: Re: Carla: compatibility issues with NSM (because of double wrapping?)
+Date: Sun, 26 Sep 2021 18:16:20 +0000
+Message-ID: <117781.c927347984@nixpkgs.nixlore.dev>
+In-Reply-To: <117781@nixpkgs.nixlore.dev>
+References: <117781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117951#issuecomment-927347978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117781#issuecomment-927347984
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
