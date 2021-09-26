@@ -1,65 +1,80 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skawarePackages: Fall 2021 release
-Date: Sun, 26 Sep 2021 16:25:15 +0000
-Message-ID: <139544.c927332319@nixpkgs.nixlore.dev>
-In-Reply-To: <139544@nixpkgs.nixlore.dev>
-References: <139544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libressl: 3.2.5 -> 3.4.0, enable tests, add patch for CVE-2021-41581
+Date: Sun, 26 Sep 2021 16:31:38 +0000
+Message-ID: <139545.c927333236@nixpkgs.nixlore.dev>
+In-Reply-To: <139545@nixpkgs.nixlore.dev>
+References: <139545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139544#issuecomment-927332319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139545#issuecomment-927333236
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139544` at 50897969 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 139545` at 3c0cacbd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  8 packages marked as broken and skipped:
 
-- fdtools <https://gist.github.com/1f236585155a47b00090aec4c2cb9850>
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
 
-  13 packages built successfully:
+  1 package skipped due to time constraints:
 
-- execline (skawarePackages.execline)
-- mdevd (skawarePackages.mdevd)
-- nsss (skawarePackages.nsss)
-- s6 (skawarePackages.s6)
-- s6-dns (skawarePackages.s6-dns)
-- s6-linux-init (skawarePackages.s6-linux-init)
-- s6-linux-utils (skawarePackages.s6-linux-utils)
-- s6-networking (skawarePackages.s6-networking)
-- s6-portable-utils (skawarePackages.s6-portable-utils)
-- s6-rc (skawarePackages.s6-rc)
-- sdnotify-wrapper (skawarePackages.sdnotify-wrapper)
-- skalibs (skawarePackages.skalibs)
-- utmps (skawarePackages.utmps)
+- libressl (libressl_3_4)
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  15 packages built successfully:
 
---------
+- acme-client
+- catgirl
+- disnix
+- disnixos
+- dydisnix
+- dysnomia
+- mydumper
+- netcat
+- notemap
+- nyxt
+- openntpd (openntpd_nixos)
+- opensmtpd
+- pounce
+- telescope
+- twa
 
-Result of `nixpkgs-review pr 139544` at 50897969 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  3 suggestions:
 
-  1 package failed to build:
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
 
-- fdtools <https://gist.github.com/9ece65ccc6392279d1dfd267dc229a63>
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '"/etc/ssl/cert.pem"' doesn't match anything in file './tls/tls_config.c'
+Near pkgs/development/libraries/libressl/default.nix:57:0:
+```
+   |
+57 |       description = "Free TLS/SSL implementation";
+   | ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-  13 packages built successfully:
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-- execline (skawarePackages.execline)
-- mdevd (skawarePackages.mdevd)
-- nsss (skawarePackages.nsss)
-- s6 (skawarePackages.s6)
-- s6-dns (skawarePackages.s6-dns)
-- s6-linux-init (skawarePackages.s6-linux-init)
-- s6-linux-utils (skawarePackages.s6-linux-utils)
-- s6-networking (skawarePackages.s6-networking)
-- s6-portable-utils (skawarePackages.s6-portable-utils)
-- s6-rc (skawarePackages.s6-rc)
-- sdnotify-wrapper (skawarePackages.sdnotify-wrapper)
-- skalibs (skawarePackages.skalibs)
-- utmps (skawarePackages.utmps)
+Near pkgs/development/libraries/libressl/default.nix:59:7:
+```
+   |
+59 |       license = with licenses; [ publicDomain bsdOriginal bsd0 bsd3 gpl3 isc openssl ];
+   |       ^
+```
+- warning: unused-argument
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/libressl/default.nix:1:41:
+```
+  |
+1 | { stdenv, fetchurl, lib, cmake, cacert, fetchpatch
+  |                                         ^
+```
