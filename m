@@ -1,41 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libressl: 3.2.5 -> 3.4.0, enable tests, add patch for CVE-2021-41581
-Date: Sun, 26 Sep 2021 16:08:52 +0000
-Message-ID: <139545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wasm-pack: mandate libressl_3_2
+Date: Sun, 26 Sep 2021 16:08:53 +0000
+Message-ID: <139545.patch.2a0418651616@nixpkgs.nixlore.dev>
+In-Reply-To: <139545@nixpkgs.nixlore.dev>
+References: <139545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139545/commits/2a0418651616093e029782030d1a75d57a51294c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-We're falling behind a bit on `libressl` releases, and https://nvd.nist.gov/vuln/detail/CVE-2021-41581 on the horizon is a nudge to keep up (fix isn't released yet, may submit patch separately).
-
-See also #121644 which got forgotten.
-
-Keeping `wasm-pack` on the `libressl_3_2` it still needs here.
-
-Haven't quite finished all macos rebuilds yet...
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+newer versions not yet supported
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139545
-base-commit: 584cfacc9651b5ab2a5af0ea1bbc93e0daf5c250
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ffec1ea5c52f..ea8482019864 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32365,6 +32365,7 @@ with pkgs;
+ 
+   wasm-pack = callPackage ../development/tools/wasm-pack {
+     inherit (darwin.apple_sdk.frameworks) Security;
++    libressl = libressl_3_2;
+   };
+ 
+   wavegain = callPackage ../applications/audio/wavegain { };
