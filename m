@@ -1,34 +1,65 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vnote: 2.10 -> 3.7.0
-Date: Sun, 26 Sep 2021 13:56:12 +0000
-Message-ID: <139536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vnote: 2.10 -> 3.7.0
+Date: Sun, 26 Sep 2021 13:56:13 +0000
+Message-ID: <139536.patch.6ae909d1839c@nixpkgs.nixlore.dev>
+In-Reply-To: <139536@nixpkgs.nixlore.dev>
+References: <139536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139536/commits/6ae909d1839c2d40dcb05f596add39eccde1b690
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139536
-base-commit: c9b005ff13c6ebc3b726548963014899e1012352
+ pkgs/applications/office/vnote/default.nix | 26 +++++++++++++---------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
+index b266ce86e2ac..3519f015ffa1 100644
+--- a/pkgs/applications/office/vnote/default.nix
++++ b/pkgs/applications/office/vnote/default.nix
+@@ -1,27 +1,31 @@
+-{ lib, mkDerivation, fetchFromGitHub, qmake, qtbase, qtwebengine }:
++{ lib
++, mkDerivation
++, fetchFromGitHub
++, qmake
++, qtbase
++, qtwebengine
++}:
+ 
+-let
+-  description = "A note-taking application that knows programmers and Markdown better";
+-in mkDerivation rec {
+-  version = "2.10";
++mkDerivation rec {
+   pname = "vnote";
++  version = "3.7.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "tamlok";
+-    repo = "vnote";
++    owner = "vnotex";
++    repo = pname;
+     fetchSubmodules = true;
+     rev = "v${version}";
+-    sha256 = "EeeVGnKI0irLO1zJQxlVlIUhqG987JIgxNvKpUgLxUQ=";
++    sha256 = "sha256-D9/4BakXTComvGTV8F131G5PzA8LhWfNSZRBOMo5t5c=";
+   };
+ 
+   nativeBuildInputs = [ qmake ];
+   buildInputs = [ qtbase qtwebengine ];
+ 
+   meta = with lib; {
+-    inherit description;
+-    homepage = "https://tamlok.github.io/vnote";
++    homepage = "https://vnotex.github.io/vnote";
++    description = "A pleasant note-taking platform";
+     license = licenses.mit;
++    maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.kuznero ];
+   };
+ }
