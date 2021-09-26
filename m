@@ -1,36 +1,37 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: 1.32.10 -> 1.32.12
-Date: Sun, 26 Sep 2021 11:25:38 +0000
-Message-ID: <139529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: 1.32.10 -> 1.32.12
+Date: Sun, 26 Sep 2021 11:25:39 +0000
+Message-ID: <139529.patch.feeb7f062696@nixpkgs.nixlore.dev>
+In-Reply-To: <139529@nixpkgs.nixlore.dev>
+References: <139529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139529/commits/feeb7f062696511249b90bab05ee10162449d791
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.32.12/NEWS
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139529
-base-commit: 445a2455ad7af902e226f50bc550056094365015
+ pkgs/tools/networking/networkmanager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 8a1a6dd8fa1b..3913cb0520b7 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -54,11 +54,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "networkmanager";
+-  version = "1.32.10";
++  version = "1.32.12";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    sha256 = "sha256-PlzMZoBWWePxGnGOOlmflya3mgHW/xSBS+ati8Xai7g=";
++    sha256 = "sha256-qKs2oKUC/nPNjjustlhfl/u5Tr73nids268Rwz/49Us=";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
