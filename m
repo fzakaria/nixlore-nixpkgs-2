@@ -1,36 +1,35 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hledger-check-fancyassertions: init at 1.23
-Date: Sun, 26 Sep 2021 13:12:51 +0000
-Message-ID: <139534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.hledger-lib_1_23: build with doctest 0.18.1
+Date: Sun, 26 Sep 2021 13:12:52 +0000
+Message-ID: <139534.patch.f6703cdddc55@nixpkgs.nixlore.dev>
+In-Reply-To: <139534@nixpkgs.nixlore.dev>
+References: <139534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139534/commits/f6703cdddc551769a1b8c41e8a300400facdb3a2
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [hledger-check-fancyassertions](https://github.com/simonmichael/hledger/blob/master/bin/hledger-check-fancyassertions.hs)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Test suite has a lower bound on doctest >= 0.18.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139534
-base-commit: 9a6d6c36e7888cb98f50ad84658a352884922ea9
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1d6850ee1d54..f79d32d929c3 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -856,6 +856,11 @@ self: super: {
+       stripLen = 1;
+     });
+ 
++  # hledger-lib 1.23 depends on doctest >= 0.18
++  hledger-lib_1_23 = super.hledger-lib_1_23.override {
++    doctest = self.doctest_0_18_1;
++  };
++
+   # Copy hledger man pages from data directory into the proper place. This code
+   # should be moved into the cabal2nix generator.
+   hledger = overrideCabal super.hledger (drv: {
