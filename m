@@ -1,17 +1,15 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
-Date: Sun, 26 Sep 2021 22:13:26 +0000
-Message-ID: <139542.c927380993@nixpkgs.nixlore.dev>
-In-Reply-To: <139542@nixpkgs.nixlore.dev>
-References: <139542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: 1.32.10 -> 1.32.12
+Date: Sun, 26 Sep 2021 22:14:05 +0000
+Message-ID: <139529.merged.1632694445@nixpkgs.nixlore.dev>
+In-Reply-To: <139529@nixpkgs.nixlore.dev>
+References: <139529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542#issuecomment-927380993
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139529
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking good. Could still do with a `pythonImportsCheck = [ "pydeck" ];` in case at some point in the future we need to disable the tests for some reason.
-
-done.
+Merged into staging as 41ab3f9215e172cb426f9acf7eb4243623d305ec.
