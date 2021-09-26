@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] coreutils: 8.32 -> 9.0
-Date: Sun, 26 Sep 2021 19:47:28 +0000
-Message-ID: <139541.c927360057@nixpkgs.nixlore.dev>
-In-Reply-To: <139541@nixpkgs.nixlore.dev>
-References: <139541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
+Date: Sun, 26 Sep 2021 19:53:28 +0000
+Message-ID: <139542.rc716252642@nixpkgs.nixlore.dev>
+In-Reply-To: <139542.rc716234219@nixpkgs.nixlore.dev>
+References: <139542@nixpkgs.nixlore.dev> <139542.rc716234219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139541#issuecomment-927360057
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542#discussion_r716252642
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-burns Fixed. Currently building stdenv on x86_64-darwin
+> diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonApplication, fetchPypi, pkgs }:
+
+fixed.
