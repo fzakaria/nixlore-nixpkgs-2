@@ -1,10 +1,12 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packer: 1.7.4 -> 1.7.5
-Date: Sun, 26 Sep 2021 11:02:54 +0000
-Message-ID: <139528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packer: 1.7.4 -> 1.7.5
+Date: Sun, 26 Sep 2021 11:02:55 +0000
+Message-ID: <139528.patch.fe6701ec3ab3@nixpkgs.nixlore.dev>
+In-Reply-To: <139528@nixpkgs.nixlore.dev>
+References: <139528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139528/commits/fe6701ec3ab3ede6f53d6f014fe1db80b83d0fa7
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 - https://github.com/hashicorp/packer/releases/tag/v1.7.5
 - https://github.com/hashicorp/packer/blob/v1.7.5/CHANGELOG.md
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139528
-base-commit: ce4cf2b68b6c1e7c95514cfca6b1184191325105
+ pkgs/development/tools/packer/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 7b86f8da10ed..b7e88fb18847 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -1,17 +1,25 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, fetchpatch }:
+ 
+ buildGoModule rec {
+   pname = "packer";
+-  version = "1.7.4";
++  version = "1.7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "sha256-VNOq9uhtzf1hdEn+bkAOYy4gZxP5ek0WaaS/71uJzrA=";
++    sha256 = "15kw4zy0p7hr6jm0202s0fk5ja3ff0pdir37qdifngm1x7id1vxc";
+   };
+ 
+-  vendorSha256 = "sha256-WYA/wZJg93+X4IAX9hOMRHVRQRyA4N4aDaScDgkGUIE=";
++  vendorSha256 = "1785yv48sn504zcig9szjw9s4dxb55dg9idh10i2gzfgbda2c3nf";
++
++  patches = [
++    # https://github.com/hashicorp/packer/pull/11282
++    (fetchpatch {
++      url = "https://github.com/hashicorp/packer/commit/dbf13803217e18c6cb567ffefc9476c4e0149e02.patch";
++      sha256 = "1n038x6qnr75c5ci2jp8jcwp6yvlchcf2nydksb2s75ffvidjrsa";
++    })
++  ];
+ 
+   subPackages = [ "." ];
+ 
+@@ -28,6 +36,7 @@ buildGoModule rec {
+     homepage    = "https://www.packer.io";
+     license     = licenses.mpl20;
+     maintainers = with maintainers; [ cstrahan zimbatm ma27 ];
++    changelog   = "https://github.com/hashicorp/packer/blob/v${version}/CHANGELOG.md";
+     platforms   = platforms.unix;
+   };
+ }
