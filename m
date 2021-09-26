@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: present how to create a vim-plugin overlay
-Date: Sun, 26 Sep 2021 22:50:13 +0000
-Message-ID: <126633.rc716274292@nixpkgs.nixlore.dev>
-In-Reply-To: <126633.rc701770159@nixpkgs.nixlore.dev>
-References: <126633@nixpkgs.nixlore.dev> <126633.rc701770159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/release.nix: include ocamlPackages in nixpkgs:trunk again
+Date: Sun, 26 Sep 2021 23:34:44 +0000
+Message-ID: <126934.c927393811@nixpkgs.nixlore.dev>
+In-Reply-To: <126934@nixpkgs.nixlore.dev>
+References: <126934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126633#discussion_r716274292
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126934#issuecomment-927393811
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -181,6 +181,22 @@ of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
-> [...]
-> +with the content of vim-plugin-names be like:
-> +```
-> +pwntester/octo.nvim
-> +```
-> +You can reference the generated vim plugins by:
-> +```nix
-> +myVimPlugins = pkgs.vimPlugins.extend (
-> +  (pkgs.callPackage generated.nix {})
+Off topic for this pull request specifically but since rPackages was mentioned, I'd be keen on building rPackages as part of trunk if there's capacity. The rPackages are built by hydra currently as part of the r-updates jobset, but that job is currently pointed at @peti's  r-updates branch. I've requested pointing this at my branch instead (#138210), but if it was part of trunk that'd be significantly better.
 
-fixed
+Note though that there are currently ~22k R packages.
