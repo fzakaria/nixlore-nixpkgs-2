@@ -1,21 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quilt: wrap all required inputs
-Date: Sun, 26 Sep 2021 09:55:12 +0000
-Message-ID: <138866.c927273807@nixpkgs.nixlore.dev>
-In-Reply-To: <138866@nixpkgs.nixlore.dev>
-References: <138866@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: nomad-1.0.10: 1 advisory [8.8]
+Date: Sun, 26 Sep 2021 11:04:28 +0000
+Message-ID: <138688.closed.1632654268@nixpkgs.nixlore.dev>
+In-Reply-To: <138688@nixpkgs.nixlore.dev>
+References: <138688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138866#issuecomment-927273807
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138688
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-/status needs_merger
-
-> why you were selected by it
-
-the bot selects random reviewers from its list, and I'm in the list
+Closed.
