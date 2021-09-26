@@ -1,27 +1,21 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-application: init at 3.0.3
-Date: Sun, 26 Sep 2021 20:15:45 +0000
-Message-ID: <138587.rc716255376@nixpkgs.nixlore.dev>
-In-Reply-To: <138587.rc712569652@nixpkgs.nixlore.dev>
-References: <138587@nixpkgs.nixlore.dev> <138587.rc712569652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2021.7.14-treviso -> 2021.9.14-treviso
+Date: Sun, 26 Sep 2021 21:55:33 +0000
+Message-ID: <138594.c927378552@nixpkgs.nixlore.dev>
+In-Reply-To: <138594@nixpkgs.nixlore.dev>
+References: <138594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138587#discussion_r716255376
-X-GitHub-Login: charlieshanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138594#issuecomment-927378552
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    sha256 = "sha256-oscUI/Ag/UXmAi/LN1pPTdyqQe9aAfeQzhKFxaTmW3A=";
-> +  };
-> +
-> +  patches = [
-> +    # Apply bugfix commit that is not yet part of a release
-> +    (fetchpatch {
-> +      name = "fix-time-import.patch";
-> +      url = "https://github.com/AGProjects/${pname}/commit/695f7d769e69c84e065872ffb403157d0af282fd.patch";
+**Reminder: Please review!**
 
-Both are good points. I opened https://github.com/NixOS/nixpkgs/pull/139567 to change.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
