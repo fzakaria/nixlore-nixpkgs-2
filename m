@@ -1,15 +1,17 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "Creator54" <Creator54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: allow system resolvconf implementation if available
-Date: Sun, 26 Sep 2021 22:13:03 +0000
-Message-ID: <139530.c927380946@nixpkgs.nixlore.dev>
-In-Reply-To: <139530@nixpkgs.nixlore.dev>
-References: <139530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
+Date: Sun, 26 Sep 2021 22:13:26 +0000
+Message-ID: <139542.c927380993@nixpkgs.nixlore.dev>
+In-Reply-To: <139542@nixpkgs.nixlore.dev>
+References: <139542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139530#issuecomment-927380946
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542#issuecomment-927380993
+X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Nix, if systemd-resolvd is in use, that resolvconf should be in PATH, and if it isn't used and openresolv is used instead, then that should be in PATH. Making that happen correctly doesn't have anything to do with this package here.
+> Looking good. Could still do with a `pythonImportsCheck = [ "pydeck" ];` in case at some point in the future we need to disable the tests for some reason.
+
+done.
