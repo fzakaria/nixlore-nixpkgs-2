@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pytelegrambotapi: 4.0.0 -> 4.1.0
-Date: Sun, 26 Sep 2021 13:06:02 +0000
-Message-ID: <139533.patch.8bf6ca43cbae@nixpkgs.nixlore.dev>
-In-Reply-To: <139533@nixpkgs.nixlore.dev>
-References: <139533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsdd: 0.6.2 -> 0.6.4
+Date: Sun, 26 Sep 2021 13:12:11 +0000
+Message-ID: <139516.rc716202580@nixpkgs.nixlore.dev>
+In-Reply-To: <139516.rc716199894@nixpkgs.nixlore.dev>
+References: <139516@nixpkgs.nixlore.dev> <139516.rc716199894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139533/commits/8bf6ca43cbaef0de2bfa031f9c8f6dc2bff8001f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139516#discussion_r716202580
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
+> @@ -1,28 +1,26 @@
+> [...]
+> -      sha256 = "1n9bqvh20nhnvnc5pxvzf9kk8nky6rmbmfryg65lfmr1hmg676zg";
+> -    })
+> -  ];
+> +  patchPhase = ''
+> +    # Increase timeout to socket urlopen
+> +    # See https://github.com/christgau/wsdd/issues/80#issuecomment-76848906
+> +    substituteInPlace src/wsdd.py \
+> +      --replace '2.0' '5.0'
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index f53038b2e1f6..e0ff93697395 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyTelegramBotAPI";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6accc4af505ee5b312689eaee1a9bc93cb6ea31a2d905a877c6b47f0888c3dcc";
-+    sha256 = "c84218af7e08e859e07cfe5645d9586ceaad51c24f0f4529a9ed0adafd5aa0bf";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+Replaced to patch.
