@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Sun, 26 Sep 2021 11:43:36 +0000
-Message-ID: <102547.c927291144@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extra-container: init at 0.8
+Date: Sun, 26 Sep 2021 18:15:27 +0000
+Message-ID: <102354.c927347817@nixpkgs.nixlore.dev>
+In-Reply-To: <102354@nixpkgs.nixlore.dev>
+References: <102354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-927291144
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354#issuecomment-927347817
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mightyiam ah yes, especially if you are doing things "manually" on NixOS (rather than through the module system) you really need to watch what you do.
-
-In unrelated news, 0.3.37 is out with DSD passthrough, libcamera support built (but not enabled by default at runtime) and a pile of bugfixes: #139451
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
