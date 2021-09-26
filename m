@@ -1,29 +1,50 @@
-From: "happysalada" <raphael@megzari.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: add shopt inherit_errexit
-Date: Sun, 26 Sep 2021 07:18:37 +0000
-Message-ID: <139508.patch.036272e659e8@nixpkgs.nixlore.dev>
-In-Reply-To: <139508@nixpkgs.nixlore.dev>
-References: <139508@nixpkgs.nixlore.dev>
+Subject: Re: Zola doesn't build on my M1 Darwin
+Date: Sun, 26 Sep 2021 07:24:04 +0000
+Message-ID: <139208.c927249369@nixpkgs.nixlore.dev>
+In-Reply-To: <139208@nixpkgs.nixlore.dev>
+References: <139208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139508/commits/036272e659e8e96f0c9040cb57063a7d064d78cd
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139208#issuecomment-927249369
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/setup.sh | 1 +
- 1 file changed, 1 insertion(+)
+@0x4A6F works, thanks!
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index f90d9020f89f..85254b940857 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,5 +1,6 @@
- set -eu
- set -o pipefail
-+shopt -s inherit_errexit
- 
- if [[ -n "${BASH_VERSINFO-}" && "${BASH_VERSINFO-}" -lt 4 ]]; then
-     echo "Detected Bash version that isn't supported by Nixpkgs (${BASH_VERSION})"
+If someone needs this fix right now
+
+```nix
+{
+  description = "zola";
+
+  inputs.flake-utils.url = "github:numtide/flake-utils";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/staging-next";
+
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let pkgs = import nixpkgs {
+        inherit system;
+        overlays = [
+          (self: super: {
+            zola = super.zola.overrideAttrs
+              (old: {
+                buildInputs = old.buildInputs ++ [ pkgs.libsass ];
+              });
+          })
+        ];
+      };
+      in
+      rec {
+        devShell = pkgs.mkShell
+          {
+            buildInputs = with pkgs; [
+              zola
+            ];
+          };
+      }
+    );
+}
+```
