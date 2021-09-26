@@ -1,15 +1,22 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "afwlehmann" <afwlehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[21.05]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.6?= =?utf-8?q?3.01?=
-Date: Sun, 26 Sep 2021 06:53:13 +0000
-Message-ID: <138132.c927245660@nixpkgs.nixlore.dev>
-In-Reply-To: <138132@nixpkgs.nixlore.dev>
-References: <138132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
+Date: Sun, 26 Sep 2021 07:16:29 +0000
+Message-ID: <138109.rc716156326@nixpkgs.nixlore.dev>
+In-Reply-To: <138109.rc716125398@nixpkgs.nixlore.dev>
+References: <138109@nixpkgs.nixlore.dev> <138109.rc716125398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138132#issuecomment-927245660
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109#discussion_r716156326
+X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I think that is good enough 👍
+> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+> @@ -102,6 +102,7 @@ stdenv.mkDerivation rec {
+>  
+>    runtimeDependencies = [
+>      glib
+> +    glib-networking
+
+Will do.
