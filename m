@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 3.7.1 -> 1.0.0
-Date: Sun, 26 Sep 2021 02:04:28 +0000
-Message-ID: <139492.closed.1632621868@nixpkgs.nixlore.dev>
-In-Reply-To: <139492@nixpkgs.nixlore.dev>
-References: <139492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qnotero: 2.1.1 -> 2.3.0
+Date: Sun, 26 Sep 2021 02:05:23 +0000
+Message-ID: <139277.c927214278@nixpkgs.nixlore.dev>
+In-Reply-To: <139277@nixpkgs.nixlore.dev>
+References: <139277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139492
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139277#issuecomment-927214278
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 139277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qnotero
