@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 5.2.0 -> 5.2.1
-Date: Sun, 26 Sep 2021 09:18:56 +0000
-Message-ID: <135236.merged.1632647936@nixpkgs.nixlore.dev>
-In-Reply-To: <135236@nixpkgs.nixlore.dev>
-References: <135236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 10.0.0 -> 10.1.0
+Date: Sun, 26 Sep 2021 23:19:12 +0000
+Message-ID: <135172.c927391017@nixpkgs.nixlore.dev>
+In-Reply-To: <135172@nixpkgs.nixlore.dev>
+References: <135172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135236
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135172#issuecomment-927391017
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1450655d4e3fe08035c5df09acfbb356fe7db94.
+thanks; please consider adding yourself as a maintainer.
