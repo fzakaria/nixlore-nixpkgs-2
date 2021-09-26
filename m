@@ -1,41 +1,33 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2021-09-26
-Date: Sun, 26 Sep 2021 17:50:20 +0000
-Message-ID: <139554@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux/kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Sun, 26 Sep 2021 17:50:21 +0000
+Message-ID: <139554.patch.2070808c4bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <139554@nixpkgs.nixlore.dev>
+References: <139554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139554/commits/2070808c4bfcd8c73e57530d78441bb4cc1c3a8a
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another iteration is here (docs): https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents (soon)
-
-By eyeball, we have bumps for:
-- imagemagick
-- eigen
-- mandoc
-- python3.sqlalchemy
-- gd (to 2.3.2)
-- texinfo
-- linuxHeaders
-- pcre2
-- gdb
-- xmrig
-- libva
-- valgrind
-
-as well as:
-- imagemagick JPEG XL build option
-- mandoc fixes
-- llvm_5 fixes
-- xcbuild build fix
-- {cc,binutils}-wrapper fixes
-- autoPatchelfHook fixups
-- mesa OpenCL support
-- qt5 deps
-
+In such cases the glob pattern might not match anything and chmod will complain about the missing argument.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139554
-base-commit: 0fced4d91964396400d37f2022326d019e9bbf32
+ pkgs/os-specific/linux/kernel/manual-config.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3bdb8c4f2973..c5ab3e413791 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -249,8 +249,7 @@ let
+         find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
+ 
+         # Keep root and arch-specific Makefiles
+-        chmod u-w Makefile
+-        chmod u-w arch/$arch/Makefile*
++        chmod u-w Makefile arch/"$arch"/Makefile*
+ 
+         # Keep whole scripts dir
+         chmod u-w -R scripts
