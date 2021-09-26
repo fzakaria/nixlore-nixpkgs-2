@@ -1,34 +1,38 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "creator54" <hi.creator54@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: 3.3.2 -> 3.3.3
-Date: Sun, 26 Sep 2021 18:45:48 +0000
-Message-ID: <139558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: 3.3.2 -> 3.3.3
+Date: Sun, 26 Sep 2021 18:45:49 +0000
+Message-ID: <139558.patch.b32b998d21d0@nixpkgs.nixlore.dev>
+In-Reply-To: <139558@nixpkgs.nixlore.dev>
+References: <139558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139558/commits/b32b998d21d062730bba435795120af6f634e98c
 X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139558
-base-commit: 3d85bb08106a3d32350df2786fda62aa7fd49cd8
+ pkgs/development/tools/godot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index 5e457227c8da..c781cb815f76 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -13,13 +13,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "godot";
+-  version = "3.3.2";
++  version = "3.3.3";
+ 
+   src = fetchFromGitHub {
+     owner  = "godotengine";
+     repo   = "godot";
+     rev    = "${version}-stable";
+-    sha256 = "0rfm6sbbwzvsn76a8aqagd7cqdzmk8qxphgl89k7y982l9a5sz50";
++    sha256 = "0bkng0iwsfawxk8bxlq01ib4n6kaxjkbwcif1bhpvw5ra19430rg";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
