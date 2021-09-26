@@ -1,34 +1,36 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] openssh: 8.7p1 -> 8.8p1
-Date: Sun, 26 Sep 2021 16:49:12 +0000
-Message-ID: <139550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssh: 8.7p1 -> 8.8p1
+Date: Sun, 26 Sep 2021 16:49:13 +0000
+Message-ID: <139550.patch.fae34f538fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <139550@nixpkgs.nixlore.dev>
+References: <139550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139550/commits/fae34f538fbc2b278362a6da3012258deccc5792
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → openssh
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139550
-base-commit: 598bfc7b6b902f3686c01f1661186f479f5c85e2
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index b57633b750f8..8e6eceefa2c1 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -6,11 +6,11 @@ in
+ 
+   openssh = common rec {
+     pname = "openssh";
+-    version = "8.7p1";
++    version = "8.8p1";
+ 
+     src = fetchurl {
+       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
+-      sha256 = "090yxpi03pxxzb4ppx8g8hdpw7c4nf8p0avr6c7ybsaana5lp8vw";
++      sha256 = "1s8z6f7mi1pwsl79cqai8cr350m5lf2ifcxff57wx6mvm478k425";
+     };
+ 
+     extraPatches = [ ./ssh-keysign-8.5.patch ];
