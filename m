@@ -1,17 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: allow system resolvconf implementation if available
-Date: Sun, 26 Sep 2021 16:46:30 +0000
-Message-ID: <139530.c927335154@nixpkgs.nixlore.dev>
-In-Reply-To: <139530@nixpkgs.nixlore.dev>
-References: <139530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] openssh: 8.7p1 -> 8.8p1
+Date: Sun, 26 Sep 2021 16:49:12 +0000
+Message-ID: <139550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139530#issuecomment-927335154
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139550
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This moves openresolv to the end of PATH, but it doesn't actually handle prioritization based on whether the user has configured their system to use systemd-resolvd.
+###### Motivation for this change
 
-Right. There is no way to do this on a package level - we don't know at this stage how the package is being end up used. However the assumption is that if the user use any of the two on NixOS or on any other Linux distribution the prioritization is already done and if not than we assume openresolv is fine. There is a nixos module configures the system to use openresolv, same for systemd-resolved: https://github.com/NixOS/nixpkgs/blob/9eb60cdf4e2755c06298ad0404afaf3aa4de07b2/nixos/modules/config/resolvconf.nix#L127
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → openssh
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139550
+base-commit: 598bfc7b6b902f3686c01f1661186f479f5c85e2
