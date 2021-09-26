@@ -1,19 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.pytest-xdist is non-deterministic
-Date: Sun, 26 Sep 2021 23:11:44 +0000
-Message-ID: <139292.c927389070@nixpkgs.nixlore.dev>
-In-Reply-To: <139292@nixpkgs.nixlore.dev>
-References: <139292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.inkpot: init at 2013-02-10
+Date: Sun, 26 Sep 2021 23:29:49 +0000
+Message-ID: <139555.c927392876@nixpkgs.nixlore.dev>
+In-Reply-To: <139555@nixpkgs.nixlore.dev>
+References: <139555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139292#issuecomment-927389070
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139555#issuecomment-927392876
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might want to check out #22570
+Result of `nixpkgs-review pr 139555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, nice! It has some hints about manual bytecode generation. I'll take a closer look.
+  3 packages built:
 
-Meanwhile filed request against `diffoscope` to get better default rendering of `.pyc` diffs: https://salsa.debian.org/reproducible-builds/diffoscope/-/issues/278
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.inkpot
