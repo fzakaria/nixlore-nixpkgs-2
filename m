@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] introduce patch(.diff) to slstatus and dmenu
-Date: Tue, 21 Sep 2021 19:30:01 +0000
-Message-ID: <102559.closed.1632252601@nixpkgs.nixlore.dev>
-In-Reply-To: <102559@nixpkgs.nixlore.dev>
-References: <102559@nixpkgs.nixlore.dev>
+Subject: Re: undocumented: Mailspring requires `gnome-keyring.enable = true;`
+Date: Sun, 26 Sep 2021 18:16:23 +0000
+Message-ID: <102637.c927347996@nixpkgs.nixlore.dev>
+In-Reply-To: <102637@nixpkgs.nixlore.dev>
+References: <102637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102637#issuecomment-927347996
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
