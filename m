@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytibber: update description
-Date: Sun, 26 Sep 2021 09:06:09 +0000
-Message-ID: <139518.patch.20706e94085b@nixpkgs.nixlore.dev>
-In-Reply-To: <139518@nixpkgs.nixlore.dev>
-References: <139518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: fix loading svg icons
+Date: Sun, 26 Sep 2021 09:06:40 +0000
+Message-ID: <139517.c927264711@nixpkgs.nixlore.dev>
+In-Reply-To: <139517@nixpkgs.nixlore.dev>
+References: <139517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139518/commits/20706e94085b79340cbdd28abcb9f5f4da9883f1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139517#issuecomment-927264711
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytibber/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
-index 21beaff343a0..1ca78b51e983 100644
---- a/pkgs/development/python-modules/pytibber/default.nix
-+++ b/pkgs/development/python-modules/pytibber/default.nix
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "tibber" ];
- 
-   meta = with lib; {
--    description = "A python3 library to communicate with Tibber";
-+    description = "Python library to communicate with Tibber";
-     homepage = "https://github.com/Danielhiversen/pyTibber";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
+https://discourse.nixos.org/t/ulauncher-and-the-debugging-journey/13141/4
