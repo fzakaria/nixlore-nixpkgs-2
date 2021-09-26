@@ -1,13 +1,13 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trebleshot: remove
-Date: Sun, 26 Sep 2021 20:30:17 +0000
-Message-ID: <139391.rc716257235@nixpkgs.nixlore.dev>
+Date: Sun, 26 Sep 2021 20:32:34 +0000
+Message-ID: <139391.rc716257496@nixpkgs.nixlore.dev>
 In-Reply-To: <139391.rc716079615@nixpkgs.nixlore.dev>
 References: <139391@nixpkgs.nixlore.dev> <139391.rc716079615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139391#discussion_r716257235
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139391#discussion_r716257496
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  trebleshot = libsForQt5.callPackage ../applications/networking/trebleshot { };
 
-Done; did I do it right?
+Looks good!
