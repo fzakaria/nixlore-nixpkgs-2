@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] cups-filters: 1.25.12 -> 1.28.10
-Date: Sun, 26 Sep 2021 03:45:07 +0000
-Message-ID: <139014.closed.1632627907@nixpkgs.nixlore.dev>
-In-Reply-To: <139014@nixpkgs.nixlore.dev>
-References: <139014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: fix libudev handling in fhs-env
+Date: Sun, 26 Sep 2021 07:12:03 +0000
+Message-ID: <138969.c927247938@nixpkgs.nixlore.dev>
+In-Reply-To: <138969@nixpkgs.nixlore.dev>
+References: <138969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139014
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138969#issuecomment-927247938
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This makes ledger work just fine for me out of the box.
