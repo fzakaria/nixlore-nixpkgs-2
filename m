@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pydrive2: init at 1.10.0
-Date: Sun, 19 Sep 2021 01:23:43 +0000
-Message-ID: <97415.c922398168@nixpkgs.nixlore.dev>
-In-Reply-To: <97415@nixpkgs.nixlore.dev>
-References: <97415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops: add virtualbox base image
+Date: Sun, 26 Sep 2021 18:15:38 +0000
+Message-ID: <97335.c927347861@nixpkgs.nixlore.dev>
+In-Reply-To: <97335@nixpkgs.nixlore.dev>
+References: <97335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97415#issuecomment-922398168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97335#issuecomment-927347861
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
