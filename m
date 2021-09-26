@@ -1,19 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk 17
-Date: Sun, 26 Sep 2021 09:44:16 +0000
-Message-ID: <137956.c927271770@nixpkgs.nixlore.dev>
-In-Reply-To: <137956@nixpkgs.nixlore.dev>
-References: <137956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp_4: init at 4.0.1
+Date: Sun, 26 Sep 2021 10:07:07 +0000
+Message-ID: <137707.c927275866@nixpkgs.nixlore.dev>
+In-Reply-To: <137707@nixpkgs.nixlore.dev>
+References: <137707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137956#issuecomment-927271770
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137707#issuecomment-927275866
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To start off, this builds and works fine https://github.com/Uthar/nixpkgs/commit/f9bd12e59cccdbfac95096ca61697252c07e017b, some notes:
-- Can't run tests because jtreg isn't packaged (https://github.com/asbachb/nixpkgs/tree/jtreg
-- Can't build docs because it fails with `error: unknown tag: textarea`
-- Haven't built the case with no adoptopenjdk as bootstrap, but the derivation itself compiles just fine with the `if` removed.
-- Worked around bizarre error in `LegalNoticeFilePlugin` by patching out the failing check
+https://github.com/apache/beam/pull/15588
