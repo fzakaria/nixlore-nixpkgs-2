@@ -1,34 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "charlieshanley" <charlieshanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheKafka: 2.8.0 -> 2.8.1
-Date: Sun, 26 Sep 2021 18:42:24 +0000
-Message-ID: <139556.patch.7ce7805e9eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <139556@nixpkgs.nixlore.dev>
-References: <139556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python3-msrplib: init at 0.21.1
+Date: Sun, 26 Sep 2021 18:42:55 +0000
+Message-ID: <139557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139556/commits/7ce7805e9eaa71e868641d429d7f86f5efb9de81
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139557
+X-GitHub-Login: charlieshanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/apache-kafka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 4fec4390e345..e2db02f0def2 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -12,9 +12,9 @@ let
-       jre = jre11;
-     };
-     "2.8" = {
--      kafkaVersion = "2.8.0";
-+      kafkaVersion = "2.8.1";
-       scalaVersion = "2.13";
--      sha256 = "1iljfjlp29m4s6gkja9fxkzj8a8p0qc0sfy8x4g1318kbnp818rz";
-+      sha256 = "0fgil47hxdnc374k0p9sxv6b163xknp3pkihv3r99p977czb1228";
-       jre = jre11;
-     };
-   };
+Split from #136924. This adds a dependency of blink-qt and sipclients3, which I intend to add.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139557
+base-commit: 3d85bb08106a3d32350df2786fda62aa7fd49cd8
