@@ -1,20 +1,28 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.casbin: 1.8.1 -> 1.9.0
-Date: Sun, 26 Sep 2021 05:33:46 +0000
-Message-ID: <139499.c927235749@nixpkgs.nixlore.dev>
-In-Reply-To: <139499@nixpkgs.nixlore.dev>
-References: <139499@nixpkgs.nixlore.dev>
+Subject: Re: go_1_17 cannot build with -race
+Date: Sun, 26 Sep 2021 05:36:29 +0000
+Message-ID: <139496.c927236142@nixpkgs.nixlore.dev>
+In-Reply-To: <139496@nixpkgs.nixlore.dev>
+References: <139496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139499#issuecomment-927235749
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139496#issuecomment-927236142
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139499` at 5b2d4f99 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Pure go packages seems to work:
 
-  2 packages built successfully:
+```
+$ nix-shell -p go_1_17
+this path will be fetched (96.62 MiB download, 428.48 MiB unpacked):
+  /nix/store/lkwdz4w2nj67fgld7blna578hakr049b-go-1.17.1
+copying path '/nix/store/lkwdz4w2nj67fgld7blna578hakr049b-go-1.17.1' from 'https://cache.nixos.org'...
 
-- python38Packages.casbin
-- python39Packages.casbin
+[nix-shell:~/git/ssh-to-age/cmd/ssh-to-age]$  go test -race .
+ok      github.com/Mic92/ssh-to-age/cmd/ssh-to-age      0.031s
+
+[nix-shell:~/git/ssh-to-age/cmd/ssh-to-age]$ which go
+/nix/store/lkwdz4w2nj67fgld7blna578hakr049b-go-1.17.1/bin/go
+```
