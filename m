@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't install vscode
-Date: Sun, 26 Sep 2021 00:45:06 +0000
-Message-ID: <138729.closed.1632617106@nixpkgs.nixlore.dev>
-In-Reply-To: <138729@nixpkgs.nixlore.dev>
-References: <138729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchfirefoxaddon: add simple test
+Date: Sun, 26 Sep 2021 00:49:50 +0000
+Message-ID: <138869.merged.1632617390@nixpkgs.nixlore.dev>
+In-Reply-To: <138869@nixpkgs.nixlore.dev>
+References: <138869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138729
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138869
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b31618c72df34504e539a80998a55111e611eb4c.
