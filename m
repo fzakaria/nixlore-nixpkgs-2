@@ -1,13 +1,13 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxml2: use libiconv on Darwin
-Date: Sun, 26 Sep 2021 00:42:17 +0000
-Message-ID: <137870.rc716117221@nixpkgs.nixlore.dev>
+Date: Sun, 26 Sep 2021 01:57:12 +0000
+Message-ID: <137870.rc716123896@nixpkgs.nixlore.dev>
 In-Reply-To: <137870.rc710488323@nixpkgs.nixlore.dev>
 References: <137870@nixpkgs.nixlore.dev> <137870.rc710488323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#discussion_r716117221
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#discussion_r716123896
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      python = python3;
 > +    inherit (darwin) libiconv;
 
-I noticed a couple days ago, that we should maybe update the definition of libiconv: https://github.com/NixOS/nixpkgs/pull/138545#discussion_r713755466
-
-Maybe something we can tackle in a separate PR
+Hm, I'm a little confused; shouldn't `!stdenv.isLinux` imply `stdenv.hostPlatform.libc != "glibc"` in almost all cases to begin with? What's incorrect about the current `libiconv`/`libintl` definitions?
