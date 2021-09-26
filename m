@@ -1,20 +1,19 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-xcaplib: init at 2.0.1
-Date: Sun, 26 Sep 2021 19:56:03 +0000
-Message-ID: <139563.c927361195@nixpkgs.nixlore.dev>
-In-Reply-To: <139563@nixpkgs.nixlore.dev>
-References: <139563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calligra: fix fontconfig underlinking
+Date: Sun, 26 Sep 2021 19:56:34 +0000
+Message-ID: <139565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139563#issuecomment-927361195
-X-GitHub-Login: charlieshanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139565
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Pull part of upstream patch related to fontconfig linking fix.
 
-  2 packages built:
+Closes: https://github.com/NixOS/nixpkgs/issues/137794
 
-- python38Packages.python3-xcaplib
-- python39Packages.python3-xcaplib
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139565
+base-commit: aa4c5bb7cf0eb2210bad93483a26a8bb155cd814
