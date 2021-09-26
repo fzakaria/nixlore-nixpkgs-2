@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ledger Live Desktop does not work with Ledger HW devices due to use of fhsUserEnv
-Date: Wed, 22 Sep 2021 21:57:20 +0000
-Message-ID: <116361.c925359535@nixpkgs.nixlore.dev>
-In-Reply-To: <116361@nixpkgs.nixlore.dev>
-References: <116361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpcd: 8.1.4 -> 9.4.0
+Date: Sun, 26 Sep 2021 18:15:48 +0000
+Message-ID: <116220.c927347888@nixpkgs.nixlore.dev>
+In-Reply-To: <116220@nixpkgs.nixlore.dev>
+References: <116220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116361#issuecomment-925359535
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116220#issuecomment-927347888
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to comment in the PR whether it actually works for you :)
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
