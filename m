@@ -1,50 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ulauncher: fix loading svg icons
-Date: Sun, 26 Sep 2021 09:05:55 +0000
-Message-ID: <139517.patch.516570d972f6@nixpkgs.nixlore.dev>
-In-Reply-To: <139517@nixpkgs.nixlore.dev>
-References: <139517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytibber: 0.19.1 -> 0.20.0
+Date: Sun, 26 Sep 2021 09:06:07 +0000
+Message-ID: <139518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139517/commits/516570d972f63cac6c5c72327c159a698e40ff47
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ulauncher/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 0.20.0
 
-diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-index d2df076dc23d..63a8b485df53 100644
---- a/pkgs/applications/misc/ulauncher/default.nix
-+++ b/pkgs/applications/misc/ulauncher/default.nix
-@@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
-     distutils_extra
-     intltool
-     wrapGAppsHook
-+    gdk-pixbuf
-   ];
- 
-   buildInputs = [
-@@ -58,6 +59,7 @@ python3Packages.buildPythonApplication rec {
-     pyinotify
-     python-Levenshtein
-     pyxdg
-+    pycairo
-     requests
-     websocket-client
-   ];
-@@ -105,7 +107,10 @@ python3Packages.buildPythonApplication rec {
-   # do not double wrap
-   dontWrapGApps = true;
-   preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}" --prefix PATH : "${lib.makeBinPath [ wmctrl ]}")
-+    makeWrapperArgs+=(
-+     "''${gappsWrapperArgs[@]}"
-+     --prefix PATH : "${lib.makeBinPath [ wmctrl ]}"
-+    )
-   '';
- 
-   passthru = {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139518
+base-commit: ee41eddc5c92606777ef7840121273ec0bb66d84
