@@ -1,19 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wg-quick doesn't work with systemd-resolved
-Date: Sun, 26 Sep 2021 14:07:26 +0000
-Message-ID: <139526.c927312331@nixpkgs.nixlore.dev>
-In-Reply-To: <139526@nixpkgs.nixlore.dev>
-References: <139526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hledger-check-fancyassertions: init at 1.23
+Date: Sun, 26 Sep 2021 14:07:35 +0000
+Message-ID: <139534.rc716209616@nixpkgs.nixlore.dev>
+In-Reply-To: <139534.patch.0ec6fc72a0cc@nixpkgs.nixlore.dev>
+References: <139534@nixpkgs.nixlore.dev> <139534.patch.0ec6fc72a0cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139526#issuecomment-927312331
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139534#discussion_r716209616
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Since wg-quick itself uses resolvconf and has problems with systemd-resolved, this doesn't seem like a NixOS bug to me.
-> 
-> wg-quick works with both openresolv's resolvconf and systemd's resolvconf, depending on what's in PATH. This is a Nix bug.
+> diff --git a/pkgs/applications/office/hledger-check-fancyassertions/default.nix b/pkgs/applications/office/hledger-check-fancyassertions/default.nix
+> @@ -0,0 +1,40 @@
+> +{lib, stdenv, haskellPackages, fetchurl, writers, ghc}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hledger-check-fancyassertions";
+> +  version = haskellPackages.hledger-lib.version;
+> +
+> +  src = fetchurl {
+> +    url = "https://raw.githubusercontent.com/simonmichael/hledger/hledger-lib-${version}/bin/hledger-check-fancyassertions.hs";
 
-That's not the point. If the system is configured to use systemd-resolved than we need to use systemd's resolvconf as it will use it's dbus api to set the nameserver. If wg-quick use the openresolv version it will attempt to update `/etc/resolv.conf`, which is incorrect. https://github.com/NixOS/nixpkgs/pull/139530 now allows users to provide a resolvconf and only fallback if there is no other around.
+I don't think this is a good idea. I would prefer a stable url, which contains the commit id. Because of the fixed hash, this solution will break with the next hledger release but we won't notice because hydra will still have the output with this hash.
