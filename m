@@ -1,41 +1,17 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsce/kamikillerto.vscode-colorize: init at 0.11.1
-Date: Sun, 26 Sep 2021 03:50:58 +0000
-Message-ID: <139498.patch.f59bceb7f785@nixpkgs.nixlore.dev>
-In-Reply-To: <139498@nixpkgs.nixlore.dev>
-References: <139498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sseclient-py: 1.7 -> 1.7.2
+Date: Sun, 26 Sep 2021 03:52:57 +0000
+Message-ID: <139258.c927225435@nixpkgs.nixlore.dev>
+In-Reply-To: <139258@nixpkgs.nixlore.dev>
+References: <139258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139498/commits/f59bceb7f785f50ba7c3dd0e8e0b9ea20143a71c
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139258#issuecomment-927225435
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+@ryantm Here are some of the `python38Packages` PRs that has 0 rebuilds on darwin and linux and I think most of them should be duplicates of merged PRs that are also created by r-ryantm.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 56f8192c1df3..0892fc475d18 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -744,6 +744,18 @@ let
-         };
-       };
- 
-+      kamikillerto.vscode-colorize = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+            name = "vscode-colorize";
-+            publisher = "kamikillerto";
-+            version = "0.11.1";
-+            sha256 = "1h82b1jz86k2qznprng5066afinkrd7j3738a56idqr3vvvqnbsm";
-+        };
-+        meta = {
-+          license = lib.licenses.asl20;
-+        };
-+      };
-+
-       github = {
-         copilot = buildVscodeMarketplaceExtension {
-           mktplcRef = {
+https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+python38Packages+label%3A%2210.rebuild-linux%3A+0%22+label%3A%2210.rebuild-darwin%3A+0%22+label%3A%226.topic%3A+python%22+author%3Ar-ryantm
