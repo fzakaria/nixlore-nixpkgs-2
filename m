@@ -1,18 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nextcloud.home on different drive than nix store
-Date: Sun, 26 Sep 2021 11:47:12 +0000
-Message-ID: <139469.c927291592@nixpkgs.nixlore.dev>
-In-Reply-To: <139469@nixpkgs.nixlore.dev>
-References: <139469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.7.4 -> 1.7.5
+Date: Sun, 26 Sep 2021 11:53:54 +0000
+Message-ID: <139528.c927292580@nixpkgs.nixlore.dev>
+In-Reply-To: <139528@nixpkgs.nixlore.dev>
+References: <139528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139469#issuecomment-927291592
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139528#issuecomment-927292580
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure the issue is that `phpfpm` has `ProtectHome = true;`. If you add this to your configuration does it work?
-```
-systemd.services.phpfpm-nextcloud.serviceConfig.ProtectHome = pkgs.lib.mkForce false;
-```
+Result of `nixpkgs-review pr 139528` at fe6701ec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- cryptomator
+- packer
+
+--------
+
+Result of `nixpkgs-review pr 139528` at fe6701ec run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- cryptomator
+- packer
