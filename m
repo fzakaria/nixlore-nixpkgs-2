@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pysdcp: init at 1
-Date: Sun, 26 Sep 2021 08:51:52 +0000
-Message-ID: <139398.merged.1632646312@nixpkgs.nixlore.dev>
-In-Reply-To: <139398@nixpkgs.nixlore.dev>
-References: <139398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CuboCore.packages: added
+Date: Sun, 26 Sep 2021 08:55:39 +0000
+Message-ID: <139510.r763671758@nixpkgs.nixlore.dev>
+In-Reply-To: <139510@nixpkgs.nixlore.dev>
+References: <139510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139398
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139510#pullrequestreview-763671758
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee41eddc5c92606777ef7840121273ec0bb66d84.
+![image](https://user-images.githubusercontent.com/86075850/134799680-b9440c69-dc35-45a7-9a0b-b8fb10a9167f.png)
+![image](https://user-images.githubusercontent.com/86075850/134800922-4b5e5ddd-bf2e-4a95-8496-6d8ffd7f0a4b.png)
+All perfectly.
