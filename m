@@ -1,25 +1,19 @@
-From: "charlieshanley" <charlieshanley@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-application: init at 3.0.3
-Date: Sun, 26 Sep 2021 20:02:11 +0000
-Message-ID: <138587.rc716253709@nixpkgs.nixlore.dev>
-In-Reply-To: <138587.rc712569183@nixpkgs.nixlore.dev>
-References: <138587@nixpkgs.nixlore.dev> <138587.rc712569183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quilt: wrap all required inputs
+Date: Sun, 26 Sep 2021 20:02:50 +0000
+Message-ID: <138866.c927362017@nixpkgs.nixlore.dev>
+In-Reply-To: <138866@nixpkgs.nixlore.dev>
+References: <138866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138587#discussion_r716253709
-X-GitHub-Login: charlieshanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138866#issuecomment-927362017
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
-> @@ -0,0 +1,47 @@
-> +{ lib, isPy3k, buildPythonPackage, fetchFromGitHub, fetchpatch, zope_interface, twisted }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "python3-application";
-> +  version = "3.0.3";
-> +
-> +  disabled = !isPy3k;
+Result of `nixpkgs-review pr 138866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think it is appropriate to use `isPy3k` for this package, because python3 is in the name.
+  1 package built:
+
+- quilt
