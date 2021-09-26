@@ -1,16 +1,39 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtile doesn't restart because the patch was removed
-Date: Sun, 26 Sep 2021 20:39:39 +0000
-Message-ID: <139568.c927366646@nixpkgs.nixlore.dev>
-In-Reply-To: <139568@nixpkgs.nixlore.dev>
-References: <139568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-appbuilder: 3.3.2 -> 3.3.3
+Date: Sun, 26 Sep 2021 20:53:29 +0000
+Message-ID: <139569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139568#issuecomment-927366646
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139569
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch can fix the issue 
-https://github.com/qtile/qtile/issues/2752#issuecomment-918992611
+###### Motivation for this change
+Update to latest upstream release 3.3.3
+
+Change log: https://github.com/dpgaspar/Flask-AppBuilder/releases/tag/v3.3.3
+
+Fix build (https://hydra.nixos.org/build/154555775)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139569
+base-commit: 76a4a78d099ce19221a1564fbb3b96315157c21d
