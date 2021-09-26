@@ -1,57 +1,51 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hledger-check-fancyassertions: init at 1.23
-Date: Sun, 26 Sep 2021 13:31:15 +0000
-Message-ID: <139534.c927307381@nixpkgs.nixlore.dev>
-In-Reply-To: <139534@nixpkgs.nixlore.dev>
-References: <139534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
+Date: Sun, 26 Sep 2021 13:38:27 +0000
+Message-ID: <139472.c927308278@nixpkgs.nixlore.dev>
+In-Reply-To: <139472@nixpkgs.nixlore.dev>
+References: <139472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139534#issuecomment-927307381
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#issuecomment-927308278
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139534` at dac3560c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Good point about sending and receiving files. I added a group and user parameter, which allows running the signald service under the same user as e.g. mautrix-signald. Also removed the fetchgit leftover noticed by the bot.
+I tested sending files from signal to matrix and changing room avatars from matrix to signal and that works now.
 
-  1 package failed to build:
+I’m using signald in combination with the matrix appservices in #114419. The relevant parts of the config are
+```nix
+  services.matrix-appservices = {
+    addRegistrationFiles = true;
+    services = {
+      signal = {
+        format = "mautrix-python";
+        package = pkgs.mautrix-signal;
+        serviceDependencies = [ "signald.service" ];
+        serviceConfig = {
+          ReadWritePaths = [ "/var/lib/signald" ];
+        };
+        settings = {
+          homeserver = …;
+          appservice = …;
+          bridge = …;
 
-- hledger-check-fancyassertions <https://gist.github.com/02f064b0953545947b905dd25e84aa88>
+          signal = {
+            socket_path = "/run/signald/signald.sock";
+            outgoing_attachment_dir = "/var/lib/signald/tmp";
+          };
+        };
+      };
+    };
+  };
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/hledger-check-fancyassertions/default.nix:36:5:
+  services.signald = {
+    enable = true;
+    user = "matrix-as-signal";
+    group = "matrix-as-signal";
+  };
 ```
-   |
-36 |     license = licenses.gpl3;
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
---------
-
-Result of `nixpkgs-review pr 139534` at dac3560c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- hledger-check-fancyassertions <https://gist.github.com/ae48cb7ddb41de4766eb65360efdb106>
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/office/hledger-check-fancyassertions/default.nix:36:5:
-```
-   |
-36 |     license = licenses.gpl3;
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+It would be nice to have this somewhere in a service, maybe `services.mautrix-signal` once #114419 is merged?
