@@ -1,15 +1,25 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bashdb: fails to build on bash-5 (supports only bash-4)
-Date: Sun, 26 Sep 2021 17:19:58 +0000
-Message-ID: <139552.c927340165@nixpkgs.nixlore.dev>
-In-Reply-To: <139552@nixpkgs.nixlore.dev>
-References: <139552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
+Date: Sun, 26 Sep 2021 17:22:02 +0000
+Message-ID: <139542.rc716235085@nixpkgs.nixlore.dev>
+In-Reply-To: <139542.patch.4227daf9f04d@nixpkgs.nixlore.dev>
+References: <139542@nixpkgs.nixlore.dev> <139542.patch.4227daf9f04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139552#issuecomment-927340165
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542#discussion_r716235085
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And stating the obvious it broke with commit bdda9a2ed5463e7340b47d9ca538c8dc5acba76c `bash: 4.4 -> 5.1`
+> diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, buildPythonApplication, fetchPypi, pkgs }:
+> +
+> +buildPythonApplication rec {
+> +  pname = "pydeck";
+> +  version = "0.7.0";
+> +
+> +  src = pkgs.python3Packages.fetchPypi {
+
+You don't need to qualify this with `pkgs.python3Packages.` if you're also taking it as a direct argument above :point_up:
