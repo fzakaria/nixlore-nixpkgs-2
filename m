@@ -1,38 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ardour_5 fails to build: error: invalid conversion from 'volatile void*' to 'void*'
-Date: Sun, 26 Sep 2021 16:40:55 +0000
-Message-ID: <139549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: allow system resolvconf implementation if available
+Date: Sun, 26 Sep 2021 16:46:30 +0000
+Message-ID: <139530.c927335154@nixpkgs.nixlore.dev>
+In-Reply-To: <139530@nixpkgs.nixlore.dev>
+References: <139530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139549
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139530#issuecomment-927335154
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ardour_5` fails to build as https://hydra.nixos.org/build/154269027
-```
-/build/ardour-ae0dcdc/libs/pbd/pbd/rcu.h:155:7:   required from here
-/nix/store/4flv6b6bj6wc4jqbw74xp83ywpkc8mwp-glib-2.68.4-dev/include/glib-2.0/glib/gatomic.h:206:45: error: invalid conversion from 'volatile void*' to 'void*' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-fpermissive-fpermissive8;;]
-  206 |     __atomic_compare_exchange_n ((atomic), &gapcae_oldval, (newval), FALSE, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST) ? TRUE : FALSE; \
-      |                                             ^~~~~~~~~~~~~
-      |                                             |
-      |                                             volatile void*
-/build/ardour-ae0dcdc/libs/pbd/pbd/rcu.h:167:14: note: in expansion of macro 'g_atomic_pointer_compare_and_exchange'
-  167 |   bool ret = g_atomic_pointer_compare_and_exchange (&RCUManager<T>::x.gptr,
-      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
-There is an invasive change that fixed it in newer version: https://github.com/Ardour/ardour/commits/master/libs/pbd/pbd/g_atomic_compat.h . But maybe it's a good time to remove old `5` version?
+> This moves openresolv to the end of PATH, but it doesn't actually handle prioritization based on whether the user has configured their system to use systemd-resolvd.
 
-### Notify maintainers
-
-@cillianderoiste @fps
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: ardour_5
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139549
+Right. There is no way to do this on a package level - we don't know at this stage how the package is being end up used. However the assumption is that if the user use any of the two on NixOS or on any other Linux distribution the prioritization is already done and if not than we assume openresolv is fine. There is a nixos module configures the system to use openresolv, same for systemd-resolved: https://github.com/NixOS/nixpkgs/blob/9eb60cdf4e2755c06298ad0404afaf3aa4de07b2/nixos/modules/config/resolvconf.nix#L127
