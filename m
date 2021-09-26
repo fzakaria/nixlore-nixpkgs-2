@@ -1,23 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_16-bin: 1.6.2 -> 1.6.3
-Date: Sun, 26 Sep 2021 14:49:49 +0000
-Message-ID: <139538.c927318185@nixpkgs.nixlore.dev>
-In-Reply-To: <139538@nixpkgs.nixlore.dev>
-References: <139538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: init
+Date: Sun, 26 Sep 2021 14:49:52 +0000
+Message-ID: <139222.rc716215400@nixpkgs.nixlore.dev>
+In-Reply-To: <139222.rc715627102@nixpkgs.nixlore.dev>
+References: <139222@nixpkgs.nixlore.dev> <139222.rc715627102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139538#issuecomment-927318185
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139222#discussion_r716215400
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun 26 Sep 2021, Rik Huijzer wrote:
-> 
-> What is the reason that one of the patches could be removed?
+> diff --git a/pkgs/tools/backup/discordchatexporter-cli/default.nix b/pkgs/tools/backup/discordchatexporter-cli/default.nix
+> @@ -16,65 +17,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -
+> -    makeWrapper $out/lib/${pname}/DiscordChatExporter.Cli $out/bin/discordchatexporter-cli \
+> -      --set DOTNET_ROOT "${dotnetCorePackages.sdk_3_1}"
+> -
+> -    runHook postInstall
+> -  '';
+> +  projectFile = "DiscordChatExporter.Cli/DiscordChatExporter.Cli.csproj";
+> +  dotnet-runtime = dotnetCorePackages.aspnetcore_3_1;
 
-The test that was disabled has been fixed upstream:
+> Why it's changed from sdk_5 to aspnetcore_3_1?
 
-    https://github.com/JuliaLang/julia/commit/3e8eb9e8deb72f5bf231dbde3a48eae69c558947
+I guess I didn't pay enough attention when converting this package, it should be `dotnetCorePackages.netcore_3_1`. Changing it to that :)
 
-I added a link in the commit message for this too. With the patch removed things are passing just fine for me sandboxed locally, so I am pretty happy to have the workaround gone.
+> And can dotnet-sdk and dotnet-runtime have different version? The former is not overrided here.
+
+Yes, this is actually the only way to use this package, as per the [project's readme](https://github.com/Tyrrrz/DiscordChatExporter#building-the-project-locally).
