@@ -1,19 +1,48 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
-Date: Sun, 26 Sep 2021 19:55:20 +0000
-Message-ID: <139542.rc716252886@nixpkgs.nixlore.dev>
-In-Reply-To: <139542.rc716234219@nixpkgs.nixlore.dev>
-References: <139542@nixpkgs.nixlore.dev> <139542.rc716234219@nixpkgs.nixlore.dev>
+Subject: Re: nixopsUnstable broke after upgrade recently
+Date: Sun, 26 Sep 2021 19:55:29 +0000
+Message-ID: <139532.c927361117@nixpkgs.nixlore.dev>
+In-Reply-To: <139532@nixpkgs.nixlore.dev>
+References: <139532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542#discussion_r716252886
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139532#issuecomment-927361117
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
-> @@ -0,0 +1,25 @@
-> +{ lib, buildPythonApplication, fetchPypi, pkgs }:
+@aij check this patch:
+```diff
+diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+index 91f5cb82668..6515885fd8e 100644
+--- a/pkgs/applications/networking/cluster/nixops/default.nix
++++ b/pkgs/applications/networking/cluster/nixops/default.nix
+@@ -17,10 +17,6 @@ let
 
-have a small query: should  i append the requested changes to this inital commit or have a new commit ??
+             nixops = super.nixops.overridePythonAttrs (
+               old: {
+-                postPatch = ''
+-                  substituteInPlace nixops/args.py --subst-var version
+-                '';
+-
+                 meta = old.meta // {
+                   homepage = https://github.com/NixOS/nixops;
+                   description = "NixOS cloud provisioning and deployment tool";
+diff --git a/pkgs/applications/networking/cluster/nixops/poetry-git-overlay.nix b/pkgs/applications/networking/cluster/nixops/poetry-git-overlay.nix
+index cc40395d6d9..3f0bbece83a 100644
+--- a/pkgs/applications/networking/cluster/nixops/poetry-git-overlay.nix
++++ b/pkgs/applications/networking/cluster/nixops/poetry-git-overlay.nix
+@@ -5,8 +5,8 @@ self: super: {
+     _: {
+       src = pkgs.fetchgit {
+         url = "https://github.com/NixOS/nixops.git";
+-        rev = "35ac02085169bc2372834d6be6cf4c1bdf820d09";
+-        sha256 = "1jh0jrxyywjqhac2dvpj7r7isjv68ynbg7g6f6rj55raxcqc7r3j";
++        rev = "30e16880e7afc08ca938266e3a3b3e0c6464682a";
++        sha256 = "sha256-ALJrw0qMMQb0KeU2CgVsByiRIwvoegVA0wpV0ZBjF/w=";
+       };
+     }
+   );
+```
+Revert nixops to version 2.0.0-pre (2021-06-15).
