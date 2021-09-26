@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libredirect: Fix redirects not working for subprocesses
-Date: Wed, 22 Sep 2021 12:35:43 +0000
-Message-ID: <124157.c924888628@nixpkgs.nixlore.dev>
-In-Reply-To: <124157@nixpkgs.nixlore.dev>
-References: <124157@nixpkgs.nixlore.dev>
+Subject: Re: Disable Telemetry in fsharp: DOTNET_CLI_TELEMETRY_OPTOUT=1
+Date: Sun, 26 Sep 2021 11:28:11 +0000
+Message-ID: <124067.c927288988@nixpkgs.nixlore.dev>
+In-Reply-To: <124067@nixpkgs.nixlore.dev>
+References: <124067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-924888628
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124067#issuecomment-927288988
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+@jgarte currently, fsharp compiler is already included in newest sdk. See https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/dotnet/default.nix
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-124157-to-release-21.05 origin/release-21.05
-cd .worktree/backport-124157-to-release-21.05
-git checkout -b backport-124157-to-release-21.05
-ancref=$(git merge-base dcd65ace3c6cbb48511ebc25de5df31cb8483b6a fc5196c2f089e1483429aecd8dff56387a444e6b)
-git cherry-pick -x $ancref..fc5196c2f089e1483429aecd8dff56387a444e6b
-```
+Or do you want to use version 4.0.0?
