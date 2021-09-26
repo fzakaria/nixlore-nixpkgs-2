@@ -1,35 +1,89 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "creator54" <hi.creator54@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pydeck: init at 0.7.0
-Date: Sun, 26 Sep 2021 15:10:45 +0000
-Message-ID: <139542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pydeck: init at 0.7.0
+Date: Sun, 26 Sep 2021 15:10:46 +0000
+Message-ID: <139542.patch.4227daf9f04d@nixpkgs.nixlore.dev>
+In-Reply-To: <139542@nixpkgs.nixlore.dev>
+References: <139542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139542/commits/4227daf9f04df6e740a9f9f6d81197ec3ca9fd74
 X-GitHub-Login: Creator54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-needed by streamlit v0.89.0
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux(NixOS)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution (`nix-shell -I nixpkgs=/home/creator54/nixpkgs -p python3Packages.pydeck --run python -c 'import pydeck;print(pydeck.__version__)'`
-)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+added changes as suggested
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139542
-base-commit: 3329b3430739ed71a64c3931315367cf2c7f45e4
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../python-modules/pydeck/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydeck/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9da7544cf944..686cc7ffc2f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2247,6 +2247,12 @@
+     githubId = 12202789;
+     name = "CrazedProgrammer";
+   };
++  creator54 = {
++    email = "hi.creator54@gmail.com";
++    github = "creator54";
++    githubId = 34543609;
++    name = "creator54";
++  };
+   cript0nauta = {
+     email = "shareman1204@gmail.com";
+     github = "cript0nauta";
+diff --git a/pkgs/development/python-modules/pydeck/default.nix b/pkgs/development/python-modules/pydeck/default.nix
+new file mode 100644
+index 000000000000..7e95c60be828
+--- /dev/null
++++ b/pkgs/development/python-modules/pydeck/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi, ipykernel, ipywidgets, pythonOlder, pytestCheckHook, pandas }:
++
++buildPythonPackage rec {
++  pname = "pydeck";
++  version = "0.7.0";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zi0gqzd0byj16ja74m2dm99a1hmrlhk26y0x7am07vb1d8lvvsy";
++  };
++
++  pythonImportsCheck = [ "pydeck" ];
++
++  checkInputs = [ pytestCheckHook pandas ];
++  # tries to start a jupyter server
++  disabledTests = [ "test_nbconvert" ];
++
++  propagatedBuildInputs = [
++    ipykernel
++    ipywidgets
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/visgl/deck.gl/tree/master/bindings/pydeck";
++    description = "Large-scale interactive data visualization in Python";
++    maintainers = with maintainers; [ creator54 ];
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 50803af17df7..fb481b24dde7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6092,6 +6092,8 @@ in {
+ 
+   pydbus = callPackage ../development/python-modules/pydbus { };
+ 
++  pydeck = callPackage ../development/python-modules/pydeck { };
++
+   pydeconz = callPackage ../development/python-modules/pydeconz { };
+ 
+   pydelijn = callPackage ../development/python-modules/pydelijn { };
