@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: remove useless $new_k_luks
-Date: Tue, 21 Sep 2021 22:24:40 +0000
-Message-ID: <115832.c924433352@nixpkgs.nixlore.dev>
-In-Reply-To: <115832@nixpkgs.nixlore.dev>
-References: <115832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve zs-apc-spdu-ctl
+Date: Sun, 26 Sep 2021 18:15:34 +0000
+Message-ID: <116015.c927347843@nixpkgs.nixlore.dev>
+In-Reply-To: <116015@nixpkgs.nixlore.dev>
+References: <116015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115832#issuecomment-924433352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116015#issuecomment-927347843
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
