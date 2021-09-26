@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carla: Fix NSM compatibility
-Date: Sun, 26 Sep 2021 18:15:28 +0000
-Message-ID: <117880.c927347820@nixpkgs.nixlore.dev>
-In-Reply-To: <117880@nixpkgs.nixlore.dev>
-References: <117880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate.nix: write /etc/updatedb.conf
+Date: Sun, 26 Sep 2021 18:15:31 +0000
+Message-ID: <117890.c927347832@nixpkgs.nixlore.dev>
+In-Reply-To: <117890@nixpkgs.nixlore.dev>
+References: <117890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117880#issuecomment-927347820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117890#issuecomment-927347832
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
