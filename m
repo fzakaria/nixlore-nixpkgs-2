@@ -1,15 +1,22 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "hrhino" <hrhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[21.05]_nvidia=5Fx11:_470.57.02_=E2=86=92_470.6?= =?utf-8?q?3.01?=
-Date: Sat, 25 Sep 2021 21:48:49 +0000
-Message-ID: <138132.c927186980@nixpkgs.nixlore.dev>
-In-Reply-To: <138132@nixpkgs.nixlore.dev>
-References: <138132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
+Date: Sun, 26 Sep 2021 02:12:31 +0000
+Message-ID: <138109.rc716125398@nixpkgs.nixlore.dev>
+In-Reply-To: <138109.patch.439c13bf15cd@nixpkgs.nixlore.dev>
+References: <138109@nixpkgs.nixlore.dev> <138109.patch.439c13bf15cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138132#issuecomment-927186980
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109#discussion_r716125398
+X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running with `linuxPackages` since Friday evening, and not seen any issues, even running some games. I've not tested cuda or a variety of GPUs of course, but I don't think we've been trying to assert function for the whole range of GPUs/features supported by the driver in the past.
+> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+> @@ -102,6 +102,7 @@ stdenv.mkDerivation rec {
+>  
+>    runtimeDependencies = [
+>      glib
+> +    glib-networking
+
+please add this to the parameters list at the top of the file. (Evaluation fails otherwise.)
