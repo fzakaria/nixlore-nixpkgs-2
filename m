@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.60.1 -> 1.60.2
-Date: Sun, 26 Sep 2021 07:57:16 +0000
-Message-ID: <139283.c927253599@nixpkgs.nixlore.dev>
-In-Reply-To: <139283@nixpkgs.nixlore.dev>
-References: <139283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.policy-sentry: 0.11.16 -> 0.11.17
+Date: Sun, 26 Sep 2021 07:58:43 +0000
+Message-ID: <139475.c927253782@nixpkgs.nixlore.dev>
+In-Reply-To: <139475@nixpkgs.nixlore.dev>
+References: <139475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139283#issuecomment-927253599
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139475#issuecomment-927253782
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-woah ! Well spotted!
+Let's see if we get a new release before I start to remove the pinning.
 
-I think it's still the same issue: https://github.com/VSCodium/vscodium/issues/828
+https://github.com/salesforce/cloudsplaining/issues/223
