@@ -1,26 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-appbuilder: 3.3.2 -> 3.3.3
-Date: Sun, 26 Sep 2021 21:20:22 +0000
-Message-ID: <139569.c927373261@nixpkgs.nixlore.dev>
-In-Reply-To: <139569@nixpkgs.nixlore.dev>
-References: <139569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.7 -> 5.14.8
+Date: Sun, 26 Sep 2021 21:27:28 +0000
+Message-ID: <139574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139569#issuecomment-927373261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139574
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages failed to build:
+###### Things done
 
-- apache-airflow
-- python38Packages.apache-airflow
-- python39Packages.apache-airflow
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built:
-
-- python38Packages.flask-appbuilder
-- python39Packages.flask-appbuilder
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139574
+base-commit: 3329b3430739ed71a64c3931315367cf2c7f45e4
