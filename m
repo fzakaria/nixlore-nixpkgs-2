@@ -1,17 +1,15 @@
-From: "afwlehmann" <afwlehmann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
-Date: Sun, 26 Sep 2021 17:57:24 +0000
-Message-ID: <138109.c927345249@nixpkgs.nixlore.dev>
-In-Reply-To: <138109@nixpkgs.nixlore.dev>
-References: <138109@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.sqlalchemy-continuum fails build/tests: = 1 failed, 9 passed, ...
+Date: Sun, 26 Sep 2021 18:43:17 +0000
+Message-ID: <138390.c927351477@nixpkgs.nixlore.dev>
+In-Reply-To: <138390@nixpkgs.nixlore.dev>
+References: <138390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109#issuecomment-927345249
-X-GitHub-Login: afwlehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138390#issuecomment-927351477
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please squash the commits.
-
-Done.
+I am unable to make the latest release of ihatemoney work with the newer versions of its dependencies we have. However I have something that works with their current master. I'll ask upstream about whether they have plans for a release soon.
