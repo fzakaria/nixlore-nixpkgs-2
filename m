@@ -1,55 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flask-appbuilder: 3.3.2 -> 3.3.3
-Date: Sun, 26 Sep 2021 20:53:30 +0000
-Message-ID: <139569.patch.0aca277bfb5d@nixpkgs.nixlore.dev>
-In-Reply-To: <139569@nixpkgs.nixlore.dev>
-References: <139569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.asttokens: disable failing test
+Date: Sun, 26 Sep 2021 21:00:51 +0000
+Message-ID: <139570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139569/commits/0aca277bfb5df300030c9d664c03b38bc4da67b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139570
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-appbuilder/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/154351635)
 
-diff --git a/pkgs/development/python-modules/flask-appbuilder/default.nix b/pkgs/development/python-modules/flask-appbuilder/default.nix
-index b7b81b6b4469..cf9924f52894 100644
---- a/pkgs/development/python-modules/flask-appbuilder/default.nix
-+++ b/pkgs/development/python-modules/flask-appbuilder/default.nix
-@@ -25,12 +25,12 @@
- 
- buildPythonPackage rec {
-   pname = "flask-appbuilder";
--  version = "3.3.2";
-+  version = "3.3.3";
- 
-   src = fetchPypi {
-     pname = "Flask-AppBuilder";
-     inherit version;
--    sha256 = "1js1nbal020ilqdrmd471zjab9jj6489fxy4583n55bh5fyiac6i";
-+    sha256 = "sha256-yjb4dpcQt2se5GT+wodh4UC9LAF4JmYrdX89VIdkk0U=";
-   };
- 
-   # See here: https://github.com/dpgaspar/Flask-AppBuilder/commit/7097a7b133f27c78d2b54d2a46e4a4c24478a066.patch
-@@ -63,8 +63,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "apispec[yaml]>=3.3, <4" "apispec[yaml] >=3.3, <5" \
--      --replace "click>=6.7, <8" "click" \
-+      --replace "apispec[yaml]>=3.3, <4" "apispec[yaml] >=3.3" \
-       --replace "Flask>=0.12, <2" "Flask" \
-       --replace "Flask-Login>=0.3, <0.5" "Flask-Login >=0.3, <0.6" \
-       --replace "Flask-Babel>=1, <2" "Flask-Babel >=1, <3" \
-@@ -72,6 +71,7 @@ buildPythonPackage rec {
-       --replace "marshmallow-sqlalchemy>=0.22.0, <0.24.0" "marshmallow-sqlalchemy" \
-       --replace "Flask-JWT-Extended>=3.18, <4" "Flask-JWT-Extended>=4.1.0" \
-       --replace "PyJWT>=1.7.1, <2.0.0" "PyJWT>=2.0.1" \
-+      --replace "prison>=0.2.1, <1.0.0" "prison" \
-       --replace "SQLAlchemy<1.4.0" "SQLAlchemy"
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139570
+base-commit: 76a4a78d099ce19221a1564fbb3b96315157c21d
