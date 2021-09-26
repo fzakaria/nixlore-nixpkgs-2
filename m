@@ -1,34 +1,37 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "dan4ik" <6057430gu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-desktop: 2.9.0 -> 2.9.3
-Date: Sun, 26 Sep 2021 09:45:30 +0000
-Message-ID: <139523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-desktop: 2.9.0 -> 2.9.3
+Date: Sun, 26 Sep 2021 09:45:31 +0000
+Message-ID: <139523.patch.ef29ed40623c@nixpkgs.nixlore.dev>
+In-Reply-To: <139523@nixpkgs.nixlore.dev>
+References: <139523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139523/commits/ef29ed40623c972a88bf871051151a4b8a5ea93c
 X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139523
-base-commit: e1450655d4e3fe08035c5df09acfbb356fe7db94
+ .../version-management/github-desktop/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/github-desktop/default.nix b/pkgs/applications/version-management/github-desktop/default.nix
+index 650ec73619a6..5e8061c157c8 100644
+--- a/pkgs/applications/version-management/github-desktop/default.nix
++++ b/pkgs/applications/version-management/github-desktop/default.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "github-desktop";
+-  version = "2.9.0";
++  version = "2.9.3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/shiftkey/desktop/releases/download/release-${version}-linux4/GitHubDesktop-linux-${version}-linux4.deb";
+-    sha256 = "sha256-kyzvvzSCfo6uaTA0Z1yqAUjr4A5p3OuIpaVQv64WW7M";
++    url = "https://github.com/shiftkey/desktop/releases/download/release-${version}-linux1/GitHubDesktop-linux-${version}-linux1.deb";
++    sha256 = "sha256-e3XDjVQ5VcsS/MGxNsDs2h77joZAz8mNn+SwrqiUAR0=";
+   };
+ 
+   nativeBuildInputs = [
