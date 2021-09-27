@@ -1,42 +1,51 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hck: 0.6.5 -> 0.6.6
-Date: Mon, 27 Sep 2021 13:00:25 +0000
-Message-ID: <139626.patch.df3b026cc90d@nixpkgs.nixlore.dev>
-In-Reply-To: <139626@nixpkgs.nixlore.dev>
-References: <139626@nixpkgs.nixlore.dev>
+Subject: The screen backlight of my laptop cannot be changed using nvidia and gnome wayland
+Date: Mon, 27 Sep 2021 13:17:05 +0000
+Message-ID: <139627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139626/commits/df3b026cc90dd0e92b305ff02896c44c31801d68
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139627
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/hck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/text/hck/default.nix b/pkgs/tools/text/hck/default.nix
-index c17488bf67ac..00ab04a56c66 100644
---- a/pkgs/tools/text/hck/default.nix
-+++ b/pkgs/tools/text/hck/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hck";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "sstadick";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+gBxZCBJmwe92DhfVorkfXsjpjkgm7JO/p/SHta9ly8=";
-+    sha256 = "sha256-DUFJZEtJM5Sv41zJvSZ8KsNWFzlictM2T1wS7VxPL04=";
-   };
- 
--  cargoSha256 = "sha256-lAKMaUrXjplh5YhMZuLhTNDQBzDPHCfFrELHicwgi6U=";
-+  cargoSha256 = "sha256-kubQL+p7J2koPDOje5wMxKDeCY4yi0kupfHsJCKYf44=";
- 
-   nativeBuildInputs = [ cmake ];
- 
+My laptop (thinkpad x1 extreme gen2) has an intel gpu and an nvidia gpu. I disable the intel gpu in BIOS and use the nvidia gpu alone because in this case, it is much easier for me to use external display.
+
+On nixos, I cannot change the backlight using gnome wayland session. I can if I switch to x11 session.
+
+I also have gentoo installed on my laptop, and using gentoo I can change the backlight.
+
+I find that on nixos, `/sys/class/backlight` is empty, both on wayland and x11 session. However, on gentoo, it has a item and I can write to one file to change my screen backlight.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set a laptop to only use an nvidia card
+2. install nixos
+3. login to gnome wayland session
+
+### Expected behavior
+I can change the screen backlight using gnome's icon.
+
+### Screenshots
+the icon to change screen backlight doesn't show up.
+![cannot_change_screen_backlight](https://user-images.githubusercontent.com/75130626/134912918-f5d80524-7e0c-4f64-a027-1241f84167ed.png)
+
+
+### Notify maintainers
+no maintainer for now. @baracoder drops the maintainership a few days ago
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.64, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139627
