@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.fe25519: 0.3.0 -> 1.0.0
-Date: Mon, 27 Sep 2021 06:18:48 +0000
-Message-ID: <139598.patch.7fb05651f55c@nixpkgs.nixlore.dev>
-In-Reply-To: <139598@nixpkgs.nixlore.dev>
-References: <139598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.elkm1-lib: init at 1.0.0
+Date: Mon, 27 Sep 2021 06:41:24 +0000
+Message-ID: <139599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139598/commits/7fb05651f55c74f6518f6600d22b9e5264045bdc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139599
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fe25519/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python module for interacting with ElkM1 alarm/automation panel
 
-diff --git a/pkgs/development/python-modules/fe25519/default.nix b/pkgs/development/python-modules/fe25519/default.nix
-index 89890b8e8cf2..e9f5062c6a9d 100644
---- a/pkgs/development/python-modules/fe25519/default.nix
-+++ b/pkgs/development/python-modules/fe25519/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "fe25519";
--  version = "0.3.0";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8819659f19b51713199a75fda5107c93fbb6e2cb4afef3164ce7932b5eb276b9";
-+    sha256 = "f78ec32249a0e7a9807a01202caabc8aa11359fd920afb66783662e5cc554890";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/gwww/elkm1
+
+This is a Home Assistant dependency
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139599
+base-commit: 7b03c7ee60844ecab58d45bd06e2c5f2f8336e64
