@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: set meta.mainProgram
-Date: Mon, 27 Sep 2021 00:25:30 +0000
-Message-ID: <139580.merged.1632702330@nixpkgs.nixlore.dev>
-In-Reply-To: <139580@nixpkgs.nixlore.dev>
-References: <139580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] feh: 3.7.1 -> 3.7.2
+Date: Mon, 27 Sep 2021 00:25:57 +0000
+Message-ID: <139584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139580
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139584
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41686cbe531da55f82ec2767c644bae7bbd0b3f8.
+Bot-based backport to `release-21.05`, triggered by a label in #139457.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139584
+base-commit: 8e1306519d5d820c3144089a3bbbc16991f4c1e3
