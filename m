@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
-Date: Mon, 27 Sep 2021 13:37:47 +0000
-Message-ID: <139201.c927883825@nixpkgs.nixlore.dev>
-In-Reply-To: <139201@nixpkgs.nixlore.dev>
-References: <139201@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
+Date: Mon, 27 Sep 2021 14:06:22 +0000
+Message-ID: <139144.c927909005@nixpkgs.nixlore.dev>
+In-Reply-To: <139144@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#issuecomment-927883825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-927909005
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #139629 for `release-21.05`.
+`libvirt-glib` doesn't build with glib > 2.69 on the latest release. Reading through commits doesn't look like it's been addressed yet, and after a quick search through the mailing list I didn't see any patches either (not that I was super thorough).
