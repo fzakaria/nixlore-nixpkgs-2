@@ -1,51 +1,53 @@
-From: "Lucas Hoffmann" <lucc@posteo.de>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.alot: exclude some tests but run the test suite
-Date: Mon, 27 Sep 2021 07:18:16 +0000
-Message-ID: <139603.patch.dbe566a1843b@nixpkgs.nixlore.dev>
-In-Reply-To: <139603@nixpkgs.nixlore.dev>
-References: <139603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
+Date: Mon, 27 Sep 2021 07:23:17 +0000
+Message-ID: <139604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139603/commits/dbe566a1843b54578120914eeb82ab9ff79101f2
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some test are broken in the Nix sandbox.  This way it is possible to at
-least run the test suite and catch errors from the other tests.
+This allows to declaratively configure an S3 class object storage as the
+primary storage for the nextcloud service. Previously, this could only
+be achieved by manually editing the `config.php`.
 
-This approach is documented in
-https://github.com/NixOS/nixpkgs/blob/d6c2bb7/doc/languages-frameworks/python.section.md#using-pytestcheckhook-using-pytestcheckhook
+I've started testing this today with my own digitalocean nextcloud
+instance, which now points to my digitalocean S3-compatible "Space" and
+all appears to be working smoothly.
+
+My motivation for this change is my recent discovery of how much cheaper
+some S3-compatible object storage options are compared to digitalocean's
+"Volume" options.
+
+Implementation follows the "Simple Storage Service" instructions here:
+
+https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/primary_storage.html
+
+I have neglected to implement a submodule for the OpenStack Swift
+object storage as I don't personally have a use case for it or a method
+to test it, however the new `nextcloud.objectstore.s3` submodule should
+act as a useful guide for anyone who does wish to implement it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/alot/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-index 579b02a1d9e9..562ec0d2c4dc 100644
---- a/pkgs/development/python-modules/alot/default.nix
-+++ b/pkgs/development/python-modules/alot/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, python, fetchFromGitHub, isPy3k
-+{ lib, buildPythonPackage, python, fetchFromGitHub, isPy3k, pytestCheckHook
- , notmuch2, urwid, urwidtrees, twisted, python_magic, configobj, mock, file, gpgme
- , service-identity, gnupg, sphinx, gawk, procps, future , withManpage ? false
- }:
-@@ -35,11 +35,14 @@ buildPythonPackage rec {
-     gpgme
-   ];
- 
--  # some twisted tests need the network (test_env_set... )
--  doCheck = true;
-   postBuild = lib.optionalString withManpage "make -C docs man";
- 
--  checkInputs =  [ gawk future mock gnupg procps ];
-+  checkInputs = [ gawk future mock gnupg procps pytestCheckHook ];
-+  # some twisted tests need internet access
-+  disabledTests = [
-+    "test_env_set"
-+    "test_no_spawn_no_stdin_attached"
-+  ];
- 
-   postInstall = let
-     completionPython = python.withPackages (ps: [ ps.configobj ]);
+GitHub: https://github.com/NixOS/nixpkgs/pull/139604
+base-commit: 976e1fe3fffb6f10c41f6bd0552520a0431c77cf
