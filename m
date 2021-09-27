@@ -1,51 +1,38 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The screen backlight of my laptop cannot be changed using nvidia and gnome wayland
-Date: Mon, 27 Sep 2021 13:17:05 +0000
-Message-ID: <139627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simavr: 1.5 -> 1.7
+Date: Mon, 27 Sep 2021 13:19:22 +0000
+Message-ID: <139628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139627
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139628
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Build works fine on x86_64-linux even without `"-Wno-error=stringop-truncation"`. Not sure if it is still needed for other targets.
 
-My laptop (thinkpad x1 extreme gen2) has an intel gpu and an nvidia gpu. I disable the intel gpu in BIOS and use the nvidia gpu alone because in this case, it is much easier for me to use external display.
+###### Motivation for this change
 
-On nixos, I cannot change the backlight using gnome wayland session. I can if I switch to x11 session.
+#138460
 
-I also have gentoo installed on my laptop, and using gentoo I can change the backlight.
+###### Things done
 
-I find that on nixos, `/sys/class/backlight` is empty, both on wayland and x11 session. However, on gentoo, it has a item and I can write to one file to change my screen backlight.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set a laptop to only use an nvidia card
-2. install nixos
-3. login to gnome wayland session
-
-### Expected behavior
-I can change the screen backlight using gnome's icon.
-
-### Screenshots
-the icon to change screen backlight doesn't show up.
-![cannot_change_screen_backlight](https://user-images.githubusercontent.com/75130626/134912918-f5d80524-7e0c-4f64-a027-1241f84167ed.png)
-
-
-### Notify maintainers
-no maintainer for now. @baracoder drops the maintainership a few days ago
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.64, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139627
+GitHub: https://github.com/NixOS/nixpkgs/pull/139628
+base-commit: c553f34417c3080c42dfaa40d75912c15ae989e7
