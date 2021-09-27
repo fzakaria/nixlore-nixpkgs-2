@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 6.0.0 -> 6.1.0
-Date: Mon, 27 Sep 2021 14:22:52 +0000
-Message-ID: <135877.c927924462@nixpkgs.nixlore.dev>
-In-Reply-To: <135877@nixpkgs.nixlore.dev>
-References: <135877@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
+Date: Mon, 27 Sep 2021 19:09:10 +0000
+Message-ID: <135828.c928189765@nixpkgs.nixlore.dev>
+In-Reply-To: <135828@nixpkgs.nixlore.dev>
+References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135877#issuecomment-927924462
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-928189765
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be able to remove this now:
-
-```sh
-    # TODO: On aarch64-darwin, we automatically codesign everything, but qemu
-    # needs specific entitlements and does its own signing. This codesign
-    # command fails, but we have no fix at the moment, so this disables it.
-    # This means `-accel hvf` is broken for now, on aarch64-darwin only.
-    substituteInPlace meson.build \
-      --replace 'if exe_sign' 'if false'
-```
+So uh. I finally got some time to investigate this. I got a bunch of dumps from other people's boards running different distros/firmwares/dtc versions, and my god the DTs are all over the place. It seems like a better approach would be to compare two boards running the exact same software. Unfortunately, I can't get my hands on a B0 stepping board :( Is there anyone with an older board here who would be willing to flash, say, the latest Raspbian image from the website, dump the DT and compare notes?
