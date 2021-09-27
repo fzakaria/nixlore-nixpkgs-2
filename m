@@ -1,37 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] rPackages.sodium: fix build
-Date: Mon, 27 Sep 2021 08:23:37 +0000
-Message-ID: <139609.patch.1af3c3289766@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] rPackages.arrangements: fix build
+Date: Mon, 27 Sep 2021 08:23:38 +0000
+Message-ID: <139609.patch.17ffaf2a07c5@nixpkgs.nixlore.dev>
 In-Reply-To: <139609@nixpkgs.nixlore.dev>
 References: <139609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139609/commits/1af3c32897666703384e747eda198666514f94de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139609/commits/17ffaf2a07c561ebb4703ffc78d62c503b8af643
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index c574305ac776..0dc2c5b19588 100644
+index 0dc2c5b19588..4eee9e1eccd1 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -977,6 +977,14 @@ let
-       '';
-     });
- 
-+    sodium = old.sodium.overrideDerivation (attrs: with pkgs; {
-+      preConfigure = ''
-+        patchShebangs configure
-+      '';
-+      nativeBuildInputs = [ pkg-config ] ++ attrs.nativeBuildInputs;
-+      buildInputs = [ libsodium.dev ] ++ attrs.buildInputs;
-+    });
-+
+@@ -472,6 +472,7 @@ let
+     qpdf = with pkgs; [ libjpeg.dev zlib.dev ];
+     vcfR = with pkgs; [ zlib.dev ];
+     bio3d = with pkgs; [ zlib.dev ];
++    arrangements = with pkgs; [ gmp.dev ];
    };
- in
-   self
+ 
+   packagesRequireingX = [
