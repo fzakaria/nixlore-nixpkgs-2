@@ -1,17 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ardour_5 fails to build: error: invalid conversion from 'volatile void*' to 'void*'
-Date: Mon, 27 Sep 2021 18:50:22 +0000
-Message-ID: <139549.c928176022@nixpkgs.nixlore.dev>
-In-Reply-To: <139549@nixpkgs.nixlore.dev>
-References: <139549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] coreutils: 8.32 -> 9.0
+Date: Mon, 27 Sep 2021 19:45:54 +0000
+Message-ID: <139541.c928214884@nixpkgs.nixlore.dev>
+In-Reply-To: <139541@nixpkgs.nixlore.dev>
+References: <139541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139549#issuecomment-928176022
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139541#issuecomment-928214884
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that still the case @magnetophon ?
-
-Yes it is, but I'm not sure it's worth the effort to fix Ardour 5.
+This is probably good to go now. I was able to build:
+- The small channel on x86_64-linux
+- stdenv for x86_64-darwin
+- Parts of the small channel on aarch64 due to my limited computing resources on that platform. No builds failed, just most of them are still running. Succeeding are stdenv, gettext, and vim
