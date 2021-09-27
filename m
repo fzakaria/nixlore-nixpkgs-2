@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanorc: 2020-10-10 -> 2020-10-10
-Date: Mon, 27 Sep 2021 02:31:39 +0000
-Message-ID: <139590.patch.7724c8b59860@nixpkgs.nixlore.dev>
-In-Reply-To: <139590@nixpkgs.nixlore.dev>
-References: <139590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leo-editor: add meta.mainProgram
+Date: Mon, 27 Sep 2021 02:39:46 +0000
+Message-ID: <139591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139590/commits/7724c8b59860c86b8830e04e65fbdb79fe4ec8ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139591
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/nanorc/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/nano/nanorc/default.nix b/pkgs/applications/editors/nano/nanorc/default.nix
-index fcec55871aa8..7813272e5d6b 100644
---- a/pkgs/applications/editors/nano/nanorc/default.nix
-+++ b/pkgs/applications/editors/nano/nanorc/default.nix
-@@ -26,14 +26,7 @@ in stdenv.mkDerivation rec {
-     #!${stdenv.shell}
-     set -o errexit
-     PATH=${
--      lib.makeBinPath [
--        common-updater-scripts
--        coreutils
--        git
--        gnused
--        nix
--        nixfmt
--      ]
-+      lib.makeBinPath [ common-updater-scripts coreutils git gnused nix nixfmt ]
-     }
-     oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"' | sed 's|\\.|-|g')"
-     latestTag="$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags git@github.com:${owner}/${repo} '*.*.*' | tail --lines=1 | cut --delimiter='/' --fields=3)"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139591
+base-commit: 7097c8fef12fa818982e8e99aef238e4cd4b2311
