@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
-Date: Mon, 27 Sep 2021 08:56:23 +0000
-Message-ID: <139201.c927665627@nixpkgs.nixlore.dev>
-In-Reply-To: <139201@nixpkgs.nixlore.dev>
-References: <139201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2021-09-26
+Date: Mon, 27 Sep 2021 09:10:47 +0000
+Message-ID: <139554.c927677374@nixpkgs.nixlore.dev>
+In-Reply-To: <139554@nixpkgs.nixlore.dev>
+References: <139554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#issuecomment-927665627
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139554#issuecomment-927677374
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dpausp Good catch! I've removed the update :)
+nixos -small is all green 🎉  https://hydra.nixos.org/eval/1708273
