@@ -1,47 +1,34 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alot: 0.9.1 -> 0.10
-Date: Mon, 27 Sep 2021 07:58:05 +0000
-Message-ID: <139603.c927623165@nixpkgs.nixlore.dev>
-In-Reply-To: <139603@nixpkgs.nixlore.dev>
-References: <139603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Expose packdir
+Date: Mon, 27 Sep 2021 08:20:54 +0000
+Message-ID: <139608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139603#issuecomment-927623165
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139608
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff fixed.
+###### Motivation for this change
 
-Does anybody know how I can exclude certain unittests? alot uses `python setup.py test` with the standard lib unitests module from python.  There are exactly two tests that fail in NixOS' sandbox:
-```
-======================================================================
-FAIL: test_no_spawn_no_stdin_attached (tests.commands.test_global.TestExternalCommand)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests/utilities.py", line 189, in _actual
-    return loop.run_until_complete(coro(*args, **kwargs))
-  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/asyncio/base_events.py", line 642, in run_until_complete
-    return future.result()
-  File "/build/source/tests/commands/test_global.py", line 129, in test_no_spawn_no_stdin_attached
-    ui.notify.assert_not_called()
-  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
-    raise AssertionError(msg)
-AssertionError: Expected 'notify' to not have been called. Called 1 times.
-Calls: [call('editor has exited with error code 1 -- No stderr output', priority='error')].
+###### Things done
 
-======================================================================
-FAIL: test_env_set (tests.test_helper.TestCallCmdAsync)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/tests/utilities.py", line 189, in _actual
-    return loop.run_until_complete(coro(*args, **kwargs))
-  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/asyncio/base_events.py", line 642, in run_until_complete
-    return future.result()
-  File "/build/source/tests/test_helper.py", line 433, in test_env_set
-    self.assertEqual(ret[0], 'bar')
-AssertionError: '' != 'bar'
-+ bar
-```
- and because of this we have `doCheck=false` in the alot derivation.  I would like to deactivate these two and run the remaining tests.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139608
+base-commit: 92357f5e0b89f314c0edab52f04d9d9610b98155
