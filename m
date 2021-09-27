@@ -1,44 +1,36 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astroid: 2.5.1 -> 2.5.3
-Date: Mon, 27 Sep 2021 16:27:00 +0000
-Message-ID: <139643.patch.26ce35424044@nixpkgs.nixlore.dev>
-In-Reply-To: <139643@nixpkgs.nixlore.dev>
-References: <139643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages: tls: 0.13.2 -> 0.14.0; x509: 0.14.0 -> 0.15.0; macaddr: 5.1.0 -> 5.2.0
+Date: Mon, 27 Sep 2021 16:31:38 +0000
+Message-ID: <139644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139643/commits/26ce354240440c354553653474ef10bcacd4abdc
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139644
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not update to the latest version from the 2.5.x range,
-since the build fails with that. It appears to be trying to access
-an url, which is not allowed in the sandbox.
+###### Motivation for this change
 
-Since this is just a drive-by, I think this is better than keeping
-all those packages broken on hydra, since the build is broken with 2.5.1
+Update `tls` to 0.14.0 and `x509` to 0.15.0, the latter also requires a newer `ipaddr` module
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/astroid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-index d6fda529d5da..ae7b50a43239 100644
---- a/pkgs/development/python-modules/astroid/default.nix
-+++ b/pkgs/development/python-modules/astroid/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "astroid";
--  version = "2.5.1";
-+  version = "2.5.3";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "cfc35498ee64017be059ceffab0a25bedf7548ab76f2bea691c5565896e7128d";
-+    sha256 = "sha256-rWO4VSxwk5VolmgRoIjvC8iA+ZokoAg0q9DjaBtRT5E=";
-   };
- 
-   # From astroid/__pkginfo__.py
+GitHub: https://github.com/NixOS/nixpkgs/pull/139644
+base-commit: 155a060e96fa493e579b3f942930d849a4477042
