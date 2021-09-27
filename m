@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ciso8601: 2.1.3 -> 2.2.0
-Date: Sun, 26 Sep 2021 12:33:41 +0000
-Message-ID: <133325.c927298781@nixpkgs.nixlore.dev>
-In-Reply-To: <133325@nixpkgs.nixlore.dev>
-References: <133325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Mon, 27 Sep 2021 11:56:22 +0000
+Message-ID: <133189.c927800590@nixpkgs.nixlore.dev>
+In-Reply-To: <133189@nixpkgs.nixlore.dev>
+References: <133189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133325#issuecomment-927298781
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-927800590
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/pull/56678
+I'm fine with the broken mark, we didn't have a module for it anyway (pending me finishing #98735 with a test)? I'll hopefully find some time to fix or replace it eventually, but that time is not now :/
