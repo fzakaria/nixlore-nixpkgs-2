@@ -1,45 +1,36 @@
 From: "mitchmindtree" <mail@mitchellnordine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/nextcloud: Make `objectstore.s3.useSsl` explicitly true by default
-Date: Mon, 27 Sep 2021 07:23:21 +0000
-Message-ID: <139604.patch.fbffaddefe1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/nextcloud: Account for nix_read_secret refactor in exception msg
+Date: Mon, 27 Sep 2021 07:23:22 +0000
+Message-ID: <139604.patch.a539a82707ba@nixpkgs.nixlore.dev>
 In-Reply-To: <139604@nixpkgs.nixlore.dev>
 References: <139604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604/commits/fbffaddefe1db5b7ba0a86b302902311d8c06411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604/commits/a539a82707bad3c644fe5537300808e040540ae5
 X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to match the nextcloud default behaviour observed here:
-
-https://github.com/nextcloud/server/blob/e2116e2fb226890341c548e3f7d79c0ac63c1b06/lib/private/Files/ObjectStore/S3ConnectionTrait.php#L83
+Previously, the `nix_read_pwd` function was only used for reading the
+`dbpassFile`, however it has since been refactored to handle reading
+other secret files too. This fixes the message of the exception that is
+thrown in the case that the file is not present so that it no longer
+refers specifically to the `dbpass` file.
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index f2b50ec43a4c..7794cf4518f1 100644
+index 7794cf4518f1..e9673f8367b6 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -368,8 +368,8 @@ in {
-             '';
-           };
-           useSsl = mkOption {
--            type = types.nullOr types.bool;
--            default = null;
-+            type = types.bool;
-+            default = true;
-             description = ''
-               Use SSL for objectstore access.
-             '';
-@@ -573,7 +573,7 @@ in {
-               'secret' => nix_read_secret('${s3.secretFile}'),
-               ${optionalString (s3.hostname != null) "'hostname' => '${s3.hostname}',"}
-               ${optionalString (s3.port != null) "'port' => ${toString s3.port},"}
--              ${optionalString (s3.useSsl != null) "'use_ssl' => ${boolToString s3.useSsl},"}
-+              'use_ssl' => ${boolToString s3.useSsl},
-               ${optionalString (s3.region != null) "'region' => '${s3.region}',"}
-               'use_path_style' => ${boolToString s3.usePathStyle},
-             ],
+@@ -585,7 +585,7 @@ in {
+               function nix_read_secret($file) {
+                 if (!file_exists($file)) {
+                   throw new \RuntimeException(sprintf(
+-                    "Cannot start Nextcloud, dbpass file %s set by NixOS doesn't seem to "
++                    "Cannot start Nextcloud, secret file %s set by NixOS doesn't seem to "
+                     . "exist! Please make sure that the file exists and has appropriate "
+                     . "permissions for user & group 'nextcloud'!",
+                     $file
