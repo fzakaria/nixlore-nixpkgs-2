@@ -1,24 +1,34 @@
-From: "meisme-dev" <meisme-dev@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Timeshift request
-Date: Mon, 27 Sep 2021 20:22:04 +0000
-Message-ID: <139659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] polkadot: 0.9.9-1 -> 0.9.10
+Date: Mon, 27 Sep 2021 20:27:50 +0000
+Message-ID: <139660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139659
-X-GitHub-Login: meisme-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139660
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Timeshift is a utility to create BTRFS or rsync snapshots. It'd be really cool to have on NixOS.
+###### Motivation for this change
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/teejee2008/timeshift
-* source URL: https://github.com/teejee2008/timeshift
-* license: LGPL
-* platforms: linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139659
+GitHub: https://github.com/NixOS/nixpkgs/pull/139660
+base-commit: c21ba4f7bb4a3d621eb1d187e6b5e816bb85380c
