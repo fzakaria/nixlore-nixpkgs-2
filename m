@@ -1,25 +1,32 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hck: 0.6.5 -> 0.6.6
-Date: Mon, 27 Sep 2021 15:09:34 +0000
-Message-ID: <139626.r764408636@nixpkgs.nixlore.dev>
-In-Reply-To: <139626@nixpkgs.nixlore.dev>
-References: <139626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ppx_deriving_yaml: init at 0.1.0
+Date: Mon, 27 Sep 2021 15:15:19 +0000
+Message-ID: <139635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139626#pullrequestreview-764408636
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
 
-##### Reviewed points
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] <strike>all depending packages build</strike>
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139635
+base-commit: b7bd131f9cf43b2511de11bec36d50a4fd431077
