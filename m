@@ -1,17 +1,16 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
-Date: Sun, 26 Sep 2021 23:07:05 +0000
-Message-ID: <138109.r763743241@nixpkgs.nixlore.dev>
-In-Reply-To: <138109@nixpkgs.nixlore.dev>
-References: <138109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
+Date: Mon, 27 Sep 2021 01:18:01 +0000
+Message-ID: <138479.c927428468@nixpkgs.nixlore.dev>
+In-Reply-To: <138479@nixpkgs.nixlore.dev>
+References: <138479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109#pullrequestreview-763743241
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-927428468
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hrhino <hrhino@users.noreply.github.com>
+The change looks good to me, I would say feel free to merge.
+I unfortunately don't see a better solution for now than an override for `qlandkartegt`
