@@ -1,37 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pathvalidate: 2.4.1 -> 2.5.0
-Date: Mon, 27 Sep 2021 10:13:54 +0000
-Message-ID: <139617.patch.8fc2bda3c44f@nixpkgs.nixlore.dev>
-In-Reply-To: <139617@nixpkgs.nixlore.dev>
-References: <139617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie: 2.4.0 -> 2.5.0
+Date: Mon, 27 Sep 2021 10:55:41 +0000
+Message-ID: <139618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139617/commits/8fc2bda3c44fe57c309b394d69dd051c57e01080
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pathvalidate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2.5.0
 
-diff --git a/pkgs/development/python-modules/pathvalidate/default.nix b/pkgs/development/python-modules/pathvalidate/default.nix
-index 75dff606e9b9..101c0c8e9de4 100644
---- a/pkgs/development/python-modules/pathvalidate/default.nix
-+++ b/pkgs/development/python-modules/pathvalidate/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "pathvalidate";
--  version = "2.4.1";
-+  version = "2.5.0";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-PJvZTH7CPpz7IR/741audfl51sCZosdF7pSQ9STzJGg=";
-+    sha256 = "119ba36be7e9a405d704c7b7aea4b871c757c53c9adc0ed64f40be1ed8da2781";
-   };
- 
-   # Requires `pytest-md-report`, causing infinite recursion.
+Change log: https://github.com/httpie/httpie/releases/tag/2.5.0
+
+- Switch from `docutils` to `pandoc` (upstream uses Markdown now for the docs instead of rst)
+- Use `installShellFiles` for man page and bash completions
+- Use `disabledTests` and `pytestFlagsArray`
+- No longer ship `AUTHORS.md`, `CHANGELOG.md` and `CONTRIBUTING.md`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139618
+base-commit: 5086684eadd9577b374522a767368fb6b1dd2f1d
