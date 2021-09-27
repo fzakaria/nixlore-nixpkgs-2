@@ -1,40 +1,36 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chrysalis: 0.8.4 -> 0.8.5
-Date: Mon, 27 Sep 2021 22:47:56 +0000
-Message-ID: <139667.patch.54d2bd8df5de@nixpkgs.nixlore.dev>
-In-Reply-To: <139667@nixpkgs.nixlore.dev>
-References: <139667@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coq-ext-lib:_0.11.3_=E2=86=92_0.11.4?=
+Date: Mon, 27 Sep 2021 22:53:45 +0000
+Message-ID: <139668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139667/commits/54d2bd8df5dedfcb710c6f092d798a259066cbaf
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139668
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/chrysalis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
-index 55560c50f13f..3332a08f2288 100644
---- a/pkgs/applications/misc/chrysalis/default.nix
-+++ b/pkgs/applications/misc/chrysalis/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "chrysalis";
--  version = "0.8.4";
-+  version = "0.8.5";
- in appimageTools.wrapAppImage rec {
-   name = "${pname}-${version}-binary";
- 
-@@ -10,7 +10,7 @@ in appimageTools.wrapAppImage rec {
-     inherit name;
-     src = fetchurl {
-       url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
--      sha256 = "b41f3e23dac855b1588cff141e3d317f96baff929a0543c79fccee0c6f095bc7";
-+      sha256 = "1vgymc99nci8rdq8hd7i98x77x45jnpcmhgb8v7fzsz3br6raxcm";
-     };
-   };
- 
+Support for Coq 8.14
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139668
+base-commit: d0e4e9b474742efe4100f26d46394e51ab8a8182
