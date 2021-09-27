@@ -1,39 +1,39 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] linux: 4.4.284 -> 4.4.285
-Date: Mon, 27 Sep 2021 09:57:39 +0000
-Message-ID: <139615.patch.d1df9958b644@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] linux: 4.9.283 -> 4.9.284
+Date: Mon, 27 Sep 2021 09:57:40 +0000
+Message-ID: <139615.patch.05e033d6f12a@nixpkgs.nixlore.dev>
 In-Reply-To: <139615@nixpkgs.nixlore.dev>
 References: <139615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139615/commits/d1df9958b64444ccc224e2d1d0219ce2b3f179b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139615/commits/05e033d6f12ad728716f63c01bc61877671b165e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bae26c4e05ddb2cf032e875c4a8d2ba06e44e4c0)
+(cherry picked from commit bb9a54d5ee3c1d28e64ff0a05cd0960a4313cf93)
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 5d8f535fe4f8..33afb0f98520 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 552fe1434484..6128c35eb4b9 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
 @@ -1,13 +1,13 @@
  { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.4.284";
-+  version = "4.4.285";
-   extraMeta.branch = "4.4";
+-  version = "4.9.283";
++  version = "4.9.284";
+   extraMeta.branch = "4.9";
    extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "00xkd2p181cfkys4nri93xy7snmn8g2481x3qz0js7g9p3kz5bqf";
-+    sha256 = "0h8jzb2cg0wg4s07iqkghfxkxrnlxadwk3i3gvg2xs3ra0wrisp1";
+-    sha256 = "0pdh1lyhdp5c5n39wpr622kgchgf30iqk853a2rv9m3s3fry50lm";
++    sha256 = "0054b0cm0h2mbf6rxzdgd3c2rfz7xa32qkyr5lv58l2852hf0ri8";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_9 ];
