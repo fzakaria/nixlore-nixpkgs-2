@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] coreutils: 8.32 -> 9.0
-Date: Mon, 27 Sep 2021 09:30:00 +0000
-Message-ID: <139541.c927691820@nixpkgs.nixlore.dev>
-In-Reply-To: <139541@nixpkgs.nixlore.dev>
-References: <139541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Kernels 2021-09-26
+Date: Mon, 27 Sep 2021 09:57:38 +0000
+Message-ID: <139551.c927710798@nixpkgs.nixlore.dev>
+In-Reply-To: <139551@nixpkgs.nixlore.dev>
+References: <139551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139541#issuecomment-927691820
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139551#issuecomment-927710798
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Still seems to fail on aarch64-linux while building coreutils in the checkPhase~~
-```
-FAIL: tests/tail-2/assert
-=========================
-
-x
-==> a <==
-x
-
-==> foo <==
-FAIL tests/tail-2/assert.sh (exit status: 1)
-```
-Test seems flaky on aarch64
+Successfully created backport PR #139615 for `release-21.05`.
