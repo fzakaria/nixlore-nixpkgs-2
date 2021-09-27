@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Mon, 27 Sep 2021 06:14:28 +0000
-Message-ID: <138479.c927563807@nixpkgs.nixlore.dev>
-In-Reply-To: <138479@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev>
+Subject: Re: writeResholve and writeResholveBin
+Date: Mon, 27 Sep 2021 07:01:09 +0000
+Message-ID: <138442.closed.1632726069@nixpkgs.nixlore.dev>
+In-Reply-To: <138442@nixpkgs.nixlore.dev>
+References: <138442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-927563807
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138442
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir I added all overrides necessary to make `qtlandkartegt` use to the exact same dependencies as before this PR to `all-packages.nix`. Actually, they are only the same modulo the removal of `preCheck` from the expression for `proj_7`. Please test whether everything works as expected.
+Closed.
