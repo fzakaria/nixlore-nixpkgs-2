@@ -1,37 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Mon, 27 Sep 2021 20:56:15 +0000
-Message-ID: <135828.c928271152@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 20:59:49 +0000
+Message-ID: <135828.c928274047@nixpkgs.nixlore.dev>
 In-Reply-To: <135828@nixpkgs.nixlore.dev>
 References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-928271152
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-928274047
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hints:
+The revision might not be enough, at least I can't find any definite information saying 1.4 boards only use C0 SoCs... 
 
- - https://www.raspberrypi.org/documentation/computers/raspberry-pi.html#new-style-revision-codes
- - https://www.raspberrypi.org/documentation/computers/raspberry-pi.html#new-style-revision-codes
- - https://source.denx.de/u-boot/u-boot/-/blob/v2021.07/board/raspberrypi/rpi/rpi.c#L451-456
+We should be able to just read the same register TianoCore does though. 
 
-Comparing some Raspberry Pi 4B identifiers found:
+I'm still trying to figure out if ft_board_setup is called in the generic boot process, but honestly it might be easier to just look at the log once I get the board hooked up to a display again. 
 
-```
-  "NOQuuuWuF MMM CCCC PPPP TTTTTTTT RRRR"
-0xa03111: "1 010 0000 0011 00010001 0001" 
-0xc03111: "1 100 0000 0011 00010001 0001"
-0xc03112: "1 100 0000 0011 00010001 0010"
-0xd03114: "1 101 0000 0011 00010001 0100"
-```
-
-I think here we have that info in the Revision fields. The manufacturers shouldn't matter (they won't), and everything else is the same.
-
-In that U-Boot link they're reading the Type fields.
-
-A new data point would need to be saved for the revision. This data point can then be used in `ft_board_setup`.
-
-Another required patch will be handling of `ft_board_setup` in the generic distro boot, separate but intrinsically linked for our needs.
+Either way, I should probably go sleep now and figure this out tomorrow.
