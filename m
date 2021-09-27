@@ -1,35 +1,62 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] onionshare: 2.3.3 -> 2.4
-Date: Mon, 27 Sep 2021 07:51:29 +0000
-Message-ID: <139606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] onionshare: 2.3.3 -> 2.4
+Date: Mon, 27 Sep 2021 07:51:30 +0000
+Message-ID: <139606.patch.be3835ee2861@nixpkgs.nixlore.dev>
+In-Reply-To: <139606@nixpkgs.nixlore.dev>
+References: <139606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139606/commits/be3835ee286190faeb28b44916d96e60d132aa97
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/onionshare/onionshare/releases/tag/v2.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139606
-base-commit: e6f186cd95e0f1d57a8de2f0afc15431dfb4db99
+ pkgs/applications/networking/onionshare/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+index f80fb3a73953..db7769a3c86c 100644
+--- a/pkgs/applications/networking/onionshare/default.nix
++++ b/pkgs/applications/networking/onionshare/default.nix
+@@ -12,6 +12,7 @@
+   psutil,
+   pyqt5,
+   pycrypto,
++  pynacl,
+   pyside2,
+   pytestCheckHook,
+   qrcode,
+@@ -23,12 +24,12 @@
+ }:
+ 
+ let
+-  version = "2.3.3";
++  version = "2.4";
+   src = fetchFromGitHub {
+-    owner = "micahflee";
++    owner = "onionshare";
+     repo = "onionshare";
+     rev = "v${version}";
+-    sha256 = "sha256-wU2020RNXlwJ2y9uzcLxIX4EECev1Z9YvNyiBalLj/Y=";
++    sha256 = "sha256-Lclm7mIkaAkQpWcNILTRJtLA43dpiyHtWAeHS2r3+ZQ=";
+   };
+   meta = with lib; {
+     description = "Securely and anonymously send and receive files";
+@@ -77,6 +78,7 @@ in rec {
+       stem
+       psutil
+       pycrypto
++      pynacl
+       requests
+       unidecode
+     ];
+@@ -98,6 +100,7 @@ in rec {
+     disabledTests = [
+       "test_firefox_like_behavior"
+       "test_if_unmodified_since"
++      "test_get_tor_paths_linux"  # expects /usr instead of /nix/store
+     ];
+   };
+ 
