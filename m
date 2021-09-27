@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Kernels 2021-09-26
-Date: Mon, 27 Sep 2021 00:07:56 +0000
-Message-ID: <139551.c927399694@nixpkgs.nixlore.dev>
-In-Reply-To: <139551@nixpkgs.nixlore.dev>
-References: <139551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytcc: 2.3.0 -> 2.4.1
+Date: Mon, 27 Sep 2021 00:08:12 +0000
+Message-ID: <139531.merged.1632701292@nixpkgs.nixlore.dev>
+In-Reply-To: <139531@nixpkgs.nixlore.dev>
+References: <139531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139551#issuecomment-927399694
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139531
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit Can you check whether those failures are expected? Seems like many hardened kernels aren't building at all.
+Merged into master as 9ce9796bd932db525803360e3f1b6ddaf2e2e30e.
