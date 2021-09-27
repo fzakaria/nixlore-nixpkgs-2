@@ -1,27 +1,25 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Mon, 27 Sep 2021 19:28:39 +0000
-Message-ID: <135828.c928203813@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 19:37:12 +0000
+Message-ID: <135828.c928209103@nixpkgs.nixlore.dev>
 In-Reply-To: <135828@nixpkgs.nixlore.dev>
 References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-928203813
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-928209103
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 I really don't want to imply you're doing something you don't need to. But I'm curious as to why you're comparing the DTs that way.
+> I guess the only other relevant thing here is that there could be other FDT nodes that the firmware modifies when handling the dtb file?
 
-Given your workaround works, I'm 99.9% sure you found the actual problem. I guess the only other relevant thing here is that there could be other FDT nodes that the firmware modifies when handling the dtb file?
+Yep, exactly this. There are a few references to the firmware modifying "a lot" or "a bunch" of things in the DT before boot by the Pi Foundation engineers, so I think we should at least be aware of all of them. 
 
-Anything else I'm missing?
+> As for myself, I think the solution will be to make U-Boot aware that on the bcm2711 Raspberry Pi family of boards it needs to transmit the innate dma-range property for the &emmc2bus node to any new FDT. And sadly any softwarey/firmwarey bit that loads a new FDT will need to somehow know about that vendor-specific quirk.
 
-I want to stress out that **I want to hear your thoughts about that**.
+That is the approach I'm hoping to take as well, but before we do that, I really want to make sure nothing else in the DT is affected in a meaningful way. 
 
-As for myself, I think the solution will be to make U-Boot aware that on the bcm2711 Raspberry Pi family of boards it needs to transmit the innate `dma-range` property for the `&emmc2bus` node to any new FDT. And sadly **any softwarey/firmwarey bit that loads a new FDT will need to somehow know about that vendor-specific quirk**.
+> The actual solution would be to never load a full replacement for the innate FDT, but that's not how mainline Linux is designed.
 
-Alternatively, the kernels could be made aware of that deficiency with a kind of quirk, but that won't help with non-Linux OS.
-
-The *actual* solution would be to never load a full replacement for the innate FDT, but that's not how mainline Linux is designed.
+Notably the FDT isn't actually _innate_ here - it's loaded from the firmware partition, patched by the bootloader, then passed back into the kernel. We could potentially abuse this in horrible ways - e.g. have a custom uboot that writes the right DT to the right place and then reboots the board to let the firmware patch it?
