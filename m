@@ -1,16 +1,19 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] all-packages: expose wine64Packages
-Date: Mon, 27 Sep 2021 23:40:32 +0000
-Message-ID: <139656.c928452210@nixpkgs.nixlore.dev>
-In-Reply-To: <139656@nixpkgs.nixlore.dev>
-References: <139656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xmlschema: 1.7.1 -> 1.8.0
+Date: Mon, 27 Sep 2021 23:43:18 +0000
+Message-ID: <139636.r764842991@nixpkgs.nixlore.dev>
+In-Reply-To: <139636@nixpkgs.nixlore.dev>
+References: <139636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139656#issuecomment-928452210
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139636#pullrequestreview-764842991
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good generally (if it eval/builds).
-Although, to we need wine64 stuff separately?
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
