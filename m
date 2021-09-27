@@ -1,25 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfs: unstable-2021-06-25 -> unstable-2021-09-21
-Date: Mon, 27 Sep 2021 09:16:56 +0000
-Message-ID: <139461.c927682416@nixpkgs.nixlore.dev>
-In-Reply-To: <139461@nixpkgs.nixlore.dev>
-References: <139461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lowdown: 0.8.6 -> 0.9.0; nixUnstable: 2.4pre20210922 -> 2.4pre20211001
+Date: Mon, 27 Sep 2021 09:28:33 +0000
+Message-ID: <139234.c927690817@nixpkgs.nixlore.dev>
+In-Reply-To: <139234@nixpkgs.nixlore.dev>
+References: <139234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139461#issuecomment-927682416
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139234#issuecomment-927690817
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why it shows linuxKernel.packages.linux_4_4.apfs as "failed to build" since it is explicitly marked as broken.
-This is what nixpkgs-review prints on my machine:
-
-3 packages marked as broken and skipped:
-linuxKernel.packages.linux_4_4.apfs linuxKernel.packages.linux_latest_libre.apfs linuxKernel.packages.linux_libre.apfs
-
-5 packages failed to build:
-linuxKernel.packages.linux_4_14_hardened.apfs linuxKernel.packages.linux_4_19_hardened.apfs linuxKernel.packages.linux_hardened.apfs linuxKernel.packages.linux_5_14_hardened.apfs linuxKernel.packages.linux_5_4_hardened.apfs
-
-12 packages built:
-linuxKernel.packages.linux_4_14.apfs linuxKernel.packages.linux_4_19.apfs linuxKernel.packages.linux_4_9.apfs linuxKernel.packages.linux_5_10.apfs linuxKernel.packages.linux_5_13.apfs linuxKernel.packages.linux_5_13_hardened.apfs linuxKernel.packages.linux_5_14.apfs linuxKernel.packages.linux_5_4.apfs linuxKernel.packages.linux_lqx.apfs linuxKernel.packages.linux_testing_bcachefs.apfs linuxKernel.packages.linux_xanmod.apfs linuxKernel.packages.linux_zen.apfs
+@ofborg build lowdown
