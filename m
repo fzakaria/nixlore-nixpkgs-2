@@ -1,15 +1,20 @@
-From: "Creator54" <Creator54@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] streamlit: 0.50.2 -> 0.89.0
-Date: Mon, 27 Sep 2021 22:31:10 +0000
-Message-ID: <139295.closed.1632781870@nixpkgs.nixlore.dev>
-In-Reply-To: <139295@nixpkgs.nixlore.dev>
-References: <139295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.17 -> 6.18
+Date: Mon, 27 Sep 2021 23:42:42 +0000
+Message-ID: <139413.r764842709@nixpkgs.nixlore.dev>
+In-Reply-To: <139413@nixpkgs.nixlore.dev>
+References: <139413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139295
-X-GitHub-Login: Creator54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139413#pullrequestreview-764842709
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM!
+At least combined wow build works for me.
+
+Reviewed-by: avnik <avnik@users.noreply.github.com>
