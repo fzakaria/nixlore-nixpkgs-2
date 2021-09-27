@@ -1,29 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
-Date: Sun, 26 Sep 2021 13:58:15 +0000
-Message-ID: <107056.rc716208408@nixpkgs.nixlore.dev>
-In-Reply-To: <107056.rc715959022@nixpkgs.nixlore.dev>
-References: <107056@nixpkgs.nixlore.dev> <107056.rc715959022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: Support secure config file
+Date: Mon, 27 Sep 2021 12:00:53 +0000
+Message-ID: <107323.c927803571@nixpkgs.nixlore.dev>
+In-Reply-To: <107323@nixpkgs.nixlore.dev>
+References: <107323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r716208408
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107323#issuecomment-927803571
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/gnudatalanguage/default.nix b/pkgs/development/interpreters/gnudatalanguage/default.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +, libjpeg # for hdf4 and hdf5
-> +, enableLibtirpc ? stdenv.isLinux, libtirpc
-> +, pythonInterpreter ? python3, python3
-> +, enableMPI ? (stdenv.isLinux || stdenv.isDarwin)
-> +# Choose mpich because of it builds on aarch and darwin
-> +, libraryMPI ? mpich # alt: openmpi
-> +, mpich
-> +# Unfree optional dependency
+Hi @roberth :wave:
 
-> Remember to conditionally update `meta.licenses` accordingly.
+Your ideas here ended up being a bit of a pattern for me in a few nixops networks I have:
+```nix
+services.foo.settings = {
+  # blah blah
+};
+deployments.keys."foo.conf" = {
+  text = generators.toKeyValue { } cfg.settings;
+  user = "foo";
+  group = "foo";
+  destDir = stateDir;
+};
+```
 
-This is not needed IMO, because no matter what is the license of `gnudatalanguage`, with szip enabled it will result in evaluating `szip` which will result in a evaluation failure for `gnudatalanguage` itself as well - with the known error message indicating what line the evaluation failure came from which indicates what package in the dependencies has an unfree license..
+Secrets management can be a real hassle in NixOS. Not that I have thought it out too much, but I don't see any real problems if we were to add some sort of mechanism like `deployments` to NixOS itself - something that could write files out without touching the nix store.
+
+Do you have any thoughts on that? Good idea? Bad idea? Impractical?
+
+Any feedback appreciated. Thanks!
