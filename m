@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: mark packages as broken when generating package sets
-Date: Mon, 27 Sep 2021 08:32:30 +0000
-Message-ID: <139312.merged.1632731550@nixpkgs.nixlore.dev>
-In-Reply-To: <139312@nixpkgs.nixlore.dev>
-References: <139312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] discourse: 2.7.7 -> 2.7.8, update plugins
+Date: Mon, 27 Sep 2021 08:56:23 +0000
+Message-ID: <139201.c927665627@nixpkgs.nixlore.dev>
+In-Reply-To: <139201@nixpkgs.nixlore.dev>
+References: <139201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139312
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139201#issuecomment-927665627
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 639df4e23ac5d7df3496e51cf356ddf607da4f62.
+@dpausp Good catch! I've removed the update :)
