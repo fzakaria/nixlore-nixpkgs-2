@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: add safe secret handling
-Date: Mon, 27 Sep 2021 08:34:04 +0000
-Message-ID: <134618.rc716474813@nixpkgs.nixlore.dev>
-In-Reply-To: <134618.patch.52b9dd7bf69f@nixpkgs.nixlore.dev>
-References: <134618@nixpkgs.nixlore.dev> <134618.patch.52b9dd7bf69f@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 09:05:04 +0000
+Message-ID: <134618.rc716498737@nixpkgs.nixlore.dev>
+In-Reply-To: <134618.rc716474813@nixpkgs.nixlore.dev>
+References: <134618@nixpkgs.nixlore.dev> <134618.rc716474813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#discussion_r716474813
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#discussion_r716498737
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          For example, if you define your home wifi password as
 
-Can you make this into an `example = ''[...]` and give a literal example of a valid file?
+I thought about this, but how would I show the file content given the option takes a filepath?
+I would have to write `pkgs.writeText "secrets" ''...''`, which seems to suggest putting the secrets into the Nix store, again.
