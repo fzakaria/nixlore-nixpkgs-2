@@ -1,16 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix ssh kerberos by removing duplicate ::1 line in /etc/hosts
-Date: Fri, 24 Sep 2021 23:12:45 +0000
-Message-ID: <129270.c926964300@nixpkgs.nixlore.dev>
-In-Reply-To: <129270@nixpkgs.nixlore.dev>
-References: <129270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GHA: add basic eval checks
+Date: Mon, 27 Sep 2021 20:05:12 +0000
+Message-ID: <129427.rc717006211@nixpkgs.nixlore.dev>
+In-Reply-To: <129427.patch.7904fffeefcd@nixpkgs.nixlore.dev>
+References: <129427@nixpkgs.nixlore.dev> <129427.patch.7904fffeefcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129270#issuecomment-926964300
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129427#discussion_r717006211
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
-and put the networking.nix edit in a separate commit
+> diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    export NIX_PATH=nixpkgs=$TMPDIR/barf.nix
+> +    opts=(--option build-users-group "")
+> +    nix-store --init
+> +
+> +    echo 'abort "Illegal use of <nixpkgs> in Nixpkgs."' > $TMPDIR/barf.nix
+> +
+> +    # Make sure that Nixpkgs does not use <nixpkgs>.
+> +    badFiles=$(find $src/pkgs -type f -name '*.nix' -print | xargs grep -l '^[^#]*<nixpkgs\/' || true)
+
+Is this expected that this `grep`s through nix files, while hitting comments?
