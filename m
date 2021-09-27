@@ -1,15 +1,16 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: add safe secret handling
-Date: Mon, 27 Sep 2021 18:12:44 +0000
-Message-ID: <134618.c928150072@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 19:37:06 +0000
+Message-ID: <134618.c928209049@nixpkgs.nixlore.dev>
 In-Reply-To: <134618@nixpkgs.nixlore.dev>
 References: <134618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#issuecomment-928150072
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#issuecomment-928209049
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Fixup](https://github.com/erikarvstedt/nixpkgs/commits/wpa-safe-ea-3) which simplifies the introductory text to the example. I'm close to the subject matter, but I still had troubles parsing the sentence at first glance 😉.
+Uhm, I think it's less clear: it doesn't explicitely say the variables are placeholders for secrets.
+Let's wait for @turion to comment on this.
