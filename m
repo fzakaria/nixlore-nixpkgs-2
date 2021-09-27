@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Automatically update nodePackages
-Date: Sun, 26 Sep 2021 18:15:32 +0000
-Message-ID: <112831.c927347836@nixpkgs.nixlore.dev>
-In-Reply-To: <112831@nixpkgs.nixlore.dev>
-References: <112831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
+Date: Mon, 27 Sep 2021 04:49:09 +0000
+Message-ID: <112823.c927527679@nixpkgs.nixlore.dev>
+In-Reply-To: <112823@nixpkgs.nixlore.dev>
+References: <112823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112831#issuecomment-927347836
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823#issuecomment-927527679
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This seems like a trivial change that would avoid subtle breakage for users with heavily partitioned systems, will change nothing for users who don't, and is unlikely to introduce any regressions. It will additionally make the list of mountpoints we depend on during boot more explicit. Is there a good reason to not just accept it as-is, given the lack of foreseeable downsides?
