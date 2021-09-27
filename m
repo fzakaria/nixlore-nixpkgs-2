@@ -1,16 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Mon, 27 Sep 2021 01:18:01 +0000
-Message-ID: <138479.c927428468@nixpkgs.nixlore.dev>
-In-Reply-To: <138479@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
+Date: Mon, 27 Sep 2021 03:55:40 +0000
+Message-ID: <138343.c927506188@nixpkgs.nixlore.dev>
+In-Reply-To: <138343@nixpkgs.nixlore.dev>
+References: <138343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479#issuecomment-927428468
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-927506188
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change looks good to me, I would say feel free to merge.
-I unfortunately don't see a better solution for now than an override for `qlandkartegt`
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
