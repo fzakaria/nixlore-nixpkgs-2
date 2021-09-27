@@ -1,34 +1,54 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsce/zxh404.vscode-proto3: init at 0.5.4
-Date: Mon, 27 Sep 2021 04:31:05 +0000
-Message-ID: <139593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsce/zxh404.vscode-proto3: init at 0.5.4
+Date: Mon, 27 Sep 2021 04:31:06 +0000
+Message-ID: <139593.patch.e50975e89d44@nixpkgs.nixlore.dev>
+In-Reply-To: <139593@nixpkgs.nixlore.dev>
+References: <139593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139593/commits/e50975e89d4405b0a7a82738207d8e7768fcd2dc
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139593
-base-commit: f9c7333bce5312e88795fb1f22b6191b93f45b07
+ pkgs/misc/vscode-extensions/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 0c47dea5633c..aca5641a2aec 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -8,6 +8,7 @@
+ , jdk
+ , llvmPackages_8
+ , nixpkgs-fmt
++, protobuf
+ , jq
+ , shellcheck
+ , moreutils
+@@ -1679,6 +1680,23 @@ let
+           license = lib.licenses.mit;
+         };
+       };
++
++      zxh404.vscode-proto3 = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-proto3";
++          publisher = "zxh404";
++          version = "0.5.4";
++          sha256 = "08dfl5h1k6s542qw5qx2czm1wb37ck9w2vpjz44kp2az352nmksb";
++        };
++        nativeBuildInputs = [ jq moreutils ];
++        postInstall = ''
++          cd "$out/$installPrefix"
++          jq '.contributes.configuration.properties.protoc.properties.path.default = "${protobuf}/bin/protoc"' package.json | sponge package.json
++        '';
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
+     };
+ 
+   aliases = self: super: {
