@@ -1,38 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 1.0.85 -> 1.0.88
-Date: Mon, 27 Sep 2021 20:46:07 +0000
-Message-ID: <139661.patch.67910a81061d@nixpkgs.nixlore.dev>
-In-Reply-To: <139661@nixpkgs.nixlore.dev>
-References: <139661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-21.05] Kernels 2021-09-27
+Date: Mon, 27 Sep 2021 20:47:54 +0000
+Message-ID: <139662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139661/commits/67910a81061d55262ddc264d903e45e4ad5b0ca2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139662
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #139658.
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 2bf6bb8cad66..43046ab90378 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "1.0.85";
-+  version = "1.0.88";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19r7dgr0y1k9qa4llxbgaf69j88vs9h2gx29bwbh6dq17q58sfdl";
-+    sha256 = "sha256-ITN/HsXZWH1v23R5TSEd8vq/DkhiCypJM+hg879ZWlc=";
-   };
- 
-   vendorSha256 = "18mvv70g65pq1c7nn752j26d0vasx6cl2rqp5g1hg3cb61hjbn0n";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139662
+base-commit: 1224e4bec7b8019f8847dd268a642000073bcfa3
