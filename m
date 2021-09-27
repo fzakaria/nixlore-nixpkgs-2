@@ -1,27 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
-Date: Mon, 27 Sep 2021 19:33:04 +0000
-Message-ID: <139604.rc716984388@nixpkgs.nixlore.dev>
-In-Reply-To: <139604.patch.c5d08ebee180@nixpkgs.nixlore.dev>
-References: <139604@nixpkgs.nixlore.dev> <139604.patch.c5d08ebee180@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 19:34:39 +0000
+Message-ID: <139604.r764669946@nixpkgs.nixlore.dev>
+In-Reply-To: <139604@nixpkgs.nixlore.dev>
+References: <139604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#discussion_r716984388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#pullrequestreview-764669946
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -304,6 +304,124 @@ in {
-> [...]
-> +          key = mkOption {
-> +            type = types.str;
-> +            example = "EJ39ITYZEUH5BGWDRUFY";
-> +            description = ''
-> +              The access key for the S3 bucket.
-> +            '';
-> +          };
-> +          secret = mkOption {
+Changes requested.
 
-Please remove this option.
+Will defer to @Ma27 for review, except this one point.
