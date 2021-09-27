@@ -1,15 +1,19 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
-Date: Mon, 27 Sep 2021 19:12:55 +0000
-Message-ID: <138274.c928192821@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 19:17:35 +0000
+Message-ID: <138274.c928196218@nixpkgs.nixlore.dev>
 In-Reply-To: <138274@nixpkgs.nixlore.dev>
 References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-928192821
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-928196218
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I can blindly apply this suggested `installPhase` for the Coq package, but how do I test that things are fine (and that things aren't already fine with the current version)? All I have been testing so far is whether Coq packages build fine using the Coq Nix Toolbox CI and there have been no issue of that sort.
+This of course no longer works…
+
+To test the installation, you can look at the result and check were the various files are put.
+
+You can also run `ocamlfind query coq`.
