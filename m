@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: add safe secret handling
-Date: Mon, 27 Sep 2021 09:05:04 +0000
-Message-ID: <134618.rc716498737@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 09:19:30 +0000
+Message-ID: <134618.rc716510034@nixpkgs.nixlore.dev>
 In-Reply-To: <134618.rc716474813@nixpkgs.nixlore.dev>
 References: <134618@nixpkgs.nixlore.dev> <134618.rc716474813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#discussion_r716498737
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#discussion_r716510034
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          For example, if you define your home wifi password as
 
-I thought about this, but how would I show the file content given the option takes a filepath?
-I would have to write `pkgs.writeText "secrets" ''...''`, which seems to suggest putting the secrets into the Nix store, again.
+Ah true, so maybe give as example an example path to such a file, and then say in the description something along the line of "the file `/foo/bar.secrets` should contain contents `@MYPASS@=secret`"?
