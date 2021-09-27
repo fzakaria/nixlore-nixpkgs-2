@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix misspelling
-Date: Mon, 27 Sep 2021 12:32:10 +0000
-Message-ID: <139623.merged.1632745930@nixpkgs.nixlore.dev>
-In-Reply-To: <139623@nixpkgs.nixlore.dev>
-References: <139623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce/zxh404.vscode-proto3: init at 0.5.4
+Date: Mon, 27 Sep 2021 12:37:43 +0000
+Message-ID: <139593.c927831839@nixpkgs.nixlore.dev>
+In-Reply-To: <139593@nixpkgs.nixlore.dev>
+References: <139593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139623
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139593#issuecomment-927831839
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457ff3835c48d091fe0ba9e16dc8381703469c09.
+@ofborg build vscode-extensions.zxh404.vscode-proto3
