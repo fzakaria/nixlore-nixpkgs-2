@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: conservative undefined dynamic variables
-Date: Sun, 26 Sep 2021 08:27:14 +0000
-Message-ID: <131163.closed.1632644834@nixpkgs.nixlore.dev>
-In-Reply-To: <131163@nixpkgs.nixlore.dev>
-References: <131163@nixpkgs.nixlore.dev>
+Subject: Re: Crystal broken on darwin/macOS (not just 0.32.x)
+Date: Mon, 27 Sep 2021 22:26:40 +0000
+Message-ID: <131268.closed.1632781600@nixpkgs.nixlore.dev>
+In-Reply-To: <131268@nixpkgs.nixlore.dev>
+References: <131268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131163
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131268
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
