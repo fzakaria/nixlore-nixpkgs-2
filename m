@@ -1,55 +1,32 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix metrics job
-Date: Mon, 27 Sep 2021 14:35:59 +0000
-Message-ID: <139633.patch.39d038d14d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "nixpkgs-unstable channel: don't depend on the metrics job"
+Date: Mon, 27 Sep 2021 14:36:00 +0000
+Message-ID: <139633.patch.7f5d66c5ba3c@nixpkgs.nixlore.dev>
 In-Reply-To: <139633@nixpkgs.nixlore.dev>
 References: <139633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139633/commits/39d038d14d05c9095808b3230980d64181d9a096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139633/commits/7f5d66c5ba3cb720cd7ab7685e24f672658164c0
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was failing because the pager wasn't set, causing the message
-
-  error: executing '': No such file or directory
-
-to pollute the JSON output.
-
-https://hydra.nixos.org/build/154768851
-
-Issue #76776.
+This reverts commit e0f4ee72bc08beb30b840d662b2ded5a9b0888a3. The
+metrics job no longer has a required system feature.
 ---
- pkgs/top-level/metrics.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/release.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
-index 590a24fb2b0c..c045439da1ab 100644
---- a/pkgs/top-level/metrics.nix
-+++ b/pkgs/top-level/metrics.nix
-@@ -9,6 +9,7 @@ runCommand "nixpkgs-metrics"
-   }
-   ''
-     export NIX_STATE_DIR=$TMPDIR
-+    export NIX_PAGER=
-     nix-store --init
- 
-     mkdir -p $out/nix-support
-@@ -24,13 +25,11 @@ runCommand "nixpkgs-metrics"
-         # Redirect stdout to /dev/null to avoid hitting "Output Limit
-         # Exceeded" on Hydra.
-         nix-env.qaDrv|nix-env.qaDrvAggressive)
--          NIX_SHOW_STATS=1 time -o stats-time "$@" 2>stats-nix >/dev/null ;;
-+          NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=stats-nix time -o stats-time "$@" >/dev/null ;;
-         *)
--          NIX_SHOW_STATS=1 time -o stats-time "$@" 2>stats-nix ;;
-+          NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=stats-nix time -o stats-time "$@" ;;
-       esac
- 
--      sed '/^warning:/d' -i stats-nix
--
-       cat stats-nix; echo; cat stats-time; echo
- 
-       x=$(jq '.cpuTime' < stats-nix)
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 571d345d21e5..fca5d3760942 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -90,6 +90,7 @@ let
+           meta.description = "Release-critical builds for the Nixpkgs unstable channel";
+           constituents =
+             [ jobs.tarball
++              jobs.metrics
+               jobs.manual
+               jobs.lib-tests
+               jobs.pkgs-lib-tests
