@@ -1,15 +1,29 @@
-From: "mentalblock" <mentalblock@users.noreply.github.com>
+From: "vroad" <vroad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river, kile-wl: update
-Date: Sun, 26 Sep 2021 19:03:48 +0000
-Message-ID: <136522.c927354292@nixpkgs.nixlore.dev>
-In-Reply-To: <136522@nixpkgs.nixlore.dev>
-References: <136522@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Mon, 27 Sep 2021 05:51:24 +0000
+Message-ID: <136214.c927551628@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136522#issuecomment-927354292
-X-GitHub-Login: mentalblock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-927551628
+X-GitHub-Login: vroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would definitely like to see this merged as the available version of `yambar-wayland` is not compatible with the available version of `river` at the moment.
+Isn't this something that needs to be reported to upstream (awscli repo)? I don't know why tests are failing without patch though.
+
+I would disable checkPhase with overlay until the problem get fixed in nixpkgs...
+
+```nix
+{
+  nixpkgs.overlays = [
+    (self: super: {
+      awscli2 = super.awscli2.overrideAttrs (oldAttrs: {
+        doCheck = false;
+      });
+    })
+  ];
+}
+```
