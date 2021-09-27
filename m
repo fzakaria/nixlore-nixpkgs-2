@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: 2021.7.14-treviso -> 2021.9.14-treviso
-Date: Sun, 26 Sep 2021 21:55:33 +0000
-Message-ID: <138594.c927378552@nixpkgs.nixlore.dev>
-In-Reply-To: <138594@nixpkgs.nixlore.dev>
-References: <138594@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: kubernetes-1.22.1: 3 advisories [4.3]
+Date: Mon, 27 Sep 2021 00:40:46 +0000
+Message-ID: <138678.c927410273@nixpkgs.nixlore.dev>
+In-Reply-To: <138678@nixpkgs.nixlore.dev>
+References: <138678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138594#issuecomment-927378552
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138678#issuecomment-927410273
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+This is for a jenkins plugin, not k8s.
