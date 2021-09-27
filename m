@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-21.05] Kernels 2021-09-22
-Date: Mon, 27 Sep 2021 09:52:39 +0000
-Message-ID: <138949.merged.1632736359@nixpkgs.nixlore.dev>
-In-Reply-To: <138949@nixpkgs.nixlore.dev>
-References: <138949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cve-bin-tool: unstable-2021-04-15 -> 2.2.1
+Date: Mon, 27 Sep 2021 10:41:04 +0000
+Message-ID: <138750.c927742390@nixpkgs.nixlore.dev>
+In-Reply-To: <138750@nixpkgs.nixlore.dev>
+References: <138750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138949
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138750#issuecomment-927742390
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 78822fca197d52f24e733012d67d0a056edd1f90.
+The changes look good. Tested on x86_64-linux. It builds and all resulting executables seem to work.
