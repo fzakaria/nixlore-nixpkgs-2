@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discourse NixOS test keeps restarting discourse
-Date: Mon, 27 Sep 2021 15:30:07 +0000
-Message-ID: <138844.c927986807@nixpkgs.nixlore.dev>
-In-Reply-To: <138844@nixpkgs.nixlore.dev>
-References: <138844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] capnproto: fix cross; fix static
+Date: Mon, 27 Sep 2021 15:46:21 +0000
+Message-ID: <138708.merged.1632757581@nixpkgs.nixlore.dev>
+In-Reply-To: <138708@nixpkgs.nixlore.dev>
+References: <138708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138844#issuecomment-927986807
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138708
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If 9pfs is really the bottleneck increasing the `msize` should improve the performance a bit.
-This [page](https://wiki.qemu.org/Documentation/9psetup#Performance_Considerations_.28msize.29) suggests values as high as 100MiB. I haven't tried such large values, yet.
+Merged into master as 860b938bbf27d6b44d0ea60ec5a0ff1320072291.
