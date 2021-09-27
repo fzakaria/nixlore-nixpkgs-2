@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xscreensaver 6.00 no longer shows the "New Login" button
-Date: Fri, 24 Sep 2021 09:59:35 +0000
-Message-ID: <125420.c926502834@nixpkgs.nixlore.dev>
-In-Reply-To: <125420@nixpkgs.nixlore.dev>
-References: <125420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Allow using lego's built-in web server
+Date: Mon, 27 Sep 2021 04:52:12 +0000
+Message-ID: <125256.c927528688@nixpkgs.nixlore.dev>
+In-Reply-To: <125256@nixpkgs.nixlore.dev>
+References: <125256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125420#issuecomment-926502834
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125256#issuecomment-927528688
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/help-please-firefox-seems-to-need-catchup-time-after-unlocking-screen-using-light-locker-lightdm/15188/1
+Does this require further changes, or is it okay as-is?
