@@ -1,15 +1,29 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nextcloud.home on different drive than nix store
-Date: Mon, 27 Sep 2021 10:55:39 +0000
-Message-ID: <139469.c927750482@nixpkgs.nixlore.dev>
-In-Reply-To: <139469@nixpkgs.nixlore.dev>
-References: <139469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lemmy module with database
+Date: Mon, 27 Sep 2021 10:58:05 +0000
+Message-ID: <139174.rc716581650@nixpkgs.nixlore.dev>
+In-Reply-To: <139174.rc715955718@nixpkgs.nixlore.dev>
+References: <139174@nixpkgs.nixlore.dev> <139174.rc715955718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139469#issuecomment-927750482
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r716581650
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh thats actually a great idea. Maybe for the next setup but here I think I could also use btrfs subvolumes.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +        StateDirectory = "lemmy";
+> +
+> +        ExecStart = "${pkgs.lemmy-server}/bin/lemmy_server";
+> +      };
+> +    };
+> +
+> +    # TODO: make this configurable
+> +    systemd.services.lemmy-postgresql = {
+
+Oh ... good point.
+
+Can we just execute a SQL statement to check if the database already exists instead?
