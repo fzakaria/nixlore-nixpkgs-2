@@ -1,73 +1,44 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] discourse: Enable jhead, which is no longer marked vulnerable
-Date: Mon, 27 Sep 2021 13:37:55 +0000
-Message-ID: <139629.patch.ec588badc473@nixpkgs.nixlore.dev>
-In-Reply-To: <139629@nixpkgs.nixlore.dev>
-References: <139629@nixpkgs.nixlore.dev>
+Subject: `hardware.nvidia.powerManagement.enable` doesn't need `hardware.nvidia.prime.offload.enable`
+Date: Mon, 27 Sep 2021 13:38:45 +0000
+Message-ID: <139630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139629/commits/ec588badc473f33a442913d68b0d2c5387bcf6b5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139630
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed8c4e01d985d115f8821106318afc65fc7eaf5f)
----
- pkgs/servers/web-apps/discourse/default.nix         |  9 ++++-----
- pkgs/servers/web-apps/discourse/disable_jhead.patch | 12 ------------
- 2 files changed, 4 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/servers/web-apps/discourse/disable_jhead.patch
+### Describe the bug
+`hardware.nvidia.powerManagement.enable` doesn't need `hardware.nvidia.prime.offload.enable`.
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 17f79f75054d..07bab2c9aa2d 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -2,8 +2,9 @@
- , fetchFromGitHub, bundlerEnv, callPackage
- 
- , ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk
--, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, libpsl
--, redis, postgresql, which, brotli, procps, rsync, nodePackages, v8
-+, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, jhead
-+, libpsl, redis, postgresql, which, brotli, procps, rsync
-+, nodePackages, v8
- 
- , plugins ? []
- }@args:
-@@ -41,6 +42,7 @@ let
-     jpegoptim
-     gifsicle
-     nodePackages.svgo
-+    jhead
-   ];
- 
-   runtimeEnv = {
-@@ -241,9 +243,6 @@ let
-       # Add a noninteractive admin creation task
-       ./admin_create.patch
- 
--      # Disable jhead, which is currently marked as vulnerable
--      ./disable_jhead.patch
--
-       # Add the path to the CA cert bundle to make TLS work
-       ./action_mailer_ca_cert.patch
- 
-diff --git a/pkgs/servers/web-apps/discourse/disable_jhead.patch b/pkgs/servers/web-apps/discourse/disable_jhead.patch
-deleted file mode 100644
-index a7ee56ff1855..000000000000
---- a/pkgs/servers/web-apps/discourse/disable_jhead.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/lib/file_helper.rb b/lib/file_helper.rb
--index d87da5a85e..f5323292d7 100644
----- a/lib/file_helper.rb
--+++ b/lib/file_helper.rb
--@@ -127,6 +127,7 @@ class FileHelper
--         jpegrecompress: false,
--         # Skip looking for gifsicle, svgo binaries
--         gifsicle: false,
--+        jhead: false,
--         svgo: false
--       )
--     end
+According to the message of the assertion: "Fine-grained power management requires offload to be enabled", it may be a typo: `hardware.nvidia.powerManagement.finegrained` instead of `hardware.nvidia.powerManagement.enable`.
+
+I have disable this assertion and used my laptop a few days, there's no problem.
+
+### Expected behavior
+`hardware.nvidia.powerManagement.enable` can be enabled when `hardware.nvidia.prime.offload.enable` is not enabled.
+
+### Notify maintainers
+@Baughn authored and @veprbl committed
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.64, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module: hardware/video/nvidia.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139630
