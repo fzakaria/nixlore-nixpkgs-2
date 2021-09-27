@@ -1,38 +1,55 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix the metrics job
-Date: Mon, 27 Sep 2021 14:35:58 +0000
-Message-ID: <139633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix metrics job
+Date: Mon, 27 Sep 2021 14:35:59 +0000
+Message-ID: <139633.patch.39d038d14d05@nixpkgs.nixlore.dev>
+In-Reply-To: <139633@nixpkgs.nixlore.dev>
+References: <139633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139633/commits/39d038d14d05c9095808b3230980d64181d9a096
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+It was failing because the pager wasn't set, causing the message
 
-The metrics job has been broken for nearly a year, which is bad because now we have no visibility in how much worse Nixpkgs evaluation is getting.
+  error: executing '': No such file or directory
+
+to pollute the JSON output.
+
+https://hydra.nixos.org/build/154768851
 
 Issue #76776.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139633
-base-commit: af45dae72dc6288f07af7af0dd1b93f9c906065b
+ pkgs/top-level/metrics.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/metrics.nix b/pkgs/top-level/metrics.nix
+index 590a24fb2b0c..c045439da1ab 100644
+--- a/pkgs/top-level/metrics.nix
++++ b/pkgs/top-level/metrics.nix
+@@ -9,6 +9,7 @@ runCommand "nixpkgs-metrics"
+   }
+   ''
+     export NIX_STATE_DIR=$TMPDIR
++    export NIX_PAGER=
+     nix-store --init
+ 
+     mkdir -p $out/nix-support
+@@ -24,13 +25,11 @@ runCommand "nixpkgs-metrics"
+         # Redirect stdout to /dev/null to avoid hitting "Output Limit
+         # Exceeded" on Hydra.
+         nix-env.qaDrv|nix-env.qaDrvAggressive)
+-          NIX_SHOW_STATS=1 time -o stats-time "$@" 2>stats-nix >/dev/null ;;
++          NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=stats-nix time -o stats-time "$@" >/dev/null ;;
+         *)
+-          NIX_SHOW_STATS=1 time -o stats-time "$@" 2>stats-nix ;;
++          NIX_SHOW_STATS=1 NIX_SHOW_STATS_PATH=stats-nix time -o stats-time "$@" ;;
+       esac
+ 
+-      sed '/^warning:/d' -i stats-nix
+-
+       cat stats-nix; echo; cat stats-time; echo
+ 
+       x=$(jq '.cpuTime' < stats-nix)
