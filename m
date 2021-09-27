@@ -1,35 +1,37 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] all-packages: expose wine64Packages
-Date: Mon, 27 Sep 2021 19:59:31 +0000
-Message-ID: <139656.patch.a3735ea9d1c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wine64: fix eval on Darwin
+Date: Mon, 27 Sep 2021 19:59:32 +0000
+Message-ID: <139656.patch.7aa540aa92ee@nixpkgs.nixlore.dev>
 In-Reply-To: <139656@nixpkgs.nixlore.dev>
 References: <139656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139656/commits/a3735ea9d1c4c1c4bc76ae89297d240ad4f8ab02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139656/commits/7aa540aa92ee9793ef97eb4ebaf0d53ac84d87f2
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They were available already but didn't have a top-level attribute
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+On darwin, mesa doesn't have an osmesa output which means the attr is missing
+which causes an eval error when building the package list (missing attr eval
+errors are not recoverable).
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2361851b5017..40071f9e55d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32366,9 +32366,11 @@ with pkgs;
-   });
- 
-   winePackages = recurseIntoAttrs (winePackagesFor (config.wine.build or "wine32"));
-+  wine64Packages = recurseIntoAttrs (winePackagesFor "wine64");
-   wineWowPackages = recurseIntoAttrs (winePackagesFor "wineWow");
- 
-   wine = winePackages.full;
-+  wine64 = wine64Packages.full;
- 
-   wine-staging = lowPrio (winePackages.full.override {
-     wineRelease = "staging";
+OpenGL support should be covered by the darwin deps already, so these libraries
+shouldn't be needed on Darwin.
+---
+ pkgs/misc/emulators/wine/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+index 0023d9878b36..49de366875cf 100644
+--- a/pkgs/misc/emulators/wine/base.nix
++++ b/pkgs/misc/emulators/wine/base.nix
+@@ -74,7 +74,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+   ++ lib.optionals openclSupport [ pkgs.opencl-headers pkgs.ocl-icd ]
+   ++ lib.optionals xmlSupport    [ pkgs.libxml2 pkgs.libxslt ]
+   ++ lib.optionals tlsSupport    [ pkgs.openssl pkgs.gnutls ]
+-  ++ lib.optionals openglSupport [ pkgs.libGLU pkgs.libGL pkgs.mesa.osmesa pkgs.libdrm ]
++  ++ lib.optionals (openglSupport && !stdenv.isDarwin) [ pkgs.libGLU pkgs.libGL pkgs.mesa.osmesa pkgs.libdrm ]
+   ++ lib.optionals stdenv.isDarwin (with pkgs.buildPackages.darwin.apple_sdk.frameworks; [
+      CoreServices Foundation ForceFeedback AppKit OpenGL IOKit DiskArbitration Security
+      ApplicationServices AudioToolbox CoreAudio AudioUnit CoreMIDI OpenAL OpenCL Cocoa Carbon
