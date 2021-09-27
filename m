@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: fixes to make one test work again
-Date: Mon, 27 Sep 2021 21:48:57 +0000
-Message-ID: <139638.c928320830@nixpkgs.nixlore.dev>
-In-Reply-To: <139638@nixpkgs.nixlore.dev>
-References: <139638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firestarter: don't reference nvidia_x11 directly
+Date: Mon, 27 Sep 2021 21:51:25 +0000
+Message-ID: <139564.r764785071@nixpkgs.nixlore.dev>
+In-Reply-To: <139564@nixpkgs.nixlore.dev>
+References: <139564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139638#issuecomment-928320830
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139564#pullrequestreview-764785071
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fail. Yeah I should have spotted that it wasn't showing `rebuild-linux: 1` as well as the `rebuild-linux: 1-10`.
+Approved.
+
+Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
