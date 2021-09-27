@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] Change services.grafana.provision.datasources.*.type to be open
-Date: Tue, 14 Sep 2021 10:26:46 +0000
-Message-ID: <127064.c919022442@nixpkgs.nixlore.dev>
-In-Reply-To: <127064@nixpkgs.nixlore.dev>
-References: <127064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
+Date: Mon, 27 Sep 2021 18:27:42 +0000
+Message-ID: <127519.c928161066@nixpkgs.nixlore.dev>
+In-Reply-To: <127519@nixpkgs.nixlore.dev>
+References: <127519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127064#issuecomment-919022442
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-928161066
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 should this get merged?
+@zowoq Is this a ticket to track work needed to begin considering allow `buildGo117{Module,Package}`?
