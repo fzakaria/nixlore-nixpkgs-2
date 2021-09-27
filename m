@@ -1,37 +1,34 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wine64: fix eval on Darwin
-Date: Mon, 27 Sep 2021 19:59:32 +0000
-Message-ID: <139656.patch.7aa540aa92ee@nixpkgs.nixlore.dev>
-In-Reply-To: <139656@nixpkgs.nixlore.dev>
-References: <139656@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
+Date: Mon, 27 Sep 2021 20:01:43 +0000
+Message-ID: <139657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139656/commits/7aa540aa92ee9793ef97eb4ebaf0d53ac84d87f2
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin, mesa doesn't have an osmesa output which means the attr is missing
-which causes an eval error when building the package list (missing attr eval
-errors are not recoverable).
+###### Motivation for this change
 
-OpenGL support should be covered by the darwin deps already, so these libraries
-shouldn't be needed on Darwin.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/emulators/wine/base.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-index 0023d9878b36..49de366875cf 100644
---- a/pkgs/misc/emulators/wine/base.nix
-+++ b/pkgs/misc/emulators/wine/base.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-   ++ lib.optionals openclSupport [ pkgs.opencl-headers pkgs.ocl-icd ]
-   ++ lib.optionals xmlSupport    [ pkgs.libxml2 pkgs.libxslt ]
-   ++ lib.optionals tlsSupport    [ pkgs.openssl pkgs.gnutls ]
--  ++ lib.optionals openglSupport [ pkgs.libGLU pkgs.libGL pkgs.mesa.osmesa pkgs.libdrm ]
-+  ++ lib.optionals (openglSupport && !stdenv.isDarwin) [ pkgs.libGLU pkgs.libGL pkgs.mesa.osmesa pkgs.libdrm ]
-   ++ lib.optionals stdenv.isDarwin (with pkgs.buildPackages.darwin.apple_sdk.frameworks; [
-      CoreServices Foundation ForceFeedback AppKit OpenGL IOKit DiskArbitration Security
-      ApplicationServices AudioToolbox CoreAudio AudioUnit CoreMIDI OpenAL OpenCL Cocoa Carbon
+GitHub: https://github.com/NixOS/nixpkgs/pull/139657
+base-commit: c47fcb70c6885d6df869934280ebeb715ca7e6fd
