@@ -1,36 +1,60 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] soco-cli: init at 0.4.21
-Date: Mon, 27 Sep 2021 17:42:53 +0000
-Message-ID: <139649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.rangehttpserver: init at 1.2.0
+Date: Mon, 27 Sep 2021 17:42:54 +0000
+Message-ID: <139649.patch.30cd9597bb4f@nixpkgs.nixlore.dev>
+In-Reply-To: <139649@nixpkgs.nixlore.dev>
+References: <139649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139649/commits/30cd9597bb4fae5474ff7348ae41f8b29833aa87
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds soco-cli, a command-line interface to control Sonos sound systems. AFAICT there is currently no other end-user software in nixpkgs that provides the same functionality.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139649
-base-commit: e9bd47e681ae711b522674953e2e17d657adfc99
+ .../rangehttpserver/default.nix               | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rangehttpserver/default.nix
+
+diff --git a/pkgs/development/python-modules/rangehttpserver/default.nix b/pkgs/development/python-modules/rangehttpserver/default.nix
+new file mode 100644
+index 000000000000..b25c3719e160
+--- /dev/null
++++ b/pkgs/development/python-modules/rangehttpserver/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "rangehttpserver";
++  version = "1.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "18m79vh693ahd8z3x34naifflz675wyqnlrmiz9630acs0ha8iyf";
++  };
++
++  # Tests never complete.
++  doCheck = false;
++
++  meta = with lib; {
++    description = "SimpleHTTPServer with support for Range requests";
++    homepage = "https://github.com/danvk/RangeHTTPServer";
++    license = lib.licenses.asl20;
++    maintainers = with maintainers; [ ajgrf ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 686dd8c0f363..323b9d2c162c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7751,6 +7751,8 @@ in {
+ 
+   random2 = callPackage ../development/python-modules/random2 { };
+ 
++  rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
++
+   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
+ 
+   rarfile = callPackage ../development/python-modules/rarfile {
