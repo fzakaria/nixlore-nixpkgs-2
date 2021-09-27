@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfdashboard: 0.9.3 -> 0.9.4
-Date: Mon, 27 Sep 2021 15:56:04 +0000
-Message-ID: <138967.merged.1632758164@nixpkgs.nixlore.dev>
-In-Reply-To: <138967@nixpkgs.nixlore.dev>
-References: <138967@nixpkgs.nixlore.dev>
+Subject: Re: Discourse NixOS test keeps restarting discourse
+Date: Mon, 27 Sep 2021 15:59:48 +0000
+Message-ID: <138844.c928011743@nixpkgs.nixlore.dev>
+In-Reply-To: <138844@nixpkgs.nixlore.dev>
+References: <138844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138967
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138844#issuecomment-928011743
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 155a060e96fa493e579b3f942930d849a4477042.
+I've tried increasing `msize`, and it doesn't help at all, unfortunately. Setting it to 100MiB even made performance slightly worse..
