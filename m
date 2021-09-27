@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: Delegate permissions to parent dataset if target is missing
-Date: Mon, 27 Sep 2021 17:55:32 +0000
-Message-ID: <138742.merged.1632765332@nixpkgs.nixlore.dev>
-In-Reply-To: <138742@nixpkgs.nixlore.dev>
-References: <138742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] roc-toolkit: init at master
+Date: Mon, 27 Sep 2021 21:18:25 +0000
+Message-ID: <139054.c928289761@nixpkgs.nixlore.dev>
+In-Reply-To: <139054@nixpkgs.nixlore.dev>
+References: <139054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138742
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139054#issuecomment-928289761
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb55c86904c20783ce9f908efd1c1c4ceafc0658.
+Ok, I have included `libunwind` and also managed to get `openfec` to work thanks to the code referenced in [this comment](https://github.com/NixOS/nixpkgs/pull/139054#issuecomment-925664139).
