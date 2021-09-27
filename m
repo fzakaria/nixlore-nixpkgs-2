@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] haskellPackages: update stackage and hackage
-Date: Mon, 27 Sep 2021 08:57:13 +0000
-Message-ID: <138596.c927666154@nixpkgs.nixlore.dev>
-In-Reply-To: <138596@nixpkgs.nixlore.dev>
-References: <138596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-21.05] Kernels 2021-09-22
+Date: Mon, 27 Sep 2021 09:52:39 +0000
+Message-ID: <138949.merged.1632736359@nixpkgs.nixlore.dev>
+In-Reply-To: <138949@nixpkgs.nixlore.dev>
+References: <138949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138596#issuecomment-927666154
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138949
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, that one is already running. Let's hope we don't run out of build time halfway through.
+Merged into release-21.05 as 78822fca197d52f24e733012d67d0a056edd1f90.
