@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: only embed mono & gecko installers in winePackages.full
-Date: Mon, 27 Sep 2021 20:30:28 +0000
-Message-ID: <139653.rc717022848@nixpkgs.nixlore.dev>
-In-Reply-To: <139653.rc717011836@nixpkgs.nixlore.dev>
-References: <139653@nixpkgs.nixlore.dev> <139653.rc717011836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim: 0.5.0 -> 0.5.1
+Date: Mon, 27 Sep 2021 20:34:52 +0000
+Message-ID: <139613.merged.1632774892@nixpkgs.nixlore.dev>
+In-Reply-To: <139613@nixpkgs.nixlore.dev>
+References: <139613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139653#discussion_r717022848
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139613
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-> @@ -2,6 +2,7 @@
->    name, version, src, mingwGccs, monos, geckos, platforms,
->    bison, flex, fontforge, makeWrapper, pkg-config,
->    autoconf, hexdump, perl,
-> +  wineRelease,
-
-Good catch. That commit isn't supposed to be here anymore, thanks!
+Merged into master as 7c1a58a6300663f28bf6ee9835eeb607d648239c.
