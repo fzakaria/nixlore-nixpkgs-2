@@ -1,60 +1,67 @@
 From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.rangehttpserver: init at 1.2.0
-Date: Mon, 27 Sep 2021 17:42:54 +0000
-Message-ID: <139649.patch.30cd9597bb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] soco-cli: init at 0.4.21
+Date: Mon, 27 Sep 2021 17:42:55 +0000
+Message-ID: <139649.patch.7f13f6b39738@nixpkgs.nixlore.dev>
 In-Reply-To: <139649@nixpkgs.nixlore.dev>
 References: <139649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139649/commits/30cd9597bb4fae5474ff7348ae41f8b29833aa87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139649/commits/7f13f6b397387dbc1d5f0a90437c4bb32a1449a5
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rangehttpserver/default.nix               | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/rangehttpserver/default.nix
+ pkgs/tools/audio/soco-cli/default.nix | 28 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/audio/soco-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/rangehttpserver/default.nix b/pkgs/development/python-modules/rangehttpserver/default.nix
+diff --git a/pkgs/tools/audio/soco-cli/default.nix b/pkgs/tools/audio/soco-cli/default.nix
 new file mode 100644
-index 000000000000..b25c3719e160
+index 000000000000..35a7d8b180ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/rangehttpserver/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/tools/audio/soco-cli/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchFromGitHub, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "rangehttpserver";
-+  version = "1.2.0";
++python3Packages.buildPythonApplication rec {
++  pname = "soco-cli";
++  version = "0.4.21";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "18m79vh693ahd8z3x34naifflz675wyqnlrmiz9630acs0ha8iyf";
++  src = fetchFromGitHub rec {
++    owner = "avantrec";
++    repo = "soco-cli";
++    rev = "v${version}";
++    sha256 = "1kz2zx59gjfs01jiyzmps8j6yca06yqn6wkidvdk4s3izdm0rarw";
 +  };
 +
-+  # Tests never complete.
-+  doCheck = false;
++  propagatedBuildInputs = with python3Packages; [
++    soco
++    tabulate
++    rangehttpserver
++    fastapi
++    uvicorn
++  ];
 +
 +  meta = with lib; {
-+    description = "SimpleHTTPServer with support for Range requests";
-+    homepage = "https://github.com/danvk/RangeHTTPServer";
-+    license = lib.licenses.asl20;
++    homepage = "https://github.com/avantrec/soco-cli";
++    description = "Command-line interface to control Sonos sound systems";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ ajgrf ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 686dd8c0f363..323b9d2c162c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7751,6 +7751,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index add6df83af21..769866c4cc90 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19039,6 +19039,8 @@ with pkgs;
  
-   random2 = callPackage ../development/python-modules/random2 { };
+   socket_wrapper = callPackage ../development/libraries/socket_wrapper { };
  
-+  rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
++  soco-cli = callPackage ../tools/audio/soco-cli { };
 +
-   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
- 
-   rarfile = callPackage ../development/python-modules/rarfile {
+   sofia_sip = callPackage ../development/libraries/sofia-sip {
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+   };
