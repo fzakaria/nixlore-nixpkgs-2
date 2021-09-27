@@ -1,42 +1,31 @@
-From: "Andrey Kuznetsov" <fear@loathing.in>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] polkadot: 0.9.9-1 -> 0.9.10
-Date: Mon, 27 Sep 2021 20:27:51 +0000
-Message-ID: <139660.patch.ac6b0fff458b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/applications/blockchains/polkadot/default.nix
+Date: Mon, 27 Sep 2021 20:27:52 +0000
+Message-ID: <139660.patch.828e25d9e5cf@nixpkgs.nixlore.dev>
 In-Reply-To: <139660@nixpkgs.nixlore.dev>
 References: <139660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139660/commits/ac6b0fff458bb1aced7fcf5edeb4cf6d52a09e29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139660/commits/828e25d9e5cf3c58f8e353bf78a8e7a224b185c8
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/polkadot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/polkadot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index 656c5974bead..7cb1e7affabd 100644
+index 7cb1e7affabd..54e45a432f71 100644
 --- a/pkgs/applications/blockchains/polkadot/default.nix
 +++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "polkadot";
--  version = "0.9.9-1";
-+  version = "0.9.10";
- 
-   src = fetchFromGitHub {
-     owner = "paritytech";
-     repo = "polkadot";
-     rev = "v${version}";
--    sha256 = "sha256-EmnrwBMHb9jpEZAG393yyMaFRRQJ6YYDRvsp+ATT7MY=";
-+    sha256 = "1iBA7R63g0UOuCmnFONc9j/7jfcHA54jJ327AL/aPIE=";
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "1iBA7R63g0UOuCmnFONc9j/7jfcHA54jJ327AL/aPIE=";
    };
  
--  cargoHash = "sha256-WzsaUrqe7F4x+ShqG14kq78MTSWIxIMRa3pdr3RXrwk=";
-+  cargoHash = "1ysbyv323qmpswbnd2lvisrwnk30l4zvcidh866nrk6b6jqjag42";
+-  cargoHash = "1ysbyv323qmpswbnd2lvisrwnk30l4zvcidh866nrk6b6jqjag42";
++  cargoSha256 = "1ysbyv323qmpswbnd2lvisrwnk30l4zvcidh866nrk6b6jqjag42";
  
    nativeBuildInputs = [ clang ];
  
