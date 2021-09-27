@@ -1,17 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/wpa_supplicant: add safe secret handling
-Date: Mon, 27 Sep 2021 16:20:01 +0000
-Message-ID: <134618.r764491080@nixpkgs.nixlore.dev>
+Date: Mon, 27 Sep 2021 18:04:05 +0000
+Message-ID: <134618.c928133601@nixpkgs.nixlore.dev>
 In-Reply-To: <134618@nixpkgs.nixlore.dev>
 References: <134618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#pullrequestreview-764491080
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134618#issuecomment-928133601
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+@turion I looked at similar options in NixOS and found a very good format for the example. What do you think, now?
