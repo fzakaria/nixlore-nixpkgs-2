@@ -1,42 +1,69 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "stuebinm" <stuebinm@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vaultwarden: make state directory configurable
-Date: Mon, 27 Sep 2021 16:32:31 +0000
-Message-ID: <139645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vaultwarden: make state directory configurable
+Date: Mon, 27 Sep 2021 16:32:32 +0000
+Message-ID: <139645.patch.12ac8877bd7d@nixpkgs.nixlore.dev>
+In-Reply-To: <139645@nixpkgs.nixlore.dev>
+References: <139645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139645/commits/12ac8877bd7d088dd74cab18ea94baca649e002f
 X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This exposes the directory where vaultwarden will keep its state as an option `stateDir` (useful if e.g. `/var/lib` is not kept between reboots). While it is currently possible to override the required options without adjusting the module (and I have a machine deployed where that is done), it is somewhat awkward and would be nicer to have a dedicated option for this.
-
-Apart from just adjusting the paths, this does two other things:
- - adds the stateDir option as a `ReadWritePath` in the systemd unit, to allow vaultwarden write access to that path even if it's outside of `/var/lib`
- - removes the `StateDirectory` option from the systemd unit – as far as I could tell it's not required, but it does result in systemd creating `/var/lib/bitwarden_rs` if it's not there, and systemd disallows setting it to absolute paths, so it can't easily be changed to the value of `stateDir`
-
-Please note that this wasn't tested with the test in `nixos/tests`, since I couldn't get those to work even with no changes – those on `master` fail because some dependency currently can't fail, those on `nixpkgs-unstable` fail when trying to use firefox to log in.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This exposes the directory where vaultwarden will keep its state as an
+option (useful if e.g. /var/lib is not kept between reboots). While it
+is currently possible to override the required options without adjusting
+the module, it is somewhat awkward.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139645
-base-commit: 155a060e96fa493e579b3f942930d849a4477042
+ .../services/security/vaultwarden/default.nix     | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index d28ea61e66aa..b2f1dff33347 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -25,7 +25,7 @@ let
+       configEnv = listToAttrs (concatLists (mapAttrsToList (name: value:
+         if value != null then [ (nameValuePair (nameToEnvVar name) (if isBool value then boolToString value else toString value)) ] else []
+       ) cfg.config));
+-    in { DATA_FOLDER = "/var/lib/bitwarden_rs"; } // optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
++    in { DATA_FOLDER = cfg.stateDir; } // optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
+       WEB_VAULT_FOLDER = "${cfg.webVaultPackage}/share/vaultwarden/vault";
+     } // configEnv;
+ 
+@@ -57,6 +57,14 @@ in {
+       '';
+     };
+ 
++    stateDir = mkOption {
++      type = str;
++      default = "/var/lib/bitwarden_rs";
++      description = ''
++        The directury in which vaultwarden will keep its state.
++      '';
++    };
++
+     config = mkOption {
+       type = attrsOf (nullOr (oneOf [ bool int str ]));
+       default = {};
+@@ -145,7 +153,8 @@ in {
+         ProtectHome = "true";
+         ProtectSystem = "strict";
+         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+-        StateDirectory = "bitwarden_rs";
++        # required in case stateDir is outside /var/lib
++        ReadWritePaths = [ cfg.stateDir ];
+       };
+       wantedBy = [ "multi-user.target" ];
+     };
+@@ -154,7 +163,7 @@ in {
+       aliases = [ "backup-bitwarden_rs" ];
+       description = "Backup vaultwarden";
+       environment = {
+-        DATA_FOLDER = "/var/lib/bitwarden_rs";
++        DATA_FOLDER = cfg.stateDir;
+         BACKUP_FOLDER = cfg.backupDir;
+       };
+       path = with pkgs; [ sqlite ];
