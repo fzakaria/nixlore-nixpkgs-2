@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.youtube-search-python: 1.4.8 -> 1.4.9
-Date: Mon, 27 Sep 2021 15:24:32 +0000
-Message-ID: <139637.patch.96085accda3e@nixpkgs.nixlore.dev>
-In-Reply-To: <139637@nixpkgs.nixlore.dev>
-References: <139637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocr-a: init at 1.0
+Date: Mon, 27 Sep 2021 15:27:19 +0000
+Message-ID: <139592.c927984445@nixpkgs.nixlore.dev>
+In-Reply-To: <139592@nixpkgs.nixlore.dev>
+References: <139592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139637/commits/96085accda3e1867a898d66f3ddb7bf52d01bff0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139592#issuecomment-927984445
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/youtube-search-python/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> What's your source for the license? I couldn't find a mention of public domain on the sourceforge site.
 
-diff --git a/pkgs/development/python-modules/youtube-search-python/default.nix b/pkgs/development/python-modules/youtube-search-python/default.nix
-index 8f31c892d0d8..8c1010552206 100644
---- a/pkgs/development/python-modules/youtube-search-python/default.nix
-+++ b/pkgs/development/python-modules/youtube-search-python/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "youtube-search-python";
--  version = "1.4.8";
-+  version = "1.4.9";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "aafa940d77ecd37bb7af802da53caed9be8861c6abe3004abb04315155b4a3ad";
-+    sha256 = "9c75540d41f6dcfd19f2f70fbe8346406e026a016aae56b87c207a0b4ff571e0";
-   };
- 
-   propagatedBuildInputs = [ httpx ];
+Debian, whom I trust to be generally competent in licensing matters:
+- Package page: https://packages.debian.org/sid/fonts-ocr-a
+- Copyright file: https://metadata.ftp-master.debian.org/changelogs//main/f/fonts-ocr-a/fonts-ocr-a_1.0-10_copyright
+- Introduced in this commit: https://salsa.debian.org/fonts-team/fonts-ocr-a/-/commit/5ebf4e782ac57c41204c36979c74516d6bfdaff5
+
+I have to admit, I did look for the source of this myself, and was a little confused as to where this originated from. Having looked through the source files, the most I can find is that it's "a free font", as opposed to one requiring an expensive license.
+
+If we don't trust Debian's judgement here, we can always try contacting the author directly. Thoughts?
