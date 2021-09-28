@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion: 0.0.9.5-beta2 -> 0.0.95
-Date: Tue, 28 Sep 2021 02:32:53 +0000
-Message-ID: <139535.merged.1632796373@nixpkgs.nixlore.dev>
-In-Reply-To: <139535@nixpkgs.nixlore.dev>
-References: <139535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lemmy module with database
+Date: Tue, 28 Sep 2021 03:51:46 +0000
+Message-ID: <139174.c928739824@nixpkgs.nixlore.dev>
+In-Reply-To: <139174@nixpkgs.nixlore.dev>
+References: <139174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139535
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#issuecomment-928739824
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc72e18d5f34b3605ae9d7996984eaab239ef460.
+I've got a PR for pict-rs which is needed for the lemmy deployment https://github.com/NixOS/nixpkgs/pull/139681
