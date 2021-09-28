@@ -1,37 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] time-decode: init at 3.2.0
-Date: Tue, 28 Sep 2021 14:58:30 +0000
-Message-ID: <139768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] time-decode: init at 3.2.0
+Date: Tue, 28 Sep 2021 14:58:31 +0000
+Message-ID: <139768.patch.fd7f7bd0ca8d@nixpkgs.nixlore.dev>
+In-Reply-To: <139768@nixpkgs.nixlore.dev>
+References: <139768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139768/commits/fd7f7bd0ca8dea073dccee53fffc1b6002dda950
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Timestamp and date decoder
-
-https://github.com/digitalsleuth/time_decode
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139768
-base-commit: 62eff2592ca6324546ed8745f440f4959307dc27
+ pkgs/tools/misc/time-decode/default.nix | 33 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/time-decode/default.nix
+
+diff --git a/pkgs/tools/misc/time-decode/default.nix b/pkgs/tools/misc/time-decode/default.nix
+new file mode 100644
+index 000000000000..6dbb694770c8
+--- /dev/null
++++ b/pkgs/tools/misc/time-decode/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "time-decode";
++  version = "3.2.0";
++
++  src = fetchFromGitHub {
++    owner = "digitalsleuth";
++    repo = "time_decode";
++    rev = "v${version}";
++    sha256 = "1iwqdq1ail04hs8pkb6rxan4ng2jl2iar6pk72skj41xh4qhlyg6";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    colorama
++    python-dateutil
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "time_decode" ];
++
++  meta = with lib; {
++    description = "Timestamp and date decoder";
++    homepage = "https://github.com/digitalsleuth/time_decode";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd63e7444fcb..d1431d75ae8f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9662,6 +9662,8 @@ with pkgs;
+ 
+   tinyproxy = callPackage ../tools/networking/tinyproxy { };
+ 
++  time-decode = callPackage ../tools/misc/time-decode { };
++
+   tio = callPackage ../tools/misc/tio { };
+ 
+   tiv = callPackage ../applications/misc/tiv { };
