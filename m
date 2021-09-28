@@ -1,34 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-extras: move bash completion under share, patch less files
-Date: Tue, 28 Sep 2021 15:58:23 +0000
-Message-ID: <139775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-extras: move bash completion under share, patch less files
+Date: Tue, 28 Sep 2021 15:58:24 +0000
+Message-ID: <139775.patch.d433cd1ff9a1@nixpkgs.nixlore.dev>
+In-Reply-To: <139775@nixpkgs.nixlore.dev>
+References: <139775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139775/commits/d433cd1ff9a1507d3dcd0dd8f11085bb825ddafb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139775
-base-commit: 6b740f441f205f4b5e8695e4809fabee9afd8a8b
+ .../git-and-tools/git-extras/default.nix       | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+index 387a1cb59c58..d57fe657517b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+@@ -11,15 +11,21 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ACuTb1DGft2/32Ezg23jhpl9yua5kUTZ2kKL8KHU+BU=";
+   };
+ 
+-  nativeBuildInputs = [ unixtools.column which ];
++  postPatch = ''
++    patchShebangs check_dependencies.sh
++  '';
+ 
+-  dontBuild = true;
++  nativeBuildInputs = [
++    unixtools.column
++    which
++  ];
+ 
+-  preInstall = ''
+-    patchShebangs .
+-  '';
++  dontBuild = true;
+ 
+-  installFlags = [ "PREFIX=${placeholder "out"}" ];
++  installFlags = [
++    "PREFIX=${placeholder "out"}"
++    "SYSCONFDIR=${placeholder "out"}/share"
++  ];
+ 
+   postInstall = ''
+     # bash completion is already handled by make install
