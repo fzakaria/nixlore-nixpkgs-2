@@ -1,27 +1,27 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Frozen haskellPackages set for 21.05 to ease backporting bug fix releases
-Date: Tue, 28 Sep 2021 13:12:45 +0000
-Message-ID: <138407.rc717562208@nixpkgs.nixlore.dev>
-In-Reply-To: <138407.patch.50418481ac8f@nixpkgs.nixlore.dev>
-References: <138407@nixpkgs.nixlore.dev> <138407.patch.50418481ac8f@nixpkgs.nixlore.dev>
+Date: Tue, 28 Sep 2021 13:42:59 +0000
+Message-ID: <138407.rc717591183@nixpkgs.nixlore.dev>
+In-Reply-To: <138407.patch.d8b3d608858d@nixpkgs.nixlore.dev>
+References: <138407@nixpkgs.nixlore.dev> <138407.patch.d8b3d608858d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138407#discussion_r717562208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138407#discussion_r717591183
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-> @@ -37,23 +37,4 @@ self: super: {
-> [...]
-> -  # cabal2nix cabal://ap-normalize-0.1.0.1
-> -  ap-normalize = self.callPackage ../misc/haskell/ap-normalize {};
-> -  # cabal2nix cabal://distribution-nixpkgs
-> -  distribution-nixpkgs_1_6_0 = self.callPackage ../misc/haskell/distribution-nixpkgs.nix {};
-> -  # cabal2nix cabal://cabal2nix-2.18.0
-> -  cabal2nix = self.callPackage ../misc/haskell/cabal2nix.nix {
-> -    distribution-nixpkgs = self.distribution-nixpkgs_1_6_0;
-> -  };
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1593,7 +1585,7 @@ self: super: {
+>  
+>    # 2020-12-05: http-client is fixed on too old version
+>    essence-of-live-coding-warp = doJailbreak (super.essence-of-live-coding-warp.override {
+> -    http-client = self.http-client_0_7_8;
+> +    http-client = self.http-client_0_7_9;
 
-Are these able to be deleted here because they do exist in the newer Hackage snapshot?  So they no longer have to be explicitly added?
+I'm not sure I understand what is going on here.  Why is `http-client` going from version `0.7.8` to `0.7.9`?
+
+I was under the impression that we generally don't want to update versions of things on the release branches, unless there was some reason to explicitly do it.
+
+In this same file, above we have `haskeline_0_8_1_2` becoming `haskeline_0_8_2`, but I guess this means that`haskeline_0_8_1_2` is no longer available?  If so, I imagine this approach won't work as-is, since we definitely don't want to remove derivations that people may be using.  Something like this is of course okay to do on `master` / unstable, but not for the release branches.
