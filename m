@@ -1,26 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/doc: clean up defaults and examples
-Date: Tue, 28 Sep 2021 10:21:31 +0000
-Message-ID: <136909.rc717435596@nixpkgs.nixlore.dev>
-In-Reply-To: <136909.rc717381355@nixpkgs.nixlore.dev>
-References: <136909@nixpkgs.nixlore.dev> <136909.rc717381355@nixpkgs.nixlore.dev>
+Date: Tue, 28 Sep 2021 10:23:28 +0000
+Message-ID: <136909.c929058335@nixpkgs.nixlore.dev>
+In-Reply-To: <136909@nixpkgs.nixlore.dev>
+References: <136909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#discussion_r717435596
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#issuecomment-929058335
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
-> @@ -40,13 +40,13 @@ in {
->            executable = mkOption {
->              type = types.path;
->              description = "Executable to run sandboxed";
-> -            example = literalExample "''${lib.getBin pkgs.firefox}/bin/firefox";
-> +            example = literalExample ''"''${lib.getBin pkgs.firefox}/bin/firefox"'';
+> Could you make `lib.literalExample` a deprecated alias instead? That way we don't break out-of-tree modules, giving them time to support both stable and unstable NixOS and allowing them to migrate.
 
-Perhaps a `"`-string is still easier to read in this case, because `''${` is kind of an awful escape sequence.
-```suggestion
-            example = literalExample "\"\${lib.getBin pkgs.firefox}/bin/firefox\"";
-```
+Sure, that's what I had in mind.
+ 
+> You could also add something like `lib.docbookDescription` with the same implementation as `literalExample` and a todo for a later pr to implement.
+
+Sounds good.
