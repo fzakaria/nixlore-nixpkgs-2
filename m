@@ -1,25 +1,36 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.8.5 -> 1.9.0
-Date: Tue, 28 Sep 2021 11:46:56 +0000
-Message-ID: <139743.c929112948@nixpkgs.nixlore.dev>
-In-Reply-To: <139743@nixpkgs.nixlore.dev>
-References: <139743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stellarium: 0.21.1 -> 0.21.2
+Date: Tue, 28 Sep 2021 11:51:30 +0000
+Message-ID: <139745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139743#issuecomment-929112948
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139745
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't work on Ubuntu but that's a generic problem that affects all Chromium/Electron applications (cf. https://discourse.nixos.org/t/cannot-launch-chromium-electron-based-programs-on-ubuntu/15221) and also does not seem to be specific to Nix-built Chromium/Electron applications (cf. https://bugs.launchpad.net/ubuntu/+source/slack/+bug/1943568/comments/6)
-```console
-$ lsb_release -a
-No LSB modules are available.
-Distributor ID:	Ubuntu
-Description:	Ubuntu 20.04.3 LTS
-Release:	20.04
-Codename:	focal
-$ /nix/store/dqk63iaymn1nkrlg7a4i3nkgbr54i5m2-element-desktop-1.9.0/bin/element-desktop 
-Trace/breakpoint trap
-```
+
+###### Motivation for this change
+ChangeLog: https://github.com/Stellarium/stellarium/releases/tag/v0.21.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139745
+base-commit: bdbded8cc1a2b8e324e8c8cfb9617aa6616b4ac6
