@@ -1,34 +1,39 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-remote-hg: unstable-2020-06-12 -> 1.0.2.1
-Date: Tue, 28 Sep 2021 08:36:10 +0000
-Message-ID: <139718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-remote-hg: unstable-2020-06-12 -> 1.0.2.1
+Date: Tue, 28 Sep 2021 08:36:11 +0000
+Message-ID: <139718.patch.31efca77d1cb@nixpkgs.nixlore.dev>
+In-Reply-To: <139718@nixpkgs.nixlore.dev>
+References: <139718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139718/commits/31efca77d1cb114f713d777d4c09bb1037a81fba
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139718
-base-commit: 8b725cf8980fd3c54a978432ea32121bc34eb61d
+ .../git-and-tools/git-remote-hg/default.nix                 | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
+index 69689a49a929..4490f8068e04 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-remote-hg/default.nix
+@@ -4,13 +4,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "git-remote-hg";
+-  version = "unstable-2020-06-12";
++  version = "1.0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mnauw";
+     repo = "git-remote-hg";
+-    rev = "28ed63b707919734d230cb13bff7d231dfeee8fc";
+-    sha256 = "0dw48vbnk7pp0w6fzgl29mq8fyn52pacbya2w14z9c6jfvh5sha1";
++    rev = "v${version}";
++    sha256 = "1crgq13v2p9wmw1yhckmyzybh8h1nz3839qhqvzh48vxqkailzmn";
+   };
+ 
+   nativeBuildInputs = [
