@@ -1,23 +1,15 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Permission denied on mastodon tootctl
-Date: Tue, 28 Sep 2021 12:48:28 +0000
-Message-ID: <139722.c929177194@nixpkgs.nixlore.dev>
-In-Reply-To: <139722@nixpkgs.nixlore.dev>
-References: <139722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.nvim-code-action-menu: init at 2021-09-28
+Date: Tue, 28 Sep 2021 12:51:12 +0000
+Message-ID: <139749.merged.1632833472@nixpkgs.nixlore.dev>
+In-Reply-To: <139749@nixpkgs.nixlore.dev>
+References: <139749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139722#issuecomment-929177194
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139749
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-pkgs.mastodon.overrideAttrs (oldAttrs: rec {
-      postPatch = ''
-        substituteInPlace config/boot.rb --replace "load_path_cache:      true," "load_path_cache:      false," \
-          --replace "autoload_paths_cache: true," "autoload_paths_cache: false,"
-      '';
-    })
-```
-This works around the issue.
+Merged into master as e3b5143614b6242b65f09b71850e1807126e2f33.
