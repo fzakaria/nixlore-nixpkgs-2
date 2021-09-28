@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-videointelligence: 2.3.2 -> 2.3.3
-Date: Tue, 28 Sep 2021 12:15:40 +0000
-Message-ID: <139734.merged.1632831340@nixpkgs.nixlore.dev>
-In-Reply-To: <139734@nixpkgs.nixlore.dev>
-References: <139734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-vision: 2.4.2 -> 2.4.3
+Date: Tue, 28 Sep 2021 12:15:47 +0000
+Message-ID: <139735.merged.1632831347@nixpkgs.nixlore.dev>
+In-Reply-To: <139735@nixpkgs.nixlore.dev>
+References: <139735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139735
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9cee805e3519ca69e7b6593769b165c29ec7ba9.
+Merged into master as b1294d5f642cdd4c11093161a6a4b024bd429435.
