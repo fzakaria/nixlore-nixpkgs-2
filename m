@@ -1,27 +1,24 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] roon-{bridge,server}: use stable src urls
-Date: Tue, 28 Sep 2021 19:04:34 +0000
-Message-ID: <139664.rc717881744@nixpkgs.nixlore.dev>
-In-Reply-To: <139664.rc717865082@nixpkgs.nixlore.dev>
-References: <139664@nixpkgs.nixlore.dev> <139664.rc717865082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bitlbee: added bitlbee to bitlbee group
+Date: Tue, 28 Sep 2021 19:04:44 +0000
+Message-ID: <139765.rc717881847@nixpkgs.nixlore.dev>
+In-Reply-To: <139765.rc717756366@nixpkgs.nixlore.dev>
+References: <139765@nixpkgs.nixlore.dev> <139765.rc717756366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139664#discussion_r717881744
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139765#discussion_r717881847
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
-> @@ -9,18 +9,19 @@
-> [...]
-> -    sha256 = "sha256-SeMSC7K6DV7rVr1w/SqMnLvipoWbypS/gJnSZmpfXZk=";
-> -  };
-> +  src =
-> +    let
-> +      urlVersion = builtins.replaceStrings [ "." "-" ] [ "00" "00" ] version;
-> +    in
-> +    fetchurl {
-> +      url = "http://download.roonlabs.com/builds/RoonServer_linuxx64_${urlVersion}.tar.bz2";
+> diff --git a/nixos/modules/services/networking/bitlbee.nix b/nixos/modules/services/networking/bitlbee.nix
+> @@ -171,6 +171,7 @@ in
+>          description = "BitlBee user";
+>          home = "/var/lib/bitlbee";
+>          createHome = true;
 
-I maintain this alone, I'll keep my style preferences.
+@lheckemann && @rnhmjoj I think this is a perfect fit for this.
+Unsure if this will break existing setups, but I will try `DynamicUser` when I get the time to do so.
+
+Anyone else using Bitlbee feel free to do so as well!
