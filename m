@@ -1,77 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asmog: init at 0.0.6
-Date: Tue, 28 Sep 2021 13:53:20 +0000
-Message-ID: <139757.patch.a708db61348a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component-packages
+Date: Tue, 28 Sep 2021 13:53:21 +0000
+Message-ID: <139757.patch.a02160a2817d@nixpkgs.nixlore.dev>
 In-Reply-To: <139757@nixpkgs.nixlore.dev>
 References: <139757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139757/commits/a708db61348a43406ac240efc63c88fd00cfbd83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139757/commits/a02160a2817db56b47bb91ef3513c34572b5ac0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asmog/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/asmog/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/asmog/default.nix b/pkgs/development/python-modules/asmog/default.nix
-new file mode 100644
-index 000000000000..a1d8c340ba68
---- /dev/null
-+++ b/pkgs/development/python-modules/asmog/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, aiohttp
-+, async-timeout
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "asmog";
-+  version = "0.0.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "14b8hdxcks6qyrqpp4mm77fvzznbskqn7fw9qgwgcqx81pg45iwk";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    async-timeout
-+  ];
-+
-+  # Project doesn't ship the tests
-+  # https://github.com/kstaniek/python-ampio-smog-api/issues/2
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "asmog" ];
-+
-+  meta = with lib; {
-+    description = "Python module for Ampio Smog Sensors";
-+    homepage = "https://github.com/kstaniek/python-ampio-smog-api";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf39935714aa..eae0c58e7ef3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -579,6 +579,8 @@ in {
- 
-   asgiref = callPackage ../development/python-modules/asgiref { };
- 
-+  asmog = callPackage ../development/python-modules/asmog { };
-+
-   asn1 = callPackage ../development/python-modules/asn1 { };
- 
-   asn1ate = callPackage ../development/python-modules/asn1ate { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index c9e77c914168..bb234a87dc7a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -33,7 +33,7 @@
+     "ambiclimate" = ps: with ps; [ aiohttp-cors ambiclimate ];
+     "ambient_station" = ps: with ps; [ aioambient ];
+     "amcrest" = ps: with ps; [ amcrest ha-ffmpeg ];
+-    "ampio" = ps: with ps; [ ]; # missing inputs: asmog
++    "ampio" = ps: with ps; [ asmog ];
+     "analytics" = ps: with ps; [ aiohttp-cors sqlalchemy ];
+     "android_ip_webcam" = ps: with ps; [ pydroid-ipcam ];
+     "androidtv" = ps: with ps; [ adb-shell androidtv pure-python-adb ];
