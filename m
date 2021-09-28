@@ -1,15 +1,18 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: 21.06.0.28 -> 21.08.0.40; add glib-networking dependency
-Date: Tue, 28 Sep 2021 12:35:44 +0000
-Message-ID: <138109.c929168124@nixpkgs.nixlore.dev>
-In-Reply-To: <138109@nixpkgs.nixlore.dev>
-References: <138109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Tue, 28 Sep 2021 12:40:20 +0000
+Message-ID: <138274.c929171266@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138109#issuecomment-929168124
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-929171266
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Today I learned that upgrading yr Citrix version means that you can't use previous versions anymore. (Or my company decided to ban that version at a particularly serendipitous time...)
+> Something has been broken with the darwin build for a while, although previously in a different way.
+> eg https://github.com/NixOS/nixpkgs/runs/1959980556 (coq_8_13: 8.13.0 → 8.13.1) has no log just "This check concluded as stale."
+
+It seems that this happens because ofborg will sometimes never run these Darwin tests. And this seems to be happening again now.
