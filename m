@@ -1,19 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv2: don't build unfree libraries by default
-Date: Tue, 28 Sep 2021 19:35:04 +0000
-Message-ID: <139631.r765878860@nixpkgs.nixlore.dev>
-In-Reply-To: <139631@nixpkgs.nixlore.dev>
-References: <139631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] privoxy: switch to openssl
+Date: Tue, 28 Sep 2021 19:36:09 +0000
+Message-ID: <139796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139631#pullrequestreview-765878860
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139796
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Neat implementation - same results for me, nixos x86_64. None of this is enabled for macos.
+mbedtls lacks a number of features (like TLS 1.3 and fragmented handshakes) that makes everyday browsing a bit unpractical.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested via `privoxy.tests`
+- [x] Tested compilation of all packages that depend on this change (`privoxy`)
+- [x] Tested execution of all binary files
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139796
+base-commit: 73086069ebd402e85eaa39c06aef33c2b917f532
