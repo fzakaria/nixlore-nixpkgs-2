@@ -1,38 +1,41 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noisetorch: 0.11.3 -> 0.11.4
-Date: Tue, 28 Sep 2021 18:33:16 +0000
-Message-ID: <139792.patch.778481f1c696@nixpkgs.nixlore.dev>
-In-Reply-To: <139792@nixpkgs.nixlore.dev>
-References: <139792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: 2.0.31 -> 2.0.33
+Date: Tue, 28 Sep 2021 18:35:46 +0000
+Message-ID: <139793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139792/commits/778481f1c696b0ec27eec92cedcc87bb7ce7c368
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139793
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/noisetorch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
-index 05e17bf7c98a..b24c2eebcf7a 100644
---- a/pkgs/applications/audio/noisetorch/default.nix
-+++ b/pkgs/applications/audio/noisetorch/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "NoiseTorch";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "lawl";
-     repo = "NoiseTorch";
-     rev = version;
--    sha256 = "0rjs6hbi7dvd179lzjmvqy4rv4pbc9amgzb8jfky4yc0zh8xf5z5";
-+    sha256 = "sha256-3+Yk7dqD7eyvd1I5CMmrg085ZtFxD2EnGqL5ttwx8eM=";
-   };
- 
-   vendorSha256 = null;
+update to latest release
+
+https://github.com/miniflux/v2/releases/tag/2.0.32
+https://github.com/miniflux/v2/releases/tag/2.0.33
+
+Closes #134417
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139793
+base-commit: f68d7408c6f41ca5493eb0cf6608d75a89f6b358
