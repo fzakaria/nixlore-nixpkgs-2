@@ -1,17 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: allow system resolvconf implementation if available
-Date: Tue, 28 Sep 2021 20:38:43 +0000
-Message-ID: <139530.r765936741@nixpkgs.nixlore.dev>
-In-Reply-To: <139530@nixpkgs.nixlore.dev>
-References: <139530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-owasp-zap-v2-4: init at 0.0.18
+Date: Tue, 28 Sep 2021 20:43:44 +0000
+Message-ID: <139353.merged.1632861824@nixpkgs.nixlore.dev>
+In-Reply-To: <139353@nixpkgs.nixlore.dev>
+References: <139353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139530#pullrequestreview-765936741
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139353
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Nack
+Merged into master as 9dd25f5c0bc6357252e6d0a2d8ab8881de08117c.
