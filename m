@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.initrd.network.ssh.hostKeys expects hostkey on target machine
-Date: Tue, 21 Sep 2021 19:25:28 +0000
-Message-ID: <98100.c924315195@nixpkgs.nixlore.dev>
-In-Reply-To: <98100@nixpkgs.nixlore.dev>
-References: <98100@nixpkgs.nixlore.dev>
+Subject: Re: spark with python3 - export PYSPARK_PYTHON=python3
+Date: Tue, 28 Sep 2021 05:20:29 +0000
+Message-ID: <98102.c928838161@nixpkgs.nixlore.dev>
+In-Reply-To: <98102@nixpkgs.nixlore.dev>
+References: <98102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98100#issuecomment-924315195
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98102#issuecomment-928838161
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> any plan to pack Spark 3.x?
+
+https://github.com/NixOS/nixpkgs/commit/682bbeb2ca4e43d5528f1e25ef61d88422d8ee3e
