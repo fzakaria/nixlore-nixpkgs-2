@@ -1,15 +1,26 @@
-From: "compactcode" <compactcode@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Chromedriver_can=E2=80=99t_find_libdbus_and_crashes?=
-Date: Tue, 28 Sep 2021 04:46:58 +0000
-Message-ID: <139547.c928799726@nixpkgs.nixlore.dev>
-In-Reply-To: <139547@nixpkgs.nixlore.dev>
-References: <139547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hledger-check-fancyassertions: init at 1.23
+Date: Tue, 28 Sep 2021 05:51:03 +0000
+Message-ID: <139534.rc717243874@nixpkgs.nixlore.dev>
+In-Reply-To: <139534.rc716209616@nixpkgs.nixlore.dev>
+References: <139534@nixpkgs.nixlore.dev> <139534.rc716209616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139547#issuecomment-928799726
-X-GitHub-Login: compactcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139534#discussion_r717243874
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also encountered this issue. I couldn't come up with a workaround so switched my nix-shell from unstable back to 21.05.
+> diff --git a/pkgs/applications/office/hledger-check-fancyassertions/default.nix b/pkgs/applications/office/hledger-check-fancyassertions/default.nix
+> @@ -0,0 +1,40 @@
+> +{lib, stdenv, haskellPackages, fetchurl, writers, ghc}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hledger-check-fancyassertions";
+> +  version = haskellPackages.hledger-lib.version;
+> +
+> +  src = fetchurl {
+> +    url = "https://raw.githubusercontent.com/simonmichael/hledger/hledger-lib-${version}/bin/hledger-check-fancyassertions.hs";
+
+I understand what you say and changed my code but I don't understand why you would want me to use a commit id instead of a tag.
