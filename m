@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.13.01 -> 0.13.03
-Date: Tue, 28 Sep 2021 12:39:51 +0000
-Message-ID: <138908.merged.1632832791@nixpkgs.nixlore.dev>
-In-Reply-To: <138908@nixpkgs.nixlore.dev>
-References: <138908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppzmq: 4.8.0 -> 4.8.1
+Date: Tue, 28 Sep 2021 17:34:54 +0000
+Message-ID: <138882.merged.1632850494@nixpkgs.nixlore.dev>
+In-Reply-To: <138882@nixpkgs.nixlore.dev>
+References: <138882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138908
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8464f3765c629621166e69670da41d8b7f3c4825.
+Merged into master as 59d1bfa0dde674279e5488b80196d09e510d2cfc.
