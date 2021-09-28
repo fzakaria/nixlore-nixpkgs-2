@@ -1,10 +1,12 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "Ivan Timokhin" <nixpkgs@ivan.timokhin.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] chromedriver: add dbus to libraries, correct LD_LIBRARY_PATH wrapping
-Date: Tue, 28 Sep 2021 08:51:28 +0000
-Message-ID: <139723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chromedriver: add dbus to libraries
+Date: Tue, 28 Sep 2021 08:51:29 +0000
+Message-ID: <139723.patch.433b2bc44487@nixpkgs.nixlore.dev>
+In-Reply-To: <139723@nixpkgs.nixlore.dev>
+References: <139723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139723/commits/433b2bc44487c90c33cb58d87434a287e6d43b15
 X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 It is apparently required since version 94.
 
-Fixes #139547
-
-###### Motivation for this change
-
-Chromedriver doesn’t run otherwise.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes issue #139547
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139723
-base-commit: 73086069ebd402e85eaa39c06aef33c2b917f532
+ pkgs/development/tools/selenium/chromedriver/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index d777d788aec6..20a152b6afc8 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, unzip, makeWrapper
+ , cairo, fontconfig, freetype, gdk-pixbuf, glib
+ , glibc, gtk2, libX11, nspr, nss, pango, gconf
+-, libxcb, libXi, libXrender, libXext
++, libxcb, libXi, libXrender, libXext, dbus
+ }:
+ 
+ let
+@@ -27,6 +27,7 @@ let
+     gdk-pixbuf glib gtk2 gconf
+     libX11 nspr nss pango libXrender
+     gconf libxcb libXext libXi
++    dbus
+   ];
+ 
+ in stdenv.mkDerivation rec {
