@@ -1,43 +1,27 @@
-From: "Las Safin" <me@las.rs>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.procex: Don't mark as broken
-Date: Tue, 28 Sep 2021 20:39:28 +0000
-Message-ID: <139806.patch.2bf290e7b9dc@nixpkgs.nixlore.dev>
-In-Reply-To: <139806@nixpkgs.nixlore.dev>
-References: <139806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-msrplib: init at 0.21.1
+Date: Tue, 28 Sep 2021 20:44:35 +0000
+Message-ID: <139557.rc717949804@nixpkgs.nixlore.dev>
+In-Reply-To: <139557.rc717928652@nixpkgs.nixlore.dev>
+References: <139557@nixpkgs.nixlore.dev> <139557.rc717928652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139806/commits/2bf290e7b9dc0b34abcaf132121eb0d488d8424e
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139557#discussion_r717949804
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
- 2 files changed, 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/python3-msrplib/default.nix b/pkgs/development/python-modules/python3-msrplib/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    owner = "AGProjects";
+> +    repo = "python3-msrplib";
+> +    rev = "5bd069620d436d5a65e1c369e43cc6b88857fb9e"; # No tag for latest version
+> +    sha256 = "sha256-z0gF/oQW/h3qiCL1cFWBPK7JYzLCNAD7/dg7HfY4rig=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ python3-application python3-gnutls python3-eventlib twisted zope_interface ];
+> +
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 6a7605d20cfd..db00bf5a956d 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3772,7 +3772,6 @@ broken-packages:
-   - process-leksah
-   - process-listlike
-   - processmemory
--  - procex
-   - procrastinating-variable
-   - procstat
-   - prof2pretty
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f2747b6a5402..619bbfcc667b 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -214242,7 +214242,6 @@ self: {
-        description = "Ergonomic process launching with extreme flexibility and speed";
-        license = lib.licenses.mit;
-        hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "procrastinating-structure" = callPackage
+It is required actually. What about cheeckPhase?
