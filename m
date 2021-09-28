@@ -1,19 +1,23 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.12 -> 0.6.13
-Date: Tue, 28 Sep 2021 12:45:54 +0000
-Message-ID: <139651.r765390251@nixpkgs.nixlore.dev>
-In-Reply-To: <139651@nixpkgs.nixlore.dev>
-References: <139651@nixpkgs.nixlore.dev>
+Subject: Re: Permission denied on mastodon tootctl
+Date: Tue, 28 Sep 2021 12:48:28 +0000
+Message-ID: <139722.c929177194@nixpkgs.nixlore.dev>
+In-Reply-To: <139722@nixpkgs.nixlore.dev>
+References: <139722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139651#pullrequestreview-765390251
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139722#issuecomment-929177194
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+```nix
+pkgs.mastodon.overrideAttrs (oldAttrs: rec {
+      postPatch = ''
+        substituteInPlace config/boot.rb --replace "load_path_cache:      true," "load_path_cache:      false," \
+          --replace "autoload_paths_cache: true," "autoload_paths_cache: false,"
+      '';
+    })
+```
+This works around the issue.
