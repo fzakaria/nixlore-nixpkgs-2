@@ -1,37 +1,39 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs: init at 0.3.0-alpha.37
-Date: Tue, 28 Sep 2021 19:38:17 +0000
-Message-ID: <139681.c929565248@nixpkgs.nixlore.dev>
-In-Reply-To: <139681@nixpkgs.nixlore.dev>
-References: <139681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] volatility3: init at 1.0.1
+Date: Tue, 28 Sep 2021 19:40:45 +0000
+Message-ID: <139797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139681#issuecomment-929565248
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Volatile memory extraction frameworks
 
-  1 package failed to build:
+https://www.volatilityfoundation.org/
 
-- pict-rs
+Related to #81418
 
-Failure message generated is:
-```
-   ...
-   Compiling url v2.2.2
-   Compiling rand_chacha v0.3.1
-   Compiling webpki v0.21.4
-   Compiling sct v0.6.1
-error: failed to run custom build command for `prost-build v0.8.0`
+###### Things done
 
-Caused by:
-  process didn't exit successfully: `/build/source/target/release/build/prost-build-e39632f3e716cecf/build-script-build` (exit status: 101)
-  --- stderr
-  thread 'main' panicked at 'Failed to find the protoc binary. The PROTOC environment variable is not set, there is no bundled protoc for this platform, and protoc is not in the PATH', /build/pict-rs-0.3.0-alpha.37-vendor.tar.gz/prost-build/build.rs:105:10
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...
-error: build failed
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [xxx] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139797
+base-commit: 2ab8d07ba2358fe3e5e57c2945d6e4e1117cf9ec
