@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python38Packages.josepy: 1.9.0 -> 1.10.0
-Date: Tue, 28 Sep 2021 07:17:33 +0000
-Message-ID: <139704.patch.7b40f0026360@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] certbot: 1.19.0 -> 1.20.0
+Date: Tue, 28 Sep 2021 07:17:34 +0000
+Message-ID: <139704.patch.09ebb0d86eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <139704@nixpkgs.nixlore.dev>
 References: <139704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139704/commits/7b40f0026360e4f6c24b9d0e589d3b4be2793a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139704/commits/09ebb0d86eb3408ea71f2ae239a04d38da4643e2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/josepy/default.nix | 4 ++--
+ pkgs/development/python-modules/certbot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
-index 02f7319d7ff9..b262e6883322 100644
---- a/pkgs/development/python-modules/josepy/default.nix
-+++ b/pkgs/development/python-modules/josepy/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+index e5b6b6cc1cd7..6fe2bc2be08d 100644
+--- a/pkgs/development/python-modules/certbot/default.nix
++++ b/pkgs/development/python-modules/certbot/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "josepy";
--  version = "1.9.0";
-+  version = "1.10.0";
+   pname = "certbot";
+-  version = "1.19.0";
++  version = "1.20.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "51cce8d97ced0556aae0ce3161b26d5f0f54bc42c749d3c606edc6d97d9802dc";
-+    sha256 = "e9bcaf605411cadaec04841ae2d5f77ebb178b7b6df7c9aed1d97399ac18685b";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tCszN+sy4Z6nOwULj9ra5/TtW4YYi32fkbMKub5i2Xk=";
++    sha256 = "sha256-SO8vy9x2jwK5AOHety7RuxRK+OEIHpMXqetW3bqfzZI=";
    };
  
-   postPatch = ''
+   sourceRoot = "source/${pname}";
