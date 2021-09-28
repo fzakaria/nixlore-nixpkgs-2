@@ -1,17 +1,27 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
-Date: Tue, 28 Sep 2021 20:12:53 +0000
-Message-ID: <127922.c929589152@nixpkgs.nixlore.dev>
-In-Reply-To: <127922@nixpkgs.nixlore.dev>
-References: <127922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Qemu restoration
+Date: Tue, 28 Sep 2021 20:38:19 +0000
+Message-ID: <127933.rc717945318@nixpkgs.nixlore.dev>
+In-Reply-To: <127933.patch.b29c2f97c37f@nixpkgs.nixlore.dev>
+References: <127933@nixpkgs.nixlore.dev> <127933.patch.b29c2f97c37f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-929589152
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933#discussion_r717945318
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those should definitely be enabled by default, as they enable eBPF CO-RE functionality: https://facebookmicrosites.github.io/bpf/blog/2020/02/19/bpf-portability-and-co-re.html
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -121,26 +121,29 @@ let
+> [...]
+> -        '' else ""}
+> -      '' else ""}
+> +        ''}
+> +      ''}
+>  
+> -      cd $TMPDIR
+> -      idx=0
+> +      cd "$TMPDIR" || exit 1
 
-This is very important for a bunch of bpf-based tools. It's enabled by default on many distribs, like Fedora, Ubuntu and ArchLinux for this reason.
+Might it be better to use a simple `set -e` on the script rather than all these explicit exits?
