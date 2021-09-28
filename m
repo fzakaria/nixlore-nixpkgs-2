@@ -1,23 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py3c: unconditionally drop -Werror (fix gcc-11 build)
-Date: Tue, 28 Sep 2021 20:57:46 +0000
-Message-ID: <139748.c929619573@nixpkgs.nixlore.dev>
-In-Reply-To: <139748@nixpkgs.nixlore.dev>
-References: <139748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chromedriver: add dbus to libraries, correct LD_LIBRARY_PATH wrapping
+Date: Tue, 28 Sep 2021 20:58:50 +0000
+Message-ID: <139723.rc717959156@nixpkgs.nixlore.dev>
+In-Reply-To: <139723.patch.852612eac99d@nixpkgs.nixlore.dev>
+References: <139723@nixpkgs.nixlore.dev> <139723.patch.852612eac99d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139748#issuecomment-929619573
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139723#discussion_r717959156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package's metadata claims it's a layer to mitigate python2/3 API mistatch:
-```
-nix-repl> py3c.meta.description
-"Python 2/3 compatibility layer for C extensions"
-```
+> diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+> @@ -46,9 +48,12 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '' + lib.optionalString (!stdenv.isDarwin) ''
+>      patchelf --set-interpreter ${glibc.out}/lib/ld-linux-x86-64.so.2 $out/bin/chromedriver
+> -    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}:\$LD_LIBRARY_PATH"
+> +    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}"
+>    '';
+>  
+> +  passthru.tests.version =
+> +    testVersion { package = chromedriver; };
 
-It makes sense for a package test test to test both backend implementations.
-
-On my system `py3c` is pulled in by subversion (don't know why, `py3c ? null` should default to null AFAIU). Looks like it's the only user in the whole `nixpkgs`.
+```suggestion
+  passthru.tests.version = testVersion { package = chromedriver; };
+```
