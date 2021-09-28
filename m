@@ -1,17 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py3c: unconditionally drop -Werror (fix gcc-11 build)
-Date: Tue, 28 Sep 2021 17:51:07 +0000
-Message-ID: <139748.c929488560@nixpkgs.nixlore.dev>
-In-Reply-To: <139748@nixpkgs.nixlore.dev>
-References: <139748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.8.5 -> 1.9.0
+Date: Tue, 28 Sep 2021 17:52:52 +0000
+Message-ID: <139647.c929489801@nixpkgs.nixlore.dev>
+In-Reply-To: <139647@nixpkgs.nixlore.dev>
+References: <139647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139748#issuecomment-929488560
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139647#issuecomment-929489801
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-py3c is the kind of software where I kind of understand upstream setting `-Werror` and upstream seems to have fixes for this already, e.g. https://github.com/encukou/py3c/commit/4879a81af38780ab42327dc32981a4f864a3c208
+Result of `nixpkgs-review pr 139647` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That is to say: I forgot I contributed and "maintain" this and if you think disabling `-Werror` is better than taking patches from upstream, which we will have to drop on the next release, I will merge this. I just wanted to bring up the alternative.
+  2 packages built:
+
+- element-desktop
+- element-desktop-wayland
