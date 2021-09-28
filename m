@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "terinjokes" <terinjokes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: enable libgpiod bit-banging driver
-Date: Tue, 28 Sep 2021 15:40:59 +0000
-Message-ID: <139752.r765629702@nixpkgs.nixlore.dev>
-In-Reply-To: <139752@nixpkgs.nixlore.dev>
-References: <139752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: 1.1 -> 1.3
+Date: Tue, 28 Sep 2021 15:48:51 +0000
+Message-ID: <139688.c929355175@nixpkgs.nixlore.dev>
+In-Reply-To: <139688@nixpkgs.nixlore.dev>
+References: <139688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139752#pullrequestreview-765629702
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139688#issuecomment-929355175
+X-GitHub-Login: terinjokes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Oh, wow. I've never noticed that, and there's been several PRs updating stgit since. 😅
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Yeah, can change it. One moment please.
