@@ -1,35 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.clevercsv: 0.7.0 -> 0.7.1
-Date: Tue, 28 Sep 2021 00:47:12 +0000
-Message-ID: <139674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.clevercsv: 0.7.0 -> 0.7.1
+Date: Tue, 28 Sep 2021 00:47:13 +0000
+Message-ID: <139674.patch.0c4159428768@nixpkgs.nixlore.dev>
+In-Reply-To: <139674@nixpkgs.nixlore.dev>
+References: <139674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139674/commits/0c415942876897e060cea97ae81ef35a70a69f80
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/alan-turing-institute/CleverCSV/blob/master/CHANGELOG.md#version-071
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139674
-base-commit: 54e1db21522a61ca771aeafbbd77c4a474e82f8e
+ pkgs/development/python-modules/clevercsv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/clevercsv/default.nix b/pkgs/development/python-modules/clevercsv/default.nix
+index f42a97c0652e..21993af3eb53 100644
+--- a/pkgs/development/python-modules/clevercsv/default.nix
++++ b/pkgs/development/python-modules/clevercsv/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, cchardet
+ , chardet
+ , cleo
+ , clikit
+@@ -12,17 +13,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "clevercsv";
+-  version = "0.7.0";
++  version = "0.7.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "alan-turing-institute";
+     repo = "CleverCSV";
+     rev = "v${version}";
+-    sha256 = "09ccgydnrfdgxjz6ph829l9q62jkzqrak0k6yjik2rvs33jn0dhc";
++    sha256 = "sha256-ynS3G2ZcEqVlC2d6n5ZQ1Em5lh/dWESj9jEO8C4WzZQ=";
+   };
+ 
+   propagatedBuildInputs = [
++    cchardet
+     chardet
+     cleo
+     clikit
