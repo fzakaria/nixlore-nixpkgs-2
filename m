@@ -1,33 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.python-swiftclient: install shell completion
-Date: Tue, 28 Sep 2021 15:59:41 +0000
-Message-ID: <139776.patch.66e47d8f35a4@nixpkgs.nixlore.dev>
-In-Reply-To: <139776@nixpkgs.nixlore.dev>
-References: <139776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wshowkeys: switch to a working fork
+Date: Tue, 28 Sep 2021 16:00:51 +0000
+Message-ID: <139777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139776/commits/66e47d8f35a4074d2d85d7ae597365dc13fab7be
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139777
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-swiftclient/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
-index aebc5d75988c..adb675c0db55 100644
---- a/pkgs/development/python-modules/python-swiftclient/default.nix
-+++ b/pkgs/development/python-modules/python-swiftclient/default.nix
-@@ -25,6 +25,10 @@ buildPythonApplication rec {
-     stestr
-   ];
- 
-+  postInstall = ''
-+    install -Dm644 tools/swift.bash_completion $out/share/bash_completion.d/swift
-+  '';
-+
-   checkPhase = ''
-     stestr run
-   '';
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139777
+base-commit: 6b740f441f205f4b5e8695e4809fabee9afd8a8b
