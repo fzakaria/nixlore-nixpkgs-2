@@ -1,17 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.procex: Don't mark as broken
-Date: Tue, 28 Sep 2021 21:09:12 +0000
-Message-ID: <139806.c929627100@nixpkgs.nixlore.dev>
-In-Reply-To: <139806@nixpkgs.nixlore.dev>
-References: <139806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.19.3.2 -> 1.19.9.1
+Date: Tue, 28 Sep 2021 21:09:47 +0000
+Message-ID: <139624.r765964322@nixpkgs.nixlore.dev>
+In-Reply-To: <139624@nixpkgs.nixlore.dev>
+References: <139624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139806#issuecomment-929627100
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139624#pullrequestreview-765964322
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you run maintainers/scripts/haskell/regenerate-haskell-packages.sh? I wonder why the `hydraPlatforms = none` line is not removed.
+Approved.
 
-Also can you please base this PR on the haskell-updates branch?
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `nixosTests.nginx-variants.openresty` passes.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
