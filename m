@@ -1,13 +1,13 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/ceph: Add MDS/CephFS test scenario
-Date: Tue, 28 Sep 2021 06:32:24 +0000
-Message-ID: <135073.rc717263523@nixpkgs.nixlore.dev>
-In-Reply-To: <135073.patch.a5eed3466b53@nixpkgs.nixlore.dev>
-References: <135073@nixpkgs.nixlore.dev> <135073.patch.a5eed3466b53@nixpkgs.nixlore.dev>
+Date: Tue, 28 Sep 2021 11:23:29 +0000
+Message-ID: <135073.rc717477183@nixpkgs.nixlore.dev>
+In-Reply-To: <135073.rc717263523@nixpkgs.nixlore.dev>
+References: <135073@nixpkgs.nixlore.dev> <135073.rc717263523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135073#discussion_r717263523
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135073#discussion_r717477183
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    )
 > +    monA.wait_for_unit("ceph-mds@${cfg.monA.name}.service")
 
-Small typo:
-
-```suggestion
-    monA.wait_for_unit("ceph-mds-${cfg.monA.name}.service")
-```
-
-It should work now. :)
+Thanks, applied!
