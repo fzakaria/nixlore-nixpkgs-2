@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-org-policy: 1.0.1 -> 1.0.2
-Date: Tue, 28 Sep 2021 08:38:25 +0000
-Message-ID: <139719.patch.ff2be4167b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <139719@nixpkgs.nixlore.dev>
-References: <139719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: init at 5.14.14
+Date: Tue, 28 Sep 2021 08:41:01 +0000
+Message-ID: <139672.c928981505@nixpkgs.nixlore.dev>
+In-Reply-To: <139672@nixpkgs.nixlore.dev>
+References: <139672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139719/commits/ff2be4167b0c3ad3765550d2d32eec8824d4d876
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139672#issuecomment-928981505
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-org-policy/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> LGTM, 2 nitpicks.
+> I wonder if this should be an output of the kernel package itself (e.g. doc), so the correct version is available for every kernel that can be used.
 
-diff --git a/pkgs/development/python-modules/google-cloud-org-policy/default.nix b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-index b2e57af84d26..95142cc6a5e9 100644
---- a/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-org-policy";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12qwiqb7xrnq42z777j5nxdgka3vv411l9cngka6cr6mx4s83c9l";
-+    sha256 = "e5489dffc6b6558125e548bc8c5be78f13d11bb9916470992816e6ed66a9d7fb";
-   };
- 
-   propagatedBuildInputs = [ google-api-core proto-plus ];
+I thought about that as well, but I believe that these man pages are primarily relevant to kernel developers and therefore keeping them up to date with the current state of the kernel development is more important than keeping them in sync with the locally installed kernel.
+
+In addition the Linux kernel packages are platform‐specific whereas these manuals could be installed on any platform.
