@@ -1,15 +1,27 @@
-From: "jechol" <jechol@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Otp24 jit
-Date: Tue, 28 Sep 2021 07:04:40 +0000
-Message-ID: <139703.closed.1632812680@nixpkgs.nixlore.dev>
-In-Reply-To: <139703@nixpkgs.nixlore.dev>
-References: <139703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: init at 5.14.14
+Date: Tue, 28 Sep 2021 07:08:12 +0000
+Message-ID: <139672.rc717284868@nixpkgs.nixlore.dev>
+In-Reply-To: <139672.patch.fb4c3dec25de@nixpkgs.nixlore.dev>
+References: <139672@nixpkgs.nixlore.dev> <139672.patch.fb4c3dec25de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139703
-X-GitHub-Login: jechol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139672#discussion_r717284868
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/data/documentation/linux-manual/default.nix b/pkgs/data/documentation/linux-manual/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      --exclude-dir Documentation \
+> +      --exclude-dir tools \
+> +      -R '/**' \
+> +      | xargs -0 -n 256 -P $NIX_BUILD_CORES \
+> +        $SHELL -c '{ scripts/kernel-doc -man "$@" || :; } \
+> +          | scripts/split-man.pl '$mandir kernel-doc
+> +
+> +    test -f $mandir/kmalloc.9
+
+Maybe this should be part of the checkPhase?
