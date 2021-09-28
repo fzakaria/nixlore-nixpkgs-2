@@ -1,27 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python3-msrplib: init at 0.21.1
-Date: Tue, 28 Sep 2021 20:14:29 +0000
-Message-ID: <139557.rc717928652@nixpkgs.nixlore.dev>
-In-Reply-To: <139557.patch.aef087008936@nixpkgs.nixlore.dev>
-References: <139557@nixpkgs.nixlore.dev> <139557.patch.aef087008936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-iam: 2.3.1 -> 2.3.2
+Date: Tue, 28 Sep 2021 20:17:02 +0000
+Message-ID: <139683.c929592169@nixpkgs.nixlore.dev>
+In-Reply-To: <139683@nixpkgs.nixlore.dev>
+References: <139683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139557#discussion_r717928652
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139683#issuecomment-929592169
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python3-msrplib/default.nix b/pkgs/development/python-modules/python3-msrplib/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    owner = "AGProjects";
-> +    repo = "python3-msrplib";
-> +    rev = "5bd069620d436d5a65e1c369e43cc6b88857fb9e"; # No tag for latest version
-> +    sha256 = "sha256-z0gF/oQW/h3qiCL1cFWBPK7JYzLCNAD7/dg7HfY4rig=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ python3-application python3-gnutls python3-eventlib twisted zope_interface ];
-> +
+Result of `nixpkgs-review pr 139683` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could we have a `pythonImportsCheck` please?
+  2 packages marked as broken and skipped:
+
+- python38Packages.spacy-transformers
+- python39Packages.spacy-transformers
+
+  10 packages failed to build:
+
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-bigquery
+- python38Packages.pathy
+- python38Packages.spacy
+- python38Packages.textacy
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.pathy
+- python39Packages.spacy
+- python39Packages.textacy
+
+  10 packages built:
+
+- dvc-with-remotes
+- python38Packages.gensim
+- python38Packages.google-cloud-iam
+- python38Packages.google-cloud-storage
+- python38Packages.smart-open
+- python39Packages.gensim
+- python39Packages.google-cloud-iam
+- python39Packages.google-cloud-storage
+- python39Packages.smart-open
+- snakemake
