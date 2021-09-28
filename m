@@ -1,19 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Tue, 21 Sep 2021 18:24:17 +0000
-Message-ID: <100120.c924247194@nixpkgs.nixlore.dev>
-In-Reply-To: <100120@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Tue, 28 Sep 2021 04:30:45 +0000
+Message-ID: <100519.rc717214491@nixpkgs.nixlore.dev>
+In-Reply-To: <100519.rc575615406@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev> <100519.rc575615406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#issuecomment-924247194
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r717214491
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -174,6 +202,14 @@ in
+> [...]
+>          message = "Only one NVIDIA PRIME solution may be used at a time.";
+>        }
+> +      {
+> +        assertion = !(syncCfg.enable && cfg.powerManagement.finegrained);
+> +        message = "Sync precludes powering down the NVIDIA GPU.";
+> +      }
+> +      {
+> +        assertion = cfg.powerManagement.enable -> offloadCfg.enable;
 
-> Ah sorry, no I'm not familiar with those modules.
-> From the documentation it's also not clear, at the moment, how it relates with this PR.
-
-sent it so you could test the module if you hadn't tested it yet
+#139630
