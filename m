@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Various crystal improvements
-Date: Mon, 27 Sep 2021 22:26:40 +0000
-Message-ID: <131808.merged.1632781600@nixpkgs.nixlore.dev>
-In-Reply-To: <131808@nixpkgs.nixlore.dev>
-References: <131808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd v249
+Date: Tue, 28 Sep 2021 16:11:55 +0000
+Message-ID: <131618.c929374070@nixpkgs.nixlore.dev>
+In-Reply-To: <131618@nixpkgs.nixlore.dev>
+References: <131618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131808
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131618#issuecomment-929374070
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0e4e9b474742efe4100f26d46394e51ab8a8182.
+Found warning on systemlog:
+```
+/nix/store/69fq5zlibddvbx46km0xcn0y3li1bnqf-systemd-249.4/lib/udev/rules.d/50-udev-default.rules:42 Unknown group 'sgx', ignoring
+```
+
+`cat /nix/store/69fq5zlibddvbx46km0xcn0y3li1bnqf-systemd-249.4/lib/udev/rules.d/50-udev-default.rules`
+```
+...
+SUBSYSTEM=="misc", KERNEL=="sgx_enclave", GROUP="sgx", MODE="0660"
+...
+```
