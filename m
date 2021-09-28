@@ -1,27 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pytransportnsw: init at 0.1.1
-Date: Tue, 28 Sep 2021 11:37:39 +0000
-Message-ID: <139736.rc717486663@nixpkgs.nixlore.dev>
-In-Reply-To: <139736.patch.589c45e30337@nixpkgs.nixlore.dev>
-References: <139736@nixpkgs.nixlore.dev> <139736.patch.589c45e30337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.8.5 -> 1.9.0
+Date: Tue, 28 Sep 2021 11:42:39 +0000
+Message-ID: <139743.c929110207@nixpkgs.nixlore.dev>
+In-Reply-To: <139743@nixpkgs.nixlore.dev>
+References: <139743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139736#discussion_r717486663
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139743#issuecomment-929110207
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +, fetchPypi
-> +, pythonOlder
-> +, gtfs-realtime-bindings
-> +, requests
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pytransportnswv2";
+Result of `nixpkgs-review pr 139743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Package unused?
+  3 packages built:
+
+- element-desktop
+- element-desktop-wayland
+- element-web
