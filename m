@@ -1,22 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: fix locale selection
-Date: Tue, 28 Sep 2021 11:04:19 +0000
-Message-ID: <139701.c929084631@nixpkgs.nixlore.dev>
-In-Reply-To: <139701@nixpkgs.nixlore.dev>
-References: <139701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jc: 1.16.2 -> 1.17.0
+Date: Tue, 28 Sep 2021 11:06:40 +0000
+Message-ID: <139596.merged.1632827200@nixpkgs.nixlore.dev>
+In-Reply-To: <139596@nixpkgs.nixlore.dev>
+References: <139596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139701#issuecomment-929084631
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139596
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, we should search the locale in *_sources.nix except ca-valencia:
-
-1. Replace `_` with `-`.
-2. Check the locale is ca_ES@valencia.
-3. If not, search in the source list.
-4. If not found, use en-US.
-
-I don't object to merge this PR and improve it later.
+Merged into master as 72885de691336851fe47fe9c39751f0a58f53d8f.
