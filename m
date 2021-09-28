@@ -1,15 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.elkm1-lib: init at 1.0.0
-Date: Tue, 28 Sep 2021 11:35:19 +0000
-Message-ID: <139599.merged.1632828919@nixpkgs.nixlore.dev>
-In-Reply-To: <139599@nixpkgs.nixlore.dev>
-References: <139599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pytransportnsw: init at 0.1.1
+Date: Tue, 28 Sep 2021 11:37:39 +0000
+Message-ID: <139736.rc717486663@nixpkgs.nixlore.dev>
+In-Reply-To: <139736.patch.589c45e30337@nixpkgs.nixlore.dev>
+References: <139736@nixpkgs.nixlore.dev> <139736.patch.589c45e30337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139736#discussion_r717486663
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdbded8cc1a2b8e324e8c8cfb9617aa6616b4ac6.
+> diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, fetchPypi
+> +, pythonOlder
+> +, gtfs-realtime-bindings
+> +, requests
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pytransportnswv2";
+
+Package unused?
