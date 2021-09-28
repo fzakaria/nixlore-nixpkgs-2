@@ -1,26 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threejs-sage: install in expected location
-Date: Tue, 28 Sep 2021 15:33:10 +0000
-Message-ID: <139758.rc717702194@nixpkgs.nixlore.dev>
-In-Reply-To: <139758.rc717680144@nixpkgs.nixlore.dev>
-References: <139758@nixpkgs.nixlore.dev> <139758.rc717680144@nixpkgs.nixlore.dev>
+Subject: Re: split python packages install more outputs than requested
+Date: Tue, 28 Sep 2021 15:33:40 +0000
+Message-ID: <139756.c929342696@nixpkgs.nixlore.dev>
+In-Reply-To: <139756@nixpkgs.nixlore.dev>
+References: <139756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139758#discussion_r717702194
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139756#issuecomment-929342696
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/sage/threejs-sage.nix b/pkgs/applications/science/math/sage/threejs-sage.nix
-> @@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
->    };
->  
->    installPhase = ''
-> -    mkdir -p $out/lib/node_modules/three
-> -    cp -r build version $out/lib/node_modules/three
-> +    mkdir -p $out/lib/node_modules/three/$(cat version)
-> +    cp version $out/lib/node_modules/three
-> +    cp -r build/* $out/lib/node_modules/three/$(cat version)
-
-Agreed, thanks for the feedback! I've applied your fix and squashed the commits.
+cc @vcunat seems to be mostly your code involved here? no idea who else to ping, sorry
