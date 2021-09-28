@@ -1,35 +1,82 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.curtsies: 0.3.5 -> 0.3.7
-Date: Tue, 28 Sep 2021 05:56:47 +0000
-Message-ID: <139689.patch.eb7b4e6eea39@nixpkgs.nixlore.dev>
-In-Reply-To: <139689@nixpkgs.nixlore.dev>
-References: <139689@nixpkgs.nixlore.dev>
+Subject: hadoop doesn't build: can't find file to patch at input line 16
+Date: Tue, 28 Sep 2021 05:56:58 +0000
+Message-ID: <139690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139689/commits/eb7b4e6eea39d1ad538c95177442665dd06a0c80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139690
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/curtsies/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+```
+building '/nix/store/k0bxs8gfgg07qj9njfrimaqp1gp4d4pl-hadoop-2.7.7-bin.drv'...
+unpacking sources
+unpacking source archive /nix/store/zfpzqp8h6g7smw5m2jqvxhdx56hfb90g-hadoop-2.7.7-src.tar.gz
+source root is hadoop-2.7.7-src
+setting SOURCE_DATE_EPOCH to timestamp 1530878015 of file hadoop-2.7.7-src/hadoop-yarn-project/CHANGES.txt
+patching sources
+applying patch /nix/store/9vyjbpcg72zsjvpblnqhlx9igv862d1s-2886.patch
+patching file hadoop-common-project/hadoop-common/src/main/native/src/exception.c
+can't find file to patch at input line 16
+Perhaps you used the wrong -p or --strip option?
+The text leading up to this was:
+--------------------------
+|--- a/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
+|+++ b/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
+--------------------------
+File to patch:
+Skip this patch? [y]
+Skipping patch.
+1 out of 1 hunk ignored
+error: builder for '/nix/store/k0bxs8gfgg07qj9njfrimaqp1gp4d4pl-hadoop-2.7.7-bin.drv' failed with exit code 1;
+       last 10 log lines:
+       > Perhaps you used the wrong -p or --strip option?
+       > The text leading up to this was:
+       > --------------------------
+       > |--- a/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
+       > |+++ b/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
+       > --------------------------
+       > File to patch:
+       > Skip this patch? [y]
+       > Skipping patch.
+       > 1 out of 1 hunk ignored
+       For full logs, run 'nix log /nix/store/k0bxs8gfgg07qj9njfrimaqp1gp4d4pl-hadoop-2.7.7-bin.drv'.
+error: 1 dependencies of derivation '/nix/store/86sw1mbw6pb00fvlpk4rw1w5lmyqkb6z-hadoop-2.7.7.drv' failed to build
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `cd ~/nixpkgs`
+2. `nix-build -A hadoop`
 
-diff --git a/pkgs/development/python-modules/curtsies/default.nix b/pkgs/development/python-modules/curtsies/default.nix
-index 7b34884e26e2..e8d545a51569 100644
---- a/pkgs/development/python-modules/curtsies/default.nix
-+++ b/pkgs/development/python-modules/curtsies/default.nix
-@@ -2,10 +2,10 @@
- 
- buildPythonPackage rec {
-   pname = "curtsies";
--  version = "0.3.5";
-+  version = "0.3.7";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1g8dwafx4vx06isjkn28r3cwb0hw1bv67lgygaz34yk66lrzz1x5";
-+    sha256 = "d512b237ea82ab9d7c0c9deea96f685be30e1c122366ee97ede602d1c31989aa";
-   };
- 
-   propagatedBuildInputs = [ blessings cwcwidth ]
+### Expected behavior
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@volth
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.3-zen1, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210922_bcd73eb`
+ - channels(root): `"nixos-21.11pre299825.d8079260a30"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139690
