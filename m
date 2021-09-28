@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill: 0.2.5 -> 0.2.7
-Date: Tue, 28 Sep 2021 20:04:36 +0000
-Message-ID: <139692.r765905730@nixpkgs.nixlore.dev>
-In-Reply-To: <139692@nixpkgs.nixlore.dev>
-References: <139692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onionshare: 2.3.3 -> 2.4
+Date: Tue, 28 Sep 2021 20:07:53 +0000
+Message-ID: <139606.c929585402@nixpkgs.nixlore.dev>
+In-Reply-To: <139606@nixpkgs.nixlore.dev>
+References: <139606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139692#pullrequestreview-765905730
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139606#issuecomment-929585402
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/onionshare/stem/archive/1.8.1-onionshare.tar.gz 404ing for me.
 
-Builds & runs, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+my bad! fixed
