@@ -1,34 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sourceHighlight: install bash-completion under share to fix lazy loading
-Date: Tue, 28 Sep 2021 15:34:09 +0000
-Message-ID: <139774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sourceHighlight: install bash-completion under share to fix lazy loading
+Date: Tue, 28 Sep 2021 15:34:10 +0000
+Message-ID: <139774.patch.79d5eb5d228e@nixpkgs.nixlore.dev>
+In-Reply-To: <139774@nixpkgs.nixlore.dev>
+References: <139774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139774/commits/79d5eb5d228ec7df1b6e14163de0847a833aff5a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139774
-base-commit: 339eeda62727659678bf3e4efdbd2aa8a1eac267
+ pkgs/tools/text/source-highlight/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/text/source-highlight/default.nix b/pkgs/tools/text/source-highlight/default.nix
+index 8817b7a09fda..4a7b588cd9d4 100644
+--- a/pkgs/tools/text/source-highlight/default.nix
++++ b/pkgs/tools/text/source-highlight/default.nix
+@@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
+   pname = "source-highlight";
+   version = "3.1.9";
+ 
++  outputs = [ "out" "doc" "dev" ];
++
+   src = fetchurl {
+     url = "mirror://gnu/src-highlite/${pname}-${version}.tar.gz";
+     sha256 = "148w47k3zswbxvhg83z38ifi85f9dqcpg7icvvw1cm6bg21x4zrs";
+@@ -28,7 +30,10 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+   buildInputs = [ boost ];
+ 
+-  configureFlags = [ "--with-boost=${boost.out}" ];
++  configureFlags = [
++    "--with-boost=${boost.out}"
++    "--with-bash-completion=${placeholder "out"}/share/bash_completion.d"
++  ];
+ 
+   doCheck = !stdenv.cc.isClang;
+ 
+@@ -37,8 +42,6 @@ stdenv.mkDerivation rec {
+   # them in parallel by make will eventually break one or more tests.
+   enableParallelChecking = false;
+ 
+-  outputs = [ "out" "doc" "dev" ];
+-
+   meta = with lib; {
+     description = "Source code renderer with syntax highlighting";
+     longDescription = ''
