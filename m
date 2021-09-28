@@ -1,17 +1,22 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: cran and bioc package bump
-Date: Mon, 27 Sep 2021 08:41:23 +0000
-Message-ID: <137751.c927655536@nixpkgs.nixlore.dev>
-In-Reply-To: <137751@nixpkgs.nixlore.dev>
-References: <137751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viddy: init at 0.2.1
+Date: Tue, 28 Sep 2021 02:32:18 +0000
+Message-ID: <137833.rc717176271@nixpkgs.nixlore.dev>
+In-Reply-To: <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
+References: <137833@nixpkgs.nixlore.dev> <137833.patch.50e10fe084d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137751#issuecomment-927655536
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137833#discussion_r717176271
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So sorry, for some reason I missed the notification of your update. I've now got the broken marking working and a newer package set bump over here: #139609. Would you be ok with closing this in favour of that PR?
+> diff --git a/pkgs/tools/misc/viddy/default.nix b/pkgs/tools/misc/viddy/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
 
-On a related note, do you have a particular update frequency you would find most useful?
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub }:
+
+```
