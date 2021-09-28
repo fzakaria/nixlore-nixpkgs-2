@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "acorello" <acorello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Building rust lib with wasm-pack is not reproducible
-Date: Sun, 19 Sep 2021 01:24:19 +0000
-Message-ID: <112535.c922398238@nixpkgs.nixlore.dev>
-In-Reply-To: <112535@nixpkgs.nixlore.dev>
-References: <112535@nixpkgs.nixlore.dev>
+Subject: Re: cmus: on macOS, CoreAudio support is broken because AudioUnit dependency is not provided; @oxij
+Date: Tue, 28 Sep 2021 21:57:14 +0000
+Message-ID: <112459.closed.1632866234@nixpkgs.nixlore.dev>
+In-Reply-To: <112459@nixpkgs.nixlore.dev>
+References: <112459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112535#issuecomment-922398238
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112459
+X-GitHub-Login: acorello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed.
