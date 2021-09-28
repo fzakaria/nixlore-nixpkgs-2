@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pyvcd: 0.2.4 -> 0.3.0
-Date: Tue, 28 Sep 2021 15:27:34 +0000
-Message-ID: <139773.patch.3b4c00a0b9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <139773@nixpkgs.nixlore.dev>
-References: <139773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threejs-sage: install in expected location
+Date: Tue, 28 Sep 2021 15:33:10 +0000
+Message-ID: <139758.rc717702194@nixpkgs.nixlore.dev>
+In-Reply-To: <139758.rc717680144@nixpkgs.nixlore.dev>
+References: <139758@nixpkgs.nixlore.dev> <139758.rc717680144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139773/commits/3b4c00a0b9d946eb0682e91b0edb47d2549d6885
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139758#discussion_r717702194
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvcd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/math/sage/threejs-sage.nix b/pkgs/applications/science/math/sage/threejs-sage.nix
+> @@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    installPhase = ''
+> -    mkdir -p $out/lib/node_modules/three
+> -    cp -r build version $out/lib/node_modules/three
+> +    mkdir -p $out/lib/node_modules/three/$(cat version)
+> +    cp version $out/lib/node_modules/three
+> +    cp -r build/* $out/lib/node_modules/three/$(cat version)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index 09f995412fcd..67460d44b816 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -8,13 +8,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.2.4";
-+  version = "0.3.0";
-   pname = "pyvcd";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "071e51a8362908ad5a2a12f078185639b98b20b653a56f01679de169d0fa425d";
-+    sha256 = "ec4d9198bd20f9e07d78f6558ff8bcd45b172ee332e7e8a4588727eeb6a362bc";
-   };
- 
-   buildInputs = [ setuptools-scm ];
+Agreed, thanks for the feedback! I've applied your fix and squashed the commits.
