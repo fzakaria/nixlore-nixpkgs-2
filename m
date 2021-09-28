@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-securitycenter: 1.5.0 -> 1.5.1
-Date: Tue, 28 Sep 2021 12:17:49 +0000
-Message-ID: <139727.merged.1632831469@nixpkgs.nixlore.dev>
-In-Reply-To: <139727@nixpkgs.nixlore.dev>
-References: <139727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] wiki-js: 2.5.214 -> 2.5.219
+Date: Tue, 28 Sep 2021 12:18:23 +0000
+Message-ID: <139705.merged.1632831503@nixpkgs.nixlore.dev>
+In-Reply-To: <139705@nixpkgs.nixlore.dev>
+References: <139705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139705
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee98c2b376544bb4d1c667be80f78e14a8e3939.
+Merged into release-21.05 as bc787aef50cee29a7e57c52bff210597f9a5af5f.
