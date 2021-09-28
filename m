@@ -1,38 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.system76*: updates
-Date: Tue, 28 Sep 2021 08:28:05 +0000
-Message-ID: <139714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.system76-power: 1.1.17 -> 1.1.18
+Date: Tue, 28 Sep 2021 08:28:06 +0000
+Message-ID: <139714.patch.e65706e477a7@nixpkgs.nixlore.dev>
+In-Reply-To: <139714@nixpkgs.nixlore.dev>
+References: <139714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139714/commits/e65706e477a7bbdffa8bc2bf6ea5586eedf461a8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed these were out of date again already when I merged the last PR for them.
-
-As a reminder, I don't have system76 hardware, so need somebody else to test this.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139714
-base-commit: 8b725cf8980fd3c54a978432ea32121bc34eb61d
+ pkgs/os-specific/linux/system76-power/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/system76-power/default.nix b/pkgs/os-specific/linux/system76-power/default.nix
+index 38ce20deeab8..8ef0e40312f5 100644
+--- a/pkgs/os-specific/linux/system76-power/default.nix
++++ b/pkgs/os-specific/linux/system76-power/default.nix
+@@ -2,19 +2,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "system76-power";
+-  version = "1.1.17";
++  version = "1.1.18";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "system76-power";
+     rev = version;
+-    sha256 = "sha256-9ndukZPNB0qtU0hA9eUYpiAC8Tw1eF16W+sVU7XKvsg=";
++    sha256 = "1zm06ywc3siwh2fpb8p7lp3xqjy4c08j8c8lipd6dyy3bakjh4r1";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ dbus libusb1 ];
+ 
+-  cargoSha256 = "sha256-6mtBY77d2WAwTpj+g0KVpW/n39uanAL2GNHWC8Qbtqk=";
++  cargoSha256 = "0hda8cxa1pjz90bg215qmx5x2scz9mawq7irxbsw6zmcm7wahlii";
+ 
+   postInstall = ''
+     install -D -m 0644 data/system76-power.conf $out/etc/dbus-1/system.d/system76-power.conf
