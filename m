@@ -1,15 +1,19 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv2: don't build unfree libraries by default
-Date: Tue, 28 Sep 2021 02:42:37 +0000
-Message-ID: <139631.c928659908@nixpkgs.nixlore.dev>
-In-Reply-To: <139631@nixpkgs.nixlore.dev>
-References: <139631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.9.9-1 -> 0.9.10
+Date: Tue, 28 Sep 2021 02:48:25 +0000
+Message-ID: <139660.r764909884@nixpkgs.nixlore.dev>
+In-Reply-To: <139660@nixpkgs.nixlore.dev>
+References: <139660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139631#issuecomment-928659908
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139660#pullrequestreview-764909884
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently solving problems installing Mathematica from master, and I will be back on this in several days. Sorry for the inconvenience.
+Approved.
+
+Looks good and builds/runs fine. Comments are mostly cosmetic.
+
+Reviewed-by: FlorianFranzen <FlorianFranzen@users.noreply.github.com>
