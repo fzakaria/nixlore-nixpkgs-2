@@ -1,17 +1,17 @@
-From: "terinjokes" <terinjokes@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 1.1 -> 1.3
-Date: Tue, 28 Sep 2021 15:48:51 +0000
-Message-ID: <139688.c929355175@nixpkgs.nixlore.dev>
-In-Reply-To: <139688@nixpkgs.nixlore.dev>
-References: <139688@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift request
+Date: Tue, 28 Sep 2021 15:51:32 +0000
+Message-ID: <139659.c929357397@nixpkgs.nixlore.dev>
+In-Reply-To: <139659@nixpkgs.nixlore.dev>
+References: <139659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139688#issuecomment-929355175
-X-GitHub-Login: terinjokes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139659#issuecomment-929357397
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, wow. I've never noticed that, and there's been several PRs updating stgit since. 😅
+Ah, so it does, nvm then.
 
-Yeah, can change it. One moment please.
+...But why does it get compared to userdata backup solutions right before that...
