@@ -1,24 +1,20 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sqlx-cli
-Date: Tue, 28 Sep 2021 14:39:59 +0000
-Message-ID: <139767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threejs-sage: install in expected location
+Date: Tue, 28 Sep 2021 14:42:43 +0000
+Message-ID: <139758.c929297807@nixpkgs.nixlore.dev>
+In-Reply-To: <139758@nixpkgs.nixlore.dev>
+References: <139758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139767
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139758#issuecomment-929297807
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The [sqlx-cli](https://github.com/launchbadge/sqlx/tree/master/sqlx-cli) is used to generate the database and migrations when working with the `sqlx` Rust crate.
+Result of `nixpkgs-review pr 139758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  2 packages built:
 
-* homepage URL: https://github.com/launchbadge/sqlx/tree/master/sqlx-cli
-* source URL: https://github.com/launchbadge/sqlx/tree/master/sqlx-cli
-* license: mit | apache2
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139767
+- sage (sagemath)
+- sageWithDoc
