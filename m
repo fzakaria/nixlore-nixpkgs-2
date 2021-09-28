@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: 1.19.3.2 -> 1.19.9.1
-Date: Tue, 28 Sep 2021 21:51:12 +0000
-Message-ID: <139624.merged.1632865872@nixpkgs.nixlore.dev>
-In-Reply-To: <139624@nixpkgs.nixlore.dev>
-References: <139624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.21.3 -> 0.22.4
+Date: Tue, 28 Sep 2021 22:07:16 +0000
+Message-ID: <139809.c929660656@nixpkgs.nixlore.dev>
+In-Reply-To: <139809@nixpkgs.nixlore.dev>
+References: <139809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139809#issuecomment-929660656
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 381498f9a14e1d19d62356eff874cf6d56641289.
+@ofborg build home-assistant
