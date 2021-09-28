@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin: remove nvidia_x11 reference
-Date: Tue, 28 Sep 2021 02:09:49 +0000
-Message-ID: <139497.merged.1632794989@nixpkgs.nixlore.dev>
-In-Reply-To: <139497@nixpkgs.nixlore.dev>
-References: <139497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-git-helper: 1.1.1 -> 1.1.2
+Date: Tue, 28 Sep 2021 02:16:48 +0000
+Message-ID: <139346.c928630296@nixpkgs.nixlore.dev>
+In-Reply-To: <139346@nixpkgs.nixlore.dev>
+References: <139346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139497
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139346#issuecomment-928630296
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d8d40c39739c1e1f3e40c00f69cde799aad42fa.
+Result of `nixpkgs-review pr 139346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pass-git-helper
