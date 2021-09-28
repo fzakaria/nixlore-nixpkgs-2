@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sqlx-cli
-Date: Tue, 28 Sep 2021 15:06:30 +0000
-Message-ID: <139767.c929319306@nixpkgs.nixlore.dev>
-In-Reply-To: <139767@nixpkgs.nixlore.dev>
-References: <139767@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift request
+Date: Tue, 28 Sep 2021 15:07:12 +0000
+Message-ID: <139659.c929319908@nixpkgs.nixlore.dev>
+In-Reply-To: <139659@nixpkgs.nixlore.dev>
+References: <139659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139767#issuecomment-929319306
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139659#issuecomment-929319908
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is [available](https://search.nixos.org/packages?channel=unstable&show=sqlx-cli&from=0&size=50&sort=relevance&type=packages&query=sqlx-cli) in `21.05 and unstable`.
+I think this is meant more for backing up user data in your home or some other directory, which can be on its own dedicated btrfs subvolume.
