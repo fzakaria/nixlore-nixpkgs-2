@@ -1,34 +1,47 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quill: 0.2.5 -> 0.2.7
-Date: Tue, 28 Sep 2021 06:07:21 +0000
-Message-ID: <139692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quill: 0.2.5 -> 0.2.7
+Date: Tue, 28 Sep 2021 06:07:22 +0000
+Message-ID: <139692.patch.6ae789833fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <139692@nixpkgs.nixlore.dev>
+References: <139692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139692/commits/6ae789833fa53325bb0df973d92138a7f6f1b0ef
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139692
-base-commit: c05048b3e2e1af1104ab8da29b9cfb6d1b5ce9e1
+ pkgs/tools/security/quill/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/quill/default.nix b/pkgs/tools/security/quill/default.nix
+index 9f5465901b17..9cf0f2f0c09c 100644
+--- a/pkgs/tools/security/quill/default.nix
++++ b/pkgs/tools/security/quill/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "quill";
+-  version = "0.2.5";
++  version = "0.2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "dfinity";
+     repo = "quill";
+     rev = "v${version}";
+-    sha256 = "sha256-lvINDtOG2mmz0ESxL11DQVZh3IcEiZYYMu5oN5Q9WKA=";
++    sha256 = "sha256-3OlsCRpxRDKlfC0sa9MlFCupyRbDuqJQzDb9SQob1O0=";
+   };
+ 
+   ic = fetchFromGitHub {
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+     export OPENSSL_LIB_DIR=${openssl.out}/lib
+   '';
+ 
+-  cargoSha256 = "sha256-F2RMfHVFqCq9cb+9bjPWaRcQWKYIwwffWCssoQ6sSdU=";
++  cargoSha256 = "sha256-YxuBABGaZ+ti31seEYR6bB+OMgrSvl1lZyu4bqdxPIk=";
+ 
+   nativeBuildInputs = [ pkg-config protobuf ];
+   buildInputs = [ openssl ]
