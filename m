@@ -1,36 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-redis: 2.2.2 -> 2.2.3
-Date: Tue, 28 Sep 2021 06:29:11 +0000
-Message-ID: <139696.patch.c636fcf47fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <139696@nixpkgs.nixlore.dev>
-References: <139696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: fix build following simplejson upgrade
+Date: Tue, 28 Sep 2021 06:29:16 +0000
+Message-ID: <139694.c928894684@nixpkgs.nixlore.dev>
+In-Reply-To: <139694@nixpkgs.nixlore.dev>
+References: <139694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139696/commits/c636fcf47fcdee88f4685c9ebcc4579875518b4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139694#issuecomment-928894684
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 139694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-redis/default.nix b/pkgs/development/python-modules/google-cloud-redis/default.nix
-index e149f031b9d2..6ee8ccc3e963 100644
---- a/pkgs/development/python-modules/google-cloud-redis/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-redis/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-redis";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-lxjxkBK/7up+t2dF2hZz3QXeXLwo9L0Z78mH6aC4Icc=";
-+    sha256 = "2a95ad2d99cfc480513bfaf6b301829446a0f50503d07f54524873d723e585b7";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+  2 packages built:
+
+- python38Packages.awslambdaric
+- python39Packages.awslambdaric
