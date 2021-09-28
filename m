@@ -1,38 +1,35 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automake: 1.16.3 -> 1.16.5
-Date: Tue, 28 Sep 2021 21:29:45 +0000
-Message-ID: <139808.patch.40726812071e@nixpkgs.nixlore.dev>
-In-Reply-To: <139808@nixpkgs.nixlore.dev>
-References: <139808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.async-upnp-client: 0.21.3 -> 0.22.4
+Date: Tue, 28 Sep 2021 21:30:10 +0000
+Message-ID: <139809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139808/commits/40726812071e1fe0dbb9cb326b8bb4ab0cb4d7b6
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139809
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/automake/automake-1.16.x.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/StevenLooman/async_upnp_client/blob/0.22.4/CHANGES.rst
 
-diff --git a/pkgs/development/tools/misc/automake/automake-1.16.x.nix b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
-index 4547f745a98f..89a5b4879004 100644
---- a/pkgs/development/tools/misc/automake/automake-1.16.x.nix
-+++ b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
-@@ -1,13 +1,12 @@
- { lib, stdenv, fetchurl, perl, autoconf }:
- 
- stdenv.mkDerivation rec {
--  # When updating, beware of https://github.com/NixOS/nixpkgs/pull/131928#issuecomment-896614165
-   pname = "automake";
--  version = "1.16.3";
-+  version = "1.16.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/automake/automake-${version}.tar.xz";
--    sha256 = "0fmz2fhmzcpacnprl5msphvaflwiy0hvpgmqlgfny72ddijzfazz";
-+    sha256 = "0sdl32qxdy7m06iggmkkvf7j520rmmgbsjzbm7fgnxwxdp6mh7gh";
-   };
- 
-   nativeBuildInputs = [ autoconf perl ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139809
+base-commit: 60d5052e30423bc18405e0de21ff47cbc55f0270
