@@ -1,17 +1,21 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice: wrap correctly and force xcb since onlyoffice doesn't
-Date: Tue, 28 Sep 2021 17:18:40 +0000
-Message-ID: <139786.r765739092@nixpkgs.nixlore.dev>
-In-Reply-To: <139786@nixpkgs.nixlore.dev>
-References: <139786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: add patch for CVE-2021-22945
+Date: Tue, 28 Sep 2021 17:22:37 +0000
+Message-ID: <139669.rc717801613@nixpkgs.nixlore.dev>
+In-Reply-To: <139669.rc717780708@nixpkgs.nixlore.dev>
+References: <139669@nixpkgs.nixlore.dev> <139669.rc717780708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139786#pullrequestreview-765739092
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139669#discussion_r717801613
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, I will tell you in a moment if it still works for me on non-Wayland.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, lib, fetchurl, pkg-config, perl
+> +{ stdenv, lib, fetchurl, pkg-config, perl, fetchpatch
+>  , http2Support ? true, nghttp2
 
-One suggestion about quotes.
+damnit
