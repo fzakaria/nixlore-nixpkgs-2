@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] py3c: unconditionally drop -Werror (fix gcc-11 build)
-Date: Tue, 28 Sep 2021 12:14:33 +0000
-Message-ID: <139748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] py3c: unconditionally drop -Werror (fix gcc-11 build)
+Date: Tue, 28 Sep 2021 12:14:34 +0000
+Message-ID: <139748.patch.c1ff7da0a91c@nixpkgs.nixlore.dev>
+In-Reply-To: <139748@nixpkgs.nixlore.dev>
+References: <139748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139748/commits/c1ff7da0a91ccb74b78757b93eef57aa1b2203e0
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,7 +27,22 @@ On gcc-11 build fails as:
           |                        ^~~
 
 The fix was already present o clang toolchain. Let's extendt it to all toolchains.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139748
-base-commit: ad2fec7cc0c8485f38d3e8b59c70551b05546e66
+ pkgs/development/libraries/py3c/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/py3c/default.nix b/pkgs/development/libraries/py3c/default.nix
+index eec051f0cc1c..e46d01d0627a 100644
+--- a/pkgs/development/libraries/py3c/default.nix
++++ b/pkgs/development/libraries/py3c/default.nix
+@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
+     sha256 = "04i2z7hrig78clc59q3i1z2hh24g7z1bfvxznlzxv00d4s57nhpi";
+   };
+ 
+-  postPatch = lib.optionalString stdenv.cc.isClang ''
++  postPatch = ''
++    # clang and gcc-11 complain about 'register' keywords used by
++    # python-2.7. Let's avoid blanket -Werror.
+     substituteInPlace test/setup.py \
+       --replace "'-Werror', " ""
+   '';
