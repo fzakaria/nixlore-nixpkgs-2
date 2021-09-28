@@ -1,46 +1,50 @@
-From: "mkenigs" <mkenigs@users.noreply.github.com>
+From: "Matthew Kenigsberg" <matthewkenigsberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/testing: factor out VM functionality
-Date: Tue, 28 Sep 2021 17:12:31 +0000
-Message-ID: <139788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Remove unused allow_reboot instance variable
+Date: Tue, 28 Sep 2021 17:12:32 +0000
+Message-ID: <139788.patch.1c9a6cc45270@nixpkgs.nixlore.dev>
+In-Reply-To: <139788@nixpkgs.nixlore.dev>
+References: <139788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139788/commits/1c9a6cc45270f6a61799003c0b798ff4dd058853
 X-GitHub-Login: mkenigs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-- The first commit is just a cleanup and should be easy to merge.
-
-- The second doesn't change any functionality, but it's a step towards allowing
-Nixos tests to be run in containers. Splitting out VM functionality from
-Machine functionality will allow easily creating a Container subclass
-for running tests in containers.
-
-  - The external interface of test-driver is changed from create_machine()
-to VM().
-
-- The third commit has the only real code changes I had to make. Not sure why but I had to add some types and assertions for tests to pass. I can squash it if it looks good
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139788
-base-commit: 75b645529450fd4bac3b897dc1fab1701ade3465
+ nixos/lib/test-driver/test-driver.py | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index a7c0484060f2..c2651467f147 100755
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -402,7 +402,6 @@ class Machine:
+ 
+     start_command: StartCommand
+     keep_vm_state: bool
+-    allow_reboot: bool
+ 
+     process: Optional[subprocess.Popen]
+     pid: Optional[int]
+@@ -425,11 +424,9 @@ class Machine:
+         start_command: StartCommand,
+         name: str = "machine",
+         keep_vm_state: bool = False,
+-        allow_reboot: bool = False,
+     ) -> None:
+         self.tmp_dir = tmp_dir
+         self.keep_vm_state = keep_vm_state
+-        self.allow_reboot = allow_reboot
+         self.name = name
+         self.start_command = start_command
+ 
+@@ -1246,7 +1243,6 @@ class Driver:
+             start_command=cmd,
+             name=name,
+             keep_vm_state=args.get("keep_vm_state", False),
+-            allow_reboot=args.get("allow_reboot", False),
+         )
+ 
+     def serial_stdout_on(self) -> None:
