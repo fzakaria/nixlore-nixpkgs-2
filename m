@@ -1,36 +1,47 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.openstack: 1.28.0 -> 1.43.1
-Date: Tue, 28 Sep 2021 13:15:31 +0000
-Message-ID: <139753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openocd: enable libgpiod bit-banging driver
+Date: Tue, 28 Sep 2021 13:15:32 +0000
+Message-ID: <139752.patch.b1cf40d22847@nixpkgs.nixlore.dev>
+In-Reply-To: <139752@nixpkgs.nixlore.dev>
+References: <139752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139753
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139752/commits/b1cf40d22847a79577d232ac34477e261b3c5dbc
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use the more updated version from the terraform registry.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139753
-base-commit: e3b5143614b6242b65f09b71850e1807126e2f33
+ pkgs/development/embedded/openocd/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+index 7b3a16fb75e4..f61c0cbe5175 100644
+--- a/pkgs/development/embedded/openocd/default.nix
++++ b/pkgs/development/embedded/openocd/default.nix
+@@ -5,6 +5,7 @@
+ , hidapi
+ , libftdi1
+ , libusb1
++, libgpiod
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ hidapi libftdi1 libusb1 ];
++  buildInputs = [ hidapi libftdi1 libusb1 libgpiod ];
+ 
+   configureFlags = [
+     "--enable-jtag_vpi"
+@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
+     (lib.enableFeature (! stdenv.isDarwin) "oocd_trace")
+     "--enable-buspirate"
+     (lib.enableFeature stdenv.isLinux "sysfsgpio")
++    (lib.enableFeature stdenv.isLinux "linuxgpiod")
+     "--enable-remote-bitbang"
+   ];
+ 
