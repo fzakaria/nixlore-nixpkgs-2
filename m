@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meta-fetch: etc
-Date: Sun, 26 Sep 2021 18:15:41 +0000
-Message-ID: <116674.c927347873@nixpkgs.nixlore.dev>
-In-Reply-To: <116674@nixpkgs.nixlore.dev>
-References: <116674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages: etc
+Date: Tue, 28 Sep 2021 11:32:05 +0000
+Message-ID: <116690.c929103458@nixpkgs.nixlore.dev>
+In-Reply-To: <116690@nixpkgs.nixlore.dev>
+References: <116690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116674#issuecomment-927347873
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116690#issuecomment-929103458
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@CohenCyril As I said above, I think we should defer the version number change to a later PR and merge the rest. With respect to the version number, we should probably use what comes out of the discussion at https://github.com/NixOS/rfcs/pull/107. I like the idea of starting from an existing version number and adding a suffix (`+unstable`...) as it maps well with the possibility of taking a dev version for another branch. We could even chime in the RFC discussion if that's useful.
