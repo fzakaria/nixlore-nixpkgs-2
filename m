@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] proj: 7.2.1 -> 8.1.1
-Date: Mon, 27 Sep 2021 23:46:32 +0000
-Message-ID: <138479.merged.1632786392@nixpkgs.nixlore.dev>
-In-Reply-To: <138479@nixpkgs.nixlore.dev>
-References: <138479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
+Date: Tue, 28 Sep 2021 06:11:35 +0000
+Message-ID: <138274.c928885756@nixpkgs.nixlore.dev>
+In-Reply-To: <138274@nixpkgs.nixlore.dev>
+References: <138274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138479
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-928885756
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e1db21522a61ca771aeafbbd77c4a474e82f8e.
+Oh, nice. I did not notice that you had fixed it.
