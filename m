@@ -1,39 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shellz: init at 1.6.0
-Date: Tue, 28 Sep 2021 14:20:30 +0000
-Message-ID: <139762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shellz: init at 1.6.0
+Date: Tue, 28 Sep 2021 14:20:31 +0000
+Message-ID: <139762.patch.b88560c0a6f9@nixpkgs.nixlore.dev>
+In-Reply-To: <139762@nixpkgs.nixlore.dev>
+References: <139762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139762/commits/b88560c0a6f930df67be368595c3ba2dc2a54a2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-shellz is a small utility to manage your ssh, telnet, kubernetes, winrm, web or any custom shell in a single place.
-
-https://github.com/evilsocket/shellz
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139762
-base-commit: 5a58649f4f6b7d3137ebd88a24cf2834a880a38e
+ pkgs/tools/security/shellz/default.nix | 30 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/security/shellz/default.nix
+
+diff --git a/pkgs/tools/security/shellz/default.nix b/pkgs/tools/security/shellz/default.nix
+new file mode 100644
+index 000000000000..b34986b2f7fb
+--- /dev/null
++++ b/pkgs/tools/security/shellz/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "shellz";
++  version = "1.6.0";
++
++  src = fetchFromGitHub {
++    owner = "evilsocket";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1mhl1y0jkycyl1hgwxavxkm1f6kdx1sz3bvpmkr46sdijji06imi";
++  };
++
++  vendorSha256 = "14rd9xd7s5sfmxgv5p9ka8x12xcimv5hrq7hzy0d1c3ddf50rr7n";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "Utility to manage your SSH, telnet, kubernetes, winrm, web or any custom shell";
++    homepage = "https://github.com/evilsocket/shellz";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index add6df83af21..e0af2235fbc6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32069,6 +32069,8 @@ with pkgs;
+ 
+   shc = callPackage ../tools/security/shc { };
+ 
++  shellz = callPackage ../tools/security/shellz { };
++
+   canon-cups-ufr2 = callPackage ../misc/cups/drivers/canon { };
+ 
+   hll2390dw-cups = callPackage ../misc/cups/drivers/hll2390dw-cups { };
