@@ -1,27 +1,34 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "kmicklas" <kmicklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chromedriver: add dbus to libraries, correct LD_LIBRARY_PATH wrapping
-Date: Tue, 28 Sep 2021 19:33:33 +0000
-Message-ID: <139723.rc717901054@nixpkgs.nixlore.dev>
-In-Reply-To: <139723.rc717864345@nixpkgs.nixlore.dev>
-References: <139723@nixpkgs.nixlore.dev> <139723.rc717864345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvacious: 0.14 -> 0.15
+Date: Tue, 28 Sep 2021 19:34:32 +0000
+Message-ID: <139795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139723#discussion_r717901054
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139795
+X-GitHub-Login: kmicklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-> @@ -46,9 +48,13 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}:\$LD_LIBRARY_PATH"
-> +    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}"
->    '';
->  
-> +  passthru.tests = {
-> +    version-check = callPackage ./tests.nix { };
-> +  };
-> +
+###### Motivation for this change
 
-Thank you!
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139795
+base-commit: 3b61f5c4366408ffdffa485457e499867d778b96
