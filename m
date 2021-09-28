@@ -1,31 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 1.1 -> 1.3
-Date: Tue, 28 Sep 2021 16:13:31 +0000
-Message-ID: <139688.rc717738998@nixpkgs.nixlore.dev>
-In-Reply-To: <139688.patch.180f7099015a@nixpkgs.nixlore.dev>
-References: <139688@nixpkgs.nixlore.dev> <139688.patch.180f7099015a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.dash*: bump
+Date: Tue, 28 Sep 2021 16:14:35 +0000
+Message-ID: <139778.rc717739903@nixpkgs.nixlore.dev>
+In-Reply-To: <139778.patch.69ba6afac1e9@nixpkgs.nixlore.dev>
+References: <139778@nixpkgs.nixlore.dev> <139778.patch.69ba6afac1e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139688#discussion_r717738998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139778#discussion_r717739903
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-> @@ -34,6 +36,14 @@ python3Packages.buildPythonApplication rec {
-> [...]
+> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+> @@ -47,6 +49,8 @@ buildPythonPackage rec {
+>        tests/unit/dash/
+>    '';
+>  
+> +  doCheck = true;
 > +
-> +    substituteInPlace Documentation/texi.xsl \
-> +      --replace http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd \
-> +                ${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd
-> +
-> +    cat>stgit/_version.py<<EOF
-> +    __version__ = "${version}"
-> +    EOF
 
-```suggestion
-    cat >stgit/_version.py <<EOF
-    __version__ = "${version}"
-    EOF
-```
+That is the default. Also pytest should be run in checkPhase, use pytestCheckHook instead.
