@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "andychu" <andychu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notcurses: 2.4.1 -> 2.4.2
-Date: Tue, 28 Sep 2021 12:49:09 +0000
-Message-ID: <139090.merged.1632833349@nixpkgs.nixlore.dev>
-In-Reply-To: <139090@nixpkgs.nixlore.dev>
-References: <139090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [For Testing purposes only]
+Date: Tue, 28 Sep 2021 13:19:37 +0000
+Message-ID: <139514.rc717568445@nixpkgs.nixlore.dev>
+In-Reply-To: <139514.patch.5aa50bfbb4e4@nixpkgs.nixlore.dev>
+References: <139514@nixpkgs.nixlore.dev> <139514.patch.5aa50bfbb4e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139090
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#discussion_r717568445
+X-GitHub-Login: andychu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58acaca159a6ed78d5e7bfe15cc7731833edd1bb.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -409,15 +410,14 @@ findInputs() {
+>      # The current package's host and target offset together
+>      # provide a <=-preserving homomorphism from the relative
+>      # offsets to current offset
+> -    local -i mapOffsetResult
+>      function mapOffset() {
+>          local -r inputOffset="$1"
+> +        local -n outputOffset="$2"
+
+Why did this change fro -r to -n?
