@@ -1,35 +1,25 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "antoinerg" <antoinerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl.mkTclDerivation: fix exec prefix
-Date: Tue, 28 Sep 2021 16:29:34 +0000
-Message-ID: <139783.patch.2fb7cd664e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <139783@nixpkgs.nixlore.dev>
-References: <139783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.dash*: bump
+Date: Tue, 28 Sep 2021 16:31:07 +0000
+Message-ID: <139778.rc717753742@nixpkgs.nixlore.dev>
+In-Reply-To: <139778.rc717739903@nixpkgs.nixlore.dev>
+References: <139778@nixpkgs.nixlore.dev> <139778.rc717739903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139783/commits/2fb7cd664e4fe2f25ae752bddda76a9d7a7471a7
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139778#discussion_r717753742
+X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shell variables are not expanded, so the old value was just the literal
-string `${out}`.
+> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+> @@ -47,6 +49,8 @@ buildPythonPackage rec {
+>        tests/unit/dash/
+>    '';
+>  
+> +  doCheck = true;
+> +
 
-Fixes #139566
----
- pkgs/development/interpreters/tcl/mk-tcl-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for the quick review @SuperSandro2000 !
 
-diff --git a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-index f3d34f13c688..0e44eb358593 100644
---- a/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-+++ b/pkgs/development/interpreters/tcl/mk-tcl-derivation.nix
-@@ -32,7 +32,7 @@ let
-   defaultTclPkgConfigureFlags = [
-     "--with-tcl=${tcl}/lib"
-     "--with-tclinclude=${tcl}/include"
--    "--exec-prefix=\${out}"
-+    "--exec-prefix=${placeholder "out"}"
-   ];
- 
-   self = (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+Hopefully, commit https://github.com/NixOS/nixpkgs/pull/139778/commits/69ba6afac1e9ebf4a6525e0b5649573b60fa1200 addresses those concerns.
