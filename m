@@ -1,27 +1,20 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Tue, 28 Sep 2021 15:50:30 +0000
-Message-ID: <124435.rc717718489@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.rc701223074@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.rc701223074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.77.0
+Date: Tue, 28 Sep 2021 20:39:41 +0000
+Message-ID: <124502.c929608053@nixpkgs.nixlore.dev>
+In-Reply-To: <124502@nixpkgs.nixlore.dev>
+References: <124502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r717718489
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124502#issuecomment-929608053
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,194 @@
-> [...]
-> +          Restart = "on-failure";
-> +          RestartSec = 10;
-> +          StartLimitBurst = 5;
-> +        };
-> +      };
-> +      services.nginx = mkIf cfg.nginx.enable {
-> +        enable = mkDefault true;
-> +        virtualHosts.${cfg.settings.global.server_name} = {
+Something needs to be done about this update.
+Some options I see right now (partly copying what vcunat already wrote above):
+- drop the commit that is causing issues on darwin
+- use an older curl version for darwin (bootstraping)
 
-I don't see why this shouldn't be handled by disabling the nginx support in the module and adding your own proxy. In nearly all more complex situations this will be a requirement anyway and the nginx part has already been criticised for being feature creep, so I'm hesitant of adding even more features to it.
+Blocking this important update for more than 3 months just because Darwin stdenv is way behind and not easy to maintain is a pity but it shouldn't hold back Linux and create a lot of extra work for all people maintaining the Linux part of nixpkgs and NixOS.
