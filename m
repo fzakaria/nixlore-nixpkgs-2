@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firestarter: don't reference nvidia_x11 directly
-Date: Tue, 28 Sep 2021 02:09:25 +0000
-Message-ID: <139564.merged.1632794965@nixpkgs.nixlore.dev>
-In-Reply-To: <139564@nixpkgs.nixlore.dev>
-References: <139564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.9.9-1 -> 0.9.10
+Date: Tue, 28 Sep 2021 02:29:15 +0000
+Message-ID: <139660.rc717175153@nixpkgs.nixlore.dev>
+In-Reply-To: <139660.patch.828e25d9e5cf@nixpkgs.nixlore.dev>
+References: <139660@nixpkgs.nixlore.dev> <139660.patch.828e25d9e5cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139564
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139660#discussion_r717175153
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93c2859bfc92cd0de1f87d22b66bfe728dc8493d.
+> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+> @@ -7,16 +7,16 @@
+> [...]
+> +  version = "0.9.10";
+>  
+>    src = fetchFromGitHub {
+>      owner = "paritytech";
+>      repo = "polkadot";
+>      rev = "v${version}";
+> -    sha256 = "sha256-EmnrwBMHb9jpEZAG393yyMaFRRQJ6YYDRvsp+ATT7MY=";
+> +    sha256 = "sha256-1iBA7R63g0UOuCmnFONc9j/7jfcHA54jJ327AL/aPIE=";
+
+You can drop the `sha256-` prefix here.
