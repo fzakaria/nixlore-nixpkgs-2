@@ -1,42 +1,48 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compiler-rt: cont. remove <cyclades.h> from libsanitizer
-Date: Tue, 28 Sep 2021 22:45:43 +0000
-Message-ID: <139812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compiler-rt: cont. remove <cyclades.h> from libsanitizer
+Date: Tue, 28 Sep 2021 22:45:44 +0000
+Message-ID: <139812.patch.2549800a1a83@nixpkgs.nixlore.dev>
+In-Reply-To: <139812@nixpkgs.nixlore.dev>
+References: <139812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139812/commits/2549800a1a83c7fa6f639e915545042667c98789
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From commit 199b7c505b0390429b08edf68552e8a6ff4a08ce for the
-original issue:
+See commit 199b7c505b0390429b08edf68552e8a6ff4a08ce for the
+original issue.
 
->  linux-headers-5.13 removed <cyclades.h> along with device support.
-    Backport a single https://reviews.llvm.org/D102059 upstream change to
-    fix compiler-rt build.
-
-This only unique thing here is the patch is from the upstream rocm llvm repo:
+This patch is from the upstream rocm llvm repo:
 https://reviews.llvm.org/rG884040db086936107ec81656aa5b4c607235fb9a
-
-With the patch, the  llvmPackages_rocm.compiler-rt package does compile. Once hydra shows the build failure I can open an issue if needed.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139812
-base-commit: 1994a3055b62daa687bea9784c5076ec060e0f6d
+ .../compilers/llvm/rocm/compiler-rt/default.nix        | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/rocm/compiler-rt/default.nix b/pkgs/development/compilers/llvm/rocm/compiler-rt/default.nix
+index cd277f5149d9..65a45fdae635 100644
+--- a/pkgs/development/compilers/llvm/rocm/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/rocm/compiler-rt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, version, src, cmake, python3, llvm, libcxxabi }:
++{ stdenv, lib, version, src, cmake, python3, llvm, libcxxabi, fetchpatch }:
+ stdenv.mkDerivation rec {
+   pname = "compiler-rt";
+   inherit version src;
+@@ -31,7 +31,13 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./compiler-rt-codesign.patch # Revert compiler-rt commit that makes codesign mandatory
+-  ];
++    (fetchpatch {
++      name = "libsanitizer-no-cyclades-rocm.patch";
++      url = "https://reviews.llvm.org/file/data/nrhbpc5axblqwx2xyyzv/PHID-FILE-wwcpjvquusomoddmqcwo/file";
++      sha256 = "sha256-PMMSLr2zHuNDn1OWqumqHwB74ktJSHxhJWkqEKB7Z64=";
++      stripLen = 1;
++     })
++    ];
+ 
+ 
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
