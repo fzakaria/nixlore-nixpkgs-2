@@ -1,36 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-texttospeech: 2.5.2 -> 2.5.3
-Date: Tue, 28 Sep 2021 08:24:39 +0000
-Message-ID: <139713.patch.4e1c790fbc2f@nixpkgs.nixlore.dev>
-In-Reply-To: <139713@nixpkgs.nixlore.dev>
-References: <139713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.system76*: updates
+Date: Tue, 28 Sep 2021 08:28:05 +0000
+Message-ID: <139714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139713/commits/4e1c790fbc2fb583da483736638e2787d1f71bd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139714
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index b2af89fff50b..201e0ce821f9 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-texttospeech";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LcX7qSGMBMU72ZTNBLKaDd+M/2En+mc7/IZsZg2dF9I=";
-+    sha256 = "2672f5caf518105fe9389269efd59a0761ad48b8140e68bac3f6a5062be9d8a4";
-   };
- 
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+Noticed these were out of date again already when I merged the last PR for them.
+
+As a reminder, I don't have system76 hardware, so need somebody else to test this.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139714
+base-commit: 8b725cf8980fd3c54a978432ea32121bc34eb61d
