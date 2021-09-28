@@ -1,21 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "shnarazk" <shnarazk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [For Testing purposes only]
-Date: Tue, 28 Sep 2021 10:49:34 +0000
-Message-ID: <139514.c929075271@nixpkgs.nixlore.dev>
-In-Reply-To: <139514@nixpkgs.nixlore.dev>
-References: <139514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kissat: init at 2.0.1
+Date: Tue, 28 Sep 2021 10:57:34 +0000
+Message-ID: <139294.rc717459722@nixpkgs.nixlore.dev>
+In-Reply-To: <139294.rc717367881@nixpkgs.nixlore.dev>
+References: <139294@nixpkgs.nixlore.dev> <139294.rc717367881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#issuecomment-929075271
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139294#discussion_r717459722
+X-GitHub-Login: shnarazk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andychu one of the PR included in this PR is to remove the remaining `-i` calls in stdenv. Just letting you know about  it. (the other PR is about enabling inherit_errexit, and the last one about making a more conservative null check). After this the next PRs should be about removing the calls to `extglob`, there are about 20 of them.
+> diff --git a/pkgs/applications/science/logic/kissat/default.nix b/pkgs/applications/science/logic/kissat/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm0755 build/kissat "$out/bin/kissat"
+> +    install -Dm0644 src/kissat.h "$dev/include/kissat.h"
+> +    install -Dm0644 build/libkissat.a "$lib/lib/libkissat.a"
+> +    mkdir -p "$out/share/doc/${pname}/"
+> +    install -Dm0644 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}/"
 
-@andersk in case you feedback.
-
-@7c6f434c you've expressed interest before in stdenv changes, no worries if you are busy. 
-
-I've tested by building chromium, and so this looks ready to merge. (I'll probably merge the individual PRs, and make the changes there too).
+It does not work.
+```
+make[1]: Leaving directory '/private/tmp/nix-build-kissat-2.0.1.drv-0/source/build'
+installing
+install: cannot create directory 'LICENSE': File exists
+install: cannot create directory 'README.md': File exists
+install: cannot create directory 'VERSION': File exists
+builder for '/nix/store/2w6cry2p45a4l7as408x2mfjcacy6j05-kissat-2.0.1.drv' failed with exit code 1
+```
