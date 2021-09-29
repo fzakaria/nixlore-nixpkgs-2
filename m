@@ -1,15 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PACKAGE REQUEST] Sharenix
-Date: Wed, 29 Sep 2021 21:32:40 +0000
-Message-ID: <139894.c930561127@nixpkgs.nixlore.dev>
-In-Reply-To: <139894@nixpkgs.nixlore.dev>
-References: <139894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img: init 0.5.11
+Date: Wed, 29 Sep 2021 21:33:19 +0000
+Message-ID: <139917.rc718901239@nixpkgs.nixlore.dev>
+In-Reply-To: <139917.rc718898089@nixpkgs.nixlore.dev>
+References: <139917@nixpkgs.nixlore.dev> <139917.rc718898089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-930561127
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139917#discussion_r718901239
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't look much through the flameshot code-base (mostly because i don't use it) but maybe you could make something like this: https://github.com/flameshot-org/flameshot/tree/master/scripts/upload_services ?
+> diff --git a/pkgs/development/tools/img/default.nix b/pkgs/development/tools/img/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = null;
+> +
+> +  postPatch = ''
+> +    V={newgidmap,newgidmap} \
+> +      substituteInPlace ./internal/unshare/unshare.c \
+> +        --replace "/usr/bin/$V" "${wrapperDir}/$V"
+
+What do you mean?
