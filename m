@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: photoflow: fails to build:
-Date: Wed, 29 Sep 2021 22:46:58 +0000
-Message-ID: <139963.c930600408@nixpkgs.nixlore.dev>
-In-Reply-To: <139963@nixpkgs.nixlore.dev>
-References: <139963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: enable hvf acceleration on aarch64-darwin
+Date: Wed, 29 Sep 2021 22:48:23 +0000
+Message-ID: <139960.c930600989@nixpkgs.nixlore.dev>
+In-Reply-To: <139960@nixpkgs.nixlore.dev>
+References: <139960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139963#issuecomment-930600408
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139960#issuecomment-930600989
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#139970
+`nixpkgs-review` succeeds on macos 10.15. Can't test any hypervisor functionality on this machine though.
