@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] routinator: 0.8.3 -> 0.10.1
-Date: Wed, 29 Sep 2021 23:53:53 +0000
-Message-ID: <139962.merged.1632959633@nixpkgs.nixlore.dev>
-In-Reply-To: <139962@nixpkgs.nixlore.dev>
-References: <139962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: init 0.3.8
+Date: Wed, 29 Sep 2021 23:55:25 +0000
+Message-ID: <139954.rc718962043@nixpkgs.nixlore.dev>
+In-Reply-To: <139954.rc718880002@nixpkgs.nixlore.dev>
+References: <139954@nixpkgs.nixlore.dev> <139954.rc718880002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139962
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139954#discussion_r718962043
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ed4615e0163566577c99f3adc31e8b125133bebb.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14660,6 +14660,11 @@ with pkgs;
+>  
+>    redo-sh = callPackage ../development/tools/build-managers/redo-sh { };
+>  
+> +  regclient = callPackage ../development/tools/regclient { };
+> +  regbot = regclient.regbot;
+> +  regctl = regclient.regctl;
+> +  regsync = regclient.regsync;
+
+Done
