@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.6.0 -> 1.7.0
+Subject: [PATCH 069/100] llvm_5: disable print_context.c (fails on gcc-11 / dwarf-5)
 Date: Wed, 29 Sep 2021 08:28:50 +0000
-Message-ID: <139854.merged.1632904130@nixpkgs.nixlore.dev>
-In-Reply-To: <139854@nixpkgs.nixlore.dev>
-References: <139854@nixpkgs.nixlore.dev>
+Message-ID: <139856.patch.02310b34b5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <139856@nixpkgs.nixlore.dev>
+References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139854
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/02310b34b5ef5286a7a8d9eafd302cea9f9819e7
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad86b354d1b3308982d0f11c3c163ac5317698d3.
+gcc-11 defaults to -gdwarf-5 and makes llvm symbolizer test fail.
+As it's the only failing test let's just skip it for llvm-5.
+---
+ pkgs/development/compilers/llvm/5/llvm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/5/llvm/default.nix b/pkgs/development/compilers/llvm/5/llvm/default.nix
+index 54fd783a7c2d..6388cd65fbf4 100644
+--- a/pkgs/development/compilers/llvm/5/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/5/llvm/default.nix
+@@ -82,6 +82,9 @@ stdenv.mkDerivation ({
+     substituteInPlace unittests/Support/CMakeLists.txt \
+       --replace "Path.cpp" ""
+     rm unittests/Support/Path.cpp
++
++    # llvm-5 does not support dwarf-5 style info, fails on gcc-11.
++    rm test/tools/llvm-symbolizer/print_context.c
+   '' + optionalString stdenv.isAarch64 ''
+     patch -p0 < ${../../aarch64.patch}
+   '' + optionalString stdenv.hostPlatform.isMusl ''
