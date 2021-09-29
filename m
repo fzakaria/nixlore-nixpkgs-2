@@ -1,45 +1,39 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Michael Brantley" <brantley@floxdev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] iscsi root initiator: allow specifying arbitrary iscsi commands too
-Date: Wed, 29 Sep 2021 04:34:42 +0000
-Message-ID: <139833.patch.a85dcd9ca310@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] multipath-tools: deprecate systemd-udev-settle.service
+Date: Wed, 29 Sep 2021 04:34:43 +0000
+Message-ID: <139833.patch.c344317f186c@nixpkgs.nixlore.dev>
 In-Reply-To: <139833@nixpkgs.nixlore.dev>
 References: <139833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139833/commits/a85dcd9ca310cd955ec480b773bdce2cc212dc9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139833/commits/c344317f186ce75be82d0a5509df64e68024e38c
 X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The systemd service manifest provided with the multipath-tools source
+makes reference to the systemd-udev-settle.service, and this in turn
+triggers deprecation warnings on startup. This patch removes these
+references to silence these warnings.
 ---
- .../modules/services/networking/iscsi/root-initiator.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/os-specific/linux/multipath-tools/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
-index 3274878c4fae..c12aca1bc24d 100644
---- a/nixos/modules/services/networking/iscsi/root-initiator.nix
-+++ b/nixos/modules/services/networking/iscsi/root-initiator.nix
-@@ -64,6 +64,12 @@ in
-       default = false;
-     };
+diff --git a/pkgs/os-specific/linux/multipath-tools/default.nix b/pkgs/os-specific/linux/multipath-tools/default.nix
+index 241498057232..13e989243646 100644
+--- a/pkgs/os-specific/linux/multipath-tools/default.nix
++++ b/pkgs/os-specific/linux/multipath-tools/default.nix
+@@ -19,9 +19,11 @@ stdenv.mkDerivation rec {
+     substituteInPlace libmultipath/Makefile \
+       --replace /usr/include/libdevmapper.h ${lib.getDev lvm2}/include/libdevmapper.h
  
-+    extraIscsiCommands = mkOption {
-+      description = "Extra iscsi commands to run in the initrd.";
-+      default = "";
-+      type = lines;
-+    };
-+
-     extraConfig = mkOption {
-       description = "Extra lines to append to /etc/iscsid.conf";
-       default = null;
-@@ -162,6 +168,9 @@ in
-       '' else ''
-         iscsiadm --mode node --targetname ${escapeShellArg cfg.target} --login
-       ''}
-+
-+        ${cfg.extraIscsiCommands}
-+
-         pkill -9 iscsid
-       '';
-     };
++    # systemd-udev-settle.service is deprecated.
+     substituteInPlace multipathd/multipathd.service \
+       --replace /sbin/modprobe ${lib.getBin kmod}/sbin/modprobe \
+-      --replace /sbin/multipathd "$out/bin/multipathd"
++      --replace /sbin/multipathd "$out/bin/multipathd" \
++      --replace " systemd-udev-settle.service" ""
+ 
+     sed -i -re '
+       s,^( *#define +DEFAULT_MULTIPATHDIR\>).*,\1 "'"$out/lib/multipath"'",
