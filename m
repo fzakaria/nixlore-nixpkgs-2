@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Tue, 28 Sep 2021 18:54:55 +0000
-Message-ID: <135828.c929534649@nixpkgs.nixlore.dev>
-In-Reply-To: <135828@nixpkgs.nixlore.dev>
-References: <135828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Wed, 29 Sep 2021 03:56:28 +0000
+Message-ID: <135789.c929810301@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-929534649
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-929810301
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm expecting the final patch to have some sort of a version check. Possibly even checking the SoC revision and only applying the fixup on C0? Either way that's probably something we should discuss with the uboot maintainers.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
