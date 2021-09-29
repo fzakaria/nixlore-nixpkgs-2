@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/firejail: wrappedPackages
-Date: Tue, 21 Sep 2021 18:16:46 +0000
-Message-ID: <108204.rc713301385@nixpkgs.nixlore.dev>
-In-Reply-To: <108204.patch.1ab35425ee60@nixpkgs.nixlore.dev>
-References: <108204@nixpkgs.nixlore.dev> <108204.patch.1ab35425ee60@nixpkgs.nixlore.dev>
+Subject: Re: Clash between awscli2 and aws-sam-cli's botocore
+Date: Wed, 29 Sep 2021 07:42:23 +0000
+Message-ID: <108516.c929922443@nixpkgs.nixlore.dev>
+In-Reply-To: <108516@nixpkgs.nixlore.dev>
+References: <108516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108204#discussion_r713301385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108516#issuecomment-929922443
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
-> @@ -78,12 +98,28 @@ in {
-> [...]
-> +    };
->    };
+> Quickfix for me:
 > 
->    config = mkIf cfg.enable {
->      security.wrappers.firejail.source = "${lib.getBin pkgs.firejail}/bin/firejail";
-> 
-> -    environment.systemPackages = [ pkgs.firejail ] ++ [ wrappedBins ];
-> +    environment.systemPackages = [ pkgs.firejail ] ++ [ wrappedBins ] ++ wrappedPkgs;
-
-```suggestion
-    environment.systemPackages = [ pkgs.firejail wrappedBins ] ++ wrappedPkgs;
-```
+> ```nix
+> pkgs.writeScriptBin "aws" ''
+>   #! /usr/bin/env nix-shell
+>   #! nix-shell --pure -i bash -p awscli2
+>   exec aws "$@"
+> ''
+> ```
+I tried this while using aws-vault to assume roles, and got credentials errors, so I assume that aws-vault uses environment variables, which are blocked by `nix-shell --pure`. (Just as a warning to others because I wasted a few hours on this 😅)
