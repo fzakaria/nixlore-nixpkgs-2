@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alx-alexpark" <alx-alexpark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quickfix: init at 0.0.4
-Date: Wed, 29 Sep 2021 21:22:46 +0000
-Message-ID: <139952.merged.1632950566@nixpkgs.nixlore.dev>
-In-Reply-To: <139952@nixpkgs.nixlore.dev>
-References: <139952@nixpkgs.nixlore.dev>
+Subject: Re: [PACKAGE REQUEST] Sharenix
+Date: Wed, 29 Sep 2021 21:27:02 +0000
+Message-ID: <139894.c930557866@nixpkgs.nixlore.dev>
+In-Reply-To: <139894@nixpkgs.nixlore.dev>
+References: <139894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139952
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-930557866
+X-GitHub-Login: alx-alexpark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054b18dcde8d52d9a4e904767fd31b2dc66a31bc.
+@Kranzes I already use flameshot, its just that I got a https://upload.systems account and want to be able to upload there
