@@ -1,58 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] soci: 4.0.1 -> 4.0.2 + build with postgresql and boost
-Date: Wed, 29 Sep 2021 12:01:16 +0000
-Message-ID: <139887.patch.980f14081fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lime: add boost to buildinputs to fix build after soci is built with boost
+Date: Wed, 29 Sep 2021 12:01:17 +0000
+Message-ID: <139887.patch.2287fbebc80f@nixpkgs.nixlore.dev>
 In-Reply-To: <139887@nixpkgs.nixlore.dev>
 References: <139887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887/commits/980f14081fdf8d58809be28ff5f94cce4fe25967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887/commits/2287fbebc80f9c101f6406223e993471d3e1757c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/soci/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/lime/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
-index 2c87d421babe..5b8f93d7bc7b 100644
---- a/pkgs/development/libraries/soci/default.nix
-+++ b/pkgs/development/libraries/soci/default.nix
-@@ -1,25 +1,31 @@
- { cmake
- , fetchFromGitHub
+diff --git a/pkgs/development/libraries/lime/default.nix b/pkgs/development/libraries/lime/default.nix
+index 81ad3bd8103b..6d6e8c519de7 100644
+--- a/pkgs/development/libraries/lime/default.nix
++++ b/pkgs/development/libraries/lime/default.nix
+@@ -5,6 +5,7 @@
+ , lib
+ , soci
  , sqlite
-+, postgresql
 +, boost
- , lib, stdenv
+ , stdenv
  }:
  
- stdenv.mkDerivation rec {
-   pname = "soci";
--  version = "4.0.1";
-+  version = "4.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "SOCI";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-d4GtxDaB+yGfyCnbvnLRUYcrPSMkUF7Opu6+SZd8opM=";
-+    rev = "v${version}";
-+    sha256 = "sha256-NE0ApbX8HG2VAQ9cg9+kX3kJQ4PR1XvWL9BlT8NphmE=";
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-11vvvA+pud/eOyYsbRKVvGfiyhwdhNPfRQSfaquUro8=";
    };
  
-   # Do not build static libraries
-   cmakeFlags = [ "-DSOCI_STATIC=OFF" "-DCMAKE_CXX_STANDARD=11" ];
- 
+-  buildInputs = [ bctoolbox soci belle-sip sqlite ];
++  buildInputs = [ bctoolbox soci belle-sip sqlite boost ];
    nativeBuildInputs = [ cmake ];
--  buildInputs = [ sqlite ];
-+  buildInputs = [
-+    sqlite
-+    postgresql
-+    boost
-+  ];
  
-   meta = with lib; {
-     description = "Database access library for C++";
+   # Do not build static libraries
