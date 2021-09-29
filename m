@@ -1,29 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blanket: init at 0.5.0
-Date: Wed, 29 Sep 2021 08:25:19 +0000
-Message-ID: <139850.rc718272873@nixpkgs.nixlore.dev>
-In-Reply-To: <139850.patch.38d13a6015c7@nixpkgs.nixlore.dev>
-References: <139850@nixpkgs.nixlore.dev> <139850.patch.38d13a6015c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Guile: init at 3.0
+Date: Wed, 29 Sep 2021 08:27:41 +0000
+Message-ID: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139850#discussion_r718272873
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/blanket/default.nix b/pkgs/applications/audio/blanket/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    patchShebangs build-aux/meson/postinstall.py
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/rafaelmardojai/blanket";
-> +    description = " Listen to different sounds";
+###### Motivation for this change
 
-```suggestion
-    description = "Listen to different sounds";
-```
+Future release of Haunt
+
+Also, cosmetical PRs in order to make them more readable and clean.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139856
+base-commit: 4e84d10c6a691093a51a3a25d1b9234bbccc7e6e
