@@ -1,39 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go365: init at 1.4
-Date: Wed, 29 Sep 2021 08:44:22 +0000
-Message-ID: <139857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go365: init at 1.4
+Date: Wed, 29 Sep 2021 08:44:23 +0000
+Message-ID: <139857.patch.a35c28c10984@nixpkgs.nixlore.dev>
+In-Reply-To: <139857@nixpkgs.nixlore.dev>
+References: <139857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139857/commits/a35c28c10984a634df4195ebc8ab71bd39ba3c25
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Office 365 enumeration tool
-
-https://github.com/optiv/Go365
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139857
-base-commit: 4e84d10c6a691093a51a3a25d1b9234bbccc7e6e
+ pkgs/tools/security/go365/default.nix | 29 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/security/go365/default.nix
+
+diff --git a/pkgs/tools/security/go365/default.nix b/pkgs/tools/security/go365/default.nix
+new file mode 100644
+index 000000000000..432dfb49da1e
+--- /dev/null
++++ b/pkgs/tools/security/go365/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "go365";
++  version = "1.4";
++
++  src = fetchFromGitHub {
++    owner = "optiv";
++    repo = "Go365";
++    rev = version;
++    sha256 = "0dh89hf00fr62gjdw2lb1ncdxd26nvlsh2s0i6981bp8xfg2pk5r";
++  };
++
++  vendorSha256 = "0fx2966xfzmi8yszw1cq6ind3i2dvacdwfs029v3bq0n8bvbm3r2";
++
++  postInstall = ''
++    mv $out/bin/Go365 $out/bin/$pname
++  '';
++
++  meta = with lib; {
++    description = "Office 365 enumeration tool";
++    homepage = "https://github.com/optiv/Go365";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index add6df83af21..79af577b7db5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31483,6 +31483,8 @@ with pkgs;
+     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
+   };
+ 
++  go365 = callPackage ../tools/security/go365 { };
++
+   gobuster = callPackage ../tools/security/gobuster { };
+ 
+   gotestwaf = callPackage ../tools/security/gotestwaf { };
