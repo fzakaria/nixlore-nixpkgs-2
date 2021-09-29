@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simavr 1.7
-Date: Wed, 29 Sep 2021 09:53:44 +0000
-Message-ID: <138460.closed.1632909224@nixpkgs.nixlore.dev>
-In-Reply-To: <138460@nixpkgs.nixlore.dev>
-References: <138460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.14.3-zen1 -> 5.14.8-zen1
+Date: Wed, 29 Sep 2021 10:02:09 +0000
+Message-ID: <138525.r766468470@nixpkgs.nixlore.dev>
+In-Reply-To: <138525@nixpkgs.nixlore.dev>
+References: <138525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138525#pullrequestreview-766468470
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
