@@ -1,27 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs: init at 0.3.0-alpha.37
-Date: Wed, 29 Sep 2021 09:54:04 +0000
-Message-ID: <139681.rc718347431@nixpkgs.nixlore.dev>
-In-Reply-To: <139681.rc718265256@nixpkgs.nixlore.dev>
-References: <139681@nixpkgs.nixlore.dev> <139681.rc718265256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt: use isELF and isMachO in wrapQtAppsHook
+Date: Wed, 29 Sep 2021 09:55:24 +0000
+Message-ID: <139764.rc718348390@nixpkgs.nixlore.dev>
+In-Reply-To: <139764.patch.ee33a90c568c@nixpkgs.nixlore.dev>
+References: <139764@nixpkgs.nixlore.dev> <139764.patch.ee33a90c568c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139681#discussion_r718347431
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139764#discussion_r718348390
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  cargoSha256 = "sha256-F/mqdIjF5QOq5Plnq0DyeFP1+b7dCBcoU9iFxzcaZws=";
-> +
-> +  # needed for internal protobuf c wrapper library
-> +  PROTOC = "${protobuf}/bin/protoc";
-> +  PROTOC_INCLUDE = "${protobuf}/include";
-> +
-> +  buildInputs = [ makeWrapper ] ++ lib.optionals stdenv.isDarwin [ Security ];
+> diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+> @@ -85,7 +85,7 @@ wrapQtAppsHook() {
+>  
+>          find "$targetDir" ! -type d -executable -print0 | while IFS= read -r -d '' file
+>          do
+> -            patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
+> +            ifELF "$file" || isMachO "$file" || continue
 
-taken care of in https://github.com/NixOS/nixpkgs/pull/139868 in case you are interested
+`isELF` typo?
