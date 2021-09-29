@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.urlextract: init at 1.3.0
-Date: Wed, 29 Sep 2021 14:09:38 +0000
-Message-ID: <139814.rc718555301@nixpkgs.nixlore.dev>
-In-Reply-To: <139814.patch.14a43b0b6268@nixpkgs.nixlore.dev>
-References: <139814@nixpkgs.nixlore.dev> <139814.patch.14a43b0b6268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
+Date: Wed, 29 Sep 2021 14:11:07 +0000
+Message-ID: <139887.rc718556749@nixpkgs.nixlore.dev>
+In-Reply-To: <139887.rc718542359@nixpkgs.nixlore.dev>
+References: <139887@nixpkgs.nixlore.dev> <139887.rc718542359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139814#discussion_r718555301
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#discussion_r718556749
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4671,6 +4671,12 @@
->      githubId = 36193715;
->      name = "Lassi Haasio";
->    };
-> +  ilkecan = {
-> +    email = "ilkecan@protonmail.com";
-> +    github = "ilkecan";
-> +    githubId = "40234257";
+> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+> @@ -1,115 +1,183 @@
+> [...]
+> -  nativeBuildInputs = [ cmake unzip ant jdk makeWrapper pandoc ];
+> -
+> -  buildInputs = [ boost zlib openssl R qtbase qtxmlpatterns qtsensors
+> -                  qtwebengine qtwebchannel libuuid ];
+> +  RSTUDIO_VERSION_MAJOR = "1";
+> +  RSTUDIO_VERSION_MINOR = "4";
+> +  RSTUDIO_VERSION_PATCH = "1717";
+> +  version = "${RSTUDIO_VERSION_MAJOR}.${RSTUDIO_VERSION_MINOR}.${RSTUDIO_VERSION_PATCH}";
 
-```suggestion
-    githubId = 40234257;
+i didn't know there was a versions.patch 
+i switched them to 
+```
+  version = "1.4.1717";
+  RSTUDIO_VERSION_MAJOR = lib.versions.major version;
+  RSTUDIO_VERSION_MINOR = lib.versions.minor version; 
+  RSTUDIO_VERSION_PATCH = lib.versions.patch version;
 ```
