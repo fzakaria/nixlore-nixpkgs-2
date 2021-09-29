@@ -1,53 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/boot: qemu-flags -> qemu-common
-Date: Wed, 29 Sep 2021 12:29:16 +0000
-Message-ID: <139890.patch.c34905f516e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qemu: add makeWrapper back to nativeBuildInputs
+Date: Wed, 29 Sep 2021 12:29:17 +0000
+Message-ID: <139890.patch.b7fa38dcf64c@nixpkgs.nixlore.dev>
 In-Reply-To: <139890@nixpkgs.nixlore.dev>
 References: <139890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890/commits/c34905f516e6c7e1bb817a4cda37fe8a0b305f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890/commits/b7fa38dcf64c6198c8566c0f0dcb88d2ec7555a9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and dont use with import ...
 ---
- nixos/tests/boot.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index bdae6341ec91..e8440598a822 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -4,10 +4,10 @@
- }:
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c333510a63f0..a00d87f04473 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
+   };
  
- with import ../lib/testing-python.nix { inherit system pkgs; };
--with import ../lib/qemu-flags.nix { inherit pkgs; };
- with pkgs.lib;
- 
- let
-+  qemu-common = import ../lib/qemu-common.nix { inherit (pkgs) lib pkgs; };
- 
-   iso =
-     (import ../lib/eval-config.nix {
-@@ -23,7 +23,7 @@ let
-   makeBootTest = name: extraConfig:
-     let
-       machineConfig = pythonDict ({
--        qemuBinary = qemuBinary pkgs.qemu_test;
-+        qemuBinary = qemu-common.qemuBinary pkgs.qemu_test;
-         qemuFlags = "-m 768";
-       } // extraConfig);
-     in
-@@ -65,7 +65,7 @@ let
-         ];
-       };
-       machineConfig = pythonDict ({
--        qemuBinary = qemuBinary pkgs.qemu_test;
-+        qemuBinary = qemu-common.qemuBinary pkgs.qemu_test;
-         qemuFlags = "-boot order=n -m 2000";
-         netBackendArgs = "tftp=${ipxeBootDir},bootfile=netboot.ipxe";
-       } // extraConfig);
+-  nativeBuildInputs = [ python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
++  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
+     ++ lib.optionals gtkSupport [ wrapGAppsHook ]
+     ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ]
+     ++ lib.optionals stdenv.isDarwin [ sigtool ];
