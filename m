@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide a way to customize the python used for the nixos test-driver.
-Date: Wed, 29 Sep 2021 03:36:36 +0000
-Message-ID: <138318.c929801550@nixpkgs.nixlore.dev>
-In-Reply-To: <138318@nixpkgs.nixlore.dev>
-References: <138318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lirc: Set a writable lockdir
+Date: Wed, 29 Sep 2021 03:57:05 +0000
+Message-ID: <138548.rc718133332@nixpkgs.nixlore.dev>
+In-Reply-To: <138548.patch.e66332826a5b@nixpkgs.nixlore.dev>
+References: <138548@nixpkgs.nixlore.dev> <138548.patch.e66332826a5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138318#issuecomment-929801550
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138548#discussion_r718133332
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+> @@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
+>      "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
+>      "--enable-uinput" # explicit activation because build env has no uinput
+>      "--enable-devinput" # explicit activation because build env has no /dev/input
+> +    "--with-lockdir=/run/lirc/lock" # /run/lock is not writable for 'lirc' user
 
-https://discourse.nixos.org/t/improvements-to-the-python-test-runner/15178/4
+The lock dir is a decision of the operating system configuration, so please move this line to NixOS systemd.servcies.lircd.ExecStart
