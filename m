@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libass: 0.15.1 -> 0.15.2
-Date: Wed, 29 Sep 2021 12:25:32 +0000
-Message-ID: <137830.merged.1632918332@nixpkgs.nixlore.dev>
-In-Reply-To: <137830@nixpkgs.nixlore.dev>
-References: <137830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtstyleplugin-kvantum: 0.20.1 -> 0.20.2
+Date: Wed, 29 Sep 2021 18:14:08 +0000
+Message-ID: <138019.merged.1632939248@nixpkgs.nixlore.dev>
+In-Reply-To: <138019@nixpkgs.nixlore.dev>
+References: <138019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137830
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138019
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2c1748dc44495885965604336721d88bfc7e7807.
+Merged into master as 0a5fca501f1f2ff7578009da973d459e69edb2e1.
