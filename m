@@ -1,36 +1,28 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] common-updater-scripts: fixes
-Date: Wed, 29 Sep 2021 14:15:24 +0000
-Message-ID: <139913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] common-updater-scripts/list-git-tags: don't print commands
+Date: Wed, 29 Sep 2021 14:15:25 +0000
+Message-ID: <139913.patch.9a1bf524f52c@nixpkgs.nixlore.dev>
+In-Reply-To: <139913@nixpkgs.nixlore.dev>
+References: <139913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913/commits/9a1bf524f52cc662abf85b2737f7d0f5037bb85f
 X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Fix Nix flake support in `update-source-version`
-- Don't spam terminal when running `list-git-tags`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139913
-base-commit: b2a8602bbf81f0c1860c0ffd12015ba857a36563
+ pkgs/common-updater/scripts/list-git-tags | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/common-updater/scripts/list-git-tags b/pkgs/common-updater/scripts/list-git-tags
+index ff09671c7cb0..61658342c3a5 100755
+--- a/pkgs/common-updater/scripts/list-git-tags
++++ b/pkgs/common-updater/scripts/list-git-tags
+@@ -1,4 +1,4 @@
+-#! /bin/sh -x
++#! /bin/sh
+ 
+ # lists all available tags from a git repository
+ 
