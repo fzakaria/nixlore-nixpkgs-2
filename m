@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerEnv: fix documentation argument
-Date: Wed, 29 Sep 2021 18:18:52 +0000
-Message-ID: <138405.merged.1632939532@nixpkgs.nixlore.dev>
-In-Reply-To: <138405@nixpkgs.nixlore.dev>
-References: <138405@nixpkgs.nixlore.dev>
+Subject: Re: RStudio is missing most of the text in the main interface
+Date: Wed, 29 Sep 2021 19:07:12 +0000
+Message-ID: <138134.c930463596@nixpkgs.nixlore.dev>
+In-Reply-To: <138134@nixpkgs.nixlore.dev>
+References: <138134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138405
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138134#issuecomment-930463596
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d32b07e6df276d78e3640eb43882b80c9b2b3459.
+Please just forget about it  : my pinned version was not building the new version that you packaged. Thank you for your help !
