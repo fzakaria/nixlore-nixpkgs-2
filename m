@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] libunwind: pull upstream fix for -fno-common compiler
-Date: Wed, 29 Sep 2021 08:27:50 +0000
-Message-ID: <139856.patch.3101919890a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] kexec-tools: pull upstream fix for -fno-common compiler
+Date: Wed, 29 Sep 2021 08:27:51 +0000
+Message-ID: <139856.patch.66a68c3a63aa@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/3101919890a6021743967ec8d8fc006963f6f0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/66a68c3a63aa74be59340350e0d135702660f78c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,33 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Fixes build failure against upstream gcc (defaults -fno-common)
 ---
- pkgs/development/libraries/libunwind/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kexec-tools/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index bda7f72a5576..643752da1dc5 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, autoreconfHook, xz, coreutils }:
-+{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, xz, coreutils }:
- 
- stdenv.mkDerivation rec {
-   pname = "libunwind";
-@@ -9,7 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0dc46flppifrv2z0mrdqi60165ghxm1wk0g47vcbyzjdplqwjnfz";
-   };
- 
--  patches = [ ./backtrace-only-with-glibc.patch ];
-+  patches = [
-+    ./backtrace-only-with-glibc.patch
+diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
+index 21d803e2b721..6e6eecd49319 100644
+--- a/pkgs/os-specific/linux/kexec-tools/default.nix
++++ b/pkgs/os-specific/linux/kexec-tools/default.nix
+@@ -29,6 +29,13 @@ stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/kexec-tools/raw/cb1e5463b5298b064e9b6c86ad6fe3505fec9298/f/kexec-tools-2.0.20-fix-broken-multiboot2-buliding-for-i386.patch";
+       sha256 = "1kzmcsbhwfdgxlc5s88ir0n494phww1j16yk0z42x09qlkxxkg0l";
+     })
 +
 +    (fetchpatch {
 +      # upstream build fix against -fno-common compilers like >=gcc-10
-+      url = "https://github.com/libunwind/libunwind/commit/29e17d8d2ccbca07c423e3089a6d5ae8a1c9cb6e.patch";
-+      sha256 = "1angwfq6h0jskg6zx8g6w9min38g5mgmrcbppcy5hqn59cgsxbw0";
++      name = "fno-common.patch";
++      url = "https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/patch/?id=cc087b11462af9f971a2c090d07e8d780a867b50";
++      sha256 = "043hcsy6m14h64p6b9w25c7a3y0f487322dj81l6mbm6sws6s9lv";
 +    })
-+  ];
+   ];
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
-     substituteInPlace configure.ac --replace "-lgcc_s" "-lgcc_eh"
+   meta = with lib; {
