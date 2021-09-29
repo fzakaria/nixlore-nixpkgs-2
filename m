@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to change configuration of hydra r-updates jobset
-Date: Wed, 29 Sep 2021 06:10:06 +0000
-Message-ID: <138210.c929866393@nixpkgs.nixlore.dev>
-In-Reply-To: <138210@nixpkgs.nixlore.dev>
-References: <138210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Frozen haskellPackages set for 21.05 to ease backporting bug fix releases
+Date: Wed, 29 Sep 2021 07:39:26 +0000
+Message-ID: <138407.c929920525@nixpkgs.nixlore.dev>
+In-Reply-To: <138407@nixpkgs.nixlore.dev>
+References: <138407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138210#issuecomment-929866393
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138407#issuecomment-929920525
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should expand the platforms to darwin & aarch64 too if there's capacity.
+I won‘t argue that my problem is bigger, since both have the same solution. :smile:
