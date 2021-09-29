@@ -1,46 +1,62 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: add missing TPM2 build dependencies
-Date: Wed, 29 Sep 2021 09:22:03 +0000
-Message-ID: <139864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: add missing TPM2 build dependencies
+Date: Wed, 29 Sep 2021 09:22:04 +0000
+Message-ID: <139864.patch.73ac07a127d9@nixpkgs.nixlore.dev>
+In-Reply-To: <139864@nixpkgs.nixlore.dev>
+References: <139864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864/commits/73ac07a127d91a7fedd23cc508fe59c5a935dbe2
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-before:
-```
-result/bin/systemd-cryptenroll --tpm2-device=list
-TPM2 not supported on this build.
-```
-after:
-```
-result/bin/systemd-cryptenroll --tpm2-device=list
-PATH        DEVICE     DRIVER
-/dev/tpmrm0 STM0125:00 tpm_tis
-```
-Fixes #139433.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139864
-base-commit: 1925039a749ca8aac1a0f5de5a8a86e6b6e37f9e
+ pkgs/os-specific/linux/systemd/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index e0a4128b0cdc..81e6818b3ccc 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -251,6 +251,7 @@ stdenv.mkDerivation {
+           { name = "libtss2-esys.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
+           { name = "libtss2-rc.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
+           { name = "libtss2-mu.so.0"; pkg = opt withTpm2Tss tpm2-tss; }
++          { name = "libtss2-tcti-"; pkg = opt withTpm2Tss tpm2-tss; }
+           { name = "libfido2.so.1"; pkg = opt withFido2 libfido2; }
+         ];
+ 
+@@ -267,8 +268,12 @@ stdenv.mkDerivation {
+         '' else ''
+           # ensure that the library we provide actually exists
+           if ! [ -e ${library} ]; then
+-            echo 'The shared library `${library}` does not exist but was given as subtitute for `${dl.name}`'
+-            exit 1
++            # exceptional case, details:
++            # https://github.com/systemd/systemd-stable/blob/v249-stable/src/shared/tpm2-util.c#L157
++            if ! [[ "${library}" =~ .*libtss2-tcti-$ ]]; then
++              echo 'The shared library `${library}` does not exist but was given as subtitute for `${dl.name}`'
++              exit 1
++            fi
+           fi
+           # make the path to the dependency explicit
+           for file in $(grep -lr '"${dl.name}"' src); do
+@@ -353,6 +358,7 @@ stdenv.mkDerivation {
+     ++ lib.optionals withHomed [ p11-kit ]
+     ++ lib.optionals (withHomed || withCryptsetup) [ libfido2 ]
+     ++ lib.optionals withLibBPF [ libbpf ]
++    ++ lib.optional withTpm2Tss tpm2-tss
+   ;
+ 
+   #dontAddPrefix = true;
+@@ -452,7 +458,7 @@ stdenv.mkDerivation {
+     "-Dnss-systemd=false"
+   ] ++ lib.optionals withLibBPF [
+     "-Dbpf-framework=true"
+-  ];
++  ] ++ lib.optional withTpm2Tss "-Dtpm2=true";
+ 
+   preConfigure = ''
+     mesonFlagsArray+=(-Dntp-servers="0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
