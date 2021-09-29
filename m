@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sssd: Add secrets handling
-Date: Wed, 29 Sep 2021 22:25:24 +0000
-Message-ID: <139466.c930590496@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 22:34:08 +0000
+Message-ID: <139466.c930594613@nixpkgs.nixlore.dev>
 In-Reply-To: <139466@nixpkgs.nixlore.dev>
 References: <139466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466#issuecomment-930590496
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466#issuecomment-930594613
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I can offer a few advises because I've just implemented something like this for another module, but keep in mind that I don't know or use sssd.
+After reading the man pages for `sssd.conf` I wonder if we're better off adding a structured attribute set (`settings`) to replace the `config` option and then telling users to put secrets in `/etc/sssd/conf.d`. The man pages state that the configuration will be merged so that sounds like a pretty solid plan to me...
 
-The first problem I see is that `envsubst` expand empty (or missing) variables, this may not do what you want: in particular it can expand something that isn't a variable if the file contains a literal `$`. Is this a valid concern?
+I'd be willing to put a PR like that together.
