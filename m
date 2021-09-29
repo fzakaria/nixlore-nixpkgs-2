@@ -1,54 +1,63 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] cc-wrapper: ensure PIE flags precede PIC flags
-Date: Wed, 29 Sep 2021 08:28:20 +0000
-Message-ID: <139856.patch.bd8258a389bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pcre2: 10.36 -> 10.37
+Date: Wed, 29 Sep 2021 08:28:21 +0000
+Message-ID: <139856.patch.04b176df0093@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/bd8258a389bf6337b0440cd06006e2e6e7fe097b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/04b176df0093e4764cfddb87ff0e6c1de89312ec
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-pkgsMusl.bulletml
-pkgsMusl.proot
-pkgsMusl.python3
-
-Debian explains this issue well in the dpkg-buildflags manpage:
-
--fPIE
-    Can be linked into any program, but not a shared library (recommended).
--fPIC
-    Can be linked into any program and shared library.
-
-On projects that build both programs and shared libraries you might need to
-make sure that when building the shared libraries -fPIC is always passed last
-(so that it overrides any previous -PIE) to compilation flags such as CFLAGS.
-
-(from https://manpages.debian.org/bullseye/dpkg-dev/dpkg-buildflags.1.en.html#hardening)
 ---
- pkgs/build-support/cc-wrapper/add-hardening.sh | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pcre2/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 8e2fe6c407ea..dc530bf943d2 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -45,11 +45,12 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       hardeningCFlags+=('-fstack-protector-strong' '--param' 'ssp-buffer-size=4')
-       ;;
-     pie)
-+      # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
--      hardeningCFlags+=('-fPIE')
-+      hardeningCFlags=('-fPIE' "${hardeningCFlags[@]}")
-       if [[ ! ("$*" =~ " -shared " || "$*" =~ " -static ") ]]; then
-         if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
--        hardeningCFlags+=('-pie')
-+        hardeningCFlags=('-pie' "${hardeningCFlags[@]}")
-       fi
-       ;;
-     pic)
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index 188fa9b16b7e..dbf8f6b750f8 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -1,30 +1,33 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchurl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pcre2";
+-  version = "10.36";
++  version = "10.37";
+   src = fetchurl {
+     url = "https://ftp.pcre.org/pub/pcre/${pname}-${version}.tar.bz2";
+-    sha256 = "0p3699msps07p40g9426lvxa3b41rg7k2fn7qxl2jm0kh4kkkvx9";
++    hash = "sha256-TZWpbouAUpiTtFYr4SZI15i5V7G6Gq45YGu8KrlW0nA=";
+   };
+ 
+   # Disable jit on Apple Silicon, https://github.com/zherczeg/sljit/issues/51
+   configureFlags = [
+     "--enable-pcre2-16"
+     "--enable-pcre2-32"
+-  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit";
++  ] ++ lib.optional (!stdenv.hostPlatform.isRiscV &&
++                     !(stdenv.hostPlatform.isDarwin &&
++                       stdenv.hostPlatform.isAarch64)) "--enable-jit";
+ 
+   outputs = [ "bin" "dev" "out" "doc" "man" "devdoc" ];
+ 
+-  doCheck = false; # fails 1 out of 3 tests, looks like a bug
+-
+   postFixup = ''
+     moveToOutput bin/pcre2-config "$dev"
+   '';
+ 
+   meta = with lib; {
+-    description = "Perl Compatible Regular Expressions";
+     homepage = "http://www.pcre.org/";
++    description = "Perl Compatible Regular Expressions";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ttuegel ];
+     platforms = platforms.all;
