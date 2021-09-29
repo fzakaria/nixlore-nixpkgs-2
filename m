@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hijri-converter: 2.2.0 -> 2.2.2
-Date: Wed, 29 Sep 2021 08:14:10 +0000
-Message-ID: <139855.patch.4791e7de6b94@nixpkgs.nixlore.dev>
-In-Reply-To: <139855@nixpkgs.nixlore.dev>
-References: <139855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desmume: 0.9.11 -> 0.9.11+unstable=2021-09-22
+Date: Wed, 29 Sep 2021 08:15:30 +0000
+Message-ID: <139835.rc718264759@nixpkgs.nixlore.dev>
+In-Reply-To: <139835.patch.0ebf93326430@nixpkgs.nixlore.dev>
+References: <139835@nixpkgs.nixlore.dev> <139835.patch.0ebf93326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139855/commits/4791e7de6b94d19ebac398af74052bb6733a877d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139835#discussion_r718264759
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hijri-converter/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/emulators/desmume/default.nix b/pkgs/misc/emulators/desmume/default.nix
+> @@ -1,45 +1,75 @@
+> [...]
+> +    "-Db_pie=true"
+> +    "-Dopenal=true"
+> +    "-Dwifi=true"
+> +  ];
+>  
+> -  meta = {
+> +  meta = with lib; {
+> +    homepage = "http://www.desmume.com";
 
-diff --git a/pkgs/development/python-modules/hijri-converter/default.nix b/pkgs/development/python-modules/hijri-converter/default.nix
-index ce2acc33a9f6..ba9511a078d5 100644
---- a/pkgs/development/python-modules/hijri-converter/default.nix
-+++ b/pkgs/development/python-modules/hijri-converter/default.nix
-@@ -6,15 +6,17 @@
- 
- buildPythonPackage rec {
-   pname = "hijri-converter";
--  version = "2.2.0";
-+  version = "2.2.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-25pfMciEJUFjr2ocOb6ByAel6Je6lYdiTWcG3RBI8WA=";
-+    sha256 = "sha256-1KENsAnBQXWSu/s96+yt+gTY2NXVG2Spcelp12Gp8+E=";
-   };
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "hijri_converter" ];
-+
-   meta = with lib; {
-     description = "Accurate Hijri-Gregorian date converter based on the Umm al-Qura calendar";
-     homepage = "https://github.com/dralshehri/hijri-converter";
+``https://www.desmume.com/``
