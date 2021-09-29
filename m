@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pamixer: 1.4 -> unstable-2021-03-29
-Date: Wed, 29 Sep 2021 22:14:45 +0000
-Message-ID: <139961.rc718921732@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 22:14:59 +0000
+Message-ID: <139961.rc718921837@nixpkgs.nixlore.dev>
 In-Reply-To: <139961.rc718920084@nixpkgs.nixlore.dev>
 References: <139961@nixpkgs.nixlore.dev> <139961.rc718920084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139961#discussion_r718921732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139961#discussion_r718921837
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    gzip -c pamixer.1 > pamixer.1.gz
 > +    installManPage pamixer.1.gz
 
-Nice.
+Fixed.
