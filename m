@@ -1,38 +1,60 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ko: 0.8.3 -> 0.9.3
-Date: Wed, 29 Sep 2021 14:20:42 +0000
-Message-ID: <139915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ko: 0.8.3 -> 0.9.3
+Date: Wed, 29 Sep 2021 14:20:43 +0000
+Message-ID: <139915.patch.6703f159a79e@nixpkgs.nixlore.dev>
+In-Reply-To: <139915@nixpkgs.nixlore.dev>
+References: <139915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139915/commits/6703f159a79e066f751c66968becbe68f2c6bfc0
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump ko to `0.9.3`
-
-Need to investigate TestBuildEnv failing
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: NickCao <nickcao@nichi.co>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139915
-base-commit: 89cf874d9d911ec46d6633ae32cb36eb8914c28c
+ pkgs/development/tools/ko/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
+index 614b5d4c9df4..ab206a090bb1 100644
+--- a/pkgs/development/tools/ko/default.nix
++++ b/pkgs/development/tools/ko/default.nix
+@@ -7,23 +7,32 @@
+ 
+ buildGoModule rec {
+   pname = "ko";
+-  version = "0.8.3";
++  version = "0.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-LoOXZY4uF7GSS3Dh/ozCsLJTxgmPmZZuEisJ4ShjCBc=";
++    sha256 = "sha256-cIrlhhk5Lt0Qt7q7rKw8EXrJqZWZEjrEUyHOvHiT6bs=";
+   };
+   vendorSha256 = null;
+-  # Don't build the legacy main.go or test dir
+-  excludedPackages = "\\(cmd/ko\\|test\\)";
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  # Pin so that we don't build the several other development tools
++  subPackages = ".";
++
+   ldflags = [ "-s" "-w" "-X github.com/google/ko/pkg/commands.Version=${version}" ];
+ 
+   checkInputs = [ git ];
+   preCheck = ''
++    # Feed in all the tests for testing
++    # This is because subPackages above limits what is built to just what we
++    # want but also limits the tests
++    getGoDirs() {
++      go list ./...
++    }
++
+     # resolves some complaints from ko
+     export GOROOT="$(go env GOROOT)"
+     git init
