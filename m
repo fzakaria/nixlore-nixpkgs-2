@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{uucd,uucp}:_13.0.0_=E2=86=92_14.?= =?utf-8?q?0.0?=
-Date: Wed, 29 Sep 2021 21:21:40 +0000
-Message-ID: <139800.r767200796@nixpkgs.nixlore.dev>
-In-Reply-To: <139800@nixpkgs.nixlore.dev>
-References: <139800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-quickfix: init at 0.0.4
+Date: Wed, 29 Sep 2021 21:22:46 +0000
+Message-ID: <139952.merged.1632950566@nixpkgs.nixlore.dev>
+In-Reply-To: <139952@nixpkgs.nixlore.dev>
+References: <139952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139800#pullrequestreview-767200796
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Merged into master as 054b18dcde8d52d9a4e904767fd31b2dc66a31bc.
