@@ -1,33 +1,49 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.markdown-preview-nvim: fix node dependencies
-Date: Wed, 29 Sep 2021 02:15:44 +0000
-Message-ID: <139827.patch.2d1cfc588248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.markdown-preview-nvim: remove executable check
+Date: Wed, 29 Sep 2021 02:15:45 +0000
+Message-ID: <139827.patch.98ca06bd04c1@nixpkgs.nixlore.dev>
 In-Reply-To: <139827@nixpkgs.nixlore.dev>
 References: <139827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139827/commits/2d1cfc588248909680b6800dc26d0c1385287092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139827/commits/98ca06bd04c1b96929712087383f2bef189c960c
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 3152 +++++++++--------
- .../fix-node-paths.patch                      |   46 +
- .../markdown-preview-nvim/package.json        |   17 +
- pkgs/misc/vim-plugins/overrides.nix           |   25 +
- 5 files changed, 1698 insertions(+), 1543 deletions(-)
- create mode 100644 pkgs/misc/vim-plugins/markdown-preview-nvim/fix-node-paths.patch
- create mode 100644 pkgs/misc/vim-plugins/markdown-preview-nvim/package.json
+ .../vim-plugins/markdown-preview-nvim/fix-node-paths.patch  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 309914 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
 diff --git a/pkgs/misc/vim-plugins/markdown-preview-nvim/fix-node-paths.patch b/pkgs/misc/vim-plugins/markdown-preview-nvim/fix-node-paths.patch
-diff --git a/pkgs/misc/vim-plugins/markdown-preview-nvim/package.json b/pkgs/misc/vim-plugins/markdown-preview-nvim/package.json
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2d1cfc588248909680b6800dc26d0c1385287092.patch
+index 972ba64e4eff..7b09f5b80461 100644
+--- a/pkgs/misc/vim-plugins/markdown-preview-nvim/fix-node-paths.patch
++++ b/pkgs/misc/vim-plugins/markdown-preview-nvim/fix-node-paths.patch
+@@ -8,7 +8,7 @@ index 9eebb56..0700333 100644
+      call health#report_ok('Using pre build')
+ -  elseif executable('node')
+ -    call health#report_info('Node version: ' . system('node --version'))
+-+  elseif executable('@node@')
+++  else
+ +    call health#report_info('Node version: ' . system('@node@ --version'))
+      let l:mkdp_server_script = s:mkdp_root_dir . '/app/server.js'
+      call health#report_info('Script: ' . l:mkdp_server_script)
+@@ -23,7 +23,7 @@ index 5abd807..db1067b 100644
+      let l:cmd = [l:pre_build, '--path', s:script]
+ -  elseif executable('node')
+ -    let l:cmd = ['node', s:root_dir . '/app/index.js', '--path', s:script]
+-+  elseif executable('@node@')
+++  else
+ +    let l:cmd = ['@node@', s:root_dir . '/app/index.js', '--path', s:script]
+    endif
+    if !exists('l:cmd')
+@@ -37,7 +37,7 @@ index a3361ec..d42f7a6 100644
+    if executable(l:mkdp_server_script)
+      let l:cmd = [l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
+ -  elseif executable('node')
+-+  elseif executable('@node@')
+++  else
+      let l:mkdp_server_script = s:mkdp_root_dir . '/app/index.js'
+ -    let l:cmd = ['node', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
+ +    let l:cmd = ['@node@', l:mkdp_server_script, '--path', s:mkdp_root_dir . '/app/server.js']
