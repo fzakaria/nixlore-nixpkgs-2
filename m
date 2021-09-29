@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.holidays: 0.11.2 -> 0.11.3
-Date: Wed, 29 Sep 2021 04:51:51 +0000
-Message-ID: <139834.patch.7917d052705b@nixpkgs.nixlore.dev>
-In-Reply-To: <139834@nixpkgs.nixlore.dev>
-References: <139834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desmume: 0.9.11 -> 0.9.11+unstable=2021-09-22
+Date: Wed, 29 Sep 2021 05:03:04 +0000
+Message-ID: <139835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139834/commits/7917d052705ba260a5e24251059ee9a4e1a3dd06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139835
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holidays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also, change to Github and remove the unworking patches.
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index 48892b8d79ed..0c435357f95c 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -12,12 +12,12 @@
- 
- buildPythonPackage rec {
-   pname = "holidays";
--  version = "0.11.2";
-+  version = "0.11.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0nqxan6nr3jp63i3sbb9s1v5dlig22bl927a6pl1ahks8cnr7rkn";
-+    sha256 = "b7bff8f9d7090656aee3c54c252c9e356785ee566c67de4af800ddbfa888bc77";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139835
+base-commit: 895f3956d266e2e90b66d03ea97ebc082bffd12c
