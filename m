@@ -1,34 +1,36 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hunspellDicts.nl_nl: move cc-by-nc-30 out of the license field since it is a unfree license
-Date: Wed, 29 Sep 2021 20:32:13 +0000
-Message-ID: <139959.patch.3e86f355803a@nixpkgs.nixlore.dev>
-In-Reply-To: <139959@nixpkgs.nixlore.dev>
-References: <139959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: enable hvf acceleration on aarch64-darwin
+Date: Wed, 29 Sep 2021 20:34:14 +0000
+Message-ID: <139960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139959/commits/3e86f355803aa6b0ea97ebab1db76602577d86f4
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139960
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-their readme says bsd3 and/or cc-by-nc-30
+###### Motivation for this change
 
-https://github.com/OpenTaal/opentaal-hunspell/blob/master/LICENSE.txt#L53
+I can finally remove `qemu_kvm` from my overlay.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/hunspell/dictionaries.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index f1a2aa0c6c60..bc651dc4eedc 100644
---- a/pkgs/development/libraries/hunspell/dictionaries.nix
-+++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -806,7 +806,7 @@ in rec {
-     meta = with lib; {
-       description = "Hunspell dictionary for Dutch (Netherlands) from OpenTaal";
-       homepage = "https://www.opentaal.org/";
--      license = with licenses; [ bsd3 cc-by-nc-30 ];
-+      license = with licenses; [ bsd3 ]; # and/or cc-by-nc-30
-       maintainers = with maintainers; [ artturin ];
-     };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/139960
+base-commit: e4f1de134350738207ca66162707a1306a5d1a1c
