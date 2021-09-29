@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] symbiyosys: 2020.08.22 -> 2021.09.13
-Date: Wed, 29 Sep 2021 14:06:52 +0000
-Message-ID: <139911.patch.ec338bdc5472@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextpnr: 2021.08.16 -> 2021.09.27
+Date: Wed, 29 Sep 2021 14:06:53 +0000
+Message-ID: <139911.patch.457e9f0a89a0@nixpkgs.nixlore.dev>
 In-Reply-To: <139911@nixpkgs.nixlore.dev>
 References: <139911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139911/commits/ec338bdc5472fff70eb9a0c26af9f0f8467641f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139911/commits/457e9f0a89a0bfecf1ee0156f7e6b3b22821ec84
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- pkgs/applications/science/logic/symbiyosys/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/nextpnr/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/symbiyosys/default.nix b/pkgs/applications/science/logic/symbiyosys/default.nix
-index 118bb8ecd206..87bd1e2e6370 100644
---- a/pkgs/applications/science/logic/symbiyosys/default.nix
-+++ b/pkgs/applications/science/logic/symbiyosys/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index 949c70318ace..bb233e34c195 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -14,21 +14,21 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nextpnr";
+-  version = "2021.08.16";
++  version = "2021.09.27";
  
- stdenv.mkDerivation {
-   pname = "symbiyosys";
--  version = "2020.08.22";
-+  version = "2021.09.13";
+   srcs = [
+     (fetchFromGitHub {
+       owner  = "YosysHQ";
+       repo   = "nextpnr";
+-      rev    = "b37d133c43c45862bd5c550b5d7fffaa8c49b968";
+-      sha256 = "0qc9d8cay2j5ggn0mgjq484vv7a14na16s9dmp7bqz7r9cn4b98n";
++      rev    = "9d8d3bdbc48133ff7758c9c5293e5904bc6e5ba7";
++      sha256 = "sha256-5Axo8qX2+ATqQ170QqfhRwYfCRQLCKBW1kc89x9XljE=";
+       name   = "nextpnr";
+     })
+     (fetchFromGitHub {
+       owner  = "YosysHQ";
+       repo   = "nextpnr-tests";
+       rev    = "ccc61e5ec7cc04410462ec3196ad467354787afb";
+-      sha256 = "09a0bhrphr3rsppryrfak4rhziyj8k3s17kgb0vgm0abjiz0jgam";
++      sha256 = "sha256-VT0JfpRLgfo2WG+eoMdE0scPM5nKZZ/v1XlkeDNcQCU=";
+       name   = "nextpnr-tests";
+     })
+   ];
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner  = "YosysHQ";
-     repo   = "SymbiYosys";
--    rev    = "33b0bb7d836fe2a73dc7b10587222f2a718beef4";
--    sha256 = "03rbrbwsji1sqcp2yhgbc0fca04zsryv2g4izjhdzv64nqjzjyhn";
-+    rev    = "15278f13467bea24a7300e23ebc5555b9261facf";
-+    sha256 = "sha256-gp9F4MaGgD6XfD7AjuB/LmMVcxFurqWHEiXPeyzlQzk=";
-   };
+   patchPhase = with builtins; ''
+     # use PyPy for icestorm if enabled
+-    substituteInPlace ./ice40/family.cmake \
++    substituteInPlace ./ice40/CMakeLists.txt \
+       --replace ''\'''${PYTHON_EXECUTABLE}' '${icestorm.pythonInterp}'
+   '';
  
-   buildInputs = [ ];
