@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] kexec-tools: pull upstream fix for -fno-common compiler
-Date: Wed, 29 Sep 2021 08:27:51 +0000
-Message-ID: <139856.patch.66a68c3a63aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] sharutils: pull pending upstream fix for -fno-common compiler
+Date: Wed, 29 Sep 2021 08:27:52 +0000
+Message-ID: <139856.patch.0fb411389cbf@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/66a68c3a63aa74be59340350e0d135702660f78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/0fb411389cbf21867bb5bbcc5088768a00b56aba
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Fixes build failure against upstream gcc (defaults -fno-common)
 ---
- pkgs/os-specific/linux/kexec-tools/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/archivers/sharutils/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kexec-tools/default.nix b/pkgs/os-specific/linux/kexec-tools/default.nix
-index 21d803e2b721..6e6eecd49319 100644
---- a/pkgs/os-specific/linux/kexec-tools/default.nix
-+++ b/pkgs/os-specific/linux/kexec-tools/default.nix
-@@ -29,6 +29,13 @@ stdenv.mkDerivation rec {
-       url = "https://src.fedoraproject.org/rpms/kexec-tools/raw/cb1e5463b5298b064e9b6c86ad6fe3505fec9298/f/kexec-tools-2.0.20-fix-broken-multiboot2-buliding-for-i386.patch";
-       sha256 = "1kzmcsbhwfdgxlc5s88ir0n494phww1j16yk0z42x09qlkxxkg0l";
+diff --git a/pkgs/tools/archivers/sharutils/default.nix b/pkgs/tools/archivers/sharutils/default.nix
+index ec0f096915f1..c504ed8f16e1 100644
+--- a/pkgs/tools/archivers/sharutils/default.nix
++++ b/pkgs/tools/archivers/sharutils/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gettext, coreutils }:
++{ lib, stdenv, fetchurl, fetchpatch, gettext, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sharutils";
+@@ -30,6 +30,19 @@ stdenv.mkDerivation rec {
+       url = "https://sources.debian.org/data/main/s/sharutils/1:4.15.2-4/debian/patches/02-fix-ftbfs-with-glibc-2.28.patch";
+       sha256 = "15kpjqnfs98n6irmkh8pw7masr08xala7gx024agv7zv14722vkc";
      })
 +
++    # pending upstream build fix against -fno-common compilers like >=gcc-10
++    # Taken from https://lists.gnu.org/archive/html/bug-gnu-utils/2020-01/msg00002.html
 +    (fetchpatch {
-+      # upstream build fix against -fno-common compilers like >=gcc-10
-+      name = "fno-common.patch";
-+      url = "https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git/patch/?id=cc087b11462af9f971a2c090d07e8d780a867b50";
-+      sha256 = "043hcsy6m14h64p6b9w25c7a3y0f487322dj81l6mbm6sws6s9lv";
++      name = "sharutils-4.15.2-Fix-building-with-GCC-10.patch";
++      url = "https://lists.gnu.org/archive/html/bug-gnu-utils/2020-01/txtDL8i6V6mUU.txt";
++      sha256 = "0kfch1vm45lg237hr6fdv4b2lh5b1933k0fn8yj91gqm58svskvl";
++    })
++    (fetchpatch {
++      name = "sharutils-4.15.2-Do-not-include-lib-md5.c-into-src-shar.c.patch";
++      url = "https://lists.gnu.org/archive/html/bug-gnu-utils/2020-01/txt5Z_KZup0yN.txt";
++      sha256 = "0an8vfy3qj6sss9w0i4j8ilf7g5mbc7y13l644jy5bcm9przcjbd";
 +    })
    ];
  
-   meta = with lib; {
+   postPatch = let
