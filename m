@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libytnef: 1.9.3 -> 2.0
-Date: Wed, 29 Sep 2021 09:58:52 +0000
-Message-ID: <138860.c930029100@nixpkgs.nixlore.dev>
-In-Reply-To: <138860@nixpkgs.nixlore.dev>
-References: <138860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: fix libudev handling in fhs-env
+Date: Wed, 29 Sep 2021 10:05:50 +0000
+Message-ID: <138969.c930034333@nixpkgs.nixlore.dev>
+In-Reply-To: <138969@nixpkgs.nixlore.dev>
+References: <138969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138860#issuecomment-930029100
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138969#issuecomment-930034333
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves CVE-2021-3403 and CVE-2021-3404.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
