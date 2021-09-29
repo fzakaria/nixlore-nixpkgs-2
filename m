@@ -1,40 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pantheon.elementary-files: 6.0.2 -> 6.0.3
-Date: Wed, 29 Sep 2021 01:02:25 +0000
-Message-ID: <139821.patch.bf03507d6d6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pantheon.elementary-mail: 6.1.1 -> 6.2.0
+Date: Wed, 29 Sep 2021 01:02:26 +0000
+Message-ID: <139821.patch.88c7c97ab9db@nixpkgs.nixlore.dev>
 In-Reply-To: <139821@nixpkgs.nixlore.dev>
 References: <139821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/bf03507d6d6b139ce235b0d3c382c5e5e73bf8bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/88c7c97ab9dbb5311bac1cfc9efa92f7a22593d5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/elementary-mail/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index dcdd1bb9acec..9ac17741745c 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+index 6d0b752c1d1d..743ed40d6dc9 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+@@ -26,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "6.0.2";
-+  version = "6.0.3";
+   pname = "elementary-mail";
+-  version = "6.1.1";
++  version = "6.2.0";
  
-   repoName = "files";
+   repoName = "mail";
  
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "1i514r3adypmcwinmv4c1kybims16xi4i3akx0yy04dib92hbk7c";
-+    sha256 = "10hgj5rrqxzk4q8jlhkwwrs4hgyavlhz3z1pqf36y663bq3h0izv";
+-    sha256 = "15ai0x9236pjx76m0756nyc1by78v0lg1dgdiifk868krdvipzzx";
++    sha256 = "1ab620zhwqqjq1bs1alvpcw9jmdxjij0ywczvwbg8gqvcsc80lkn";
    };
  
    passthru = {
