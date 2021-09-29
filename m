@@ -1,29 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alot: 0.9.1 -> 0.10
-Date: Wed, 29 Sep 2021 08:23:12 +0000
-Message-ID: <139603.rc718270995@nixpkgs.nixlore.dev>
-In-Reply-To: <139603.patch.dbe566a1843b@nixpkgs.nixlore.dev>
-References: <139603@nixpkgs.nixlore.dev> <139603.patch.dbe566a1843b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onionshare: 2.3.3 -> 2.4
+Date: Wed, 29 Sep 2021 08:24:00 +0000
+Message-ID: <139606.rc718271764@nixpkgs.nixlore.dev>
+In-Reply-To: <139606.patch.c3b4c9b9c3fc@nixpkgs.nixlore.dev>
+References: <139606@nixpkgs.nixlore.dev> <139606.patch.c3b4c9b9c3fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139603#discussion_r718270995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139606#discussion_r718271764
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-> @@ -35,11 +35,18 @@ buildPythonPackage rec {
-> [...]
-> -  doCheck = false;
->    postBuild = lib.optionalString withManpage "make -C docs man";
->  
-> -  checkInputs =  [ gawk future mock gnupg procps ];
-> +  doCheck = true;
-> +  checkInputs = [ gawk future mock gnupg procps pytestCheckHook ];
-> +  #checkPhase = "pytest";
-> +  # some twisted tests need the network (test_env_set... )
+> diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+> @@ -12,6 +12,7 @@
+>    psutil,
+>    pyqt5,
+>    pycrypto,
+> +  pynacl,
+>    pyside2,
+>    pytestCheckHook,
+>    qrcode,
 
 ```suggestion
-  # some twisted tests need internet access
+, psutil
+, pyqt5
+, pycrypto
+, pynacl
+, pyside2
+, pytestCheckHook
+, qrcode
 ```
