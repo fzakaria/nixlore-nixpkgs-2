@@ -1,27 +1,35 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neofetch: apply patch to fix neofetch returning wrong icon theme
-Date: Wed, 29 Sep 2021 12:09:04 +0000
-Message-ID: <139886.c930115701@nixpkgs.nixlore.dev>
-In-Reply-To: <139886@nixpkgs.nixlore.dev>
-References: <139886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dasel: 1.20.0 -> 1.21.0
+Date: Wed, 29 Sep 2021 12:09:59 +0000
+Message-ID: <139888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139886#issuecomment-930115701
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139888
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I planned to PR this too since it's been over a month, but I got distracted and you beat me to it slightly_smiling_face
-> 
-> Would it be better to link to the patch by commit hash instead of PR number so if I push new commits to the branch, it won't invalidate the hash? Like for example:
-> 
-> ```nix
-> fetchpatch {
->   url = "https://github.com/dylanaraps/neofetch/commit/413c32e55dc16f0360f8e84af2b59fe45505f81b.patch";
->   sha256 = "sha256-gmR0SqCZTCKIMJsIa/OoZ/K7qzlntgLJBAZFrScKiFs=";
->   name = "avoid_overwriting_gio_extra_modules_env_var.patch";
-> }
-> ```
+###### Motivation for this change
+Upgrade to [1.21.0](https://github.com/TomWright/dasel/releases/tag/v1.21.0).
 
-Good point. I've update it.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139888
+base-commit: 338708a50e12e6d4839a8acb1d00f147071fc4e5
