@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add integration tests for terminal emulators
-Date: Tue, 21 Sep 2021 21:53:05 +0000
-Message-ID: <103733.rc713446067@nixpkgs.nixlore.dev>
-In-Reply-To: <103733.patch.694862304bf1@nixpkgs.nixlore.dev>
-References: <103733@nixpkgs.nixlore.dev> <103733.patch.694862304bf1@nixpkgs.nixlore.dev>
+Subject: Re: wine: Unable to connect to GOG.com Please check you internet connection
+Date: Wed, 29 Sep 2021 18:21:55 +0000
+Message-ID: <103996.c930431246@nixpkgs.nixlore.dev>
+In-Reply-To: <103996@nixpkgs.nixlore.dev>
+References: <103996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733#discussion_r713446067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103996#issuecomment-930431246
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
-> @@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    passthru = {
-> -    tests = { inherit (nixosTests) xterm; };
-> +    tests = { customTest = nixosTests.xterm; standardTest = nixosTests.terminal-emulators.xterm; };
-
-```suggestion
-    tests = {
-      customTest = nixosTests.xterm;
-      standardTest = nixosTests.terminal-emulators.xterm;
-    };
-```
+This particular error seems to go away if you install "samba" derivation. I also have Internet problems with NixOS Wine and I have not yet figured them out.
