@@ -1,17 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Provide submodule to `security.wrappers` for older kernels
-Date: Wed, 29 Sep 2021 22:11:05 +0000
-Message-ID: <139957.c930582558@nixpkgs.nixlore.dev>
-In-Reply-To: <139957@nixpkgs.nixlore.dev>
-References: <139957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_5_13: drop
+Date: Wed, 29 Sep 2021 22:11:11 +0000
+Message-ID: <139665.c930582693@nixpkgs.nixlore.dev>
+In-Reply-To: <139665@nixpkgs.nixlore.dev>
+References: <139665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139957#issuecomment-930582558
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139665#issuecomment-930582693
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though I wonder if there's something more universal that could be done to help point out all NixOS configuration conditionals that affect changed code paths.
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-This could have been catched earlier by having an older kernel NixOS test, I think there is one for the `_latest` kernels already. In general, I'm not sure: wouldn't evaluating all code path require turning off lazy evaluation, can Nix do that?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-139665-to-release-21.05 origin/release-21.05
+cd .worktree/backport-139665-to-release-21.05
+git checkout -b backport-139665-to-release-21.05
+ancref=$(git merge-base 99a1d8ef57edd53b5bf957aa1e9d2898bc987f4d 01eb8ec98a52c1e7317fd62f5bc58db30951e716)
+git cherry-pick -x $ancref..01eb8ec98a52c1e7317fd62f5bc58db30951e716
+```
