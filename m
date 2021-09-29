@@ -1,12 +1,12 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libsepol: pull upstream fix for -fno-common compiler
-Date: Wed, 29 Sep 2021 08:27:48 +0000
-Message-ID: <139856.patch.33472c371d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] dhcp: pull upstream fix for -fno-common compiler
+Date: Wed, 29 Sep 2021 08:27:49 +0000
+Message-ID: <139856.patch.284309c11c06@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/33472c371d89c707bcb9754cd1dceb971b0f4084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/284309c11c06615754a0b97d560ee1a995ec4940
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Fixes build failure against upstream gcc (defaults -fno-common)
 ---
- pkgs/os-specific/linux/libsepol/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/dhcp/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
-index 732ad88c70db..e90c08942096 100644
---- a/pkgs/os-specific/linux/libsepol/default.nix
-+++ b/pkgs/os-specific/linux/libsepol/default.nix
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 2a722d17c01f..7df04ac0c895 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, flex }:
-+{ lib, stdenv, fetchurl, fetchpatch, flex }:
- 
- stdenv.mkDerivation rec {
-   pname = "libsepol";
-@@ -13,6 +13,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0ygb6dh5lng91xs6xiqf5v0nxa68qmjc787p0s5h9w89364f2yjv";
-   };
- 
-+  patches = [
-+    # upstream build fix against -fno-common compilers like >=gcc-10
-+    (fetchpatch {
-+      url = "https://github.com/SELinuxProject/selinux/commit/a96e8c59ecac84096d870b42701a504791a8cc8c.patch";
-+      sha256 = "0aybv4kzbhx8xq6s82dsh4ib76k59qzh2bgxmk44iq5cjnqn5rd6";
-+      stripLen = 1;
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/SELinuxProject/selinux/commit/3d32fc24d6aff360a538c63dad08ca5c957551b0.patch";
-+      sha256 = "1mphwdlj4d6mwmsp5xkpf6ci4rxhgbi3fm79d08h4jbzxaf4wny4";
-+      stripLen = 1;
-+    })
-+  ];
+-{ stdenv, fetchurl, perl, file, nettools, iputils, iproute2, makeWrapper
++{ stdenv, fetchurl, fetchpatch, perl, file, nettools, iputils, iproute2, makeWrapper
+ , coreutils, gnused, openldap ? null
+ , buildPackages, lib
+ }:
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+       # patch, the hostname doesn't get set properly if the old
+       # hostname (i.e. before reboot) is equal to the new hostname.
+       ./set-hostname.patch
 +
-   postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-     substituteInPlace src/Makefile --replace 'all: $(LIBA) $(LIBSO)' 'all: $(LIBA)'
-     sed -i $'/^\t.*LIBSO/d' src/Makefile
++      (fetchpatch {
++        # upstream build fix against -fno-common compilers like >=gcc-10
++        url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/6c7e61578b1b449272dbb40dd8b98d03dad8a57a.patch";
++        sha256 = "1g37ix0yf9zza8ri8bg438ygcjviniblfyb20y4gzc8lysy28m8b";
++      })
+     ];
+ 
+   nativeBuildInputs = [ perl makeWrapper ];
