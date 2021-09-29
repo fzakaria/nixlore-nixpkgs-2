@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustcat: init at 1.3.0
-Date: Wed, 29 Sep 2021 11:24:31 +0000
-Message-ID: <139882.c930086835@nixpkgs.nixlore.dev>
-In-Reply-To: <139882@nixpkgs.nixlore.dev>
-References: <139882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Guile: init at 3.0
+Date: Wed, 29 Sep 2021 11:24:39 +0000
+Message-ID: <139858.rc718411633@nixpkgs.nixlore.dev>
+In-Reply-To: <139858.patch.4e7399a3e529@nixpkgs.nixlore.dev>
+References: <139858@nixpkgs.nixlore.dev> <139858.patch.4e7399a3e529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139882#issuecomment-930086835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139858#discussion_r718411633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +    "--with-libunistring-prefix=${libunistring}"
+> +
+> +    # See below.
+> +    "--without-threads"
+> +  ];
+> +
+> +  postInstall = ''
+> +      wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
 
-  1 package built:
-
-- rustcat
+```suggestion
+    wrapProgram $out/bin/guile-snarf --prefix PATH : "${gawk}/bin"
+```
