@@ -1,36 +1,38 @@
-From: "hamburger1984" <hamburger1984@users.noreply.github.com>
+From: "Andreas" <hamburger1984@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btop: 1.0.9 -> 1.0.10
-Date: Wed, 29 Sep 2021 16:53:08 +0000
-Message-ID: <139940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btop: 1.0.9 -> 1.0.10
+Date: Wed, 29 Sep 2021 16:53:09 +0000
+Message-ID: <139940.patch.de0bf891e9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <139940@nixpkgs.nixlore.dev>
+References: <139940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139940/commits/de0bf891e9ca0578e6014f16c91be777aa52106f
 X-GitHub-Login: hamburger1984
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new (bugfix) release of btop was released.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139940
-base-commit: 3d5fb8d473abd4b68e3fa1272efd9b63c57d9e3f
+ pkgs/tools/system/btop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+index d625b542518c..2884e509b43d 100644
+--- a/pkgs/tools/system/btop/default.nix
++++ b/pkgs/tools/system/btop/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "btop";
+-  version = "1.0.9";
++  version = "1.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nZd1ECs47WyVUwR08Lcz6xmVYZJ2Bc2QSzNkI68KUcs=";
++    sha256 = "14d41q9hfwmzhxqrnrz17rgbi03j0xga2jmw8n9y2v21rqxg73y0";
+   };
+ 
+   installFlags = [ "PREFIX=$(out)" ];
