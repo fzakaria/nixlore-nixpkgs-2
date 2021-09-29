@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
-Date: Wed, 29 Sep 2021 18:35:37 +0000
-Message-ID: <139354.rc718785406@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 18:44:20 +0000
+Message-ID: <139354.rc718791437@nixpkgs.nixlore.dev>
 In-Reply-To: <139354.rc718305450@nixpkgs.nixlore.dev>
 References: <139354@nixpkgs.nixlore.dev> <139354.rc718305450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#discussion_r718785406
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#discussion_r718791437
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.etc."egl/egl_external_platform.d".source =
 > +      "/run/opengl-driver/share/egl/egl_external_platform.d/";
 
-Given this is a proprietary binary component, we have to play with the hand we've been dealt.
+The only alternative that I've identified, as mentioned, is https://github.com/NVIDIA/egl-wayland/issues/39#issuecomment-927288015 which feels like an inferior option for multiple reasons.
