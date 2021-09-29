@@ -1,36 +1,45 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests: fix for memorySize being an integer
-Date: Wed, 29 Sep 2021 13:53:30 +0000
-Message-ID: <139907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests: fix for memorySize being an integer
+Date: Wed, 29 Sep 2021 13:53:31 +0000
+Message-ID: <139907.patch.7960244eb1ee@nixpkgs.nixlore.dev>
+In-Reply-To: <139907@nixpkgs.nixlore.dev>
+References: <139907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139907/commits/7960244eb1eeae9e3fb6dceaca72fd70814063c4
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix the tests after https://github.com/NixOS/nixpkgs/pull/127933
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via `nixosTests.firefox` `nixosTests.custom-ca`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139907
-base-commit: e6f186cd95e0f1d57a8de2f0afc15431dfb4db99
+ nixos/tests/custom-ca.nix | 2 +-
+ nixos/tests/firefox.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
+index 26f29a3e68fe..c9657e8eff5d 100644
+--- a/nixos/tests/custom-ca.nix
++++ b/nixos/tests/custom-ca.nix
+@@ -82,7 +82,7 @@ in
+       # chromium-based browsers refuse to run as root
+       test-support.displayManager.auto.user = "alice";
+       # browsers may hang with the default memory
+-      virtualisation.memorySize = "500";
++      virtualisation.memorySize = 500;
+ 
+       networking.hosts."127.0.0.1" = [ "good.example.com" "bad.example.com" ];
+       security.pki.certificateFiles = [ "${example-good-cert}/ca.crt" ];
+diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+index 4ad45c022407..dcaf369b62bd 100644
+--- a/nixos/tests/firefox.nix
++++ b/nixos/tests/firefox.nix
+@@ -14,7 +14,7 @@ import ./make-test-python.nix ({ pkgs, firefoxPackage, ... }: {
+       ];
+ 
+       # Need some more memory to record audio.
+-      virtualisation.memorySize = "500";
++      virtualisation.memorySize = 500;
+ 
+       # Create a virtual sound device, with mixing
+       # and all, for recording audio.
