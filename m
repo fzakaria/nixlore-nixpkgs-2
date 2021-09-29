@@ -1,38 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Guile: init at 3.0
-Date: Wed, 29 Sep 2021 08:27:41 +0000
-Message-ID: <139856@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux/kernel/manual-config: prevent chmod errors when there is no arch specific Makefile
+Date: Wed, 29 Sep 2021 08:27:42 +0000
+Message-ID: <139856.patch.2070808c4bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <139856@nixpkgs.nixlore.dev>
+References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/2070808c4bfcd8c73e57530d78441bb4cc1c3a8a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Future release of Haunt
-
-Also, cosmetical PRs in order to make them more readable and clean.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In such cases the glob pattern might not match anything and chmod will complain about the missing argument.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139856
-base-commit: 4e84d10c6a691093a51a3a25d1b9234bbccc7e6e
+ pkgs/os-specific/linux/kernel/manual-config.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3bdb8c4f2973..c5ab3e413791 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -249,8 +249,7 @@ let
+         find .  -type f -name '*.lds' -print0 | xargs -0 -r chmod u-w
+ 
+         # Keep root and arch-specific Makefiles
+-        chmod u-w Makefile
+-        chmod u-w arch/$arch/Makefile*
++        chmod u-w Makefile arch/"$arch"/Makefile*
+ 
+         # Keep whole scripts dir
+         chmod u-w -R scripts
