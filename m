@@ -1,24 +1,41 @@
-From: "alx-alexpark" <alx-alexpark@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PACKAGE REQUEST] Sharenix
-Date: Wed, 29 Sep 2021 12:48:34 +0000
-Message-ID: <139894@nixpkgs.nixlore.dev>
+Subject: dockerTools: prune and improve examples
+Date: Wed, 29 Sep 2021 12:49:46 +0000
+Message-ID: <139895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894
-X-GitHub-Login: alx-alexpark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139895
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Sharex but ported to linux. Its a great screenshot tool which lets you upload your screenshots to custom servers.
+### Describe the bug
 
-**Metadata**
+The dockerTools examples are bad.
 
-* homepage URL: N/A
-* source URL: https://github.com/Francesco149/sharenix
-* license: gpl3.0
-* platforms: im not sure, i just know it works with linux
+ - It has too many examples that are really only test cases and
+ - it abuses `contents` in one or more instances. It is for adding to the filesystem root, not for adding/combining packages. Use `buildEnv` for that.
+
+### Expected behavior
+
+Examples are correct, representative and focused.
+Test cases are in a separate file.
+The examples are still tested.
+
+### Notify maintainers
+
+@roberth @utdemir
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - dockerTools
+ - dockerTools.examples
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139894
+GitHub: https://github.com/NixOS/nixpkgs/issues/139895
