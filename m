@@ -1,23 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: qemu-flags -> qemu-common
-Date: Wed, 29 Sep 2021 13:18:07 +0000
-Message-ID: <139890.c930167220@nixpkgs.nixlore.dev>
-In-Reply-To: <139890@nixpkgs.nixlore.dev>
-References: <139890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ioccheck: init at unstable-2021-09-29
+Date: Wed, 29 Sep 2021 13:20:49 +0000
+Message-ID: <139897.c930169452@nixpkgs.nixlore.dev>
+In-Reply-To: <139897@nixpkgs.nixlore.dev>
+References: <139897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890#issuecomment-930167220
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139897#issuecomment-930169452
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works
-```
-/nix/store/wgxs8drcl5il5lpnm6r2k97cv0wfanjp-vm-test-run-boot-bios-cdrom
-/nix/store/63zqjj6bw0n392flnnh7j9di95vgjdpf-vm-test-run-boot-netboot-bios
-/nix/store/6f2qfzzqi4kgklx28vpysbcjjg3ssk62-vm-test-run-boot-bios-usb
-/nix/store/i186v843q4pck6lfwqfxrkyxksjhlld2-vm-test-run-boot-uefi-cdrom
-/nix/store/ppnhyajw1y1n95cwl4ycwswwnwpkiv9v-vm-test-run-boot-netboot-uefi
-/nix/store/52mhcyy1r96lrf5g594daydx5isrj3kr-vm-test-run-boot-uefi-usb
-```
+Result of `nixpkgs-review pr 139897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- ioccheck
+- python38Packages.vt-py
+- python39Packages.vt-py
