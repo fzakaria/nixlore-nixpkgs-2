@@ -1,55 +1,53 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] Revert "gd: 2.3.0 -> 2.3.3"
-Date: Wed, 29 Sep 2021 08:28:45 +0000
-Message-ID: <139856.patch.be290af6dbb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] gd: 2.3.0 -> 2.3.2, add patch for partial CVE-2021-40812 fix
+Date: Wed, 29 Sep 2021 08:28:46 +0000
+Message-ID: <139856.patch.4afafc0893eb@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/be290af6dbb9514198fe7d08ad4458512b723e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/4afafc0893ebc86f036404966e594632514e01b9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 14a71668b87dad0b46ffd7d5ff03623989806ace.
-
-2.3.3 causes php build failures
 ---
- pkgs/development/libraries/gd/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gd/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/libraries/gd/default.nix b/pkgs/development/libraries/gd/default.nix
-index 6a27c32a5d20..36a930956033 100644
+index 36a930956033..3a64cc563979 100644
 --- a/pkgs/development/libraries/gd/default.nix
 +++ b/pkgs/development/libraries/gd/default.nix
-@@ -14,14 +14,27 @@
+@@ -14,25 +14,19 @@
  
  stdenv.mkDerivation rec {
    pname = "gd";
--  version = "2.3.3";
-+  version = "2.3.0";
+-  version = "2.3.0";
++  version = "2.3.2";
  
    src = fetchurl {
      url = "https://github.com/libgd/libgd/releases/download/${pname}-${version}/libgd-${version}.tar.xz";
--    sha256 = "0qas3q9xz3wgw06dm2fj0i189rain6n60z1vyq50d5h7wbn25s1z";
-+    sha256 = "0n5czhxzinvjvmhkf5l9fwjdx5ip69k5k7pj6zwb6zs1k9dibngc";
+-    sha256 = "0n5czhxzinvjvmhkf5l9fwjdx5ip69k5k7pj6zwb6zs1k9dibngc";
++    sha256 = "1yypywkh8vphcy4qqpf51kxpb0a3r7rjqk3fc61rpn70hiq092j7";
    };
  
    hardeningDisable = [ "format" ];
-+  patches = [
-+    # Fixes an issue where some other packages would fail to build
-+    # their documentation with an error like:
-+    # "Error: Problem doing text layout"
-+    #
-+    # Can be removed if Wayland can still be built successfully with
-+    # documentation.
-+    (fetchpatch {
-+      url = "https://github.com/libgd/libgd/commit/3dd0e308cbd2c24fde2fc9e9b707181252a2de95.patch";
-+      excludes = [ "tests/gdimagestringft/.gitignore" ];
-+      sha256 = "12iqlanl9czig9d7c3rvizrigw2iacimnmimfcny392dv9iazhl1";
-+    })
-+  ];
+   patches = [
+-    # Fixes an issue where some other packages would fail to build
+-    # their documentation with an error like:
+-    # "Error: Problem doing text layout"
+-    #
+-    # Can be removed if Wayland can still be built successfully with
+-    # documentation.
+     (fetchpatch {
+-      url = "https://github.com/libgd/libgd/commit/3dd0e308cbd2c24fde2fc9e9b707181252a2de95.patch";
+-      excludes = [ "tests/gdimagestringft/.gitignore" ];
+-      sha256 = "12iqlanl9czig9d7c3rvizrigw2iacimnmimfcny392dv9iazhl1";
++      name = "CVE-2021-40812.partial.patch";
++      url = "https://github.com/libgd/libgd/commit/6f5136821be86e7068fcdf651ae9420b5d42e9a9.patch";
++      sha256 = "11rvhd23bl05ksj8z39hwrhqqjm66svr4hl3y230wrc64rvnd2d2";
+     })
+   ];
  
-   # -pthread gets passed to clang, causing warnings
-   configureFlags = lib.optional stdenv.isDarwin "--enable-werror=no";
