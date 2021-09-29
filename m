@@ -1,38 +1,65 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roogle: init at 0.1.4
-Date: Wed, 29 Sep 2021 12:43:11 +0000
-Message-ID: <139893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roogle: init at 0.1.4
+Date: Wed, 29 Sep 2021 12:43:12 +0000
+Message-ID: <139893.patch.d243845a84ea@nixpkgs.nixlore.dev>
+In-Reply-To: <139893@nixpkgs.nixlore.dev>
+References: <139893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139893/commits/d243845a84eadd8e9b95ddd61a33aa69051f70cf
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-roogle is A Rust API search engine which allows you to search functions by names and type signatures
-
-https://github.com/hkmatsumoto/roogle
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139893
-base-commit: 46b3df372e38794bdf0892b425854986b01dfa74
+ .../development/tools/rust/roogle/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/roogle/default.nix
+
+diff --git a/pkgs/development/tools/rust/roogle/default.nix b/pkgs/development/tools/rust/roogle/default.nix
+new file mode 100644
+index 000000000000..7def38d19913
+--- /dev/null
++++ b/pkgs/development/tools/rust/roogle/default.nix
+@@ -0,0 +1,27 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "roogle";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "hkmatsumoto";
++    repo = pname;
++    rev = version;
++    sha256 = "1h0agialbvhhiijkdnr47y7babq432limdl6ag2rmjfs7yishn4r";
++  };
++
++  cargoSha256 = "sha256-CzFfFKTmBUAafk8PkkWmUkRIyO+yEhmCfN1zsLRq4Iw=";
++
++  postInstall = ''
++    mkdir -p $out/share/roogle
++    cp -r assets $out/share/roogle
++  '';
++
++  meta = with lib; {
++    description = "A Rust API search engine which allows you to search functions by names and type signatures";
++    homepage = "https://github.com/hkmatsumoto/roogle";
++    license = with licenses; [ mit /* or */ asl20 ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5462c9f43f9c..ae85c302b0c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12540,6 +12540,7 @@ with pkgs;
+ 
+   rhack = callPackage ../development/tools/rust/rhack { };
+   inherit (rustPackages) rls;
++  roogle = callPackage ../development/tools/rust/roogle { };
+   rustfmt = rustPackages.rustfmt;
+   rustracer = callPackage ../development/tools/rust/racer {
+     inherit (darwin.apple_sdk.frameworks) Security;
