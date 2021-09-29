@@ -1,19 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: init at 0.60
-Date: Wed, 29 Sep 2021 14:19:37 +0000
-Message-ID: <139453.c930223168@nixpkgs.nixlore.dev>
-In-Reply-To: <139453@nixpkgs.nixlore.dev>
-References: <139453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [For Testing purposes only]
+Date: Wed, 29 Sep 2021 14:20:16 +0000
+Message-ID: <139514.rc718566167@nixpkgs.nixlore.dev>
+In-Reply-To: <139514.rc717573071@nixpkgs.nixlore.dev>
+References: <139514@nixpkgs.nixlore.dev> <139514.rc717573071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139453#issuecomment-930223168
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#discussion_r718566167
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two small notes, but otherwise looks good to me:
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -429,16 +429,16 @@ findInputs() {
+> [...]
+> -        local -i hostOffsetNext="$mapOffsetResult"
+> +        local hostOffsetNext
+> +        mapOffset "$relHostOffset" hostOffsetNext
+> 
+>          # Ensure we're in bounds relative to the package currently
+>          # being built.
+> -        [[ "${allPlatOffsets[*]}" = *"$hostOffsetNext"*  ]] || continue
+> +        (( hostOffsetNext <= 1 && hostOffsetNext >= -1 )) || continue
 
-- We usually use `installCheckPhase` rather than `checkPhase` for smoke tests like you have here, and custom phases should run the pre and post hooks, e.g. `runHook preInstallCheck`.
+Thanks a lot!
 
-- [Arguments should be listed in the order they are used, with the exception of `lib,` which always goes first.](https://nixos.org/manual/nixpkgs/unstable/#sec-syntax)
+I agree on the associative array change, I just don't know how much work it's actually going to be.
