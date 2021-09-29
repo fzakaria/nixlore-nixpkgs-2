@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_13: drop
-Date: Wed, 29 Sep 2021 22:11:11 +0000
-Message-ID: <139665.c930582693@nixpkgs.nixlore.dev>
-In-Reply-To: <139665@nixpkgs.nixlore.dev>
-References: <139665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pamixer: 1.4 -> unstable-2021-03-29
+Date: Wed, 29 Sep 2021 22:14:45 +0000
+Message-ID: <139961.rc718921732@nixpkgs.nixlore.dev>
+In-Reply-To: <139961.rc718920084@nixpkgs.nixlore.dev>
+References: <139961@nixpkgs.nixlore.dev> <139961.rc718920084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139665#issuecomment-930582693
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139961#discussion_r718921732
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/audio/pamixer/default.nix b/pkgs/applications/audio/pamixer/default.nix
+> @@ -1,20 +1,31 @@
+> [...]
+>      install -Dm755 pamixer -t $out/bin
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postInstall = ''
+> +    gzip -c pamixer.1 > pamixer.1.gz
+> +    installManPage pamixer.1.gz
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-139665-to-release-21.05 origin/release-21.05
-cd .worktree/backport-139665-to-release-21.05
-git checkout -b backport-139665-to-release-21.05
-ancref=$(git merge-base 99a1d8ef57edd53b5bf957aa1e9d2898bc987f4d 01eb8ec98a52c1e7317fd62f5bc58db30951e716)
-git cherry-pick -x $ancref..01eb8ec98a52c1e7317fd62f5bc58db30951e716
-```
+Nice.
