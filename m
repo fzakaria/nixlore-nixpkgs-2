@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] Merge pull request #138984 from Mic92/glibc-link
-Date: Wed, 29 Sep 2021 08:28:49 +0000
-Message-ID: <139856.patch.f1f61e836663@nixpkgs.nixlore.dev>
-In-Reply-To: <139856@nixpkgs.nixlore.dev>
-References: <139856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.6.0 -> 1.7.0
+Date: Wed, 29 Sep 2021 08:28:50 +0000
+Message-ID: <139854.merged.1632904130@nixpkgs.nixlore.dev>
+In-Reply-To: <139854@nixpkgs.nixlore.dev>
+References: <139854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/f1f61e836663c012980bc43d9cd6750f4ae4bb04
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139854
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f1f61e836663c012980bc43d9cd6750f4ae4bb04 is a merge and has no patch of its own.]
+Merged into master as ad86b354d1b3308982d0f11c3c163ac5317698d3.
