@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Guile: init at 3.0
-Date: Wed, 29 Sep 2021 15:38:23 +0000
-Message-ID: <139858.rc718647083@nixpkgs.nixlore.dev>
-In-Reply-To: <139858.rc718414977@nixpkgs.nixlore.dev>
-References: <139858@nixpkgs.nixlore.dev> <139858.rc718414977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: 0.17.2 -> 0.17.6
+Date: Wed, 29 Sep 2021 15:39:19 +0000
+Message-ID: <139605.r766873264@nixpkgs.nixlore.dev>
+In-Reply-To: <139605@nixpkgs.nixlore.dev>
+References: <139605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139858#discussion_r718647083
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139605#pullrequestreview-766873264
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
-> @@ -1,32 +1,51 @@
-> [...]
->  stdenv.mkDerivation rec {
-> -  name = "guile-1.8.8";
-> +  pname = "guile";
-> +  version = "1.8.8";
->  
->    src = fetchurl {
-> -    url = "mirror://gnu/guile/${name}.tar.gz";
-> +    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
+Approved.
 
-Not even `${pname}-${version}.tgz`?
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
