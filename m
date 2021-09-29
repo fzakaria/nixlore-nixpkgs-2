@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The screen backlight of my laptop cannot be changed using nvidia and gnome wayland
-Date: Wed, 29 Sep 2021 16:25:58 +0000
-Message-ID: <139627.c930335406@nixpkgs.nixlore.dev>
-In-Reply-To: <139627@nixpkgs.nixlore.dev>
-References: <139627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: aarch64-darwin support
+Date: Wed, 29 Sep 2021 16:32:06 +0000
+Message-ID: <139769.r766935926@nixpkgs.nixlore.dev>
+In-Reply-To: <139769@nixpkgs.nixlore.dev>
+References: <139769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139627#issuecomment-930335406
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139769#pullrequestreview-766935926
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about `nvidia.NVreg_RegistryDwords=EnableBrightnessControl=1`
+Approved.
+
+Works on my M1 Darwin
+
+Reviewed-by: cideM <cideM@users.noreply.github.com>
