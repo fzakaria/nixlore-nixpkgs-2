@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [For Testing purposes only]
-Date: Wed, 29 Sep 2021 10:11:48 +0000
-Message-ID: <139514.rc718361367@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 10:28:52 +0000
+Message-ID: <139514.rc718373659@nixpkgs.nixlore.dev>
 In-Reply-To: <139514.rc717573071@nixpkgs.nixlore.dev>
 References: <139514@nixpkgs.nixlore.dev> <139514.rc717573071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#discussion_r718361367
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#discussion_r718373659
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -        [[ "${allPlatOffsets[*]}" = *"$hostOffsetNext"*  ]] || continue
 > +        (( hostOffsetNext <= 1 && hostOffsetNext >= -1 )) || continue
 
-oh, good catch! So the fix would be something like `[[ "$visitedPkgs" = *" $pkgs "* ]]` ?
+You need the spaces on both sides, in case the match is on one of the ends: `[[ " $visitedPkgs " = *" $pkgs "* ]]`. Although an associative array would likely be a more appropriate data structure there.
 
-On another note, do you know why the `[[ -n ${var:-} ]]` is preferred over just `[[ -n $var ]]` ? Or is it just legacy code ?
+`[[ -n "$var" ]]` throws an “unbound variable” error if `set -u` is in effect and `$var` is unset, while `[[ -n "${var:-}" ]]` evaluates to false but continues execution.
