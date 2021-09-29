@@ -1,57 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pantheon.wingpanel-indicator-notifications: 6.0.0 -> 6.0.1
-Date: Wed, 29 Sep 2021 01:02:27 +0000
-Message-ID: <139821.patch.d109418be896@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pantheon.elementary-tasks: 6.0.3 -> 6.0.4
+Date: Wed, 29 Sep 2021 01:02:28 +0000
+Message-ID: <139821.patch.79dd408ce6f8@nixpkgs.nixlore.dev>
 In-Reply-To: <139821@nixpkgs.nixlore.dev>
 References: <139821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/d109418be8961cf78236b1b7f9fe84b2b87106d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/79dd408ce6f8c25876678544bb228855c504b901
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wingpanel-indicators/notifications/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-tasks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-index 1a101a8a886d..46d90e4acc31 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
-@@ -3,7 +3,6 @@
- , nix-update-script
- , pantheon
- , pkg-config
--, fetchpatch
- , meson
- , ninja
- , vala
-@@ -17,24 +16,15 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+index bec0556a377d..545a21ba2004 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+@@ -26,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-notifications";
--  version = "6.0.0";
-+  version = "6.0.1";
+   pname = "elementary-tasks";
+-  version = "6.0.3";
++  version = "6.0.4";
  
-   src = fetchFromGitHub {
+   repoName = "tasks";
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "1pvcpk1d2zh9pvw0clv3bhf2plcww6nbxs6j7xjbvnaqs7d6i1k2";
-+    sha256 = "1qrbg8l3ifz09jx6v5j7hmgw0hmirj6mh3z634yl1cadz45p8fc9";
+-    sha256 = "0a6zgf7di4jyl764pn78wbanm0i5vrkk5ks3cfsvi3baprf3j9d5";
++    sha256 = "1gb51gm8qgd8yzhqb7v69p2f1fgm3qf534if4lc85jrjsb8hgmhl";
    };
  
--  patches = [
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/wingpanel-indicator-notifications/pull/218
--    (fetchpatch {
--      url = "https://github.com/elementary/wingpanel-indicator-notifications/commit/c7e73f0683561345935a959dafa2083b7e22fe99.patch";
--      sha256 = "10xiyq42bqfmih1jgqpq64nha3n0y7ra3j7j0q27rn5hhhgbyjs7";
--    })
--  ];
--
    passthru = {
-     updateScript = nix-update-script {
-       attrPath = "pantheon.${pname}";
