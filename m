@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libytnef: 1.9.3 -> 2.0
-Date: Wed, 29 Sep 2021 10:30:31 +0000
-Message-ID: <138860.c930052152@nixpkgs.nixlore.dev>
-In-Reply-To: <138860@nixpkgs.nixlore.dev>
-References: <138860@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: exim-4.94.2: 1 advisory [7.5]
+Date: Wed, 29 Sep 2021 11:22:02 +0000
+Message-ID: <138658.c930085343@nixpkgs.nixlore.dev>
+In-Reply-To: <138658@nixpkgs.nixlore.dev>
+References: <138658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138860#issuecomment-930052152
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138658#issuecomment-930085343
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Exim 4.95 has been released: https://downloads.exim.org/exim4/
