@@ -1,17 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
-Date: Wed, 29 Sep 2021 00:44:36 +0000
-Message-ID: <127922.c929729299@nixpkgs.nixlore.dev>
-In-Reply-To: <127922@nixpkgs.nixlore.dev>
-References: <127922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Qemu restoration
+Date: Wed, 29 Sep 2021 07:00:57 +0000
+Message-ID: <127933.c929893376@nixpkgs.nixlore.dev>
+In-Reply-To: <127933@nixpkgs.nixlore.dev>
+References: <127933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-929729299
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127933#issuecomment-929893376
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ballooned the size of zfs.ko.xz ten-fold for me, from 881K to 9.4M.  Other modules from ZFS are also affected, and the combined size increase means my initramfs no longer fits on my boot partition.  But it didn't increase the size of Linux itself at all, so presumably there's some change we can make to the ZFS package to fix this? 
+> Might it be better to use a simple `set -e` on the script rather than
+> all these explicit exits?
 
-I do agree it makes sense for this to be enabled by default.
+Good idea, I've opened a new PR: https://github.com/NixOS/nixpkgs/pull/139844
+
+> could we not open the same firewall ports ourselves using a
+> gatekeeping option that some modules have, i.e. `openPorts`?
+
+Yes, it should be doable. However, NixOS VM are normally used to test a
+real setup, including the firewall configuration, so such an option
+should be off by default.
