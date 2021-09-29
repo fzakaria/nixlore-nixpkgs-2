@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PACKAGE REQUEST] Sharenix
-Date: Wed, 29 Sep 2021 16:21:43 +0000
-Message-ID: <139894.c930331993@nixpkgs.nixlore.dev>
-In-Reply-To: <139894@nixpkgs.nixlore.dev>
-References: <139894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] source-han-*: install instead of ln
+Date: Wed, 29 Sep 2021 16:24:35 +0000
+Message-ID: <139789.c930334304@nixpkgs.nixlore.dev>
+In-Reply-To: <139789@nixpkgs.nixlore.dev>
+References: <139789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-930331993
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139789#issuecomment-930334304
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also @alx-alexpark you should take a look at [flameshot](https://github.com/flameshot-org/flameshot), it has native linux support and even has a home-manger module already.
+Done. Is this ok?
