@@ -1,49 +1,60 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flakes recently broke use of git-crypt
-Date: Wed, 29 Sep 2021 23:37:27 +0000
-Message-ID: <139978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: unpin frozendict
+Date: Wed, 29 Sep 2021 23:42:56 +0000
+Message-ID: <139816.c930625163@nixpkgs.nixlore.dev>
+In-Reply-To: <139816@nixpkgs.nixlore.dev>
+References: <139816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139978
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139816#issuecomment-930625163
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-I have a git repository with my personal NixOS configurations. Some of the configuration is private, so I use git-crypt to transparently encrypt all `private.nix` files. Because of how git-crypt works, in my own checkout the files are in cleartext (once git-crypt has been initialized/unlocked), but once committed and pushed, the files are just encrypted noise. For example, https://github.com/danderson/homelab/tree/main/iris .
-
-My personal configs use flakes.
-
-As of a recent (~last few weeks? Unsure exactly when) update to Nix, `nix` can no longer evaluate any of my configurations, because for some reason it now only sees the encrypted version of the files, not the decrypted version in the worktree.
-
-I'm assuming this is some kind of change that was made to make things "more hermetic" in some way, but reading pre-smudge files out of git is almost never the correct behavior, as git smudges are designed to take checked-in file blobs, which may be mangled and generally not fit for use, and turn them into a usable file.
-
-Please consider reverting this change, and using post-smudge versions of files when Nix is invoked from within a git repository. Note this behavior only makes sense in the "apex" git repository in which Nix evaluations are being requested, since setting up smudges and authorizing specific git filters is a post-clone operation that requires human involvement, and therefore there's no good place to insert that step when pulling third-party flakes off the internet.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a git repository containing .nix files
-2. Set up git-crypt so that some of the .nix files are encrypted at rest when checked in
-3. Attempt to evaluate one of the cleartext .nix files, which imports one of the encrypted .nix files
-
-### Expected behavior
-
-Nix evaluations should succeed if the set of nix definitions in my git worktree form a valid evaluation.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.16, NixOS, 21.05.20210923.056a3c1 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210908_3c56f62`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/139978
+tests.test_visibility.FilterEventsForServerTestCase.test_large_room
+===============================================================================
+[FAIL]
+Traceback (most recent call last):
+  File "/build/matrix-synapse-1.43.0/tests/rest/client/test_third_party_rules.py", line 157, in test_cannot_modify_event
+    self.assertEqual(channel.code, 200, channel.result)
+  File "/nix/store/cxddwy4pldkyvn09jhd9508jah02xhjr-python3.9-Twisted-21.7.0/lib/python3.9/site-packages/twisted/trial/_synctest.py", line 424, in assertEqual
+    super().assertEqual(first, second, msg)
+  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/unittest/case.py", line 831, in assertEqual
+    assertion_func(first, second, msg=msg)
+  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/unittest/case.py", line 824, in _baseAssertEqual
+    raise self.failureException(msg)
+twisted.trial.unittest.FailTest: 500 != 200 : {'version': b'1.1', 'code': b'500', 'reason': b'Internal Server Error', 'headers': [(b'Server', b'1'), (b'Date', b'Wed, 29 Sep 2021 23:40:43 GMT'), (b'Content-Type', b'application/json'), (b'Cache-Control', b'no-cache, no-store, must-revalidate'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Allow-Methods', b'GET, HEAD, POST, PUT, DELETE, OPTIONS'), (b'Access-Control-Allow-Headers', b'X-Requested-With, Content-Type, Authorization, Date')], 'body': b'{"errcode":"M_UNKNOWN","error":"Internal server error"}', 'done': True}
+
+tests.rest.client.test_third_party_rules.ThirdPartyRulesTestCase.test_cannot_modify_event
+===============================================================================
+[FAIL]
+Traceback (most recent call last):
+  File "/build/matrix-synapse-1.43.0/tests/rest/client/test_third_party_rules.py", line 118, in test_third_party_rules
+    self.assertEquals(channel.result["code"], b"200", channel.result)
+  File "/nix/store/cxddwy4pldkyvn09jhd9508jah02xhjr-python3.9-Twisted-21.7.0/lib/python3.9/site-packages/twisted/trial/_synctest.py", line 424, in assertEqual
+    super().assertEqual(first, second, msg)
+  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/unittest/case.py", line 831, in assertEqual
+    assertion_func(first, second, msg=msg)
+  File "/nix/store/i1m8r7mv8h47wr850cdsxksy22lv6gsz-python3-3.9.6/lib/python3.9/unittest/case.py", line 824, in _baseAssertEqual
+    raise self.failureException(msg)
+twisted.trial.unittest.FailTest: b'500' != b'200' : {'version': b'1.1', 'code': b'500', 'reason': b'Internal Server Error', 'headers': [(b'Server', b'1'), (b'Date', b'Wed, 29 Sep 2021 23:40:44 GMT'), (b'Content-Type', b'application/json'), (b'Cache-Control', b'no-cache, no-store, must-revalidate'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Allow-Methods', b'GET, HEAD, POST, PUT, DELETE, OPTIONS'), (b'Access-Control-Allow-Headers', b'X-Requested-With, Content-Type, Authorization, Date')], 'body': b'{"errcode":"M_UNKNOWN","error":"Internal server error"}', 'done': True}
+
+tests.rest.client.test_third_party_rules.ThirdPartyRulesTestCase.test_third_party_rules
+===============================================================================
+[ERROR]
+Traceback (most recent call last):
+  File "/build/matrix-synapse-1.43.0/tests/unittest.py", line 75, in new
+    return code(orig, *args, **kwargs)
+  File "/build/matrix-synapse-1.43.0/tests/unittest.py", line 122, in setUp
+    return orig()
+  File "/build/matrix-synapse-1.43.0/tests/unittest.py", line 300, in setUp
+    self.prepare(self.reactor, self.clock, self.hs)
+  File "/build/matrix-synapse-1.43.0/tests/rest/client/test_relations.py", line 52, in prepare
+    self.room = self.helper.create_room_as(self.user_id, tok=self.user_token)
+  File "/build/matrix-synapse-1.43.0/tests/rest/client/utils.py", line 96, in create_room_as
+    assert channel.result["code"] == b"%d" % expect_code, channel.result
+builtins.AssertionError: {'version': b'1.1', 'code': b'500', 'reason': b'Internal Server Error', 'headers': [(b'Server', b'1'), (b'Date', b'Wed, 29 Sep 2021 23:40:40 GMT'), (b'Content-Type', b'application/json'), (b'Cache-Control', b'no-cache, no-store, must-revalidate'), (b'Access-Control-Allow-Origin', b'*'), (b'Access-Control-Allow-Methods', b'GET, HEAD, POST, PUT, DELETE, OPTIONS'), (b'Access-Control-Allow-Headers', b'X-Requested-With, Content-Type, Authorization, Date')], 'body': b'{"errcode":"M_UNKNOWN","error":"Internal server error"}', 'done': True}
+```
