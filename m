@@ -1,12 +1,12 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Revert "glib: fix musl build"
-Date: Wed, 29 Sep 2021 08:28:33 +0000
-Message-ID: <139856.patch.436f960f2ac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] Revert "pkgsMusl.python*: disable LTO"
+Date: Wed, 29 Sep 2021 08:28:34 +0000
+Message-ID: <139856.patch.a41b83c0ffb7@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/436f960f2ac3f27e896c651a01c5c2c10a8557b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/a41b83c0ffb765d52f78730082566f6e56620412
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 This is no longer needed with the previous PIE hardening fixes.
 
-This reverts commit 74e0aaaa30c1751450cddf055a5eb4ca64d7e33b.
+This reverts commit 2784f1bd6908b37ed0d686778f347e63692c0f84.
 ---
- pkgs/development/libraries/glib/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 3c8fe4d569fa..772b913f6748 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -134,8 +134,6 @@ stdenv.mkDerivation rec {
-     "-DG_DISABLE_CAST_CHECKS"
-   ];
- 
--  hardeningDisable = [ "pie" ];
--
-   postPatch = ''
-     chmod +x gio/tests/gengiotypefuncs.py
-     patchShebangs gio/tests/gengiotypefuncs.py
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index abfff8009afe..8e340dd3b146 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -45,9 +45,7 @@
+ # enableLTO is a subset of the enableOptimizations flag that doesn't harm reproducibility.
+ # enabling LTO on 32bit arch causes downstream packages to fail when linking
+ # enabling LTO on *-darwin causes python3 to fail when linking.
+-# enabling LTO with musl and dynamic linking fails with a linker error although it should
+-# be possible as alpine is doing it: https://github.com/alpinelinux/aports/blob/a8ccb04668c7729e0f0db6c6ff5f25d7519e779b/main/python3/APKBUILD#L82
+-, enableLTO ? stdenv.is64bit && stdenv.isLinux && !(stdenv.hostPlatform.isMusl && !stdenv.hostPlatform.isStatic)
++, enableLTO ? stdenv.is64bit && stdenv.isLinux
+ , reproducibleBuild ? false
+ , pythonAttr ? "python${sourceVersion.major}${sourceVersion.minor}"
+ }:
