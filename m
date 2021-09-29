@@ -1,96 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ioccheck: init at unstable-2021-09-29
-Date: Wed, 29 Sep 2021 13:15:41 +0000
-Message-ID: <139897.patch.95140031d45c@nixpkgs.nixlore.dev>
-In-Reply-To: <139897@nixpkgs.nixlore.dev>
-References: <139897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/boot: qemu-flags -> qemu-common
+Date: Wed, 29 Sep 2021 13:18:07 +0000
+Message-ID: <139890.c930167220@nixpkgs.nixlore.dev>
+In-Reply-To: <139890@nixpkgs.nixlore.dev>
+References: <139890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139897/commits/95140031d45cd0ae33ca5249710d741e7978a582
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890#issuecomment-930167220
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ioccheck/default.nix | 57 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/tools/security/ioccheck/default.nix
-
-diff --git a/pkgs/tools/security/ioccheck/default.nix b/pkgs/tools/security/ioccheck/default.nix
-new file mode 100644
-index 000000000000..1ad7bfd85fe2
---- /dev/null
-+++ b/pkgs/tools/security/ioccheck/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ioccheck";
-+  version = "unstable-2021-09-29";
-+  format = "pyproject";
-+
-+  disabled = python3.pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "ranguli";
-+    repo = pname;
-+    rev = "db02d921e2519b77523a200ca2d78417802463db";
-+    sha256 = "0lgqypcd5lzb2yqd5lr02pba24m26ghly4immxgz13svi8f6vzm9";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    backoff
-+    click
-+    emoji
-+    jinja2
-+    pyfiglet
-+    ratelimit
-+    requests
-+    shodan
-+    tabulate
-+    termcolor
-+    tweepy
-+    vt-py
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    # Can be removed with the next release
-+    substituteInPlace pyproject.toml \
-+      --replace '"hurry.filesize" = "^0.9"' ""
-+  '';
-+
-+  pythonImportsCheck = [ "ioccheck" ];
-+
-+  meta = with lib; {
-+    description = "Tool for researching IOCs";
-+    homepage = "https://github.com/ranguli/ioccheck";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index add6df83af21..79677fa2a91c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6234,6 +6234,8 @@ with pkgs;
- 
-   iodine = callPackage ../tools/networking/iodine { };
- 
-+  ioccheck = callPackage ../tools/security/ioccheck { };
-+
-   ioping = callPackage ../tools/system/ioping { };
- 
-   iops = callPackage ../tools/system/iops { };
+works
+```
+/nix/store/wgxs8drcl5il5lpnm6r2k97cv0wfanjp-vm-test-run-boot-bios-cdrom
+/nix/store/63zqjj6bw0n392flnnh7j9di95vgjdpf-vm-test-run-boot-netboot-bios
+/nix/store/6f2qfzzqi4kgklx28vpysbcjjg3ssk62-vm-test-run-boot-bios-usb
+/nix/store/i186v843q4pck6lfwqfxrkyxksjhlld2-vm-test-run-boot-uefi-cdrom
+/nix/store/ppnhyajw1y1n95cwl4ycwswwnwpkiv9v-vm-test-run-boot-netboot-uefi
+/nix/store/52mhcyy1r96lrf5g594daydx5isrj3kr-vm-test-run-boot-uefi-usb
+```
