@@ -1,27 +1,15 @@
-From: "tg-x" <tg-x@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ppx_deriving_yaml: init at 0.1.0
-Date: Wed, 29 Sep 2021 08:39:42 +0000
-Message-ID: <139635.rc718285268@nixpkgs.nixlore.dev>
-In-Reply-To: <139635.rc717069794@nixpkgs.nixlore.dev>
-References: <139635@nixpkgs.nixlore.dev> <139635.rc717069794@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{uucd,uucp}:_13.0.0_=E2=86=92_14.?= =?utf-8?q?0.0?=
+Date: Wed, 29 Sep 2021 08:40:27 +0000
+Message-ID: <139800.c929965422@nixpkgs.nixlore.dev>
+In-Reply-To: <139800@nixpkgs.nixlore.dev>
+References: <139800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635#discussion_r718285268
-X-GitHub-Login: tg-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139800#issuecomment-929965422
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  minimumOCamlVersion = "4.07";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "patricoferris";
-> +    repo = "ppx_deriving_yaml";
-> +    rev = "v${version}";
-> +    sha256 = "1pdxvkm7hd4iikfzndacj2xymmwz8py07lrnyyn7jm1x0619j1qf";
-> +  };
-
-oh ok i thought fetchfromgithub was the preferred method
+`nixpkgs-review` happy, macos 10.15
