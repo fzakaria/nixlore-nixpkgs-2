@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lirc: Set a writable lockdir
-Date: Wed, 29 Sep 2021 13:01:44 +0000
-Message-ID: <138548.rc718487861@nixpkgs.nixlore.dev>
-In-Reply-To: <138548.rc718133332@nixpkgs.nixlore.dev>
-References: <138548@nixpkgs.nixlore.dev> <138548.rc718133332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.14.3-zen1 -> 5.14.8-zen1
+Date: Wed, 29 Sep 2021 13:57:53 +0000
+Message-ID: <138525.merged.1632923873@nixpkgs.nixlore.dev>
+In-Reply-To: <138525@nixpkgs.nixlore.dev>
+References: <138525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138548#discussion_r718487861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138525
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-> @@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
->      "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
->      "--enable-uinput" # explicit activation because build env has no uinput
->      "--enable-devinput" # explicit activation because build env has no /dev/input
-> +    "--with-lockdir=/run/lirc/lock" # /run/lock is not writable for 'lirc' user
-
-``/var/run`` should be a symlink to ``/run``. If someone really needs to change this we can make this overridable in the future.
+Merged into master as 1d8a2cd066ed16c13904d3f85537ec02520698fc.
