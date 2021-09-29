@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanorc: 2020-10-10 -> 2020-10-10
-Date: Wed, 29 Sep 2021 14:43:32 +0000
-Message-ID: <139590.closed.1632926612@nixpkgs.nixlore.dev>
-In-Reply-To: <139590@nixpkgs.nixlore.dev>
-References: <139590@nixpkgs.nixlore.dev>
+Subject: Re: The screen backlight of my laptop cannot be changed using nvidia and gnome wayland
+Date: Wed, 29 Sep 2021 14:43:37 +0000
+Message-ID: <139627.c930245064@nixpkgs.nixlore.dev>
+In-Reply-To: <139627@nixpkgs.nixlore.dev>
+References: <139627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139627#issuecomment-930245064
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+send the output of `nix-shell -E 'with (import <nixpkgs>{}); inxi.override { withRecommends = true; }' --run 'inxi -Gxx'` on both distros
