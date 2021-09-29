@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go365: init at 1.4
-Date: Wed, 29 Sep 2021 09:17:22 +0000
-Message-ID: <139857.c929998400@nixpkgs.nixlore.dev>
-In-Reply-To: <139857@nixpkgs.nixlore.dev>
-References: <139857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cariddi: init at 1.1
+Date: Wed, 29 Sep 2021 09:18:28 +0000
+Message-ID: <139863.c929999342@nixpkgs.nixlore.dev>
+In-Reply-To: <139863@nixpkgs.nixlore.dev>
+References: <139863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139857#issuecomment-929998400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139863#issuecomment-929999342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 139863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cariddi
