@@ -1,34 +1,35 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The interface of the Dokuwiki module has been updated without providing any migration hints
-Date: Wed, 29 Sep 2021 07:56:23 +0000
-Message-ID: <139853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.fritzconnection: 1.6.0 -> 1.7.0
+Date: Wed, 29 Sep 2021 08:00:52 +0000
+Message-ID: <139854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139853
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139854
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+Update to latest upstream release 1.7.0
 
-https://github.com/NixOS/nixpkgs/pull/132551 heavily changes the interface of the Dokuwiki NixOS module without providing any hints about which actions should be taken to properly migrate.
+###### Things done
 
-All you get after bumping your nixpkgs pin is
-```
-error: The option `services.dokuwiki.REDACTED.enable' does not exist. Definition values:
-       - In `<unknown-file>': true
-(use '--show-trace' to show detailed location information)
-```
-This is not a helpful error message.
-
-We should provide some indication about how to migrate from the 21.05-compliant conf to this new webserever-independent interface through a eval-time warning message. Worst case scenario, we should at least point to the release notes. See https://nixos.org/manual/nixos/stable/index.html#sec-assertions for more information about how to emit such a warning. We should list all the deleted/moved options and trigger a helpful warning for each of them.
-
-We should address this before the ~21.09~ 21.11 branchoff.
-
-Edit: I indeed meant 21.11 branchoff here.
-
-cc @happysalada @onny @1000101.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/139853
+GitHub: https://github.com/NixOS/nixpkgs/pull/139854
+base-commit: ab0ec63be64f9cf4ec5e84aa69cc5351dd1ec338
