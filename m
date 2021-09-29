@@ -1,17 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.markdown-preview-nvim not working
-Date: Wed, 29 Sep 2021 00:02:23 +0000
-Message-ID: <137239.c929709426@nixpkgs.nixlore.dev>
-In-Reply-To: <137239@nixpkgs.nixlore.dev>
-References: <137239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.29.77 -> 1.29.79
+Date: Wed, 29 Sep 2021 00:57:44 +0000
+Message-ID: <137384.merged.1632877064@nixpkgs.nixlore.dev>
+In-Reply-To: <137384@nixpkgs.nixlore.dev>
+References: <137384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137239#issuecomment-929709426
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137384
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to README https://github.com/iamcco/markdown-preview.nvim/#install--usage
-The extension requires a `yarn install` to populate the `node_modules` first. But we currently simply download and unpack the source code.
-I'm curious about how it works at the first place.
+Merged into master as 8deeda2c607a3f64d2fa935f1ad9d29a9b88dab4.
