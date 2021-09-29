@@ -1,38 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocl-icd: 2.2.10 -> 2.3.1
-Date: Wed, 29 Sep 2021 22:25:41 +0000
-Message-ID: <139969.patch.0c0bb2d6e37e@nixpkgs.nixlore.dev>
-In-Reply-To: <139969@nixpkgs.nixlore.dev>
-References: <139969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Provide submodule to `security.wrappers` for older kernels
+Date: Wed, 29 Sep 2021 22:30:41 +0000
+Message-ID: <139957.c930592951@nixpkgs.nixlore.dev>
+In-Reply-To: <139957@nixpkgs.nixlore.dev>
+References: <139957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139969/commits/0c0bb2d6e37e82ce777030183ab1fc971d5770c3
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139957#issuecomment-930592951
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ocl-icd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> wouldn't evaluating all code path require turning off lazy evaluation, can Nix do that?
 
-diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
-index acd45c5bc6ef..75dd5ecd541f 100644
---- a/pkgs/development/libraries/ocl-icd/default.nix
-+++ b/pkgs/development/libraries/ocl-icd/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ocl-icd";
--  version = "2.2.10";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "OCL-dev";
-     repo = "ocl-icd";
-     rev = "v${version}";
--    sha256 = "1cvay1lif71v60hhgyicc25ysy9ifh3da1gp12ri5klyvx4jj3ji";
-+    sha256 = "1km2rqc9pw6xxkqp77a22pxfsb5kgw95w9zd15l5jgvyjb6rqqad";
-   };
- 
-   nativeBuildInputs = [
+No idea! That's kind of why I asked, to get some thinking started :). I'm not expecting a quick answer either.
