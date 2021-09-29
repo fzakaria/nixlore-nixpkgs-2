@@ -1,38 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-engineio: 4.2.0 -> 4.2.1
-Date: Wed, 29 Sep 2021 10:44:40 +0000
-Message-ID: <139877.patch.e894641cfe6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-socketio: 5.3.0 -> 5.4.0
+Date: Wed, 29 Sep 2021 10:44:41 +0000
+Message-ID: <139877.patch.1515a9061146@nixpkgs.nixlore.dev>
 In-Reply-To: <139877@nixpkgs.nixlore.dev>
 References: <139877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139877/commits/e894641cfe6a91d8167e74e7c73ebc76e57e3f57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139877/commits/1515a90611465a6774ea42d59e7315e8adb16f1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-engineio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-socketio/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
-index 1b35f64bd7c0..7f51ccac6a72 100644
---- a/pkgs/development/python-modules/python-engineio/default.nix
-+++ b/pkgs/development/python-modules/python-engineio/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
+index 2b5c9c84a849..5a672b2dec64 100644
+--- a/pkgs/development/python-modules/python-socketio/default.nix
++++ b/pkgs/development/python-modules/python-socketio/default.nix
+@@ -3,19 +3,20 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , mock
++, msgpack
+ , pytestCheckHook
+ , python-engineio
+ }:
  
  buildPythonPackage rec {
-   pname = "python-engineio";
--  version = "4.2.0";
-+  version = "4.2.1";
+   pname = "python-socketio";
+-  version = "5.3.0";
++  version = "5.4.0";
  
    src = fetchFromGitHub {
      owner = "miguelgrinberg";
-     repo = "python-engineio";
+     repo = "python-socketio";
      rev = "v${version}";
--    sha256 = "sha256-QfX8Volz5nabGVhQLXfSD/QooxLsU6DvCq1WRkRZ6hU=";
-+    sha256 = "sha256-aAoTeQZCtxddVBPwlyv2j4aACMO9p0vQ/ESkkv4E3VE=";
+-    sha256 = "sha256-jyTTWxShLDDnbT+MYIJIjwpn3xfIB04je78doIOG+FQ=";
++    sha256 = "sha256-0Q1R8XPciU5AEkj7Exlc906eyA5juYKzzA/Ygnzx7XU=";
    };
  
+   propagatedBuildInputs = [
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
+ 
    checkInputs = [
+     mock
++    msgpack
+     pytestCheckHook
+   ];
+ 
