@@ -1,39 +1,36 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grpc: 1.40.0 -> 1.41.0
-Date: Wed, 29 Sep 2021 14:08:50 +0000
-Message-ID: <139912.patch.3334018e524e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python39Packages.grpcio-tools: 1.40.0 -> 1.41.0
+Date: Wed, 29 Sep 2021 14:08:51 +0000
+Message-ID: <139912.patch.1a429c43fd53@nixpkgs.nixlore.dev>
 In-Reply-To: <139912@nixpkgs.nixlore.dev>
 References: <139912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139912/commits/3334018e524e2ca4c03b1a0c145e2129092d8dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139912/commits/1a429c43fd5311fe5f317997e45aa2a5330348c7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grpc/grpc/releases/tag/v1.41.0
 ---
- pkgs/development/libraries/grpc/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 4a9fce04214f..2000bdccb008 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
+index eb27a5596bc2..690e4e8141e6 100644
+--- a/pkgs/development/python-modules/grpcio-tools/default.nix
++++ b/pkgs/development/python-modules/grpcio-tools/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.40.0"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
-+  version = "1.41.0"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
+ buildPythonPackage rec {
+   pname = "grpcio-tools";
+-  version = "1.40.0";
++  version = "1.41.0";
  
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    sha256 = "08l2dyf3g3zrffy60ycid6jngvhfaghg792yrkfjcpcif5dqfd9f";
-+    sha256 = "1mcgnzwc2mcdpcfhc1b37vff0biwyd3v0a2ack58wgf4336pzlsb";
-     fetchSubmodules = true;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d440f2bc089ff628618c536904d5bc39d0b44f7afdda4c4c1ecd15fcf385bfba";
++    sha256 = "3891b1df82369acbc8451d4952cd20755f49a82398dce62437511ad17b47290e";
    };
  
+   outputs = [ "out" "dev" ];
