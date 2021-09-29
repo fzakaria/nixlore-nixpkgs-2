@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] source-han-*: install instead of ln
-Date: Wed, 29 Sep 2021 16:24:35 +0000
-Message-ID: <139789.c930334304@nixpkgs.nixlore.dev>
-In-Reply-To: <139789@nixpkgs.nixlore.dev>
-References: <139789@nixpkgs.nixlore.dev>
+Subject: Re: The screen backlight of my laptop cannot be changed using nvidia and gnome wayland
+Date: Wed, 29 Sep 2021 16:25:58 +0000
+Message-ID: <139627.c930335406@nixpkgs.nixlore.dev>
+In-Reply-To: <139627@nixpkgs.nixlore.dev>
+References: <139627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139789#issuecomment-930334304
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139627#issuecomment-930335406
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Is this ok?
+how about `nvidia.NVreg_RegistryDwords=EnableBrightnessControl=1`
