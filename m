@@ -1,39 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ryujinx: 1.0.7047 -> 1.0.7058
-Date: Wed, 29 Sep 2021 18:33:39 +0000
-Message-ID: <139950.patch.f70e017500c1@nixpkgs.nixlore.dev>
-In-Reply-To: <139950@nixpkgs.nixlore.dev>
-References: <139950@nixpkgs.nixlore.dev>
+Subject: Poetry source link on https://search.nixos.org is pointing to poetry2nix
+Date: Wed, 29 Sep 2021 18:34:32 +0000
+Message-ID: <139951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139950/commits/f70e017500c1dfc0cb796231a423b92cc0aeb7c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139951
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/ryujinx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+"Source" link in search result on https://search.nixos.org for Poetry package is pointing to poetry2nix source code instead of poetry.
 
-diff --git a/pkgs/misc/emulators/ryujinx/default.nix b/pkgs/misc/emulators/ryujinx/default.nix
-index 2e89aa296a23..78f942352d8c 100644
---- a/pkgs/misc/emulators/ryujinx/default.nix
-+++ b/pkgs/misc/emulators/ryujinx/default.nix
-@@ -19,13 +19,13 @@ let
-   ];
- in stdenv.mkDerivation rec {
-   pname = "ryujinx";
--  version = "1.0.7047"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
-+  version = "1.0.7058"; # Versioning is based off of the official appveyor builds: https://ci.appveyor.com/project/gdkchan/ryujinx
- 
-   src = fetchFromGitHub {
-     owner = "Ryujinx";
-     repo = "Ryujinx";
--    rev = "7c5ead1c196d597384085cc9a609afdc89a43774";
--    sha256 = "00c6il67y9ky0f8f97nn8aqm4klwz59842nsh554w98gwv8w1jjb";
-+    rev = "d92fff541bf6fddadabf6ab628ddf8fec41cd52e";
-+    sha256 = "1lsg4v15x8i43pwkgn4y8d2m95m6w7izwm4zhspnq8r2lv18lqb2";
-   };
- 
-   nativeBuildInputs = [ dotnet-sdk_5 dotnetPackages.Nuget cacert makeWrapper wrapGAppsHook gobject-introspection gdk-pixbuf ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. [Search for poetry](https://search.nixos.org/packages?channel=21.05&from=0&size=50&sort=relevance&type=packages&query=poetry)
+2. Click on "Source" link in "poetry" package. This will point you to [poetry2nix](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/development/tools/poetry2nix/poetry2nix/default.nix#L344) instead of [poetry](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/poetry/default.nix)
+
+### Expected behavior
+When clicking on "Source" link in "poetry" package search results I want to get to "poetry" source code
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@adisbladis
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/139951
