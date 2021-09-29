@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img: init 0.5.11
-Date: Wed, 29 Sep 2021 20:11:02 +0000
-Message-ID: <139917.rc718848820@nixpkgs.nixlore.dev>
-In-Reply-To: <139917.patch.97bdb492cb96@nixpkgs.nixlore.dev>
-References: <139917@nixpkgs.nixlore.dev> <139917.patch.97bdb492cb96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rar: init at 6.0.2
+Date: Wed, 29 Sep 2021 20:11:59 +0000
+Message-ID: <139829.c930507446@nixpkgs.nixlore.dev>
+In-Reply-To: <139829@nixpkgs.nixlore.dev>
+References: <139829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139917#discussion_r718848820
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139829#issuecomment-930507446
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/img/default.nix b/pkgs/development/tools/img/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    runc
-> +  ];
-
-This shouldn't be required with makeWrapper.
+@SuperSandro2000 can we have this merged?
