@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpd: switch to DynamicUser
-Date: Wed, 29 Sep 2021 12:34:02 +0000
-Message-ID: <139873.c930132916@nixpkgs.nixlore.dev>
-In-Reply-To: <139873@nixpkgs.nixlore.dev>
-References: <139873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [21.05] vscode: 1.57.1 -> 1.60.2
+Date: Wed, 29 Sep 2021 12:35:53 +0000
+Message-ID: <139586.merged.1632918953@nixpkgs.nixlore.dev>
+In-Reply-To: <139586@nixpkgs.nixlore.dev>
+References: <139586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139873#issuecomment-930132916
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139586
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool! Since this software is a bit older I'll ask... is there any hard coded checks to ensure the software is run as `root` at all? And everything seems smooth while running this?
+Merged into release-21.05 as ee90403e147b181300dffca5b0afa405e14f1945.
