@@ -1,52 +1,36 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.testfixtures: 6.18.1 -> 6.18.3
-Date: Wed, 29 Sep 2021 23:16:13 +0000
-Message-ID: <139906.c930614138@nixpkgs.nixlore.dev>
-In-Reply-To: <139906@nixpkgs.nixlore.dev>
-References: <139906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_wget2:_1.99.2_=E2=86=92_2.0.0?=
+Date: Wed, 29 Sep 2021 23:17:27 +0000
+Message-ID: <139976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139906#issuecomment-930614138
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139976
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139906` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+Upgrade wget2 from 1.99.2 to 2.0.0.
 
-- privacyidea
+###### Things done
 
-  30 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- bump2version
-- check-esxi-hardware
-- python38Packages.connexion
-- python38Packages.django-simple-captcha
-- python38Packages.openerz-api
-- python38Packages.praw
-- python38Packages.prawcore
-- python38Packages.pykwalify
-- python38Packages.pywbem
-- python38Packages.scrapy
-- python38Packages.scrapy-deltafetch
-- python38Packages.scrapy-fake-useragent
-- python38Packages.scrapy-splash
-- python38Packages.sopel
-- python38Packages.testfixtures
-- python38Packages.west
-- python39Packages.connexion
-- python39Packages.django-simple-captcha
-- python39Packages.openerz-api
-- python39Packages.praw
-- python39Packages.prawcore
-- python39Packages.pykwalify
-- python39Packages.pywbem
-- python39Packages.scrapy
-- python39Packages.scrapy-deltafetch
-- python39Packages.scrapy-fake-useragent
-- python39Packages.scrapy-splash
-- python39Packages.sopel
-- python39Packages.testfixtures
-- python39Packages.west
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139976
+base-commit: a4d96cd808f13d924988938ecf9a46b2a2787fa3
