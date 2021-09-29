@@ -1,27 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "D4Delta" <D4Delta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pict-rs: add module + package fixes
-Date: Wed, 29 Sep 2021 12:39:03 +0000
-Message-ID: <139868.rc718468181@nixpkgs.nixlore.dev>
-In-Reply-To: <139868.patch.737c2e6367de@nixpkgs.nixlore.dev>
-References: <139868@nixpkgs.nixlore.dev> <139868.patch.737c2e6367de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
+Date: Wed, 29 Sep 2021 12:40:04 +0000
+Message-ID: <139755.c930137180@nixpkgs.nixlore.dev>
+In-Reply-To: <139755@nixpkgs.nixlore.dev>
+References: <139755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139868#discussion_r718468181
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#issuecomment-930137180
+X-GitHub-Login: D4Delta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pict-rs.nix b/nixos/modules/services/web-apps/pict-rs.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      type = types.port;
-> +      default = 8080;
-> +      description = ''
-> +        The port which to bind the service to.
-> +      '';
-> +    };
-> +  };
-> +  config = lib.mkIf cfg.enable {
+> Did you consider using the version `2.04` of `ledit`? This could avoid all the trouble related to `camlp5-8`.
 
-Even more bonus points of this gets a NixOS test. I think a test would be helpful.
+Nope, this would have made the change easier, but I didn't think about it.
+Should I do this instead of upgrading `ocamlp5` ? It would kill two birds with one stone, but if it's problematic I can revert it and just do what you suggested
