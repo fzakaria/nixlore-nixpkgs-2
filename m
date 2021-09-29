@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asgiref: 3.3.4 -> 3.4.1
-Date: Wed, 29 Sep 2021 09:08:51 +0000
-Message-ID: <139852.c929989314@nixpkgs.nixlore.dev>
-In-Reply-To: <139852@nixpkgs.nixlore.dev>
-References: <139852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.14.1 -> 1.14.2
+Date: Wed, 29 Sep 2021 09:09:54 +0000
+Message-ID: <139822.merged.1632906594@nixpkgs.nixlore.dev>
+In-Reply-To: <139822@nixpkgs.nixlore.dev>
+References: <139822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139852#issuecomment-929989314
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we want to throw this into staging.
-
-Yupp, that should go to `staging`.
+Merged into master as 064ed2b616458583faeac211ac42f037b6ee6f9f.
