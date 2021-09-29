@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspng: 0.7.0-rc3 -> 0.7.0
-Date: Wed, 29 Sep 2021 16:54:10 +0000
-Message-ID: <139922.c930356462@nixpkgs.nixlore.dev>
-In-Reply-To: <139922@nixpkgs.nixlore.dev>
-References: <139922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.sentry-sdk: 1.4.2 -> 1.4.3
+Date: Wed, 29 Sep 2021 16:54:20 +0000
+Message-ID: <139927.merged.1632934460@nixpkgs.nixlore.dev>
+In-Reply-To: <139927@nixpkgs.nixlore.dev>
+References: <139927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139922#issuecomment-930356462
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139927
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the sha256 also needs an update, otherwise it will simply build with the old source.
+Merged into master as 26dae21e575c00d744b9fd550480d4f21e9d8758.
