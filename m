@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.14.3-zen1 -> 5.14.8-zen1
-Date: Wed, 29 Sep 2021 13:57:53 +0000
-Message-ID: <138525.merged.1632923873@nixpkgs.nixlore.dev>
-In-Reply-To: <138525@nixpkgs.nixlore.dev>
-References: <138525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 2.3.0 -> 2.3.1
+Date: Wed, 29 Sep 2021 14:10:56 +0000
+Message-ID: <138093.merged.1632924656@nixpkgs.nixlore.dev>
+In-Reply-To: <138093@nixpkgs.nixlore.dev>
+References: <138093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138525
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138093
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d8a2cd066ed16c13904d3f85537ec02520698fc.
+Merged into master as 6d6fb827984050bda2743f4f5025c53c7b83ec99.
