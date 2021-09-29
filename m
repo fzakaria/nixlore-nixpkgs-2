@@ -1,17 +1,15 @@
-From: "queezle42" <queezle42@users.noreply.github.com>
+From: "bascht" <bascht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13: Fix the build on AArch64
-Date: Wed, 29 Sep 2021 05:31:11 +0000
-Message-ID: <136574.c929848897@nixpkgs.nixlore.dev>
-In-Reply-To: <136574@nixpkgs.nixlore.dev>
-References: <136574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix logseq unable to run by pinning electron version
+Date: Wed, 29 Sep 2021 07:39:26 +0000
+Message-ID: <137023.c929920527@nixpkgs.nixlore.dev>
+In-Reply-To: <137023@nixpkgs.nixlore.dev>
+References: <137023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136574#issuecomment-929848897
-X-GitHub-Login: queezle42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137023#issuecomment-929920527
+X-GitHub-Login: bascht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests seem to fail at random points (`CodeGen/ARM/vararg_no_start.ll`, `CodeGen/AMDGPU/add_i1.ll`, `CodeGen/ARM/vararg_no_start.ll`) with the above message, so I'm assuming that's unrelated to the build (maybe it's caused by running in binfmt?).
-
-So the build is probably fine, I just can't verify it. @primeos Can you pick this back up from here?
+@polarmutex do you want to take over or should I open a new PR that bumps to 0.4.1 and cherry-picks your fix for the electron issue?
