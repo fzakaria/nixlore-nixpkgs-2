@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.werkzeug: disable failing test
-Date: Wed, 29 Sep 2021 13:50:56 +0000
-Message-ID: <139906.patch.266f7b3a25e6@nixpkgs.nixlore.dev>
-In-Reply-To: <139906@nixpkgs.nixlore.dev>
-References: <139906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urlextract: init at 1.3.0
+Date: Wed, 29 Sep 2021 13:51:34 +0000
+Message-ID: <139814.c930196958@nixpkgs.nixlore.dev>
+In-Reply-To: <139814@nixpkgs.nixlore.dev>
+References: <139814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139906/commits/266f7b3a25e611592c70c04451a48c9866f195bd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139814#issuecomment-930196958
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/werkzeug/1.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/werkzeug/1.nix b/pkgs/development/python-modules/werkzeug/1.nix
-index d03909d191d0..ae4df6ae939c 100644
---- a/pkgs/development/python-modules/werkzeug/1.nix
-+++ b/pkgs/development/python-modules/werkzeug/1.nix
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-     # E     return Headers(result)
-     # E ResourceWarning: unclosed file <_io.FileIO name=11 mode='rb+' closefd=True>
-     "TestMultiPart"
-+    "TestHTTPUtility"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_get_machine_id"
-   ];
+Thank you for the review. I have fixed the issues and also rebased.
