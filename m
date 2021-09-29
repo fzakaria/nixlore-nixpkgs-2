@@ -1,56 +1,56 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pantheon.switchboard-plug-applications: 6.0.0 -> 6.0.1
-Date: Wed, 29 Sep 2021 01:02:30 +0000
-Message-ID: <139821.patch.4a0e843a5b91@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] pantheon.wingpanel-applications-menu: 2.8.2 -> 2.9.0
+Date: Wed, 29 Sep 2021 01:02:31 +0000
+Message-ID: <139821.patch.bb2522a475ec@nixpkgs.nixlore.dev>
 In-Reply-To: <139821@nixpkgs.nixlore.dev>
 References: <139821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/4a0e843a5b9179f6840f8cf7a4d49feae02a293b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139821/commits/bb2522a475ec0a3b3ea08312c4678d191798e9d5
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../switchboard-plugs/applications/default.nix     | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../wingpanel-indicators/applications-menu/default.nix      | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-index 3b3cbf64ef85..22c2f4f64af7 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pantheon
- , meson
-@@ -16,24 +15,15 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index 29432bf19656..6799887247d8 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -12,7 +12,6 @@
+ , libgee
+ , gettext
+ , gtk3
+-, appstream
+ , gnome-menus
+ , json-glib
+ , elementary-dock
+@@ -27,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-applications";
--  version = "6.0.0";
-+  version = "6.0.1";
+   pname = "wingpanel-applications-menu";
+-  version = "2.8.2";
++  version = "2.9.0";
  
-   src = fetchFromGitHub {
+   repoName = "applications-menu";
+ 
+@@ -35,7 +34,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "0hgvmrgg6g2sjb3sda7kzfcd3zgngd5w982drl6ll44k1mh16gsj";
-+    sha256 = "18izmzhqp6x5ivha9yl8gyz9adyrsylw7w5p0cwm1bndgqbi7yh5";
+-    sha256 = "1pm3dnq35vbvyxqapmfy4frfwhc1l2zh634annlmbjiyfp5mzk0q";
++    sha256 = "0mwjw2ghbdj336ax5srxbqnjprdhj1if7sm9k9idqkmifpzccs7i";
    };
  
--  patches = [
--    # Upstream code not respecting our localedir
--    # https://github.com/elementary/switchboard-plug-applications/pull/163
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-applications/commit/25db490654ab41694be7b7ba19218376f42fbb8d.patch";
--      sha256 = "16y8zcwnnjsh72ifpyqcdb9f5ajdj0iy8kb5sj6v77c1cxdhrv29";
--    })
--  ];
--
    passthru = {
-     updateScript = nix-update-script {
-       attrPath = "pantheon.${pname}";
+@@ -45,7 +44,6 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    appstream
+     gettext
+     meson
+     ninja
