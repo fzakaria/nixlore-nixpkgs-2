@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-quickfix: init at 0.0.4
-Date: Wed, 29 Sep 2021 19:30:16 +0000
-Message-ID: <139952.rc718822038@nixpkgs.nixlore.dev>
-In-Reply-To: <139952.patch.0b612ad35ab1@nixpkgs.nixlore.dev>
-References: <139952@nixpkgs.nixlore.dev> <139952.patch.0b612ad35ab1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
+Date: Wed, 29 Sep 2021 19:32:20 +0000
+Message-ID: <139887.rc718823360@nixpkgs.nixlore.dev>
+In-Reply-To: <139887.rc718703328@nixpkgs.nixlore.dev>
+References: <139887@nixpkgs.nixlore.dev> <139887.rc718703328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139952#discussion_r718822038
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#discussion_r718823360
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-quickfix/default.nix b/pkgs/applications/version-management/git-and-tools/git-quickfix/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+> @@ -1,141 +1,200 @@
 > [...]
-> +    libiconv
-> +  ];
-> +
-> +  cargoSha256 = "sha256-ENeHPhEBniR9L3J5el6QZrIS1Q4O0pNiSzJqP1aQS9Q=";
-> +
-> +  meta = with lib; {
-> +    description =
-> +      "Quickfix allows you to commit changes in your git repository to a new branch without leaving the current branch";
+> -          ln -sv $i dependencies/common/dictionaries/
+> -        done
+> +  preConfigure = ''
+> +    mkdir dependencies/dictionaries
+> +    for dict in ${builtins.concatStringsSep " " dictionaries}; do
+> +      for i in "$dict/share/hunspell/"*; do
+> +        ln -s $i dependencies/dictionaries/
+>        done
 
-```suggestion
-    description = "Quickfix allows you to commit changes in your git repository to a new branch without leaving the current branch";
-```
+currently the size is 98M and of that the lib/rstudio/resources/dictionaries is 53,5K
+
+the bundled pandoc binary is 33M `lib/rstudio/bin/pandoc` so i'll change this https://github.com/rstudio/rstudio/blob/eb0c3bdba0dd34818cf3e260b0e9938485197d00/src/cpp/session/include/session/SessionConstants.hpp#L133
+to the system pandoc
