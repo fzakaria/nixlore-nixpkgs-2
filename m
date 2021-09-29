@@ -1,31 +1,19 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qemu: add makeWrapper back to nativeBuildInputs
-Date: Wed, 29 Sep 2021 12:29:17 +0000
-Message-ID: <139890.patch.b7fa38dcf64c@nixpkgs.nixlore.dev>
-In-Reply-To: <139890@nixpkgs.nixlore.dev>
-References: <139890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorecard: 2.1.3 -> 2.2.8
+Date: Wed, 29 Sep 2021 12:32:26 +0000
+Message-ID: <139889.c930131849@nixpkgs.nixlore.dev>
+In-Reply-To: <139889@nixpkgs.nixlore.dev>
+References: <139889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890/commits/b7fa38dcf64c6198c8566c0f0dcb88d2ec7555a9
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139889#issuecomment-930131849
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 139889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index c333510a63f0..a00d87f04473 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     sha256 = "15iw7982g6vc4jy1l9kk1z9sl5bm1bdbwr74y7nvwjs1nffhig7f";
-   };
- 
--  nativeBuildInputs = [ python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-+  nativeBuildInputs = [ makeWrapper python python.pkgs.sphinx python.pkgs.sphinx_rtd_theme pkg-config flex bison meson ninja ]
-     ++ lib.optionals gtkSupport [ wrapGAppsHook ]
-     ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ]
-     ++ lib.optionals stdenv.isDarwin [ sigtool ];
+  1 package built:
+
+- scorecard
