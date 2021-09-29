@@ -1,15 +1,25 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: cont. remove <cyclades.h> from libsanitizer
-Date: Wed, 29 Sep 2021 11:51:58 +0000
-Message-ID: <139812.c930104326@nixpkgs.nixlore.dev>
-In-Reply-To: <139812@nixpkgs.nixlore.dev>
-References: <139812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neofetch: apply patch to fix neofetch returning wrong icon theme
+Date: Wed, 29 Sep 2021 11:56:34 +0000
+Message-ID: <139886.c930107206@nixpkgs.nixlore.dev>
+In-Reply-To: <139886@nixpkgs.nixlore.dev>
+References: <139886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139812#issuecomment-930104326
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139886#issuecomment-930107206
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `hip` package is a significant downstream dependent. I don’t think we have an automated test suite for it, but building it is good.
+I planned to PR this too since it's been over a month, but I got distracted and you beat me to it 🙂
+
+Would it be better to link to the patch by commit hash instead of PR number so if I push new commits to the branch, it won't invalidate the hash? Like for example:
+
+```nix
+fetchpatch {
+  url = "https://github.com/dylanaraps/neofetch/commit/413c32e55dc16f0360f8e84af2b59fe45505f81b.patch";
+  sha256 = "sha256-8Eamexxvr7wQkVouQWxehCtSljjxucP3kMCl89NrV7k=";
+  name = "avoid_overwriting_gio_extra_modules_env_var.patch";
+}
+```
