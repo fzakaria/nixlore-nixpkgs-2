@@ -1,19 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mold: 0.9.3 -> 0.9.6
-Date: Wed, 29 Sep 2021 16:09:31 +0000
-Message-ID: <139920.c930321514@nixpkgs.nixlore.dev>
-In-Reply-To: <139920@nixpkgs.nixlore.dev>
-References: <139920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discourse.plugins.discourse-openid-connect: init at unstable
+Date: Wed, 29 Sep 2021 16:11:25 +0000
+Message-ID: <139936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139920#issuecomment-930321514
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139936
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this will need some darwin testing? or would we drop darwin from platforms?
+###### Motivation for this change
 
-> Note that mold 0.9.4 can't be built on Darwin per se, and even if you can, it can't be used to create macOS binaries. It can only create ELF (Linux) binaries. So you can use it for cross compilation but not for macOS native development.
+Add discourse-openid-plugin and plugin update script
 
-https://github.com/NixOS/nixpkgs/pull/131830#issuecomment-913324672
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139936
+base-commit: 5b742d6ea96f082298df4b16d4e4443620d587c0
