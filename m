@@ -1,41 +1,33 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Jens Nolte" <git@queezle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] haskellPackages.candid: 0.2 -> 0.3
-Date: Wed, 29 Sep 2021 21:47:45 +0000
-Message-ID: <139967.patch.35813c6f04d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] haskell.packages.ghc921: use random_1_2_1
+Date: Wed, 29 Sep 2021 21:47:46 +0000
+Message-ID: <139967.patch.3533a38478ed@nixpkgs.nixlore.dev>
 In-Reply-To: <139967@nixpkgs.nixlore.dev>
 References: <139967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139967/commits/35813c6f04d74f6ad3f3cbe64976aa549ab17478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139967/commits/3533a38478ede359cf230b32f3badfb24eaf1e63
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the cabal configure flags don't affect the doctest suite
-necessarily, so upgrading candid manually is much easier.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b2708b495c41..972337f86838 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1992,8 +1992,14 @@ EOT
-   hw-xml = assert pkgs.lib.versionOlder self.generic-lens.version "2.2.0.0";
-     doJailbreak super.hw-xml;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 1e8f3254af75..386238cf39ca 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -97,6 +97,10 @@ self: super: {
+   # The test suite seems pretty broken.
+   base64-bytestring = dontCheck super.base64-bytestring;
  
--  # doctests fail due to deprecation warnings
-+  # doctests fail due to deprecation warnings in 0.2
-   candid = assert pkgs.lib.versionOlder super.candid.version "0.3";
--    appendConfigureFlags super.candid [ "--ghc-option=-Wno-deprecations" ];
-+    overrideCabal super.candid (drv: {
-+      version = "0.3";
-+      sha256 = "0zq29zddkkwvlyz9qmxl942ml53m6jawl4m5rkb2510glbkcvr5x";
-+      libraryHaskellDepends = drv.libraryHaskellDepends ++ [
-+        self.file-embed
-+      ];
-+    });
++  # 1.2.1 introduced support for GHC 9.2.1, stackage has 1.2.0
++  # The test suite indirectly depends on random, which leads to infinite recursion
++  random = dontCheck super.random_1_2_1;
++
+   # 5 introduced support for GHC 9.0.x, but hasn't landed in stackage yet
+   lens = super.lens_5_0_1;
  
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
