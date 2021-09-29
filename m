@@ -1,34 +1,113 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgsync: 0.6.7 -> 0.6.8
-Date: Wed, 29 Sep 2021 15:55:31 +0000
-Message-ID: <139932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgsync: 0.6.7 -> 0.6.8
+Date: Wed, 29 Sep 2021 15:55:32 +0000
+Message-ID: <139932.patch.09784546d628@nixpkgs.nixlore.dev>
+In-Reply-To: <139932@nixpkgs.nixlore.dev>
+References: <139932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139932/commits/09784546d628b8489681fa66a831f7b42e292ce2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139932
-base-commit: b568bfdd8d0a59908a849076bee33a5b00ac3eec
+ pkgs/development/tools/database/pgsync/Gemfile.lock |  8 ++++----
+ pkgs/development/tools/database/pgsync/default.nix  |  5 +++--
+ pkgs/development/tools/database/pgsync/gemset.nix   | 12 ++++++------
+ 3 files changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
+index d147a5a74546..e6cb2fb570ab 100644
+--- a/pkgs/development/tools/database/pgsync/Gemfile.lock
++++ b/pkgs/development/tools/database/pgsync/Gemfile.lock
+@@ -1,14 +1,14 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    parallel (1.20.1)
++    parallel (1.21.0)
+     pg (1.2.3)
+-    pgsync (0.6.7)
++    pgsync (0.6.8)
+       parallel
+       pg (>= 0.18.2)
+       slop (>= 4.8.2)
+       tty-spinner
+-    slop (4.9.0)
++    slop (4.9.1)
+     tty-cursor (0.7.1)
+     tty-spinner (0.9.3)
+       tty-cursor (~> 0.7)
+@@ -20,4 +20,4 @@ DEPENDENCIES
+   pgsync
+ 
+ BUNDLED WITH
+-   2.1.4
++   2.2.24
+diff --git a/pkgs/development/tools/database/pgsync/default.nix b/pkgs/development/tools/database/pgsync/default.nix
+index f89b25bf0a77..7e075784f122 100644
+--- a/pkgs/development/tools/database/pgsync/default.nix
++++ b/pkgs/development/tools/database/pgsync/default.nix
+@@ -1,15 +1,16 @@
+-{ lib, bundlerApp }:
++{ lib, bundlerApp, bundlerUpdateScript }:
+ 
+ bundlerApp rec {
+   gemdir = ./.;
+   pname = "pgsync";
+   exes = [ "pgsync" ];
+ 
++  passthru.updateScript = bundlerUpdateScript "pgsync";
++
+   meta = with lib; {
+     description = "Sync data from one Postgres database to another (like `pg_dump`/`pg_restore`)";
+     homepage    = "https://github.com/ankane/pgsync";
+     license     = with licenses; mit;
+     maintainers = with maintainers; [ fabianhjr ];
+-    platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/development/tools/database/pgsync/gemset.nix b/pkgs/development/tools/database/pgsync/gemset.nix
+index 0240300ff052..cc456be8eb0f 100644
+--- a/pkgs/development/tools/database/pgsync/gemset.nix
++++ b/pkgs/development/tools/database/pgsync/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0055br0mibnqz0j8wvy20zry548dhkakws681bhj3ycb972awkzd";
++      sha256 = "1hkfpm78c2vs1qblnva3k1grijvxh87iixcnyd83s3lxrxsjvag4";
+       type = "gem";
+     };
+-    version = "1.20.1";
++    version = "1.21.0";
+   };
+   pg = {
+     groups = ["default"];
+@@ -25,20 +25,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0kn7cf048zwbap0mifdpzz8if1ah803vgzbx09dfgjwgvfx5w5w6";
++      sha256 = "1rsm1irmz97v1kxhnq4lbwwiapqa2zkx0n0xlcf68ca8sfcfql1z";
+       type = "gem";
+     };
+-    version = "0.6.7";
++    version = "0.6.8";
+   };
+   slop = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "09n6sj4p3b43qq6jmghr9zhgny6719bpca8j6rxnlbq9bsnrd8rj";
++      sha256 = "067bvjmjdjs19bvy138hkqqvw8li3732radcd4x5f5dbf30yk3a9";
+       type = "gem";
+     };
+-    version = "4.9.0";
++    version = "4.9.1";
+   };
+   tty-cursor = {
+     groups = ["default"];
