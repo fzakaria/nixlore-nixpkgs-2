@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Submit/fix vega lite
-Date: Wed, 29 Sep 2021 14:32:28 +0000
-Message-ID: <139876.rc718581970@nixpkgs.nixlore.dev>
-In-Reply-To: <139876.patch.7ce83b83ed82@nixpkgs.nixlore.dev>
-References: <139876@nixpkgs.nixlore.dev> <139876.patch.7ce83b83ed82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.youtube-search-python: 1.4.8 -> 1.4.9
+Date: Wed, 29 Sep 2021 14:32:35 +0000
+Message-ID: <139637.merged.1632925955@nixpkgs.nixlore.dev>
+In-Reply-To: <139637@nixpkgs.nixlore.dev>
+References: <139637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139876#discussion_r718581970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139637
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -387,18 +387,21 @@ let
-> [...]
-> -            --replace "npx -p vega vg2svg"  "${self.vega-cli}/bin/vg2svg"
-> -          substituteInPlace $out/lib/node_modules/vega-lite/bin/vl2png \
-> -            --replace "npx -p vega vg2png"  "${self.vega-cli}/bin/vg2png"
-> +          cd node_modules
-> +          vega_dependencies=`ls ${self.vega-cli}/lib/node_modules/vega-cli/node_modules`
-> +          for dep in $vega_dependencies
-> +          do
-> +            if [ ! -d "$dep" ]; then
-
-```suggestion
-          for dep in $vega_dependencies; do
-            if [[ ! -d $dep ]]; then
-```
+Merged into master as b3e9258ca7d60159339b43a960c0df9b8f449dab.
