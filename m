@@ -1,86 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.vt-py: init at 0.7.4
-Date: Wed, 29 Sep 2021 13:15:40 +0000
-Message-ID: <139897.patch.e0ad11f61b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ioccheck: init at unstable-2021-09-29
+Date: Wed, 29 Sep 2021 13:15:41 +0000
+Message-ID: <139897.patch.95140031d45c@nixpkgs.nixlore.dev>
 In-Reply-To: <139897@nixpkgs.nixlore.dev>
 References: <139897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139897/commits/e0ad11f61b428bb81a33749183c752a96dfa8e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139897/commits/95140031d45cd0ae33ca5249710d741e7978a582
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vt-py/default.nix          | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/vt-py/default.nix
+ pkgs/tools/security/ioccheck/default.nix | 57 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/tools/security/ioccheck/default.nix
 
-diff --git a/pkgs/development/python-modules/vt-py/default.nix b/pkgs/development/python-modules/vt-py/default.nix
+diff --git a/pkgs/tools/security/ioccheck/default.nix b/pkgs/tools/security/ioccheck/default.nix
 new file mode 100644
-index 000000000000..e208e3a76822
+index 000000000000..1ad7bfd85fe2
 --- /dev/null
-+++ b/pkgs/development/python-modules/vt-py/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/tools/security/ioccheck/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
-+, aiohttp
-+, buildPythonPackage
 +, fetchFromGitHub
-+, pytest-asyncio
-+, pytest-httpserver
-+, pytestCheckHook
-+, pythonOlder
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "vt-py";
-+  version = "0.7.4";
++python3.pkgs.buildPythonApplication rec {
++  pname = "ioccheck";
++  version = "unstable-2021-09-29";
++  format = "pyproject";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = python3.pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "VirusTotal";
++    owner = "ranguli";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "149fgrqnwf8nyv3msj6p614zbdi7m7s785y3fvh8fm8k7lmgqk8w";
++    rev = "db02d921e2519b77523a200ca2d78417802463db";
++    sha256 = "0lgqypcd5lzb2yqd5lr02pba24m26ghly4immxgz13svi8f6vzm9";
 +  };
 +
-+  propagatedBuildInputs = [
-+    aiohttp
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
 +  ];
 +
-+  checkInputs = [
-+    pytest-asyncio
-+    pytest-httpserver
++  propagatedBuildInputs = with python3.pkgs; [
++    backoff
++    click
++    emoji
++    jinja2
++    pyfiglet
++    ratelimit
++    requests
++    shodan
++    tabulate
++    termcolor
++    tweepy
++    vt-py
++  ];
++
++  checkInputs = with python3.pkgs; [
 +    pytestCheckHook
 +  ];
 +
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
++    # Can be removed with the next release
++    substituteInPlace pyproject.toml \
++      --replace '"hurry.filesize" = "^0.9"' ""
 +  '';
 +
-+  pythonImportsCheck = [ "vt" ];
++  pythonImportsCheck = [ "ioccheck" ];
 +
 +  meta = with lib; {
-+    description = "Python client library for VirusTotal";
-+    homepage = "https://virustotal.github.io/vt-py/";
-+    license = with licenses; [ asl20 ];
++    description = "Tool for researching IOCs";
++    homepage = "https://github.com/ranguli/ioccheck";
++    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 686dd8c0f363..d2fe49e54a8a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9477,6 +9477,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index add6df83af21..79677fa2a91c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6234,6 +6234,8 @@ with pkgs;
  
-   vsure = callPackage ../development/python-modules/vsure { };
+   iodine = callPackage ../tools/networking/iodine { };
  
-+  vt-py = callPackage ../development/python-modules/vt-py { };
++  ioccheck = callPackage ../tools/security/ioccheck { };
 +
-   vtk = toPythonModule (pkgs.vtk.override {
-     pythonInterpreter = python;
-     enablePython = true;
+   ioping = callPackage ../tools/system/ioping { };
+ 
+   iops = callPackage ../tools/system/iops { };
