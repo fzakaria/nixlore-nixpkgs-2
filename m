@@ -1,35 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] mandoc: set MANPATH_BASE additionally to MANPATH_DEFAULT
-Date: Wed, 29 Sep 2021 08:29:04 +0000
-Message-ID: <139856.patch.ad02b5c89e88@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] mandoc: use symlinks for executables and man pages
+Date: Wed, 29 Sep 2021 08:29:05 +0000
+Message-ID: <139856.patch.c13868375720@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/ad02b5c89e88a96bdd23d36d2290c2269732fba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/c138683757201c58a2de1106af7392cc09402493
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MANPATH_BASE is used by mandoc -T lint to check if man pages that are
-referenced exist on the system. While this feature is a bit problematic
-for us (e. g. it will never work correctly in the nix sandbox), it
-hasn't even worked in an impure context before since MANPATH_BASE
-defaults to /usr/share/man:/usr/X11R6/man.
+Symlinks are quite heavily used in nixpkgs and easier to reason about
+than hardlinks, so using them seems good for consistency.
 ---
- pkgs/tools/misc/mandoc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/mandoc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
-index 75c6ac8b41bc..59e008c78faf 100644
+index 59e008c78faf..8e8d1dd334d6 100644
 --- a/pkgs/tools/misc/mandoc/default.nix
 +++ b/pkgs/tools/misc/mandoc/default.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
- 
-   configureLocal = ''
-     MANPATH_DEFAULT="/run/current-system/sw/share/man"
-+    MANPATH_BASE="$MANPATH_DEFAULT"
+@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
      OSNAME="NixOS"
      PREFIX="$out"
      LD_OHASH="-lutil"
++    # Use symlinks instead of hardlinks (more commonly used in nixpkgs)
++    LN="ln -sf"
+     CC=${stdenv.cc.targetPrefix}cc
+     AR=${stdenv.cc.bintools.targetPrefix}ar
+     # Bypass the locale(1)-based check for UTF-8 support since it causes trouble:
