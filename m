@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
-Date: Wed, 29 Sep 2021 13:53:28 +0000
-Message-ID: <139887.rc718538811@nixpkgs.nixlore.dev>
-In-Reply-To: <139887.patch.a2fa0691038f@nixpkgs.nixlore.dev>
-References: <139887@nixpkgs.nixlore.dev> <139887.patch.a2fa0691038f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests: fix for memorySize being an integer
+Date: Wed, 29 Sep 2021 13:53:30 +0000
+Message-ID: <139907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#discussion_r718538811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139907
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27172,9 +27172,9 @@ with pkgs;
->    rsclock = callPackage ../applications/misc/rsclock { };
->  
->    rstudio = libsForQt5.callPackage ../applications/editors/rstudio {
-> -    boost = boost166;
-> -    llvmPackages = llvmPackages_7;
-> -    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
-> +    boost = boost169;
-> +    #llvmPackages = llvmPackages_7;
+###### Motivation for this change
 
-```suggestion
-```
+Fix the tests after https://github.com/NixOS/nixpkgs/pull/127933
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via `nixosTests.firefox` `nixosTests.custom-ca`
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139907
+base-commit: e6f186cd95e0f1d57a8de2f0afc15431dfb4db99
