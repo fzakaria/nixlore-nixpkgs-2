@@ -1,17 +1,19 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: 0.11.3 -> 0.11.4
-Date: Wed, 29 Sep 2021 00:08:45 +0000
-Message-ID: <139792.r766074530@nixpkgs.nixlore.dev>
-In-Reply-To: <139792@nixpkgs.nixlore.dev>
-References: <139792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: fixes to make one test work again
+Date: Wed, 29 Sep 2021 00:09:14 +0000
+Message-ID: <139638.r766074729@nixpkgs.nixlore.dev>
+In-Reply-To: <139638@nixpkgs.nixlore.dev>
+References: <139638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139792#pullrequestreview-766074530
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139638#pullrequestreview-766074729
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: PanAeon <PanAeon@users.noreply.github.com>
+`nixpkgs-review` happy, nixos x86_64, all nixos tests pass
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
