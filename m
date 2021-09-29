@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zola doesn't build on my M1 Darwin
-Date: Wed, 29 Sep 2021 18:11:33 +0000
-Message-ID: <139208.closed.1632939093@nixpkgs.nixlore.dev>
-In-Reply-To: <139208@nixpkgs.nixlore.dev>
-References: <139208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
+Date: Wed, 29 Sep 2021 18:35:37 +0000
+Message-ID: <139354.rc718785406@nixpkgs.nixlore.dev>
+In-Reply-To: <139354.rc718305450@nixpkgs.nixlore.dev>
+References: <139354@nixpkgs.nixlore.dev> <139354.rc718305450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139208
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#discussion_r718785406
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -284,6 +284,10 @@ in
+>        source = "${nvidia_x11.bin}/share/nvidia/nvidia-application-profiles-rc";
+>      };
+>  
+> +    # 'nvidia_x11' installs it's files to /run/opengl-driver/...
+> +    environment.etc."egl/egl_external_platform.d".source =
+> +      "/run/opengl-driver/share/egl/egl_external_platform.d/";
+
+Given this is a proprietary binary component, we have to play with the hand we've been dealt.
