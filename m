@@ -1,26 +1,39 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threejs-sage: install in expected location
-Date: Wed, 29 Sep 2021 13:15:22 +0000
-Message-ID: <139758.rc718500330@nixpkgs.nixlore.dev>
-In-Reply-To: <139758.rc717863618@nixpkgs.nixlore.dev>
-References: <139758@nixpkgs.nixlore.dev> <139758.rc717863618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ioccheck: init at unstable-2021-09-29
+Date: Wed, 29 Sep 2021 13:15:39 +0000
+Message-ID: <139897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139758#discussion_r718500330
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139897
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/sage/threejs-sage.nix b/pkgs/applications/science/math/sage/threejs-sage.nix
-> @@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
->    };
->  
->    installPhase = ''
-> -    mkdir -p $out/lib/node_modules/three
-> -    cp -r build version $out/lib/node_modules/three
-> +    mkdir -p "$out/lib/node_modules/three/"
-> +    cp version "$out/lib/node_modules/three"
-> +    cp -r build "$out/lib/node_modules/three/$(cat version)"
+###### Motivation for this change
+Tool for researching IOCs
 
-That's a good suggestion. Since this is already merged, I will do this change in the forthcoming Sage 9.5 PR.
+https://github.com/ranguli/ioccheck
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139897
+base-commit: 937e93648410d0d8212ce2f08a3689351cdbe165
