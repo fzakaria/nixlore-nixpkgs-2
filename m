@@ -1,38 +1,39 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.unite: 55 -> 56
-Date: Wed, 29 Sep 2021 11:17:34 +0000
-Message-ID: <139881.patch.b5e1daacc486@nixpkgs.nixlore.dev>
-In-Reply-To: <139881@nixpkgs.nixlore.dev>
-References: <139881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustcat: init at 1.3.0
+Date: Wed, 29 Sep 2021 11:19:32 +0000
+Message-ID: <139882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139881/commits/b5e1daacc4863cf3137e1a654c6d2c41161098af
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139882
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/unite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Rustcat is a modern port listener & Reverse Shell that is very easy to use.
 
-diff --git a/pkgs/desktops/gnome/extensions/unite/default.nix b/pkgs/desktops/gnome/extensions/unite/default.nix
-index e73e43dd392e..2c212d605f76 100644
---- a/pkgs/desktops/gnome/extensions/unite/default.nix
-+++ b/pkgs/desktops/gnome/extensions/unite/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-unite";
--  version = "55";
-+  version = "56";
- 
-   src = fetchFromGitHub {
-     owner = "hardpixel";
-     repo = "unite-shell";
-     rev = "v${version}";
--    sha256 = "0bav4vzky3p7np2gphxc6bw38c697kalmaibaar9vi0ip3xkkavk";
-+    sha256 = "1kmrlhkb721701s9z9fk5b38xcv471as7x927fc6f6njk5iah879";
-   };
- 
-   passthru = {
+https://github.com/robiot/rustcat
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139882
+base-commit: 7d890267d1ec0b039c431287897d0b616f86ec45
