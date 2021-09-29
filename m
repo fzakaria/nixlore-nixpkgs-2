@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
-Date: Wed, 29 Sep 2021 21:31:08 +0000
-Message-ID: <139144.rc718900013@nixpkgs.nixlore.dev>
-In-Reply-To: <139144.patch.2c34edbcd84d@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev> <139144.patch.2c34edbcd84d@nixpkgs.nixlore.dev>
+Date: Wed, 29 Sep 2021 21:33:25 +0000
+Message-ID: <139144.rc718901297@nixpkgs.nixlore.dev>
+In-Reply-To: <139144.patch.8d4272fdf156@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev> <139144.patch.8d4272fdf156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#discussion_r718900013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#discussion_r718901297
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -17541,6 +17541,8 @@ with pkgs;
->  
->    libsoup = callPackage ../development/libraries/libsoup { };
->  
-> +  libsoup3 = callPackage ../development/libraries/libsoup/3.x.nix { };
+> diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    "-Dsysprof=disabled"
+> +  ];
+> +
+> +  # TODO: For some reason the pkg-config setup hook does not pick this up.
+> +  PKG_CONFIG_PATH = "${libnghttp2.dev}/lib/pkgconfig";
+> +
+> +  # HSTS tests fail.
+> +  doCheck = false;
 
-```suggestion
-  libsoup_3 = callPackage ../development/libraries/libsoup/3.nix { };
-```
+Can we disable only this test?
