@@ -1,82 +1,39 @@
 From: "Cleeyv" <cleeyv@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/jibri: add finalize script option
-Date: Wed, 29 Sep 2021 18:06:14 +0000
-Message-ID: <139948.patch.3e63b8d65f0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] jibri: downgrade to jre8_headless from default v16
+Date: Wed, 29 Sep 2021 18:06:15 +0000
+Message-ID: <139948.patch.04d1298d8371@nixpkgs.nixlore.dev>
 In-Reply-To: <139948@nixpkgs.nixlore.dev>
 References: <139948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948/commits/3e63b8d65f0cc8cfd5b138a23e8e61173079a45a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948/commits/04d1298d8371f202b95dd6a858b030c10ee45d2b
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix for bug with jibri closing prematurely when recording is stopped:
+https://github.com/jitsi/jibri/issues/441
 ---
- .../services/networking/jibri/default.nix     | 32 +++++++++++++------
- 1 file changed, 22 insertions(+), 10 deletions(-)
+ pkgs/servers/jibri/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
-index cae5ee9931e1..b4e41a292826 100644
---- a/nixos/modules/services/networking/jibri/default.nix
-+++ b/nixos/modules/services/networking/jibri/default.nix
-@@ -55,11 +55,7 @@ let
+diff --git a/pkgs/servers/jibri/default.nix b/pkgs/servers/jibri/default.nix
+index d7eb30662b54..6a77a448bf7f 100644
+--- a/pkgs/servers/jibri/default.nix
++++ b/pkgs/servers/jibri/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, dpkg, jre_headless, makeWrapper, writeText, xorg }:
++{ lib, stdenv, fetchurl, dpkg, jre8_headless, makeWrapper, writeText, xorg }:
  
-     recording = {
-       recordings-directory = "/tmp/recordings";
--<<<<<<< HEAD
-       finalize-script = "${cfg.finalizeScript}";
--=======
--      finalize-script = "/path/to/finalize"; # TODO(puck): replace with actual noop default
-->>>>>>> a1dc2ddd630 (nixos/jibri: init at 8.0-93-g51fe7a2)
-     };
+ let
+   xorgModulePaths = writeText "module-paths" ''
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
  
-     streaming.rtmp-allow-list = [ ".*" ];
-@@ -115,13 +111,33 @@ in
+     cat '${xorgModulePaths}' >> $out/etc/jitsi/jibri/xorg-video-dummy.conf
  
-         exit 0
-       '';
-+      defaultText = literalExpression ''
-+        pkgs.writeScript "finalize_recording.sh" ''''''
-+        #!/bin/sh
-+
-+        RECORDINGS_DIR=$1
-+
-+        echo "This is a dummy finalize script" > /tmp/finalize.out
-+        echo "The script was invoked with recordings directory $RECORDINGS_DIR." >> /tmp/finalize.out
-+        echo "You should put any finalize logic (renaming, uploading to a service" >> /tmp/finalize.out
-+        echo "or storage provider, etc.) in this script" >> /tmp/finalize.out
-+
-+        exit 0
-+        '''''';
-+      '';
-+      example = literalExpression ''
-+        pkgs.writeScript "finalize_recording.sh" ''''''
-+        #!/bin/sh
-+        RECORDINGS_DIR=$1
-+        ${pkgs.rclone}/bin/rclone copy $RECORDINGS_DIR RCLONE_REMOTE:jibri-recordings/ -v --log-file=/var/log/jitsi/jibri/recording-upload.txt
-+        exit 0
-+        '''''';
-+      '';
-       description = ''
-         This script runs when jibri finishes recording a video of a conference.
-       '';
-     };
+-    makeWrapper ${jre_headless}/bin/java $out/bin/jibri --add-flags "-jar $out/opt/jitsi/jibri/jibri.jar"
++    makeWrapper ${jre8_headless}/bin/java $out/bin/jibri --add-flags "-jar $out/opt/jitsi/jibri/jibri.jar"
  
--=======
-->>>>>>> a1dc2ddd630 (nixos/jibri: init at 8.0-93-g51fe7a2)
-     xmppEnvironments = mkOption {
-       description = ''
-         XMPP servers to connect to.
-@@ -321,11 +337,7 @@ in
-         '')
-         cfg.xmppEnvironments))
-       + ''
--<<<<<<< HEAD
-         ${pkgs.jre8_headless}/bin/java -Djava.util.logging.config.file=${./logging.properties-journal} -Dconfig.file=${configFile} -jar ${pkgs.jibri}/opt/jitsi/jibri/jibri.jar --config /var/lib/jibri/jibri.json
--=======
--        ${pkgs.jre_headless}/bin/java -Djava.util.logging.config.file=${./logging.properties-journal} -Dconfig.file=${configFile} -jar ${pkgs.jibri}/opt/jitsi/jibri/jibri.jar --config /var/lib/jibri/jibri.json
-->>>>>>> a1dc2ddd630 (nixos/jibri: init at 8.0-93-g51fe7a2)
-       '';
- 
-       environment.HOME = "/var/lib/jibri";
+     runHook postInstall
+   '';
