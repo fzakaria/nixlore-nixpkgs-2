@@ -1,37 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] linuxHeaders: 5.12 -> 5.14
-Date: Wed, 29 Sep 2021 08:28:24 +0000
-Message-ID: <139856.patch.f75b03979cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] Revert "linuxPackages.bcc: fix build"
+Date: Wed, 29 Sep 2021 08:28:25 +0000
+Message-ID: <139856.patch.34492644369f@nixpkgs.nixlore.dev>
 In-Reply-To: <139856@nixpkgs.nixlore.dev>
 References: <139856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/f75b03979cf7fc140c06682f3de9dda72fd459b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139856/commits/34492644369f896a5b363e4085a174fc4ac0ce23
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 38e5d82d59529e96b55f8a33a954d481d77287a1.
 ---
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/bcc/default.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 9d727838b3fb..27428b37284d 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -81,12 +81,12 @@ let
- in {
-   inherit makeLinuxHeaders;
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index 929981df4706..221f38faa879 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch
++{ lib, stdenv, fetchFromGitHub
+ , makeWrapper, cmake, llvmPackages, kernel
+ , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
+ , systemtap, bash, libbpf
+@@ -29,12 +29,6 @@ python.pkgs.buildPythonApplication rec {
+     # This is needed until we fix
+     # https://github.com/NixOS/nixpkgs/issues/40427
+     ./fix-deadlock-detector-import.patch
+-    # Add definition for BTF_KIND_FLOAT, added in Linux 5.14
+-    # Can be removed once linuxHeaders (used here via glibc) are bumped to 5.14+.
+-    (fetchpatch {
+-      url = "https://salsa.debian.org/debian/bpfcc/-/raw/71136ef5b66a2ecefd635a7aca2e0e835ff09095/debian/patches/0004-compat-defs.patch";
+-      sha256 = "05s1zxihwkvbl2r2mqc5dj7fpcipqyvwr11v8b9hqbwjkm3qpz40";
+-    })
+   ];
  
--  linuxHeaders = let version = "5.12"; in
-+  linuxHeaders = let version = "5.14"; in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--        sha256 = "sha256-fQ328r8jhNaNC9jh/j4HHWQ2Tc3GAC57XIfJLUj6w2Y=";
-+        sha256 = "sha256-fgaLXg0mpisQ5TILJdzldYjLvG94HAkEQhOMnJwycbI=";
-       };
-       patches = [
-          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+   propagatedBuildInputs = [ python.pkgs.netaddr ];
