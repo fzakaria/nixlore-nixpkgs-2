@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgsync: 0.6.7 -> 0.6.8
-Date: Wed, 29 Sep 2021 17:34:03 +0000
-Message-ID: <139932.r766998250@nixpkgs.nixlore.dev>
-In-Reply-To: <139932@nixpkgs.nixlore.dev>
-References: <139932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRaspberryPi4: backport fix for C0 revisions
+Date: Wed, 29 Sep 2021 17:41:25 +0000
+Message-ID: <139865.c930398271@nixpkgs.nixlore.dev>
+In-Reply-To: <139865@nixpkgs.nixlore.dev>
+References: <139865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139932#pullrequestreview-766998250
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139865#issuecomment-930398271
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+cc @alyssais who reported facing the same issue.
