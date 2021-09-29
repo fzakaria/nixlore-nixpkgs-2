@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desmume: 0.9.11 -> 0.9.11+unstable=2021-09-22
-Date: Wed, 29 Sep 2021 08:15:30 +0000
-Message-ID: <139835.rc718264759@nixpkgs.nixlore.dev>
-In-Reply-To: <139835.patch.0ebf93326430@nixpkgs.nixlore.dev>
-References: <139835@nixpkgs.nixlore.dev> <139835.patch.0ebf93326430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pict-rs: init at 0.3.0-alpha.37
+Date: Wed, 29 Sep 2021 08:16:09 +0000
+Message-ID: <139681.rc718265256@nixpkgs.nixlore.dev>
+In-Reply-To: <139681.patch.c0bbde2df9ff@nixpkgs.nixlore.dev>
+References: <139681@nixpkgs.nixlore.dev> <139681.patch.c0bbde2df9ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139835#discussion_r718264759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139681#discussion_r718265256
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/desmume/default.nix b/pkgs/misc/emulators/desmume/default.nix
-> @@ -1,45 +1,75 @@
+> diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    "-Db_pie=true"
-> +    "-Dopenal=true"
-> +    "-Dwifi=true"
-> +  ];
->  
-> -  meta = {
-> +  meta = with lib; {
-> +    homepage = "http://www.desmume.com";
+> +
+> +  cargoSha256 = "sha256-F/mqdIjF5QOq5Plnq0DyeFP1+b7dCBcoU9iFxzcaZws=";
+> +
+> +  # needed for internal protobuf c wrapper library
+> +  PROTOC = "${protobuf}/bin/protoc";
+> +  PROTOC_INCLUDE = "${protobuf}/include";
+> +
+> +  buildInputs = [ makeWrapper ] ++ lib.optionals stdenv.isDarwin [ Security ];
 
-``https://www.desmume.com/``
+makeWrapper belongs into nativeBuildInputs.
