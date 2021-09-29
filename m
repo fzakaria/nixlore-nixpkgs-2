@@ -1,29 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: aarch64-darwin support
-Date: Wed, 29 Sep 2021 19:55:26 +0000
-Message-ID: <139769.rc718838431@nixpkgs.nixlore.dev>
-In-Reply-To: <139769.rc718823467@nixpkgs.nixlore.dev>
-References: <139769@nixpkgs.nixlore.dev> <139769.rc718823467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-containerregistry: 0.4.1 -> 0.6.0
+Date: Wed, 29 Sep 2021 20:01:01 +0000
+Message-ID: <139947.rc718842254@nixpkgs.nixlore.dev>
+In-Reply-To: <139947.patch.31f0e8fb2eed@nixpkgs.nixlore.dev>
+References: <139947@nixpkgs.nixlore.dev> <139947.patch.31f0e8fb2eed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139769#discussion_r718838431
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139947#discussion_r718842254
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zola/default.nix b/pkgs/applications/misc/zola/default.nix
-> @@ -13,9 +24,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +    cmake
-> +    pkg-config
-> +    installShellFiles
-> +  ];
-> +  buildInputs = [
-> +    openssl
-> +    oniguruma
-> +  ] ++ lib.optional stdenv.isDarwin [
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13873,6 +13873,10 @@ with pkgs;
+>      llvmPackages = llvmPackages_latest;
+>    };
+>  
+> +  crane = go-containerregistry.overrideAttrs (oldAttrs: rec {
+> +    subPackages = [ "cmd/crane" ];
+> +  });
 
-Since `optional` acts on a single item as opposed to a list, it would produce a `buildInputs` of `[ [ ... ] ]`. Isn't this invalid?
-
-How does this even build in the first place, if so?
+Why not copy the binaries to different outputs? That is friendlier for nix garbage collection and we only build once.
