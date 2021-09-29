@@ -1,26 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/boot: qemu-flags -> qemu-common
-Date: Wed, 29 Sep 2021 13:28:50 +0000
-Message-ID: <139890.rc718513737@nixpkgs.nixlore.dev>
-In-Reply-To: <139890.rc718512135@nixpkgs.nixlore.dev>
-References: <139890@nixpkgs.nixlore.dev> <139890.rc718512135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roogle: init at 0.1.4
+Date: Wed, 29 Sep 2021 13:29:42 +0000
+Message-ID: <139893.rc718514610@nixpkgs.nixlore.dev>
+In-Reply-To: <139893.patch.d243845a84ea@nixpkgs.nixlore.dev>
+References: <139893@nixpkgs.nixlore.dev> <139893.patch.d243845a84ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139890#discussion_r718513737
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139893#discussion_r718514610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-> @@ -4,10 +4,10 @@
->  }:
->  
->  with import ../lib/testing-python.nix { inherit system pkgs; };
-> -with import ../lib/qemu-flags.nix { inherit pkgs; };
->  with pkgs.lib;
->  
->  let
-> +  qemu-common = import ../lib/qemu-common.nix { inherit (pkgs) lib pkgs; };
+> diff --git a/pkgs/development/tools/rust/roogle/default.nix b/pkgs/development/tools/rust/roogle/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    sha256 = "1h0agialbvhhiijkdnr47y7babq432limdl6ag2rmjfs7yishn4r";
+> +  };
+> +
+> +  cargoSha256 = "sha256-CzFfFKTmBUAafk8PkkWmUkRIyO+yEhmCfN1zsLRq4Iw=";
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/roogle
+> +    cp -r assets $out/share/roogle
 
-i did what was done in this commit [`b29c2f9` (#127933)](https://github.com/NixOS/nixpkgs/pull/127933/commits/b29c2f97c37f7cb4a1b3411ff9888a49873597d2)
+or install could be used to do this in one go.
