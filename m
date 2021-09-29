@@ -1,70 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustcat: init at 1.3.0
-Date: Wed, 29 Sep 2021 11:19:33 +0000
-Message-ID: <139882.patch.07ebe7baabc6@nixpkgs.nixlore.dev>
-In-Reply-To: <139882@nixpkgs.nixlore.dev>
-References: <139882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Guile: init at 3.0
+Date: Wed, 29 Sep 2021 11:24:16 +0000
+Message-ID: <139858.rc718411396@nixpkgs.nixlore.dev>
+In-Reply-To: <139858.patch.4e7399a3e529@nixpkgs.nixlore.dev>
+References: <139858@nixpkgs.nixlore.dev> <139858.patch.4e7399a3e529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139882/commits/07ebe7baabc66db71f7b1f9e337e561116c1b00b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139858#discussion_r718411396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/rustcat/default.nix | 29 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 ++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/networking/rustcat/default.nix
+> diff --git a/pkgs/development/interpreters/guile/setup-hook-3.0.sh b/pkgs/development/interpreters/guile/setup-hook-3.0.sh
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +    if test -d "$1/lib/guile/3.0/ccache"
+> +    then
+> +        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/3.0/ccache"
+> +    fi
+> +
+> +    if test -d "$1/lib/guile/3.0/site-ccache"
+> +    then
 
-diff --git a/pkgs/tools/networking/rustcat/default.nix b/pkgs/tools/networking/rustcat/default.nix
-new file mode 100644
-index 000000000000..f35a91722f03
---- /dev/null
-+++ b/pkgs/tools/networking/rustcat/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rustcat";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "robiot";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0f4g0fk3i9p403r21w1cdz4r9778pkz58y8h7w2fmj27bamsyfhb";
-+  };
-+
-+  cargoSha256 = "0zlgnnlnglix0qrjc5v0g91v083lm20iw1fhvjpvjlfq7shdkhyd";
-+
-+  buildInputs = lib.optional stdenv.isDarwin Security;
-+
-+  meta = with lib; {
-+    description = "Port listener and reverse shell";
-+    homepage = "https://github.com/robiot/rustcat";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index add6df83af21..e1f8d53fb775 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8869,6 +8869,10 @@ with pkgs;
- 
-   rust-petname = callPackage ../tools/text/rust-petname { };
- 
-+  rustcat = callPackage ../tools/networking/rustcat {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   rustscan = callPackage ../tools/security/rustscan {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+```suggestion
+    if [[ -d $1/share/guile/site/3.0 ]]; then
+        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site/3.0"
+        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site/3.0"
+    elif [[ -d$1/share/guile/site ]]; then
+        export GUILE_LOAD_PATH="${GUILE_LOAD_PATH-}${GUILE_LOAD_PATH:+:}$1/share/guile/site"
+        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/share/guile/site"
+    fi
+
+    if [[ -d $1/lib/guile/3.0/ccache ]]; then
+        export GUILE_LOAD_COMPILED_PATH="${GUILE_LOAD_COMPILED_PATH-}${GUILE_LOAD_COMPILED_PATH:+:}$1/lib/guile/3.0/ccache"
+    fi
+
+    if [[ -d $1/lib/guile/3.0/site-ccache ]]; then
+```
