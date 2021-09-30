@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.restfly: 1.4.1 -> 1.4.2
-Date: Thu, 30 Sep 2021 21:18:54 +0000
-Message-ID: <140079.c931712472@nixpkgs.nixlore.dev>
-In-Reply-To: <140079@nixpkgs.nixlore.dev>
-References: <140079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] exim: 4.94.2 -> 4.95
+Date: Thu, 30 Sep 2021 21:24:54 +0000
+Message-ID: <140084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140079#issuecomment-931712472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140084
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #139931.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.pytenable
-- python38Packages.restfly
-- python39Packages.pytenable
-- python39Packages.restfly
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140084
+base-commit: f46082db32388bd56b77da6219f7d614a871c6ad
