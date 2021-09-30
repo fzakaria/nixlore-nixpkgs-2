@@ -1,25 +1,20 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 1.1 -> 1.3
-Date: Thu, 30 Sep 2021 11:57:56 +0000
-Message-ID: <139688.r767759694@nixpkgs.nixlore.dev>
-In-Reply-To: <139688@nixpkgs.nixlore.dev>
-References: <139688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] jetbrains: 2021.2 -> 2021.2.1
+Date: Thu, 30 Sep 2021 11:59:39 +0000
+Message-ID: <140027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139688#pullrequestreview-767759694
-X-GitHub-Login: jshholland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-21.05`, triggered by a label in #137205.
 
-All LGTM.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Result of `nixpkgs-review pr 139688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- stgit
-
-Reviewed-by: jshholland <jshholland@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140027
+base-commit: 22dcaf9a5313b517f40a06b94800f0cbec0b3cb1
