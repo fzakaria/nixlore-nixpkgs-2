@@ -1,39 +1,44 @@
-From: "239" <239@pm.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcloud: 1.9.5 -> 1.9.7
-Date: Thu, 30 Sep 2021 08:50:39 +0000
-Message-ID: <140014.patch.1e97c325b3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <140014@nixpkgs.nixlore.dev>
-References: <140014@nixpkgs.nixlore.dev>
+Subject: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
+Date: Thu, 30 Sep 2021 08:54:41 +0000
+Message-ID: <140015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140014/commits/1e97c325b3f3a28cb6e156941f4876385f6fd19e
-X-GitHub-Login: 239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pcloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I explored a few days ago projects developed by https://m-labs.hk and I noticed Nixpkgs' has a few package named with `nmigen` all sourced from [nmigen](https://github.com/nmigen/), while there's a project by m-labs under the domain [m-labs](https://github.com/m-labs). I asked a [question in their forums](https://forum.m-labs.hk/d/295-who-is-developing-nmigen) and I got a private reply from an m-labs employee. Part of this chat is quoted here:
 
-diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
-index b2eb18bd7b1a..50a26ef50f6a 100644
---- a/pkgs/applications/networking/pcloud/default.nix
-+++ b/pkgs/applications/networking/pcloud/default.nix
-@@ -26,13 +26,13 @@
- 
- let
-   pname = "pcloud";
--  version = "1.9.5";
--  code = "XZy4VwXZjkvoMGM3x6kCTkIGLFYVKjqKbefX";
-+  version = "1.9.7";
-+  code = "XZ0FAtXZNxFJbda6KhLejU9tKAg4N0TEqx3V";
- 
-   # Archive link's code thanks to: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pcloud-drive
-   src = fetchzip {
-     url = "https://api.pcloud.com/getpubzip?code=${code}&filename=${pname}-${version}.zip";
--    hash = "sha256-GuO4wsSRT6WMlqYs2X+5oA7CykHb/NmhZ7UGA1FA6y4=";
-+    hash = "sha256-6eMRFuZOLcoZd2hGw7QV+kAmzE5lK8uK6ZpGs4n7/zw=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+```
+the nmigen/nmigen fork was started by a former M-Labs employee, in
+violation of trademark law and just basic respect. It ought to be renamed.
+
+There are a number of technical and community issues with the fork and
+we (M-Labs) are developing a private version of nmigen (nmigen2) to
+address those problems and actually have a good Python HDL for our
+projects such as ARTIQ. (Currently they are using the ancestor Migen)
+```
+
+And later he wrote:
+
+```
+> Do you think NixOS should mention in some way inside that expression
+> that this is an unauthorized fork?
+
+NixOS should remove that package.
+
+> I noticed you responded to my
+> question online privately, is this a sensitive issue?
+
+The nmigen fork community likes to engage in mobbing, bullying and
+slander, and while I can easily ban them from the M-Labs forum I'd
+rather simply avoid the hassle.
+```
+
+I don't know if we should remove the package, but it'd be nice if it was a bit more clear when one does a `nix search` that the `nmigen` package is a fork. What do you think @emilazy ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140015
