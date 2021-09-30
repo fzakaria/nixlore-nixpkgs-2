@@ -1,77 +1,114 @@
-From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.collections-extended: init at 2.0.0
-Date: Thu, 30 Sep 2021 22:39:10 +0000
-Message-ID: <140094.patch.a30041c1a4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <140094@nixpkgs.nixlore.dev>
-References: <140094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.8 -> 5.14.9
+Date: Thu, 30 Sep 2021 22:54:16 +0000
+Message-ID: <140092.c931757854@nixpkgs.nixlore.dev>
+In-Reply-To: <140092@nixpkgs.nixlore.dev>
+References: <140092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140094/commits/a30041c1a4a6299148614ad73e601b147a32b4d2
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140092#issuecomment-931757854
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../collections-extended/default.nix          | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/collections-extended/default.nix
+Result of `nixpkgs-review pr 140092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/collections-extended/default.nix b/pkgs/development/python-modules/collections-extended/default.nix
-new file mode 100644
-index 000000000000..52f73a5554a5
---- /dev/null
-+++ b/pkgs/development/python-modules/collections-extended/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, poetry-core
-+, pytestCheckHook
-+}:
-+buildPythonPackage rec {
-+  pname = "collections-extended";
-+  version = "2.0.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "mlenzen";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256:1qcr1q49a134b122rpldjiim1fsl32gxs5fpj3232nyb05r68haz";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "collections_extended" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/mlenzen/collections-extended";
-+    description = "Extra Python Collections - bags (multisets), setlists (unique list / indexed set), RangeMap and IndexedDict";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ exarkun ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2139082ae59f..06a56e679d13 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1611,6 +1611,8 @@ in {
- 
-   colander = callPackage ../development/python-modules/colander { };
- 
-+  collections-extended = callPackage ../development/python-modules/collections-extended { };
-+
-   colorama = callPackage ../development/python-modules/colorama { };
- 
-   colorcet = callPackage ../development/python-modules/colorcet { };
+  11 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_xanmod.anbox
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.phc-intel
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.rtl8723bs
+- linuxKernel.packages.linux_xanmod.rtlwifi_new
+- linuxKernel.packages.linux_xanmod.sch_cake
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod.xmm7360-pci
+
+  8 packages failed to build:
+
+- linuxKernel.packages.linux_xanmod.amdgpu-pro
+- linuxKernel.packages.linux_xanmod.bpftrace
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.perf
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+
+  71 packages built:
+
+- linuxKernel.kernels.linux_xanmod
+- linuxKernel.packages.linux_xanmod.acpi_call
+- linuxKernel.packages.linux_xanmod.akvcam
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod.asus-wmi-sensors
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod.bbswitch
+- linuxKernel.packages.linux_xanmod.bcc
+- linuxKernel.packages.linux_xanmod.broadcom_sta
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod.cpupower
+- linuxKernel.packages.linux_xanmod.cryptodev
+- linuxKernel.packages.linux_xanmod.ddcci-driver
+- linuxKernel.packages.linux_xanmod.digimend
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod.evdi
+- linuxKernel.packages.linux_xanmod.facetimehd
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
+- linuxKernel.packages.linux_xanmod.hid-nintendo
+- linuxKernel.packages.linux_xanmod.hyperv-daemons
+- linuxKernel.packages.linux_xanmod.intel-speed-select
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.it87
+- linuxKernel.packages.linux_xanmod.jool
+- linuxKernel.packages.linux_xanmod.kvmfr
+- linuxKernel.packages.linux_xanmod.lttng-modules
+- linuxKernel.packages.linux_xanmod.mba6x_bl
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
+- linuxKernel.packages.linux_xanmod.mwprocapture
+- linuxKernel.packages.linux_xanmod.netatop
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openafs_1_9
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod.ply
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8192eu
+- linuxKernel.packages.linux_xanmod.rtl8812au
+- linuxKernel.packages.linux_xanmod.rtl8814au
+- linuxKernel.packages.linux_xanmod.rtl8821au
+- linuxKernel.packages.linux_xanmod.rtl8821ce
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl88x2bu
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod.rtw89
+- linuxKernel.packages.linux_xanmod.sysdig
+- linuxKernel.packages.linux_xanmod.system76
+- linuxKernel.packages.linux_xanmod.system76-acpi
+- linuxKernel.packages.linux_xanmod.system76-io
+- linuxKernel.packages.linux_xanmod.systemtap
+- linuxKernel.packages.linux_xanmod.tmon
+- linuxKernel.packages.linux_xanmod.tp_smapi
+- linuxKernel.packages.linux_xanmod.turbostat
+- linuxKernel.packages.linux_xanmod.tuxedo-keyboard
+- linuxKernel.packages.linux_xanmod.usbip
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v86d
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.vendor-reset
+- linuxKernel.packages.linux_xanmod.vhba
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod.zenpower
+- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
