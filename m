@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ko: 0.8.3 -> 0.9.3
-Date: Thu, 30 Sep 2021 09:45:15 +0000
-Message-ID: <139915.c931154932@nixpkgs.nixlore.dev>
-In-Reply-To: <139915@nixpkgs.nixlore.dev>
-References: <139915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Jibri module
+Date: Thu, 30 Sep 2021 09:59:51 +0000
+Message-ID: <139948.rc719252246@nixpkgs.nixlore.dev>
+In-Reply-To: <139948.rc718817735@nixpkgs.nixlore.dev>
+References: <139948@nixpkgs.nixlore.dev> <139948.rc718817735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139915#issuecomment-931154932
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948#discussion_r719252246
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 139915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
+> @@ -0,0 +1,334 @@
+> [...]
+> +    };
+> +
+> +    systemd.tmpfiles.rules =
+> +      [
+> +        "d /var/log/jitsi/jibri 755 jibri"
+> +      ];
+> +
+> +
 
-  1 package built:
-
-- ko
+Please specify the group as well.
