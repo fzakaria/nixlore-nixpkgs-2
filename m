@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: init at 0.0.0+unstable=2021-09-26
-Date: Thu, 30 Sep 2021 16:09:46 +0000
-Message-ID: <139573.rc719558780@nixpkgs.nixlore.dev>
-In-Reply-To: <139573.rc719503426@nixpkgs.nixlore.dev>
-References: <139573@nixpkgs.nixlore.dev> <139573.rc719503426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leiningen: 2.9.6 -> 2.9.7
+Date: Thu, 30 Sep 2021 16:10:54 +0000
+Message-ID: <140053.r768071769@nixpkgs.nixlore.dev>
+In-Reply-To: <140053@nixpkgs.nixlore.dev>
+References: <140053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139573#discussion_r719558780
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140053#pullrequestreview-768071769
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +     runHook preInstall
-> +
-> +     mkdir -p $out/bin/
-> +     cp BQN -t $out/bin/
-> +     ln -s $out/bin/BQN $out/bin/bqn
+Approved.
 
-There are many tutorials on the internet that employ both.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
