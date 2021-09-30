@@ -1,39 +1,18 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 3.3.1 -> 3.4.0
-Date: Thu, 30 Sep 2021 21:29:22 +0000
-Message-ID: <140087.patch.2cacbfd2ca83@nixpkgs.nixlore.dev>
-In-Reply-To: <140087@nixpkgs.nixlore.dev>
-References: <140087@nixpkgs.nixlore.dev>
+Subject: `yarn2nix` and `peerDependencies`
+Date: Thu, 30 Sep 2021 21:39:20 +0000
+Message-ID: <140088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140087/commits/2cacbfd2ca831933d996c9defb05bb2b4a013d6b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140088
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v3.4.0
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If a Node.js package has `peerDependencies` in its `package.json`, `yarn2nix` doesn't install these dependencies when building the package. These should be installed during the package build process. For example, imagine you're designing a React library that exports some bespoke React components. It's typical in this case to list "react" and "react-dom" as `peerDependencies`, meaning that they'll be installed for local development and testing (and for things like Storybook.js), but not in the published package, as `peerDependencies` are supposed to be installed by the downstream consumer of the package.
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index e4cd268758bc..a945b2c79d79 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "3.3.1";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "sha256-DVRLdJFYD5Ovc0n5SoMv71GPTuBO3wfqREcGRJEuND0=";
-+    sha256 = "sha256-AeddndkKyUs9i0bg0XO5QCmYgqgWREnHWsmce6VM7Oo=";
-   };
- 
-   vendorSha256 = null;
+Therefore, according to my understanding, `yarn2nix` should be installing `peerDependencies` prior to the `buildPhase`, in case the user overrides the default `buildPhase`, or adds a `postBuild` step that runs, e.g., `yarn --offline build`. As it stands, such phases will break due to the missing dependencies.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140088
