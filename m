@@ -1,15 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pict-rs: add module + package fixes
-Date: Thu, 30 Sep 2021 12:32:25 +0000
-Message-ID: <139868.merged.1633005145@nixpkgs.nixlore.dev>
-In-Reply-To: <139868@nixpkgs.nixlore.dev>
-References: <139868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regex: 2021.8.28 -> 2021.9.24
+Date: Thu, 30 Sep 2021 12:33:27 +0000
+Message-ID: <139875.c931279811@nixpkgs.nixlore.dev>
+In-Reply-To: <139875@nixpkgs.nixlore.dev>
+References: <139875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139868
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139875#issuecomment-931279811
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8346dc04b31bc4ade35bd15a72e6cc40c8ac2f73.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 139875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- python39Packages.regex
