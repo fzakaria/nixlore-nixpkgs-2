@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 1.1 -> 1.3
-Date: Thu, 30 Sep 2021 12:13:13 +0000
-Message-ID: <139688.merged.1633003993@nixpkgs.nixlore.dev>
-In-Reply-To: <139688@nixpkgs.nixlore.dev>
-References: <139688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cryptography: 3.4.8 -> 35.0.0
+Date: Thu, 30 Sep 2021 12:14:48 +0000
+Message-ID: <140024.c931266597@nixpkgs.nixlore.dev>
+In-Reply-To: <140024@nixpkgs.nixlore.dev>
+References: <140024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140024#issuecomment-931266597
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec57cb241a5fe28e133662b310f9ce9da9ec970.
+https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/submitting-changes.chapter.md#staging-branch-submitting-changes-staging-branch
