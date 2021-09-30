@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget2: 1.99.2 -> 2.0.0
-Date: Thu, 30 Sep 2021 23:25:17 +0000
-Message-ID: <140090.c931775798@nixpkgs.nixlore.dev>
-In-Reply-To: <140090@nixpkgs.nixlore.dev>
-References: <140090@nixpkgs.nixlore.dev>
+Subject: Re: Rhythmbox Python plugins don't work
+Date: Thu, 30 Sep 2021 23:28:56 +0000
+Message-ID: <140078.c931777157@nixpkgs.nixlore.dev>
+In-Reply-To: <140078@nixpkgs.nixlore.dev>
+References: <140078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140090#issuecomment-931775798
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140078#issuecomment-931777157
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another PR doing the same: #139976
+Have you tried adding python modules to `propagatedBuildInputs`? Another option to try is adding `python` to dependencies—if I understand correctly, it should have a setup hook to set env variables for python to find its libraries later.
