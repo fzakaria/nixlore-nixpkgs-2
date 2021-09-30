@@ -1,42 +1,50 @@
 From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] less: remove use of deprecated lesskey binary format
-Date: Thu, 30 Sep 2021 02:38:22 +0000
-Message-ID: <139988.patch.d4421b667541@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] less: enable in environment.nix rather than less.nix
+Date: Thu, 30 Sep 2021 02:38:23 +0000
+Message-ID: <139988.patch.fadc277973df@nixpkgs.nixlore.dev>
 In-Reply-To: <139988@nixpkgs.nixlore.dev>
 References: <139988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988/commits/d4421b66754147e34e6167265d3548d3a74fa2a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988/commits/fadc277973dffc764eedae15b12ffa75da82e38f
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+per discussion in #139988
 ---
- nixos/modules/programs/less.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/programs/environment.nix | 3 +++
+ nixos/modules/programs/less.nix        | 5 +++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index ea28d29ecea5..d552c751afd7 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -25,6 +25,9 @@ in
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
+       };
+ 
++    # since we set PAGER to this above, make sure it's installed
++    programs.less.enable = true;
++
+     environment.profiles = mkAfter
+       [ "/nix/var/nix/profiles/default"
+         "/run/current-system/sw"
 diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-index b3451f800f14..cbd0e886ee54 100644
+index cbd0e886ee54..0b6b389aa14c 100644
 --- a/nixos/modules/programs/less.nix
 +++ b/nixos/modules/programs/less.nix
-@@ -24,9 +24,7 @@ let
-     }
-   '';
+@@ -33,8 +33,9 @@ in
  
--  lessKey = pkgs.runCommand "lesskey"
--            { src = pkgs.writeText "lessconfig" configText; preferLocalBuild = true; }
--            "${pkgs.less}/bin/lesskey -o $out $src";
-+  lessKey = pkgs.writeText "lessconfig" configText;
+     programs.less = {
  
- in
+-      # since environment.nix sets PAGER=less, enable the less module by default
+-      enable = mkEnableOption "less" // { default = true; };
++      # note that environment.nix sets PAGER=less, and
++      # therefore also enables this module
++      enable = mkEnableOption "less";
  
-@@ -114,7 +112,7 @@ in
-     environment.systemPackages = [ pkgs.less ];
- 
-     environment.variables = {
--      LESSKEY_SYSTEM = toString lessKey;
-+      LESSKEYIN_SYSTEM = toString lessKey;
-     } // optionalAttrs (cfg.lessopen != null) {
-       LESSOPEN = cfg.lessopen;
-     } // optionalAttrs (cfg.lessclose != null) {
+       configFile = mkOption {
+         type = types.nullOr types.path;
