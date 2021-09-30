@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.tensorflow: 2.4.2 -> 2.6.0
-Date: Thu, 30 Sep 2021 14:56:38 +0000
-Message-ID: <137069.rc719493175@nixpkgs.nixlore.dev>
-In-Reply-To: <137069.rc719474570@nixpkgs.nixlore.dev>
-References: <137069@nixpkgs.nixlore.dev> <137069.rc719474570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] friture: fix desktop item
+Date: Thu, 30 Sep 2021 14:57:20 +0000
+Message-ID: <137096.rc719493919@nixpkgs.nixlore.dev>
+In-Reply-To: <137096.rc719345365@nixpkgs.nixlore.dev>
+References: <137096@nixpkgs.nixlore.dev> <137096.rc719345365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069#discussion_r719493175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137096#discussion_r719493919
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clang/common.nix b/pkgs/development/python-modules/clang/common.nix
-> @@ -14,12 +13,13 @@ buildPythonPackage rec {
->      inherit pname sha256 version;
->    };
->  
-> -  checkInputs = [ nose ];
-> +  # The pypi distribution does not have any tests.
+> diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
+> @@ -36,6 +36,18 @@ in py.buildPythonApplication rec {
+> [...]
+> +
+> +    for size in 16 32 128 256 512
+> +    do
+> +      mkdir -p $out/share/icons/hicolor/$size\x$size
+> +      cp $src/resources/images/friture.iconset/icon_$size\x$size.png $out/share/icons/hicolor/$size\x$size/friture.png
+> +    done
+> +    mkdir -p $out/share/icons/hicolor/scalable/apps/
+> +    cp $src/resources/images-src/window-icon.svg $out/share/icons/hicolor/scalable/apps/friture.svg
 
-Also the comment is not required. It is very standard to do this, so much standard that there are no questions asked in review if you fetch from GitHub/etc instead of pypi.
+You only need one command to set the permission, create directories, install files.
