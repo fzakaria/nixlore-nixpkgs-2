@@ -1,35 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.millheater: 0.5.2 -> 0.6.0
-Date: Thu, 30 Sep 2021 15:24:50 +0000
-Message-ID: <140049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.millheater: 0.5.2 -> 0.6.0
+Date: Thu, 30 Sep 2021 15:24:51 +0000
+Message-ID: <140049.patch.becb04784c1e@nixpkgs.nixlore.dev>
+In-Reply-To: <140049@nixpkgs.nixlore.dev>
+References: <140049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140049/commits/becb04784c1e06f96e70a0135deb2e0dd79c4d70
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140049
-base-commit: 62317d77ba5e1be90cfa7bd1eb410eafe822c352
+ pkgs/development/python-modules/millheater/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
+index 3c68a5767231..f24be421914f 100644
+--- a/pkgs/development/python-modules/millheater/default.nix
++++ b/pkgs/development/python-modules/millheater/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "millheater";
+-  version = "0.5.2";
++  version = "0.6.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pymill";
+     rev = version;
+-    sha256 = "0ndfxdg10m9mahnwbs66dnyc1lr8q7vs71y6zwxlc0h27hr3gr0d";
++    sha256 = "sha256-goKJLI1iUHR6CrciwzsOHyN7EjdLHJufDVuA9Qa9Ftk=";
+   };
+ 
+   propagatedBuildInputs = [
