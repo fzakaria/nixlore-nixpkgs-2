@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.somecomfort: 0.5.2 -> 0.6.0
-Date: Thu, 30 Sep 2021 10:53:55 +0000
-Message-ID: <140011.merged.1632999235@nixpkgs.nixlore.dev>
-In-Reply-To: <140011@nixpkgs.nixlore.dev>
-References: <140011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] source-han-*: install instead of ln
+Date: Thu, 30 Sep 2021 10:58:44 +0000
+Message-ID: <139789.rc719293475@nixpkgs.nixlore.dev>
+In-Reply-To: <139789.rc718878015@nixpkgs.nixlore.dev>
+References: <139789@nixpkgs.nixlore.dev> <139789.rc718878015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140011
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139789#discussion_r719293475
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f05192f5d7b77d70f3b4b979b9466a9e7b0d445a.
+> diff --git a/pkgs/data/fonts/source-han/default.nix b/pkgs/data/fonts/source-han/default.nix
+> @@ -1,27 +1,28 @@
+> [...]
+> +    family,
+> +    description,
+> +    rev,
+> +    sha256,
+> +    postFetch ? ''
+> +      install -m444 -Dt $out/share/fonts/opentype/source-han-${family} $downloadedFile
+> +    '',
+> +    zip ? ""
+
+Thanks! I tested with nixfmt but the result looks worse. nixpkgs -fmt works better for me.
