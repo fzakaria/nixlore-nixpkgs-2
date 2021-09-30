@@ -1,27 +1,21 @@
-From: "stackshadow" <stackshadow@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: init code-server-module
-Date: Thu, 30 Sep 2021 18:22:02 +0000
-Message-ID: <135601.rc719653892@nixpkgs.nixlore.dev>
-In-Reply-To: <135601.rc716177850@nixpkgs.nixlore.dev>
-References: <135601@nixpkgs.nixlore.dev> <135601.rc716177850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Thu, 30 Sep 2021 21:13:38 +0000
+Message-ID: <136039.c931709454@nixpkgs.nixlore.dev>
+In-Reply-To: <136039@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135601#discussion_r719653892
-X-GitHub-Login: stackshadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-931709454
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/code-server.nix b/nixos/modules/services/web-apps/code-server.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network-online.target" ];
-> +      path = cfg.extraPackages;
-> +      environment = {
-> +        HASHED_PASSWORD = cfg.hashedPassword;
-> +      } // cfg.extraEnvironment;
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/code-server --disable-telemetry --bind-addr ${cfg.host}:${toString cfg.port} --auth ${cfg.auth}";
+**Reminder: Please review!**
 
-Done, thanks for the idea :+1:
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
