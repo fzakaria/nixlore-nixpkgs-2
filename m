@@ -1,21 +1,18 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: 2021.7.14-treviso -> 2021.9.14-treviso
-Date: Thu, 30 Sep 2021 03:13:16 +0000
-Message-ID: <138594.c930733707@nixpkgs.nixlore.dev>
-In-Reply-To: <138594@nixpkgs.nixlore.dev>
-References: <138594@nixpkgs.nixlore.dev>
+Subject: Re: nixops doesn't build
+Date: Thu, 30 Sep 2021 10:49:03 +0000
+Message-ID: <138584.c931209982@nixpkgs.nixlore.dev>
+In-Reply-To: <138584@nixpkgs.nixlore.dev>
+References: <138584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138594#issuecomment-930733707
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138584#issuecomment-931209982
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+I've started a fund for NixOps maintenance on OpenCollective, because NixOps 1 is not sustainable. Please contribute if you or your company can, and spread the word. Especially recurring contributions are highly appreciated. A NixOps 2 release is the main priority, but the fund can cover other deployment tech as well.
+Let's do this!
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+https://opencollective.com/nix-deployments
