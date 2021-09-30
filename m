@@ -1,34 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: fix for jdk 16
-Date: Thu, 30 Sep 2021 06:11:28 +0000
-Message-ID: <139997.rc719086681@nixpkgs.nixlore.dev>
-In-Reply-To: <139997.rc719078236@nixpkgs.nixlore.dev>
-References: <139997@nixpkgs.nixlore.dev> <139997.rc719078236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
+Date: Thu, 30 Sep 2021 06:12:26 +0000
+Message-ID: <139755.rc719087117@nixpkgs.nixlore.dev>
+In-Reply-To: <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
+References: <139755@nixpkgs.nixlore.dev> <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719086681
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719087117
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/google-java-format/default.nix b/pkgs/development/tools/google-java-format/default.nix
-> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/ocaml-modules/rdbg/default.nix b/pkgs/development/ocaml-modules/rdbg/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -      --add-flags "-jar $out/share/google-java-format/google-java-format.jar"
-> +        --argv0 ${pname} \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" \
-> +        --add-flags "-jar ${src}"
+> +    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/rdbg.1.196.12.tgz";
+> +    sha512 = "8e88034b1eda8f1233b4990adc9746782148254c93d8d0c99c246c0d50f306eeb6aa4afcfca8834acb3e268860647f47a24cc6a2d29fb45cac11f098e2ede275";
+> +  };
+> +
+> +  buildInputs = [
+> +    ocaml
+> +    findlib
+> +    ledit
 
-That's probably not right. And those are few, most packages use `$out`:
-
-``` console
-$ rg -- '--add-flags.*-jar.*\$out' | wc -l
-      76
-$ rg -- '--add-flags.*-jar.*\$\{?src' | wc -l
-       9
-```
+These three dependencies are not needed.
