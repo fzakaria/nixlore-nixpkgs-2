@@ -1,41 +1,35 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvme-cli: 1.14 -> 1.15
-Date: Thu, 30 Sep 2021 13:19:38 +0000
-Message-ID: <140038.patch.3a07e14fe9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <140038@nixpkgs.nixlore.dev>
-References: <140038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 3.3.4 -> 3.3.5
+Date: Thu, 30 Sep 2021 13:24:29 +0000
+Message-ID: <140039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140038/commits/3a07e14fe9c6077209cd4f12bacb23d601985677
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140039
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update version to 1.15.
+###### Motivation for this change
+The usual update :yawning_face:
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/nvme-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index 3a3065084881..57d59c27b6e6 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvme-cli";
--  version = "1.14";
-+  version = "1.15";
- 
-   src = fetchFromGitHub {
-     owner = "linux-nvme";
-     repo = "nvme-cli";
-     rev = "v${version}";
--    sha256 = "0dpadz945482srqpsbfx1bh7rc499fgpyzz1flhk9g9xjbpapkzc";
-+    sha256 = "0qr1wa163cb7z6g083nl3zcc28mmlbxh1m97pd54bp3gyrhmdhhr";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/140039
+base-commit: 1f70bb329716aedc98644aada3e31f79c83ad6cf
