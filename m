@@ -1,50 +1,34 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] less: enable in environment.nix rather than less.nix
-Date: Thu, 30 Sep 2021 02:38:23 +0000
-Message-ID: <139988.patch.fadc277973df@nixpkgs.nixlore.dev>
-In-Reply-To: <139988@nixpkgs.nixlore.dev>
-References: <139988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bochs: Enable nogui display backend
+Date: Thu, 30 Sep 2021 02:41:33 +0000
+Message-ID: <139989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988/commits/fadc277973dffc764eedae15b12ffa75da82e38f
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139989
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-per discussion in #139988
----
- nixos/modules/programs/environment.nix | 3 +++
- nixos/modules/programs/less.nix        | 5 +++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index ea28d29ecea5..d552c751afd7 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -25,6 +25,9 @@ in
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ]; # needs to be before profile-relative paths to allow changes through environment.etc
-       };
- 
-+    # since we set PAGER to this above, make sure it's installed
-+    programs.less.enable = true;
-+
-     environment.profiles = mkAfter
-       [ "/nix/var/nix/profiles/default"
-         "/run/current-system/sw"
-diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-index cbd0e886ee54..0b6b389aa14c 100644
---- a/nixos/modules/programs/less.nix
-+++ b/nixos/modules/programs/less.nix
-@@ -33,8 +33,9 @@ in
- 
-     programs.less = {
- 
--      # since environment.nix sets PAGER=less, enable the less module by default
--      enable = mkEnableOption "less" // { default = true; };
-+      # note that environment.nix sets PAGER=less, and
-+      # therefore also enables this module
-+      enable = mkEnableOption "less";
- 
-       configFile = mkOption {
-         type = types.nullOr types.path;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139989
+base-commit: bf84010052ebf0396465f66ca6a544daf52cf9e8
