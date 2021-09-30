@@ -1,27 +1,27 @@
-From: "emptyflask" <emptyflask@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: fix for jdk 16
-Date: Thu, 30 Sep 2021 05:56:13 +0000
-Message-ID: <139997.rc719080196@nixpkgs.nixlore.dev>
-In-Reply-To: <139997.rc719078236@nixpkgs.nixlore.dev>
-References: <139997@nixpkgs.nixlore.dev> <139997.rc719078236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
+Date: Thu, 30 Sep 2021 06:00:24 +0000
+Message-ID: <139755.rc719081989@nixpkgs.nixlore.dev>
+In-Reply-To: <139755.r767424079@nixpkgs.nixlore.dev>
+References: <139755@nixpkgs.nixlore.dev> <139755.r767424079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719080196
-X-GitHub-Login: emptyflask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719081989
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/google-java-format/default.nix b/pkgs/development/tools/google-java-format/default.nix
-> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/ocaml-modules/ledit/default.nix b/pkgs/development/ocaml-modules/ledit/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> -      --add-flags "-jar $out/share/google-java-format/google-java-format.jar"
-> +        --argv0 ${pname} \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED" \
-> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" \
-> +        --add-flags "-jar ${src}"
+> +  src = fetchzip {
+> +    url = "http://pauillac.inria.fr/~ddr/ledit/distrib/src/ledit-2.04.tgz";
+> +    sha512 = "16vlv6rcsddwrvsqqiwxdfv5rxvblhrx0k84g7pjibi0an241yx8aqf8cj4f4sgl5xfs3frqrdf12zqwjf2h4jvk8jyhyar8n0nj3g0";
+> +  };
+> +
+> +  preBuild = ''
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/lib
 
-I saw that being done in `pkgs/games/unciv/default.nix` and some others... Would using `src` like this end up breaking due to garbage collection then?
+Is this line needed? Nothing is put in this `lib/` directory.
