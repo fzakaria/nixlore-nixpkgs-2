@@ -1,19 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gocryptfs: mounting as non-root broken
-Date: Thu, 30 Sep 2021 07:19:02 +0000
-Message-ID: <139939.c930910304@nixpkgs.nixlore.dev>
-In-Reply-To: <139939@nixpkgs.nixlore.dev>
-References: <139939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.6.3 -> 0.7.2
+Date: Thu, 30 Sep 2021 07:22:44 +0000
+Message-ID: <139991.r767484822@nixpkgs.nixlore.dev>
+In-Reply-To: <139991@nixpkgs.nixlore.dev>
+References: <139991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139939#issuecomment-930910304
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139991#pullrequestreview-767484822
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The solution is to postfix fuse instead of prefix
-> 
-> What do you mean by postfix fuse?
+Approved.
 
-I meant use --suffix instead of --prefix here https://github.com/NixOS/nixpkgs/pull/138532/files#diff-993678093cadc7b431e6e7229421191a397df5d6574b0620358fc1bc1e6e98a7R56
+LGTM - builds and plays local and remote files.
+
+Result of `nixpkgs-review pr 139991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- haruna
+
+Reviewed-by: jojosch <jojosch@users.noreply.github.com>
