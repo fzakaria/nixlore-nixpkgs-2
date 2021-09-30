@@ -1,27 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: init 0.3.8
-Date: Wed, 29 Sep 2021 23:57:58 +0000
-Message-ID: <139954.rc718962965@nixpkgs.nixlore.dev>
-In-Reply-To: <139954.rc718881111@nixpkgs.nixlore.dev>
-References: <139954@nixpkgs.nixlore.dev> <139954.rc718881111@nixpkgs.nixlore.dev>
+Subject: Re: qtile doesn't restart because the patch was removed
+Date: Thu, 30 Sep 2021 00:00:54 +0000
+Message-ID: <139568.c930632225@nixpkgs.nixlore.dev>
+In-Reply-To: <139568@nixpkgs.nixlore.dev>
+References: <139568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139954#discussion_r718962965
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139568#issuecomment-930632225
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/regclient/default.nix b/pkgs/development/tools/regclient/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    "-X github.com/regclient/regclient/regclient.VCSRef=${commit}"
-> +    "-X main.VCSRef=${commit}"
-> +    "-X main.VCSTag=${tag}"
-> +  ];
-> +
-> +  postInstall = lib.concatStringsSep "\n" (
-> +      builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/") bins
-> +    );
-
-Tried bash but reverted. Refactored instead.
+I think most of this can be done in the wrapper. I was hoping that buildenv would solve the issue as the python interpreter would have all of the dependencies it would need.
