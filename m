@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography: 3.4.8 -> 35.0.0
-Date: Thu, 30 Sep 2021 11:47:56 +0000
-Message-ID: <140024.c931248551@nixpkgs.nixlore.dev>
-In-Reply-To: <140024@nixpkgs.nixlore.dev>
-References: <140024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnstake: init at 0.0.2
+Date: Thu, 30 Sep 2021 11:50:29 +0000
+Message-ID: <139869.merged.1633002629@nixpkgs.nixlore.dev>
+In-Reply-To: <139869@nixpkgs.nixlore.dev>
+References: <139869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140024#issuecomment-931248551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That definitely needs to go into staging, cryptography is at the core of many python packages. In fact I wonder if we should wait for the next python-unstable run, depending how much breakage we can expect.
+Merged into master as b5da25f1c9edbbcc01b9dd19e95d6eb149498463.
