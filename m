@@ -1,10 +1,12 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "Elias Probst" <mail@eliasprobst.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtbase: add patch from 363880 to fix MySQL support
-Date: Thu, 30 Sep 2021 09:37:02 +0000
-Message-ID: <140019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: add patch from 363880 to fix MySQL support
+Date: Thu, 30 Sep 2021 09:37:03 +0000
+Message-ID: <140019.patch.5fffa34329d9@nixpkgs.nixlore.dev>
+In-Reply-To: <140019@nixpkgs.nixlore.dev>
+References: <140019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140019/commits/5fffa34329d9a5a3d330b29d072a868dbe8a7495
 X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +18,24 @@ functional tests.
 This breaks the conversion of QDateTime values in queries, resulting in
 the breakage of e.g. Akonadi.
 
-###### Motivation for this change
-Akonadi stopped working, I want my KMail/Akonadi back :)
-See [KDE-Bug#439769](https://bugs.kde.org/show_bug.cgi?id=439769) for details.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140019
-base-commit: 97bac832c3b776a3f547a556df02e73777b18d15
+ pkgs/development/libraries/qt-5/5.15/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 3b8540ca68fe..5fd02b18a9e4 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -111,6 +111,11 @@ let
+         url = "https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=patch;h=049e14870c13235cd066758f29c42dc96c1ccdf8";
+         sha256 = "1cb2hwi859hds0fa2cbap014qaa7mah9p0rcxcm2cvj2ybl33qfc";
+       })
++      (fetchpatch { # This can be removed when https://codereview.qt-project.org/c/qt/qtbase/+/363880/3 is included in an release.
++        name = "qtbase-mysql-version-vs-functionality-check.patch";
++        url = "https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=patch;h=211369133cf40b2f522caaff259c19069ed23ca4";
++        sha256 = "19kq9h10qm344fpdqa9basrbzh1y5kr48c6jzz3nvk61pk4ja1k4";
++      })
+     ];
+     qtdeclarative = [ ./qtdeclarative.patch ];
+     qtscript = [ ./qtscript.patch ];
