@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-manager: 2021-03-21 -> 2021-09-13
-Date: Thu, 30 Sep 2021 16:50:21 +0000
-Message-ID: <139980.c931493774@nixpkgs.nixlore.dev>
-In-Reply-To: <139980@nixpkgs.nixlore.dev>
-References: <139980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newlib: Add parameter for "nano" variant
+Date: Thu, 30 Sep 2021 16:52:42 +0000
+Message-ID: <140055.c931495520@nixpkgs.nixlore.dev>
+In-Reply-To: <140055@nixpkgs.nixlore.dev>
+References: <140055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139980#issuecomment-931493774
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140055#issuecomment-931495520
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think home-manager's `release-21.05` branch is meant to be used with nixpkgs unstable: https://github.com/nix-community/home-manager/blob/ddeeb031fdf9b82e7a964bbe8a2df84c4546c2a1/modules/home-environment.nix#L440. It would be better to target home-manager's `master` branch instead.
+Should we add a top-level entry to cache it?
