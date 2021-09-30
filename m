@@ -1,63 +1,90 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Thu, 30 Sep 2021 20:29:29 +0000
-Message-ID: <140076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] teamviewer: fix issue #96633
+Date: Thu, 30 Sep 2021 20:29:30 +0000
+Message-ID: <140076.patch.506966d15658@nixpkgs.nixlore.dev>
+In-Reply-To: <140076@nixpkgs.nixlore.dev>
+References: <140076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076/commits/506966d15658d8a411f364f47bbc0f3f9366dba3
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fix teamviewer's breakage post 15.5.3 -> 15.15.5.
 
- -  Fixing issue #96633
- -  Fixing issue #44307
- -  Fixing observed service stop issue
- -  Updating the package to latest possible version backportable to 21.05 (bound by nixpkgs qt5.14)
- -  Some refactors suggested by @Artturin
- -  Fixing issue #97148 as suggested by @Artturin
- -  For unstable: Updated to latest which requires qt5.15
+Teamviewer client was no longer able to connect to its backing
+server as it now uses dbus to do so. Following changes were
+required:
 
-###### Things done
+ -  add missing dbus and polkit service/policy files to package.
+ -  add missing dbus lib to `LD_LIBRARY_PATH`.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested the service with these 2 patches applied on top of my current 21.05 config. Works fine.
-
-Tested client server launching these manually from package built from this branch. Works fine and fix the bug.
-
-Note that `nixpkgs-review` raise an error which I am completely unable to understand:
-```bash
-$ nix-shell -I nixpkgs=. -p nixpkgs-review --run "nixpkgs-review rev HEAD^"
-# ,,
-1 package updated:
-teamviewer
-# ..
-builder for '/nix/store/r86mqdfpqpi87kq3zb4d5fdzpa22r33x-review-shell.drv' failed with exit code 1; last 2 log lines:
-  qtPreHook
-  Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set.
-error: build of '/nix/store/r86mqdfpqpi87kq3zb4d5fdzpa22r33x-review-shell.drv' failed
-1 package built:
-teamviewer
-# ..
-```
-If you look at the package, it effectively sets `dontWrapQtApps = true;`.
-
+Changes to the nixos module as a separate changeset.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140076
-base-commit: 15847b4b4fc260fb400880aa3cbee65a65f252c5
+ .../networking/remote/teamviewer/default.nix  | 32 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 1b564e8daf4b..f1da4c912748 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -38,6 +38,27 @@ mkDerivation rec {
+     ln -s /var/log/teamviewer $out/share/teamviewer/logfiles
+     ln -s ${xdg-utils}/bin $out/share/teamviewer/tv_bin/xdg-utils
+ 
++    declare in_script_dir="./opt/teamviewer/tv_bin/script"
++
++    install -d "$out/share/dbus-1/services"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.service" "$out/share/dbus-1/services"
++    substituteInPlace "$out/share/dbus-1/services/com.teamviewer.TeamViewer.service" \
++      --replace '/opt/teamviewer/tv_bin/TeamViewer' \
++        "$out/share/teamviewer/tv_bin/TeamViewer"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.Desktop.service" "$out/share/dbus-1/services"
++    substituteInPlace "$out/share/dbus-1/services/com.teamviewer.TeamViewer.Desktop.service" \
++      --replace '/opt/teamviewer/tv_bin/TeamViewer_Desktop' \
++        "$out/share/teamviewer/tv_bin/TeamViewer_Desktop"
++
++    install -d "$out/share/dbus-1/system.d"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.Daemon.conf" "$out/share/dbus-1/system.d"
++
++    install -d "$out/share/polkit-1/actions"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.policy" "$out/share/polkit-1/actions"
++    substituteInPlace "$out/share/polkit-1/actions/com.teamviewer.TeamViewer.policy" \
++      --replace '/opt/teamviewer/tv_bin/script/execscript' \
++        "$out/share/teamviewer/tv_bin/script/execscript"
++
+     for i in 16 20 24 32 48 256; do
+       size=$i"x"$i
+ 
+@@ -52,16 +73,17 @@ mkDerivation rec {
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+       --replace '/var/run/' '/run/'
+ 
+-    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
+ 
+     wrapQtApp $out/share/teamviewer/tv_bin/script/teamviewer
+     wrapQtApp $out/bin/teamviewer
+   '';
+ 
+   dontStrip = true;
++  dontWrapQtApps = true;
+   preferLocalBuild = true;
+ 
+   meta = with lib; {
+@@ -69,6 +91,6 @@ mkDerivation rec {
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ jagajaga dasuxullebt ];
++    maintainers = with maintainers; [ jagajaga dasuxullebt jraygauthier ];
+   };
+ }
