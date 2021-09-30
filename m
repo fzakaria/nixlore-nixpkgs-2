@@ -1,24 +1,34 @@
-From: "D4Delta" <D4Delta@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
-Date: Thu, 30 Sep 2021 10:22:43 +0000
-Message-ID: <139755.rc719268880@nixpkgs.nixlore.dev>
-In-Reply-To: <139755.rc719083767@nixpkgs.nixlore.dev>
-References: <139755@nixpkgs.nixlore.dev> <139755.rc719083767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 95.0.4638.17 -> 95.0.4638.32
+Date: Thu, 30 Sep 2021 10:25:00 +0000
+Message-ID: <140020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719268880
-X-GitHub-Login: D4Delta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140020
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -607,6 +607,8 @@ let
->  
->      lambdaTerm = callPackage ../development/ocaml-modules/lambda-term { };
->  
-> +    ledit = callPackage ../development/ocaml-modules/ledit { };
+###### Motivation for this change
 
-Okay, I wasn't sure how packages were split between ocamlPackages, all-packages, etc...
-Thanks for the clarifications
-I moved ledit to all-packages.nix
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140020
+base-commit: cb39cdcf4102f9efbf1ab61778253af0aa28a621
