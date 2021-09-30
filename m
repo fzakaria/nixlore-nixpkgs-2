@@ -1,15 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] friture: fix desktop item
-Date: Thu, 30 Sep 2021 12:16:49 +0000
-Message-ID: <137096.c931268084@nixpkgs.nixlore.dev>
-In-Reply-To: <137096@nixpkgs.nixlore.dev>
-References: <137096@nixpkgs.nixlore.dev>
+Date: Thu, 30 Sep 2021 13:59:51 +0000
+Message-ID: <137096.rc719437439@nixpkgs.nixlore.dev>
+In-Reply-To: <137096.rc719345365@nixpkgs.nixlore.dev>
+References: <137096@nixpkgs.nixlore.dev> <137096.rc719345365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137096#issuecomment-931268084
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137096#discussion_r719437439
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, sorry - I assumed that you were going to squash the commits while merging the branch. Sorry if that's not considered the norm here on Nixpkgs, I'm relatively new here
+> diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
+> @@ -36,6 +36,18 @@ in py.buildPythonApplication rec {
+> [...]
+> +
+> +    for size in 16 32 128 256 512
+> +    do
+> +      mkdir -p $out/share/icons/hicolor/$size\x$size
+> +      cp $src/resources/images/friture.iconset/icon_$size\x$size.png $out/share/icons/hicolor/$size\x$size/friture.png
+> +    done
+> +    mkdir -p $out/share/icons/hicolor/scalable/apps/
+> +    cp $src/resources/images-src/window-icon.svg $out/share/icons/hicolor/scalable/apps/friture.svg
+
+What is the benefit here ?
