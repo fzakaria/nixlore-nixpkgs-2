@@ -1,13 +1,13 @@
-From: "LiberalArtist" <LiberalArtist@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chez-racket: init at 2021-12-11
-Date: Thu, 30 Sep 2021 06:53:34 +0000
-Message-ID: <131833.rc719109523@nixpkgs.nixlore.dev>
+Date: Thu, 30 Sep 2021 08:17:36 +0000
+Message-ID: <131833.rc719169556@nixpkgs.nixlore.dev>
 In-Reply-To: <131833.rc695615739@nixpkgs.nixlore.dev>
 References: <131833@nixpkgs.nixlore.dev> <131833.rc695615739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131833#discussion_r719109523
-X-GitHub-Login: LiberalArtist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131833#discussion_r719169556
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "wXjPyTKqIifRKoeBOn+G+pq9QK/1suTe5VqqZNanSOI=";
 > +    fetchSubmodules = true;
 
-You can pass `configure` your shared zlib and lz4: https://github.com/racket/ChezScheme/blob/91a33d86e8e5f637bbc96afa765aff6b3b66120c/configure#L320-L332
-
-Nanopass and STeX are not really shared libraries and are only used in the build process, but in Guix we share their origin definitions with the upstream/Cisco Chez Scheme package.
+Thanks for the help!
