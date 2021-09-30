@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.mypy-boto3-s3: 1.18.50 -> 1.18.51
-Date: Thu, 30 Sep 2021 13:17:45 +0000
-Message-ID: <140037.patch.41f22bd5c727@nixpkgs.nixlore.dev>
-In-Reply-To: <140037@nixpkgs.nixlore.dev>
-References: <140037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvme-cli: 1.14 -> 1.15
+Date: Thu, 30 Sep 2021 13:19:37 +0000
+Message-ID: <140038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140037/commits/41f22bd5c727b670819b0b1933a284425b182c25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140038
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update version to 1.15.
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index e7544f44ea60..9bcb20595e0c 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.18.50";
-+  version = "1.18.51";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "338052d36825c3ecb7575de16374b3c60f49129544120f463398545835af9cd0";
-+    sha256 = "3e932af8f4b400df54f93ec48da31c365d2068b31e4e8d04705510f787e6a5f6";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140038
+base-commit: 1f70bb329716aedc98644aada3e31f79c83ad6cf
