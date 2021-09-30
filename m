@@ -1,19 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mustache-go: 1.2.2 -> 1.3.0
-Date: Thu, 30 Sep 2021 12:26:08 +0000
-Message-ID: <139087.r767787887@nixpkgs.nixlore.dev>
-In-Reply-To: <139087@nixpkgs.nixlore.dev>
-References: <139087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lemmy module with database
+Date: Thu, 30 Sep 2021 12:29:50 +0000
+Message-ID: <139174.rc719355853@nixpkgs.nixlore.dev>
+In-Reply-To: <139174.rc715955329@nixpkgs.nixlore.dev>
+References: <139174@nixpkgs.nixlore.dev> <139174.rc715955329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139087#pullrequestreview-767787887
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r719355853
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +      rate_limit.image_per_second = mkDefault 3600;
+> +    };
+> +
+> +    # TODO: Check if this can't be put under /var/lib
+> +    environment.etc."lemmy.json".source =
+> +      settingsFormat.generate "config.hjson" cfg.settings;
+> +
+> +    services.postgresql.enable = true;
 
-Tested, works well.
-
-Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
+Made the change, feel free to comment again if you think this could use some improvements
