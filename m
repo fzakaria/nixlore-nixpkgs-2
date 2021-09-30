@@ -1,23 +1,37 @@
-From: "rgrinberg" <rgrinberg@users.noreply.github.com>
+From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump ocaml lsp 1.8.3
-Date: Thu, 30 Sep 2021 14:47:46 +0000
-Message-ID: <139929.rc719484097@nixpkgs.nixlore.dev>
-In-Reply-To: <139929.rc719224092@nixpkgs.nixlore.dev>
-References: <139929@nixpkgs.nixlore.dev> <139929.rc719224092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/systemd-boot: Fix installed version regexp
+Date: Thu, 30 Sep 2021 14:51:55 +0000
+Message-ID: <140046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139929#discussion_r719484097
-X-GitHub-Login: rgrinberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046
+X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -847,6 +847,8 @@ let
->  
->      frontc = callPackage ../development/ocaml-modules/frontc { };
->  
-> +    ocamlformat-rpc-lib = callPackage ../development/ocaml-modules/ocamlformat-rpc-lib { };
-> +
+###### Motivation for this change
+The regexp was only matching numbers and not the '.', so everyone using
+systemd-boot would always see `could not find any previously installed
+systemd-boot` on a `nixos-rebuild`.
 
-Good catch. Fixed.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  ~- [ ] x86_64-darwin~
+  ~- [ ] aarch64-darwin~
+~- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))~
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` *<- Not sure if this is relevant?*
+~- [ ] Tested execution of all binary files (usually in `./result/bin/`)~
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  ~- [ ] (Package updates) Added a release notes entry if the change is major or breaking~
+  ~- [ ] (Module updates) Added a release notes entry if the change is significant~
+  ~- [ ] (Module addition) Added a release notes entry if adding a new NixOS module~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140046
+base-commit: e48e2cf9c057ca22d65fcda6c403016951ff263e
