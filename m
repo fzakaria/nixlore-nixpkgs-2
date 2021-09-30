@@ -1,15 +1,26 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: cont. remove <cyclades.h> from libsanitizer
-Date: Thu, 30 Sep 2021 22:06:29 +0000
-Message-ID: <139812.merged.1633039589@nixpkgs.nixlore.dev>
-In-Reply-To: <139812@nixpkgs.nixlore.dev>
-References: <139812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pamixer: 1.4 -> unstable-2021-03-29
+Date: Thu, 30 Sep 2021 22:08:24 +0000
+Message-ID: <139961.rc719800485@nixpkgs.nixlore.dev>
+In-Reply-To: <139961.patch.4c2579ed946e@nixpkgs.nixlore.dev>
+References: <139961@nixpkgs.nixlore.dev> <139961.patch.4c2579ed946e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139812
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139961#discussion_r719800485
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 9ae3e76435ea5d59b136e04dd26fc74a68ceb97c.
+> diff --git a/pkgs/applications/audio/pamixer/default.nix b/pkgs/applications/audio/pamixer/default.nix
+> @@ -1,20 +1,30 @@
+> -{ lib, stdenv, fetchFromGitHub, fetchpatch, boost, libpulseaudio }:
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, boost, libpulseaudio, installShellFiles }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "pamixer";
+> -  version = "1.4";
+> +  version = "unstable-2021-03-29";
+
+currently having a version starting with unstable messes up `builtins.parseDrvName` and  `nix run`
+my recommendation is to either set `meta.mainProgram` (what i would probably do) or use some other style of version, which there is an ongoing discussion about normalization: https://github.com/NixOS/rfcs/pull/107
