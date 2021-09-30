@@ -1,67 +1,36 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry2nix: 1.20.0 -> 1.21.0
-Date: Thu, 30 Sep 2021 02:36:52 +0000
-Message-ID: <139987.patch.c779050edb56@nixpkgs.nixlore.dev>
-In-Reply-To: <139987@nixpkgs.nixlore.dev>
-References: <139987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] less: improve default settings
+Date: Thu, 30 Sep 2021 02:38:20 +0000
+Message-ID: <139988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139987/commits/c779050edb56f5958d28af7aec444c14f6a18163
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/poetry2nix/poetry2nix/default.nix   | 5 ++++-
- pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix | 7 +++++++
- 2 files changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-index 22ab12149285..dae0a02b6175 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   # Poetry2nix version
--  version = "1.20.0";
-+  version = "1.21.0";
- 
-   inherit (poetryLib) isCompatible readTOML moduleName;
- 
-@@ -339,6 +339,9 @@ lib.makeScope pkgs.newScope (self: {
-             ) { inherit app; };
-           };
- 
-+          # Extract position from explicitly passed attrs so meta.position won't point to poetry2nix internals
-+          pos = builtins.unsafeGetAttrPos (lib.elemAt (lib.attrNames attrs) 0) attrs;
-+
-           meta = lib.optionalAttrs (lib.hasAttr "description" pyProject.tool.poetry)
-             {
-               inherit (pyProject.tool.poetry) description;
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-index daf536561f11..ab1a5324c98e 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-@@ -156,6 +156,12 @@ self: super:
-     }
-   );
- 
-+  cheroot = super.cheroot.overridePythonAttrs (
-+    old: {
-+      dontPreferSetupPy = true;
-+    }
-+  );
-+
-   colour = super.colour.overridePythonAttrs (
-     old: {
-       buildInputs = (old.buildInputs or [ ]) ++ [ self.d2to1 ];
-@@ -547,6 +553,7 @@ self: super:
-         self.pytestrunner
-         self.cryptography
-         self.pyjwt
-+        self.setuptools-scm-git-archive
-       ];
-     }
-   );
+`git` and `less` were interacting poorly after #128916; this restores the old behaviour.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139988
+base-commit: bf84010052ebf0396465f66ca6a544daf52cf9e8
