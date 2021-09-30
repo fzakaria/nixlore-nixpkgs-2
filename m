@@ -1,114 +1,34 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.8 -> 5.14.9
-Date: Thu, 30 Sep 2021 22:54:16 +0000
-Message-ID: <140092.c931757854@nixpkgs.nixlore.dev>
-In-Reply-To: <140092@nixpkgs.nixlore.dev>
-References: <140092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lab: 0.22.0 -> 0.23.0
+Date: Thu, 30 Sep 2021 23:11:56 +0000
+Message-ID: <140095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140092#issuecomment-931757854
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140095
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  11 packages marked as broken and skipped:
+###### Things done
 
-- linuxKernel.packages.linux_xanmod.anbox
-- linuxKernel.packages.linux_xanmod.ixgbevf
-- linuxKernel.packages.linux_xanmod.mxu11x0
-- linuxKernel.packages.linux_xanmod.ndiswrapper
-- linuxKernel.packages.linux_xanmod.phc-intel
-- linuxKernel.packages.linux_xanmod.r8125
-- linuxKernel.packages.linux_xanmod.rtl8723bs
-- linuxKernel.packages.linux_xanmod.rtlwifi_new
-- linuxKernel.packages.linux_xanmod.sch_cake
-- linuxKernel.packages.linux_xanmod.tbs
-- linuxKernel.packages.linux_xanmod.xmm7360-pci
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  8 packages failed to build:
-
-- linuxKernel.packages.linux_xanmod.amdgpu-pro
-- linuxKernel.packages.linux_xanmod.bpftrace
-- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
-- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
-- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_xanmod.perf
-- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
-
-  71 packages built:
-
-- linuxKernel.kernels.linux_xanmod
-- linuxKernel.packages.linux_xanmod.acpi_call
-- linuxKernel.packages.linux_xanmod.akvcam
-- linuxKernel.packages.linux_xanmod.apfs
-- linuxKernel.packages.linux_xanmod.asus-wmi-sensors
-- linuxKernel.packages.linux_xanmod.batman_adv
-- linuxKernel.packages.linux_xanmod.bbswitch
-- linuxKernel.packages.linux_xanmod.bcc
-- linuxKernel.packages.linux_xanmod.broadcom_sta
-- linuxKernel.packages.linux_xanmod.can-isotp
-- linuxKernel.packages.linux_xanmod.chipsec
-- linuxKernel.packages.linux_xanmod.cpupower
-- linuxKernel.packages.linux_xanmod.cryptodev
-- linuxKernel.packages.linux_xanmod.ddcci-driver
-- linuxKernel.packages.linux_xanmod.digimend
-- linuxKernel.packages.linux_xanmod.dpdk-kmods
-- linuxKernel.packages.linux_xanmod.ena
-- linuxKernel.packages.linux_xanmod.evdi
-- linuxKernel.packages.linux_xanmod.facetimehd
-- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
-- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
-- linuxKernel.packages.linux_xanmod.hid-nintendo
-- linuxKernel.packages.linux_xanmod.hyperv-daemons
-- linuxKernel.packages.linux_xanmod.intel-speed-select
-- linuxKernel.packages.linux_xanmod.isgx
-- linuxKernel.packages.linux_xanmod.it87
-- linuxKernel.packages.linux_xanmod.jool
-- linuxKernel.packages.linux_xanmod.kvmfr
-- linuxKernel.packages.linux_xanmod.lttng-modules
-- linuxKernel.packages.linux_xanmod.mba6x_bl
-- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
-- linuxKernel.packages.linux_xanmod.mwprocapture
-- linuxKernel.packages.linux_xanmod.netatop
-- linuxKernel.packages.linux_xanmod.nvidia_x11
-- linuxKernel.packages.linux_xanmod.nvidiabl
-- linuxKernel.packages.linux_xanmod.oci-seccomp-bpf-hook
-- linuxKernel.packages.linux_xanmod.openafs
-- linuxKernel.packages.linux_xanmod.openafs_1_9
-- linuxKernel.packages.linux_xanmod.openrazer
-- linuxKernel.packages.linux_xanmod.ply
-- linuxKernel.packages.linux_xanmod.r8168
-- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
-- linuxKernel.packages.linux_xanmod.rtl8192eu
-- linuxKernel.packages.linux_xanmod.rtl8812au
-- linuxKernel.packages.linux_xanmod.rtl8814au
-- linuxKernel.packages.linux_xanmod.rtl8821au
-- linuxKernel.packages.linux_xanmod.rtl8821ce
-- linuxKernel.packages.linux_xanmod.rtl8821cu
-- linuxKernel.packages.linux_xanmod.rtl88x2bu
-- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
-- linuxKernel.packages.linux_xanmod.rtw89
-- linuxKernel.packages.linux_xanmod.sysdig
-- linuxKernel.packages.linux_xanmod.system76
-- linuxKernel.packages.linux_xanmod.system76-acpi
-- linuxKernel.packages.linux_xanmod.system76-io
-- linuxKernel.packages.linux_xanmod.systemtap
-- linuxKernel.packages.linux_xanmod.tmon
-- linuxKernel.packages.linux_xanmod.tp_smapi
-- linuxKernel.packages.linux_xanmod.turbostat
-- linuxKernel.packages.linux_xanmod.tuxedo-keyboard
-- linuxKernel.packages.linux_xanmod.usbip
-- linuxKernel.packages.linux_xanmod.v4l2loopback
-- linuxKernel.packages.linux_xanmod.v86d
-- linuxKernel.packages.linux_xanmod.veikk-linux-driver
-- linuxKernel.packages.linux_xanmod.vendor-reset
-- linuxKernel.packages.linux_xanmod.vhba
-- linuxKernel.packages.linux_xanmod.virtualbox
-- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
-- linuxKernel.packages.linux_xanmod.xpadneo
-- linuxKernel.packages.linux_xanmod.zenpower
-- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140095
+base-commit: 68073dea55aaf4f08c0586846d32dc5d837cb0ba
