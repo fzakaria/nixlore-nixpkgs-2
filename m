@@ -1,34 +1,49 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "Antonio Yang" <yanganto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rime-array: 2016-09-01 -> 2021-08-24
-Date: Thu, 30 Sep 2021 07:35:10 +0000
-Message-ID: <140008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rime-array: 2016-09-01 -> 2021-08-24
+Date: Thu, 30 Sep 2021 07:35:11 +0000
+Message-ID: <140008.patch.93b45d1ada05@nixpkgs.nixlore.dev>
+In-Reply-To: <140008@nixpkgs.nixlore.dev>
+References: <140008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140008/commits/93b45d1ada0594e9e02debe31944a01125e9918a
 X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140008
-base-commit: bc2191ec6cc2dead853d3555b9a82e9c6ba021aa
+ pkgs/data/misc/brise/fetchPackages.nix   | 4 ++--
+ pkgs/data/misc/rime-data/fetchSchema.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/brise/fetchPackages.nix b/pkgs/data/misc/brise/fetchPackages.nix
+index 92930c67cc90..97b015ed4801 100644
+--- a/pkgs/data/misc/brise/fetchPackages.nix
++++ b/pkgs/data/misc/brise/fetchPackages.nix
+@@ -4,8 +4,8 @@ fetchFromGitHub:
+ ln -sv ${fetchFromGitHub {
+   owner = "rime";
+   repo = "rime-array";
+-  rev = "9ca2b725ae52c9b3185213e3555df1f9d4f1c53f";
+-  sha256 = "0x3sifdpdivr8ssynjhc4g1zfl6h9hm9nh9p9zb9wkh1ky9z7kha";
++  rev = "d10f2f8b2aec7c7e736ace01e8a399e5ae5e7c3a";
++  hash = "sha256-4t6+gh2V57SueDp9Tn6vTuxQCZNGzjLdJEhzIEqRjdI=";
+ }} array
+ ln -sv ${fetchFromGitHub {
+   owner = "rime";
+diff --git a/pkgs/data/misc/rime-data/fetchSchema.nix b/pkgs/data/misc/rime-data/fetchSchema.nix
+index 7bf7d8477c5e..74092acd5c8c 100644
+--- a/pkgs/data/misc/rime-data/fetchSchema.nix
++++ b/pkgs/data/misc/rime-data/fetchSchema.nix
+@@ -5,8 +5,8 @@ mkdir -p package/rime
+ ln -sv ${fetchFromGitHub {
+   owner = "rime";
+   repo = "rime-array";
+-  rev = "8514193da939bc8888ad6a744f5e5921d4baebc7";
+-  sha256 = "1fy7pcq7d8m0wzkkhklmv6p370ms9lqc1zpndyy2xjamzrbb9l83";
++  rev = "d10f2f8b2aec7c7e736ace01e8a399e5ae5e7c3a";
++  hash = "sha256-4t6+gh2V57SueDp9Tn6vTuxQCZNGzjLdJEhzIEqRjdI=";
+ }} package/rime/array
+ ln -sv ${fetchFromGitHub {
+   owner = "rime";
