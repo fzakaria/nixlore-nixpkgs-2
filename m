@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.21.3 -> 0.22.4
-Date: Thu, 30 Sep 2021 12:03:22 +0000
-Message-ID: <139809.merged.1633003402@nixpkgs.nixlore.dev>
-In-Reply-To: <139809@nixpkgs.nixlore.dev>
-References: <139809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3: 1.26.6 -> 1.26.7
+Date: Thu, 30 Sep 2021 12:04:22 +0000
+Message-ID: <139871.c931259161@nixpkgs.nixlore.dev>
+In-Reply-To: <139871@nixpkgs.nixlore.dev>
+References: <139871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139809
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139871#issuecomment-931259161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2da24d2b0232e581a680fd87c996fd1ce008c61.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 139871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- python39Packages.urllib3
