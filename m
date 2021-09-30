@@ -1,36 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_perlPackages.GraphicsTIFF:_9_=E2=86=92_16?=
-Date: Thu, 30 Sep 2021 19:18:43 +0000
-Message-ID: <140067.patch.10ba98391855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_perlPackages.ImagePNGLibpng:_0.56_=E2=86=92_0.57?=
+Date: Thu, 30 Sep 2021 19:18:44 +0000
+Message-ID: <140067.patch.70517278f143@nixpkgs.nixlore.dev>
 In-Reply-To: <140067@nixpkgs.nixlore.dev>
 References: <140067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140067/commits/10ba9839185513c5d973c50fed7ffd4c618e7732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140067/commits/70517278f143d7fe9217da4871e2daecb546293d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://metacpan.org/release/RATCLIFFE/Graphics-TIFF-16/source/Changes
+https://metacpan.org/release/BKB/Image-PNG-Libpng-0.57/source/Changes
+
+Possible breaking changes:
+- Remove any2gray (is now in Image::PNG::Data) – does not seem to be used in gscan2pdf (only consumer of this library in Nixpkgs)
 ---
  pkgs/top-level/perl-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 13949955c825..1e21251c315c 100644
+index 1e21251c315c..b081a81e887c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9262,10 +9262,10 @@ let
+@@ -10454,10 +10454,10 @@ let
  
-   GraphicsTIFF = buildPerlPackage {
-     pname = "Graphics-TIFF";
--    version = "9";
-+    version = "16";
+   ImagePNGLibpng = buildPerlPackage {
+     pname = "Image-PNG-Libpng";
+-    version = "0.56";
++    version = "0.57";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/R/RA/RATCLIFFE/Graphics-TIFF-9.tar.gz";
--      sha256 = "1n1r9r7f6hp2s6l361pyvb1i1pm9xqy0w9n3z5ygm7j64160kz9a";
-+      sha256 = "Kv0JTCBGnvp8+cMmDjzuqd4Qw9r+BjOo0eJC405OOdg=";
+       url = "mirror://cpan/authors/id/B/BK/BKB/Image-PNG-Libpng-0.56.tar.gz";
+-      sha256 = "1nf7qcql7b2w98i859f76q1vb4b2zd0k0ypjbsw7ngs2zzmvzyzs";
++      sha256 = "+vu/6/9CP3u4XvJ6MEH7YpG1AzbHpYIiSlysQzHDx9k=";
      };
-     buildInputs = [ pkgs.libtiff ExtUtilsDepends ExtUtilsPkgConfig ];
-     propagatedBuildInputs = [ Readonly ];
+     buildInputs = [ pkgs.libpng ];
+     meta = {
