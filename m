@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: init at 0.0.0+unstable=2021-09-26
-Date: Thu, 30 Sep 2021 16:31:38 +0000
-Message-ID: <139573.rc719575794@nixpkgs.nixlore.dev>
-In-Reply-To: <139573.rc719516609@nixpkgs.nixlore.dev>
-References: <139573@nixpkgs.nixlore.dev> <139573.rc719516609@nixpkgs.nixlore.dev>
+Subject: Re: nix-build fails during setuptoolsBuildPhase, but nix-shell executes it fine
+Date: Thu, 30 Sep 2021 16:33:38 +0000
+Message-ID: <139648.c931481981@nixpkgs.nixlore.dev>
+In-Reply-To: <139648@nixpkgs.nixlore.dev>
+References: <139648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139573#discussion_r719575794
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139648#issuecomment-931481981
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    ''
-> +    else ''
-> +      ${bqn-path} genRuntime ${mlochbaum-bqn}
-> +    '';
-> +
-> +  makeFlags = [
-> +    "CC=${stdenv.cc.targetPrefix}cc"
-> +    "single-c"
-
-No. I just tried the easiest one.
+`arch_list` is populated by checking the available CUDA devices which is not possible in the nix build sandbox, so it is to be expected that it doesn't succeed when using `nix-build`. Seems like you may need to set `TORCH_CUDA_ARCH_LIST` as well: <https://github.com/pytorch/pytorch/blob/8130157504e4a8d289e8cb0ae57d81da53bb037f/torch/utils/cpp_extension.py#L1582-L1615>
