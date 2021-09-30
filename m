@@ -1,81 +1,37 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rhythmbox Python plugins don't work
-Date: Thu, 30 Sep 2021 20:39:02 +0000
-Message-ID: <140078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.restfly: 1.4.1 -> 1.4.2
+Date: Thu, 30 Sep 2021 20:39:03 +0000
+Message-ID: <140079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140078
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Rhythmbox ships a bunch of plugins that are written in Python, but they don't seem to work in Rhythmbox as it's currently packaged.
+###### Motivation for this change
+Update to latest upstream release 1.4.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `rhythmbox`
-2. Look in the settings, in the plugins tab
-3. Observe that a large number of plugins (e.g. for replaygain support) are missing
+Change log: https://github.com/SteveMcGrath/restfly/blob/master/CHANGELOG.md#142
 
-### Expected behavior
-Rhythmbox's Python plugins should be usable.
+###### Things done
 
-### Additional context
-I got some way towards fixing this with the following overlay:
-
-```nix
-  (self: super: {
-    rhythmbox = super.rhythmbox.overrideAttrs (old: {
-      configureFlags = (old.configureFlags or []) ++ [
-        "--enable-python"
-      ];
-      buildInputs = (old.buildInputs or []) ++ [
-        super.python3Packages.pygobject3
-        super.gobject-introspection
-      ];
-    });
-  })
-```
-
-which at least makes the Python plugins show up in the settings menu, but enabling them fails, printing the following to xsession-errors:
-
-```
-Sep 30 21:33:15 the .rhythmbox-wrap[743623]: Error initializing Python Plugin Loader: PyGObject initialization failed
-Sep 30 21:33:15 the xsession[743623]: ImportError: could not import gobject (error was: ModuleNotFoundError("No module named 'gi'"))
-Sep 30 21:33:15 the .rhythmbox-wrap[743623]: Please check the installation of all the Python related packages required by libpeas and try again
-Sep 30 21:33:15 the .rhythmbox-wrap[743623]: Loader 'python3' is not a valid PeasPluginLoader instance
-```
-
-I tried setting `strictDeps = false;` as suggested in other issues related to gobject-introspection, and also adding gobject-introspection to nativeBuildInputs, but couldn't get any closer to getting the plugins working.
-
-### Notify maintainers
-@rasendubi
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.63, NixOS, 21.05.3065.b3083bc6933 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(ash): `"home-manager-21.05, nixos-unstable-21.11pre318500.51bcdc4cdaa"`
- - channels(root): `"nixos-21.05.3065.b3083bc6933"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/140078
+GitHub: https://github.com/NixOS/nixpkgs/pull/140079
+base-commit: 48eba3e35c10d11b709af420f96a346022a6fc55
