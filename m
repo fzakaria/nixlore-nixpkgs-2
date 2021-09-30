@@ -1,27 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
-Date: Thu, 30 Sep 2021 06:07:42 +0000
-Message-ID: <139755.rc719084894@nixpkgs.nixlore.dev>
-In-Reply-To: <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
-References: <139755@nixpkgs.nixlore.dev> <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-java-format: fix for jdk 16
+Date: Thu, 30 Sep 2021 06:09:43 +0000
+Message-ID: <139997.rc719085870@nixpkgs.nixlore.dev>
+In-Reply-To: <139997.rc719078236@nixpkgs.nixlore.dev>
+References: <139997@nixpkgs.nixlore.dev> <139997.rc719078236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719084894
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719085870
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/lutils/default.nix b/pkgs/development/ocaml-modules/lutils/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/tools/google-java-format/default.nix b/pkgs/development/tools/google-java-format/default.nix
+> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
 > [...]
-> +  src = fetchurl {
-> +    url = "http://www-verimag.imag.fr/DIST-TOOLS/SYNCHRONE/pool/lutils.1.51.2.tgz";
-> +    sha512 = "f94696be379c62e888410ec3d940c888ca4b607cf59c2e364e93a2a694da65ebe6d531107198b795e80eecc3c6865eedb02659c7e7c4e15c9b28d74aa35d09f8";
-> +  };
-> +
-> +  buildInputs = [
-> +    ocaml
-> +    findlib
+> -      --add-flags "-jar $out/share/google-java-format/google-java-format.jar"
+> +        --argv0 ${pname} \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" \
+> +        --add-flags "-jar ${src}"
 
-These are not needed: `buildDunePackage` adds them for you.
+Restored the `install` command. I'm curious about the other approach, though.
