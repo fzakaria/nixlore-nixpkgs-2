@@ -1,35 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.herepy: 3.5.3 -> 3.5.4
-Date: Thu, 30 Sep 2021 20:09:14 +0000
-Message-ID: <140073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.herepy: 3.5.3 -> 3.5.4
+Date: Thu, 30 Sep 2021 20:09:15 +0000
+Message-ID: <140073.patch.5a5c73cae687@nixpkgs.nixlore.dev>
+In-Reply-To: <140073@nixpkgs.nixlore.dev>
+References: <140073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140073/commits/5a5c73cae68717ca6a9bc29475264762c847ccca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.5.4
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140073
-base-commit: 48eba3e35c10d11b709af420f96a346022a6fc55
+ pkgs/development/python-modules/herepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
+index 9b1a50a532fa..4b1d5913f7f8 100644
+--- a/pkgs/development/python-modules/herepy/default.nix
++++ b/pkgs/development/python-modules/herepy/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "herepy";
+-  version = "3.5.3";
++  version = "3.5.4";
+ 
+   disabled = pythonOlder "3.5";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "abdullahselek";
+     repo = "HerePy";
+     rev = version;
+-    sha256 = "sha256-05x3EQoyv38j4UcixN0sf5BI2oTjfasAIQyZqQSjdPM=";
++    sha256 = "0wnkyrzpahxg7yh2qf149fzgs4x2jx3lf458syzz3crm7qix2hsk";
+   };
+ 
+   postPatch = ''
