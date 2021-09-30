@@ -1,15 +1,22 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: direwolf does not build: libgps API version might be incompatible
-Date: Thu, 30 Sep 2021 17:15:56 +0000
-Message-ID: <140059.c931512515@nixpkgs.nixlore.dev>
-In-Reply-To: <140059@nixpkgs.nixlore.dev>
-References: <140059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: add support for Darwin
+Date: Thu, 30 Sep 2021 17:40:43 +0000
+Message-ID: <140058.rc719625481@nixpkgs.nixlore.dev>
+In-Reply-To: <140058.patch.f848a875360c@nixpkgs.nixlore.dev>
+References: <140058@nixpkgs.nixlore.dev> <140058.patch.f848a875360c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140059#issuecomment-931512515
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140058#discussion_r719625481
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. Someone else had pointed this out the other day and I had been looking into it. The current stable version of direwolf doesn't support the latest version of gpsd, but that may only be because of the version check that we could override with a patch until it is fixed upstream. Will try to open a PR when I get a chance, but need to test out my theory first.
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -36,7 +36,6 @@ buildGoModule rec {
+>    meta = with lib; {
+>      homepage = "https://tailscale.com";
+>      description = "The node agent for Tailscale, a mesh VPN built on WireGuard";
+> -    platforms = platforms.linux;
+
+Why was this removed? Shouldn't this be `platforms.linux ++ platforms.darwin`?
