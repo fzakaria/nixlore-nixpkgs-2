@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Wed, 29 Sep 2021 23:15:18 +0000
-Message-ID: <138343.c930613657@nixpkgs.nixlore.dev>
+Date: Thu, 30 Sep 2021 08:58:11 +0000
+Message-ID: <138343.r767584617@nixpkgs.nixlore.dev>
 In-Reply-To: <138343@nixpkgs.nixlore.dev>
 References: <138343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-930613657
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#pullrequestreview-767584617
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built locally ran -help / -version commands.
+Approved.
 
-All changes minus one applied, thanks @SuperSandro2000  for the pointer of how vk-messenger make a switch-like control structure for multiple platforms, the nix-expression in way better now.
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
