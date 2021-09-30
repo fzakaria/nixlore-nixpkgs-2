@@ -1,35 +1,27 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocryptfs: ensure fusermount setuid wrapper is used if present
-Date: Thu, 30 Sep 2021 16:03:33 +0000
-Message-ID: <140057.patch.209b1e43471a@nixpkgs.nixlore.dev>
-In-Reply-To: <140057@nixpkgs.nixlore.dev>
-References: <140057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 183 -> 185
+Date: Thu, 30 Sep 2021 16:03:41 +0000
+Message-ID: <140056.rc719553586@nixpkgs.nixlore.dev>
+In-Reply-To: <140056.patch.589e03f10909@nixpkgs.nixlore.dev>
+References: <140056@nixpkgs.nixlore.dev> <140056.patch.589e03f10909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140057/commits/209b1e43471a853883ca3c862006894585baeb01
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140056#discussion_r719553586
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gocryptfs/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -9,17 +9,22 @@
+> [...]
+>  
+>    patches = [
+>      ./ignore_links.patch
+> +
+> +    # due to https://salsa.debian.org/reproducible-builds/diffoscope/-/commit/953a599c2b903298b038b34abf515cea69f4fc19
+> +    # the version detection of LLVM is broken and the comparison result is compared against
+> +    # the expected result from LLVM 10 (rather than 7 which is our default).
+> +    ./fix-tests.patch
 
-diff --git a/pkgs/tools/filesystems/gocryptfs/default.nix b/pkgs/tools/filesystems/gocryptfs/default.nix
-index 8cb9d58bc4ea..2211d0e3103e 100644
---- a/pkgs/tools/filesystems/gocryptfs/default.nix
-+++ b/pkgs/tools/filesystems/gocryptfs/default.nix
-@@ -51,9 +51,11 @@ buildGoModule rec {
-     popd
-   '';
- 
-+  # use --suffix here to ensure we don't shadow /run/wrappers/bin/fusermount,
-+  # as the setuid wrapper is required to use gocryptfs as non-root on NixOS
-   postInstall = ''
-     wrapProgram $out/bin/gocryptfs \
--      --prefix PATH : ${lib.makeBinPath [ fuse ]}
-+      --suffix PATH : ${lib.makeBinPath [ fuse ]}
-     ln -s $out/bin/gocryptfs $out/bin/mount.fuse.gocryptfs
-   '';
- 
+This isn't reported yet, but I'm still awaiting approval for my salsa.debian.org and since it seems so hard to report bugs there (need another account, awaiting approval), I'm kinda loosing my motivation :sweat_smile:
