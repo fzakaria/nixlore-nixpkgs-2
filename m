@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: channel.nixos.org out-of-sync
-Date: Thu, 30 Sep 2021 12:15:34 +0000
-Message-ID: <140026.c931267176@nixpkgs.nixlore.dev>
-In-Reply-To: <140026@nixpkgs.nixlore.dev>
-References: <140026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.total-connect-client: 2021.7.1 -> 2021.8.3
+Date: Thu, 30 Sep 2021 12:16:42 +0000
+Message-ID: <140023.c931267994@nixpkgs.nixlore.dev>
+In-Reply-To: <140023@nixpkgs.nixlore.dev>
+References: <140023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140026#issuecomment-931267176
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140023#issuecomment-931267994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's Fastly in front of S3.  I thought that the incorrectly set caching was resolved in https://github.com/NixOS/nixos-org-configurations/issues/169  @zimbatm knows most about this.
+Result of `nixpkgs-review pr 140023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.total-connect-client
+- python39Packages.total-connect-client
