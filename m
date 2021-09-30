@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img: init 0.5.11
-Date: Thu, 30 Sep 2021 18:40:06 +0000
-Message-ID: <139917.c931570655@nixpkgs.nixlore.dev>
-In-Reply-To: <139917@nixpkgs.nixlore.dev>
-References: <139917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] higan: 110 -> 115+unstable=2021-08-18
+Date: Thu, 30 Sep 2021 18:44:01 +0000
+Message-ID: <140043.merged.1633027441@nixpkgs.nixlore.dev>
+In-Reply-To: <140043@nixpkgs.nixlore.dev>
+References: <140043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139917#issuecomment-931570655
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140043
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fun fact: this broke stuff (not your fault really)
-https://github.com/NixOS/nixpkgs/pull/140063
+Merged into master as b1c55743b6e2d193ac56fa8514b80bcef5d60c05.
