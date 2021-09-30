@@ -1,36 +1,39 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jre_minimal: document how to use a headless JDK
-Date: Thu, 30 Sep 2021 08:35:48 +0000
-Message-ID: <140013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jre_minimal: document how to use a headless JDK
+Date: Thu, 30 Sep 2021 08:35:49 +0000
+Message-ID: <140013.patch.4236dfe203c2@nixpkgs.nixlore.dev>
+In-Reply-To: <140013@nixpkgs.nixlore.dev>
+References: <140013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140013/commits/4236dfe203c24c1cee4b6705fed9c36e90115e8b
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To get a properly small/minimal closure size
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For a smaller image
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140013
-base-commit: 89cf874d9d911ec46d6633ae32cb36eb8914c28c
+ doc/languages-frameworks/java.section.md | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+index 77919d43f748..371bdf6323fb 100644
+--- a/doc/languages-frameworks/java.section.md
++++ b/doc/languages-frameworks/java.section.md
+@@ -72,6 +72,15 @@ in
+   ...
+ ```
+ 
++You can also specify what JDK your JRE should be based on, for example
++selecting a 'headless' build to avoid including a link to GTK+:
++
++```nix
++my_jre = pkgs.jre_minimal.override {
++  jdk = jdk11_headless;
++};
++```
++
+ Note all JDKs passthru `home`, so if your application requires
+ environment variables like `JAVA_HOME` being set, that can be done in a
+ generic fashion with the `--set` argument of `makeWrapper`:
