@@ -1,13 +1,13 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-java-format: fix for jdk 16
-Date: Thu, 30 Sep 2021 17:55:42 +0000
-Message-ID: <139997.rc719635731@nixpkgs.nixlore.dev>
-In-Reply-To: <139997.patch.4725dfecf6e9@nixpkgs.nixlore.dev>
-References: <139997@nixpkgs.nixlore.dev> <139997.patch.4725dfecf6e9@nixpkgs.nixlore.dev>
+Date: Thu, 30 Sep 2021 18:09:50 +0000
+Message-ID: <139997.rc719645597@nixpkgs.nixlore.dev>
+In-Reply-To: <139997.rc719635731@nixpkgs.nixlore.dev>
+References: <139997@nixpkgs.nixlore.dev> <139997.rc719635731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719635731
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719645597
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      --add-flags "-jar $out/share/google-java-format/google-java-format.jar"
 > +    mkdir -p $out/{bin,${pname}/share}
 
-This should be `share/${pname}` (but also probably redundant because of `install -D` makes it work)
-
-(I am starting to think I am too annoying with too many comments)
+I just made that revision too quickly, thanks for catching it. Hopefully it's good to go now.
