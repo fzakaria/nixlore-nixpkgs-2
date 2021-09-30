@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrs: 0.8.12 -> 0.9.0
-Date: Thu, 30 Sep 2021 09:32:14 +0000
-Message-ID: <140018.c931136735@nixpkgs.nixlore.dev>
-In-Reply-To: <140018@nixpkgs.nixlore.dev>
-References: <140018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] linux_5_13: drop
+Date: Thu, 30 Sep 2021 09:36:56 +0000
+Message-ID: <140017.c931143154@nixpkgs.nixlore.dev>
+In-Reply-To: <140017@nixpkgs.nixlore.dev>
+References: <140017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140018#issuecomment-931136735
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140017#issuecomment-931143154
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your PR description mentions `link rocksdb dynamically`. Is the inclusion of the macOS security framework related to dynamic linking?
+@ofborg eval
