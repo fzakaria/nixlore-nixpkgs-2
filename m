@@ -1,39 +1,34 @@
 From: "Josh Robson Chase" <josh@robsonchase.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/systemd-boot: Update test for version regexp
-Date: Thu, 30 Sep 2021 14:51:56 +0000
-Message-ID: <140046.patch.f275d82a2fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/systemd-boot: Fix installed version regexp
+Date: Thu, 30 Sep 2021 14:51:57 +0000
+Message-ID: <140046.patch.1d5ffa8cac35@nixpkgs.nixlore.dev>
 In-Reply-To: <140046@nixpkgs.nixlore.dev>
 References: <140046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046/commits/f275d82a2fa655e69fd9775b7e183f688ef11979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046/commits/1d5ffa8cac35c4d1dbae6506ac10913deb1320b5
 X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fail since the regexp in systemd-boot-builder.py won't match
-the '.' in the version string.
+The regexp was only matching numbers and not the '.', so everyone using
+systemd-boot would always see `could not find any previously installed
+systemd-boot` on a `nixos-rebuild`.
 ---
- nixos/tests/systemd-boot.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 3c93cb82d646..efcbf71c597b 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -79,12 +79,12 @@ in
-       machine.succeed(
-           """
-         find /boot -iname '*.efi' -print0 | \
--        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 001 ####/' '{}'
-+        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
-       """
-       )
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 7134b4321630..27b2abc1eabc 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -218,7 +218,7 @@ def main() -> None:
+         sdboot_status = subprocess.check_output(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "status"], universal_newlines=True)
  
-       output = machine.succeed("/run/current-system/bin/switch-to-configuration boot")
--      assert "updating systemd-boot from 001 to " in output
-+      assert "updating systemd-boot from 000.0 to " in output
-     '';
-   };
- }
+         # See status_binaries() in systemd bootctl.c for code which generates this
+-        m = re.search("^\W+File:.*/EFI/(BOOT|systemd)/.*\.efi \(systemd-boot (\d+)\)$",
++        m = re.search("^\W+File:.*/EFI/(BOOT|systemd)/.*\.efi \(systemd-boot ([\d.]+)[^)]*\)$",
+                       sdboot_status, re.IGNORECASE | re.MULTILINE)
+         if m is None:
+             print("could not find any previously installed systemd-boot")
