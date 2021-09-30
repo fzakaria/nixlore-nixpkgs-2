@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "emptyflask" <emptyflask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.{uucd,uucp}:_13.0.0_=E2=86=92_14.?= =?utf-8?q?0.0?=
-Date: Thu, 30 Sep 2021 05:55:49 +0000
-Message-ID: <139800.merged.1632981349@nixpkgs.nixlore.dev>
-In-Reply-To: <139800@nixpkgs.nixlore.dev>
-References: <139800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-java-format: fix for jdk 16
+Date: Thu, 30 Sep 2021 05:56:13 +0000
+Message-ID: <139997.rc719080196@nixpkgs.nixlore.dev>
+In-Reply-To: <139997.rc719078236@nixpkgs.nixlore.dev>
+References: <139997@nixpkgs.nixlore.dev> <139997.rc719078236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139800
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139997#discussion_r719080196
+X-GitHub-Login: emptyflask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 824043e09c9421d6750f60abca9b23d7699868ea.
+> diff --git a/pkgs/development/tools/google-java-format/default.nix b/pkgs/development/tools/google-java-format/default.nix
+> @@ -17,11 +17,14 @@ stdenv.mkDerivation rec {
+> [...]
+> -      --add-flags "-jar $out/share/google-java-format/google-java-format.jar"
+> +        --argv0 ${pname} \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED" \
+> +        --add-flags "--add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" \
+> +        --add-flags "-jar ${src}"
+
+I saw that being done in `pkgs/games/unciv/default.nix` and some others... Would using `src` like this end up breaking due to garbage collection then?
