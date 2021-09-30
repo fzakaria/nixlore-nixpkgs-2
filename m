@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNodeModules: init
-Date: Mon, 27 Sep 2021 11:51:24 +0000
-Message-ID: <128749.c927797550@nixpkgs.nixlore.dev>
-In-Reply-To: <128749@nixpkgs.nixlore.dev>
-References: <128749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix default pager environment
+Date: Thu, 30 Sep 2021 02:38:49 +0000
+Message-ID: <128916.rc719014425@nixpkgs.nixlore.dev>
+In-Reply-To: <128916.rc663989291@nixpkgs.nixlore.dev>
+References: <128916@nixpkgs.nixlore.dev> <128916.rc663989291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128749#issuecomment-927797550
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r719014425
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth thank you for your idea. I am a little at capacity right now, but I have added testing this approach on my task list for as soon as I get a bit more time.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -18,7 +18,8 @@ in
+>  
+>      environment.variables =
+>        { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+> -        PAGER = mkDefault "less -R";
+> +        PAGER = mkDefault "less";
+> +        LESS = mkDefault "-R";
+
+https://github.com/NixOS/nixpkgs/pull/139988 is what I arrived at, FYI.
