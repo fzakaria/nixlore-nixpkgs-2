@@ -1,37 +1,39 @@
-From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
+From: "Josh Robson Chase" <josh@robsonchase.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/systemd-boot: Fix installed version regexp
-Date: Thu, 30 Sep 2021 14:51:55 +0000
-Message-ID: <140046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/systemd-boot: Update test for version regexp
+Date: Thu, 30 Sep 2021 14:51:56 +0000
+Message-ID: <140046.patch.f275d82a2fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <140046@nixpkgs.nixlore.dev>
+References: <140046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046/commits/f275d82a2fa655e69fd9775b7e183f688ef11979
 X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The regexp was only matching numbers and not the '.', so everyone using
-systemd-boot would always see `could not find any previously installed
-systemd-boot` on a `nixos-rebuild`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  ~- [ ] x86_64-darwin~
-  ~- [ ] aarch64-darwin~
-~- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))~
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` *<- Not sure if this is relevant?*
-~- [ ] Tested execution of all binary files (usually in `./result/bin/`)~
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  ~- [ ] (Package updates) Added a release notes entry if the change is major or breaking~
-  ~- [ ] (Module updates) Added a release notes entry if the change is significant~
-  ~- [ ] (Module addition) Added a release notes entry if adding a new NixOS module~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This should fail since the regexp in systemd-boot-builder.py won't match
+the '.' in the version string.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140046
-base-commit: e48e2cf9c057ca22d65fcda6c403016951ff263e
+ nixos/tests/systemd-boot.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 3c93cb82d646..efcbf71c597b 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -79,12 +79,12 @@ in
+       machine.succeed(
+           """
+         find /boot -iname '*.efi' -print0 | \
+-        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 001 ####/' '{}'
++        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
+       """
+       )
+ 
+       output = machine.succeed("/run/current-system/bin/switch-to-configuration boot")
+-      assert "updating systemd-boot from 001 to " in output
++      assert "updating systemd-boot from 000.0 to " in output
+     '';
+   };
+ }
