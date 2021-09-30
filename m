@@ -1,38 +1,19 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expolitdb: 2021-09-29 -> 2021-09-30
-Date: Thu, 30 Sep 2021 15:44:43 +0000
-Message-ID: <140052.patch.c642999add45@nixpkgs.nixlore.dev>
-In-Reply-To: <140052@nixpkgs.nixlore.dev>
-References: <140052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/systemd-boot: Fix installed version regexp
+Date: Thu, 30 Sep 2021 15:48:05 +0000
+Message-ID: <140046.c931444779@nixpkgs.nixlore.dev>
+In-Reply-To: <140046@nixpkgs.nixlore.dev>
+References: <140046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140052/commits/c642999add458f1761e66aafeb19d8c504ab89c5
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140046#issuecomment-931444779
+X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changed the `0-9` to `\d` and added `[^)]+` outside of the capture group. Ready for another review pass.
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 6bdb52d68191..f83ebc928da6 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-09-29";
-+  version = "2021-09-30";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7SV7qLREyOPCTn9CFjxmdfIJUb4VO82KsUQvVKPfEpA=";
-+    sha256 = "sha256-chGmv6zeiYKNY8oA54FmVU7RGXd+uM6MHfUQXb6YfqE=";
-   };
- 
-   installPhase = ''
+I'm still on the fence about capturing vs not capturing the extra suffix like in the arch case. Could be swayed either way.
+
+I'm also not sure that [this check](https://github.com/NixOS/nixpkgs/blob/b8ad1c3282774603042b3c7bc2aed74bb5fe1cdb/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L227) is actually correct. Should it be "always upgrade and never downgrade" or "make it match the version the module expects?" If the later, an equivalence check would be better than the string order.
