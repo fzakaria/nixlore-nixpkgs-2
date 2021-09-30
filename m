@@ -1,37 +1,37 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget2: 1.99.2 -> 2.0.0
-Date: Thu, 30 Sep 2021 23:34:27 +0000
-Message-ID: <140090.c931779092@nixpkgs.nixlore.dev>
-In-Reply-To: <140090@nixpkgs.nixlore.dev>
-References: <140090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: switch to rfc42 style settings
+Date: Thu, 30 Sep 2021 23:41:44 +0000
+Message-ID: <140096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140090#issuecomment-931779092
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140096
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot use `nixpkgs-review` to build this, it says "Nothing to be built" (same with the other PR):
+TODO add example before merging
+###### Motivation for this change
 
-```
- nixpkgs-review pr 140090
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/140090/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 7, done.
-remote: Counting objects: 100% (7/7), done.
-remote: Compressing objects: 100% (6/6), done.
-remote: Total 7 (delta 0), reused 3 (delta 0), pack-reused 0
-Unpacking objects: 100% (7/7), 16.01 KiB | 298.00 KiB/s, done.
-From https://github.com/NixOS/nixpkgs
- + 7e4da1d1940...6ff40871c0a refs/pull/140090/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /Users/smancill/.cache/nixpkgs-review/pr-140090/nixpkgs 9a23237031b385945132c8dac7d7ad97ece67408
-Preparing worktree (detached HEAD 9a23237031b)
-Updating files: 100% (28128/28128), done.
-HEAD is now at 9a23237031b Merge pull request #139989 from zhaofengli/bochs-nogui
-$ git merge --no-commit --no-ff 6ff40871c0a5873ef510ff10a1edbef327bc6ae6
-Automatic merge went well; stopped before committing as requested
-Nothing to be built.
+###### Things done
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/140090
-```
+as a sidenote i noticed that autologin wasn't working (atleast in a vm) which may be due to the fact that the gdm pam rules are very out of date because they were last updated when they were added many years ago. i'll try updating them
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140096
+base-commit: 107a5943bdd61e89a45b40ee81aa51675d1d9bcc
