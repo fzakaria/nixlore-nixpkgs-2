@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: init at v6.1.0
-Date: Mon, 27 Sep 2021 15:09:33 +0000
-Message-ID: <133726.merged.1632755373@nixpkgs.nixlore.dev>
-In-Reply-To: <133726@nixpkgs.nixlore.dev>
-References: <133726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.keyrings-alt: 4.0.2 -> 4.1.0
+Date: Thu, 30 Sep 2021 12:40:36 +0000
+Message-ID: <133869.c931284765@nixpkgs.nixlore.dev>
+In-Reply-To: <133869@nixpkgs.nixlore.dev>
+References: <133869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133726
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133869#issuecomment-931284765
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c88e85807ca8ad7348f514fd8ef6056e11a9cee.
+https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/keyrings-alt/default.nix
+
+already in master
