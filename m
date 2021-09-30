@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Thu, 30 Sep 2021 12:29:50 +0000
-Message-ID: <139174.rc719355853@nixpkgs.nixlore.dev>
-In-Reply-To: <139174.rc715955329@nixpkgs.nixlore.dev>
-References: <139174@nixpkgs.nixlore.dev> <139174.rc715955329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pipewire: 0.3.36 -> 0.3.38
+Date: Thu, 30 Sep 2021 13:24:31 +0000
+Message-ID: <139451.c931319936@nixpkgs.nixlore.dev>
+In-Reply-To: <139451@nixpkgs.nixlore.dev>
+References: <139451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r719355853
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139451#issuecomment-931319936
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +      rate_limit.image_per_second = mkDefault 3600;
-> +    };
-> +
-> +    # TODO: Check if this can't be put under /var/lib
-> +    environment.etc."lemmy.json".source =
-> +      settingsFormat.generate "config.hjson" cfg.settings;
-> +
-> +    services.postgresql.enable = true;
-
-Made the change, feel free to comment again if you think this could use some improvements
+Haven't encountered any regressions in the past few days of using this.
