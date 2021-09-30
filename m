@@ -1,21 +1,47 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Poetry source link on https://search.nixos.org is pointing to poetry2nix
-Date: Thu, 30 Sep 2021 02:23:15 +0000
-Message-ID: <139951.c930697224@nixpkgs.nixlore.dev>
-In-Reply-To: <139951@nixpkgs.nixlore.dev>
-References: <139951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.requests: fix dependencies for python2
+Date: Thu, 30 Sep 2021 02:35:47 +0000
+Message-ID: <139986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139951#issuecomment-930697224
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139986
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really a bigger issue in how source code locations are extracted and it isn't unique to Poetry/Poetry2nix.
+* brotlicffi does not support python 2, so only include it as a build
+  input of requests if requests is being built for python 3.
+  otherwise, fall back to brotli.
 
-The root cause is related to how `meta.position` is extracted: 
-https://github.com/NixOS/nixpkgs/blob/b4cc2a2479a7ab0f6440b2e1319221920ef72699/pkgs/stdenv/generic/make-derivation.nix#L75-L80.
-In this case `meta.position` is resolved to where Poetry2nix inherits descriptions from `pyproject.toml`/`poetry.lock`.
+* requests 2.26 release notes specify that charset-normalizer is only
+  for python 3, while chardet is only for python 2.  correct build
+  inputs to reflect this.  (charset-normalizer does not build with
+  python 2.)
 
-You can explicitly pass `pos` to `meta.position` which I just implemented in `poetry2nix`: https://github.com/nix-community/poetry2nix/pull/410.
+fixes #138584
+
+###### Motivation for this change
+
+get nixops building again
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/139986
+base-commit: 143452baae0234dd64b5347f6e5c3950ccfb9eb3
