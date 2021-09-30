@@ -1,36 +1,61 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haruna: 0.6.3 -> 0.7.2
-Date: Thu, 30 Sep 2021 02:53:52 +0000
-Message-ID: <139991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haruna: 0.6.3 -> 0.7.2
+Date: Thu, 30 Sep 2021 02:53:53 +0000
+Message-ID: <139991.patch.8aa4f1803f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <139991@nixpkgs.nixlore.dev>
+References: <139991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139991/commits/8aa4f1803f7dfec07c0ad77f07bbebf89651576e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/139991
-base-commit: bf84010052ebf0396465f66ca6a544daf52cf9e8
+ pkgs/applications/video/haruna/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
+index 3e45dd62d683..a9e87861365c 100644
+--- a/pkgs/applications/video/haruna/default.nix
++++ b/pkgs/applications/video/haruna/default.nix
+@@ -1,10 +1,11 @@
+ { lib
+-, fetchFromGitHub
++, fetchFromGitLab
+ , mkDerivation
+ , breeze-icons
+ , breeze-qt5
+ , cmake
+ , extra-cmake-modules
++, ffmpeg-full
+ , kcodecs
+ , kconfig
+ , kcoreaddons
+@@ -26,18 +27,20 @@
+ 
+ mkDerivation rec {
+   pname = "haruna";
+-  version = "0.6.3";
++  version = "0.7.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "g-fb";
++  src = fetchFromGitLab {
++    owner = "multimedia";
+     repo = "haruna";
+-    rev = version;
+-    sha256 = "sha256-gJCLc8qJolv4Yufm/OBCTTEpyoodtySAqKH+zMHCoLU=";
++    rev = "v${version}";
++    sha256 = "sha256-0s4v3YJhSssp2S9mppMXq0AtWXPIaqOYWPmJgKjXjDE=";
++    domain = "invent.kde.org";
+   };
+ 
+   buildInputs = [
+     breeze-icons
+     breeze-qt5
++    ffmpeg-full
+     kcodecs
+     kconfig
+     kcoreaddons
