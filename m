@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gigalixir: init 1.2.3
-Date: Thu, 30 Sep 2021 00:47:24 +0000
-Message-ID: <139212.merged.1632962844@nixpkgs.nixlore.dev>
-In-Reply-To: <139212@nixpkgs.nixlore.dev>
-References: <139212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: load kwayland-integration plugin
+Date: Thu, 30 Sep 2021 01:31:35 +0000
+Message-ID: <139537.c930676857@nixpkgs.nixlore.dev>
+In-Reply-To: <139537@nixpkgs.nixlore.dev>
+References: <139537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139537#issuecomment-930676857
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d408c22889510d970b06d2840d4a9ba079c25151.
+> Though about Qt plugin impurities and environment, the ship sailed long ago I think.
+
+Unfortunately true.
