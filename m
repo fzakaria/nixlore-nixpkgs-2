@@ -1,27 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-containerregistry: 0.4.1 -> 0.6.0
-Date: Thu, 30 Sep 2021 00:05:43 +0000
-Message-ID: <139947.rc718965503@nixpkgs.nixlore.dev>
-In-Reply-To: <139947.rc718919230@nixpkgs.nixlore.dev>
-References: <139947@nixpkgs.nixlore.dev> <139947.rc718919230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: 0.16.3 -> 0.16.5
+Date: Thu, 30 Sep 2021 00:10:18 +0000
+Message-ID: <139781.c930636989@nixpkgs.nixlore.dev>
+In-Reply-To: <139781@nixpkgs.nixlore.dev>
+References: <139781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139947#discussion_r718965503
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139781#issuecomment-930636989
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/go-containerregistry/default.nix b/pkgs/development/tools/go-containerregistry/default.nix
-> @@ -1,30 +1,38 @@
-> [...]
-> +
->    ldflags =
->      let t = "github.com/google/go-containerregistry"; in
->      [ "-s" "-w" "-X ${t}/cmd/crane/cmd.Version=v${version}" "-X ${t}/pkg/v1/remote/transport.Version=${version}" ];
->  
-> +  postInstall = lib.concatStringsSep "\n" (
-> +    builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/") bins
-> +  );
+Result of `nixpkgs-review pr 139781` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Refactored. (It's better now.)
+  2 packages built:
+
+- python38Packages.pipx
+- python39Packages.pipx
