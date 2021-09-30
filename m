@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 0.6.4 -> 1.0.0
-Date: Thu, 30 Sep 2021 19:59:56 +0000
-Message-ID: <137355.closed.1633031996@nixpkgs.nixlore.dev>
-In-Reply-To: <137355@nixpkgs.nixlore.dev>
-References: <137355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnomeExtensions: add patch framework and fix extensions
+Date: Thu, 30 Sep 2021 21:22:12 +0000
+Message-ID: <137131.merged.1633036932@nixpkgs.nixlore.dev>
+In-Reply-To: <137131@nixpkgs.nixlore.dev>
+References: <137131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137355
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137131
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 786b429ace50ce4c65c42646a57d9ff1589ba76f.
