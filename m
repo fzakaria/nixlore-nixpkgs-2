@@ -1,18 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "D4Delta" <D4Delta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
-Date: Thu, 30 Sep 2021 14:35:18 +0000
-Message-ID: <140015.c931380924@nixpkgs.nixlore.dev>
-In-Reply-To: <140015@nixpkgs.nixlore.dev>
-References: <140015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
+Date: Thu, 30 Sep 2021 14:40:21 +0000
+Message-ID: <139755.rc719476584@nixpkgs.nixlore.dev>
+In-Reply-To: <139755.rc719433003@nixpkgs.nixlore.dev>
+References: <139755@nixpkgs.nixlore.dev> <139755.rc719433003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015#issuecomment-931380924
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719476584
+X-GitHub-Login: D4Delta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->the nmigen/nmigen fork was started by a former M-Labs employee, inviolation of trademark law and just basic respect. It ought to be renamed.
+> diff --git a/pkgs/development/ocaml-modules/rdbg/default.nix b/pkgs/development/ocaml-modules/rdbg/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib, buildDunePackage, fetchurl, num, lutils, ounit}:
+> +
+> +buildDunePackage rec {
+> +  pname = "rdbg";
+> +  version = "1.196.12";
+> +
+> +  useDune2 = true;
 
-That is an outrageous statement 😠 . nmigen is a whitequark's project, M-labs acted in utterly bad faith and trademark it  https://twitter.com/marcan42/status/1358605354750205952
-For practical purposes m-labs/nmigen, supposedly "upstream", is an outdated and unmaintained repo. All the development is happening in nmigen/nmigen where whitequark continues developing it.
+I didn't know about `minimalOcamlVersion`, I applied this attribute to all `dune2` packages, for `ledit` I used the `meta.broken` attribute.
