@@ -1,27 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
-Date: Thu, 30 Sep 2021 11:27:23 +0000
-Message-ID: <139755.rc719312002@nixpkgs.nixlore.dev>
-In-Reply-To: <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
-References: <139755@nixpkgs.nixlore.dev> <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
+Subject: channel.nixos.org out-of-sync
+Date: Thu, 30 Sep 2021 11:39:30 +0000
+Message-ID: <140026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719312002
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140026
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/lustre-v6/default.nix b/pkgs/development/ocaml-modules/lustre-v6/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    sha512 = "8d452184ee68edda1b5a50717e6a5b13fb21f9204634fc5898280e27a1d79c97a6e7cc04424fc22f34cdd02ed3cc8774dca4f982faf342980b5f9fe0dc1a017d";
-> +  };
-> +
-> +  buildInputs = [
-> +    ocaml_extlib
-> +    lutils
-> +    rdbg
-> +  ];
+### Describe the bug
 
-Some (maybe all) of these libraries should be propagated.
+Channel advancements are not propagated properly on https://channels.nixos.org/?prefix=
+
+### Steps To Reproduce (at 2021-09-30 13:30 CEST, which is about 12h past the channel advancing)
+1. visit https://channels.nixos.org/?prefix=
+2. find the line `9/30/2021 1:03:23 AM            0.1 kB         nixos-21.05` and click the [link](https://channels.nixos.org/nixos-21.05)
+3. https://releases.nixos.org/nixos/21.05/nixos-21.05.3367.fd8a7fd07da is opened
+
+### Expected behavior
+the link leads to https://releases.nixos.org/nixos/21.05/nixos-21.05.3443.ee90403e147
+(where https://channels.nixos.org/?prefix=nixos-21.05/ currently points to)
+
+### Additional context
+I have observed this before and eventually https://channels.nixos.org/nixos-21.05 caught up and it might have done as well shortly after I report this issue. I suspect some caching happening with the S3 bucket and kindly ask the maintainers to keep an eye this issue with future channel-advancements.
+
+I am pretty sure this is not a client side issue, as I confirmed this with Firefox+NixOS and Edge+Windows+VPN.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140026
