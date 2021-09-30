@@ -1,30 +1,34 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lustre-v6: init at 6.103.3
-Date: Thu, 30 Sep 2021 13:55:23 +0000
-Message-ID: <139755.rc719433003@nixpkgs.nixlore.dev>
-In-Reply-To: <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
-References: <139755@nixpkgs.nixlore.dev> <139755.patch.3ac689e0b46f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] higan: 110 -> 115+unstable=2021-08-18
+Date: Thu, 30 Sep 2021 14:01:14 +0000
+Message-ID: <140043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139755#discussion_r719433003
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140043
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/rdbg/default.nix b/pkgs/development/ocaml-modules/rdbg/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, buildDunePackage, fetchurl, num, lutils, ounit}:
-> +
-> +buildDunePackage rec {
-> +  pname = "rdbg";
-> +  version = "1.196.12";
-> +
-> +  useDune2 = true;
+###### Motivation for this change
 
-```suggestion
-  useDune2 = true;
+###### Things done
 
-  minimalOCamlVersion = "4.07";
-```
-The `rdbg` library won’t build with OCaml < 4.07.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140043
+base-commit: 7017a662007a2d7becd3b0298b341bcaea2d36d3
