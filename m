@@ -1,37 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cachetools: 4.2.2 -> 4.2.3
-Date: Thu, 30 Sep 2021 06:43:45 +0000
-Message-ID: <140005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cachetools: 4.2.2 -> 4.2.3
+Date: Thu, 30 Sep 2021 06:43:46 +0000
+Message-ID: <140005.patch.e5dce244944e@nixpkgs.nixlore.dev>
+In-Reply-To: <140005@nixpkgs.nixlore.dev>
+References: <140005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140005/commits/e5dce244944e4f7e435f264400745682be200e76
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.2.3
-
-Change log: https://github.com/tkem/cachetools/blob/master/CHANGELOG.rst#v423-2021-09-29
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140005
-base-commit: 73be32000e2ed25fd257cae11fe5ab5f4ff7bedc
+ .../python-modules/cachetools/default.nix            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index fe7ad48274ea..21529174eb2d 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
+@@ -1,24 +1,26 @@
+ { lib
+ , buildPythonPackage
+-, isPy27
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cachetools";
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "tkem";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-JTm8ht2Ubn34uQLR0yjUjXSdDQggWfYUlS0T628OUoI=";
++    sha256 = "sha256-9CHXvb+Nn3N2oWHwNbqKguzDO/q+4EnMZ50+E+MWS/A=";
+   };
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "cachetools" ];
+ 
