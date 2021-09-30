@@ -1,29 +1,19 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Thu, 30 Sep 2021 16:42:53 +0000
-Message-ID: <119638.rc719584150@nixpkgs.nixlore.dev>
-In-Reply-To: <119638.patch.3498c5ff3c7e@nixpkgs.nixlore.dev>
-References: <119638@nixpkgs.nixlore.dev> <119638.patch.3498c5ff3c7e@nixpkgs.nixlore.dev>
+Date: Thu, 30 Sep 2021 16:57:15 +0000
+Message-ID: <119638.r768094446@nixpkgs.nixlore.dev>
+In-Reply-To: <119638@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r719584150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#pullrequestreview-768094446
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -548,31 +558,37 @@ in {
-> [...]
->              fi
->  
->              ${occ}/bin/nextcloud-occ upgrade
->  
->              ${occ}/bin/nextcloud-occ config:system:delete trusted_domains
-> +
-> +            ${optionalString (cfg.extraAppsEnable && cfg.extraApps != { }) ''
-> +                # Try to enable apps (don't fail when one of them cannot be enabled , eg. due to incompatible version)
+Thanks @beardhatcode ! That's pretty cool!
 
-Hm, i'm not sure this is a good default behavior: i have NixOS tests for my infrastructure and i would prefer to get a systemd failure when an app is not compatible.
+We actually have this feature on a [shared infra](https://framagit.org/markas/infrastructure/-/blob/7e65a9050750d5e46c9fc93f1ac9af65821bea49/modules/nextcloud.nix#L9) but we didn't find/take time to upstream it. So, i'm glad you are upstreaming this!
 
-We could actually ensure app are compatible with the nextcloud version at build time by reading the `appinfo/info.xml` application file! (it's out of the scope of this PR:))
+It would be really nice to enrich the Nextcloud NixOS test. I think we could add a simple app (such as the calendar one) and do a basic test to ensure it is working as expected (see [here](https://framagit.org/markas/infrastructure/-/blob/7e65a9050750d5e46c9fc93f1ac9af65821bea49/tests/nextcloud.nix#L172) for instance). Do not hesitate to ping me (lewo on Matrix/IRC) if you need help on that topic.
