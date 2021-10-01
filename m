@@ -1,73 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aioserial: init at 1.3.0
-Date: Fri, 01 Oct 2021 06:37:59 +0000
-Message-ID: <140125.patch.3d38f81b08ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.phone-modem: init at 0.1.1
+Date: Fri, 01 Oct 2021 06:38:00 +0000
+Message-ID: <140125.patch.fc39a32aa132@nixpkgs.nixlore.dev>
 In-Reply-To: <140125@nixpkgs.nixlore.dev>
 References: <140125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140125/commits/3d38f81b08ba25dd738662f488c39025b4231090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140125/commits/fc39a32aa1322d8eec8f7224261c005cbf339549
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioserial/default.nix      | 34 +++++++++++++++++++
+ .../python-modules/phone-modem/default.nix    | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioserial/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/phone-modem/default.nix
 
-diff --git a/pkgs/development/python-modules/aioserial/default.nix b/pkgs/development/python-modules/aioserial/default.nix
+diff --git a/pkgs/development/python-modules/phone-modem/default.nix b/pkgs/development/python-modules/phone-modem/default.nix
 new file mode 100644
-index 000000000000..c8c521edbe65
+index 000000000000..969978b4884e
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioserial/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/phone-modem/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
++, aioserial
 +, buildPythonPackage
 +, fetchPypi
-+, pyserial
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioserial";
-+  version = "1.3.0";
++  pname = "phone-modem";
++  version = "0.1.1";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "080j3ws3j2arj2f16mzqn1qliy0bzmb0gzk5jvm5ldkhsf1s061h";
++    pname = "phone_modem";
++    inherit version;
++    sha256 = "0kqa1ky5hjs9zdp3dnd8s9mz5p6z0al3hxxlgqdq9vnnpnv0lafy";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyserial
++    aioserial
 +  ];
 +
 +  # Project has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "aioserial" ];
++  pythonImportsCheck = [ "phone_modem" ];
 +
 +  meta = with lib; {
-+    description = "Python module for async serial communication";
-+    homepage = "https://github.com/changyuheng/aioserial";
-+    license = licenses.mpl20;
++    description = "Python module for receiving caller ID and call rejection";
++    homepage = "https://github.com/tkdrob/phone_modem";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 648a94ff4211..06c8d01c4c73 100644
+index 06c8d01c4c73..fbabfaa9c37a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -367,6 +367,8 @@ in {
+@@ -5477,6 +5477,8 @@ in {
  
-   aiorun = callPackage ../development/python-modules/aiorun { };
+   phik = callPackage ../development/python-modules/phik { };
  
-+  aioserial = callPackage ../development/python-modules/aioserial { };
++  phone-modem = callPackage ../development/python-modules/phone-modem { };
 +
-   aioshelly = callPackage ../development/python-modules/aioshelly { };
+   phonenumbers = callPackage ../development/python-modules/phonenumbers { };
  
-   aiosignal = callPackage ../development/python-modules/aiosignal { };
+   micloud = callPackage ../development/python-modules/micloud { };
