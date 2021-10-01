@@ -1,15 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-add ghcjs
-Date: Thu, 30 Sep 2021 23:37:53 +0000
-Message-ID: <133271.closed.1633045073@nixpkgs.nixlore.dev>
-In-Reply-To: <133271@nixpkgs.nixlore.dev>
-References: <133271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: support foo-over-udp encapsulation
+Date: Fri, 01 Oct 2021 19:07:25 +0000
+Message-ID: <133486.r769296468@nixpkgs.nixlore.dev>
+In-Reply-To: <133486@nixpkgs.nixlore.dev>
+References: <133486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133271
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486#pullrequestreview-769296468
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+To run tests:
+```
+nix build github:pennae/nixpkgs/fou#nixosTests.networking.scripted.fou -L
+nix build github:pennae/nixpkgs/fou#nixosTests.networking.networkd.fou -L
+nix build github:pennae/nixpkgs/fou#nixosTests.networking.scripted.sit -L
+nix build github:pennae/nixpkgs/fou#nixosTests.networking.networkd.sit -L
+```
+
+Interactive tests which allow for inspection and interactively running the test script.
+```
+nix-build nixos/tests/networking.nix --arg networkd false -A fou.driverInteractive
+```
+
+Tests pass. Change is additive and only changes other settings when utilized.
+
+Release
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
