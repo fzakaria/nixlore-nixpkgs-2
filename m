@@ -1,22 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 15:12:30 +0000
-Message-ID: <140136.rc720331864@nixpkgs.nixlore.dev>
-In-Reply-To: <140136.rc720311465@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev> <140136.rc720311465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.4.0 -> 3.4.1
+Date: Fri, 01 Oct 2021 15:15:38 +0000
+Message-ID: <140154.merged.1633101338@nixpkgs.nixlore.dev>
+In-Reply-To: <140154@nixpkgs.nixlore.dev>
+References: <140154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#discussion_r720331864
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140154
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1108,6 +1122,7 @@
->    };
->    artturin = {
->      email = "artturin@artturin.com";
-> +    matrix = "artturin:matrix.org";
-
-Fixed!
+Merged into master as c29f8005d0d097e1981e6ea84570382ac88a938e.
