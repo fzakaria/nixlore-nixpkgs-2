@@ -1,17 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2021.09.13-22.25.35 -> 2021.09.30-15.28.01
-Date: Fri, 01 Oct 2021 00:45:49 +0000
-Message-ID: <140101.r768478927@nixpkgs.nixlore.dev>
-In-Reply-To: <140101@nixpkgs.nixlore.dev>
-References: <140101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.collections-extended: init at 2.0.0
+Date: Fri, 01 Oct 2021 00:54:00 +0000
+Message-ID: <140094.c931808626@nixpkgs.nixlore.dev>
+In-Reply-To: <140094@nixpkgs.nixlore.dev>
+References: <140094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140101#pullrequestreview-768478927
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140094#issuecomment-931808626
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+Thanks for the feedback @smancill .  I think I've addressed those points.
