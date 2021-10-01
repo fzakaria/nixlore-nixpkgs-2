@@ -1,15 +1,26 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Init at 4.14
-Date: Thu, 30 Sep 2021 16:15:02 +0000
-Message-ID: <128592.merged.1633018502@nixpkgs.nixlore.dev>
-In-Reply-To: <128592@nixpkgs.nixlore.dev>
-References: <128592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix default pager environment
+Date: Fri, 01 Oct 2021 16:41:12 +0000
+Message-ID: <128916.rc720392832@nixpkgs.nixlore.dev>
+In-Reply-To: <128916.rc663989291@nixpkgs.nixlore.dev>
+References: <128916@nixpkgs.nixlore.dev> <128916.rc663989291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128592
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r720392832
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94c65458618ee59a560d72af7afb3db820a312ae.
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -18,7 +18,8 @@ in
+>  
+>      environment.variables =
+>        { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+> -        PAGER = mkDefault "less -R";
+> +        PAGER = mkDefault "less";
+> +        LESS = mkDefault "-R";
+
+Same, the lack of `-F` means that an empty `git diff` will show a blank page.
+
+This PR was merged too fast.
