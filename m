@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "berberman" <berberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 13:38:01 +0000
-Message-ID: <140136.c932236747@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 13:40:38 +0000
+Message-ID: <140136.r768982297@nixpkgs.nixlore.dev>
 In-Reply-To: <140136@nixpkgs.nixlore.dev>
 References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932236747
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-768982297
+X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct ID and fine to add.
+Approved.
 
-Great initiative, thanks! :sparkles:
+Reviewed-by: berberman <berberman@users.noreply.github.com>
