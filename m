@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alex-robbins" <alex-robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
-Date: Fri, 01 Oct 2021 05:58:00 +0000
-Message-ID: <136166.c931932000@nixpkgs.nixlore.dev>
-In-Reply-To: <136166@nixpkgs.nixlore.dev>
-References: <136166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_GNOME_Tweaks_=E2=80=9CSuspend_when_lid_is_closed=E2=80=9D_b?= =?utf-8?q?roken?=
+Date: Fri, 01 Oct 2021 09:34:20 +0000
+Message-ID: <136066.c932074823@nixpkgs.nixlore.dev>
+In-Reply-To: <136066@nixpkgs.nixlore.dev>
+References: <136066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#issuecomment-931932000
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136066#issuecomment-932074823
+X-GitHub-Login: alex-robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably should add libdecor too? https://github.com/archlinux/svntogit-packages/commit/76f881bb8453f71d64adf2cd377c284b766fc2c3#diff-3e341d2d9c67be01819b25b25d5e53ea3cdf3a38d28846cda85a195eb9b7203a
+> Even if you have python modules linked to your system profile, Python still should not pick them up. Unless something is contaminating the PYTHONPATH environment variable.
+
+Oh yeah, I forgot. It's me. I'm the one contaminating the `PYTHONPATH`. I did it on purpose a while ago and it didn't occur to me that that's why my exception was different than yours, or I wouldn't have left my previous comment in the first place.
+
+> By default, only executables in package’s `bin/` directory are wrapped:
+
+Oh, I see. Thanks.
