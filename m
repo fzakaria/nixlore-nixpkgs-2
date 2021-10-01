@@ -1,19 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] imagemagick: unbreak for aarch64
-Date: Fri, 01 Oct 2021 15:11:42 +0000
-Message-ID: <140077.r769089953@nixpkgs.nixlore.dev>
-In-Reply-To: <140077@nixpkgs.nixlore.dev>
-References: <140077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 15:12:30 +0000
+Message-ID: <140136.rc720331864@nixpkgs.nixlore.dev>
+In-Reply-To: <140136.rc720311465@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev> <140136.rc720311465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140077#pullrequestreview-769089953
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#discussion_r720331864
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1108,6 +1122,7 @@
+>    };
+>    artturin = {
+>      email = "artturin@artturin.com";
+> +    matrix = "artturin:matrix.org";
 
-LGTM to me as well. I'd merge this, if I wasn't constantly confused about wether to merge stuff into `staging` or `staging-next`. Does anybody knows about it and wants to merge it?
-
-Reviewed-by: erictapen <erictapen@users.noreply.github.com>
+Fixed!
