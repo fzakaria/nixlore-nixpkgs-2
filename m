@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: 1.36.4 -> 1.37.0
-Date: Fri, 01 Oct 2021 20:55:30 +0000
-Message-ID: <140162.merged.1633121730@nixpkgs.nixlore.dev>
-In-Reply-To: <140162@nixpkgs.nixlore.dev>
-References: <140162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 20:56:40 +0000
+Message-ID: <140136.rc720536450@nixpkgs.nixlore.dev>
+In-Reply-To: <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev> <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140162
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#discussion_r720536450
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64456881ce6d21545be0986c07246cde5a7bb02f.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4254,6 +4325,7 @@
+>    gytis-ivaskevicius = {
+>      name = "Gytis Ivaskevicius";
+>      email = "me@gytis.io";
+> +    matrix = "@gytis-ivaskevicius:matrix.org";
+
+Correct :+1:
