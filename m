@@ -1,54 +1,34 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 94.0.4606.61 -> 94.0.4606.71
-Date: Fri, 01 Oct 2021 19:49:51 +0000
-Message-ID: <140194.patch.ce50eda3949f@nixpkgs.nixlore.dev>
-In-Reply-To: <140194@nixpkgs.nixlore.dev>
-References: <140194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 94.0.4606.61 -> 94.0.4606.71
+Date: Fri, 01 Oct 2021 19:50:04 +0000
+Message-ID: <140195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140194/commits/ce50eda3949fa3149aea4f0f556dbb63f48e4288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140195
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/09/stable-channel-update-for-desktop_30.html
+###### Motivation for this change
 
-This update includes 4 security fixes. Google is aware the exploits for
-CVE-2021-37975 and CVE-2021-37976 exist in the wild.
+###### Things done
 
-CVEs:
-CVE-2021-37974 CVE-2021-37975 CVE-2021-37976
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 9f9143c698e0..8c772a350437 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "94.0.4606.61",
--    "sha256": "1gxrxmd2almwf067zycilyxkmc0d62h99ln8wp3n3i02bi9xnik4",
--    "sha256bin64": "116xrf8hcprbdpdx6a4xysac2phyvw88vs3n1bs24ly6pxydsasz",
-+    "version": "94.0.4606.71",
-+    "sha256": "0nywwcdjda1b1swfslks8i28qq6jx9gyw50bhl8c2plcc0pbmfya",
-+    "sha256bin64": "1ffa9hqs7ibch0by574l01lwhi5a1mhcyy1qrlr81ssq4pyygrq4",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
-@@ -12,9 +12,9 @@
-       }
-     },
-     "chromedriver": {
--      "version": "94.0.4606.41",
--      "sha256_linux": "06flgis4am4jmd9qz6yn1jfdr07w2n3mfrlicw6a9icg5ir64fdq",
--      "sha256_darwin": "1mc0hhksqm5ms4k4aji043xzxncbifjwz5fqzywy4ji64w5kqrca"
-+      "version": "94.0.4606.61",
-+      "sha256_linux": "1l7ls8qqqd9q3a20a459q40jd9djzf67s8qfdmfj44vwgidiw0fj",
-+      "sha256_darwin": "1b43agdd6vw5zarrbbk1sgmdr6n3d9cdl4dcikk304yplh58d49v"
-     }
-   },
-   "beta": {
+GitHub: https://github.com/NixOS/nixpkgs/pull/140195
+base-commit: 2415e9a70eb26a3960f87f083479a2ef419aca3e
