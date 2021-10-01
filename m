@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
-Date: Fri, 01 Oct 2021 19:40:14 +0000
-Message-ID: <139354.c932502327@nixpkgs.nixlore.dev>
-In-Reply-To: <139354@nixpkgs.nixlore.dev>
-References: <139354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sssd: Add secrets handling
+Date: Fri, 01 Oct 2021 20:39:03 +0000
+Message-ID: <139466.c932536389@nixpkgs.nixlore.dev>
+In-Reply-To: <139466@nixpkgs.nixlore.dev>
+References: <139466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-932502327
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139466#issuecomment-932536389
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a note, @tcbravo, I think nvidia ships their own embedded egl-wayland, which is what the installed egl_externalplatform json ends up pointing to. If you end up wanting to use that newer egl-wayland, you may want to infact override this /etc/egl... symlink so that it instead causes the updated egl-wayland to be loaded. (As noted in the other Issue, there are *some* differences between the two already, even without the version bump)
+> I originally thought about converting the configuration to an attribute set, too as @aanderse suggested, but I thought it would better fit into a separate PR.
+
+My point is, though, that if you use an attribute set and combine that with `/etc/sssd/conf.d` files you don't need any substitutions at all - the module would work incredibly well with secrets.
