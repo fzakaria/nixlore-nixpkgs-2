@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wget2:_1.99.2_=E2=86=92_2.0.0?=
-Date: Fri, 01 Oct 2021 18:49:01 +0000
-Message-ID: <139976.closed.1633114141@nixpkgs.nixlore.dev>
-In-Reply-To: <139976@nixpkgs.nixlore.dev>
-References: <139976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: add missing TPM2 build dependencies
+Date: Fri, 01 Oct 2021 19:22:22 +0000
+Message-ID: <139864.c932492325@nixpkgs.nixlore.dev>
+In-Reply-To: <139864@nixpkgs.nixlore.dev>
+References: <139864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#issuecomment-932492325
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tests will follow soon, finalizing some minor issues
