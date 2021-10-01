@@ -1,34 +1,27 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cbqn: init at unstable-2021-08-24
-Date: Fri, 01 Oct 2021 11:12:04 +0000
-Message-ID: <135665.c932137923@nixpkgs.nixlore.dev>
-In-Reply-To: <135665@nixpkgs.nixlore.dev>
-References: <135665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Fri, 01 Oct 2021 14:16:07 +0000
+Message-ID: <136039.rc720286154@nixpkgs.nixlore.dev>
+In-Reply-To: <136039.rc706845718@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev> <136039.rc706845718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135665#issuecomment-932137923
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r720286154
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah cool, I'll close this one then
+> diff --git a/nixos/modules/services/misc/prowlarr.nix b/nixos/modules/services/misc/prowlarr.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +        Group = cfg.group;
+> +        ExecStart = "${pkgs.prowlarr}/bin/Prowlarr -nobrowser -data='${cfg.dataDir}'";
+> +        Restart = "on-failure";
+> +      };
+> +    };
+> +
+> +    networking.firewall = mkIf cfg.openFirewall {
+> +      allowedTCPPorts = [ 9696 ];
 
-On Fri, 1 Oct 2021, 12:51 sterni, ***@***.***> wrote:
-
-> #139573 <https://github.com/NixOS/nixpkgs/pull/139573> has been merged in
-> the meantime.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/135665#issuecomment-932124352>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABV7PJ4R2TQHWMZHQUPXUDLUEWHCTANCNFSM5CY5OX3Q>
-> .
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
->
->
+Agreed with @ambroisie on both points (discoverability and consistency).
