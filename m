@@ -1,18 +1,39 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Kernels 2021-09-30
-Date: Fri, 01 Oct 2021 04:20:51 +0000
-Message-ID: <140110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] linux: 5.10.69 -> 5.10.70
+Date: Fri, 01 Oct 2021 04:20:52 +0000
+Message-ID: <140110.patch.8417ed79d87f@nixpkgs.nixlore.dev>
+In-Reply-To: <140110@nixpkgs.nixlore.dev>
+References: <140110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140110/commits/8417ed79d87f44c35af2e698921988c6525eedb1
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140110
-base-commit: 5e1360c873c19ca24cea6e33a012d1a8c87a4a58
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 0f44d6b3e6ae..d7e4dd7d982c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.10.69";
++  version = "5.10.70";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "1jhcl8qh4w4m2jnbp0glr6xbpn7phv17q6w3d247djnc7g2rwbr3";
++    sha256 = "0cmj5l425c6kkaplcp1y692j123lhyqq2jgfi642jzqxf4rnqwvm";
+   };
+ } // (args.argsOverride or {}))
