@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Fri, 01 Oct 2021 14:38:33 +0000
-Message-ID: <119638.rc720304733@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 15:32:50 +0000
+Message-ID: <119638.rc720346889@nixpkgs.nixlore.dev>
 In-Reply-To: <119638.patch.3498c5ff3c7e@nixpkgs.nixlore.dev>
 References: <119638@nixpkgs.nixlore.dev> <119638.patch.3498c5ff3c7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r720304733
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r720346889
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -460,10 +514,16 @@ in {
+> @@ -79,6 +80,59 @@ in {
 > [...]
->                  [ 'path' => '${cfg.home}/store-apps', 'url' => '/store-apps', 'writable' => true ],
->                ],
-> -              'datadirectory' => '${cfg.home}/data',
-> +              ${if (cfg.appstoreEnable != null)
-> +                then '''appstoreenabled' => ${lib.boolToString cfg.appstoreEnable},''
-> +                else (if (cfg.extraApps != { })
-> +                      then '''appstoreenabled' => false,''
-> +                      else "")}
+> +      description = ''
+> +        Data storage path of nextcloud.  Will be <xref linkend="opt-services.nextcloud.home" /> by default.
+> +        This folder will be populated with a config.php and data folder which contains the state of the instance (excl the database).";
+> +      '';
+> +      example = "/mnt/nextcloud-file";
+> +    };
+> +    extraApps = mkOption {
+> +      type = types.attrsOf types.package;
 
-Why don't we set this value at all here? Wouldn't it make sense to use upstream's default (i.e. `true`/`false`) here?
+In the future, it would be nice to provide a set of tested Nextcloud apps. The user could then choose to enable a set of prepackaged Nextcloud apps or add its own. I'm not sure the current type would be convenient to choose an app amongst a predefined list.
+
+A type such as `extraApps = types.listOf types.package` would then allow us to create the following type in the fututre `types.listOf (types.Or types.package (types.enum ['calendar' 'contact']))`.
+
+Currently, the attribute set key is only used to define the app directory name. What about using the `id` value found in the `appinfo/info.xml` file instead?
