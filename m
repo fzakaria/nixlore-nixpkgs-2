@@ -1,91 +1,111 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asyncclick: init at 8.0.1.3
-Date: Fri, 01 Oct 2021 18:23:41 +0000
-Message-ID: <140184.patch.7c33486e9680@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-kasa: init at 0.4.0
+Date: Fri, 01 Oct 2021 18:23:42 +0000
+Message-ID: <140184.patch.665494e1b13d@nixpkgs.nixlore.dev>
 In-Reply-To: <140184@nixpkgs.nixlore.dev>
 References: <140184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140184/commits/7c33486e9680feba146f1248c05302f970fa6896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140184/commits/665494e1b13d1870ae8c2093c5cf2812124fcbe5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncclick/default.nix     | 52 +++++++++++++++++++
+ .../python-modules/python-kasa/default.nix    | 72 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/asyncclick/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-kasa/default.nix
 
-diff --git a/pkgs/development/python-modules/asyncclick/default.nix b/pkgs/development/python-modules/asyncclick/default.nix
+diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
 new file mode 100644
-index 000000000000..e49fda936c83
+index 000000000000..10ff6ddf6217
 --- /dev/null
-+++ b/pkgs/development/python-modules/asyncclick/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/python-kasa/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
-+, anyio
++, asyncclick
 +, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools-scm
++, fetchpatch
++, importlib-metadata
++, poetry-core
++, pytest-asyncio
++, pytest-mock
 +, pytestCheckHook
 +, pythonOlder
-+, trio
++, voluptuous
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "asyncclick";
-+  version = "8.0.1.3";
++  pname = "python-kasa";
++  version = "0.4.0";
++  format = "pyproject";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "python-trio";
++    owner = pname;
 +    repo = pname;
 +    rev = version;
-+    sha256 = "03b8zz8i3aqzxr3ffzb4sxnrcm3gsk9r4hmr0fkml1ahi754bx2r";
++    sha256 = "08blmz5kg826l08pf6yrvl8gc8iz3hfb6wsfqih606dal08kdhdi";
 +  };
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
 +  nativeBuildInputs = [
-+    setuptools-scm
++    poetry-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    anyio
++    asyncclick
++    importlib-metadata
 +  ];
 +
 +  checkInputs = [
++    pytest-asyncio
++    pytest-mock
 +    pytestCheckHook
-+    trio
++    voluptuous
 +  ];
 +
-+  disabledTests = [
-+    # RuntimeWarning: coroutine 'Context.invoke' was never awaited
-+    "test_context_invoke_type"
++  patches = [
++    # Switch to poetry-core, https://github.com/python-kasa/python-kasa/pull/226
++    (fetchpatch {
++      name = "switch-to-poetry-core.patch";
++      url = "https://github.com/python-kasa/python-kasa/commit/05c2a4a7dedbd60038e177b4d3f5ac5798544d11.patch";
++      sha256 = "0cla11yqx88wj2s50s3xxxhv4nz4h3wd9pi12v79778hzdlg58rr";
++    })
 +  ];
 +
-+  pythonImportsCheck = [ "asyncclick" ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'asyncclick = "^7"' 'asyncclick = "*"'
++  '';
++
++  disabledTestPaths = [
++    # Skip the examples tests
++    "kasa/tests/test_readme_examples.py"
++  ];
++
++  pythonImportsCheck = [ "kasa" ];
 +
 +  meta = with lib; {
-+    description = "Python composable command line utility";
-+    homepage = "https://github.com/python-trio/asyncclick";
-+    license = with licenses; [ bsd3 ];
++    description = "Python API for TP-Link Kasa Smarthome products";
++    homepage = "https://python-kasa.readthedocs.io/";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 648a94ff4211..e5e4932dd1a3 100644
+index e5e4932dd1a3..7245ffa71f49 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -621,6 +621,8 @@ in {
+@@ -5635,6 +5635,8 @@ in {
  
-   async-lru = callPackage ../development/python-modules/async-lru { };
+   python-juicenet = callPackage ../development/python-modules/python-juicenet { };
  
-+  asyncclick = callPackage ../development/python-modules/asyncclick { };
++  python-kasa = callPackage ../development/python-modules/python-kasa { };
 +
-   asynccmd = callPackage ../development/python-modules/asynccmd { };
+   python-keystoneclient = callPackage ../development/python-modules/python-keystoneclient { };
  
-   asyncio-dgram = callPackage ../development/python-modules/asyncio-dgram { };
+   python-lsp-black = callPackage ../development/python-modules/python-lsp-black { };
