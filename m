@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nullfs: init at 0.3
-Date: Fri, 01 Oct 2021 23:25:31 +0000
-Message-ID: <117955.c932631584@nixpkgs.nixlore.dev>
-In-Reply-To: <117955@nixpkgs.nixlore.dev>
-References: <117955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add modRoot package option for building Go modules
+Date: Fri, 01 Oct 2021 23:25:41 +0000
+Message-ID: <117975.c932631627@nixpkgs.nixlore.dev>
+In-Reply-To: <117975@nixpkgs.nixlore.dev>
+References: <117975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117955#issuecomment-932631584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117975#issuecomment-932631627
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
