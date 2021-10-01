@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Fri, 01 Oct 2021 14:21:19 +0000
-Message-ID: <137438.c932273823@nixpkgs.nixlore.dev>
-In-Reply-To: <137438@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helm: fix #79177 on linux
+Date: Fri, 01 Oct 2021 16:30:15 +0000
+Message-ID: <137146.c932377079@nixpkgs.nixlore.dev>
+In-Reply-To: <137146@nixpkgs.nixlore.dev>
+References: <137146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-932273823
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137146#issuecomment-932377079
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+don't think anything would change for darwin, at least considering that the sed script changes the value of a define called `LINUX_FACTORY_PATCH_DIRECTORY` that is only used on linux systems.
