@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-09-26
-Date: Fri, 01 Oct 2021 15:05:46 +0000
-Message-ID: <139554.c932311014@nixpkgs.nixlore.dev>
-In-Reply-To: <139554@nixpkgs.nixlore.dev>
-References: <139554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: init at 3.88.4
+Date: Fri, 01 Oct 2021 15:06:45 +0000
+Message-ID: <139454.c932311889@nixpkgs.nixlore.dev>
+In-Reply-To: <139454@nixpkgs.nixlore.dev>
+References: <139454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139554#issuecomment-932311014
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139454#issuecomment-932311889
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did this: https://github.com/NixOS/nixpkgs/pull/140077, but I don't know if it's too late and if the approach taken there is acceptable. Prevents breaking imagemagick on master for aarch64 though.
+/marvin opt-in
