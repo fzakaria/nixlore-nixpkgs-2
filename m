@@ -1,19 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-check-hook.sh: delete pytest bytecode after install
-Date: Fri, 01 Oct 2021 18:27:36 +0000
-Message-ID: <140179.c932459377@nixpkgs.nixlore.dev>
-In-Reply-To: <140179@nixpkgs.nixlore.dev>
-References: <140179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.cmp-tabnine: init at 2021-09-30
+Date: Fri, 01 Oct 2021 18:27:39 +0000
+Message-ID: <140186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140179#issuecomment-932459377
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140186
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not create an entirely new hook that's always run and removes those files, i.e. not only if `pytestCheckHook` is used?
+- vimPlugins: update
+- vimPlugins.cmp-tabnine: init at 2021-09-30
 
-I'm not very familiar with nixpkgs hooks stacking. How the hook you propose should it be activated?
+###### Motivation for this change
 
-One of caveats is that hook needs to know exact pytest version (or hook should be tweaked slightly to delete all files that look remotely like pytest files).
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140186
+base-commit: 8296c4d2264c5f7783e112455236be332dbfa489
