@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
-Date: Thu, 30 Sep 2021 18:38:36 +0000
-Message-ID: <138274.c931569571@nixpkgs.nixlore.dev>
-In-Reply-To: <138274@nixpkgs.nixlore.dev>
-References: <138274@nixpkgs.nixlore.dev>
+Subject: Re: writeResholve and writeResholveBin
+Date: Fri, 01 Oct 2021 00:14:14 +0000
+Message-ID: <138442.c931794599@nixpkgs.nixlore.dev>
+In-Reply-To: <138442@nixpkgs.nixlore.dev>
+References: <138442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#issuecomment-931569571
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138442#issuecomment-931794599
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @grahamc in case you are able to help with this (see comment just above)
+I'm a goober and missed the all-packages inherits for these; they should *actually* be present after #140099
