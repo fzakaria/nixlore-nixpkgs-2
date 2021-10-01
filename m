@@ -1,56 +1,81 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/73] emu2: unstable-2020-06-04 -> 0.0.0+unstable=2021-09-22
-Date: Fri, 01 Oct 2021 12:39:09 +0000
-Message-ID: <140146.patch.5e2c33f10494@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/73] resholve: actually import resholveScript*
+Date: Fri, 01 Oct 2021 12:39:10 +0000
+Message-ID: <140146.patch.a9454f539b02@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/5e2c33f1049432cb76492d0eb12fb74a0ecd8875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/a9454f539b02b99d4192ff9964050368bda5e13f
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/emu2/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/development/misc/resholve/test.nix | 31 ++-----------------------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 3 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/misc/emulators/emu2/default.nix b/pkgs/misc/emulators/emu2/default.nix
-index eef361ecd037..65081153ab32 100644
---- a/pkgs/misc/emulators/emu2/default.nix
-+++ b/pkgs/misc/emulators/emu2/default.nix
-@@ -1,14 +1,17 @@
--{ lib, stdenv, fetchFromGitHub }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
+diff --git a/pkgs/development/misc/resholve/test.nix b/pkgs/development/misc/resholve/test.nix
+index ca8a51c705d6..dd847462420b 100644
+--- a/pkgs/development/misc/resholve/test.nix
++++ b/pkgs/development/misc/resholve/test.nix
+@@ -3,6 +3,8 @@
+ , callPackage
+ , resholve
+ , resholvePackage
++, resholveScript
++, resholveScriptBin
+ , shunit2
+ , coreutils
+ , gnused
+@@ -22,35 +24,6 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "emu2";
--  version = "unstable-2020-06-04";
-+  version = "0.0.0+unstable=2021-09-22";
+ let
+-  inherit (callPackage ./default.nix { })
+-    resholve resholvePackage resholveScript resholveScriptBin;
+-
+-  # ourCoreutils = coreutils.override { singleBinary = false; };
+-
+-  /*
+-    TODO: wrapped copy of find so that we can eventually test
+-    our ability to see through wrappers. Unused for now.
+-    Note: grep can serve the negative case; grep doesn't match, and
+-    egrep is a shell wrapper for grep.
+-  */
+-  # wrapfind = runCommand "wrapped-find" { } ''
+-  #   source ${makeWrapper}/nix-support/setup-hook
+-  #   makeWrapper ${findutils}/bin/find $out/bin/wrapped-find
+-  # '';
+-  /* TODO:
+-    unrelated, but is there already a function (or would
+-    there be demand for one?) along the lines of:
+-    wrap = { drv, executable(s?), args ? { } }: that:
+-    - generates a sane output name
+-    - sources makewrapper
+-    - retargets real executable if already wrapped
+-    - wraps the executable
+-
+-    I wonder because my first thought here was overrideAttrs,
+-    but I realized rebuilding just for a custom wrapper is an
+-    ongoing waste of time. If it is a common pattern in the
+-    wild, it would be a nice QoL improvement.
+-  */
  
-   src = fetchFromGitHub {
--    owner  = "dmsc";
--    repo   = "emu2";
--    rev    = "f9599d347aab07d9281400ec8b214aabd187fbcd";
--    sha256 = "0d8fb3wp477kfi0p4mmr69lxsbgb4gl9pqmm68g9ixzrfch837v4";
-+    owner = "dmsc";
-+    repo = "emu2";
-+    rev = "8d01b53f154d6bfc9561a44b9c281b46e00a4e87";
-+    hash = "sha256-Jafl0Pw2k5RCF9GgpdAWcQ+HBTsiX7dOKSMCWPHQ+2E=";
-   };
+ in
+ rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fbbf150eee8..8fe9d3850fd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8767,7 +8767,7 @@ with pkgs;
+   rescuetime = libsForQt5.callPackage ../applications/misc/rescuetime { };
  
-   makeFlags = [ "PREFIX=$(out)" ];
-@@ -17,7 +20,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/dmsc/emu2/";
-     description = "A simple text-mode x86 + DOS emulator";
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ dramaturg ];
--    license = licenses.gpl2;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    license = licenses.gpl2Plus;
-   };
- }
+   inherit (callPackage ../development/misc/resholve { })
+-    resholve resholvePackage;
++    resholve resholvePackage resholveScript resholveScriptBin;
+ 
+   restool = callPackage ../os-specific/linux/restool {};
+ 
