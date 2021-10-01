@@ -1,26 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 19:37:38 +0000
-Message-ID: <140136.rc720496512@nixpkgs.nixlore.dev>
-In-Reply-To: <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev> <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Fri, 01 Oct 2021 19:37:48 +0000
+Message-ID: <140168.c932501049@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#discussion_r720496512
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-932501049
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -6516,6 +6621,7 @@
->    };
->    lschuermann = {
->      email = "leon.git@is.currently.online";
-> +    matrix = "@leon:is.currently.online";
-
-```suggestion
-    matrix = "@leons:is.currently.online";
-```
-
-So close. :)
+Now that we have https://github.com/NixOS/nixpkgs/issues/118650 fixed I think we can land Plasma wayland by 21.11
