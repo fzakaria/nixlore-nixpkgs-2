@@ -1,15 +1,27 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.29.79 -> 1.30.86
-Date: Fri, 01 Oct 2021 19:47:30 +0000
-Message-ID: <139839.c932506239@nixpkgs.nixlore.dev>
-In-Reply-To: <139839@nixpkgs.nixlore.dev>
-References: <139839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ppx_deriving_yaml: init at 0.1.0
+Date: Fri, 01 Oct 2021 19:58:10 +0000
+Message-ID: <139635.rc720507109@nixpkgs.nixlore.dev>
+In-Reply-To: <139635.rc717066941@nixpkgs.nixlore.dev>
+References: <139635@nixpkgs.nixlore.dev> <139635.rc717066941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139839#issuecomment-932506239
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635#discussion_r720507109
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just looking into this since I just noticed Brave on 21.05 is way behind on chromium 91, while the latest is 94.
+> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +buildDunePackage rec {
+> +  pname = "ppx_deriving_yaml";
+> +  version = "0.1.0";
+> +
+> +  useDune2 = true;
+> +
+> +  minimumOCamlVersion = "4.07";
+
+The suggestion to fix the spelling still holds.
