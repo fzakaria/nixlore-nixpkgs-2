@@ -1,35 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/73] hubstaff: 1.6.0-02e625d8 -> 1.6.1-20f4dbb0
-Date: Fri, 01 Oct 2021 12:38:42 +0000
-Message-ID: <140146.patch.f1a3e7865860@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/73] multus-cni: 3.7.2 -> 3.8
+Date: Fri, 01 Oct 2021 12:38:43 +0000
+Message-ID: <140146.patch.25b9b3b762ed@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/f1a3e78658602afe112308353372a4bc30feff8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/25b9b3b762ed713023ab43b000ae29e1c777f04b
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hubstaff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/multus-cni/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hubstaff/default.nix b/pkgs/applications/misc/hubstaff/default.nix
-index b49993ddb9c3..3eb41f5ebe5e 100644
---- a/pkgs/applications/misc/hubstaff/default.nix
-+++ b/pkgs/applications/misc/hubstaff/default.nix
-@@ -4,9 +4,9 @@
- , curl, writeShellScript, common-updater-scripts }:
+diff --git a/pkgs/applications/networking/cluster/multus-cni/default.nix b/pkgs/applications/networking/cluster/multus-cni/default.nix
+index 3a8a26af3ff9..542eeb6add5f 100644
+--- a/pkgs/applications/networking/cluster/multus-cni/default.nix
++++ b/pkgs/applications/networking/cluster/multus-cni/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.0-02e625d8/Hubstaff-1.6.0-02e625d8.sh";
--  version = "1.6.0-02e625d8";
--  sha256 = "1rd4icgy25j9l1xs6djmpv2nc2ilvjpblddv95xvvz39z82sfr29";
-+  url = "https://hubstaff-production.s3.amazonaws.com/downloads/HubstaffClient/Builds/Release/1.6.1-20f4dbb0/Hubstaff-1.6.1-20f4dbb0.sh";
-+  version = "1.6.1-20f4dbb0";
-+  sha256 = "097hpr4sjh14pidflvs8n1mkjpmij9l2vaan4m82vjrr0qdqi8qy";
+ buildGoModule rec {
+   pname = "multus-cni";
+-  version = "3.7.2";
++  version = "3.8";
  
-   rpath = lib.makeLibraryPath
-     [ libX11 zlib libSM libICE libXext freetype libXrender fontconfig libXft
+   src = fetchFromGitHub {
+     owner = "k8snetworkplumbingwg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-eVYRbMijOEa+DNCm4w/+WVrTI9607NF9/l5YKkXJuFs=";
++    sha256 = "sha256-wG6SRts3+bmeMkfScyNorsBvRl/hxe+CUnL0rwfknpc=";
+   };
+ 
+   ldflags = let
