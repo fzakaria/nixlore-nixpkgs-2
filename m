@@ -1,17 +1,15 @@
-From: "tcbravo" <tcbravo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
-Date: Fri, 01 Oct 2021 19:35:31 +0000
-Message-ID: <139354.c932499767@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 19:40:14 +0000
+Message-ID: <139354.c932502327@nixpkgs.nixlore.dev>
 In-Reply-To: <139354@nixpkgs.nixlore.dev>
 References: <139354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-932499767
-X-GitHub-Login: tcbravo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-932502327
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this PR on a system with a GTX 970. Steam worked without issues in GNOME on Wayland, and I was also able to start a sway session with the overlay mentioned in the Discourse thread.
-
-Most other GL programs ([alacritty](https://github.com/alacritty/alacritty/issues/3904), [mpv](https://github.com/mpv-player/mpv/pull/8646), [PCSX2](https://github.com/PCSX2/pcsx2/issues/1629)) I tried did not work either in GNOME or sway, but I gather that is to be expected (although it's worth noting that #138180 might fix alacritty). That being said, this still seems like a clear improvement to me.
+Just a note, @tcbravo, I think nvidia ships their own embedded egl-wayland, which is what the installed egl_externalplatform json ends up pointing to. If you end up wanting to use that newer egl-wayland, you may want to infact override this /etc/egl... symlink so that it instead causes the updated egl-wayland to be loaded. (As noted in the other Issue, there are *some* differences between the two already, even without the version bump)
