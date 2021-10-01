@@ -1,27 +1,23 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] murmur: Deprecate old name
-Date: Fri, 01 Oct 2021 19:20:06 +0000
-Message-ID: <140147.rc720487576@nixpkgs.nixlore.dev>
-In-Reply-To: <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
-References: <140147@nixpkgs.nixlore.dev> <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 19:20:15 +0000
+Message-ID: <140136.c932491073@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147#discussion_r720487576
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932491073
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -72,66 +49,49 @@ let
-> [...]
-> -    '';
-> -
->      configureFlags = [
-> -      "CONFIG+=no-client"
-> -    ] ++ lib.optional (!iceSupport) "CONFIG+=no-ice"
-> -      ++ lib.optional grpcSupport "CONFIG+=grpc";
-> +      "-D client=OFF"
-> +      "-D ice=OFF" # temporary off
+For easy checking who's left to verify the following should work when executed in the browser console together with a jQuery inject extension
 
-todo
+```js
+const interacted = $('.author').toArray().map(e => $(e).text().trim())
+
+const mentioned = $('.user-mention').toArray().map(e => $(e).text().trim().replace('@', ''))
+
+const missing = mentioned.filter(u => interacted.indexOf(u) === -1)
+```
