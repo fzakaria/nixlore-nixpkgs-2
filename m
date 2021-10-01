@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix default pager environment
-Date: Fri, 01 Oct 2021 16:41:12 +0000
-Message-ID: <128916.rc720392832@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 17:30:43 +0000
+Message-ID: <128916.rc720425907@nixpkgs.nixlore.dev>
 In-Reply-To: <128916.rc663989291@nixpkgs.nixlore.dev>
 References: <128916@nixpkgs.nixlore.dev> <128916.rc663989291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r720392832
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128916#discussion_r720425907
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        PAGER = mkDefault "less";
 > +        LESS = mkDefault "-R";
 
-Same, the lack of `-F` means that an empty `git diff` will show a blank page.
-
-This PR was merged too fast.
+@zimbatm I think you're right. What do you think of #139988?
