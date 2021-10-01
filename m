@@ -1,34 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notmuch: 0.33 -> 0.33.2
-Date: Fri, 01 Oct 2021 01:53:53 +0000
-Message-ID: <140105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notmuch: 0.33 -> 0.33.2
+Date: Fri, 01 Oct 2021 01:53:54 +0000
+Message-ID: <140105.patch.8e1d60e39ce6@nixpkgs.nixlore.dev>
+In-Reply-To: <140105@nixpkgs.nixlore.dev>
+References: <140105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140105/commits/8e1d60e39ce66b26bca2990353262a55ae348fc0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140105
-base-commit: ef083ce7d1f44e48442190b38dfa7821c5c86981
+ .../applications/networking/mailreaders/notmuch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 3247f45b06f1..5e6dc6c6bb65 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, fetchgit, lib, stdenv
++{ fetchurl, lib, stdenv
+ , pkg-config, gnupg
+ , xapian, gmime, talloc, zlib
+ , doxygen, perl, texinfo
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "notmuch";
+-  version = "0.33";
++  version = "0.33.2";
+ 
+   src = fetchurl {
+     url = "https://notmuchmail.org/releases/notmuch-${version}.tar.xz";
+-    hash = "sha256-iD4EW0v6LEjJpGcQYqQGA6f2Flck3VRhi+66EAVJ0mw=";
++    hash = "sha256:1bic1f2va136aygfy53bsgziwiidcpb7qf1v05mlza2jmgv94j14";
+   };
+ 
+   nativeBuildInputs = [
