@@ -1,30 +1,37 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: add missing option enable
-Date: Fri, 01 Oct 2021 15:18:14 +0000
-Message-ID: <140060.c932321795@nixpkgs.nixlore.dev>
-In-Reply-To: <140060@nixpkgs.nixlore.dev>
-References: <140060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud: misc changes
+Date: Fri, 01 Oct 2021 15:33:29 +0000
+Message-ID: <140159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140060#issuecomment-932321795
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140159
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking some more about it, the ideal situation I think for things that can be exposed would be to have an attribute for each proxy. a bit like https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/services/web-apps/jitsi-meet.nix#L132
-so something like
-```
-options.nginx = {
-   enable ...
-   nginx_specific options...
-}
-options.caddy = {
-  enable ...
-  caddy specific
-}
-```
-trying to have a common interface does not seem straightforward nor intuitive.
-I think it's still valuable to have some default configurations that are usable, to give an idea of what is needed for the service. Whoever doesn't like the default config can take the things they like from the default and copy them. 
+###### Motivation for this change
 
-The one problem I didn't realise before is that what if people want to disable the reverse proxy and use their own settings. I didn't see reading the module a way to do that easily.
+* Use php8 where possible
+* Run tests against all major versions
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140159
+base-commit: c29f8005d0d097e1981e6ea84570382ac88a938e
