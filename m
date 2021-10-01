@@ -1,27 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Fri, 01 Oct 2021 10:46:05 +0000
-Message-ID: <139174.rc720144117@nixpkgs.nixlore.dev>
-In-Reply-To: <139174.rc715955718@nixpkgs.nixlore.dev>
-References: <139174@nixpkgs.nixlore.dev> <139174.rc715955718@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 10:48:09 +0000
+Message-ID: <139174.rc720145317@nixpkgs.nixlore.dev>
+In-Reply-To: <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
+References: <139174@nixpkgs.nixlore.dev> <139174.patch.39757fe7cc23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r720144117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r720145317
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-> @@ -0,0 +1,142 @@
+> @@ -0,0 +1,176 @@
 > [...]
-> +        StateDirectory = "lemmy";
-> +
-> +        ExecStart = "${pkgs.lemmy-server}/bin/lemmy_server";
-> +      };
 > +    };
 > +
 > +    # TODO: make this configurable
-> +    systemd.services.lemmy-postgresql = {
+> +    systemd.services.lemmy-postgresql = mkIf cfg.initialisePostgres {
+> +      after = [ "postgresql.service" ];
+> +      bindsTo = [ "postgresql.service" ];
+> +      requiredBy = [ "lemmy.service" ];
+> +      partOf = [ "lemmy.service" ];
 
-Looks good!
+I thought services could only be a part of targets?
