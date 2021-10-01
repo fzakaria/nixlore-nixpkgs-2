@@ -1,20 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.LaTeXML: 0.8.5 -> 0.8.6
-Date: Fri, 01 Oct 2021 22:44:35 +0000
-Message-ID: <140173.c932618105@nixpkgs.nixlore.dev>
-In-Reply-To: <140173@nixpkgs.nixlore.dev>
-References: <140173@nixpkgs.nixlore.dev>
+Subject: Packaging request: git-of-theseus
+Date: Fri, 01 Oct 2021 22:47:07 +0000
+Message-ID: <140211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140173#issuecomment-932618105
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140211
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140173` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+git-of-theseus: Analyze how a Git repo grows over time
 
-  2 packages built:
+**Metadata**
 
-- perl532Packages.LaTeXML
-- perl534Packages.LaTeXML
+* homepage URL: https://github.com/erikbern/git-of-theseus
+* source URL: https://github.com/erikbern/git-of-theseus
+* license: apache 2.0
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140211
