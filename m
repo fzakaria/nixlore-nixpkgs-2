@@ -1,17 +1,27 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgrouting: 3.1.3 -> 3.2.1
-Date: Fri, 01 Oct 2021 17:50:27 +0000
-Message-ID: <140164.r769236638@nixpkgs.nixlore.dev>
-In-Reply-To: <140164@nixpkgs.nixlore.dev>
-References: <140164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 17:50:32 +0000
+Message-ID: <140136.rc720437534@nixpkgs.nixlore.dev>
+In-Reply-To: <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev> <140136.patch.f887d5b363b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140164#pullrequestreview-769236638
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#discussion_r720437534
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3657,12 +3717,14 @@
+> [...]
+> +    matrix = "@fgaz:matrix.org";
+>      github = "fgaz";
+>      githubId = 8182846;
+>      name = "Francesco Gazzetta";
+>    };
+>    figsoda = {
+>      email = "figsoda@pm.me";
+> +    matrix = "@figsoda:matrix.org";
 
-Reviewed-by: steve-chavez <steve-chavez@users.noreply.github.com>
+👍
