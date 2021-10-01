@@ -1,37 +1,38 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carla: fix --app-name for compatibility with NSM
-Date: Fri, 01 Oct 2021 07:52:29 +0000
-Message-ID: <140129.patch.a89400db621a@nixpkgs.nixlore.dev>
-In-Reply-To: <140129@nixpkgs.nixlore.dev>
-References: <140129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins.{nvim-cursorline,TrueZen-nvim}: init
+Date: Fri, 01 Oct 2021 07:58:04 +0000
+Message-ID: <140130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140129/commits/a89400db621a2d657c2adf2dc024065915996250
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140130
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/carla/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+- vimPlugins: update
+- vimPlugins.TrueZen-nvim: init at 2021-09-11
+- vimPlugins.nvim-cursorline: init at 2021-09-28
 
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index af43e40e2c13..2efd4c671841 100644
---- a/pkgs/applications/audio/carla/default.nix
-+++ b/pkgs/applications/audio/carla/default.nix
-@@ -44,6 +44,14 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
-+  postPatch = ''
-+    # --with-appname="$0" is evaluated with $0=.carla-wrapped instead of carla. Fix that.
-+    for file in $(grep -rl -- '--with-appname="$0"'); do
-+        filename="$(basename -- "$file")"
-+        substituteInPlace "$file" --replace '--with-appname="$0"' "--with-appname=\"$filename\""
-+    done
-+  '';
-+
-   dontWrapQtApps = true;
-   postFixup = ''
-     # Also sets program_PYTHONPATH and program_PATH variables
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140130
+base-commit: 378d2c5dcec7fef958cca3760448c09a9be2b7a3
