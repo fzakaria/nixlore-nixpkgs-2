@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 16:11:35 +0000
-Message-ID: <140136.r769151010@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.surepy: 0.7.1 -> 0.7.2
+Date: Fri, 01 Oct 2021 16:14:14 +0000
+Message-ID: <140132.c932366053@nixpkgs.nixlore.dev>
+In-Reply-To: <140132@nixpkgs.nixlore.dev>
+References: <140132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769151010
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140132#issuecomment-932366053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Already prepared in [`home-assistant`](https://github.com/NixOS/nixpkgs/tree/home-assistant).
