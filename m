@@ -1,15 +1,15 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] friture: 0.47 -> 0.48, add myself as maintainer
-Date: Fri, 01 Oct 2021 20:26:15 +0000
-Message-ID: <140036.c932529081@nixpkgs.nixlore.dev>
-In-Reply-To: <140036@nixpkgs.nixlore.dev>
-References: <140036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-21.05] Kernels 2021-09-27
+Date: Fri, 01 Oct 2021 20:34:24 +0000
+Message-ID: <139662.merged.1633120464@nixpkgs.nixlore.dev>
+In-Reply-To: <139662@nixpkgs.nixlore.dev>
+References: <139662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140036#issuecomment-932529081
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139662
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've backported the fix for the packaging issue, so this should be ready to merge now.
+Merged into release-21.05 as e13415439621ab8cc41b0e76a9dd623c3baeb8ac.
