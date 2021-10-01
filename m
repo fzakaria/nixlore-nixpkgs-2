@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.keepkey: 6.7.0 -> 7.2.1
-Date: Fri, 01 Oct 2021 09:43:23 +0000
-Message-ID: <140134.patch.05b76de0714c@nixpkgs.nixlore.dev>
-In-Reply-To: <140134@nixpkgs.nixlore.dev>
-References: <140134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kea: 1.9.11 -> 2.0.0
+Date: Fri, 01 Oct 2021 09:44:15 +0000
+Message-ID: <140135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140134/commits/05b76de0714c989e07c24b5466f70dd91b8057e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140135
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/keepkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://www.isc.org/blogs/2021-09-29-kea-2.0/
 
-diff --git a/pkgs/development/python-modules/keepkey/default.nix b/pkgs/development/python-modules/keepkey/default.nix
-index cd51661bde05..95981992fea3 100644
---- a/pkgs/development/python-modules/keepkey/default.nix
-+++ b/pkgs/development/python-modules/keepkey/default.nix
-@@ -3,13 +3,13 @@
- 
- buildPythonPackage rec {
-   pname = "keepkey";
--  version = "6.7.0";
-+  version = "7.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "keepkey";
-     repo = "python-keepkey";
-     rev = "v${version}";
--    sha256 = "0yi27wzb4q371y4bywi4hz37h4x63wjsyaa2mbx0rgc8xl2wm6yz";
-+    sha256 = "00hqppdj3s9y25x4ad59y8axq94dd4chhw9zixq32sdrd9v8z55a";
-   };
- 
-   propagatedBuildInputs = [ protobuf hidapi trezor ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140135
+base-commit: 82155ff501c7622cb2336646bb62f7624261f6d7
