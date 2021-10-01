@@ -1,43 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/73] minikube: 1.23.0 -> 1.23.2
-Date: Fri, 01 Oct 2021 12:38:50 +0000
-Message-ID: <140146.patch.e2468d4fb339@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/73] python38Packages.maxminddb: 2.1.0 -> 2.2.0
+Date: Fri, 01 Oct 2021 12:38:51 +0000
+Message-ID: <140146.patch.d9b9673fb05f@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/e2468d4fb339db1527d7104ae071c32727aa7d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/d9b9673fb05fc6b51de67da0e6d057d6cf3c9f42
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/maxminddb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index e49d0450d900..f3cb598d246b 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -11,9 +11,9 @@
+diff --git a/pkgs/development/python-modules/maxminddb/default.nix b/pkgs/development/python-modules/maxminddb/default.nix
+index f33e63db02fe..a6882850f000 100644
+--- a/pkgs/development/python-modules/maxminddb/default.nix
++++ b/pkgs/development/python-modules/maxminddb/default.nix
+@@ -7,13 +7,13 @@
+ }:
  
- buildGoModule rec {
-   pname = "minikube";
--  version = "1.23.0";
-+  version = "1.23.2";
+ buildPythonPackage rec {
+-  version = "2.1.0";
++  version = "2.2.0";
+   pname = "maxminddb";
+   disabled = pythonOlder "3.6";
  
--  vendorSha256 = "sha256-KhUmyQn97rXX49EFqUrR7UEm0J5gIdogUJMVW1Wjrdw=";
-+  vendorSha256 = "sha256-Q6DadAmx/8TM+MrdaKgAjn0sVrKqTYoWdsmnN77yfKA=";
- 
-   doCheck = false;
- 
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     owner = "kubernetes";
-     repo = "minikube";
-     rev = "v${version}";
--    sha256 = "sha256-Cf77qaAsavkSpSoBJz3kcPzL2SL7X9O9lCTYcm1tFFQ=";
-+    sha256 = "sha256-PIgzGikVIno2Gd+kSjF4kLHuUKgPrPHoIJxAGblI8RQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c47b8acba98d03b8c762684d899623c257976f3eb0c9d557ff865d20cddc9d6b";
++    sha256 = "e37707ec4fab115804670e0fb7aedb4b57075a8b6f80052bdc648d3c005184e5";
    };
  
-   nativeBuildInputs = [ installShellFiles pkg-config which ];
+   buildInputs = [ libmaxminddb ];
