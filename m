@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "whitequark" <whitequark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] haskellPackages: update stackage and hackage
-Date: Fri, 01 Oct 2021 12:04:10 +0000
-Message-ID: <139967.c932169177@nixpkgs.nixlore.dev>
-In-Reply-To: <139967@nixpkgs.nixlore.dev>
-References: <139967@nixpkgs.nixlore.dev>
+Subject: Re: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
+Date: Fri, 01 Oct 2021 12:11:52 +0000
+Message-ID: <140015.c932174986@nixpkgs.nixlore.dev>
+In-Reply-To: <140015@nixpkgs.nixlore.dev>
+References: <140015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139967#issuecomment-932169177
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015#issuecomment-932174986
+X-GitHub-Login: whitequark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, <https://hackage.haskell.org/package/candid-0.3>. Will this perculate automatically? Is there more you’d like me to do?
+The term "fork" implies the existence of two diverging codebases. That's not and has never been the case; I started developing nMigen in the `m-labs/nmigen` repository, and continue to maintain it in the `nmigen/nmigen` repository, as anyone examining the git history can see for themselves. Of course, you're welcome to mention this fact in the meta.
