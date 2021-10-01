@@ -1,17 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 19:19:59 +0000
-Message-ID: <140136.r769305325@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] murmur: Deprecate old name
+Date: Fri, 01 Oct 2021 19:20:06 +0000
+Message-ID: <140147.rc720487576@nixpkgs.nixlore.dev>
+In-Reply-To: <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
+References: <140147@nixpkgs.nixlore.dev> <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769305325
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147#discussion_r720487576
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -72,66 +49,49 @@ let
+> [...]
+> -    '';
+> -
+>      configureFlags = [
+> -      "CONFIG+=no-client"
+> -    ] ++ lib.optional (!iceSupport) "CONFIG+=no-ice"
+> -      ++ lib.optional grpcSupport "CONFIG+=grpc";
+> +      "-D client=OFF"
+> +      "-D ice=OFF" # temporary off
 
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+todo
