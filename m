@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: switch default log level to Info
-Date: Fri, 01 Oct 2021 17:53:25 +0000
-Message-ID: <140178.patch.5d53e38d24fa@nixpkgs.nixlore.dev>
-In-Reply-To: <140178@nixpkgs.nixlore.dev>
-References: <140178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 17:54:06 +0000
+Message-ID: <140136.c932438003@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140178/commits/5d53e38d24fa8db1ad684cd7bd1d6e4ef1756ab1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932438003
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Not everybody was notified, I think github is limiting the amount of mentions
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index 8322b7c09022..753cb870e7dc 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -55,7 +55,7 @@ in
-           description = "Root path for log files.";
-         };
-         level = mkOption {
--          default = "Trace";
-+          default = "Info";
-           type = types.enum [ "Trace" "Debug" "Info" "Warn" "Error" "Critical" ];
-           description = "General log level.";
-         };
+Yes, looks like it. I'll try to break it into several comments.
