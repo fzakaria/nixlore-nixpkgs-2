@@ -1,17 +1,15 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 13:40:38 +0000
-Message-ID: <140136.r768982297@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools refactor: don't use huge `with pkgs;`
+Date: Fri, 01 Oct 2021 14:04:36 +0000
+Message-ID: <140070.c932258964@nixpkgs.nixlore.dev>
+In-Reply-To: <140070@nixpkgs.nixlore.dev>
+References: <140070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-768982297
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140070#issuecomment-932258964
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: berberman <berberman@users.noreply.github.com>
+We could.  I kept isolated single-use cases like this (or some of them at least), but I don't really care.  In the end it even turned out that `with pkgs;` didn't really cause the issue we encountered...
