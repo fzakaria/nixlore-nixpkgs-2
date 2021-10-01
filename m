@@ -1,34 +1,42 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tzdata: 2021b -> 2021c
-Date: Fri, 01 Oct 2021 23:23:57 +0000
-Message-ID: <140213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tzdata: 2021b -> 2021c
+Date: Fri, 01 Oct 2021 23:23:58 +0000
+Message-ID: <140213.patch.1143d2ca24a0@nixpkgs.nixlore.dev>
+In-Reply-To: <140213@nixpkgs.nixlore.dev>
+References: <140213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140213/commits/1143d2ca24a0069d56eae5c110129598069bc46a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Reverts a bunch of changes that got released as part of 2021b: https://mm.icann.org/pipermail/tz-announce/2021-October/000067.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140213
-base-commit: 162d2d4cdb029dab81d559c359535c6a1fb0f675
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 16dc88deddce..9510738cf7cd 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2021b";
++  version = "2021c";
+ 
+   srcs =
+     [ (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-        sha256 = "1dyyqcxwhk7bx9lzlxg10rn3i0c12i0d2ngzgcmzxpsrvgdydnak";
++        sha256 = "0himprzx3ahxkmg4rvp8n5lqry76qzc65j6sfq151hqirg4d3wdl";
+       })
+       (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-        sha256 = "0qdkr02dkyhiqflwgq7dvv87c2qi5dm5yny2kwaxva59h7iczblr";
++        sha256 = "01fsa661vzdij46z286pa8q07cppqz29sr2pf0qqldqpldbb6km3";
+       })
+     ];
+ 
