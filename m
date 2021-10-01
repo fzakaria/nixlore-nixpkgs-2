@@ -1,39 +1,81 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve: actually include resholveScript* in all-packages.nix
-Date: Fri, 01 Oct 2021 00:03:53 +0000
-Message-ID: <140099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resholve: actually import resholveScript*
+Date: Fri, 01 Oct 2021 00:03:54 +0000
+Message-ID: <140099.patch.a9454f539b02@nixpkgs.nixlore.dev>
+In-Reply-To: <140099@nixpkgs.nixlore.dev>
+References: <140099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140099/commits/a9454f539b02b99d4192ff9964050368bda5e13f
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- I'm a goober and forgot to add the all-packages inherits for `resholveScript` and `resholveScriptBin` in #139253
-- Fix part of test.nix that masked this omission.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@DeeUnderscore @happysalada
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140099
-base-commit: 9a23237031b385945132c8dac7d7ad97ece67408
+ pkgs/development/misc/resholve/test.nix | 31 ++-----------------------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 2 files changed, 3 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/misc/resholve/test.nix b/pkgs/development/misc/resholve/test.nix
+index ca8a51c705d6..dd847462420b 100644
+--- a/pkgs/development/misc/resholve/test.nix
++++ b/pkgs/development/misc/resholve/test.nix
+@@ -3,6 +3,8 @@
+ , callPackage
+ , resholve
+ , resholvePackage
++, resholveScript
++, resholveScriptBin
+ , shunit2
+ , coreutils
+ , gnused
+@@ -22,35 +24,6 @@
+ }:
+ 
+ let
+-  inherit (callPackage ./default.nix { })
+-    resholve resholvePackage resholveScript resholveScriptBin;
+-
+-  # ourCoreutils = coreutils.override { singleBinary = false; };
+-
+-  /*
+-    TODO: wrapped copy of find so that we can eventually test
+-    our ability to see through wrappers. Unused for now.
+-    Note: grep can serve the negative case; grep doesn't match, and
+-    egrep is a shell wrapper for grep.
+-  */
+-  # wrapfind = runCommand "wrapped-find" { } ''
+-  #   source ${makeWrapper}/nix-support/setup-hook
+-  #   makeWrapper ${findutils}/bin/find $out/bin/wrapped-find
+-  # '';
+-  /* TODO:
+-    unrelated, but is there already a function (or would
+-    there be demand for one?) along the lines of:
+-    wrap = { drv, executable(s?), args ? { } }: that:
+-    - generates a sane output name
+-    - sources makewrapper
+-    - retargets real executable if already wrapped
+-    - wraps the executable
+-
+-    I wonder because my first thought here was overrideAttrs,
+-    but I realized rebuilding just for a custom wrapper is an
+-    ongoing waste of time. If it is a common pattern in the
+-    wild, it would be a nice QoL improvement.
+-  */
+ 
+ in
+ rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7fbbf150eee8..8fe9d3850fd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8767,7 +8767,7 @@ with pkgs;
+   rescuetime = libsForQt5.callPackage ../applications/misc/rescuetime { };
+ 
+   inherit (callPackage ../development/misc/resholve { })
+-    resholve resholvePackage;
++    resholve resholvePackage resholveScript resholveScriptBin;
+ 
+   restool = callPackage ../os-specific/linux/restool {};
+ 
