@@ -1,55 +1,30 @@
 From: "Jens Nolte" <git@queezle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskell.packages.ghc921: re-enable tests previously blocked by 'random'
-Date: Fri, 01 Oct 2021 11:42:03 +0000
-Message-ID: <140144.patch.7da871910b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] haskell.packages.ghc921: use network_3_1_2_2
+Date: Fri, 01 Oct 2021 11:42:04 +0000
+Message-ID: <140144.patch.d13d16cffb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <140144@nixpkgs.nixlore.dev>
 References: <140144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140144/commits/7da871910b3e9657e1014a93fc3023ed644100f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140144/commits/d13d16cffb4cee74d502c770532f6dc7916ba0e9
 X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-ghc-9.2.x.nix      | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index a18f428d11f4..b870ed6937f9 100644
+index b870ed6937f9..6826e6174a55 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -53,6 +53,7 @@ self: super: {
- 
-   # Jailbreaks & Version Updates
-   async = doJailbreak super.async;
-+  base64-bytestring = doJailbreak super.base64-bytestring;
-   ChasingBottoms = doJailbreak super.ChasingBottoms;
-   data-fix = doJailbreak super.data-fix;
-   dec = doJailbreak super.dec;
-@@ -63,7 +64,7 @@ self: super: {
+@@ -63,6 +63,7 @@ self: super: {
+   HTTP = overrideCabal (doJailbreak super.HTTP) (drv: { postPatch = "sed -i -e 's,! Socket,!Socket,' Network/TCP.hs"; });
    integer-logarithms = overrideCabal (doJailbreak super.integer-logarithms) (drv: { postPatch = "sed -i -e 's,integer-gmp <1.1,integer-gmp < 2,' integer-logarithms.cabal"; });
    lukko = doJailbreak super.lukko;
++  network = super.network_3_1_2_2;
    parallel = doJailbreak super.parallel;
--  primitive = doJailbreak (dontCheck super.primitive);
-+  primitive = doJailbreak super.primitive;
+   primitive = doJailbreak super.primitive;
    regex-posix = doJailbreak super.regex-posix;
-   resolv = doJailbreak super.resolv;
-   singleton-bool = doJailbreak super.singleton-bool;
-@@ -88,14 +89,7 @@ self: super: {
-   });
- 
-   # 1.3.0 (on stackage) defines instances for the Option-type, which has been removed from base in GHC 9.2.x
--  # Tests fail because random hasn't been updated for GHC 9.2.x
--  hashable = dontCheck super.hashable_1_3_3_0;
--
--  # Tests fail because random hasn't been updated for GHC 9.2.x
--  unordered-containers = dontCheck super.unordered-containers;
--
--  # The test suite seems pretty broken.
--  base64-bytestring = dontCheck super.base64-bytestring;
-+  hashable = super.hashable_1_3_3_0;
- 
-   # 1.2.1 introduced support for GHC 9.2.1, stackage has 1.2.0
-   # The test suite indirectly depends on random, which leads to infinite recursion
