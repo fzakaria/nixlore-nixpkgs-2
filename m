@@ -1,31 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
-Date: Fri, 01 Oct 2021 09:11:26 +0000
-Message-ID: <139887.rc720081179@nixpkgs.nixlore.dev>
-In-Reply-To: <139887@nixpkgs.nixlore.dev>
-References: <139887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mold: 0.9.3 -> 0.9.6
+Date: Fri, 01 Oct 2021 09:20:07 +0000
+Message-ID: <139920.merged.1633080007@nixpkgs.nixlore.dev>
+In-Reply-To: <139920@nixpkgs.nixlore.dev>
+References: <139920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#discussion_r720081179
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/update.sh b/pkgs/applications/editors/rstudio/update.sh
-> @@ -0,0 +1,18 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p nix-update yarn2nix
-> +
-> +set -euo pipefail
-> +
-> +nixpkgsTop="$(git rev-parse --show-toplevel)"
-> +rstudioDir="$nixpkgsTop/pkgs/applications/editors/rstudio"
-
-I'd use this script's directory as the `rstudioDir`, with:
-
-```
-dirname="$(dirname "$0")"
-```
-
-It'll work for a nixpkgs from a tarball and not from a git checkout.
+Merged into master as 72a893c9d07fbed8ecade2a9998588aac2645268.
