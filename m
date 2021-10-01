@@ -1,56 +1,35 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chia: 1.2.7 -> 1.2.9
-Date: Fri, 01 Oct 2021 12:52:36 +0000
-Message-ID: <140148.patch.a867c65d399a@nixpkgs.nixlore.dev>
-In-Reply-To: <140148@nixpkgs.nixlore.dev>
-References: <140148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kalker: 1.0.0 -> 1.0.1-2
+Date: Fri, 01 Oct 2021 12:55:50 +0000
+Message-ID: <140149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140148/commits/a867c65d399a48db858656d918d717a2487aa942
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140149
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/chia/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+###### Motivation for this change
+kalker update
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 68da5a6cd4e3..b4ffd2a4f2ad 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -1,31 +1,21 @@
- { lib
- , cacert
- , fetchFromGitHub
--, fetchpatch
- , python3Packages
- }:
- 
- let chia = python3Packages.buildPythonApplication rec {
-   pname = "chia";
--  version = "1.2.7";
-+  version = "1.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "Chia-Network";
-     repo = "chia-blockchain";
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "sha256-yjpBB51EgaJvFdfhC1AG5N7H5u6aJwD1UqJqIv22QpQ=";
-+    sha256 = "sha256-ZDWkVCga/NsKOnj5HP0lnmnX6vqw+I0b3a1Wr1t1VN0=";
-   };
- 
--  patches = [
--    # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
--    (fetchpatch {
--      name = "later-websockets.patch";
--      url = "https://github.com/Chia-Network/chia-blockchain/commit/a188f161bf15a30e8e2efc5eec824e53e2a98a5b.patch";
--      sha256 = "1s5qjhd4kmi28z6ni7pc5n09czxvh8qnbwmnqsmms7cpw700g78s";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace "==" ">="
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140149
+base-commit: f18eced865b4e29e32ca140e59cfd2726d3d1e75
