@@ -1,15 +1,17 @@
-From: "daiyam" <daiyam@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.60.1 -> 1.60.2
-Date: Fri, 01 Oct 2021 17:54:16 +0000
-Message-ID: <139283.c932438104@nixpkgs.nixlore.dev>
-In-Reply-To: <139283@nixpkgs.nixlore.dev>
-References: <139283@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.pytest-xdist is non-deterministic
+Date: Fri, 01 Oct 2021 17:56:25 +0000
+Message-ID: <139292.c932439381@nixpkgs.nixlore.dev>
+In-Reply-To: <139292@nixpkgs.nixlore.dev>
+References: <139292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139283#issuecomment-932438104
-X-GitHub-Login: daiyam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139292#issuecomment-932439381
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `VSCodium-linux-arm64-1.60.2.tar.gz` is finally available.
+Proposed bytecode cleanup as https://github.com/NixOS/nixpkgs/pull/140179.
+
+It does not fix all the packages above as some of them bypass pytest hook and run `py.test` directly. We can either port them to a hook or do the same manual cleanup.
