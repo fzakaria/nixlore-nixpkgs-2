@@ -1,25 +1,58 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "omidmnz" <omidmnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: add missing option enable
-Date: Fri, 01 Oct 2021 13:23:44 +0000
-Message-ID: <140060.c932225126@nixpkgs.nixlore.dev>
-In-Reply-To: <140060@nixpkgs.nixlore.dev>
-References: <140060@nixpkgs.nixlore.dev>
+Subject: lilypond-with-fonts cannot find Scheme files
+Date: Fri, 01 Oct 2021 13:23:46 +0000
+Message-ID: <140152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140060#issuecomment-932225126
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140152
+X-GitHub-Login: omidmnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I had a quick scan through the module.
+### Describe the bug
+The package `lilypond-with-fonts` cannot find its Scheme files.
 
-Another issue we'll have is that we removed the Nginx-specific configuration override option from this module.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p lilypond-with-fonts --run lilypond`
+This prints the error message
+```
+GNU LilyPond 2.22.1
+ERROR: In procedure primitive-load-path:
+ERROR: Unable to find file "lily.scm" in load path
+```
 
-In my use case, the generic Nginx conf won't be good enough, I need to redirect the acme endpoint (`.well-known/acme-challenge`) to the appropriate acme dir. The previous API was allowing me to do that directly through the `dokuwiki` config. The extra config was injected when the new virtual host was created.
+### Expected behavior
+It should print a help message, as with `nix-shell -p lilypond --run lilypond`.
 
-I injected that through my generic nginx config, but to do that, I had to:
+### Additional context
+There used to be a similar (now solved) issue with the main `lilypond` package before: https://github.com/NixOS/nixpkgs/issues/10290
 
-1. Read through the module.
-2. Understand how the nginx virtualhost was created.
-3. Predict the virtualhost name and override the generic definition.
+### Notify maintainers
+@marcweber @yurrriq
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.60, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.11pre318500.51bcdc4cdaa"`
+ - channels(omid): `"home-manager, latest"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140152
