@@ -1,15 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.vispy: 0.8.1 -> 0.9.0
-Date: Fri, 01 Oct 2021 12:32:49 +0000
-Message-ID: <139946.merged.1633091569@nixpkgs.nixlore.dev>
-In-Reply-To: <139946@nixpkgs.nixlore.dev>
-References: <139946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl_2_1_9: init at 2.1.9
+Date: Fri, 01 Oct 2021 12:43:15 +0000
+Message-ID: <140040.r768911169@nixpkgs.nixlore.dev>
+In-Reply-To: <140040@nixpkgs.nixlore.dev>
+References: <140040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140040#pullrequestreview-768911169
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df192c2960f00b8a8a282406e285758ccb5d3e76.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
