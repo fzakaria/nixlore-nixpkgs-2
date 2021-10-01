@@ -1,84 +1,78 @@
 From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libgbinder: Init at 1.1.12
-Date: Fri, 01 Oct 2021 20:30:30 +0000
-Message-ID: <140200.patch.0aeb28e566ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.gbinder-python: Init at 1.0.0
+Date: Fri, 01 Oct 2021 20:30:31 +0000
+Message-ID: <140200.patch.7f9f26f942f6@nixpkgs.nixlore.dev>
 In-Reply-To: <140200@nixpkgs.nixlore.dev>
 References: <140200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140200/commits/0aeb28e566eddfca126f19cec70eb12bca4771d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140200/commits/7f9f26f942f651111cc3472b1fe35a8e3ec1a174
 X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libgbinder/default.nix          | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/libgbinder/default.nix
+ .../python-modules/gbinder-python/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gbinder-python/default.nix
 
-diff --git a/pkgs/development/libraries/libgbinder/default.nix b/pkgs/development/libraries/libgbinder/default.nix
+diff --git a/pkgs/development/python-modules/gbinder-python/default.nix b/pkgs/development/python-modules/gbinder-python/default.nix
 new file mode 100644
-index 000000000000..374a316abba7
+index 000000000000..caa848a19a39
 --- /dev/null
-+++ b/pkgs/development/libraries/libgbinder/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, lib, fetchFromGitHub, pkg-config, glib, libglibutil }:
++++ b/pkgs/development/python-modules/gbinder-python/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, buildPythonPackage
++, cython
++, pkg-config
++, libgbinder
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "libgbinder";
-+  version = "1.1.12";
++buildPythonPackage rec {
++  pname = "gbinder-python";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mer-hybris";
++    owner = "erfanoabdi";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "03p5ala9lnfcizh7832ax5phdvfzrdxw6acw8zib8wj0s133wyhb";
++    sha256 = "0jgblzakjgsy0cj93bmh5gr7qnl2xgsrm0wzc6xjvzry9lrbs360";
 +  };
 +
-+  outputs = [ "out" "dev" ];
++  buildInputs = [
++    libgbinder
++  ];
 +
 +  nativeBuildInputs = [
++    cython
 +    pkg-config
 +  ];
 +
-+  buildInputs = [
-+    glib
-+    libglibutil
-+  ];
-+
-+  makeFlags = [
-+    "LIBDIR=$(out)/lib"
-+    "INSTALL_INCLUDE_DIR=$(dev)/include/gbinder"
-+    "INSTALL_PKGCONFIG_DIR=$(dev)/lib/pkgconfig"
-+  ];
-+
-+  installTargets = [ "install" "install-dev" ];
-+
-+  postInstall = ''
-+    sed -i -e "s@includedir=/usr@includedir=$dev@g" $dev/lib/pkgconfig/$pname.pc
-+    sed -i -e "s@Cflags: @Cflags: $($PKG_CONFIG --cflags libglibutil) @g" $dev/lib/pkgconfig/$pname.pc
-+  '';
++  setupPyGlobalFlags = [ "--cython" ];
 +
 +  meta = with lib; {
-+    description = "GLib-style interface to binder";
-+    homepage = "https://github.com/mer-hybris/libgbinder";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
++    description = "Python bindings for libgbinder";
++    homepage = "https://github.com/erfanoabdi/gbinder-python";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ mcaju ];
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5deb24aa9743..6bbc3adfba4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17057,6 +17057,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 648a94ff4211..4376b63c2eca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2882,6 +2882,8 @@ in {
  
-   libgadu = callPackage ../development/libraries/libgadu { };
+   garages-amsterdam = callPackage ../development/python-modules/garages-amsterdam { };
  
-+  libgbinder = callPackage ../development/libraries/libgbinder { };
++  gbinder-python = callPackage ../development/python-modules/gbinder-python { };
 +
-   libgda = callPackage ../development/libraries/libgda { };
+   gcovr = callPackage ../development/python-modules/gcovr { };
  
-   libgda6 = callPackage ../development/libraries/libgda/6.x.nix { };
+   gcsfs = callPackage ../development/python-modules/gcsfs { };
