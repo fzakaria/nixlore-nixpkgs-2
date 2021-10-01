@@ -1,34 +1,39 @@
-From: "ebbertd" <ebbertd@users.noreply.github.com>
+From: "Daniel Ebbert" <daniel@ebbert.nrw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vscode-extensions.davidlday.languagetool-linter: init at 0.18.0
-Date: Fri, 01 Oct 2021 19:39:34 +0000
-Message-ID: <140190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add ebbertd
+Date: Fri, 01 Oct 2021 19:39:35 +0000
+Message-ID: <140190.patch.9bcab4e72cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <140190@nixpkgs.nixlore.dev>
+References: <140190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140190/commits/9bcab4e72cc494d6129fa68d48e87f4fbaa4df27
 X-GitHub-Login: ebbertd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140190
-base-commit: 088298d633c6fa2b9f58455aa4087b2fff6ba063
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0326ca7a9824..7ee90ebbfbe1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3039,6 +3039,16 @@
+     githubId = 36110478;
+     name = "Erik Arvstedt";
+   };
++  ebbertd = {
++    email = "daniel@ebbert.nrw";
++    github = "ebbertd";
++    githubId = 20522234;
++    name = "Daniel Ebbert";
++    keys = [{
++      longkeyid = "rsa2048/0x47BC155927CBB9C7";
++      fingerprint = "E765 FCA3 D9BF 7FDB 856E  AD73 47BC 1559 27CB B9C7";
++    }];
++  };
+   ebzzry = {
+     email = "ebzzry@ebzzry.io";
+     github = "ebzzry";
