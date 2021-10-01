@@ -1,71 +1,52 @@
 From: "milahu" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rpl: update to 4467bd4
-Date: Fri, 01 Oct 2021 16:23:48 +0000
-Message-ID: <140161.patch.5126fa8b2c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] add patch file
+Date: Fri, 01 Oct 2021 16:23:49 +0000
+Message-ID: <140161.patch.eaf4d467946f@nixpkgs.nixlore.dev>
 In-Reply-To: <140161@nixpkgs.nixlore.dev>
 References: <140161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161/commits/5126fa8b2c8e7366c3fac665d73012dea848f42a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161/commits/eaf4d467946f78e70404ae371f0aff9ed8707b55
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/rpl/default.nix | 33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ .../text/rpl/remove-argparse-manpage.diff     | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/text/rpl/remove-argparse-manpage.diff
 
-diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-index 97a30211621c..1de0666e985f 100644
---- a/pkgs/tools/text/rpl/default.nix
-+++ b/pkgs/tools/text/rpl/default.nix
-@@ -1,22 +1,41 @@
--{ lib, fetchFromGitHub, pythonPackages }:
-+{ lib, fetchFromGitHub, python3Packages }:
- 
--pythonPackages.buildPythonApplication rec {
-+let
-+  rev = "4467bd46a7a798f738247a7f090c1505176bd597";
-+  sha256 = "0yf3pc3fws4nnh4nd8d3jpglmsyi69d17qqgpcnkpqca5l4cd25w";
-+in
-+
-+python3Packages.buildPythonApplication rec {
-   pname = "rpl";
--  version = "1.5.7";
-+  version = builtins.substring 0 7 rev;
- 
-   # Tests not included in pip package.
-   doCheck = false;
- 
-+
-   src = fetchFromGitHub {
--    owner  = "kcoyner";
-+    owner  = "rrthomas";
-     repo   = "rpl";
--    rev    = "v${version}";
--    sha256 = "1xhpgcmq91ivy9ijfyz5ilg51m7fz8ar2077r7gq246j8gbf8ggr";
-+    inherit rev sha256;
-   };
- 
-+  patches = [
-+    ./remove-argparse-manpage.diff # quickfix for ImportError: No module named build_manpages.build_manpages
-+  ];
-+
-+  buildInputs = [
-+    #python3Packages.argparse-manpage # TODO
-+    python3Packages.chardet
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv rpl $out/bin
-+  '';
-+
-   meta = with lib; {
-     description = "Replace strings in files";
--    homepage    = "https://github.com/kcoyner/rpl";
-+    homepage    = "https://github.com/rrthomas/rpl";
-     license     = licenses.gpl2;
-     maintainers = with maintainers; [ teto ];
-   };
+diff --git a/pkgs/tools/text/rpl/remove-argparse-manpage.diff b/pkgs/tools/text/rpl/remove-argparse-manpage.diff
+new file mode 100644
+index 000000000000..8d3297699682
+--- /dev/null
++++ b/pkgs/tools/text/rpl/remove-argparse-manpage.diff
+@@ -0,0 +1,27 @@
++diff --git a/setup.cfg b/setup.cfg
++index 12e9198..38e5376 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -15,7 +15,6 @@ classifiers =
++ [options]
++ scripts = rpl
++ python_requires = >=3
++-setup_requires = argparse-manpage
++ install_requires = chardet
++ 
++ [options.extras_require]
++diff --git a/setup.py b/setup.py
++index 96cade6..879fc44 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -1,9 +1,8 @@
++-from build_manpages.build_manpages import get_install_cmd
++ from setuptools import setup
++ from setuptools.command.install import install
++ 
++ setup(
++     cmdclass={
++-        'install': get_install_cmd(install),
+++        'install': install,
++     }
++ )
