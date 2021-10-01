@@ -1,34 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.davidlday.languagetool-linter: styling fixup
-Date: Fri, 01 Oct 2021 19:39:37 +0000
-Message-ID: <140190.patch.cfcabdb26887@nixpkgs.nixlore.dev>
-In-Reply-To: <140190@nixpkgs.nixlore.dev>
-References: <140190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/development/libraries/audio: enable build on darwin
+Date: Fri, 01 Oct 2021 19:40:49 +0000
+Message-ID: <140191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140190/commits/cfcabdb26887103c091a36cb4593f4bd8d8d0b39
-X-GitHub-Login: ebbertd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140191
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index c2cff5abf959..9b2b7fa2476f 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -414,9 +414,8 @@ let
-           sha256 = "sha256-AYINgq1BMfh7p4xhwSC2Www6dQvyQAGTA45HJsmMGDg=";
-         };
-         meta = with lib; {
--          description = "LanguageTool integration for VS Code.";
--          downloadPage =
--            "https://marketplace.visualstudio.com/items?itemName=davidlday.languagetool-linter";
-+          description = "LanguageTool integration for VS Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=davidlday.languagetool-linter";
-           homepage = "https://github.com/davidlday/vscode-languagetool-linter";
-           license = licenses.asl20;
-           maintainers = with maintainers; [ ebbertd ];
+- most of the libraries in pkgs/development/libraries/audio build on darwin too, let's enable darwin build
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140191
+base-commit: 088298d633c6fa2b9f58455aa4087b2fff6ba063
