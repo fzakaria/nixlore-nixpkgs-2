@@ -1,36 +1,65 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/73] gdown: 3.13.1 -> 3.14.0
-Date: Fri, 01 Oct 2021 12:39:03 +0000
-Message-ID: <140146.patch.c1e2fc6045f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/73] koka: 2.1.9 -> 2.3.1
+Date: Fri, 01 Oct 2021 12:39:04 +0000
+Message-ID: <140146.patch.6fd63365fc48@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/c1e2fc6045f576b29d4950d61ca26e8dc6a4411b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/6fd63365fc48f27e3cf355f5d5c097a8af77d34f
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/koka/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gdown/default.nix b/pkgs/development/python-modules/gdown/default.nix
-index 1528136bc394..41220683a575 100644
---- a/pkgs/development/python-modules/gdown/default.nix
-+++ b/pkgs/development/python-modules/gdown/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
+index 0b88bc1ab1c9..26c855e4ddb7 100644
+--- a/pkgs/development/compilers/koka/default.nix
++++ b/pkgs/development/compilers/koka/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, pkgsHostTarget, cmake, makeWrapper, mkDerivation, fetchFromGitHub
+ , alex, array, base, bytestring, cond, containers, directory, extra
+-, filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
++, filepath, hpack, hspec, hspec-core, isocline, json, lib, mtl
+ , parsec, process, regex-compat, text, time }:
  
- buildPythonApplication rec {
-   pname = "gdown";
--  version = "3.13.1";
-+  version = "3.14.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-vh1NKRPk1e5cT3cVj8IrzmpaZ9yY2KtWrTGsCU9KkP4=";
-+    sha256 = "sha256-pxmdfmt3YQnyUWEYadDde6IC5Nm5faNugvn8omLMXSE=";
+ let
+-  version = "2.1.9";
++  version = "2.3.1";
+   src = fetchFromGitHub {
+     owner = "koka-lang";
+     repo = "koka";
+     rev = "v${version}";
+-    sha256 = "0xny4x1a2lzwgmng60bni7rxfjx5ns70qbfp703qwms54clvj5wy";
++    sha256 = "18f4hsqgc6c0cnayabj311n438fjhf217j1kjaysa8w4k4pxl58z";
+     fetchSubmodules = true;
    };
- 
-   propagatedBuildInputs = [ filelock requests tqdm setuptools six ];
+   kklib = stdenv.mkDerivation {
+@@ -33,14 +33,13 @@ mkDerivation rec {
+   isExecutable = true;
+   libraryToolDepends = [ hpack ];
+   executableHaskellDepends = [
+-    array base bytestring cond containers directory haskeline mtl
++    array base bytestring cond containers directory isocline mtl
+     parsec process text time kklib
+   ];
+   executableToolDepends = [ alex makeWrapper ];
+   postInstall = ''
+     mkdir -p $out/share/koka/v${version}
+     cp -a lib $out/share/koka/v${version}
+-    cp -a contrib $out/share/koka/v${version}
+     cp -a kklib $out/share/koka/v${version}
+     wrapProgram "$out/bin/koka" \
+       --set CC "${lib.getBin cc}/bin/${cc.targetPrefix}cc" \
+@@ -50,6 +49,7 @@ mkDerivation rec {
+   prePatch = "hpack";
+   description = "Koka language compiler and interpreter";
+   homepage = "https://github.com/koka-lang/koka";
++  changelog = "${homepage}/blob/master/doc/spec/news.mdk";
+   license = lib.licenses.asl20;
+   maintainers = with lib.maintainers; [ siraben sternenseemann ];
+ }
