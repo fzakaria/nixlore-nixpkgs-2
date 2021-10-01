@@ -1,44 +1,58 @@
-From: "Jens Nolte" <git@queezle.net>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/73] lirc: Set a writable lockdir
-Date: Fri, 01 Oct 2021 12:38:57 +0000
-Message-ID: <140146.patch.e66332826a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/73] scorecard: 2.1.3 -> 2.2.8
+Date: Fri, 01 Oct 2021 12:38:58 +0000
+Message-ID: <140146.patch.76b7b34c1cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/e66332826a5b1d19d03535c9305c4477e249e9a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/76b7b34c1cd7332a089d4d58b726399ea0b036ed
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/lirc.nix    | 2 +-
- pkgs/development/libraries/lirc/default.nix | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/security/scorecard/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
-index 826e512c75d1..f970b0a095c3 100644
---- a/nixos/modules/services/hardware/lirc.nix
-+++ b/nixos/modules/services/hardware/lirc.nix
-@@ -65,7 +65,7 @@ in {
-       unitConfig.Documentation = [ "man:lircd(8)" ];
+diff --git a/pkgs/tools/security/scorecard/default.nix b/pkgs/tools/security/scorecard/default.nix
+index 5d8d9413ae99..d0908c359502 100644
+--- a/pkgs/tools/security/scorecard/default.nix
++++ b/pkgs/tools/security/scorecard/default.nix
+@@ -2,23 +2,28 @@
  
-       serviceConfig = {
--        RuntimeDirectory = "lirc";
-+        RuntimeDirectory = ["lirc" "lirc/lock"];
+ buildGoModule rec {
+   pname = "scorecard";
+-  version = "2.1.3";
++  version = "2.2.8";
  
-         # Service runtime directory and socket share same folder.
-         # Following hacks are necessary to get everything right:
-diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
-index 4544fd08aa50..6ba5517c028f 100644
---- a/pkgs/development/libraries/lirc/default.nix
-+++ b/pkgs/development/libraries/lirc/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
-     "--enable-uinput" # explicit activation because build env has no uinput
-     "--enable-devinput" # explicit activation because build env has no /dev/input
-+    "--with-lockdir=/run/lirc/lock" # /run/lock is not writable for 'lirc' user
-   ];
+   src = fetchFromGitHub {
+     owner = "ossf";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lTaFSQ3yyzQGdiKwev38iEpV+ELKg9f1rMYdbqVuiSs=";
++    sha256 = "sha256-U29NCZFXOhu0xLfDlJ1Q7m8TbAm+C6+ecYFhcI5gg6s=";
+   };
+-  vendorSha256 = "sha256-eFu954gwoL5z99cJGhSnvliAzwxv3JJxfjmBF+cx7Dg=";
+-
+-  subPackages = [ "." ];
+-
+-  ldflags = [ "-s" "-w" "-X github.com/ossf/scorecard/v2/cmd.gitVersion=v${version}" ];
++  vendorSha256 = "sha256-hOATCXjBE0doHnY2BaRKZocQ6SIigL0q4m9eEJGKh6Q=";
  
-   installFlags = [
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
+ 
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/ossf/scorecard/v2/pkg.gitVersion=v${version}"
++    "-X github.com/ossf/scorecard/v2/pkg.gitTreeState=clean"
++  ];
++
+   preCheck = ''
+     # Feed in all but the e2e tests for testing
+     # This is because subPackages above limits what is built to just what we
