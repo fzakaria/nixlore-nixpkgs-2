@@ -1,38 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 22:35:31 +0000
-Message-ID: <140136.c932615412@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pmacct: 1.7.5 -> 1.7.6
+Date: Fri, 01 Oct 2021 22:37:07 +0000
+Message-ID: <140210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932615412
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140210
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Although I am personally happy to have my matrix ID added to the file, I think this should be opt-in rather than opt-out.
+###### Motivation for this change
+Upgrade to [1.7.6](https://github.com/pmacct/pmacct/releases/tag/v1.7.6) incorporating these [changes](https://github.com/pmacct/pmacct/compare/v1.7.5...v1.7.6).
 
-It is opt-in: I am asking for permission. I won't include any id
-unless it will be verified and the maintainer is ok with this.
+###### Things done
 
-> I recognize that this is all information that isn't difficult to guess at for anyone who joins the chat rooms and idles in them, but there is a difference between "public" and "publicized".
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The information in this PR was given voluntarily by the maintainers or
-collected manually by me (using just a Matrix client and vim) in a few
-hours from the NixOS Matrix space. Really, it's no more private or
-difficult to access than the content of this PR.
-
-> I recognize that unhappy feedback of the type I'm offering is seldom welcome
-
-No, I appreciate that you're concerned with the maintainers' privacy, but I
-honestly think this is a bit of an overreaction.
-
-> I wish that this had been discussed before doing it.
-
-In fact, I did ask on the RFC 0094 discussion and they told me it was ok to start a PR without an additional RFC.
-
-> Less importantly: My matrix ID as currently listed is incorrect
-
-Sorry, I should have fixed it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140210
+base-commit: 742d1db62b2f9a6be19f8900748c8f8fd7649360
