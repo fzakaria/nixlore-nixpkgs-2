@@ -1,53 +1,35 @@
-From: "flexagoon" <flexagoon@pm.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hover: 0.46.3 -> 0.46.6
-Date: Fri, 01 Oct 2021 19:45:14 +0000
-Message-ID: <140192.patch.bc9fe44e7f11@nixpkgs.nixlore.dev>
-In-Reply-To: <140192@nixpkgs.nixlore.dev>
-References: <140192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [21.05] Kernels 2021-09-30
+Date: Fri, 01 Oct 2021 19:46:07 +0000
+Message-ID: <140193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140192/commits/bc9fe44e7f11f121e193e065fe7d9b5f9b76da20
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140193
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/hover/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/hover/default.nix b/pkgs/development/tools/hover/default.nix
-index d3e72811db8b..9b3a222723bf 100644
---- a/pkgs/development/tools/hover/default.nix
-+++ b/pkgs/development/tools/hover/default.nix
-@@ -18,7 +18,7 @@
- 
- let
-   pname = "hover";
--  version = "0.46.3";
-+  version = "0.46.6";
- 
-   libs = with xorg; [
-     libX11.dev
-@@ -41,18 +41,18 @@ let
-       homepage = "https://github.com/go-flutter-desktop/hover";
-       license = licenses.bsd3;
-       platforms = platforms.linux;
--      maintainers = [ maintainers.ericdallo maintainers.thiagokokada];
-+      maintainers = with maintainers; [ ericdallo thiagokokada flexagoon ];
-     };
- 
-     subPackages = [ "." ];
- 
--    vendorSha256 = "sha256-qTBGmONlcFJcN+9bMZbVY+6kOQ97JmJWWvgmNeDWBL0=";
-+    vendorSha256 = "0b4h7sr9ldvgaq2rz8hyzqv1b5gk8gkc9yxc8m3yzh2fxzznkr87";
- 
-     src = fetchFromGitHub {
-       rev = "v${version}";
-       owner = "go-flutter-desktop";
-       repo = pname;
--      sha256 = "sha256-0qzbRzpqoZcAt3k52+omqZ3Fq1KdS++wPpQkBkG1p6o=";
-+      sha256 = "127hz08rvskl6hayn7dwd78g9lz83w7bmhdamk1fhwvay396q9qk";
-     };
- 
-     nativeBuildInputs = [ addOpenGLRunpath makeWrapper ];
+Backport for #140110.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140193
+base-commit: d8e7c12bbde9e1a501705def3527bc6138f69344
