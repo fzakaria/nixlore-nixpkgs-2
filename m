@@ -1,15 +1,15 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
-Date: Fri, 01 Oct 2021 17:43:22 +0000
-Message-ID: <140015.c932431639@nixpkgs.nixlore.dev>
-In-Reply-To: <140015@nixpkgs.nixlore.dev>
-References: <140015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tp-auto-kbbl: init at 0.1.5
+Date: Fri, 01 Oct 2021 17:59:06 +0000
+Message-ID: <140045.merged.1633111146@nixpkgs.nixlore.dev>
+In-Reply-To: <140045@nixpkgs.nixlore.dev>
+References: <140045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015#issuecomment-932431639
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140045
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no divergence; that is, there aren't two versions of nMigen that are concurrently developed. There's just one in the `nmigen/nmigen` repository, and an outdated copy of it is lives at `m-labs/nmigen`.
+Merged into master as 598ad679d8d6e5d00b1565191dc69780c2347be9.
