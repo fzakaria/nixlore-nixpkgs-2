@@ -1,39 +1,65 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bespokesynth: init at unstable-2021-09-29
-Date: Fri, 01 Oct 2021 15:05:50 +0000
-Message-ID: <140158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bespokesynth: init at unstable-2021-09-29
+Date: Fri, 01 Oct 2021 15:05:51 +0000
+Message-ID: <140158.patch.13b9928f014b@nixpkgs.nixlore.dev>
+In-Reply-To: <140158@nixpkgs.nixlore.dev>
+References: <140158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140158/commits/13b9928f014b827426d48e1101edc3f781f69aef
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 1 .0.0 of this wonderful modular synth was recently released.
-I was not able to build it though.
-Fortunately, soon after the release, a cmake build was added, which makes it a breeze to build.
-That is why there is an unstable version for now.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140158
-base-commit: 78f5523aae55096c5c517efc212b93c1b3253f81
+ .../audio/bespokesynth/default.nix            | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/audio/bespokesynth/default.nix
+
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+new file mode 100644
+index 000000000000..5c63b8b1dd57
+--- /dev/null
++++ b/pkgs/applications/audio/bespokesynth/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, fetchFromGitHub, cmake, pkg-config, cairo, libxkbcommon, xcbutilcursor, xcbutilkeysyms, xcbutil, libXrandr, libXinerama, libXcursor, alsa-lib, libjack2 ,lv2, gcc-unwrapped, libusb1, python
++}:
++
++stdenv.mkDerivation rec {
++  pname = "BespokeSynth";
++  version = "unstable-2021-09-29";
++
++  src = fetchFromGitHub {
++    owner = "BespokeSynth";
++    repo = pname;
++    rev = "494514e56dff59bcb0d385264de4af271c092983";
++    sha256 = "0wsc0glrkiyf6lq3ypnajsn3l3g2c5s46cjvqx95i3vj2yxrcbbw";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ cairo libxkbcommon xcbutilcursor xcbutilkeysyms xcbutil libXrandr libXinerama libXcursor alsa-lib libjack2 lv2 libusb1 python];
++
++  meta = with lib; {
++    description = "Software modular synth";
++    homepage = "https://bespokesynth.com";
++    license = licenses.gpl3Plus;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ magnetophon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2be394d249c..9df17d5e1ae7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23585,6 +23585,8 @@ with pkgs;
+ 
+   berry = callPackage ../applications/window-managers/berry { };
+ 
++  bespokesynth = callPackage ../applications/audio/bespokesynth { };
++
+   bevelbar = callPackage ../applications/window-managers/bevelbar { };
+ 
+   bibletime = libsForQt5.callPackage ../applications/misc/bibletime { };
