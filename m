@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Improved error message on disabling NSS modules when disabling nscd
-Date: Fri, 01 Oct 2021 23:25:30 +0000
-Message-ID: <118387.c932631583@nixpkgs.nixlore.dev>
-In-Reply-To: <118387@nixpkgs.nixlore.dev>
-References: <118387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmscout-server: 1.17.1 -> 2.0.1
+Date: Fri, 01 Oct 2021 23:25:36 +0000
+Message-ID: <118339.c932631607@nixpkgs.nixlore.dev>
+In-Reply-To: <118339@nixpkgs.nixlore.dev>
+References: <118339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118387#issuecomment-932631583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118339#issuecomment-932631607
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
