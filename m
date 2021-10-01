@@ -1,36 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] venta: 0.7 -> 0.7.1
-Date: Fri, 01 Oct 2021 12:19:12 +0000
-Message-ID: <140145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] venta: 0.7 -> 0.7.1
+Date: Fri, 01 Oct 2021 12:19:13 +0000
+Message-ID: <140145.patch.1d828e6ae4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <140145@nixpkgs.nixlore.dev>
+References: <140145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140145/commits/1d828e6ae4d0fdf1ec5a42d2d71583807d58e093
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.7.1](https://github.com/darkomarko42/Venta/releases/tag/0.7.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140145
-base-commit: b1d0758cbe8475a2b0bbc57d2ce3ec9a753a4e13
+ pkgs/data/themes/venta/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/venta/default.nix b/pkgs/data/themes/venta/default.nix
+index f536358d5dc8..1f739c660060 100644
+--- a/pkgs/data/themes/venta/default.nix
++++ b/pkgs/data/themes/venta/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "venta";
+-  version = "0.7";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0vgm65mb8qd6nbkkinmqb1hldksfgd6281l58y28jc5q4244l9wp";
++    sha256 = "14ckkvyarq1xmf48fh47by5h3jnkmksj2n4y6zvx3aw7pfg2jc51";
+   };
+ 
+   buildInputs = [
