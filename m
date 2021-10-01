@@ -1,27 +1,27 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] common-updater-scripts: fixes
-Date: Fri, 01 Oct 2021 21:14:36 +0000
-Message-ID: <139913.c932579811@nixpkgs.nixlore.dev>
-In-Reply-To: <139913@nixpkgs.nixlore.dev>
-References: <139913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocl-icd: 2.2.10 -> 2.3.1
+Date: Fri, 01 Oct 2021 21:48:47 +0000
+Message-ID: <139969.rc720557618@nixpkgs.nixlore.dev>
+In-Reply-To: <139969.rc719794832@nixpkgs.nixlore.dev>
+References: <139969@nixpkgs.nixlore.dev> <139969.rc719794832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913#issuecomment-932579811
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139969#discussion_r720557618
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews, I've applied the suggestions now.
+> diff --git a/pkgs/development/libraries/ocl-icd/default.nix b/pkgs/development/libraries/ocl-icd/default.nix
+> @@ -1,15 +1,25 @@
+> [...]
+> +, addOpenGLRunpath
+> +, autoreconfHook
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "ocl-icd";
+> -  version = "2.2.10";
+> +  version = "2.2.13";
 
-Things I have tested:
-- Updating `calibre` by running `pkgs/common-updater/scripts/update-source-version calibre 5.28.0` now works on both `nixStable` and `nixUnstable`.
-
-- The version check will continue working after Nix 2.4's release (`builtins.nixVersion` currently returns `2.4pre...`, this will change to just `2.4...`). 
-
-  Verified by running:
-  ```
-  nix-repl> builtins.compareVersions "2.4pre" "2.4" == 1       
-  false
-  ```
-  This means that release versions are not considered older than pre-release versions, thus also running the correct command on stable Nix in the future.
+I wanted to cheat a bit and rely on the bot for automatic update once we point it an up to date repo :) Split commit in two: switch homepage without release increment and updated release separately (in unlikely case of the needed revert).
