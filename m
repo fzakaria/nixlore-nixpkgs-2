@@ -1,35 +1,76 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pmacct: 1.7.5 -> 1.7.6
-Date: Fri, 01 Oct 2021 22:37:07 +0000
-Message-ID: <140210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcdada: init at 0.3.5
+Date: Fri, 01 Oct 2021 22:37:08 +0000
+Message-ID: <140210.patch.986159b82391@nixpkgs.nixlore.dev>
+In-Reply-To: <140210@nixpkgs.nixlore.dev>
+References: <140210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140210/commits/986159b82391e8744ee8925c4287d17341febb5d
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [1.7.6](https://github.com/pmacct/pmacct/releases/tag/v1.7.6) incorporating these [changes](https://github.com/pmacct/pmacct/compare/v1.7.5...v1.7.6).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140210
-base-commit: 742d1db62b2f9a6be19f8900748c8f8fd7649360
+ .../libraries/libcdada/default.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/libcdada/default.nix
+
+diff --git a/pkgs/development/libraries/libcdada/default.nix b/pkgs/development/libraries/libcdada/default.nix
+new file mode 100644
+index 000000000000..94976c1be46a
+--- /dev/null
++++ b/pkgs/development/libraries/libcdada/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libcdada";
++  version = "0.3.5";
++
++  src = fetchFromGitHub {
++    owner = "msune";
++    repo = "libcdada";
++    rev = "v${version}";
++    sha256 = "0vcsf3s4fbw2w33jjc8b509kc0xb6ld58l8wfxgqwjqx5icfg1ps";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  configureFlags = [
++    "--without-tests"
++    "--without-examples"
++  ];
++
++  meta = with lib; {
++    description = "Library for basic data structures in C";
++    longDescription = ''
++      Basic data structures in C: list, set, map/hashtable, queue... (libstdc++ wrapper)
++    '';
++    homepage = "https://github.com/msune/libcdada";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ _0x4A6F ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c61bdbb4629a..6234075b8670 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16852,6 +16852,8 @@ with pkgs;
+ 
+   libcerf = callPackage ../development/libraries/libcerf {};
+ 
++  libcdada = callPackage ../development/libraries/libcdada { };
++
+   libcdaudio = callPackage ../development/libraries/libcdaudio { };
+ 
+   libcddb = callPackage ../development/libraries/libcddb { };
