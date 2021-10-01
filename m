@@ -1,19 +1,33 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lirc: Set a writable lockdir
-Date: Fri, 01 Oct 2021 04:52:53 +0000
-Message-ID: <138548.r768558371@nixpkgs.nixlore.dev>
-In-Reply-To: <138548@nixpkgs.nixlore.dev>
-References: <138548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-utils: fix vim-plug plugins
+Date: Fri, 01 Oct 2021 05:16:51 +0000
+Message-ID: <138349.c931906238@nixpkgs.nixlore.dev>
+In-Reply-To: <138349@nixpkgs.nixlore.dev>
+References: <138349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138548#pullrequestreview-768558371
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138349#issuecomment-931906238
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+That actually broke things like:
+```
+    vimConfigured = nixpkgs.neovim.override {
+      withRuby = false;
+      configure = {
+        customRC = ''
+          set mouse=
+          let g:rustfmt_autosave = 1
+        '';
 
-Thanks for your classifications!
+        plug.plugins = with nixpkgs.vimPlugins; [
+          rust-vim
+          syntastic
+        ];
+      };
+    };
+```
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+I get a plug path in the vim config that does not exists. It seems to work fine when I revert this PR.
