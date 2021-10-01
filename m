@@ -1,94 +1,37 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.{nvim-cursorline,TrueZen-nvim}: init
-Date: Fri, 01 Oct 2021 08:01:09 +0000
-Message-ID: <140130.c932009126@nixpkgs.nixlore.dev>
-In-Reply-To: <140130@nixpkgs.nixlore.dev>
-References: <140130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-jellyfin: Init at 1.0.2
+Date: Fri, 01 Oct 2021 08:27:14 +0000
+Message-ID: <140131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140130#issuecomment-932009126
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140131
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+We have excellent jellyfin and mopidy support. Leaving out the adapter between the two would be a shame.
 
-  76 packages built:
+ping @eyJhb  since you were interested.
 
-- spacevim
-- vimPlugins.Recover-vim
-- vimPlugins.TrueZen-nvim
-- vimPlugins.aniseed
-- vimPlugins.aurora
-- vimPlugins.barbar-nvim
-- vimPlugins.bufferline-nvim
-- vimPlugins.chadtree
-- vimPlugins.cmp-emoji
-- vimPlugins.cmp-nvim-lsp
-- vimPlugins.coc-lua
-- vimPlugins.conjure
-- vimPlugins.crates-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.doki-theme-vim
-- vimPlugins.editorconfig-nvim
-- vimPlugins.emmet-vim
-- vimPlugins.fastfold
-- vimPlugins.fugitive (vimPlugins.vim-fugitive)
-- vimPlugins.fzf-vim
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.indent-blankline-nvim (vimPlugins.indent-blankline-nvim-lua)
-- vimPlugins.lean-vim
-- vimPlugins.lightspeed-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.luasnip
-- vimPlugins.neogit
-- vimPlugins.nnn-vim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-base16
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-code-action-menu
-- vimPlugins.nvim-cursorline
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-gdb
-- vimPlugins.nvim-gps
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-lsputils
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-ts-rainbow
-- vimPlugins.nvim-web-devicons
-- vimPlugins.orgmode-nvim
-- vimPlugins.plenary-nvim
-- vimPlugins.presence-nvim
-- vimPlugins.quickrun (vimPlugins.vim-quickrun)
-- vimPlugins.refactoring-nvim
-- vimPlugins.rhubarb (vimPlugins.vim-rhubarb)
-- vimPlugins.rust-tools-nvim
-- vimPlugins.splitjoin-vim
-- vimPlugins.sqlite-lua
-- vimPlugins.symbols-outline-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-eunuch
-- vimPlugins.vim-illuminate
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-snippets
-- vimPlugins.vim-test
-- vimPlugins.vim-themis
-- vimPlugins.vim-tpipeline
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vimway-lsp-diag-nvim
-- vimPlugins.zig-vim
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140131
+base-commit: 129223ac31a5b1ecfb7771977331baea1c9dfb39
