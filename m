@@ -1,42 +1,38 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/73] glab: 1.20.0 -> 1.21.1
-Date: Fri, 01 Oct 2021 12:39:06 +0000
-Message-ID: <140146.patch.52babc1baa2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/73] dasel: 1.20.0 -> 1.21.1
+Date: Fri, 01 Oct 2021 12:39:07 +0000
+Message-ID: <140146.patch.5cc050244d33@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/52babc1baa2bf01e6d897e784e3f8706d4fac8fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/5cc050244d338a8ccbfc152f6146b98da6069700
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/glab/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/dasel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-index c06c70e26789..047cc021924e 100644
---- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+index a362481e974d..1cab19808a19 100644
+--- a/pkgs/applications/misc/dasel/default.nix
++++ b/pkgs/applications/misc/dasel/default.nix
+@@ -5,13 +5,13 @@
  
  buildGoModule rec {
-   pname = "glab";
--  version = "1.20.0";
+   pname = "dasel";
+-  version = "1.21.0";
 +  version = "1.21.1";
  
    src = fetchFromGitHub {
-     owner = "profclems";
+     owner = "TomWright";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-MHNhl6lrBqHZ6M4fVOnSDxEcF6RqfWHWx5cvUhRXJKw=";
-+    sha256 = "sha256-naCCJ9s63UPDxRWbVjVikXtGUlM4Lp7vyDHlESEtXeI=";
+-    sha256 = "sha256-XomB//VX4ovE2AWh6wQxuGoLSSIxoXnxy4Agbip6PYw=";
++    sha256 = "sha256-M63KFQ+g4b0HiWlv1Kym0ulqZcCMdfU9SoLhpaI4q/o=";
    };
  
--  vendorSha256 = "sha256-9+WBKc8PI0v6bnkC+78Ygv/eocQ3D7+xBb8lcv16QTE=";
-+  vendorSha256 = "sha256-iiHDxiP6Dg7MK5jhSwly5oEhFZ8ByCx5WEyrbzL/u4w=";
-   runVend = true;
- 
-   ldflags = [
+   vendorSha256 = "sha256-yP4iF3403WWgWAmBHiuOpDsIAUx4+KR8uKPfjy3qXt8=";
