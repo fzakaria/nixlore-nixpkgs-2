@@ -1,151 +1,42 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/73] cbqn: init at 0.0.0+unstable=2021-09-29
-Date: Fri, 01 Oct 2021 12:39:05 +0000
-Message-ID: <140146.patch.53527927eb4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/73] glab: 1.20.0 -> 1.21.1
+Date: Fri, 01 Oct 2021 12:39:06 +0000
+Message-ID: <140146.patch.52babc1baa2b@nixpkgs.nixlore.dev>
 In-Reply-To: <140146@nixpkgs.nixlore.dev>
 References: <140146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/53527927eb4c0cee87388f9460fbb0c25755ce35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140146/commits/52babc1baa2bf01e6d897e784e3f8706d4fac8fb
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bqn/cbqn/001-remove-vendoring.diff        | 15 ++++
- .../interpreters/bqn/cbqn/default.nix         | 78 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 13 ++++
- 3 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/interpreters/bqn/cbqn/001-remove-vendoring.diff
- create mode 100644 pkgs/development/interpreters/bqn/cbqn/default.nix
+ .../version-management/git-and-tools/glab/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/bqn/cbqn/001-remove-vendoring.diff b/pkgs/development/interpreters/bqn/cbqn/001-remove-vendoring.diff
-new file mode 100644
-index 000000000000..d3f7f497fcb8
---- /dev/null
-+++ b/pkgs/development/interpreters/bqn/cbqn/001-remove-vendoring.diff
-@@ -0,0 +1,15 @@
-+diff --git a/makefile b/makefile
-+index a5f3d75..f617e25 100644
-+--- a/makefile
-++++ b/makefile
-+@@ -109,9 +109,7 @@ ${bd}/%.o: src/builtins/%.c
-+ 
-+ 
-+ src/gen/customRuntime:
-+-	@echo "Copying precompiled bytecode from the bytecode branch"
-+-	git checkout remotes/origin/bytecode src/gen/{compiler,formatter,runtime0,runtime1,src}
-+-	git reset src/gen/{compiler,formatter,runtime0,runtime1,src}
-++	echo "src/gen/ files retrieved externally"
-+ ${bd}/load.o: src/gen/customRuntime
-+ 
-+ -include $(bd)/*.d
-diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-new file mode 100644
-index 000000000000..e80844f1b724
---- /dev/null
-+++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
-@@ -0,0 +1,78 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, bqn-path ? null
-+}:
-+
-+let
-+  mlochbaum-bqn = fetchFromGitHub {
-+    owner = "mlochbaum";
-+    repo = "BQN";
-+    rev = "97cbdc67fe6a9652c42daefadd658cc41c1e5ae3";
-+    hash = "sha256-F2Bv3n3C7zAhqKCMB6hT2iIWTjEqFdLBMyX6/w7V1SY=";
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "cbqn";
-+  version = "0.0.0+unstable=2021-09-29";
-+
-+  src = fetchFromGitHub {
-+    owner = "dzaima";
-+    repo = "CBQN";
-+    rev = "1c83483d5395e097f60de299274ebe0df590217e";
-+    hash = "sha256-C34DpXab08mBm2oCQuaeq4fJPtQ5rVa/HlpL/nB9XjQ=";
-+  };
-+
-+  cbqn-bytecode = fetchFromGitHub {
-+    owner = "dzaima";
-+    repo = "CBQN";
-+    rev = "fdf0b93409d68d5ffd86c5670db27c240e6039e0";
-+    hash = "sha256-A0zvpg+G37WNgyfrJuc5rH6L7Wntdbrz8pYEPreqgKE=";
-+  };
-+
-+  dontConfigure = true;
-+
-+  patches = [
-+    # self-explaining
-+    ./001-remove-vendoring.diff
-+  ];
-+
-+  postPatch = ''
-+    sed -i '/SHELL =.*/ d' makefile
-+  '';
-+
-+  preBuild =
-+    if bqn-path == null
-+    then ''
-+      cp ${cbqn-bytecode}/src/gen/{compiler,formatter,runtime0,runtime1,src} src/gen/
-+    ''
-+    else ''
-+      ${bqn-path} genRuntime ${mlochbaum-bqn}
-+    '';
-+
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "single-o3"
-+  ];
-+
-+  installPhase = ''
-+     runHook preInstall
-+
-+     mkdir -p $out/bin/
-+     cp BQN -t $out/bin/
-+     ln -s $out/bin/BQN $out/bin/bqn
-+     ln -s $out/bin/BQN $out/bin/cbqn
-+
-+     runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/dzaima/CBQN/";
-+    description = "BQN implementation in C";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.all;
-+  };
-+}
-+# TODO: factor BQN
-+# TODO: test suite (dependent on BQN from mlochbaum)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd63e7444fcb..dc00bff3740b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12789,6 +12789,19 @@ with pkgs;
+diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
+index c06c70e26789..047cc021924e 100644
+--- a/pkgs/applications/version-management/git-and-tools/glab/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/glab/default.nix
+@@ -2,16 +2,16 @@
  
-   babashka = callPackage ../development/interpreters/clojure/babashka.nix { };
+ buildGoModule rec {
+   pname = "glab";
+-  version = "1.20.0";
++  version = "1.21.1";
  
-+  # BQN interpreters and compilers
-+  cbqn = cbqn-phase2;
-+  # And the classic bootstrapping process
-+  cbqn-phase0 = callPackage ../development/interpreters/bqn/cbqn {
-+    bqn-path = null;
-+  };
-+  cbqn-phase1 = callPackage ../development/interpreters/bqn/cbqn {
-+    bqn-path = "${cbqn-phase0}/bin/bqn";
-+  };
-+  cbqn-phase2 = callPackage ../development/interpreters/bqn/cbqn {
-+    bqn-path = "${cbqn-phase1}/bin/bqn";
-+  };
-+
-   chibi = callPackage ../development/interpreters/chibi { };
+   src = fetchFromGitHub {
+     owner = "profclems";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-MHNhl6lrBqHZ6M4fVOnSDxEcF6RqfWHWx5cvUhRXJKw=";
++    sha256 = "sha256-naCCJ9s63UPDxRWbVjVikXtGUlM4Lp7vyDHlESEtXeI=";
+   };
  
-   ceptre = callPackage ../development/interpreters/ceptre { };
+-  vendorSha256 = "sha256-9+WBKc8PI0v6bnkC+78Ygv/eocQ3D7+xBb8lcv16QTE=";
++  vendorSha256 = "sha256-iiHDxiP6Dg7MK5jhSwly5oEhFZ8ByCx5WEyrbzL/u4w=";
+   runVend = true;
+ 
+   ldflags = [
