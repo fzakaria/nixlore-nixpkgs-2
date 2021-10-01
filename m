@@ -1,27 +1,29 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: add networking.includeFQDNAndHostnameEntries
-Date: Fri, 01 Oct 2021 14:14:58 +0000
-Message-ID: <140153.rc720284979@nixpkgs.nixlore.dev>
-In-Reply-To: <140153.rc720279264@nixpkgs.nixlore.dev>
-References: <140153@nixpkgs.nixlore.dev> <140153.rc720279264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools refactor: don't use huge `with pkgs;`
+Date: Fri, 01 Oct 2021 14:16:17 +0000
+Message-ID: <140070.r769027928@nixpkgs.nixlore.dev>
+In-Reply-To: <140070@nixpkgs.nixlore.dev>
+References: <140070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140153#discussion_r720284979
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140070#pullrequestreview-769027928
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -32,6 +32,22 @@ in
-> [...]
-> +        mapping FQDN and hostname to 127.0.0.2 and optionally ::1 if
-> +        IPv6 is enabled.
-> +
-> +        Setting this to false prevents DNS entries from being
-> +        overridden (when FQDN should resolve to the public IP address
-> +        instead of 127.0.0.1)
-> +
-> +        Useful for e.g. `services.zookeeper`.
+Approved.
 
-Yeah, that's better ec5c2b22b2a6dbf9047f8000f2aa014247dfd2db
+> It's a matter of style, I guess...
+
+No, it's not.
+
+`with` messes with the scope in surprising ways. New local variables can shadow the `with`-based references, even when outside the `with` block.
+
+`with` disables Nix's scope checking within the block, delaying undefined reference errors until they're encountered.
+
+`with` makes mechanical refactoring tools unsafe, which is one reason we don't have those tools. It wouldn't support type checking either.
+
+`with` performs worse because the references can't be precomputed into integer offsets into the env stack. This only applies to hot code of course, like `lib` and especially its module system.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
