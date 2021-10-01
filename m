@@ -1,36 +1,47 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django_taggit: add djangorestframework
-Date: Fri, 01 Oct 2021 18:17:47 +0000
-Message-ID: <140182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django_taggit: add djangorestframework
+Date: Fri, 01 Oct 2021 18:17:48 +0000
+Message-ID: <140182.patch.104fd7c3f6e1@nixpkgs.nixlore.dev>
+In-Reply-To: <140182@nixpkgs.nixlore.dev>
+References: <140182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182/commits/104fd7c3f6e17928ab498c8fe0967bd233042c10
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix building python3Packages.django_taggit
-
-###### Things done
-It builds by calling `nix-build` or `nix build` directly, however it fails to build with `nixpkgs-review`
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140182
-base-commit: 731d67683c274672f767adff510e91a493489188
+ pkgs/development/python-modules/django_taggit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/django_taggit/default.nix b/pkgs/development/python-modules/django_taggit/default.nix
+index ab908c639a00..5dcdb67ebae1 100644
+--- a/pkgs/development/python-modules/django_taggit/default.nix
++++ b/pkgs/development/python-modules/django_taggit/default.nix
+@@ -4,6 +4,7 @@
+ , fetchPypi
+ , pythonOlder
+ , django
++, djangorestframework
+ , mock
+ , isort
+ , isPy3k
+@@ -19,12 +20,15 @@ buildPythonPackage rec {
+     sha256 = "e5bb62891f458d55332e36a32e19c08d20142c43f74bc5656c803f8af25c084a";
+   };
+ 
+-  propagatedBuildInputs = [ isort django ];
++  propagatedBuildInputs = [ isort django djangorestframework ];
+ 
+   checkInputs = [ mock ];
+   checkPhase = ''
+     # prove we're running tests against installed package, not build dir
+     rm -r taggit
++    # Replace directory of locale
++    substituteInPlace ./tests/test_utils.py \
++      --replace 'os.path.dirname(__file__), ".."' "\"$out/lib/python${lib.versions.majorMinor python.version}/site-packages/\""
+     ${python.interpreter} -m django test --settings=tests.settings
+   '';
+ 
