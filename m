@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aionanoleaf: init at 0.0.2
-Date: Fri, 01 Oct 2021 06:23:18 +0000
-Message-ID: <140122.c931944412@nixpkgs.nixlore.dev>
-In-Reply-To: <140122@nixpkgs.nixlore.dev>
-References: <140122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] firmwareLinuxNonfree: 2021-08-18 -> 2021-09-19
+Date: Fri, 01 Oct 2021 06:27:27 +0000
+Message-ID: <140124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140122#issuecomment-931944412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140124
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-21.05`, triggered by a label in #138942.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python38Packages.aionanoleaf
-- python39Packages.aionanoleaf
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140124
+base-commit: f38941f819034a2ba263c46a531fc2ac839e692e
