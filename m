@@ -1,19 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 19:11:49 +0000
-Message-ID: <140136.r769299615@nixpkgs.nixlore.dev>
+Date: Fri, 01 Oct 2021 19:12:59 +0000
+Message-ID: <140136.r769300440@nixpkgs.nixlore.dev>
 In-Reply-To: <140136@nixpkgs.nixlore.dev>
 References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769299615
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769300440
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-ACK
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
