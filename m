@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 20:54:25 +0000
-Message-ID: <140136.c932544050@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.58.11 -> 0.58.12
+Date: Fri, 01 Oct 2021 20:55:01 +0000
+Message-ID: <140198.merged.1633121701@nixpkgs.nixlore.dev>
+In-Reply-To: <140198@nixpkgs.nixlore.dev>
+References: <140198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932544050
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140198
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm happy to be added too: ***@***.***:vk3.wtf`
-
-Done. Thank you!
+Merged into master as deb39cdb3a23cc8ade4f917aeda2767428e98cb4.
