@@ -1,43 +1,20 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shfmt: 3.3.1 -> 3.4.0
-Date: Fri, 01 Oct 2021 23:31:07 +0000
-Message-ID: <140214.patch.77fc73dc1e08@nixpkgs.nixlore.dev>
-In-Reply-To: <140214@nixpkgs.nixlore.dev>
-References: <140214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-21.05] Kernels 2021-09-30
+Date: Fri, 01 Oct 2021 23:34:09 +0000
+Message-ID: <140215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140214/commits/77fc73dc1e08a4337b08424423b27ee38908fbdb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140215
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mvdan/sh/releases/tag/v3.4.0
----
- pkgs/tools/text/shfmt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #140110.
 
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index b7b344ab135a..faf813fb905b 100644
---- a/pkgs/tools/text/shfmt/default.nix
-+++ b/pkgs/tools/text/shfmt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "shfmt";
--  version = "3.3.1";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "sh";
-     rev = "v${version}";
--    sha256 = "sha256-43v64TQS1xpmU9pyjSTgV03n7xYJR+JAfZVoK3vwbiY=";
-+    sha256 = "sha256-Bxb4BlvAmJQhog3bZEGHJlrpXNqXpokkipBszPzRHSk=";
-   };
- 
--  vendorSha256 = "sha256-t1Zdn+NaHrKde6F5o86e+FmN3tH55YpZLuDhTv2lIf4=";
-+  vendorSha256 = "sha256-ZYsQ+wE+G7xNrBN29npSxxPCz9+Wb/RsBzM5uwJkhO8=";
- 
-   subPackages = [ "cmd/shfmt" ];
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140215
+base-commit: e13415439621ab8cc41b0e76a9dd623c3baeb8ac
