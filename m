@@ -1,23 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 19:34:00 +0000
-Message-ID: <140136.c932498988@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 2.6 -> 2.6.1
+Date: Fri, 01 Oct 2021 19:35:19 +0000
+Message-ID: <140074.c932499644@nixpkgs.nixlore.dev>
+In-Reply-To: <140074@nixpkgs.nixlore.dev>
+References: <140074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932498988
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140074#issuecomment-932499644
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr 
+Result of `nixpkgs-review pr 140074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Are those identifiers static or irrevocable?
+  1 package built:
 
-Matrix user IDs are like email addresses: unlike the display name, this is unique over the federation and immutable.
-
-> What I want to know is whether we need have a something like githubId, a matrixId using an actual immutable identifier.
-
-It's more like a `githubId`, in fact I wasn't unsure whether to call it `matrix` or `matrixId`.
+- visidata
