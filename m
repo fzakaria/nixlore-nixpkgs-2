@@ -1,27 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] murmur: Deprecate old name
-Date: Fri, 01 Oct 2021 19:21:42 +0000
-Message-ID: <140147.rc720488463@nixpkgs.nixlore.dev>
-In-Reply-To: <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
-References: <140147@nixpkgs.nixlore.dev> <140147.patch.8c619d1a1cb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Fri, 01 Oct 2021 19:21:44 +0000
+Message-ID: <140136.r769306625@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140147#discussion_r720488463
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769306625
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -8,55 +8,32 @@
-> [...]
-> -      "CONFIG+=no-bundled-speex"
-> -      "DEFINES+=PLUGIN_PATH=${placeholder "out"}/lib/mumble"
-> -    ] ++ lib.optional (!speechdSupport) "CONFIG+=no-speechd"
-> -      ++ lib.optional jackSupport "CONFIG+=no-oss CONFIG+=no-alsa CONFIG+=jackaudio"
-> -      ++ (overrides.configureFlags or [ ]);
-> +    cmakeFlags = [
-> +      "-D g15=OFF"
-> +#     "-DRELEASE_ID=$(python ../scripts/mumble-version.py)"
+Approved.
 
-todo
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
