@@ -1,38 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.nltk: 3.6.2 -> 3.6.4
-Date: Fri, 01 Oct 2021 10:55:29 +0000
-Message-ID: <140140.patch.dd1223aa4fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <140140@nixpkgs.nixlore.dev>
-References: <140140@nixpkgs.nixlore.dev>
+Subject: Journalbeat Kibana dashboard fails to load
+Date: Fri, 01 Oct 2021 10:57:43 +0000
+Message-ID: <140141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140140/commits/dd1223aa4fbd7bf07802fda046d1e8a9530cfa40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140141
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nltk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Hello,
 
-diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-index 253ac874ea12..0bc184d138f3 100644
---- a/pkgs/development/python-modules/nltk/default.nix
-+++ b/pkgs/development/python-modules/nltk/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.6.2";
-+  version = "3.6.4";
-   pname = "nltk";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "57d556abed621ab9be225cc6d2df1edce17572efb67a3d754630c9f8381503eb";
-+    sha256 = "dd7e8012af25737e6aa7bc26568a319508dca789f13e62afa09798dccc7798b5";
-   };
- 
-   propagatedBuildInputs = [
+Journalbeat Kibana dashboard fails to load with the following.
+
+```Oct 01 12:59:15 fermat systemd[1]: Starting Journalbeat log shipper...
+Oct 01 12:59:15 fermat systemd[1]: journalbeat.service: Consumed 354ms CPU time, received 10.1K IP traffic, sent 150.7K IP traffic.
+Oct 01 12:59:15 fermat systemd[1]: Stopped Journalbeat log shipper.
+Oct 01 12:59:15 fermat systemd[1]: journalbeat.service: Scheduled restart job, restart counter is at 3.
+Oct 01 12:59:15 fermat systemd[1]: journalbeat.service: Consumed 354ms CPU time, received 10.1K IP traffic, sent 150.7K IP traffic.
+Oct 01 12:59:15 fermat systemd[1]: journalbeat.service: Failed with result 'exit-code'.
+Oct 01 12:59:15 fermat systemd[1]: journalbeat.service: Main process exited, code=exited, status=1/FAILURE
+Oct 01 12:59:15 fermat journalbeat[2565502]: ERROR instance/beat.go:956 Exiting: Error importing Kibana dashboards: fail to import the dashboards in Kibana: Error importing directory /nix/store/r1j45cyd40k475v813fa73rgcrzdj2r7-journalbeat-7.10.2/bin/kibana: No directory /nix/store/r1j45cyd40k475v813fa73rgcrzdj2r7-journalbeat-7.10.2/bin/kibana/7
+Oct 01 12:59:15 fermat journalbeat[2565502]: INFO instance/beat.go:452 journalbeat stopped.
+Oct 01 12:59:15 fermat journalbeat[2565502]: INFO [monitoring] log/log.go:131 Stopping metrics logging.
+Oct 01 12:59:15 fermat journalbeat[2565502]: Exiting: Error importing Kibana dashboards: fail to import the dashboards in Kibana: Error importing directory /nix/store/r1j45cyd40k475v813fa73rgcrzdj2r7-journalbeat-7.10.2/bin/kibana: No directory /nix/store/r1j45cyd40k475v813fa73rgcrzdj2r7-journalbeat-7.10.2/bin/kibana/7
+```
+
+I'm running journalbeat7, logstash7-oss, elasticsearch7-oss, kibana7-oss, tried to enable setup.dashboards.enabled: true in journalbeat config yet no luck. Any ideas?
+
+ping @NeQuissimus 
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.5, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.11pre319562.c21ba4f7bb4"`
+ - channels(void): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140141
