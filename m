@@ -1,33 +1,32 @@
 From: "milahu" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fix callpackage
-Date: Fri, 01 Oct 2021 16:23:50 +0000
-Message-ID: <140161.patch.a5b64f56430d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] set version 1.10
+Date: Fri, 01 Oct 2021 16:23:51 +0000
+Message-ID: <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
 In-Reply-To: <140161@nixpkgs.nixlore.dev>
 References: <140161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161/commits/a5b64f56430d4d9cef5a768b255e77ab64c2ca5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161/commits/d9caba2db5e2b31c9b963c7694abe20befbdae54
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Matthieu Coudron <teto@users.noreply.github.com>
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/tools/text/rpl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c61bdbb4629a..1419559b5608 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32100,9 +32100,7 @@ with pkgs;
-     inherit glib gtk3 gobject-introspection wrapGAppsHook;
-   };
+diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
+index 1de0666e985f..ee2fcd72ca9a 100644
+--- a/pkgs/tools/text/rpl/default.nix
++++ b/pkgs/tools/text/rpl/default.nix
+@@ -7,7 +7,7 @@ in
  
--  rpl = callPackage ../tools/text/rpl {
--    pythonPackages = python3Packages;
--  };
-+  rpl = callPackage ../tools/text/rpl { };
+ python3Packages.buildPythonApplication rec {
+   pname = "rpl";
+-  version = builtins.substring 0 7 rev;
++  version = "1.10";
  
-   ricty = callPackage ../data/fonts/ricty { };
- 
+   # Tests not included in pip package.
+   doCheck = false;
