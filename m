@@ -1,19 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Fri, 01 Oct 2021 21:06:07 +0000
-Message-ID: <140136.r769376379@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mavproxy: 1.8.42 -> 1.8.43
+Date: Fri, 01 Oct 2021 21:06:36 +0000
+Message-ID: <140102.r769376658@nixpkgs.nixlore.dev>
+In-Reply-To: <140102@nixpkgs.nixlore.dev>
+References: <140102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#pullrequestreview-769376379
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140102#pullrequestreview-769376658
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-:+1:
+Tested loading a log file with `MAVExplorer.py`.
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
