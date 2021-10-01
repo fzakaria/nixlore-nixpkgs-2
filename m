@@ -1,17 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.pytest-xdist is non-deterministic
-Date: Fri, 01 Oct 2021 17:56:25 +0000
-Message-ID: <139292.c932439381@nixpkgs.nixlore.dev>
-In-Reply-To: <139292@nixpkgs.nixlore.dev>
-References: <139292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: init at 3.88.4
+Date: Fri, 01 Oct 2021 18:17:23 +0000
+Message-ID: <139454.c932453159@nixpkgs.nixlore.dev>
+In-Reply-To: <139454@nixpkgs.nixlore.dev>
+References: <139454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139292#issuecomment-932439381
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139454#issuecomment-932453159
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed bytecode cleanup as https://github.com/NixOS/nixpkgs/pull/140179.
+Doing a `nox-review pr 139454` gives me a mismatched checksum:
 
-It does not fix all the packages above as some of them bypass pytest hook and run `py.test` directly. We can either port them to a hook or do the same manual cleanup.
+```
+hash mismatch in fixed-output derivation '/nix/store/d8nfs5d3cc7fcpzvlagwybxs3m528bzx-tutanota-desktop-3.88.3.AppImage':
+  wanted: sha256:1fdszc4rxv0ywmbn3r2l0vzf9dh79sv9a35w2wbhkq78k0khwkih
+  got:    sha256:0iv6xvfw0rhamdwy3wvgdakpcc99d94rcs5y0bqwphcr47lwf2rk
+```
