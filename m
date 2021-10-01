@@ -1,32 +1,36 @@
-From: "milahu" <milahu@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] set version 1.10
-Date: Fri, 01 Oct 2021 16:23:51 +0000
-Message-ID: <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <140161@nixpkgs.nixlore.dev>
-References: <140161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-slim: 1.36.4 -> 1.37.0
+Date: Fri, 01 Oct 2021 16:28:33 +0000
+Message-ID: <140162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161/commits/d9caba2db5e2b31c9b963c7694abe20befbdae54
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140162
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matthieu Coudron <teto@users.noreply.github.com>
----
- pkgs/tools/text/rpl/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-index 1de0666e985f..ee2fcd72ca9a 100644
---- a/pkgs/tools/text/rpl/default.nix
-+++ b/pkgs/tools/text/rpl/default.nix
-@@ -7,7 +7,7 @@ in
- 
- python3Packages.buildPythonApplication rec {
-   pname = "rpl";
--  version = builtins.substring 0 7 rev;
-+  version = "1.10";
- 
-   # Tests not included in pip package.
-   doCheck = false;
+###### Motivation for this change
+https://github.com/docker-slim/docker-slim/releases/tag/1.37.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140162
+base-commit: 88ca7b5b349dc7d285fbc25e0d7099602ab29192
