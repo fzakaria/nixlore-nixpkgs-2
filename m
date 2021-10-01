@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paramcoq:_1.1.2_=E2=86=92_1.1.3?=
-Date: Fri, 01 Oct 2021 05:50:55 +0000
-Message-ID: <139302.merged.1633067455@nixpkgs.nixlore.dev>
-In-Reply-To: <139302@nixpkgs.nixlore.dev>
-References: <139302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lemmy module with database
+Date: Fri, 01 Oct 2021 10:46:05 +0000
+Message-ID: <139174.rc720144117@nixpkgs.nixlore.dev>
+In-Reply-To: <139174.rc715955718@nixpkgs.nixlore.dev>
+References: <139174@nixpkgs.nixlore.dev> <139174.rc715955718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139302
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r720144117
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5042caf31af1e6eb750658a9bf547471228d75.
+> diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +        StateDirectory = "lemmy";
+> +
+> +        ExecStart = "${pkgs.lemmy-server}/bin/lemmy_server";
+> +      };
+> +    };
+> +
+> +    # TODO: make this configurable
+> +    systemd.services.lemmy-postgresql = {
+
+Looks good!
