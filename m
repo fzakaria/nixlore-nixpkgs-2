@@ -1,19 +1,25 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: add /var/lib/nixos to pathsNeededForBoot
-Date: Wed, 29 Sep 2021 17:02:39 +0000
-Message-ID: <112823.r766967181@nixpkgs.nixlore.dev>
-In-Reply-To: <112823@nixpkgs.nixlore.dev>
-References: <112823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: make home world-readable
+Date: Fri, 01 Oct 2021 14:30:17 +0000
+Message-ID: <112639.rc720297933@nixpkgs.nixlore.dev>
+In-Reply-To: <112639.rc665329608@nixpkgs.nixlore.dev>
+References: <112639@nixpkgs.nixlore.dev> <112639.rc665329608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112823#pullrequestreview-766967181
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112639#discussion_r720297933
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -482,7 +482,7 @@ in {
+>            before = [ "phpfpm-nextcloud.service" ];
+>            path = [ occ ];
+>            script = ''
+> -            chmod og+x ${cfg.home}
+> +            install -m750 --owner nextcloud --group nextloud -d ${cfg.home}
 
-I don't see any reason not to merge this either: it's a standard path which is required for boot, so it makes sense to add it to `pathsNeededForBoot`. It also shouldn't impact people who don't keep `/var/lib/nixos` on its own partition negatively in any way.
+I don't really understand it either. I mean yeah, the commit message should be changed.
 
-Reviewed-by: talyz <talyz@users.noreply.github.com>
+Also, if `nextcloud-setup.service` isn't restarted, users-groups.pl still resets the mode of `${cfg.home}`, correct?
