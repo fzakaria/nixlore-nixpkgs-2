@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpvScripts.mpv-playlistmanager_unstable-2021-08?= =?utf-8?q?-17_=E2=86=92_unstable-2021-09-27?=
-Date: Sat, 02 Oct 2021 21:01:50 +0000
-Message-ID: <140314.c932819968@nixpkgs.nixlore.dev>
-In-Reply-To: <140314@nixpkgs.nixlore.dev>
-References: <140314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 21.10.1 -> 21.10.2
+Date: Sat, 02 Oct 2021 21:03:57 +0000
+Message-ID: <140255.merged.1633208637@nixpkgs.nixlore.dev>
+In-Reply-To: <140255@nixpkgs.nixlore.dev>
+References: <140255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140314#issuecomment-932819968
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140255
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you change your commit message to `mpvScripts.mpv-playlistmanager: unstable-2021-08-17 -> unstable-2021-09-27`?
+Merged into master as e0508e774c8c4850e31a33e36b5c30fdac372cee.
