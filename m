@@ -1,23 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babashka: reduce closure size
-Date: Sat, 02 Oct 2021 13:27:57 +0000
-Message-ID: <140276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babashka: reduce closure size
+Date: Sat, 02 Oct 2021 13:27:58 +0000
+Message-ID: <140276.patch.4371606e9c05@nixpkgs.nixlore.dev>
+In-Reply-To: <140276@nixpkgs.nixlore.dev>
+References: <140276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140276/commits/4371606e9c0593ed5f11a11ebfb8e49a90227b73
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Nowadays the babashka closure is huge:
+
 ```
 $ nix path-info -S ./result -h
 /nix/store/yfnnfs75vh01sw6aqcrix1rgk919c4sb-babashka-0.6.1	  2.0G
 ```
-The reason for this is that babashka links with the internal libraries available on the GraalVM closure:
+
+The reason for this is that babashka links with the internal libraries
+available on the GraalVM closure:
+
 ```
 $ ldd ./result/bin/bb
 	linux-vdso.so.1 (0x00007ffe9bf56000)
@@ -30,12 +34,18 @@ $ ldd ./result/bin/bb
 	/nix/store/2jfn3d7vyj7h0h6lmh510rz31db68l1i-glibc-2.33-50/lib/ld-linux-x86-64.so.2 => /nix/store/jsp3h3wpzc842j0rz61m5ly71ak6qgdn-glibc-2.32-54/lib64/ld-linux-x86-64.so.2 (0x00007f8e7aafd000)
 	libgcc_s.so.1 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libgcc_s.so.1 (0x00007f8e7a5d4000)
 ```
-However if we change it to explicitly use the libraries from glibc, this can reduce the closure size a lot:
+
+However if we change it to explicitly use the libraries from glibc, this
+can reduce the closure size a lot:
+
 ```
 $ nix path-info -S ./result -h
 /nix/store/c3678gamrj7sd34l0j0bwcvchjsa8p4k-babashka-0.6.1	120.9M
 ```
-Because now it no longer tries to link with the GraalVM versions of those libraries:
+
+Because now it no longer tries to link with the GraalVM versions of
+those libraries:
+
 ```
 $ ldd ./result/bin/bb
 	linux-vdso.so.1 (0x00007ffd8f2e2000)
@@ -49,27 +59,32 @@ $ ldd ./result/bin/bb
 	libgcc_s.so.1 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libgcc_s.so.1 (0x00007f9cafa49000)
 
 ```
-This is safe because we actually link the glibc libraries on GraalVM closure:
+
+This is safe because we actually link the glibc libraries on GraalVM
+closure:
 
 https://github.com/NixOS/nixpkgs/blob/ac27d4a7a48fd5223fb18c205fa2cfbe44189f4d/pkgs/development/compilers/graalvm/community-edition.nix#L173-L176
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140276
-base-commit: e5fe6f4c58d229e8f74cd5738912abb83c482b2f
+ pkgs/development/interpreters/clojure/babashka.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index b167a4e9b12f..fd5d41949c16 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, graalvm11-ce, glibcLocales }:
++{ lib, stdenv, fetchurl, graalvm11-ce, glibc, glibcLocales }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "babashka";
+@@ -23,6 +23,9 @@ stdenv.mkDerivation rec {
+ 
+     # https://github.com/babashka/babashka/blob/v0.6.1/script/compile#L41-L52
+     args=("-jar" "$BABASHKA_JAR"
++          # Reduce closure size by linking using glibc directly
++          # instead of using GraalVM copies
++          "-H:CLibraryPath=${glibc}/lib"
+           # Required to build babashka on darwin. Do not remove.
+           "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
+           "-H:Name=$BABASHKA_BINARY"
