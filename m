@@ -1,289 +1,82 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkerd: add updateScript
-Date: Sat, 02 Oct 2021 15:04:34 +0000
-Message-ID: <140286.patch.f6e0602096d7@nixpkgs.nixlore.dev>
-In-Reply-To: <140286@nixpkgs.nixlore.dev>
-References: <140286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] graalvm-{8,11}-ce: reduce closure sizes on Linux for packages that builds on it
+Date: Sat, 02 Oct 2021 15:05:34 +0000
+Message-ID: <140287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140286/commits/f6e0602096d78336dbd218878b5b98aaca005b20
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140287
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/linkerd/default.nix    | 79 ++-----------------
- .../networking/cluster/linkerd/edge.nix       |  8 ++
- .../networking/cluster/linkerd/generic.nix    | 59 ++++++++++++++
- .../networking/cluster/linkerd/update-edge.sh | 35 ++++++++
- .../cluster/linkerd/update-stable.sh          | 35 ++++++++
- pkgs/top-level/all-packages.nix               |  6 +-
- 6 files changed, 148 insertions(+), 74 deletions(-)
- create mode 100644 pkgs/applications/networking/cluster/linkerd/edge.nix
- create mode 100644 pkgs/applications/networking/cluster/linkerd/generic.nix
- create mode 100755 pkgs/applications/networking/cluster/linkerd/update-edge.sh
- create mode 100755 pkgs/applications/networking/cluster/linkerd/update-stable.sh
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 6d5d5d1bd4a3..ac85ef8a6a33 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -1,71 +1,8 @@
--{ lib, fetchFromGitHub, buildGoModule, installShellFiles }:
--
--let generic = { channel, version, sha256, vendorSha256 }:
--  buildGoModule rec {
--    pname = "linkerd-${channel}";
--    inherit version vendorSha256;
--
--    src = fetchFromGitHub {
--      owner = "linkerd";
--      repo = "linkerd2";
--      rev = "${channel}-${version}";
--      inherit sha256;
--    };
--
--    subPackages = [ "cli" ];
--    runVend = true;
--
--    preBuild = ''
--      env GOFLAGS="" go generate ./pkg/charts/static
--      env GOFLAGS="" go generate ./jaeger/static
--      env GOFLAGS="" go generate ./multicluster/static
--      env GOFLAGS="" go generate ./viz/static
--    '';
--
--    tags = [
--      "prod"
--    ];
--
--    ldflags = [
--      "-s" "-w"
--      "-X github.com/linkerd/linkerd2/pkg/version.Version=${src.rev}"
--    ];
--
--    nativeBuildInputs = [ installShellFiles ];
--
--    postInstall = ''
--      mv $out/bin/cli $out/bin/linkerd
--      installShellCompletion --cmd linkerd \
--        --bash <($out/bin/linkerd completion bash) \
--        --zsh <($out/bin/linkerd completion zsh) \
--        --fish <($out/bin/linkerd completion fish)
--    '';
--
--    doInstallCheck = true;
--    installCheckPhase = ''
--      $out/bin/linkerd version --client | grep ${src.rev} > /dev/null
--    '';
--
--    meta = with lib; {
--      description = "A simple Kubernetes service mesh that improves security, observability and reliability";
--      downloadPage = "https://github.com/linkerd/linkerd2/";
--      homepage = "https://linkerd.io/";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ Gonzih bryanasdev000 superherointj ];
--    };
--  };
--in
--  {
--    stable = generic {
--      channel = "stable";
--      version = "2.10.2";
--      sha256 = "sha256-dOD0S4FJ2lXE+1VZooi8tKvC8ndGEHAxmAvSqoWI/m0=";
--      vendorSha256 = "sha256-Qb0FZOvKL9GgncfUl538PynkYbm3V8Q6lUpApUoIp5s=";
--    };
--    edge = generic {
--      channel = "edge";
--      version = "21.9.3";
--      sha256 = "0swqx4myvr24visj39icg8g90kj325pvf22bq447rnm0whq3cnyz";
--      vendorSha256 = "sha256-fMtAR66TwMNR/HCVQ9Jg3sJ0XBx2jUKDG7/ts0lEZM4=";
--    };
--  }
-+{ callPackage }:
-+
-+(callPackage ./generic.nix { }) {
-+  channel = "stable";
-+  version = "2.10.2";
-+  sha256 = "sha256-dOD0S4FJ2lXE+1VZooi8tKvC8ndGEHAxmAvSqoWI/m0=";
-+  vendorSha256 = "sha256-Qb0FZOvKL9GgncfUl538PynkYbm3V8Q6lUpApUoIp5s=";
-+}
-diff --git a/pkgs/applications/networking/cluster/linkerd/edge.nix b/pkgs/applications/networking/cluster/linkerd/edge.nix
-new file mode 100644
-index 000000000000..8f2b9cda0b9d
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/linkerd/edge.nix
-@@ -0,0 +1,8 @@
-+{ callPackage }:
-+
-+(callPackage ./generic.nix { }) {
-+  channel = "edge";
-+  version = "21.9.3";
-+  sha256 = "0swqx4myvr24visj39icg8g90kj325pvf22bq447rnm0whq3cnyz";
-+  vendorSha256 = "sha256-fMtAR66TwMNR/HCVQ9Jg3sJ0XBx2jUKDG7/ts0lEZM4=";
-+}
-diff --git a/pkgs/applications/networking/cluster/linkerd/generic.nix b/pkgs/applications/networking/cluster/linkerd/generic.nix
-new file mode 100644
-index 000000000000..82172ebb9925
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/linkerd/generic.nix
-@@ -0,0 +1,59 @@
-+{ lib, fetchFromGitHub, buildGoModule, installShellFiles }:
-+
-+{ channel, version, sha256, vendorSha256 }:
-+
-+buildGoModule rec {
-+  pname = "linkerd-${channel}";
-+  inherit version vendorSha256;
-+
-+  src = fetchFromGitHub {
-+    owner = "linkerd";
-+    repo = "linkerd2";
-+    rev = "${channel}-${version}";
-+    inherit sha256;
-+  };
-+
-+  subPackages = [ "cli" ];
-+  runVend = true;
-+
-+  preBuild = ''
-+    env GOFLAGS="" go generate ./pkg/charts/static
-+    env GOFLAGS="" go generate ./jaeger/static
-+    env GOFLAGS="" go generate ./multicluster/static
-+    env GOFLAGS="" go generate ./viz/static
-+  '';
-+
-+  tags = [
-+    "prod"
-+  ];
-+
-+  ldflags = [
-+    "-s" "-w"
-+    "-X github.com/linkerd/linkerd2/pkg/version.Version=${src.rev}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    mv $out/bin/cli $out/bin/linkerd
-+    installShellCompletion --cmd linkerd \
-+      --bash <($out/bin/linkerd completion bash) \
-+      --zsh <($out/bin/linkerd completion zsh) \
-+      --fish <($out/bin/linkerd completion fish)
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/linkerd version --client | grep ${src.rev} > /dev/null
-+  '';
-+
-+  passthru.updateScript = (./. + "/update-${channel}.sh");
-+
-+  meta = with lib; {
-+    description = "A simple Kubernetes service mesh that improves security, observability and reliability";
-+    downloadPage = "https://github.com/linkerd/linkerd2/";
-+    homepage = "https://linkerd.io/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ Gonzih bryanasdev000 superherointj ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-edge.sh b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-new file mode 100755
-index 000000000000..0ad960edebdd
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/linkerd/update-edge.sh
-@@ -0,0 +1,35 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused jq
-+
-+set -eu -o pipefail
-+
-+cd $(dirname "$0")
-+
-+TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-+    --silent https://api.github.com/repos/linkerd/linkerd2/releases | \
-+    jq 'map(.tag_name)' | grep edge | sed 's/["|,| ]//g' | sort -r | head -n1)
-+
-+VERSION=$(echo ${TAG} | sed 's/^edge-//')
-+
-+SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/${TAG}.tar.gz)
-+
-+setKV () {
-+    sed -i "s|$1 = \".*\"|$1 = \"$2\"|" ./edge.nix
-+}
-+
-+setKV version ${VERSION}
-+setKV sha256 ${SHA256}
-+setKV vendorSha256 "" # Necessary to force clean build.
-+
-+cd ../../../../../
-+set +e
-+VENDOR_SHA256=$(nix-build --no-out-link -A linkerd_edge 2>&1 | grep "got:" | cut -d':' -f2 | sed 's| ||g')
-+set -e
-+
-+if [ -n "${VENDOR_SHA256:-}" ]; then
-+    cd - > /dev/null
-+    setKV vendorSha256 ${VENDOR_SHA256}
-+else
-+    echo "Update failed. VENDOR_SHA256 is empty."
-+    exit 1
-+fi
-diff --git a/pkgs/applications/networking/cluster/linkerd/update-stable.sh b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-new file mode 100755
-index 000000000000..96280b507160
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/linkerd/update-stable.sh
-@@ -0,0 +1,35 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl gnugrep gnused jq
-+
-+set -eu -o pipefail
-+
-+cd $(dirname "$0")
-+
-+TAG=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-+    --silent https://api.github.com/repos/linkerd/linkerd2/releases/latest | \
-+    jq -r '.tag_name')
-+
-+VERSION=$(echo ${TAG} | sed 's/^stable-//')
-+
-+SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/${TAG}.tar.gz)
-+
-+setKV () {
-+    sed -i "s|$1 = \".*\"|$1 = \"$2\"|" ./default.nix
-+}
-+
-+setKV version ${VERSION}
-+setKV sha256 ${SHA256}
-+setKV vendorSha256 "" # Necessary to force clean build.
-+
-+cd ../../../../../
-+set +e
-+VENDOR_SHA256=$(nix-build --no-out-link -A linkerd 2>&1 | grep "got:" | cut -d':' -f2 | sed 's| ||g')
-+set -e
-+
-+if [ -n "${VENDOR_SHA256:-}" ]; then
-+    cd - > /dev/null
-+    setKV vendorSha256 ${VENDOR_SHA256}
-+else
-+    echo "Update failed. VENDOR_SHA256 is empty."
-+    exit 1
-+fi
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fe9d3850fd2..e74ba95b5959 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25621,9 +25621,9 @@ with pkgs;
- 
-   fluxcd = callPackage ../applications/networking/cluster/fluxcd { };
- 
--  linkerd_edge = (callPackage ../applications/networking/cluster/linkerd { }).edge;
--  linkerd_stable = (callPackage ../applications/networking/cluster/linkerd { }).stable;
--  linkerd = linkerd_stable;
-+  linkerd = callPackage ../applications/networking/cluster/linkerd { };
-+  linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
-+  linkerd_stable = linkerd;
- 
-   kile-wl = callPackage ../applications/misc/kile-wl { };
- 
+Nowadays most packages builds from GraalVM Native Image have huge closures. For example, `babashka`:
+```
+$ nix path-info -S ./result -h
+/nix/store/yfnnfs75vh01sw6aqcrix1rgk919c4sb-babashka-0.6.1	  2.0G
+```
+The reason for this is that any GraalVM Native Image package links to C libraries that are located inside GraalVM closure:
+```
+$ ldd ./result/bin/bb
+	linux-vdso.so.1 (0x00007ffe9bf56000)
+	libstdc++.so.6 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libstdc++.so.6 (0x00007f8e7a926000)
+	libm.so.6 => /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce/lib/svm/clibraries/linux-amd64/libm.so.6 (0x00007f8e7a7e5000)
+	libpthread.so.0 => /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce/lib/svm/clibraries/linux-amd64/libpthread.so.0 (0x00007f8e7a7c5000)
+	libdl.so.2 => /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce/lib/svm/clibraries/linux-amd64/libdl.so.2 (0x00007f8e7a7c0000)
+	librt.so.1 => /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce/lib/svm/clibraries/linux-amd64/librt.so.1 (0x00007f8e7a7b5000)
+	libc.so.6 => /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce/lib/svm/clibraries/linux-amd64/libc.so.6 (0x00007f8e7a5ee000)
+	/nix/store/2jfn3d7vyj7h0h6lmh510rz31db68l1i-glibc-2.33-50/lib/ld-linux-x86-64.so.2 => /nix/store/jsp3h3wpzc842j0rz61m5ly71ak6qgdn-glibc-2.32-54/lib64/ld-linux-x86-64.so.2 (0x00007f8e7aafd000)
+	libgcc_s.so.1 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libgcc_s.so.1 (0x00007f8e7a5d4000)
+
+$ nix path-info -S /nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce -h
+/nix/store/sc9vbxw116p9pa0knh0cq7nwzrwq5sya-graalvm11-ce	  1.9G
+```
+However, if you look at the `graalvm-*-ce` derivations, you can see that those C libraries are just `glibc` (and some `glibc.static` and `zlib.static`, but they only matter for static compilation):
+
+https://github.com/NixOS/nixpkgs/blob/ac27d4a7a48fd5223fb18c205fa2cfbe44189f4d/pkgs/development/compilers/graalvm/community-edition.nix#L173-L176
+
+To fix it, we could add `-H:CLibraryPath=${glibc}/lib` to make GraalVM to depend on the libraries from `glibc` instead their internal copies. However this approach is fragile. If for some reason GraalVM adds more libraries as dependencies, we will need to go back and fix all packages that depends on it.
+
+So this PR introduces another approach: it adds a `lib` output to `graalvm-{8,11}-ce` and adds `-H:CLibraryPath=${graalvm-11-ce}/lib` to all(?) packages that builds from it. `lib` for now it is just `glibc` (the only dynamic dependency of GraalVM, the other ones are static ones). GraalVM itself always include the default C library location  (e.g.: `-H:CLibraryPath=${graalvm-11-ce}/lib/svm/clibraries/${platform}`) on its path, so this shouldn't break anything.
+
+The above changes result in:
+```
+$ nix path-info -S results/babashka -h
+/nix/store/fay0p3hiiic4kd4fk0xyczl1ff8sjcp1-babashka-0.6.1	116.6M
+
+$ ldd results/babashka/bin/bb
+	linux-vdso.so.1 (0x00007ffe2737d000)
+	libstdc++.so.6 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libstdc++.so.6 (0x00007f7deef0a000)
+	libm.so.6 => /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib/lib/libm.so.6 (0x00007f7deedc9000)
+	libpthread.so.0 => /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib/lib/libpthread.so.0 (0x00007f7deeda9000)
+	libdl.so.2 => /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib/lib/libdl.so.2 (0x00007f7deeda4000)
+	librt.so.1 => /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib/lib/librt.so.1 (0x00007f7deed99000)
+	libc.so.6 => /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib/lib/libc.so.6 (0x00007f7deebd2000)
+	/nix/store/2jfn3d7vyj7h0h6lmh510rz31db68l1i-glibc-2.33-50/lib/ld-linux-x86-64.so.2 => /nix/store/2jfn3d7vyj7h0h6lmh510rz31db68l1i-glibc-2.33-50/lib64/ld-linux-x86-64.so.2 (0x00007f7def0e1000)
+	libgcc_s.so.1 => /nix/store/bg7pq2k5i1ylpq5czsh7zym5nijpj30q-gcc-10.3.0-lib/lib/libgcc_s.so.1 (0x00007f7deebb8000)
+
+$ nix path-info -S /nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib -h
+/nix/store/9qf2plvypbk93q2gw742dr0wdkw8jqj0-graalvm11-ce-lib	 31.6M
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140287
+base-commit: 243a61e1831ff9c751ec770bd42e8a5ca744e0ea
