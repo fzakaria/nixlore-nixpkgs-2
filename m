@@ -1,39 +1,39 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Alexander Bantyev" <balsoft@balsoft.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-boot: Detect the installed version correctly
-Date: Sat, 02 Oct 2021 18:19:50 +0000
-Message-ID: <140305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: Detect the installed version correctly
+Date: Sat, 02 Oct 2021 18:19:51 +0000
+Message-ID: <140305.patch.ad908133774e@nixpkgs.nixlore.dev>
+In-Reply-To: <140305@nixpkgs.nixlore.dev>
+References: <140305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140305/commits/ad908133774e7b4935f9c4512d5309ef0eb941ff
 X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+bootctl status now (I suspect since v249) reports the installed systemd-boot
+version as major.minor rather than just major. This broke the regex that
+attempted to parse the installed version in systemd-boot-builder.py, because
+it assumed that only the major version was reported (\d+). Change that
+to check for any non-zero-length combination of digits and dots ([0-9.]+).
 
-###### Motivation for this change
-
-`bootctl status` now (I suspect since v249) reports the installed systemd-boot version as major.minor rather than just major. This broke the regex that attempted to parse the installed version in systemd-boot-builder.py, because it assumed that only the major version was reported (`\d+`). Change that to check for any non-zero-length combination of digits and dots (`[0-9.]+`).
-
-Note that the parsed version is only used for logging, so it changing should not break anything.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that the parsed version is only used for logging, so it changing should
+not break anything.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140305
-base-commit: 040ddaf3b00e7df253f342c1bbc07c5df060c12a
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 7134b4321630..76b89d14faa2 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -218,7 +218,7 @@ def main() -> None:
+         sdboot_status = subprocess.check_output(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "status"], universal_newlines=True)
+ 
+         # See status_binaries() in systemd bootctl.c for code which generates this
+-        m = re.search("^\W+File:.*/EFI/(BOOT|systemd)/.*\.efi \(systemd-boot (\d+)\)$",
++        m = re.search("^\W+File:.*/EFI/(BOOT|systemd)/.*\.efi \(systemd-boot ([0-9.]+)\)$",
+                       sdboot_status, re.IGNORECASE | re.MULTILINE)
+         if m is None:
+             print("could not find any previously installed systemd-boot")
