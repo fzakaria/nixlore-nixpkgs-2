@@ -1,17 +1,21 @@
-From: "jali-clarke" <jali-clarke@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kubernetes on arm64: fix coredns
-Date: Sat, 02 Oct 2021 03:58:44 +0000
-Message-ID: <130759.c932676499@nixpkgs.nixlore.dev>
-In-Reply-To: <130759@nixpkgs.nixlore.dev>
-References: <130759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffsitter: init at 0.7.1
+Date: Sat, 02 Oct 2021 09:07:37 +0000
+Message-ID: <130835.c932719322@nixpkgs.nixlore.dev>
+In-Reply-To: <130835@nixpkgs.nixlore.dev>
+References: <130835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130759#issuecomment-932676499
-X-GitHub-Login: jali-clarke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130835#issuecomment-932719322
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was running into this same issue a while back and put up a PR for this: https://github.com/NixOS/nixpkgs/pull/116409/files (merged)
+**Reminder: Please review!**
 
-Can you try it out and see if it resolves this issue?
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
