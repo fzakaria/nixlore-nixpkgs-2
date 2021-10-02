@@ -1,49 +1,86 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "Joerie de Gram" <j.de.gram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-boot: add 'graceful' configuration option
-Date: Sat, 02 Oct 2021 13:48:33 +0000
-Message-ID: <140278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-boot: add 'graceful' configuration option
+Date: Sat, 02 Oct 2021 13:48:34 +0000
+Message-ID: <140278.patch.7bd84b668501@nixpkgs.nixlore.dev>
+In-Reply-To: <140278@nixpkgs.nixlore.dev>
+References: <140278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140278/commits/7bd84b66850100c3ffdec3ee9ef7c27a6a57ce41
 X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+On some systems bootctl cannot write the `LoaderSystemToken` EFI variable
+during installation, which results in a failure to install the boot
+loader. Upstream provides a flag (--graceful) to ignore such write failures -
+this change exposes it as a configuration option.
 
-*systemd-boot* fails to install on some machines (e.g. a HP t620 thin client) due to being unable to write the `LoaderSystemToken` EFI variable. While one could set `boot.loader.efi.canTouchEfiVariables` to `false`, this also prevents bootctl from creating a boot loader entry.
-
-As of https://github.com/systemd/systemd/commit/351de38e4b4e6ca324346e6dbcefd224bbb3b190 systemd has added a `--graceful` flag to bootctl which provides more granular control. This commit exposes it as a module configuration option (`boot.loader.systemd-boot.graceful`).
-
-Related NixOS issue: https://github.com/NixOS/nixpkgs/issues/75457
-Related upstream issue: https://github.com/systemd/systemd/issues/13603
-
-###### Notes
-
-Although I had to touch `systemd-boot-builder.py`, this PR should be a no-op without a configuration entry.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-##### Maintainers
-
-@andir @edolstra @flokli @Kloenk
-
+As the exact semantics of this option appear to be somewhat volatile it
+should be used only if systemd-boot otherwise fails to install.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140278
-base-commit: 63cdb3f7a2252f8361ff16ae75c24179188a5499
+ .../systemd-boot/systemd-boot-builder.py       | 13 +++++++++----
+ .../boot/loader/systemd-boot/systemd-boot.nix  | 18 +++++++++++++++++-
+ 2 files changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 7134b4321630..6c26b4e0f87a 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -208,10 +208,15 @@ def main() -> None:
+         if os.path.exists("@efiSysMountPoint@/loader/loader.conf"):
+             os.unlink("@efiSysMountPoint@/loader/loader.conf")
+ 
+-        if "@canTouchEfiVariables@" == "1":
+-            subprocess.check_call(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "install"])
+-        else:
+-            subprocess.check_call(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@", "--no-variables", "install"])
++        flags = []
++
++        if "@canTouchEfiVariables@" != "1":
++            flags.append("--no-variables")
++
++        if "@graceful@" == "1":
++            flags.append("--graceful")
++
++        subprocess.check_call(["@systemd@/bin/bootctl", "--path=@efiSysMountPoint@"] + flags + ["install"])
+     else:
+         # Update bootloader to latest if needed
+         systemd_version = subprocess.check_output(["@systemd@/bin/bootctl", "--version"], universal_newlines=True).split()[1]
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index ff304f570d35..0f76d7d6b24a 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -24,7 +24,7 @@ let
+ 
+     configurationLimit = if cfg.configurationLimit == null then 0 else cfg.configurationLimit;
+ 
+-    inherit (cfg) consoleMode;
++    inherit (cfg) consoleMode graceful;
+ 
+     inherit (efi) efiSysMountPoint canTouchEfiVariables;
+ 
+@@ -126,6 +126,22 @@ in {
+         '';
+       };
+     };
++
++    graceful = mkOption {
++      default = false;
++
++      type = types.bool;
++
++      description = ''
++        Invoke <literal>bootctl install</literal> with the <literal>--graceful</literal> option,
++        which ignores errors when EFI variables cannot be written or when the EFI System Partition
++        cannot be found. Currently only applies to random seed operations.
++
++        Only enable this option if <literal>systemd-boot</literal> otherwise fails to install, as the
++        scope or implication of the <literal>--graceful</literal> option may change in the future.
++      '';
++    };
++
+   };
+ 
+   config = mkIf cfg.enable {
