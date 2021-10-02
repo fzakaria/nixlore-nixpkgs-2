@@ -1,35 +1,35 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsmu: init at 1.0.3
-Date: Sat, 02 Oct 2021 21:25:28 +0000
-Message-ID: <140185.rc720730867@nixpkgs.nixlore.dev>
-In-Reply-To: <140185.rc720663287@nixpkgs.nixlore.dev>
-References: <140185@nixpkgs.nixlore.dev> <140185.rc720663287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyturbojpeg: 1.5.4 -> 1.6.1
+Date: Sat, 02 Oct 2021 21:29:44 +0000
+Message-ID: <140322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140185#discussion_r720730867
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140322
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsmu/default.nix b/pkgs/development/libraries/libsmu/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    doxygen
-> +  ]
-> +  ++ lib.optionals (pythonSupport) [
-> +    python
-> +    cython
-> +    python.pkgs.setuptools
-> +  ]
-> +  ;
+###### Motivation for this change
+Update to latest upstream release 1.6.1
 
-sorry for the late reply, github always fails to update my open tab...
+###### Things done
 
-i think i know why you find it odd
-i know why i wrote it like that
-and nixpkgs-fmt agrees with me
-`0 / 1 would have been reformatted`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-i like separating the semicolon when joining lists, it makes for easier per-line editing and neater diffs
-if there was a style guide for nixpkgs i'd be willing to follow that, but lacking that, i'd like to stick to what i like
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140322
+base-commit: e0508e774c8c4850e31a33e36b5c30fdac372cee
