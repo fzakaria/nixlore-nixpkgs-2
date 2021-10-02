@@ -1,79 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.crownstone-core: init at 3.0.1
-Date: Sat, 02 Oct 2021 15:44:26 +0000
-Message-ID: <140291.patch.0465cd739c84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.crownstone-uart: init at 2.1.0
+Date: Sat, 02 Oct 2021 15:44:27 +0000
+Message-ID: <140291.patch.9cf1425116a6@nixpkgs.nixlore.dev>
 In-Reply-To: <140291@nixpkgs.nixlore.dev>
 References: <140291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140291/commits/0465cd739c842b5f4cbf7c7c0ecc66e1341c619b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140291/commits/9cf1425116a61e83c99b6f4b9ad0392fee8c61be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../crownstone-core/default.nix               | 41 +++++++++++++++++++
+ .../crownstone-uart/default.nix               | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/crownstone-core/default.nix
+ create mode 100644 pkgs/development/python-modules/crownstone-uart/default.nix
 
-diff --git a/pkgs/development/python-modules/crownstone-core/default.nix b/pkgs/development/python-modules/crownstone-core/default.nix
+diff --git a/pkgs/development/python-modules/crownstone-uart/default.nix b/pkgs/development/python-modules/crownstone-uart/default.nix
 new file mode 100644
-index 000000000000..35289cf1956c
+index 000000000000..fd1c2094335c
 --- /dev/null
-+++ b/pkgs/development/python-modules/crownstone-core/default.nix
++++ b/pkgs/development/python-modules/crownstone-uart/default.nix
 @@ -0,0 +1,41 @@
 +{ lib
++, crownstone-core
 +, buildPythonPackage
++, pyserial
 +, fetchFromGitHub
-+, pyaes
-+, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "crownstone-core";
-+  version = "3.0.1";
++  pname = "crownstone-uart";
++  version = "2.1.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "crownstone";
-+    repo = "crownstone-lib-python-core";
++    repo = "crownstone-lib-python-uart";
 +    rev = version;
-+    sha256 = "138lignv7c8kkqbqfkdcfpg39gm9x44h7r2j403m4ib7gq420hsn";
++    sha256 = "0sdz131vmrfp6hrm9iwqw8mj9qazsxg7b85yadib1122w9f3b1zc";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pyaes
++    crownstone-core
++    pyserial
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  # Project has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "crownstone_core"
++    "crownstone_uart"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python module with shared classes, util functions and definition of Crownstone";
-+    homepage = "https://github.com/crownstone/crownstone-lib-python-core";
++    description = "Python module for communicating with Crownstone USB dongles";
++    homepage = "https://github.com/crownstone/crownstone-lib-python-uart";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e75e3b618fb..4adbd71031a4 100644
+index 4adbd71031a4..146b7a64c68a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1741,6 +1741,8 @@ in {
+@@ -1743,6 +1743,8 @@ in {
  
-   crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };
+   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
  
-+  crownstone-core = callPackage ../development/python-modules/crownstone-core { };
++  crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
 +
    cryptacular = callPackage ../development/python-modules/cryptacular { };
  
