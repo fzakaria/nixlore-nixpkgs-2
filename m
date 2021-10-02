@@ -1,34 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: support foo-over-udp encapsulation
-Date: Fri, 01 Oct 2021 19:07:25 +0000
-Message-ID: <133486.r769296468@nixpkgs.nixlore.dev>
-In-Reply-To: <133486@nixpkgs.nixlore.dev>
-References: <133486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] analog: Fix substitution so it can find its language files
+Date: Sat, 02 Oct 2021 17:42:39 +0000
+Message-ID: <133540.rc720707526@nixpkgs.nixlore.dev>
+In-Reply-To: <133540.rc693331203@nixpkgs.nixlore.dev>
+References: <133540@nixpkgs.nixlore.dev> <133540.rc693331203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486#pullrequestreview-769296468
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133540#discussion_r720707526
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/analog/default.nix b/pkgs/tools/admin/analog/default.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      sed -i src/anlghead.h \
+>        -e "s|#define DEFAULTCONFIGFILE .*|#define DEFAULTCONFIGFILE \"$out/etc/analog.cfg\"|g" \
+> -      -e "s|#define LANGDIR .*|#define LANGDIR \"$out/share/$pname}/lang/\"|g"
+> +      -e "s|#define LANGDIR .*|#define LANGDIR \"$out/share/$pname/lang/\"|g"
 
-To run tests:
-```
-nix build github:pennae/nixpkgs/fou#nixosTests.networking.scripted.fou -L
-nix build github:pennae/nixpkgs/fou#nixosTests.networking.networkd.fou -L
-nix build github:pennae/nixpkgs/fou#nixosTests.networking.scripted.sit -L
-nix build github:pennae/nixpkgs/fou#nixosTests.networking.networkd.sit -L
-```
+$name/${name} includes the version `something-0.0.1`
+$pname/${pname} doesn't `something`
 
-Interactive tests which allow for inspection and interactively running the test script.
-```
-nix-build nixos/tests/networking.nix --arg networkd false -A fou.driverInteractive
-```
+$pname is a shell variable
+${pname} is replaced by nix before the phase is run
 
-Tests pass. Change is additive and only changes other settings when utilized.
-
-Release
-
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+${} is easier to keep track of visually
