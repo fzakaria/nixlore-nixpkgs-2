@@ -1,15 +1,17 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juju: 2.9.10 -> 2.9.11
-Date: Sat, 02 Oct 2021 13:59:55 +0000
-Message-ID: <135177.merged.1633183195@nixpkgs.nixlore.dev>
-In-Reply-To: <135177@nixpkgs.nixlore.dev>
-References: <135177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.63.1 -> 1.64.0
+Date: Sat, 02 Oct 2021 14:18:19 +0000
+Message-ID: <135122.r769498785@nixpkgs.nixlore.dev>
+In-Reply-To: <135122@nixpkgs.nixlore.dev>
+References: <135122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135122#pullrequestreview-769498785
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf382c37bea1652ded90d18b9c1e91ec1052d8b8.
+Change & build result looks good, not a user of this.
+
+> update godo, regenerate mocks, add list app alerts and update app alert destinations, and tests
