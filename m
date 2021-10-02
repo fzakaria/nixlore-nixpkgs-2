@@ -1,19 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.39 -> 1.1.42
-Date: Sat, 02 Oct 2021 20:09:04 +0000
-Message-ID: <140273.c932814044@nixpkgs.nixlore.dev>
-In-Reply-To: <140273@nixpkgs.nixlore.dev>
-References: <140273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rpl: update to 4467bd4
+Date: Sat, 02 Oct 2021 20:13:53 +0000
+Message-ID: <140161.c932814634@nixpkgs.nixlore.dev>
+In-Reply-To: <140161@nixpkgs.nixlore.dev>
+References: <140161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140273#issuecomment-932814044
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161#issuecomment-932814634
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got a permissions problem when trying to run the demo.
-```
-Error while running reload_script: filesystem error: copy_file "/nix/store/mc7acyvr73npi26jqawmpv4pj334mz84-factorio-demo-1.1.41/share/factorio/data/base/campaigns/tutorial/lualib/new-hope-util.lua" to "/home/tom/.factorio/temp/currently-playing/new-hope-util.lua" failed: Permission denied [/nix/store/mc7acyvr73npi26jqawmpv4pj334mz84-factorio-demo-1.1.41/share/factorio/data/base/campaigns/tutorial/lualib/new-hope-util.lua] [/home/tom/.factorio/temp/currently-playing/new-hope-util.lua]
-```
-Looked at a few things like making a "currently-playing" directory, checking permissions, with no luck This is likely something I'm doing wrong.
+> Do you want to list yourself as maintainer ? I dont use this software anymore.
+
+nope, i dont use it too : D
+
+i found this tool when patching xml files ... not happy with the python dependency, would prefer a rust binary
