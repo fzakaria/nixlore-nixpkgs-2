@@ -1,17 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 24.0.6 -> 24.1.1
-Date: Sat, 02 Oct 2021 08:56:39 +0000
-Message-ID: <140256.r769477584@nixpkgs.nixlore.dev>
-In-Reply-To: <140256@nixpkgs.nixlore.dev>
-References: <140256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] Revert "fragments: init at 1.5"
+Date: Sat, 02 Oct 2021 09:04:26 +0000
+Message-ID: <140243.c932718881@nixpkgs.nixlore.dev>
+In-Reply-To: <140243@nixpkgs.nixlore.dev>
+References: <140243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140256#pullrequestreview-769477584
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140243#issuecomment-932718881
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DianaOlympos <DianaOlympos@users.noreply.github.com>
+Yes, I'd revert those apparmor rules (also broke evaluation).  The rest can stay, I think.
