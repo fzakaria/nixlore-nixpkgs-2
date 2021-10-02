@@ -1,19 +1,23 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-kasa: init at 0.4.0
-Date: Sat, 02 Oct 2021 03:33:30 +0000
-Message-ID: <140184.r769458200@nixpkgs.nixlore.dev>
-In-Reply-To: <140184@nixpkgs.nixlore.dev>
-References: <140184@nixpkgs.nixlore.dev>
+Subject: rls-1.55 on nixpkgs-unstable fails to build on macOS
+Date: Sat, 02 Oct 2021 03:34:34 +0000
+Message-ID: <140229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140184#pullrequestreview-769458200
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140229
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Building `nixpkgs.rustPackages.rls` on Darwin, building derivative `/nix/store/pcx9pb2jx3i7ipi2w9vdsl68ngvxnsrn-rls-1.55.0.drv`, compilation fails with:
+```
+  cargo:warning=curl/lib/hostip.c:73:10: fatal error: 'SystemConfiguration/SCDynamicStoreCopySpecific.h' file not found
+  cargo:warning=#include <SystemConfiguration/SCDynamicStoreCopySpecific.h>
+  cargo:warning=         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  cargo:warning=1 error generated.
+  exit status: 1
+```
 
-Builds and runs on NixOS x86_64.  Tested the binary with a TPLink HS300, fully functional.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140229
