@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nettigo-air-monitor: 1.0.0 -> 1.1.0
-Date: Sat, 02 Oct 2021 23:46:26 +0000
-Message-ID: <140310.merged.1633218386@nixpkgs.nixlore.dev>
-In-Reply-To: <140310@nixpkgs.nixlore.dev>
-References: <140310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
+Date: Sat, 02 Oct 2021 23:46:40 +0000
+Message-ID: <140270.rc720743299@nixpkgs.nixlore.dev>
+In-Reply-To: <140270.patch.ca714eb1d656@nixpkgs.nixlore.dev>
+References: <140270@nixpkgs.nixlore.dev> <140270.patch.ca714eb1d656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#discussion_r720743299
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd8b494cab0722440ab48e22d3fe7a3acda1ee76.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+> @@ -1,6 +1,7 @@
+>  { lib, stdenvNoCC, fetchurl, fetchgit,
+>    gnumake, patch, zlib, git, bison,
+
+```suggestion
+{ lib, stdenvNoCC, fetchurl, fetchgit
+, gnumake, patch, zlib, git, bison
+```
