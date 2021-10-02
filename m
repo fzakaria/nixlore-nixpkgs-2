@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] Revert "fragments: init at 1.5"
-Date: Sat, 02 Oct 2021 09:04:26 +0000
-Message-ID: <140243.c932718881@nixpkgs.nixlore.dev>
-In-Reply-To: <140243@nixpkgs.nixlore.dev>
-References: <140243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-21.05] Kernels 2021-09-30
+Date: Sat, 02 Oct 2021 09:08:07 +0000
+Message-ID: <140215.merged.1633165687@nixpkgs.nixlore.dev>
+In-Reply-To: <140215@nixpkgs.nixlore.dev>
+References: <140215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140243#issuecomment-932718881
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140215
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'd revert those apparmor rules (also broke evaluation).  The rest can stay, I think.
+Merged into release-21.05 as 31dc6d3c50e1030357c1410f2c6cd41df65694ad.
