@@ -1,34 +1,69 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river, kile-wl: update
-Date: Sat, 02 Oct 2021 08:07:03 +0000
-Message-ID: <140250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river, kile-wl: update
+Date: Sat, 02 Oct 2021 08:07:04 +0000
+Message-ID: <140250.patch.0e75ba72b3df@nixpkgs.nixlore.dev>
+In-Reply-To: <140250@nixpkgs.nixlore.dev>
+References: <140250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140250/commits/0e75ba72b3df57ecb48155b566325b4b15bf6fb4
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140250
-base-commit: 88ebc2bfc3cb8350e681468dd530e55cc499bcbf
+ pkgs/applications/misc/kile-wl/default.nix          | 8 ++++----
+ pkgs/applications/window-managers/river/default.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+index f517bfe3f4c1..0da4889ebdf3 100644
+--- a/pkgs/applications/misc/kile-wl/default.nix
++++ b/pkgs/applications/misc/kile-wl/default.nix
+@@ -2,20 +2,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kile-wl";
+-  version = "unstable-2021-09-02";
++  version = "unstable-2021-09-30";
+ 
+   src = fetchFromGitLab {
+     owner = "snakedye";
+     repo = "kile";
+-    rev = "acd61f7e59cc34091c976b0cdc3067dd35b53cae";
+-    sha256 = "sha256-O5sdPw9tR3GFPmJmb/QDmdBc7yeSGui4k+yn4Xo016A=";
++    rev = "b543d435b92498b72609a05048bc368837a7b455";
++    sha256 = "sha256-+SjdhSRT6TGbwvgZti8t9wYJx8LEtY3pleDZx/AEkio=";
+   };
+ 
+   passthru.updateScript = unstableGitUpdater {
+     url = "https://gitlab.com/snakedye/kile.git";
+   };
+ 
+-  cargoSha256 = "sha256-2QCv5fk0AH4sv0QJ/16zniHfg3HZLoHB7dl6vSfkxpE=";
++  cargoSha256 = "sha256-W7rq42Pz+l4TSsR/h2teRTbl3A1zjOcIx6wqgnwyQNA=";
+ 
+   nativeBuildInputs = [ scdoc ];
+ 
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index 24acb2664e5d..8cf72adbf85a 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "river";
+-  version = "unstable-2021-08-19";
++  version = "unstable-2021-09-30";
+ 
+   src = fetchFromGitHub {
+     owner = "ifreund";
+     repo = pname;
+-    rev = "e59c2a73d72853cb54f55eecc446f337c94cda24";
+-    sha256 = "sha256-R/Wg8KLh4v3ccX1Uh0Q+7026tRH7XLxHpX9/BgsGGdA=";
++    rev = "e6bb373240bc08668c8e6e14996a3f8765941158";
++    sha256 = "sha256-dYruRpsud2XYrVY2f4f2dkRRSh1oU9rn2GRwAkJqW3A=";
+     fetchSubmodules = true;
+   };
+ 
