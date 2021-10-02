@@ -1,38 +1,35 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] vscode-extensions.ms-python.python: 2021.10.1365161279 -> 2021.11.1422169775
-Date: Sat, 02 Oct 2021 22:26:18 +0000
-Message-ID: <140326.patch.181c5e69d52c@nixpkgs.nixlore.dev>
-In-Reply-To: <140326@nixpkgs.nixlore.dev>
-References: <140326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi-ffmpeg-codecs: 78.0.3904.70 -> 94.0.4606.50
+Date: Sat, 02 Oct 2021 22:26:42 +0000
+Message-ID: <140327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140326/commits/181c5e69d52cc60e302e78b61a01f7bdbb132ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140327
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Needed for the latest few snapshots, I don't think the latest stable has any missing symbol errors.
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index ff94800d8ecf..beaa8d557a75 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -59,13 +59,13 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2021.10.1365161279";
-+    version = "2021.11.1422169775";
-   };
- 
-   vsix = fetchurl {
-     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-     url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
--    sha256 = "sha256-mHt+cmYlONWwRdWgmtfetwfk1jRgegmxbEUHLlcllCk=";
-+    sha256 = "sha256-Y8Wbpuieca/edIWqgq+lGSUMABOGvO/GuujGlEGmoKs=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140327
+base-commit: fa20572bbada24646fa635ef7f71047dcadfc867
