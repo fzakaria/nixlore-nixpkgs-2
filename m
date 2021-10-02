@@ -1,21 +1,26 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfcat: 0.1.6 -> 0.1.7
-Date: Sat, 02 Oct 2021 15:13:17 +0000
-Message-ID: <140254.r769502778@nixpkgs.nixlore.dev>
-In-Reply-To: <140254@nixpkgs.nixlore.dev>
-References: <140254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graalvm-{8,11}-ce: reduce closure sizes on Linux for packages that builds on it
+Date: Sat, 02 Oct 2021 15:21:11 +0000
+Message-ID: <140287.c932769504@nixpkgs.nixlore.dev>
+In-Reply-To: <140287@nixpkgs.nixlore.dev>
+References: <140287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140254#pullrequestreview-769502778
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140287#issuecomment-932769504
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 140287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/ruslashev/elfcat/blob/master/changelog.md
+  8 packages built:
 
-Built on NixOS x86_64.  Tested the binary with various ELF files, works well.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+- babashka
+- clj-kondo
+- clojure-lsp
+- graalvm11-ce
+- graalvm8-ce
+- neil
+- vscode-extensions.betterthantomorrow.calva
+- zprint
