@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_taggit: add djangorestframework
-Date: Sat, 02 Oct 2021 16:26:01 +0000
-Message-ID: <140182.r769508251@nixpkgs.nixlore.dev>
-In-Reply-To: <140182@nixpkgs.nixlore.dev>
-References: <140182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwfv: init at 0.4.1
+Date: Sat, 02 Oct 2021 16:26:50 +0000
+Message-ID: <140289.c932779331@nixpkgs.nixlore.dev>
+In-Reply-To: <140289@nixpkgs.nixlore.dev>
+References: <140289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182#pullrequestreview-769508251
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140289#issuecomment-932779331
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 140289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` happy for me, macos 10.15 & nixos x86_64
+  1 package built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- dwfv
