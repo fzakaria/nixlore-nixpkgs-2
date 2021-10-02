@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Sat, 02 Oct 2021 01:36:27 +0000
-Message-ID: <140168.c932658416@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions.davidlday.languagetool-linter: init at 0.18.0
+Date: Sat, 02 Oct 2021 01:38:20 +0000
+Message-ID: <140190.c932658640@nixpkgs.nixlore.dev>
+In-Reply-To: <140190@nixpkgs.nixlore.dev>
+References: <140190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-932658416
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140190#issuecomment-932658640
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers from @NixOS/pantheon as [Pantheon 6 update](https://github.com/NixOS/nixpkgs/pull/130380) has been merged. We will try to backport the upcoming non-breaking change to 21.11 just as worldofpeace [used to](https://github.com/NixOS/nixpkgs/pull/89830).
+Result of `nixpkgs-review pr 140190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vscode-extensions.davidlday.languagetool-linter
