@@ -1,42 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amass: 3.13.4 -> 3.14.0
-Date: Sat, 02 Oct 2021 07:30:18 +0000
-Message-ID: <140244.patch.f086392b5034@nixpkgs.nixlore.dev>
-In-Reply-To: <140244@nixpkgs.nixlore.dev>
-References: <140244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Sat, 02 Oct 2021 07:31:49 +0000
+Message-ID: <140136.c932701456@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140244/commits/f086392b503465e5145640c00b34bab53b464e7c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932701456
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I do feel that it would have been better to not put your findings here on GitHub, where they are indexed by search engines, until you got consent from people
 
-diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index 5d539cc56978..4d92cd216ba2 100644
---- a/pkgs/tools/networking/amass/default.nix
-+++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "amass";
--  version = "3.13.4";
-+  version = "3.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
-     rev = "v${version}";
--    sha256 = "0zlkr0r06w3y34nx174wyfwk69i2q0bcq88kfvb0j3d28fdh5p31";
-+    sha256 = "sha256-DlWfiJiBgXhPzl8RlMu4mlvd9kiSBI5LRPntv8XieXc=";
-   };
- 
--  vendorSha256 = "065n1vhj5003ay4pflp418w32s84jvza52lghj6cpcdzs0rwgc45";
-+  vendorSha256 = "sha256-3+ORdF5CBrYYpn69ddtMfSyOwXIEB3NS8zQ+NUdDWqA=";
- 
-   outputs = [ "out" "wordlists" ];
- 
+You're right, it would have been better to ask before. It's just that I didn't want to burden the maintainers with finding their own ID and posting it here. It could have been done by sending out private messages on Matrix or email asking to confirm.
+If anything like this will ever come up again, I'll try to be more careful.
+
+> We've both said our piece, and anyway it's done now. Please consider this approved on my part.
+
+Thank you.
