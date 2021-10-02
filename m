@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
-Date: Sat, 02 Oct 2021 23:47:27 +0000
-Message-ID: <140270.rc720743385@nixpkgs.nixlore.dev>
-In-Reply-To: <140270.patch.ca714eb1d656@nixpkgs.nixlore.dev>
-References: <140270@nixpkgs.nixlore.dev> <140270.patch.ca714eb1d656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: fix build
+Date: Sat, 02 Oct 2021 23:55:26 +0000
+Message-ID: <140331.rc720744131@nixpkgs.nixlore.dev>
+In-Reply-To: <140331.rc720741924@nixpkgs.nixlore.dev>
+References: <140331@nixpkgs.nixlore.dev> <140331.rc720741924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#discussion_r720743385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140331#discussion_r720744131
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -66,9 +67,11 @@ in stdenvNoCC.mkDerivation rec {
+> diff --git a/pkgs/applications/radio/direwolf/default.nix b/pkgs/applications/radio/direwolf/default.nix
+> @@ -22,22 +22,23 @@ stdenv.mkDerivation rec {
 > [...]
->  
-> -  nativeBuildInputs = [ perl curl gnumake git bison ];
-> +  nativeBuildInputs = [ perl curl gnumake bison ];
->  
-> -  buildInputs = [ gnat11 flex zlib ];
-> +  buildInputs = [ flex gnat11 zlib ];
-> +
-> +  propagatedBuildInputs = [ git ncurses pkg-config python3Minimal ];
+>      substituteInPlace src/symbols.c \
+>        --replace /usr/share/direwolf/symbols-new.txt $out/share/direwolf/symbols-new.txt \
+>        --replace /opt/local/share/direwolf/symbols-new.txt $out/share/direwolf/symbols-new.txt
+>      substituteInPlace src/decode_aprs.c \
+>        --replace /usr/share/direwolf/tocalls.txt $out/share/direwolf/tocalls.txt \
+>        --replace /opt/local/share/direwolf/tocalls.txt $out/share/direwolf/tocalls.txt
+>      substituteInPlace scripts/dwespeak.sh \
+> +      --replace /bin/bash /bin/sh \
 
-Are those packages really strictly required at all time for this package to be useful? Can we maybe use makeWrapper?
+I just updated this to use `patchShebangs`, which I forgot was the canonical way to do this.
