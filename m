@@ -1,15 +1,19 @@
-From: "ben0x539" <ben0x539@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vim remove share/runtime/NAME prefix from the installed folder
-Date: Sat, 02 Oct 2021 08:17:26 +0000
-Message-ID: <136429.c932709422@nixpkgs.nixlore.dev>
-In-Reply-To: <136429@nixpkgs.nixlore.dev>
-References: <136429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.7.1 -> 13.8.0
+Date: Sat, 02 Oct 2021 13:34:44 +0000
+Message-ID: <136083.r769495652@nixpkgs.nixlore.dev>
+In-Reply-To: <136083@nixpkgs.nixlore.dev>
+References: <136083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136429#issuecomment-932709422
-X-GitHub-Login: ben0x539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136083#pullrequestreview-769495652
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok i quite enjoyed being able to `nix-env -i` vim plugins
+Approved.
+
+Can confirm that 13.7.1 in `master` is not able to launch and with this PR the app at least launches, not a user of this and cannot test further.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
