@@ -1,34 +1,30 @@
-From: "xjzi" <xjzi@users.noreply.github.com>
+From: "poultryghast" <murp8752@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ultimate-oldschool-pc-font-pack: link to changelog
-Date: Sat, 02 Oct 2021 05:03:23 +0000
-Message-ID: <140237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ultimate-oldschool-pc-font-pack: link to changelog
+Date: Sat, 02 Oct 2021 05:03:24 +0000
+Message-ID: <140237.patch.778f67d5e0be@nixpkgs.nixlore.dev>
+In-Reply-To: <140237@nixpkgs.nixlore.dev>
+References: <140237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140237/commits/778f67d5e0becb734057ef155f37a09414bcdd18
 X-GitHub-Login: xjzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add changelog to meta for ultimate-oldschool-pc-font-pack. If accepted, please label as `hacktoberfest-accepted`.
-###### Motivation for this change
-Getting credit for hacktober fest hopefully
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140237
-base-commit: 731d67683c274672f767adff510e91a493489188
+ pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix b/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
+index b1da06ccd8b4..d34ebaf6d8f3 100644
+--- a/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
++++ b/pkgs/data/fonts/ultimate-oldschool-pc-font-pack/default.nix
+@@ -16,6 +16,7 @@ fetchzip {
+   meta = with lib; {
+     description = "The Ultimate Oldschool PC Font Pack (TTF Fonts)";
+     homepage = "https://int10h.org/oldschool-pc-fonts/";
++    changelog = "https://int10h.org/oldschool-pc-fonts/readme/#history";
+     license = licenses.cc-by-sa-40;
+     maintainers = [ maintainers.endgame ];
+   };
