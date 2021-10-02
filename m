@@ -1,67 +1,73 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/systems/parse: don't consider mode switching CPUs compatible
-Date: Sat, 02 Oct 2021 12:31:40 +0000
-Message-ID: <140271.patch.fe836f35644a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lib.systems.elaborate: expose canExecute predicate over isCompatible
+Date: Sat, 02 Oct 2021 12:31:41 +0000
+Message-ID: <140271.patch.acb063701a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <140271@nixpkgs.nixlore.dev>
 References: <140271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271/commits/fe836f35644a152c5a38d09e162694fec9755b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271/commits/acb063701a6a209a514bbdefacc9bce22332ef60
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we (exclusively) use isCompatible to gauge whether platform a can
-execute binaries built for platform b, mode switching CPUs are not to be
-considered compatible for our purposes: Switching the mode of a CPU
-usually requires a reset. At the very least we can't execute a mix of
-executables for the two modes which would usually be the case in nixpkgs
-where we may want to execute buildInputs for the hostPlatform in
-addition to nativeBuildInputs for the buildPlatform.
----
- lib/systems/parse.nix | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+canExecute is like isCompatible, but also checks that the Kernels are
+_equal_, i.e. that both platforms use the same syscall interface. This
+is crucial in order to actually be able to execute binaries for the
+other platform.
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index bf436ec8db57..9d2571c993a9 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -148,8 +148,10 @@ rec {
-   #   Every CPU is compatible with itself.
-   # - (transitivity)
-   #   If A is compatible with B and B is compatible with C then A is compatible with C.
--  # - (compatible under multiple endianness)
--  #   CPUs with multiple modes of endianness are pairwise compatible.
-+  #
-+  # Note: Since 22.11 the archs of a mode switching CPU are no longer considered
-+  # pairwise compatible. Mode switching implies that binaries built for A
-+  # and B respectively can't be executed at the same time.
-   isCompatible = a: b: with cpuTypes; lib.any lib.id [
-     # x86
-     (b == i386 && isCompatible a i486)
-@@ -191,22 +193,13 @@ rec {
-     (b == aarch64 && a == armv8a)
-     (b == armv8a && isCompatible a aarch64)
+isCompatible is dropped, since it has changed semantically and there's
+no use case left in nixpkgs.
+---
+ lib/systems/default.nix                          | 6 ++++--
+ pkgs/development/libraries/capnproto/default.nix | 4 ++--
+ pkgs/stdenv/linux/default.nix                    | 2 +-
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index e02890b11386..74f84914faab 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -34,8 +34,10 @@ rec {
+       # Either of these can be losslessly-extracted from `parsed` iff parsing succeeds.
+       system = parse.doubleFromSystem final.parsed;
+       config = parse.tripleFromSystem final.parsed;
+-      # Determine whether we are compatible with the provided CPU
+-      isCompatible = platform: parse.isCompatible final.parsed.cpu platform.parsed.cpu;
++      # Determine whether we can execute binaries built for the provided platform.
++      canExecute = platform:
++        parse.isCompatible final.parsed.cpu platform.parsed.cpu
++        && final.parsed.kernel == platform.parsed.kernel;
+       # Derived meta-data
+       libc =
+         /**/ if final.isDarwin              then "libSystem"
+diff --git a/pkgs/development/libraries/capnproto/default.nix b/pkgs/development/libraries/capnproto/default.nix
+index 75b5f14d67ce..aeb9728af826 100644
+--- a/pkgs/development/libraries/capnproto/default.nix
++++ b/pkgs/development/libraries/capnproto/default.nix
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
+   };
  
--    (b == aarch64 && a == aarch64_be)
--    (b == aarch64_be && isCompatible a aarch64)
--
-     # PowerPC
-     (b == powerpc && isCompatible a powerpc64)
--    (b == powerpcle && isCompatible a powerpc)
--    (b == powerpc && a == powerpcle)
--    (b == powerpc64le && isCompatible a powerpc64)
--    (b == powerpc64 && a == powerpc64le)
-+    (b == powerpcle && isCompatible a powerpc64le)
+   nativeBuildInputs = [ cmake ]
+-    ++ lib.optional (!(stdenv.hostPlatform.isCompatible stdenv.buildPlatform)) capnproto;
++    ++ lib.optional (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) capnproto;
  
-     # MIPS
-     (b == mips && isCompatible a mips64)
--    (b == mips && a == mipsel)
--    (b == mipsel && isCompatible a mips)
--    (b == mips64 && a == mips64el)
--    (b == mips64el && isCompatible a mips64)
-+    (b == mipsel && isCompatible a mips64el)
+-  cmakeFlags = lib.optional (!(stdenv.hostPlatform.isCompatible stdenv.buildPlatform)) "-DEXTERNAL_CAPNP";
++  cmakeFlags = lib.optional (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) "-DEXTERNAL_CAPNP";
  
-     # RISCV
-     (b == riscv32 && isCompatible a riscv64)
+   # Upstream 77ac9154440bcc216fda1092fd5bb51da62ae09c, modified to apply to v0.9.1.  Drop on update.
+   patches = lib.optional stdenv.hostPlatform.isMusl ./musl-no-fibers.patch;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 5c5ca64b1e95..ace0d704b721 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -31,7 +31,7 @@
+   # compatible with or current architecture.
+   getCompatibleTools = lib.foldl (v: system:
+     if v != null then v
+-    else if localSystem.isCompatible (lib.systems.elaborate { inherit system; }) then archLookupTable.${system}
++    else if localSystem.canExecute (lib.systems.elaborate { inherit system; }) then archLookupTable.${system}
+     else null) null (lib.attrNames archLookupTable);
+ 
+   archLookupTable = table.${localSystem.libc}
