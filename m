@@ -1,26 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa (+stdenv / meson): fix cross-compilation support w/ llvm
-Date: Fri, 01 Oct 2021 16:48:15 +0000
-Message-ID: <138569.rc720397254@nixpkgs.nixlore.dev>
-In-Reply-To: <138569.rc714070701@nixpkgs.nixlore.dev>
-References: <138569@nixpkgs.nixlore.dev> <138569.rc714070701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] webkitgtk: 2.32.3 -> 2.32.4
+Date: Sat, 02 Oct 2021 21:03:49 +0000
+Message-ID: <138795.merged.1633208629@nixpkgs.nixlore.dev>
+In-Reply-To: <138795@nixpkgs.nixlore.dev>
+References: <138795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138569#discussion_r720397254
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138795
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -136,6 +136,7 @@ self = stdenv.mkDerivation {
->      meson pkg-config ninja
->      intltool bison flex file
->      python3Packages.python python3Packages.Mako
-> +    llvmPackages.llvm  # required for llvm-config-native
-
-It's indeed probably because of something related to splicing (llvmPackages is overridden on top-level). I'll try if it helps to directly use llvmPackages_latest in the mesa package definition, we can then think up a solution based on that.
-
-Edit: Hmm, I can't get it to work.
-
-Indeed, the llvmPackages.libllvm seems to have llvm-config-native in it's dev output: `tree $(nix-build -A pkgsCross.aarch64-multiplatform.llvmPackages_latest.libllvm.dev) | grep llvm-config`. Not sure why meson doesn't pick it up then... (I removed the top-level override to prevent any splicing issues).
+Merged into release-21.05 as 8686a8f1f85390cf1a7e348a23a9ca01c24c542c.
