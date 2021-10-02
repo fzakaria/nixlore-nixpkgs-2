@@ -1,64 +1,39 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] haskellPackages.ghcup: fix build by providing up to date deps
-Date: Sat, 02 Oct 2021 11:06:50 +0000
-Message-ID: <140264.patch.8da4d55f72da@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] haskellPackages.hashes: fix build on non-x86
+Date: Sat, 02 Oct 2021 11:06:51 +0000
+Message-ID: <140264.patch.2eab4d5c0839@nixpkgs.nixlore.dev>
 In-Reply-To: <140264@nixpkgs.nixlore.dev>
 References: <140264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140264/commits/8da4d55f72da2272aabfdf073464815480389185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140264/commits/2eab4d5c0839ef44e1d85612b5a433a0c849462c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously ghcup was failing because of incompatibilities between optics
-0.3 and 0.4. I'm personally not sure if hspec-golden-aeson 0.9.0.0 is
-strictly necessary, but we may as well use this opportunity to start
-ironing out the issues its quirky behavior since 0.8.0.0 causes.
+Some hash implementations in hashes are platform-specific (32 vs 64
+bit), but only implemented in terms of “is i686 or x86_64?”. This it'll
+always fail on other platforms (like aarch64). Consequently it makes no
+sense to build and execute the test suite there, even if some hash
+implementations are platform independent and could be tested.
 ---
- .../haskell-modules/configuration-common.nix  | 31 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fe4954009738..3b2717ea1693 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1913,9 +1913,34 @@ EOT
-   # https://github.com/Porges/email-validate-hs/issues/58
-   email-validate = doJailbreak super.email-validate;
- 
--  # 2021-06-20: Outdated upper bounds
--  # https://github.com/Porges/email-validate-hs/issues/58
--  ghcup = doJailbreak super.ghcup;
-+  # 2021-10-02: Make optics 0.4 packages work together
-+  optics-th_0_4 = super.optics-th_0_4.override {
-+    optics-core = self.optics-core_0_4;
-+  };
-+  optics-extra_0_4 = super.optics-extra_0_4.override {
-+    optics-core = self.optics-core_0_4;
-+  };
-+  optics_0_4 = super.optics_0_4.override {
-+    optics-core = self.optics-core_0_4;
-+    optics-extra = self.optics-extra_0_4;
-+    optics-th = self.optics-th_0_4;
-+  };
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 9e30c5114db5..b6cfa01072ed 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -980,4 +980,11 @@ self: super: builtins.intersectAttrs super {
+   # Test suite is just the default example executable which doesn't work if not
+   # executed by Setup.hs, but works if started on a proper TTY
+   isocline = dontCheck super.isocline;
 +
-+  # https://github.com/plow-technologies/hspec-golden-aeson/issues/17
-+  hspec-golden-aeson_0_9_0_0 = dontCheck super.hspec-golden-aeson_0_9_0_0;
-+
-+  # 2021-10-02: Doesn't compile with optics < 0.4
-+  ghcup = overrideCabal (super.ghcup.override {
-+    hspec-golden-aeson = self.hspec-golden-aeson_0_9_0_0;
-+    optics = self.optics_0_4;
-+  }) (drv: {
-+    # golden files are not shipped with the hackage tarball and hspec-golden-aeson
-+    # needs some encouraging to create the missing files after version 0.8.0.0.
-+    # See: https://gitlab.haskell.org/haskell/ghcup-hs/-/issues/255
-+    preCheck = ''
-+      export CREATE_MISSING_GOLDEN=yes
-+    '' + (drv.preCheck or "");
-+  });
- 
-   # Break out of "Cabal < 3.2" constraint.
-   stylish-haskell = doJailbreak super.stylish-haskell;
++  # Some hash implementations are x86 only, but part of the test suite.
++  # So executing and building it on non-x86 platforms will always fail.
++  hashes = overrideCabal super.hashes {
++    doCheck = with pkgs.stdenv; hostPlatform == buildPlatform
++      && buildPlatform.isx86;
++  };
+ }
