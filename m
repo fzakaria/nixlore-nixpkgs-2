@@ -1,27 +1,19 @@
 From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] codeql: 2.5.9 -> 2.6.2, support darwin
-Date: Sat, 02 Oct 2021 00:18:45 +0000
-Message-ID: <136592.rc720596708@nixpkgs.nixlore.dev>
-In-Reply-To: <136592.patch.1d369f096343@nixpkgs.nixlore.dev>
-References: <136592@nixpkgs.nixlore.dev> <136592.patch.1d369f096343@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 00:19:34 +0000
+Message-ID: <136592.c932644565@nixpkgs.nixlore.dev>
+In-Reply-To: <136592@nixpkgs.nixlore.dev>
+References: <136592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#discussion_r720596708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#issuecomment-932644565
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-> @@ -1,26 +1,18 @@
-> [...]
-> -}:
-> +{ lib, stdenv, fetchzip, zlib, xorg, freetype, alsa-lib, jdk11, curl, lttng-ust
-> +, autoPatchelfHook }:
->  
->  stdenv.mkDerivation rec {
->    pname = "codeql";
-> -  version = "2.5.9";
-> +  version = "2.6.0";
+Result of `nixpkgs-review pr 136592` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-2.6.2 is out now FYI.
+  1 package built:
+
+- codeql
