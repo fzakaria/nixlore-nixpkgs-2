@@ -1,35 +1,39 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mpvScripts.mpv-playlistmanager_unstable-2021-08-17_?= =?utf-8?q?=E2=86=92_unstable-2021-09-27?=
-Date: Sat, 02 Oct 2021 19:44:45 +0000
-Message-ID: <140314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.mpv-playlistmanager: unstable-2021-08-17 -> unstable-2021-09-27
+Date: Sat, 02 Oct 2021 19:44:46 +0000
+Message-ID: <140314.patch.0219679ed0d2@nixpkgs.nixlore.dev>
+In-Reply-To: <140314@nixpkgs.nixlore.dev>
+References: <140314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140314/commits/0219679ed0d2325e5c828e1ef16ad4a5c7cfdb2e
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140314
-base-commit: e0508e774c8c4850e31a33e36b5c30fdac372cee
+ pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+index 0b750332ea7f..a1179ef7aa3a 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mpv-playlistmanager";
+-  version = "unstable-2021-08-17";
++  version = "unstable-2021-09-27";
+ 
+   src = fetchFromGitHub {
+     owner = "jonniek";
+     repo = "mpv-playlistmanager";
+-    rev = "44d6911856a39e9a4057d19b70f21a9bc18bd6a9";
+-    sha256 = "IwH6XngfrZlKGDab/ut43hzHeino8DmWzWRX8Av21Sk=";
++    rev = "9a759b300c92b55e82be5824fe058e263975741a";
++    sha256 = "qMzDJlouBptwyNdw2ag4VKEtmkQNUlos0USPerBAV/s=";
+   };
+ 
+   postPatch = ''
