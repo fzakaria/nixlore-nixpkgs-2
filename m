@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [For Testing purposes only]
-Date: Sat, 02 Oct 2021 01:41:43 +0000
-Message-ID: <139514.c932659088@nixpkgs.nixlore.dev>
-In-Reply-To: <139514@nixpkgs.nixlore.dev>
-References: <139514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.zodbpickle: 2.0.0 -> 2.1.0
+Date: Sat, 02 Oct 2021 02:24:21 +0000
+Message-ID: <139397.c932666500@nixpkgs.nixlore.dev>
+In-Reply-To: <139397@nixpkgs.nixlore.dev>
+References: <139397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#issuecomment-932659088
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139397#issuecomment-932666500
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat the aarch64-linux queue seems quite low, do you think it would be possible to get an aarch64-linux jobset ? (you know the situation better than be, so feel free to ignore this if not possible).
+closing in favor of #139949
