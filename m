@@ -1,17 +1,26 @@
-From: "naveensrinivasan" <naveensrinivasan@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pin actions to a full length commit SHA
-Date: Sat, 02 Oct 2021 19:01:45 +0000
-Message-ID: <140301.c932804643@nixpkgs.nixlore.dev>
-In-Reply-To: <140301@nixpkgs.nixlore.dev>
-References: <140301@nixpkgs.nixlore.dev>
+Subject: `jd` - JSON diff and patch
+Date: Sat, 02 Oct 2021 19:05:12 +0000
+Message-ID: <140311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140301#issuecomment-932804643
-X-GitHub-Login: naveensrinivasan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140311
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please undo all of the formatting changes.
+**Project description**
+jd is a commandline utility and Go library for diffing and patching JSON values.
 
-I have undone the formatting changes.
+_Excellent tool that cannot miss in a devops' toolkit._
+
+**Metadata**
+
+* homepage URL: https://github.com/josephburnett/jd
+* source URL: https://github.com/josephburnett/jd
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140311
