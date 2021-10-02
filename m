@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] php: 7.4.23 -> 7.4.24, 8.0.10 -> 8.0.11
-Date: Sat, 02 Oct 2021 12:07:58 +0000
-Message-ID: <140187.merged.1633176478@nixpkgs.nixlore.dev>
-In-Reply-To: <140187@nixpkgs.nixlore.dev>
-References: <140187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynws: 1.3.0 -> 1.3.1
+Date: Sat, 02 Oct 2021 12:23:52 +0000
+Message-ID: <140259.c932743526@nixpkgs.nixlore.dev>
+In-Reply-To: <140259@nixpkgs.nixlore.dev>
+References: <140259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140187
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140259#issuecomment-932743526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 520179f2208a8ed8bb5efa0e8f37d584645aac1f.
+Result of `nixpkgs-review pr 140259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.pynws
+- python39Packages.pynws
