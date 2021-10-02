@@ -1,18 +1,15 @@
-From: "alx-alexpark" <alx-alexpark@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PACKAGE REQUEST] Sharenix
-Date: Sat, 02 Oct 2021 13:07:34 +0000
-Message-ID: <139894.c932749575@nixpkgs.nixlore.dev>
-In-Reply-To: <139894@nixpkgs.nixlore.dev>
-References: <139894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.requests: fix dependencies for python2
+Date: Sat, 02 Oct 2021 13:23:52 +0000
+Message-ID: <139986.c932751782@nixpkgs.nixlore.dev>
+In-Reply-To: <139986@nixpkgs.nixlore.dev>
+References: <139986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-932749575
-X-GitHub-Login: alx-alexpark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139986#issuecomment-932751782
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesent work :(
-![image](https://user-images.githubusercontent.com/63802868/135717625-7087d8e9-7bd0-40ea-87a3-7853efec3aee.png)
-Yes, it exists
-![image](https://user-images.githubusercontent.com/63802868/135717627-1a323f56-c732-4da6-8d0e-0745a0136fb0.png)
+Strange that all the py3k dependencies were also included in core set...
