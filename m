@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Sat, 02 Oct 2021 15:07:43 +0000
-Message-ID: <135789.c932767491@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.16.2 -> 0.16.4
+Date: Sat, 02 Oct 2021 15:50:02 +0000
+Message-ID: <135801.closed.1633189802@nixpkgs.nixlore.dev>
+In-Reply-To: <135801@nixpkgs.nixlore.dev>
+References: <135801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-932767491
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135801
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Closed without merging.
