@@ -1,19 +1,19 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk 17
-Date: Sat, 02 Oct 2021 09:55:53 +0000
-Message-ID: <137956.c932725119@nixpkgs.nixlore.dev>
-In-Reply-To: <137956@nixpkgs.nixlore.dev>
-References: <137956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: 1.10 -> 1.11
+Date: Sat, 02 Oct 2021 14:22:20 +0000
+Message-ID: <137919.r769499063@nixpkgs.nixlore.dev>
+In-Reply-To: <137919@nixpkgs.nixlore.dev>
+References: <137919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137956#issuecomment-932725119
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137919#pullrequestreview-769499063
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, the`docs` target fails only during building javadoc for JavaFX, I tried also with JavaFX 17.0.0.1, but no change. Weird. (Works with enableJavaFx = false)
+Approved.
 
-Also, to build JavaFX 17 i had to set COMPILE_WEBKIT=false in gradle, if someone ever has this problem
+I tested some builds.  NEWS basically empty: https://savannah.gnu.org/forum/forum.php?forum_id=10044
 
-I guess this isnt so important now and just building the `images` target is good enough, so I started the PR
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
