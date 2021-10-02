@@ -1,45 +1,31 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add a missing argument for Rust 1.45
-Date: Sat, 02 Oct 2021 03:59:34 +0000
-Message-ID: <140232.patch.8e111d908788@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/development/compilers/rust/rls/default.nix
+Date: Sat, 02 Oct 2021 03:59:35 +0000
+Message-ID: <140232.patch.8e32c8992c89@nixpkgs.nixlore.dev>
 In-Reply-To: <140232@nixpkgs.nixlore.dev>
 References: <140232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140232/commits/8e111d908788660f90ed236f457954bd120d9c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140232/commits/8e32c8992c8922b0e21b6ef11f852e4db89910b7
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/1_45.nix | 2 +-
- pkgs/top-level/all-packages.nix          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/rust/rls/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/1_45.nix b/pkgs/development/compilers/rust/1_45.nix
-index f499fc9e9b08..2c695f1844dc 100644
---- a/pkgs/development/compilers/rust/1_45.nix
-+++ b/pkgs/development/compilers/rust/1_45.nix
-@@ -10,7 +10,7 @@
- { stdenv, lib
- , buildPackages
- , newScope, callPackage
--, CoreFoundation, Security
-+, CoreFoundation, Security, SystemConfiguration
- , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- , makeRustPlatform
- , llvmPackages_5, llvm_10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f2d4bc5d38c..7073bdc451cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12372,7 +12372,7 @@ with pkgs;
-   #
-   # So this commit doesn't remove the 1.45.2 release.
-   rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
--    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
-     llvm_10 = llvmPackages_10.libllvm;
-   };
-   rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
+diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
+index e9b5bcb2bdcb..036031d98fae 100644
+--- a/pkgs/development/compilers/rust/rls/default.nix
++++ b/pkgs/development/compilers/rust/rls/default.nix
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config cmake makeWrapper ];
+   buildInputs = [ openssh openssl curl zlib libiconv rustPlatform.rust.rustc.llvm ]
+-    ++ (lib.optionals stdenv.isDarwin [ CoreFoundation Security SystemConfiguration ]);
++    ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security SystemConfiguration ];
+ 
+   doCheck = true;
+ 
