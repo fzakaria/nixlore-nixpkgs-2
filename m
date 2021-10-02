@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mandoc: init; nixos/documentation: refactor
-Date: Sat, 02 Oct 2021 13:35:04 +0000
-Message-ID: <139333.rc720680566@nixpkgs.nixlore.dev>
-In-Reply-To: <139333.rc716081428@nixpkgs.nixlore.dev>
-References: <139333@nixpkgs.nixlore.dev> <139333.rc716081428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-key-confirmer: init at 0.1
+Date: Sat, 02 Oct 2021 14:26:07 +0000
+Message-ID: <139228.c932761099@nixpkgs.nixlore.dev>
+In-Reply-To: <139228@nixpkgs.nixlore.dev>
+References: <139228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139333#discussion_r720680566
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139228#issuecomment-932761099
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  cfg = config.documentation.man.man-db;
-> +in
-> +
-> +{
-> +  options = {
-> +    documentation.man.man-db = {
-> +      enable = lib.mkEnableOption "man-db as the default man page viewer" // {
-> +        default = true;
+Result of `nixpkgs-review pr 139228` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Very good suggestion, done!
+  1 package built:
+
+- ssh-key-confirmer
