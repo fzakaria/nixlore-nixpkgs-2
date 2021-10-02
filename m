@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rpl: update to 4467bd4
-Date: Sat, 02 Oct 2021 21:17:43 +0000
-Message-ID: <140161.rc720730099@nixpkgs.nixlore.dev>
-In-Reply-To: <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
-References: <140161@nixpkgs.nixlore.dev> <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 21:18:46 +0000
+Message-ID: <140161.rc720730224@nixpkgs.nixlore.dev>
+In-Reply-To: <140161.rc720730099@nixpkgs.nixlore.dev>
+References: <140161@nixpkgs.nixlore.dev> <140161.rc720730099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161#discussion_r720730099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161#discussion_r720730224
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "1.5.7";
 > +  version = builtins.substring 0 7 rev;
 
-```suggestion
-  version = "1.10";
-```
+there is no tag pushed to the repo apparently but according to commit message that should be it + it's more human friendly
