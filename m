@@ -1,24 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: reduce closure size
-Date: Sat, 02 Oct 2021 13:36:05 +0000
-Message-ID: <140276.rc720680664@nixpkgs.nixlore.dev>
-In-Reply-To: <140276.rc720680212@nixpkgs.nixlore.dev>
-References: <140276@nixpkgs.nixlore.dev> <140276.rc720680212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.9.1 -> 2021.10.1
+Date: Sat, 02 Oct 2021 13:36:20 +0000
+Message-ID: <140275.c932753510@nixpkgs.nixlore.dev>
+In-Reply-To: <140275@nixpkgs.nixlore.dev>
+References: <140275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140276#discussion_r720680664
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140275#issuecomment-932753510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-> @@ -23,6 +23,9 @@ stdenv.mkDerivation rec {
->  
->      # https://github.com/babashka/babashka/blob/v0.6.1/script/compile#L41-L52
->      args=("-jar" "$BABASHKA_JAR"
-> +          # Reduce closure size by linking using glibc directly
-> +          # instead of using GraalVM copies
-> +          "-H:CLibraryPath=${glibc}/lib"
+Result of `nixpkgs-review pr 140275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-However, just by adding the `outputs = [ "out" "dev" ];` on GraalVM derivation breaks it, so I don't know what I am doing wrong.
+  2 packages built:
+
+- python38Packages.hstspreload
+- python39Packages.hstspreload
