@@ -1,83 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.crownstone-sse: init at 2.0.2
-Date: Sat, 02 Oct 2021 15:44:28 +0000
-Message-ID: <140291.patch.f0417a33365a@nixpkgs.nixlore.dev>
-In-Reply-To: <140291@nixpkgs.nixlore.dev>
-References: <140291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] serd + sord: support cross-compilation
+Date: Sat, 02 Oct 2021 15:45:51 +0000
+Message-ID: <140292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140291/commits/f0417a33365a2b5e6f1333624ee20e1c034edf1f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140292
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/crownstone-sse/default.nix | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/crownstone-sse/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/crownstone-sse/default.nix b/pkgs/development/python-modules/crownstone-sse/default.nix
-new file mode 100644
-index 000000000000..ef2e2cbc240c
---- /dev/null
-+++ b/pkgs/development/python-modules/crownstone-sse/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, aiohttp
-+, asynctest
-+, buildPythonPackage
-+, certifi
-+, fetchFromGitHub
-+, pythonOlder
-+, coverage
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "crownstone-sse";
-+  version = "2.0.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "crownstone";
-+    repo = "crownstone-lib-python-sse";
-+    rev = version;
-+    sha256 = "0rrr92j8pi5annrfa22k1hggsyyacl9asi9i8yrj4jqdjvwjn2gc";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    asynctest
-+    certifi
-+  ];
-+
-+  # Tests are only providing coverage
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "crownstone_sse"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python module for listening to Crownstone SSE events";
-+    homepage = "https://github.com/crownstone/crownstone-lib-python-sse";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 146b7a64c68a..82740dd98665 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1743,6 +1743,8 @@ in {
- 
-   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
- 
-+  crownstone-sse = callPackage ../development/python-modules/crownstone-sse { };
-+
-   crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
- 
-   cryptacular = callPackage ../development/python-modules/cryptacular { };
+Support cross-compilation for these packages from drobilla. There are some more packages to be done, but those have a dependency on gtk2, which currently doesn't cross-compile (I have a patch in my tree to be upstreamed...).
+
+(those TBD packages are lilv and sratom for those wondering)
+
+It seems like those cross-compilation flags are not supported in most packages using waf (to me), so the hook is slightly weird to me (maybe explicitly adding might be better even). However, I haven't actually checked how much packages do vs. don't, so let's just enable adding the flags for now.
+
+Tested building and executing `pkgsCross.aarch64-multiplatform.{sord,serd}`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) -> via qemu-aarch64
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140292
+base-commit: 79f1fdbf9d54d708111d9f28b0f3da536bebd1e1
