@@ -1,22 +1,37 @@
-From: "naveensrinivasan" <naveensrinivasan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pin actions to a full length commit SHA
-Date: Sat, 02 Oct 2021 18:42:03 +0000
-Message-ID: <140301.c932801404@nixpkgs.nixlore.dev>
-In-Reply-To: <140301@nixpkgs.nixlore.dev>
-References: <140301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustcat: 1.3.0 -> 2.0.0
+Date: Sat, 02 Oct 2021 18:42:27 +0000
+Message-ID: <140308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140301#issuecomment-932801404
-X-GitHub-Login: naveensrinivasan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Is this compatible with dependabot? We have it enabled in a fork of this repo and forward the PRs here.
-> > 
-> > 
-> > Yes it is compatible.
-> 
-> Is that documented somewhere?
+###### Motivation for this change
+Update to latest upstream release 2.0.0
 
-https://docs.github.com/en/code-security/supply-chain-security/keeping-your-dependencies-updated-automatically/keeping-your-actions-up-to-date-with-dependabot
+Change log: https://github.com/robiot/rustcat/releases/tag/v2.0.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140308
+base-commit: 040ddaf3b00e7df253f342c1bbc07c5df060c12a
