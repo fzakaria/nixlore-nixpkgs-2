@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_taggit: add djangorestframework
-Date: Sat, 02 Oct 2021 16:19:59 +0000
-Message-ID: <140182.c932778304@nixpkgs.nixlore.dev>
-In-Reply-To: <140182@nixpkgs.nixlore.dev>
-References: <140182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] castor: 0.8.16 -> 0.8.18
+Date: Sat, 02 Oct 2021 16:20:19 +0000
+Message-ID: <140299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182#issuecomment-932778304
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140299
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's always weirdness in a shell environment that has multiple versions of python, and that's what you typically get when running `nixpkgs-review` against a python package, so if you want to test it in the resulting shell, your best bet is to explicitly choose one or the other with e.g. `-p python38Packages.django_taggit`
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140299
+base-commit: ccecd965ac2ca066362762b4c4f2cc4dece75df5
