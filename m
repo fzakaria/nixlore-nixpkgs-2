@@ -1,37 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goaccess: 1.5.1 -> 1.5.2
-Date: Sat, 02 Oct 2021 19:53:27 +0000
-Message-ID: <140315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goaccess: 1.5.1 -> 1.5.2
+Date: Sat, 02 Oct 2021 19:53:28 +0000
+Message-ID: <140315.patch.642eb3f64179@nixpkgs.nixlore.dev>
+In-Reply-To: <140315@nixpkgs.nixlore.dev>
+References: <140315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140315/commits/642eb3f64179dfce0789823d14cbee8f390e329e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.5.2
-
-Change log: https://goaccess.io/release-notes#release-1.5.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140315
-base-commit: 810ed7a053191b5f8c9700dcf8b21eef5a28e887
+ pkgs/tools/misc/goaccess/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
+index 051e61e7af81..008c9b59397f 100644
+--- a/pkgs/tools/misc/goaccess/default.nix
++++ b/pkgs/tools/misc/goaccess/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchurl, ncurses, gettext, openssl, withGeolocation ? true, libmaxminddb }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.1";
++  version = "1.5.2";
+   pname = "goaccess";
+ 
+   src = fetchurl {
+     url = "https://tar.goaccess.io/goaccess-${version}.tar.gz";
+-    sha256 = "sha256-iEF+eOYrcN45gLdiKRHk/NcZw2YPADyIeWjnGWw5lw8=";
++    sha256 = "sha256-oM4vk5OyYiSE5GnpWoCd/VKt5NQgBJHkPt4fy1KrHIo=";
+   };
+ 
+   configureFlags = [
