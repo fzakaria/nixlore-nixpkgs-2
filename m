@@ -1,25 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim-utils: fix dependency graph
-Date: Sat, 02 Oct 2021 23:32:56 +0000
-Message-ID: <140118.rc720742068@nixpkgs.nixlore.dev>
-In-Reply-To: <140118.patch.5985bbffbd7b@nixpkgs.nixlore.dev>
-References: <140118@nixpkgs.nixlore.dev> <140118.patch.5985bbffbd7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: enable tests
+Date: Sat, 02 Oct 2021 23:34:09 +0000
+Message-ID: <140317.r769532770@nixpkgs.nixlore.dev>
+In-Reply-To: <140317@nixpkgs.nixlore.dev>
+References: <140317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140118#discussion_r720742068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317#pullrequestreview-769532770
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/tests.nix b/pkgs/applications/editors/neovim/tests.nix
-> @@ -87,7 +87,7 @@ rec {
->    nvim_with_plug = neovim.override {
->      extraName = "-with-plug";
->      configure.plug.plugins = with pkgs.vimPlugins; [
-> -      base16-vim
-> +      (base16-vim.overrideAttrs(old: { pname=old.pname + "-unique-for-tests-please-dont-use"; }))
+Approved.
 
-```suggestion
-      (base16-vim.overrideAttrs(old: { pname = old.pname + "-unique-for-tests-please-dont-use"; }))
-```
+LGTM, maybe a comment about the check target ordering would be nice but I don't think that's strictly necessary
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
