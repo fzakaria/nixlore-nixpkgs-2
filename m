@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: set version manually
-Date: Sat, 02 Oct 2021 21:07:43 +0000
-Message-ID: <140318.c932820725@nixpkgs.nixlore.dev>
-In-Reply-To: <140318@nixpkgs.nixlore.dev>
-References: <140318@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpvScripts.mpv-playlistmanager_unstable-2021-08?= =?utf-8?q?-17_=E2=86=92_unstable-2021-09-27?=
+Date: Sat, 02 Oct 2021 21:12:14 +0000
+Message-ID: <140314.c932821228@nixpkgs.nixlore.dev>
+In-Reply-To: <140314@nixpkgs.nixlore.dev>
+References: <140314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140318#issuecomment-932820725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140314#issuecomment-932821228
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- ocrmypdf (python39Packages.ocrmypdf)
-- paperless (paperless-ng)
-- python38Packages.ocrmypdf
+my b
