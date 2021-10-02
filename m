@@ -1,23 +1,36 @@
-From: "montag451" <montag451@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcat: init at unstable-2021-09-06
-Date: Sat, 02 Oct 2021 11:09:24 +0000
-Message-ID: <140202.rc720665409@nixpkgs.nixlore.dev>
-In-Reply-To: <140202.rc720579099@nixpkgs.nixlore.dev>
-References: <140202@nixpkgs.nixlore.dev> <140202.rc720579099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blackshades: 1.3.1 -> 2.4.7
+Date: Sat, 02 Oct 2021 11:09:43 +0000
+Message-ID: <140265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202#discussion_r720665409
-X-GitHub-Login: montag451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140265
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/webcat/default.nix b/pkgs/tools/misc/webcat/default.nix
-> @@ -0,0 +1,21 @@
-> +{ lib, buildGoModule, fetchgit }:
-> +
-> +buildGoModule rec {
-> +  pname = "webcat";
-> +  version = "57a65558f0affac0b2f8f4831c52964eb9ad5386";
+###### Motivation for this change
 
-Done in df517c4
+The new version fixed data location which used to be patched downstream.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140265
+base-commit: 2efc97211316560936d8b69f6c5ce8e7af74ff8e
