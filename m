@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbqn: init at unstable-2021-09-03
-Date: Sat, 02 Oct 2021 13:00:55 +0000
-Message-ID: <139572.rc720676872@nixpkgs.nixlore.dev>
-In-Reply-To: <139572.rc716264858@nixpkgs.nixlore.dev>
-References: <139572@nixpkgs.nixlore.dev> <139572.rc716264858@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 13:01:00 +0000
+Message-ID: <139572.rc720676874@nixpkgs.nixlore.dev>
+In-Reply-To: <139572.rc716270710@nixpkgs.nixlore.dev>
+References: <139572@nixpkgs.nixlore.dev> <139572.rc716270710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139572#discussion_r720676872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139572#discussion_r720676874
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,91 @@
 > [...]
 > +
-> +    # Only prints results, so we need to check success
-> +    "$out/bin/dbqn" ./test/test | tee /dev/stderr | grep -v "Passed all" && exit 1
+> +let
+> +  java = if useNativeImage then graalvm11-ce else jre;
+> +  useStdenv = if useNativeImage then stdenv else stdenvNoCC;
+> +in
 > +
-> +    runHook postInstallCheck
-> +  '';
-> +
-> +  meta = {
+> +useStdenv.mkDerivation {
+> +  pname = "dBQN";
 
-Doesn't make a difference.
+Done.
