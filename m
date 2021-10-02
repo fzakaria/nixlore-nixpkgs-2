@@ -1,27 +1,46 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tv42" <tv42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rpl: update to 4467bd4
-Date: Sat, 02 Oct 2021 21:18:46 +0000
-Message-ID: <140161.rc720730224@nixpkgs.nixlore.dev>
-In-Reply-To: <140161.rc720730099@nixpkgs.nixlore.dev>
-References: <140161@nixpkgs.nixlore.dev> <140161.rc720730099@nixpkgs.nixlore.dev>
+Subject: Short `git diff` behavior changed, no clean way to undo
+Date: Sat, 02 Oct 2021 21:19:10 +0000
+Message-ID: <140320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161#discussion_r720730224
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140320
+X-GitHub-Login: tv42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
-> @@ -1,22 +1,41 @@
-> [...]
-> +  rev = "4467bd46a7a798f738247a7f090c1505176bd597";
-> +  sha256 = "0yf3pc3fws4nnh4nd8d3jpglmsyi69d17qqgpcnkpqca5l4cd25w";
-> +in
-> +
-> +python3Packages.buildPythonApplication rec {
->    pname = "rpl";
-> -  version = "1.5.7";
-> +  version = builtins.substring 0 7 rev;
+### Describe the bug
+A clear and concise description of what the bug is.
 
-there is no tag pushed to the repo apparently but according to commit message that should be it + it's more human friendly
+Commit 0e7b4e60a846af1d4487ebe1218f8e07fffaa89b sets `$LESS`, and to a value that changes git behavior in an annoying way: short diff etc output now stops in the pager and needs user to press `q`, even when a pager is not needed. After exiting the pager, the output is no longer visible when typing the next shell command.
+
+`environment.variables` does not seem to provide a mechanism to *unset* this annoying default. All I can do is read git's documentation for what it uses for `$LESS` when not set, and duplicate that in my configuration.
+
+Many people using git on the command line won't even know what happened, and will simply have a worse git experience.
+
+### Steps To Reproduce
+
+Make a small change in a git repo, run `git diff`. NixOS unstable (21.11) will pause in less waiting for human input. After less exits the diff will no longer be visible.
+
+### Expected behavior
+
+What NixOS 21.05 did: `git diff` outputs the short diff, and the shell prompt returns with the diff visible.
+
+### Notify maintainers
+
+@heisenberg33
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.5, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.11pre317242.bc9b956714e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140320
