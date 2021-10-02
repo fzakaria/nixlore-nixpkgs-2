@@ -1,15 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 1.1.39 -> 1.1.42
-Date: Sat, 02 Oct 2021 20:17:58 +0000
-Message-ID: <140273.c932815114@nixpkgs.nixlore.dev>
-In-Reply-To: <140273@nixpkgs.nixlore.dev>
-References: <140273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nettigo-air-monitor: 1.0.0 -> 1.1.0
+Date: Sat, 02 Oct 2021 20:23:46 +0000
+Message-ID: <140310.c932815751@nixpkgs.nixlore.dev>
+In-Reply-To: <140310@nixpkgs.nixlore.dev>
+References: <140310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140273#issuecomment-932815114
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140310#issuecomment-932815751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, that was one of my blind attempts. to remove/move the .factorio. It seems i do have a currently-playing-background folder, and if I make a currently-playing folder it gets deleted as you try to start the initial campaign. I thought maybe it has to do with running full-screen/non-fullscreen (the "-background" suffix?), but couldn't figure out if this was related or not.
+Result of `nixpkgs-review pr 140310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.nettigo-air-monitor
+- python39Packages.nettigo-air-monitor
