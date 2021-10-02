@@ -1,57 +1,48 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] wakatime: 13.0.7 -> 1.18.7
-Date: Sat, 02 Oct 2021 22:26:10 +0000
-Message-ID: <140326.patch.fd845ffb659a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] vscode-extensions.WakaTime.vscode-wakatime: 4.0.9 -> 17.0.8
+Date: Sat, 02 Oct 2021 22:26:11 +0000
+Message-ID: <140326.patch.b746df1dcf5d@nixpkgs.nixlore.dev>
 In-Reply-To: <140326@nixpkgs.nixlore.dev>
 References: <140326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140326/commits/fd845ffb659a77ef3f26b710130f107e9b64853c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140326/commits/b746df1dcf5dc55a5f5883dfbad52a080429879c
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert to the new implementation in Go
 ---
- pkgs/tools/misc/wakatime/default.nix | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
-index e8bd12d567b6..5cd52a6a4ac3 100644
---- a/pkgs/tools/misc/wakatime/default.nix
-+++ b/pkgs/tools/misc/wakatime/default.nix
-@@ -1,26 +1,17 @@
--{ lib, python3Packages, fetchFromGitHub, glibcLocales }:
-+{ lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 7290c04342ea..bd5cb948c1ca 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -8,23 +8,15 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "4.0.9";
+-      sha256 = "0sm2fr9zbk1759r52dpnz9r7xbvxladlpinlf2i0hyaa06bhp3b1";
++      version = "17.0.8";
++      sha256 = "0bwnwnmkiv298d1fbd6i20c2k1s8lymhzmawva4zn6dckimllkd8";
+     };
  
--with python3Packages;
--buildPythonApplication rec {
-+buildGoModule rec {
-   pname = "wakatime";
--  version = "13.0.7";
-+  version = "1.18.7";
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
--    repo = "wakatime";
--    rev = version;
--    sha256 = "1rnapzaabg962wxrmfcq9lxz0yyqd3mxqbx3dq1ih4w33lf4fi8d";
-+    repo = "wakatime-cli";
-+    rev = "v${version}";
-+    sha256 = "171x4pixmh5ni89iawdjl1fk9gr10bgp5bnslpskhspcqzyl1y5b";
-   };
- 
--  # needs more dependencies from https://github.com/wakatime/wakatime/blob/191b302bfb5f272ae928c6d3867d06f3dfcba4a8/dev-requirements.txt
--  # especially nose-capturestderr, which we do not package yet.
--  doCheck = false;
--  checkInputs = [ mock testfixtures pytest glibcLocales ];
+-    postPatch = ''
+-      mkdir wakatime-cli
+-      ln -s ${wakatime}/bin/wakatime ./wakatime-cli/wakatime-cli
+-    '';
 -
--  checkPhase = ''
--    export HOME=$(mktemp -d) LC_ALL=en_US.utf-8
--    pytest tests
--  '';
-+  vendorSha256 = "01c2vbnafhhm345nyfmvbvj5mga6laf9w46lhh0flq6kdgdw168s";
- 
-   meta = with lib; {
-     inherit (src.meta) homepage;
+     meta = with lib; {
+       description = ''
+         Visual Studio Code plugin for automatic time tracking and metrics generated
+         from your programming activity
+       '';
+       license = licenses.bsd3;
+-      maintainers = with maintainers; [
+-        eadwu
+-      ];
+     };
+   }
