@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Sat, 02 Oct 2021 21:51:41 +0000
-Message-ID: <140136.c932825099@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.16.2 -> 0.17.4
+Date: Sat, 02 Oct 2021 21:52:50 +0000
+Message-ID: <140293.merged.1633211570@nixpkgs.nixlore.dev>
+In-Reply-To: <140293@nixpkgs.nixlore.dev>
+References: <140293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932825099
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140293
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Mine is @ericson2314:matrix.org. Thanks for doing this!
-
-Added. Thank you!
+Merged into master as 681d93ece85b69b38a796464425e69b757f5a18f.
