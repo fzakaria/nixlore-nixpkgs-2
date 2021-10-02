@@ -1,17 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: enable tests
-Date: Sat, 02 Oct 2021 21:12:27 +0000
-Message-ID: <140317.c932821260@nixpkgs.nixlore.dev>
-In-Reply-To: <140317@nixpkgs.nixlore.dev>
-References: <140317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rpl: update to 4467bd4
+Date: Sat, 02 Oct 2021 21:17:43 +0000
+Message-ID: <140161.rc720730099@nixpkgs.nixlore.dev>
+In-Reply-To: <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
+References: <140161@nixpkgs.nixlore.dev> <140161.patch.d9caba2db5e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317#issuecomment-932821260
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140161#discussion_r720730099
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simply omitted the `t-exec` tests (which I'd describe broadly as integration tests) from darwin because I don't think I'm ever going to get them to work there, and certainly not with the sandbox disabled. The targets I've kept enabled are just the other three under the `tests` target which don't seem to have very complex requirements.
+> diff --git a/pkgs/tools/text/rpl/default.nix b/pkgs/tools/text/rpl/default.nix
+> @@ -1,22 +1,41 @@
+> [...]
+> +  rev = "4467bd46a7a798f738247a7f090c1505176bd597";
+> +  sha256 = "0yf3pc3fws4nnh4nd8d3jpglmsyi69d17qqgpcnkpqca5l4cd25w";
+> +in
+> +
+> +python3Packages.buildPythonApplication rec {
+>    pname = "rpl";
+> -  version = "1.5.7";
+> +  version = builtins.substring 0 7 rev;
 
-It is very tempting to do the `preCheck`/`checkTarget` trick now you mention it. I think I didn't because I wanted to leave `preCheck` available for someone overriding the package to use.
+```suggestion
+  version = "1.10";
+```
