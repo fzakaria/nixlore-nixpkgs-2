@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt Creator profiling tools missing `perfparser`
-Date: Wed, 29 Sep 2021 21:56:24 +0000
-Message-ID: <107585.closed.1632952584@nixpkgs.nixlore.dev>
-In-Reply-To: <107585@nixpkgs.nixlore.dev>
-References: <107585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
+Date: Sat, 02 Oct 2021 09:07:36 +0000
+Message-ID: <107730.c932719318@nixpkgs.nixlore.dev>
+In-Reply-To: <107730@nixpkgs.nixlore.dev>
+References: <107730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-932719318
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
