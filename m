@@ -1,15 +1,39 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neil: init at 0.0.13
-Date: Sat, 02 Oct 2021 14:40:21 +0000
-Message-ID: <139883.merged.1633185621@nixpkgs.nixlore.dev>
-In-Reply-To: <139883@nixpkgs.nixlore.dev>
-References: <139883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix nested calls to extendDerivation
+Date: Sat, 02 Oct 2021 15:02:34 +0000
+Message-ID: <140051.r769501948@nixpkgs.nixlore.dev>
+In-Reply-To: <140051@nixpkgs.nixlore.dev>
+References: <140051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139883
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140051#pullrequestreview-769501948
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ecc857fe0d90b5561774bb3d2c1864ea22d5833.
+Approved.
+
+Thinking about it, this makes a lot of sense. And it actually directly fixes an issue I ran into before:
+```nix
+{ pkgs, ... }: {
+
+  # Before this PR, this was necessary to only install the terminfo output
+  environment.systemPackages = [
+    (pkgs.kitty.overrideAttrs (old: {
+      meta = old.meta // {
+        outputsToInstall = [ "terminfo" ];
+      };
+    }))
+  ];
+
+  # With this PR, this works, as one would expect!
+  environment.systemPackages = [
+    pkgs.kitty.terminfo
+  ];
+}
+```
+
+Verified this by checking the closure of a system built like this.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
