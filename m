@@ -1,12 +1,12 @@
 From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
-Date: Sat, 02 Oct 2021 03:27:36 +0000
-Message-ID: <139604.rc720618669@nixpkgs.nixlore.dev>
-In-Reply-To: <139604.rc720168051@nixpkgs.nixlore.dev>
-References: <139604@nixpkgs.nixlore.dev> <139604.rc720168051@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 03:42:58 +0000
+Message-ID: <139604.rc720620277@nixpkgs.nixlore.dev>
+In-Reply-To: <139604.rc720168818@nixpkgs.nixlore.dev>
+References: <139604@nixpkgs.nixlore.dev> <139604.rc720168818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#discussion_r720618669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#discussion_r720620277
 X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
 > @@ -304,6 +304,113 @@ in {
 > [...]
-> +            type = types.nullOr types.port;
-> +            default = null;
-> +            description = ''
-> +              Required for some non-Amazon implementations.
+> +              http://bucket.hostname.domain/, but with path style
+> +              enabled requests are made with
+> +              http://hostname.domain/bucket instead.
 > +            '';
 > +          };
-> +          useSsl = mkOption {
-> +            type = types.nullOr types.bool;
+> +        };
+> +      in mkOption {
+> +        type = types.nullOr (types.submodule {
 
-The difference between `null` and us deciding on a default value is that in the case the value is `null`, we don't add a `use_ssl` line to the config at all and in turn fall back to whatever Nextcloud's default happens to be.
+The reason why most config is behind `objectstore.s3.*` and not directly behind `objectstore.*` is because nextcloud supports multiple classes of object storage, each with its own set of unique configuration parameters. According to [their docs](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/primary_storage.html) nextcloud currently supports using S3, Openstack Swift V2 and V3 classes of object storage as primary storage. The current structure allows to avoid breaking downstream configurations when someone inevitably decides to add support for Openstack Swift or some other future object storage class that nextcloud might support.
 
-That said I understand if you'd prefer we try to encourage the use of SSL - I'm happy to change the default to `true`.
+W.r.t. using `nullOr`, I was unsure if you could have a submodule default to `{}` in the case that it has non-default options! I'm happy to remove the `nullOr` indirection and use `{}` as a default instead, it would certainly clean things up a little, though I must admit it's a bit strange to me that nix allows having a submodule type instance that is missing fields that have no defaults. I guess a submodule is just an attrset under the hood though.
