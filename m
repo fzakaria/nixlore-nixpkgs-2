@@ -1,15 +1,17 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: be less strict about check execution for cross
-Date: Sat, 02 Oct 2021 12:44:20 +0000
-Message-ID: <140271.c932746187@nixpkgs.nixlore.dev>
-In-Reply-To: <140271@nixpkgs.nixlore.dev>
-References: <140271@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Sat, 02 Oct 2021 12:46:33 +0000
+Message-ID: <140168.c932746456@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271#issuecomment-932746187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-932746456
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, given that libtool gives us so much trouble in the static case, this may not be a good idea until we can deal with libtool's reluctancy to link statically better. I remember a related issue to this investigated recently by @alyssais.
+From an LLVM-ish perspective, I'd love to get #138289 in which resolves #138013.
+
+~~#139333 would also be great, it contains a refactor to the current man infrastructure and allows using `mandoc` as the default man page viewer.~~ Edit: Don't feel comfortable merging something this late, 22.05 is also fine.
