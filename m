@@ -1,35 +1,40 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrysalis: 0.8.5 -> 0.8.6
-Date: Sat, 02 Oct 2021 11:50:54 +0000
-Message-ID: <140267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrysalis: 0.8.5 -> 0.8.6
+Date: Sat, 02 Oct 2021 11:50:55 +0000
+Message-ID: <140267.patch.a6951b22dd12@nixpkgs.nixlore.dev>
+In-Reply-To: <140267@nixpkgs.nixlore.dev>
+References: <140267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140267/commits/a6951b22dd12aa9813dc106121b3a0d9210ce54f
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.8.6](https://github.com/keyboardio/Chrysalis/releases/tag/v0.8.6) incorporating these [changes](https://github.com/keyboardio/Chrysalis/compare/v0.8.5...v0.8.6).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140267
-base-commit: 5bfa40e1b7473397d6de0dfd0e8e86c3733b8250
+ pkgs/applications/misc/chrysalis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+index 3332a08f2288..058a0f656fb5 100644
+--- a/pkgs/applications/misc/chrysalis/default.nix
++++ b/pkgs/applications/misc/chrysalis/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "chrysalis";
+-  version = "0.8.5";
++  version = "0.8.6";
+ in appimageTools.wrapAppImage rec {
+   name = "${pname}-${version}-binary";
+ 
+@@ -10,7 +10,7 @@ in appimageTools.wrapAppImage rec {
+     inherit name;
+     src = fetchurl {
+       url = "https://github.com/keyboardio/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
+-      sha256 = "1vgymc99nci8rdq8hd7i98x77x45jnpcmhgb8v7fzsz3br6raxcm";
++      sha256 = "17wv475w4m4fg6ky9wf7ygxm98nmsmydks14vh3an85xv0fhj8h9";
+     };
+   };
+ 
