@@ -1,29 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: enable tests
-Date: Sat, 02 Oct 2021 23:09:47 +0000
-Message-ID: <140317.rc720740101@nixpkgs.nixlore.dev>
-In-Reply-To: <140317.patch.85c63a515d21@nixpkgs.nixlore.dev>
-References: <140317@nixpkgs.nixlore.dev> <140317.patch.85c63a515d21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPackages.rls: Fix 1.55 build on Darwin
+Date: Sat, 02 Oct 2021 23:11:25 +0000
+Message-ID: <140232.rc720740269@nixpkgs.nixlore.dev>
+In-Reply-To: <140232.patch.8e32c8992c89@nixpkgs.nixlore.dev>
+References: <140232@nixpkgs.nixlore.dev> <140232.patch.8e32c8992c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317#discussion_r720740101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140232#discussion_r720740269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-> @@ -100,6 +102,58 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +    # some tests want to use files under /bin as example files
-> +    for f in regress/sftp-cmds.sh regress/forwarding.sh; do
-> +      substituteInPlace $f --replace '/bin' "$(dirname $(type -p ls))"
-> +    done
-> +
-> +    # set up NIX_REDIRECTS for direct invocations
-> +    set -a; . ~/.ssh/environment.base; set +a
+> diff --git a/pkgs/development/compilers/rust/rls/default.nix b/pkgs/development/compilers/rust/rls/default.nix
+> @@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ pkg-config cmake makeWrapper ];
+>    buildInputs = [ openssh openssl curl zlib libiconv rustPlatform.rust.rustc.llvm ]
+> -    ++ (lib.optionals stdenv.isDarwin [ CoreFoundation Security ]);
+> +    ++ (lib.optionals stdenv.isDarwin [ CoreFoundation Security SystemConfiguration ]);
 
 ```suggestion
-    set -a; source ~/.ssh/environment.base; set +a
+    ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security SystemConfiguration ];
 ```
