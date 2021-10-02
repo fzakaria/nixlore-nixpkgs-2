@@ -1,39 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nettigo-air-monitor: 1.0.0 -> 1.1.0
-Date: Sat, 02 Oct 2021 18:51:33 +0000
-Message-ID: <140310.patch.e417cc7156a5@nixpkgs.nixlore.dev>
-In-Reply-To: <140310@nixpkgs.nixlore.dev>
-References: <140310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkraken: init at 1.1.6, nixos/gkraken: init
+Date: Sat, 02 Oct 2021 18:52:17 +0000
+Message-ID: <140309.rc720715206@nixpkgs.nixlore.dev>
+In-Reply-To: <140309.patch.3d45f134ee89@nixpkgs.nixlore.dev>
+References: <140309@nixpkgs.nixlore.dev> <140309.patch.3d45f134ee89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140310/commits/e417cc7156a5e00909d7360037f3940d91569515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140309#discussion_r720715206
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/gkraken/default.nix b/pkgs/tools/system/gkraken/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/lib/udev/rules.d
+> +    udev_start=$(expr $(grep -n "_UDEV_RULE =" $src/gkraken/interactor/udev_interactor.py | cut -d':' -f1) + 1)
+> +    udev_end=$(expr $(grep -n "^'''" $src/gkraken/interactor/udev_interactor.py | cut -d':' -f1) - 1)
+> +    sed -n "''${udev_start},''${udev_end}p" $src/gkraken/interactor/udev_interactor.py > $out/lib/udev/rules.d/60-gkraken.rules
+> +  '';
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 4787d9d6f768..914fd4fa2568 100644
---- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "1.0.0";
-+  version = "1.1.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-VTKIUo3rR/HyEW/d/Nm0fm7wbgSdLGf02i8R3om1oCE=";
-+    sha256 = "sha256-YfRPfOJ0uEBounRMSUHcjNASLBqEwS2nVJKbsfrSpGQ=";
-   };
- 
-   propagatedBuildInputs = [
+The udev files are [in a string inside one of the Python files](https://gitlab.com/leinardi/gkraken/-/blob/8c8e19c598fe3f299dcb95d382d78ac594ce37f6/gkraken/interactor/udev_interactor.py#L25-39). There's no option to print them, just to install/uninstall them under `/lib/udev/rules.d/60-gkraken.rules`. I didn't want to manually copy-paste them into the code & echo them out incase the rules ever change.
+
+Please suggest better ideas for extracting them if you have any!
