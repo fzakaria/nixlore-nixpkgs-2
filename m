@@ -1,8 +1,8 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-21.05] vim: Fix CVE-2021-3770, CVE-2021-3778, CVE-2021-3796
-Date: Sat, 02 Oct 2021 13:12:28 +0000
-Message-ID: <140151.closed.1633180348@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 13:12:43 +0000
+Message-ID: <140151.reopened.1633180363@nixpkgs.nixlore.dev>
 In-Reply-To: <140151@nixpkgs.nixlore.dev>
 References: <140151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
