@@ -1,100 +1,43 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] graalvm-ce: add lib output
-Date: Sat, 02 Oct 2021 15:05:35 +0000
-Message-ID: <140287.patch.d909c0c1f1ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] babashka: reduce closure size
+Date: Sat, 02 Oct 2021 15:05:36 +0000
+Message-ID: <140287.patch.e7b3740842a3@nixpkgs.nixlore.dev>
 In-Reply-To: <140287@nixpkgs.nixlore.dev>
 References: <140287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140287/commits/d909c0c1f1ba4e5fad7339c7d7bb4386add3441f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140287/commits/e7b3740842a3f82c9235d0dc48867653d2a73c96
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add dynamic libraries (for now only glibc) to $lib output, so we can use
-them with e.g.:
+Before:
 
 ```
-native-image -H:CLibraryPath=${graalvm11-ce.lib}/lib ...
+$ nix path-info -S ./result -h
+/nix/store/6jsb0zpq531w9iymyzaik7lksppgw31k-babashka-0.6.1	  2.0G
 ```
 
-Reducing the finaly closure size of a GraalVM package since it will not
-pull the whole GraalVM as a direct dependency.
+After:
+
+```
+$ nix path-info -S ./result -h
+/nix/store/fay0p3hiiic4kd4fk0xyczl1ff8sjcp1-babashka-0.6.1	116.6M
+```
 ---
- .../graalvm/community-edition/repository.nix  | 48 ++++++++++++-------
- 1 file changed, 31 insertions(+), 17 deletions(-)
+ pkgs/development/interpreters/clojure/babashka.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/repository.nix b/pkgs/development/compilers/graalvm/community-edition/repository.nix
-index 50a3b53c579c..615926b52eee 100644
---- a/pkgs/development/compilers/graalvm/community-edition/repository.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/repository.nix
-@@ -130,37 +130,51 @@ let
-       unpack_jar ''${arr[4]}
-     '';
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index b167a4e9b12f..df75a233fff4 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
  
--    installPhase = {
--      "8-linux-amd64" = ''
-+    outputs = [ "out" "lib" ];
-+
-+    installPhase = let
-+      nativePRNGWorkaround = path: ''
-         # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
--        substituteInPlace $out/jre/lib/security/java.security \
-+        substituteInPlace ${path} \
-           --replace file:/dev/random    file:/dev/./urandom \
-           --replace NativePRNGBlocking  SHA1PRNG
--
-+      '';
-+      copyClibrariesToOut = basepath: ''
-         # provide libraries needed for static compilation
-         for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do
--          ln -s $f $out/jre/lib/svm/clibraries/${platform}/$(basename $f)
-+          ln -s $f ${basepath}/${platform}/$(basename $f)
-         done
-+      '';
-+
-+      copyClibrariesToLib = ''
-+        # add those libraries to $lib output too, so we can use them with
-+        # `native-image -H:CLibraryPath=''${graalvm11-ce.lib}/lib ...` and reduce
-+        # closure size by not depending on GraalVM $out (that is much bigger)
-+        mkdir -p $lib/lib
-+        for f in ${glibc}/lib/*; do
-+          ln -s $f $lib/lib/$(basename $f)
-+        done
-+      '';
-+    in {
-+      "8-linux-amd64" = ''
-+        ${nativePRNGWorkaround "$out/jre/lib/security/java.security"}
-+
-+        ${copyClibrariesToOut "$out/jre/lib/svm/clibraries"}
-+
-+        ${copyClibrariesToLib}
- 
-         # allow using external truffle-api.jar and languages not included in the distrubution
-         rm $out/jre/lib/jvmci/parentClassLoader.classpath
-       '';
-       "11-linux-amd64" = ''
--        # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
--        substituteInPlace $out/conf/security/java.security \
--          --replace file:/dev/random    file:/dev/./urandom \
--          --replace NativePRNGBlocking  SHA1PRNG
-+        ${nativePRNGWorkaround "$out/conf/security/java.security"}
- 
--        # provide libraries needed for static compilation
--        for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do
--          ln -s $f $out/lib/svm/clibraries/${platform}/$(basename $f)
--        done
-+        ${copyClibrariesToOut "$out/lib/svm/clibraries"}
-+
-+        ${copyClibrariesToLib}
-       '';
-       "11-darwin-amd64" = ''
--        # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
--        substituteInPlace $out/conf/security/java.security \
--          --replace file:/dev/random    file:/dev/./urandom \
--          --replace NativePRNGBlocking  SHA1PRNG
-+        ${nativePRNGWorkaround "$out/conf/security/java.security"}
-       '';
-     }.${javaVersionPlatform} + ''
-       # jni.h expects jni_md.h to be in the header search path.
+     # https://github.com/babashka/babashka/blob/v0.6.1/script/compile#L41-L52
+     args=("-jar" "$BABASHKA_JAR"
++          "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
+           # Required to build babashka on darwin. Do not remove.
+           "${lib.optionalString stdenv.isDarwin "-H:-CheckToolchain"}"
+           "-H:Name=$BABASHKA_BINARY"
