@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-msrv: 0.9.0 -> 0.10.0
-Date: Sat, 02 Oct 2021 12:59:19 +0000
-Message-ID: <140220.r769493151@nixpkgs.nixlore.dev>
-In-Reply-To: <140220@nixpkgs.nixlore.dev>
-References: <140220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-21.05] vim: Fix CVE-2021-3770, CVE-2021-3778, CVE-2021-3796
+Date: Sat, 02 Oct 2021 13:12:28 +0000
+Message-ID: <140151.closed.1633180348@nixpkgs.nixlore.dev>
+In-Reply-To: <140151@nixpkgs.nixlore.dev>
+References: <140151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140220#pullrequestreview-769493151
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140151
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Closed without merging.
