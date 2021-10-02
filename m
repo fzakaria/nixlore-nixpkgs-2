@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.davidlday.languagetool-linter: init at 0.18.0
-Date: Sat, 02 Oct 2021 01:38:21 +0000
-Message-ID: <140190.merged.1633138701@nixpkgs.nixlore.dev>
-In-Reply-To: <140190@nixpkgs.nixlore.dev>
-References: <140190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.18.4 -> 1.19.0
+Date: Sat, 02 Oct 2021 01:47:56 +0000
+Message-ID: <140223.c932660061@nixpkgs.nixlore.dev>
+In-Reply-To: <140223@nixpkgs.nixlore.dev>
+References: <140223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140190
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140223#issuecomment-932660061
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b1580264a146df73470263f598c7f6b8e113226.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/140218
