@@ -1,23 +1,16 @@
-From: "jakefwoods" <jakefwoods@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Support virtual Nintendo Switch Pro controllers in joycond
-Date: Sat, 02 Oct 2021 04:28:34 +0000
-Message-ID: <139502.rc720624356@nixpkgs.nixlore.dev>
-In-Reply-To: <139502@nixpkgs.nixlore.dev>
-References: <139502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [For Testing purposes only]
+Date: Sat, 02 Oct 2021 07:44:07 +0000
+Message-ID: <139514.c932702978@nixpkgs.nixlore.dev>
+In-Reply-To: <139514@nixpkgs.nixlore.dev>
+References: <139514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139502#discussion_r720624356
-X-GitHub-Login: jakefwoods
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139514#issuecomment-932702978
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/hid-nintendo/default.nix b/pkgs/os-specific/linux/hid-nintendo/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "hid-nintendo";
-> -  version = "3.1";
-> +  version = "3.2";
-
-Technically we don't need to bump this version, but since I'm in here I figured why not?
+You were reading my mind.  https://hydra.nixos.org/eval/1709927?compare=1708085
+(For comparison base I chose the closest trunk evaluation by committer timestamp.)
