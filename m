@@ -1,21 +1,16 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim 0.5.0 fails to build
-Date: Fri, 01 Oct 2021 12:40:07 +0000
-Message-ID: <137829.c932191375@nixpkgs.nixlore.dev>
-In-Reply-To: <137829@nixpkgs.nixlore.dev>
-References: <137829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: use libiconv on Darwin
+Date: Sat, 02 Oct 2021 00:53:45 +0000
+Message-ID: <137870.c932650398@nixpkgs.nixlore.dev>
+In-Reply-To: <137870@nixpkgs.nixlore.dev>
+References: <137870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137829#issuecomment-932191375
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#issuecomment-932650398
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks!
-On 1 Oct 2021, 14:38 +0200, figsoda ***@***.***>, wrote:
-> the wrapper allows you to set your init file, adds support for python, node and other languages, and some other stuff
-> see https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/neovim/wrapper.nix
-> —
-> You are receiving this because you modified the open/close state.
-> Reply to this email directly, view it on GitHub, or unsubscribe.
+I tried building bash and pcre on that PR and it all went fine. I didn't see the failure before with stage3.
+I'm going to test quickly without adding libiconv to stage2
