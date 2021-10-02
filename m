@@ -1,44 +1,67 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] stdenv.mkDerivation: be less strict about check execution for cross
-Date: Sat, 02 Oct 2021 12:31:39 +0000
-Message-ID: <140271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lib/systems/parse: don't consider mode switching CPUs compatible
+Date: Sat, 02 Oct 2021 12:31:40 +0000
+Message-ID: <140271.patch.fe836f35644a@nixpkgs.nixlore.dev>
+In-Reply-To: <140271@nixpkgs.nixlore.dev>
+References: <140271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271/commits/fe836f35644a152c5a38d09e162694fec9755b6b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**DO NOT MERGE BEFORE BRANCH-OFF**
-
-Instead of requiring the platforms be equal, use `isCompatible` to
-determine if we can execute tests. The upside of this is that we now
-can execute tests for natively cross compiled package sets like
-pkgsStatic, pkgsLLVM and pkgsCross.musl64 etc.
-
-Not sure how many edge cases there will be with this. To test this
-change so far, I've compiled `pkgsLLVM.nix` and `nixStatic`.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since we (exclusively) use isCompatible to gauge whether platform a can
+execute binaries built for platform b, mode switching CPUs are not to be
+considered compatible for our purposes: Switching the mode of a CPU
+usually requires a reset. At the very least we can't execute a mix of
+executables for the two modes which would usually be the case in nixpkgs
+where we may want to execute buildInputs for the hostPlatform in
+addition to nativeBuildInputs for the buildPlatform.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140271
-base-commit: 5e202a5e4915e4577730350b12da7071a35c44e8
+ lib/systems/parse.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index bf436ec8db57..9d2571c993a9 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -148,8 +148,10 @@ rec {
+   #   Every CPU is compatible with itself.
+   # - (transitivity)
+   #   If A is compatible with B and B is compatible with C then A is compatible with C.
+-  # - (compatible under multiple endianness)
+-  #   CPUs with multiple modes of endianness are pairwise compatible.
++  #
++  # Note: Since 22.11 the archs of a mode switching CPU are no longer considered
++  # pairwise compatible. Mode switching implies that binaries built for A
++  # and B respectively can't be executed at the same time.
+   isCompatible = a: b: with cpuTypes; lib.any lib.id [
+     # x86
+     (b == i386 && isCompatible a i486)
+@@ -191,22 +193,13 @@ rec {
+     (b == aarch64 && a == armv8a)
+     (b == armv8a && isCompatible a aarch64)
+ 
+-    (b == aarch64 && a == aarch64_be)
+-    (b == aarch64_be && isCompatible a aarch64)
+-
+     # PowerPC
+     (b == powerpc && isCompatible a powerpc64)
+-    (b == powerpcle && isCompatible a powerpc)
+-    (b == powerpc && a == powerpcle)
+-    (b == powerpc64le && isCompatible a powerpc64)
+-    (b == powerpc64 && a == powerpc64le)
++    (b == powerpcle && isCompatible a powerpc64le)
+ 
+     # MIPS
+     (b == mips && isCompatible a mips64)
+-    (b == mips && a == mipsel)
+-    (b == mipsel && isCompatible a mips)
+-    (b == mips64 && a == mips64el)
+-    (b == mips64el && isCompatible a mips64)
++    (b == mipsel && isCompatible a mips64el)
+ 
+     # RISCV
+     (b == riscv32 && isCompatible a riscv64)
