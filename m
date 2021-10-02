@@ -1,36 +1,61 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackshades: 1.3.1 -> 2.4.7
-Date: Sat, 02 Oct 2021 11:09:43 +0000
-Message-ID: <140265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackshades: 1.3.1 -> 2.4.7
+Date: Sat, 02 Oct 2021 11:09:44 +0000
+Message-ID: <140265.patch.6a69cda1d53b@nixpkgs.nixlore.dev>
+In-Reply-To: <140265@nixpkgs.nixlore.dev>
+References: <140265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140265/commits/6a69cda1d53b9389af82cd8e0953b041c544a19b
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The new version fixed data location which used to be patched downstream.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140265
-base-commit: 2efc97211316560936d8b69f6c5ce8e7af74ff8e
+ pkgs/games/blackshades/default.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/games/blackshades/default.nix b/pkgs/games/blackshades/default.nix
+index bd29c7b616c4..76f22e98d9e9 100644
+--- a/pkgs/games/blackshades/default.nix
++++ b/pkgs/games/blackshades/default.nix
+@@ -1,29 +1,27 @@
+ { lib, stdenv, fetchFromSourcehut
+-, SDL, stb, libGLU, libGL, openal, libvorbis, freealut }:
++, zig, glfw, libGLU, libGL, openal, libsndfile }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackshades";
+-  version = "1.3.1";
++  version = "2.4.7";
+ 
+   src = fetchFromSourcehut {
+     owner = "~cnx";
+     repo = pname;
+     rev = version;
+-    sha256 = "0yzp74ynkcp6hh5m4zmvrgx5gwm186hq7p3m7qkww54qdyijb3rv";
++    fetchSubmodules = true;
++    sha256 = "sha256-hvJwWUUmGeb7MQgKe79cPS2ckPZ9z0Yc5S9IiwuXPD8=";
+   };
+ 
+-  buildInputs = [ SDL stb libGLU libGL openal libvorbis freealut ];
++  nativeBuildInputs = [ zig ];
++  buildInputs = [ glfw libGLU libGL openal libsndfile ];
+ 
+-  postPatch = ''
+-    sed -i -e s,Data/,$out/share/$pname/,g \
+-      -e s,Data:,$out/share/$pname/,g \
+-      src/*.cpp
++  preBuild = ''
++    export HOME=$TMPDIR
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin $out/share
+-    cp build/blackshades $out/bin
+-    cp -R Data $out/share/$pname
++    zig build -Drelease-fast -Dcpu=baseline --prefix $out install
+   '';
+ 
+   meta = {
