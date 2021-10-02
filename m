@@ -1,15 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-21.05] vim: Fix CVE-2021-3770, CVE-2021-3778, CVE-2021-3796
-Date: Sat, 02 Oct 2021 11:15:55 +0000
-Message-ID: <140151.c932734674@nixpkgs.nixlore.dev>
-In-Reply-To: <140151@nixpkgs.nixlore.dev>
-References: <140151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_taggit: add djangorestframework
+Date: Sat, 02 Oct 2021 11:19:26 +0000
+Message-ID: <140182.c932735049@nixpkgs.nixlore.dev>
+In-Reply-To: <140182@nixpkgs.nixlore.dev>
+References: <140182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140151#issuecomment-932734674
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182#issuecomment-932735049
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably go into `staging-21.05`
+Result of `nixpkgs-review pr 140182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.django_taggit
+- python39Packages.django_taggit
