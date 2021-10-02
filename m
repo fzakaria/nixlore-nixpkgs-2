@@ -1,34 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cbqn: build compilation units individually
-Date: Sat, 02 Oct 2021 11:58:16 +0000
-Message-ID: <140268.patch.6b24ef2f7ce4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] cbqn: mark derivations built using bytecode
+Date: Sat, 02 Oct 2021 11:58:17 +0000
+Message-ID: <140268.patch.5f5ef80b6048@nixpkgs.nixlore.dev>
 In-Reply-To: <140268@nixpkgs.nixlore.dev>
 References: <140268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140268/commits/6b24ef2f7ce4d41f493ba51297b7e8d9853d2485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140268/commits/5f5ef80b60486f54f0b791d9906bb76df7ee7c1d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should improve performance according to upstream. Setting
-`buildFlags` can be used to override the target specification to
-e. g. `o3n` (meaning -march=native) which we can't do when building
-binary cache.
+Having the pname set makes the bootstrapping a bit clearer when using
+nix-store(1) to inspect the derivation dependencies.
 ---
- pkgs/development/interpreters/bqn/cbqn/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/interpreters/bqn/cbqn/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/bqn/cbqn/default.nix b/pkgs/development/interpreters/bqn/cbqn/default.nix
-index b558ca192374..1eff3dce9c3b 100644
+index 1eff3dce9c3b..d22025308766 100644
 --- a/pkgs/development/interpreters/bqn/cbqn/default.nix
 +++ b/pkgs/development/interpreters/bqn/cbqn/default.nix
-@@ -53,7 +53,6 @@ stdenv.mkDerivation {
+@@ -21,7 +21,7 @@ let
+ in
  
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
--    "single-o3"
-   ];
+ stdenv.mkDerivation {
+-  pname = "cbqn";
++  pname = "cbqn" + lib.optionalString (bqn-path == null) "-bytecode";
+   version = "0.0.0+unstable=2021-09-29";
  
-   installPhase = ''
+   src = fetchFromGitHub {
