@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gl-gsync-demo: init at 2020-12-27
-Date: Sat, 02 Oct 2021 09:07:36 +0000
-Message-ID: <107730.c932719318@nixpkgs.nixlore.dev>
-In-Reply-To: <107730@nixpkgs.nixlore.dev>
-References: <107730@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Qt 6
+Date: Sat, 02 Oct 2021 16:51:25 +0000
+Message-ID: <108008.c932782945@nixpkgs.nixlore.dev>
+In-Reply-To: <108008@nixpkgs.nixlore.dev>
+References: <108008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107730#issuecomment-932719318
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108008#issuecomment-932782945
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Qt 6.2 LTS is out...
