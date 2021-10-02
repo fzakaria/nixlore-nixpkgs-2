@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metasploit: add wrappers for pattern_create/offset
-Date: Sat, 02 Oct 2021 08:55:27 +0000
-Message-ID: <140065.c932717380@nixpkgs.nixlore.dev>
+Date: Sat, 02 Oct 2021 08:55:46 +0000
+Message-ID: <140065.r769477532@nixpkgs.nixlore.dev>
 In-Reply-To: <140065@nixpkgs.nixlore.dev>
 References: <140065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140065#issuecomment-932717380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140065#pullrequestreview-769477532
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- metasploit
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
