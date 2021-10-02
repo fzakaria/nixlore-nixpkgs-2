@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The sources of `nmigen` packages are a fork of the original nmigen by m-labs
-Date: Sat, 02 Oct 2021 09:20:14 +0000
-Message-ID: <140015.c932720889@nixpkgs.nixlore.dev>
-In-Reply-To: <140015@nixpkgs.nixlore.dev>
-References: <140015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: 0.17.2 -> 0.17.6
+Date: Sat, 02 Oct 2021 09:41:36 +0000
+Message-ID: <139605.c932723329@nixpkgs.nixlore.dev>
+In-Reply-To: <139605@nixpkgs.nixlore.dev>
+References: <139605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140015#issuecomment-932720889
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139605#issuecomment-932723329
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for joining the discussion @ktemkin! The picture you are describing is much different then the one I had in mind.. I still think that someone should mention that `nmigen/nmigen` is not developed by `m-labs` at all. Ideally that info would have appeared in `nmigen/nmigen`'s README but that's as far as I can ask. Perhaps this would be acceptable: https://github.com/nmigen/nmigen/pull/638
+Result of `nixpkgs-review pr 139605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- step-cli
