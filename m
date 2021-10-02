@@ -1,36 +1,66 @@
-From: "teto" <teto@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Stdenv overhaul `broken` flag
-Date: Sat, 02 Oct 2021 22:21:14 +0000
-Message-ID: <140325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] stdenv: allow meta.broken to be a string
+Date: Sat, 02 Oct 2021 22:21:15 +0000
+Message-ID: <140325.patch.1d9b790016cf@nixpkgs.nixlore.dev>
+In-Reply-To: <140325@nixpkgs.nixlore.dev>
+References: <140325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140325/commits/1d9b790016cf65c95f332ffe39b63db7e5c33ff8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a rebased version of https://github.com/NixOS/nixpkgs/pull/109407 because I would love to have this to present why luaPackages are not available (wrong interpreters) and  for haskell packages where there are many broken packages: if we could save what's wrong in the broken field, I wouldn't have to attempt building the package to have an idea of what's wrong.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140325
-base-commit: 681d93ece85b69b38a796464425e69b757f5a18f
+ doc/stdenv/meta.chapter.md         | 2 +-
+ pkgs/stdenv/generic/check-meta.nix | 9 +++++----
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index ac518cee524c..1e954be16e9d 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -190,7 +190,7 @@ meta.hydraPlatforms = [];
+ 
+ ### `broken` {#var-meta-broken}
+ 
+-If set to `true`, the package is marked as "broken", meaning that it won’t show up in `nix-env -qa`, and cannot be built or installed. Such packages should be removed from Nixpkgs eventually unless they are fixed.
++If set to `true`, the package is marked as "broken", meaning that it won’t show up in `nix-env -qa`, and cannot be built or installed. The same happens when set to a non empty string value, in which case the text will be included in the error message shown when trying to build this package. Such packages should be removed from Nixpkgs eventually unless they are fixed.
+ 
+ ### `updateWalker` {#var-meta-updateWalker}
+ 
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index ba3c8eef20e6..adb9c12fe692 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -53,7 +53,7 @@ let
+     hasLicense attrs &&
+     isUnfree (lib.lists.toList attrs.meta.license);
+ 
+-  isMarkedBroken = attrs: attrs.meta.broken or false;
++  isMarkedBroken = attrs: !builtins.elem attrs.meta.broken or false [ false "" ];
+ 
+   hasUnsupportedPlatform = attrs:
+     (!lib.lists.elem hostPlatform.system (attrs.meta.platforms or lib.platforms.all) ||
+@@ -214,7 +214,7 @@ let
+     priority = int;
+     platforms = listOf str;
+     hydraPlatforms = listOf str;
+-    broken = bool;
++    broken = either bool str;
+     unfree = bool;
+     unsupported = bool;
+     insecure = bool;
+@@ -283,8 +283,9 @@ let
+       { valid = false; reason = "unfree"; errormsg = "has an unfree license (‘${showLicense attrs.meta.license}’)"; }
+     else if hasBlocklistedLicense attrs then
+       { valid = false; reason = "blocklisted"; errormsg = "has a blocklisted license (‘${showLicense attrs.meta.license}’)"; }
+-    else if !allowBroken && attrs.meta.broken or false then
+-      { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
++    else if !allowBroken && isMarkedBroken attrs then
++      let because = if lib.types.str.check attrs.meta.broken then " because ${attrs.meta.broken}" else ""; in
++      { valid = false; reason = "broken"; errormsg = "is marked as broken${because}"; }
+     else if !allowUnsupportedSystem && hasUnsupportedPlatform attrs then
+       { valid = false; reason = "unsupported"; errormsg = "is not supported on ‘${hostPlatform.system}’"; }
+     else if !(hasAllowedInsecure attrs) then
