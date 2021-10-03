@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
-Date: Sun, 03 Oct 2021 11:56:42 +0000
-Message-ID: <136777.c932936067@nixpkgs.nixlore.dev>
-In-Reply-To: <136777@nixpkgs.nixlore.dev>
-References: <136777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackaudio: 1.9.17 -> 1.9.19
+Date: Sun, 03 Oct 2021 12:20:33 +0000
+Message-ID: <136765.c932939900@nixpkgs.nixlore.dev>
+In-Reply-To: <136765@nixpkgs.nixlore.dev>
+References: <136765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#issuecomment-932936067
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136765#issuecomment-932939900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to have this in the 21.11 release, before the feature freeze.
-@lukegb do you think you have time to finish it? Otherwise I'll try to pick up the work and open another PR.
+I think this should go through staging.
