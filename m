@@ -1,24 +1,23 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: 78.0.3904.70 -> 94.0.4606.50
-Date: Sun, 03 Oct 2021 01:50:01 +0000
-Message-ID: <140327.rc720753617@nixpkgs.nixlore.dev>
-In-Reply-To: <140327.rc720738786@nixpkgs.nixlore.dev>
-References: <140327@nixpkgs.nixlore.dev> <140327.rc720738786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.18.1 -> 1.19.1
+Date: Sun, 03 Oct 2021 01:50:42 +0000
+Message-ID: <140328.rc720753700@nixpkgs.nixlore.dev>
+In-Reply-To: <140328.rc720739246@nixpkgs.nixlore.dev>
+References: <140328@nixpkgs.nixlore.dev> <140328.rc720739246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140327#discussion_r720753617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140328#discussion_r720753700
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-> @@ -3,12 +3,12 @@
->  }:
+> diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+> @@ -22,11 +22,11 @@ in
 >  
 >  stdenv.mkDerivation rec {
-> -  name = "chromium-codecs-ffmpeg";
-> -  version = "78.0.3904.70";
-> +  name = "chromium-codecs-ffmpeg-extra";
+>    pname = "libinput";
+> -  version = "1.18.1";
+> +  version = "1.19.0";
 
 Resolved.
