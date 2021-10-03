@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lowdown: 0.8.6 -> 0.9.0; nixUnstable: 2.4pre20210922 -> 2.4pre20211001
-Date: Sun, 03 Oct 2021 18:11:20 +0000
-Message-ID: <139234.c932999475@nixpkgs.nixlore.dev>
-In-Reply-To: <139234@nixpkgs.nixlore.dev>
-References: <139234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.3.0 -> 2.4.0
+Date: Sun, 03 Oct 2021 21:03:45 +0000
+Message-ID: <139513.merged.1633295025@nixpkgs.nixlore.dev>
+In-Reply-To: <139513@nixpkgs.nixlore.dev>
+References: <139513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139234#issuecomment-932999475
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139513
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we also backport this?
-
-I can make a backport, would move the lowdown update into a versioned attribute just to be safe.
+Merged into staging as c769dad975b356b1cab7d1df0aed0a7da49b9c8f.
