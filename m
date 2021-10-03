@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: init at 0.95a-RC15
-Date: Sun, 03 Oct 2021 00:13:10 +0000
-Message-ID: <140064.rc720745548@nixpkgs.nixlore.dev>
-In-Reply-To: <140064.patch.cfd7037d2a01@nixpkgs.nixlore.dev>
-References: <140064@nixpkgs.nixlore.dev> <140064.patch.cfd7037d2a01@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.8.2 -> 3.9.7
+Date: Sun, 03 Oct 2021 00:13:33 +0000
+Message-ID: <140307.merged.1633220013@nixpkgs.nixlore.dev>
+In-Reply-To: <140307@nixpkgs.nixlore.dev>
+References: <140307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140064#discussion_r720745548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140307
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +, openjdk8
-> +, stdenv
-> +, xorg
-> +}:
-> +
-> +let
-> +  openjdk = openjdk8;
-> +in
-
-Please use an override instead.
+Merged into master as 5ecc999aa9fff50b60413babebecb0e40646bf69.
