@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keystore-explorer: use latest available lts java version to run
-Date: Sun, 03 Oct 2021 14:49:16 +0000
-Message-ID: <139971.c932966574@nixpkgs.nixlore.dev>
-In-Reply-To: <139971@nixpkgs.nixlore.dev>
-References: <139971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psi-notify: move systemd unit to $out/lib
+Date: Sun, 03 Oct 2021 15:13:22 +0000
+Message-ID: <139925.c932971126@nixpkgs.nixlore.dev>
+In-Reply-To: <139925@nixpkgs.nixlore.dev>
+References: <139925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139971#issuecomment-932966574
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139925#issuecomment-932971126
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+Successfully created backport PR #140384 for `release-21.05`.
