@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wbadart" <wbadart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcat: init at unstable-2021-09-06
-Date: Sun, 03 Oct 2021 18:35:59 +0000
-Message-ID: <140202.rc720868931@nixpkgs.nixlore.dev>
-In-Reply-To: <140202.rc720738043@nixpkgs.nixlore.dev>
-References: <140202@nixpkgs.nixlore.dev> <140202.rc720738043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neuron-nvim: init at 2021-03-20
+Date: Sun, 03 Oct 2021 18:42:11 +0000
+Message-ID: <140404.c933004167@nixpkgs.nixlore.dev>
+In-Reply-To: <140404@nixpkgs.nixlore.dev>
+References: <140404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202#discussion_r720868931
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140404#issuecomment-933004167
+X-GitHub-Login: wbadart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/webcat/default.nix b/pkgs/tools/misc/webcat/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "1apnra58mqrazbq53f0qlqnyyhjdvvdz995yridxva0fxmwpwcjy";
-> +
-> +  meta = with lib; {
-> +    homepage = "https://rumpelsepp.org/blog/ssh-through-websocket/";
-> +    description = "The lightweight swiss army knife for websockets";
-> +    license = licenses.gpl3Plus;
-
-the default would be gpl3Only
+Looks like I managed to duplicate the new entry in generated.nix. Will fix when I'm back at my computer.
