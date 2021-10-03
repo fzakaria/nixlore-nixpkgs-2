@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Sun, 03 Oct 2021 11:43:01 +0000
-Message-ID: <140168.c932933915@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Sun, 03 Oct 2021 11:48:44 +0000
+Message-ID: <140136.c932934802@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-932933915
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932934802
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> At this point both nixopsUnstable and nixops are broken.
+@rnhmjoj as per our conversation on matrix:
 
-NixopsUnstable builds for me, fix for NixOps 1.7 <s>https://github.com/NixOS/nixpkgs/pull/140363</s> is currently in staging.
+> aanderse: for the sake of verifying the matrix identity, can you leave a comment on the PR?
+
+Yes, I'm @aanderse:nixos.dev. Thank you!
