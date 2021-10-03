@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciinema: 2.0.2 -> 2.1.0
-Date: Sun, 03 Oct 2021 15:54:24 +0000
-Message-ID: <140392.patch.404ece99f218@nixpkgs.nixlore.dev>
-In-Reply-To: <140392@nixpkgs.nixlore.dev>
-References: <140392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
+Date: Sun, 03 Oct 2021 15:54:26 +0000
+Message-ID: <140386.rc720848299@nixpkgs.nixlore.dev>
+In-Reply-To: <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
+References: <140386@nixpkgs.nixlore.dev> <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140392/commits/404ece99f21859dd973c4e2693d25c9fa339d836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#discussion_r720848299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/asciinema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    stdenv.cc.cc.lib
+> +  ];
+> +
+> +  patchPhase = ''
+> +    rm Makefile
+> +  '';
+> +
+> +  buildPHase = ":";
 
-diff --git a/pkgs/tools/misc/asciinema/default.nix b/pkgs/tools/misc/asciinema/default.nix
-index 67c324d4aeed..e08d0b5d3f70 100644
---- a/pkgs/tools/misc/asciinema/default.nix
-+++ b/pkgs/tools/misc/asciinema/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "asciinema";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "asciinema";
-     repo = "asciinema";
-     rev = "v${version}";
--    sha256 = "1a2pysxnp6icyd08mgf66xr6f6j0irnfxdpf3fmzcz31ix7l9kc4";
-+    sha256 = "1alcz018jrrpasrmgs8nw775a6pf62xq2xgs54c4mb396prdqy4x";
-   };
- 
-   checkInputs = [ glibcLocales python3Packages.nose ];
+```suggestion
+  donBbuild = true;
+```
