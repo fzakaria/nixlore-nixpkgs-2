@@ -1,39 +1,37 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy-ui: add static assets
-Date: Sun, 03 Oct 2021 07:47:38 +0000
-Message-ID: <140345.c932882644@nixpkgs.nixlore.dev>
-In-Reply-To: <140345@nixpkgs.nixlore.dev>
-References: <140345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.websockets: 9.1 -> 10.0
+Date: Sun, 03 Oct 2021 07:48:14 +0000
+Message-ID: <140351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140345#issuecomment-932882644
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140351
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the executable is hidden. The way to test is to run
-`${nodejs}/bin/node ${unwrapped}/libexec/lemmy-ui/node_modules/lemmy-ui/dist/js/server.js` from a systemd service.
-it also needs a reverse proxy to expose the files assets.
+###### Motivation for this change
+Update to latest upstream release 10.0
 
-This is actually for this PR https://github.com/NixOS/nixpkgs/pull/139174
-upon testing that PR we found out that the assets directory was needed.
-Perhaps we should keep it as part of that PR ?
-to test that PR, you have to do something like
+Change log: https://websockets.readthedocs.io/en/stable/project/changelog.html#id2
 
-```
-  services.lemmy = {
-    enable = false;
-    useLocalPostgres = true;
-    initialisePostgres = true;
-    settings.hostname = "https://lemmy.union.rocks";
-    jwtSecretPath = "/run/secrets/lemmyJwt";
-  };
-  
-  services.caddy.virtualHosts."lemmy.union.rocks" = {
-    extraConfig = ''
-      reverse_proxy 127.0.0.1:1234
-    '';
-  };
-```
-upon enabling that service the domain name will fail with missing assets.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140351
+base-commit: 8aab9796f3f795272abf676d541d50675e14a998
