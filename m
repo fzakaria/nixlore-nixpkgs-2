@@ -1,17 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.0.10 -> 1.0.13
-Date: Sun, 03 Oct 2021 22:22:59 +0000
-Message-ID: <140420.r769680430@nixpkgs.nixlore.dev>
-In-Reply-To: <140420@nixpkgs.nixlore.dev>
-References: <140420@nixpkgs.nixlore.dev>
+Subject: Re: `jd` - JSON diff and patch
+Date: Sun, 03 Oct 2021 22:24:36 +0000
+Message-ID: <140311.c933035386@nixpkgs.nixlore.dev>
+In-Reply-To: <140311@nixpkgs.nixlore.dev>
+References: <140311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140420#pullrequestreview-769680430
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140311#issuecomment-933035386
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@roberth No, not yet. I'm in a hell of a multi-flank wrestle against different simultaneous tasks, atm. :smile:
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+But you are right, it should be straight forward.
+
+I would have hoped to somehow crowd-source this item, though, cause I can't take another context switch atm. :smile:
