@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.digital-ocean: 1.16.0 -> 1.17.0
-Date: Sun, 03 Oct 2021 06:21:56 +0000
-Message-ID: <140348.patch.f022b39125e4@nixpkgs.nixlore.dev>
-In-Reply-To: <140348@nixpkgs.nixlore.dev>
-References: <140348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aerospike: drop blanket -Werror
+Date: Sun, 03 Oct 2021 06:25:44 +0000
+Message-ID: <140306.rc720777369@nixpkgs.nixlore.dev>
+In-Reply-To: <140306.patch.b16aacefa299@nixpkgs.nixlore.dev>
+References: <140306@nixpkgs.nixlore.dev> <140306.patch.b16aacefa299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140348/commits/f022b39125e441c4b17d5034f9369c43b0c5ce52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140306#discussion_r720777369
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/digitalocean/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
+> @@ -15,16 +15,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ];
+> -
+>    preBuild = ''
+>      patchShebangs build/gen_version
+>      substituteInPlace build/gen_version --replace 'git describe' 'echo ${version}'
+> +
+> +    # drop blanket -Werror
+> +    substituteInPlace make_in/Makefile.in --replace '-Werror' ''
 
-diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-index 7ba0d106e25b..f87298cf0875 100644
---- a/pkgs/development/python-modules/digitalocean/default.nix
-+++ b/pkgs/development/python-modules/digitalocean/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "python-digitalocean";
--  version = "1.16.0";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "koalalorenzo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "16fxlfpisj4rcj9dvlifs6bpx42a0sn9b07bnyzwrbhi6nfvkd2g";
-+    sha256 = "1c50ka4y712rr551gq3kdfw7fgfxr4w837sww6yy683yz7m1d1h8";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    substituteInPlace make_in/Makefile.in --replace '-Werror' ""
+```
