@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtbase: add patch from 363880 to fix MySQL support
-Date: Sun, 03 Oct 2021 02:56:06 +0000
-Message-ID: <140019.c932853035@nixpkgs.nixlore.dev>
-In-Reply-To: <140019@nixpkgs.nixlore.dev>
-References: <140019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] common-updater-scripts: fixes
+Date: Sun, 03 Oct 2021 06:08:13 +0000
+Message-ID: <139913.c932870376@nixpkgs.nixlore.dev>
+In-Reply-To: <139913@nixpkgs.nixlore.dev>
+References: <139913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140019#issuecomment-932853035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913#issuecomment-932870376
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets target staging to not needlessly rebuild most of plasma.
+@jtojnar Can you take another look?
