@@ -1,58 +1,35 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wallabag is not loading and console does not work
-Date: Sun, 03 Oct 2021 19:01:14 +0000
-Message-ID: <140408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.toposort: 1.6 -> 1.7
+Date: Sun, 03 Oct 2021 19:04:35 +0000
+Message-ID: <140409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140408
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140409
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Wallabag is not working (the bug could also be me...)
+###### Motivation for this change
+Update to latest upstream release 1.7
 
-### Steps To Reproduce
-1. setup phpfpm for wallabag
-2. create a config
-3. rebuild nixos
+###### Things done
 
-### Expected behavior
-Wallabag should work and console should also work.
-
-For the php environment I use and how I call the console see additional details.
-
-Console output I get:
-```
-Fatal error: Uncaught Symfony\Component\Debug\Exception\ClassNotFoundException: Attempted to load class "DoctrineFixturesBundle" from namespace "Doctrine\Bundle\FixturesBundle".
-Did you forget a "use" statement for another namespace? in /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/app/AppKernel.php:52
-Stack trace:
-#0 /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/Kernel.php(493): AppKernel->registerBundles()
-#1 /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/vendor/symfony/symfony/src/Symfony/Component/HttpKernel/Kernel.php(132): Symfony\Component\HttpKernel\Kernel->initializeBundles()
-#2 /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/vendor/symfony/symfony/src/Symfony/Bundle/FrameworkBundle/Console/Application.php(64): Symfony\Component\HttpKernel\Kernel->boot()
-#3 /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/vendor/symfony/symfony/src/Symfony/Component/Console/Application.php(148): Symfony\Bundle\Framew in /nix/store/s0f8n75h4wraami6fz6l5b1rs58a1x3m-wallabag-2.4.2/app/AppKernel.php on line 52
-```
-### Additional context
-https://git.tissot.de/benneti/nixos/src/branch/master/profiles/server/wallabag/default.nix
-
-### Notify maintainers
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.6, NixOS, 21.05.20210923.d22c3a6 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210830_50a3586`
- - nixpkgs: `/nix/store/05w190gfgrvid91gqs68wj8arnbyxqd0-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: @mweinelt @schneefux 
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/140408
+GitHub: https://github.com/NixOS/nixpkgs/pull/140409
+base-commit: d5735ae18defec17313b82d8002b99ca40dd314e
