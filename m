@@ -1,20 +1,22 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Waydroid
-Date: Sun, 03 Oct 2021 21:22:31 +0000
-Message-ID: <140200.c933027754@nixpkgs.nixlore.dev>
-In-Reply-To: <140200@nixpkgs.nixlore.dev>
-References: <140200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mceinject: init at unstable-2013-01-19
+Date: Sun, 03 Oct 2021 21:22:36 +0000
+Message-ID: <140415.rc720909279@nixpkgs.nixlore.dev>
+In-Reply-To: <140415.patch.e30966365a6f@nixpkgs.nixlore.dev>
+References: <140415@nixpkgs.nixlore.dev> <140415.patch.e30966365a6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140200#issuecomment-933027754
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140415#discussion_r720909279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try:
-```nix
-{ boot.kernelPackages = pkgs.linuxPackages_xanmod; }
-```
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -888,6 +888,12 @@
+>      githubId = 1296771;
+>      name = "Anders Riutta";
+>    };
+> +  arkivm = {
 
-you'll also have to copy/symlink share/waydroid/gbinder.d into /etc
+Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
