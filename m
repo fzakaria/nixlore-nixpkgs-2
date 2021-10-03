@@ -1,27 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema: 2.0.2 -> 2.1.0
-Date: Sun, 03 Oct 2021 18:18:11 +0000
-Message-ID: <140392.c933000408@nixpkgs.nixlore.dev>
-In-Reply-To: <140392@nixpkgs.nixlore.dev>
-References: <140392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rewritefs: 2020-02-21 -> 2021-10-03
+Date: Sun, 03 Oct 2021 18:21:12 +0000
+Message-ID: <140402.merged.1633285272@nixpkgs.nixlore.dev>
+In-Reply-To: <140402@nixpkgs.nixlore.dev>
+References: <140402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140392#issuecomment-933000408
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140402
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- asciinema
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on NixOS x86_64
-- [x] executables tested on NixOS x86_64
-- [x] all depending packages build
+Merged into master as b2a8602bbf81f0c1860c0ffd12015ba857a36563.
