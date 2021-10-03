@@ -1,27 +1,21 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "naveensrinivasan" <naveensrinivasan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Waydroid
-Date: Sun, 03 Oct 2021 16:46:26 +0000
-Message-ID: <140200.rc720855000@nixpkgs.nixlore.dev>
-In-Reply-To: <140200.patch.0aeb28e566ed@nixpkgs.nixlore.dev>
-References: <140200@nixpkgs.nixlore.dev> <140200.patch.0aeb28e566ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pin actions to a full length commit SHA
+Date: Sun, 03 Oct 2021 16:47:31 +0000
+Message-ID: <140301.c932986182@nixpkgs.nixlore.dev>
+In-Reply-To: <140301@nixpkgs.nixlore.dev>
+References: <140301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140200#discussion_r720855000
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140301#issuecomment-932986182
+X-GitHub-Login: naveensrinivasan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgbinder/default.nix b/pkgs/development/libraries/libgbinder/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    "INSTALL_PKGCONFIG_DIR=$(dev)/lib/pkgconfig"
-> +  ];
-> +
-> +  installTargets = [ "install" "install-dev" ];
-> +
-> +  postInstall = ''
-> +    sed -i -e "s@includedir=/usr@includedir=$dev@g" $dev/lib/pkgconfig/$pname.pc
-> +    sed -i -e "s@Cflags: @Cflags: $(pkg-config --cflags libglibutil) @g" $dev/lib/pkgconfig/$pname.pc
+> How many updates will cause this? If we blindly merge all dependabot updates we gain nothing than more work for us. Also I think at least for GitHubs own actions we don't want to pin them to get important updates they might do on their side to reflect API changes etc.
 
-Maybe $PKG_CONFIG would be better here
+> How many updates will cause this?
+I agree with the concern about updates. The other side is you are oblivious to critical updates. Now it gives you the information you can act on whether or not to. 
+
+Why don't you want to get the GitHub-owned actions? 
+Ideally, it shouldn't change. But what happens if they get compromised, this will protect that case.
