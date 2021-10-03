@@ -1,17 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.watchdog: 2.1.5 -> 2.1.6
-Date: Sun, 03 Oct 2021 07:19:05 +0000
-Message-ID: <140312.c932879263@nixpkgs.nixlore.dev>
-In-Reply-To: <140312@nixpkgs.nixlore.dev>
-References: <140312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bespokesynth: init at unstable-2021-09-29
+Date: Sun, 03 Oct 2021 07:19:12 +0000
+Message-ID: <140158.c932879285@nixpkgs.nixlore.dev>
+In-Reply-To: <140158@nixpkgs.nixlore.dev>
+References: <140158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140312#issuecomment-932879263
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140158#issuecomment-932879285
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure if we want to target staging here to cause less rebuilds on master.
-
-Sorry, my bad. I didn't check how we did it for the last update. Should go to `staging`.
+Oh, I missed that one.
+Sorry for the noise!
