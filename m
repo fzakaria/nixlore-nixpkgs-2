@@ -1,15 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.platformdirs: 2.3.0 -> 2.4.0
-Date: Sun, 03 Oct 2021 21:03:45 +0000
-Message-ID: <139513.merged.1633295025@nixpkgs.nixlore.dev>
-In-Reply-To: <139513@nixpkgs.nixlore.dev>
-References: <139513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
+Date: Sun, 03 Oct 2021 23:58:03 +0000
+Message-ID: <139354.c933053887@nixpkgs.nixlore.dev>
+In-Reply-To: <139354@nixpkgs.nixlore.dev>
+References: <139354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139513
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-933053887
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c769dad975b356b1cab7d1df0aed0a7da49b9c8f.
+I'm emulating this PR by adding these lines to my configuration:
+
+```nix
+  environment.etc."egl/egl_external_platform.d/10_nvidia_wayland.json".text = ''
+      {
+        "file_format_version" : "1.0.0",
+        "ICD" : {
+            "library_path" : "/run/opengl-driver/lib/libnvidia-egl-wayland.so"
+        }
+    }
+  '';
+
+  environment.etc."egl/egl_external_platform.d/10_nvidia.json".text = ''
+    {
+      "file_format_version" : "1.0.0",
+      "ICD" : {
+        "library_path" : "/run/opengl-driver/lib/libEGL_nvidia.so"
+      }
+    }
+  '';
+```
+
+And Steam is working now on Gnome on Wayland. I'm having some problems with some softwares like Meshlab and Firefox can't create WebGL contexts.
