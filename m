@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcat: init at unstable-2021-09-06
-Date: Sun, 03 Oct 2021 19:26:58 +0000
-Message-ID: <140202.merged.1633289218@nixpkgs.nixlore.dev>
-In-Reply-To: <140202@nixpkgs.nixlore.dev>
-References: <140202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
+Date: Sun, 03 Oct 2021 19:27:28 +0000
+Message-ID: <140189.rc720875348@nixpkgs.nixlore.dev>
+In-Reply-To: <140189.patch.38aaa7d05cfa@nixpkgs.nixlore.dev>
+References: <140189@nixpkgs.nixlore.dev> <140189.patch.38aaa7d05cfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#discussion_r720875348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cbbffa5b79436da2a3f02dd8e0aa11380facafb.
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -26,22 +26,23 @@ stdenv.mkDerivation (rec {
+> [...]
+>      (substituteAll {
+>        src = ./make-safe-for-sandbox.patch;
+> -      googletest = fetchurl {
+> -        url = "https://github.com/google/googletest/archive/release-1.8.1.tar.gz";
+> -        sha256 = "17147961i01fl099ygxjx4asvjanwdd446nwbq9v8156h98zxwcv";
+> +      googletest = fetchFromGitHub {
+> +        owner = "google";
+> +        repo = "googletest";
+
+Can we use the googletest from nixpkgs?
