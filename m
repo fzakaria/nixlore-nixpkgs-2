@@ -1,29 +1,27 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
-Date: Sun, 03 Oct 2021 10:42:53 +0000
-Message-ID: <140270.rc720808094@nixpkgs.nixlore.dev>
-In-Reply-To: <140270.rc720743385@nixpkgs.nixlore.dev>
-References: <140270@nixpkgs.nixlore.dev> <140270.rc720743385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkraken: init at 1.1.6, nixos/gkraken: init
+Date: Sun, 03 Oct 2021 10:43:55 +0000
+Message-ID: <140309.rc720808193@nixpkgs.nixlore.dev>
+In-Reply-To: <140309.rc720744648@nixpkgs.nixlore.dev>
+References: <140309@nixpkgs.nixlore.dev> <140309.rc720744648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#discussion_r720808094
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140309#discussion_r720808193
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -66,9 +67,11 @@ in stdenvNoCC.mkDerivation rec {
+> diff --git a/pkgs/tools/system/gkraken/default.nix b/pkgs/tools/system/gkraken/default.nix
+> @@ -0,0 +1,78 @@
 > [...]
->  
-> -  nativeBuildInputs = [ perl curl gnumake git bison ];
-> +  nativeBuildInputs = [ perl curl gnumake bison ];
->  
-> -  buildInputs = [ gnat11 flex zlib ];
-> +  buildInputs = [ flex gnat11 zlib ];
+> +    rev = version;
+> +    sha256 = "085zz6m7c3xzsrvkw50gbbz8l9fmswxj2hjya2f52dvgs8daijdy";
+> +  };
 > +
-> +  propagatedBuildInputs = [ git ncurses pkg-config python3Minimal ];
+> +  format = "other";
+> +
+> +  postPatch = ''
+> +    patchShebangs .
 
-> Can we maybe use makeWrapper?
-
-No, because as far as I can tell, these are not run-time dependencies of the code packaged here, but they are meant to be further tools that belong into the Coreboot toolchain.
+Done.
