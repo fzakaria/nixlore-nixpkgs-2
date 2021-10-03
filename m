@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-cli: 0.17.2 -> 0.17.6
-Date: Sun, 03 Oct 2021 06:53:00 +0000
-Message-ID: <139605.merged.1633243980@nixpkgs.nixlore.dev>
-In-Reply-To: <139605@nixpkgs.nixlore.dev>
-References: <139605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
+Date: Sun, 03 Oct 2021 07:33:10 +0000
+Message-ID: <139604.c932881051@nixpkgs.nixlore.dev>
+In-Reply-To: <139604@nixpkgs.nixlore.dev>
+References: <139604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#issuecomment-932881051
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0d3b62ddbbc6e61fe2b6afa65962c899012e16a.
+Okydoke @Ma27, I've rebased onto the latest master and added two more commits addressing your comments, along with another fixing the message of the exception that is thrown in the case that the specified secret file doesn't exist.
