@@ -1,29 +1,30 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] less: improve default settings
-Date: Sun, 03 Oct 2021 14:04:56 +0000
-Message-ID: <139988.c932958240@nixpkgs.nixlore.dev>
-In-Reply-To: <139988@nixpkgs.nixlore.dev>
-References: <139988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] common-updater-scripts: fixes
+Date: Sun, 03 Oct 2021 14:16:51 +0000
+Message-ID: <139913.rc720835583@nixpkgs.nixlore.dev>
+In-Reply-To: <139913.patch.17d18904e2be@nixpkgs.nixlore.dev>
+References: <139913@nixpkgs.nixlore.dev> <139913.patch.17d18904e2be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988#issuecomment-932958240
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913#discussion_r720835583
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 package failed to build:
->   nixos-install-tools
+> diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+> @@ -188,7 +188,11 @@ tempHash=$(printf '%0*d' "$hashLength" 0)
+>  if [[ -n "$sri" ]]; then
+>      # SRI hashes only support base64
+>      # SRI hashes need to declare the hash type as part of the hash
+> -    tempHash="$(nix to-sri --type "$oldHashAlgo" "$tempHash")"
+> +    if [ "$(nix hash --help)" ]; then
 
-This builds fine for me ... ?
+It is probably more reliable to check exit status rather than output.
+You can do something like:
 
+```bash
+if nix hash to-sri sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= >/dev/null 2>&1; then
 ```
-$ git log -1 --oneline
-d4421b66754 (HEAD -> less-lesskey, jerith666/less-lesskey) less: remove use of deprecated lesskey binary format
 
-$ nix build -f default.nix nixos-install-tools
-[1 built]
-
-$ file result
-result: symbolic link to /nix/store/nk077kdmqk3a71h5qyrnqfdgicc05z9y-nixos-install-tools-21.11pre-git
-```
+Should be probably faster than running man as nix does/did.
