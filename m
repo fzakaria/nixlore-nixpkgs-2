@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf: fix build
-Date: Sun, 03 Oct 2021 02:24:55 +0000
-Message-ID: <140331.rc720756583@nixpkgs.nixlore.dev>
-In-Reply-To: <140331.rc720741976@nixpkgs.nixlore.dev>
-References: <140331@nixpkgs.nixlore.dev> <140331.rc720741976@nixpkgs.nixlore.dev>
+Subject: Re: direwolf does not build: libgps API version might be incompatible
+Date: Sun, 03 Oct 2021 02:25:22 +0000
+Message-ID: <140059.closed.1633227922@nixpkgs.nixlore.dev>
+In-Reply-To: <140059@nixpkgs.nixlore.dev>
+References: <140059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140331#discussion_r720756583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140059
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/direwolf/default.nix b/pkgs/applications/radio/direwolf/default.nix
-> @@ -22,22 +22,23 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  patches = [
-> -    ./udev-fix.patch
-> -  ];
-> -
->    postPatch = ''
-> +    substituteInPlace conf/CMakeLists.txt \
-> +      --replace /etc/udev/rules.d/ $out/lib/udev/rules.d/
-
-``${placeholder "out"}``
+Closed.
