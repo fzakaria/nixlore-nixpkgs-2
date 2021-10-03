@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-youtube: 3.2 -> 3.4
-Date: Sun, 03 Oct 2021 14:05:36 +0000
-Message-ID: <140365.r769591174@nixpkgs.nixlore.dev>
-In-Reply-To: <140365@nixpkgs.nixlore.dev>
-References: <140365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add function escapeXML
+Date: Sun, 03 Oct 2021 14:05:42 +0000
+Message-ID: <140356.merged.1633269942@nixpkgs.nixlore.dev>
+In-Reply-To: <140356@nixpkgs.nixlore.dev>
+References: <140356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140365#pullrequestreview-769591174
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140356
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 22d400c028919bd55291416674f60861cfbc364c.
