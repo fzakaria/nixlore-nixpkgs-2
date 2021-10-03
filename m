@@ -1,17 +1,18 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Fri, 01 Oct 2021 18:09:10 +0000
-Message-ID: <119110.c932448142@nixpkgs.nixlore.dev>
-In-Reply-To: <119110@nixpkgs.nixlore.dev>
-References: <119110@nixpkgs.nixlore.dev>
+Subject: Re: VScodium 1.55.0 not working on darwin
+Date: Sun, 03 Oct 2021 04:44:54 +0000
+Message-ID: <119360.c932862313@nixpkgs.nixlore.dev>
+In-Reply-To: <119360@nixpkgs.nixlore.dev>
+References: <119360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-932448142
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119360#issuecomment-932862313
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect this is still blocked on the large lock-files (with no final solution yet).
-
-(and also the small merge conflict)
+the symlink line in the expr is now 
+```
+      ln -s "$out/Applications/${longName}.app/Contents/Resources/app/bin/${sourceExecutableName}" $out/bin/${executableName}
+```
