@@ -1,17 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-check-hook.sh: delete pytest bytecode after install
-Date: Sun, 03 Oct 2021 15:57:11 +0000
-Message-ID: <140179.c932978096@nixpkgs.nixlore.dev>
-In-Reply-To: <140179@nixpkgs.nixlore.dev>
-References: <140179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actionlint: init at 1.6.4
+Date: Sun, 03 Oct 2021 15:58:14 +0000
+Message-ID: <140393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140179#issuecomment-932978096
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140393
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How should packages opt into such hook?
+###### Motivation for this change
 
-Sandro suggested running along with rest of python hooks. Converted it to a new hook and placed it to `postPhases`. While at it added python2 cleanup as well.
+Add https://github.com/rhysd/actionlint
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140393
+base-commit: 584cfacc9651b5ab2a5af0ea1bbc93e0daf5c250
