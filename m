@@ -1,47 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.LaTeXML: 0.8.5 -> 0.8.6
-Date: Sun, 03 Oct 2021 06:41:05 +0000
-Message-ID: <140173.rc720779081@nixpkgs.nixlore.dev>
-In-Reply-To: <140173.rc720601035@nixpkgs.nixlore.dev>
-References: <140173@nixpkgs.nixlore.dev> <140173.rc720601035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.22.11 -> 1.22.15
+Date: Sun, 03 Oct 2021 06:41:38 +0000
+Message-ID: <140349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140173#discussion_r720779081
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140349
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -11353,16 +11353,13 @@ let
-> [...]
->        url = "mirror://cpan/authors/id/B/BR/BRMILLER/${pname}-${version}.tar.gz";
-> -      sha256 = "0dr69rgl4si9i9ww1r4dc7apgb7y6f7ih808w4g0924cvz823s0x";
-> +      sha256 = "1ccvdq7asxq6iw8x8ihwf5xs2mp7fkwm467xy7g8spkznr8wcacm";
->      };
->      outputs = [ "out" "tex" ];
-> -    propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent ImageMagick PodParser TextUnidecode XMLLibXSLT ];
-> -    preCheck = ''
-> -      rm t/931_epub.t # epub test fails
+###### Motivation for this change
 
-This works
-```diff
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6729ed28bc8..6b74bf81c0c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11360,8 +11360,11 @@ let
-     };
-     outputs = [ "out" "tex" ];
-     propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageMagick ImageSize JSONXS LWP ParseRecDescent PodParser TextUnidecode XMLLibXSLT ];
--    preCheck = /* epub test fails: File::Temp considers /build insecure */ ''
--      rm t/931_epub.t
-+    # https://github.com/brucemiller/LaTeXML/issues/1669
-+    postPatch = ''
-+      for file in ./lib/LaTeXML.pm ./lib/LaTeXML/Post/LaTeXImages.pm ./blib/lib/LaTeXML/Post/LaTeXImages.pm ./blib/lib/LaTeXML.pm; do
-+        substituteInPlace "$file" --replace "File::Temp::HIGH" "File::Temp::MEDIUM"
-+      done
-     '';
-     nativeBuildInputs = [ pkgs.makeWrapper ] ++ lib.optional stdenv.isDarwin shortenPerlShebang;
-     makeMakerFlags = "TEXMF=\${tex} NOMKTEXLSR";
-```
+https://github.com/yarnpkg/yarn/releases/tag/v1.22.15
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140349
+base-commit: 976e1fe3fffb6f10c41f6bd0552520a0431c77cf
