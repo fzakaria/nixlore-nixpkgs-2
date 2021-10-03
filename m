@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gkraken: init at 1.1.6, nixos/gkraken: init
-Date: Sun, 03 Oct 2021 00:02:16 +0000
-Message-ID: <140309.rc720744758@nixpkgs.nixlore.dev>
-In-Reply-To: <140309.rc720715206@nixpkgs.nixlore.dev>
-References: <140309@nixpkgs.nixlore.dev> <140309.rc720715206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castor: 0.8.16 -> 0.8.18
+Date: Sun, 03 Oct 2021 00:09:15 +0000
+Message-ID: <140299.merged.1633219755@nixpkgs.nixlore.dev>
+In-Reply-To: <140299@nixpkgs.nixlore.dev>
+References: <140299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140309#discussion_r720744758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140299
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gkraken/default.nix b/pkgs/tools/system/gkraken/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/lib/udev/rules.d
-> +    udev_start=$(expr $(grep -n "_UDEV_RULE =" $src/gkraken/interactor/udev_interactor.py | cut -d':' -f1) + 1)
-> +    udev_end=$(expr $(grep -n "^'''" $src/gkraken/interactor/udev_interactor.py | cut -d':' -f1) - 1)
-> +    sed -n "''${udev_start},''${udev_end}p" $src/gkraken/interactor/udev_interactor.py > $out/lib/udev/rules.d/60-gkraken.rules
-> +  '';
-
-Can we import the file and print out the variable?
+Merged into master as 2cede09b4b2cb1e96869aa8564f414237af65bb4.
