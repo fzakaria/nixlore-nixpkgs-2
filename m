@@ -1,38 +1,33 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sv2v: 0.0.8 -> 0.0.9
-Date: Sun, 03 Oct 2021 01:13:02 +0000
-Message-ID: <140339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sv2v: 0.0.8 -> 0.0.9
+Date: Sun, 03 Oct 2021 01:13:03 +0000
+Message-ID: <140339.patch.a6529ba9b7af@nixpkgs.nixlore.dev>
+In-Reply-To: <140339@nixpkgs.nixlore.dev>
+References: <140339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140339/commits/a6529ba9b7af4eaaff1499f14df6909907af2d30
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update [sv2v](https://github.com/zachjs/sv2v), a tool to convert SystemVerilog to Verilog.
-
-[CHANGELOG.md](https://github.com/zachjs/sv2v/blob/master/CHANGELOG.md).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140339
-base-commit: fa20572bbada24646fa635ef7f71047dcadfc867
+ pkgs/development/haskell-modules/hackage-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 91fb2f1a953a..407c5d391aa3 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -257500,8 +257500,8 @@ self: {
+      }:
+      mkDerivation {
+        pname = "sv2v";
+-       version = "0.0.8";
+-       sha256 = "1zkl0qsg9pg8dl4k5cvq2gbp6alxx1hzhmbdqpm7wdd9z9qag17w";
++       version = "0.0.9";
++       sha256 = "1pb7fwq7nbwliznw14y2hw1rwg8y78kiyv41cdwcz0vlwcp0cqd9";
+        isLibrary = false;
+        isExecutable = true;
+        executableHaskellDepends = [
