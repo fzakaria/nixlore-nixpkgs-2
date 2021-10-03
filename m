@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
-Date: Sun, 03 Oct 2021 02:44:29 +0000
-Message-ID: <139144.rc720758257@nixpkgs.nixlore.dev>
-In-Reply-To: <139144.patch.b12790f5cdfd@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev> <139144.patch.b12790f5cdfd@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 02:45:44 +0000
+Message-ID: <139144.rc720758349@nixpkgs.nixlore.dev>
+In-Reply-To: <139144.patch.fc18bab5661f@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev> <139144.patch.fc18bab5661f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#discussion_r720758257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#discussion_r720758349
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-terminal/default.nix b/pkgs/desktops/gnome/core/gnome-terminal/default.nix
-> @@ -56,11 +62,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/nv-codec-headers/11_x.nix b/pkgs/development/libraries/nv-codec-headers/11_x.nix
+> @@ -0,0 +1,29 @@
 > [...]
->  
-> -  # Silly ./configure, it looks for dbus file from gnome-shell in the
-> +  # Silly build system, it looks for dbus file from gnome-shell in the
->    # installation tree of the package it is configuring.
->    postPatch = ''
-> -    substituteInPlace configure --replace '$(eval echo $(eval echo $(eval echo ''${dbusinterfacedir})))/org.gnome.ShellSearchProvider2.xml' "${gnome.gnome-shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
-> -    substituteInPlace src/Makefile.in --replace '$(dbusinterfacedir)/org.gnome.ShellSearchProvider2.xml' "${gnome.gnome-shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml"
-> +    substituteInPlace src/meson.build --replace "gt_prefix / gt_dbusinterfacedir / 'org.gnome.ShellSearchProvider2.xml'" "'${gnome.gnome-shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml'"
+> +
+> +  makeFlags = [
+> +    "PREFIX=$(out)"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "FFmpeg version of headers for NVENC";
+> +    homepage = "https://ffmpeg.org/";
 
 ```suggestion
-    substituteInPlace src/meson.build \
-      --replace "gt_prefix / gt_dbusinterfacedir / 'org.gnome.ShellSearchProvider2.xml'" \
-      "'${gnome.gnome-shell}/share/dbus-1/interfaces/org.gnome.ShellSearchProvider2.xml'"
+    homepage = "https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git";
 ```
