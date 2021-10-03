@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
-Date: Sun, 03 Oct 2021 15:55:28 +0000
-Message-ID: <140386.rc720848431@nixpkgs.nixlore.dev>
-In-Reply-To: <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
-References: <140386@nixpkgs.nixlore.dev> <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lwan: 0.3 -> 0.4
+Date: Sun, 03 Oct 2021 15:56:21 +0000
+Message-ID: <140387.merged.1633276581@nixpkgs.nixlore.dev>
+In-Reply-To: <140387@nixpkgs.nixlore.dev>
+References: <140387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#discussion_r720848431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140387
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
-> @@ -0,0 +1,61 @@
-> +{ stdenv, lib, pkgs, autoPatchelfHook, buildKodiAddon, ... }:
-
-```suggestion
-{ stdenv, lib, autoPatchelfHook, buildKodiAddon }:
-```
+Merged into master as 584cfacc9651b5ab2a5af0ea1bbc93e0daf5c250.
