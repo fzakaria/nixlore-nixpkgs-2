@@ -1,42 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreboot-toolchain: Introduce update script
-Date: Sun, 03 Oct 2021 15:49:44 +0000
-Message-ID: <140383.rc720847702@nixpkgs.nixlore.dev>
-In-Reply-To: <140383.patch.28383a922e56@nixpkgs.nixlore.dev>
-References: <140383@nixpkgs.nixlore.dev> <140383.patch.28383a922e56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
+Date: Sun, 03 Oct 2021 15:49:45 +0000
+Message-ID: <140386.rc720847705@nixpkgs.nixlore.dev>
+In-Reply-To: <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
+References: <140386@nixpkgs.nixlore.dev> <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140383#discussion_r720847702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#discussion_r720847705
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/update.sh b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    };
-> +  }
-> +EOF
+> +    stdenv.cc.cc.lib
+> +  ];
 > +
-> +done
+> +  patchPhase = ''
+> +    rm Makefile
+> +  '';
 > +
-> +echo ']' >> pkgs/coreboot/.files.nix.tmp
-> +mv pkgs/coreboot/.files.nix.tmp pkgs/coreboot/files.nix
+> +  buildPHase = ":";
 
-```suggestion
-	cat << EOF >> $tmp
-  {
-    name = "$name";
-    archive = fetchurl {
-      sha256 = "$hash";
-      url = "$url";
-    };
-  }
-EOF
-
-done
-
-echo ']' >> $tmp
-mv $tmp pkgs/coreboot/files.nix
-```
+Typo.
