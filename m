@@ -1,31 +1,39 @@
-From: "almostnobody" <1583339+almostnobody@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] fix license to lib.licenses.unfree
-Date: Sun, 03 Oct 2021 15:20:55 +0000
-Message-ID: <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <140386@nixpkgs.nixlore.dev>
-References: <140386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lwan: 0.3 -> 0.4
+Date: Sun, 03 Oct 2021 15:21:04 +0000
+Message-ID: <140387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386/commits/1b3f31f56ed1f0388756e079b524850e4b37f664
-X-GitHub-Login: almostnobody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140387
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi-packages/elementum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
-index 02afd3d46a52..f6b4196b85c2 100644
---- a/pkgs/applications/video/kodi-packages/elementum/default.nix
-+++ b/pkgs/applications/video/kodi-packages/elementum/default.nix
-@@ -47,7 +47,7 @@ buildKodiAddon rec {
-   meta = with lib; {
-     homepage = "https://elementumorg.github.io/";
-     description = "Elementum addon is an addon for Kodi, that manages your virtual library, syncs with your Trakt account .";
--    license = licenses.gpl2;
-+    license = lib.licenses.unfree;
-     maintainers = with maintainers; [ almostnobody ];
-   };
- }
+###### Motivation for this change
+ChangeLog: https://github.com/lpereira/lwan/releases/tag/v0.4
+
+Primary motivation for this is to get it building with glibc-2.34
+for #133431.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140387
+base-commit: 0b672c78ab67e9611f66714a5016ce37bd19a4d4
