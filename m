@@ -1,34 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to use linux-libre kernel package?
-Date: Sun, 03 Oct 2021 09:17:34 +0000
-Message-ID: <140354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sv2v: 0.0.8 -> 0.0.9
+Date: Sun, 03 Oct 2021 09:17:44 +0000
+Message-ID: <140339.c932895413@nixpkgs.nixlore.dev>
+In-Reply-To: <140339@nixpkgs.nixlore.dev>
+References: <140339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140354
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140339#issuecomment-932895413
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey,
-I'm trying to use the linux-libre kernel in NixOS. What is the correct way to achieve this?
-
-Setting `kernelPackages = pkgs.linuxPackages_libre;` results in:
-```
-error: attribute 'linuxPackages_libre' missing, at /etc/nixos/configuration.nix:65:22
-```
-
-Setting `kernelPackages = pkgs.linux-libre` in:
-```
-error: attribute 'extend' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/boot/kernel.nix:40:31
-```
-
-`kernelPackages = pkgs.linuxKernel.packages.linux_libre;`:
-```
-error: attribute 'linuxKernel' missing, at /etc/nixos/configuration.nix:65:22
-```
-
-Still no luck :,(
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/140354
+`hackage-packages.nix` is generated automatically, so your change would be rolled back likely. Since 0.0.9 is on hackage, it'll land in `haskellPackages` automatically the next time we fetch updates from Hackage. In that sense, there's nothing for you to do other than wait for it to happen :)
