@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/doc: clean up defaults and examples
-Date: Sun, 03 Oct 2021 09:36:46 +0000
-Message-ID: <136909.c932898104@nixpkgs.nixlore.dev>
-In-Reply-To: <136909@nixpkgs.nixlore.dev>
-References: <136909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_uthash:_2.1.0_=E2=86=92_2.3.0?=
+Date: Sun, 03 Oct 2021 10:48:39 +0000
+Message-ID: <136904.merged.1633258119@nixpkgs.nixlore.dev>
+In-Reply-To: <136904@nixpkgs.nixlore.dev>
+References: <136904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#issuecomment-932898104
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136904
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this carry over to nixos-search? Maybe @garbas knows how that should work.
-
-I'll take care of porting this to home-manager and nixos-search once this is merged
+Merged into staging as d8a0a2e059cb0813092d5eae43952ae6d5a4a3e3.
