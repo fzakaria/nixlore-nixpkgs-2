@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wgpu: init at 0.10.0
-Date: Sun, 03 Oct 2021 23:11:17 +0000
-Message-ID: <140419.rc720939368@nixpkgs.nixlore.dev>
-In-Reply-To: <140419.rc720918064@nixpkgs.nixlore.dev>
-References: <140419@nixpkgs.nixlore.dev> <140419.rc720918064@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 23:20:35 +0000
+Message-ID: <140419.rc720941777@nixpkgs.nixlore.dev>
+In-Reply-To: <140419.rc720916459@nixpkgs.nixlore.dev>
+References: <140419@nixpkgs.nixlore.dev> <140419.rc720916459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140419#discussion_r720939368
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140419#discussion_r720941777
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/graphics/wgpu/default.nix b/pkgs/tools/graphics/wgpu/default.nix
 > @@ -0,0 +1,35 @@
 > [...]
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
-> +  '';
+> +  pname = "wgpu";
+> +  version = "0.10.0";
 > +
-> +  meta = with lib; {
-> +    description = "Safe and portable GPU abstraction in Rust, implementing WebGPU API.";
-> +    homepage = "https://wgpu.rs/";
-> +    license = with licenses; [ asl20 /* or */ mit ];
-> +    maintainers = with maintainers; [ erictapen ];
+> +  src = fetchFromGitHub {
+> +    owner = "gfx-rs";
+> +    repo = pname;
+> +    rev = "9da5c1d3a026c275feb57606b8c8d61f82b43386";
+> +    sha256 = "sha256-DcIMP06tlMxI16jqpKqei32FY8h7z41Nvygap2MQC8A=";
 
-Done.
+my bad
