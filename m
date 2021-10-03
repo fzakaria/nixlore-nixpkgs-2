@@ -1,38 +1,17 @@
-From: "Colin Nelson" <colin@orthros.dev>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawterm: unstable-2021-08-02 -> 2021-10-02
-Date: Sun, 03 Oct 2021 04:01:36 +0000
-Message-ID: <140341.patch.4d265879d0e4@nixpkgs.nixlore.dev>
-In-Reply-To: <140341@nixpkgs.nixlore.dev>
-References: <140341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix escape on updateScript of fluxcd, k3s, linode-cli
+Date: Sun, 03 Oct 2021 04:16:02 +0000
+Message-ID: <140300.r769543781@nixpkgs.nixlore.dev>
+In-Reply-To: <140300@nixpkgs.nixlore.dev>
+References: <140300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140341/commits/4d265879d0e4371b17a9db135ce6d9481780e3c8
-X-GitHub-Login: orthros
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140300#pullrequestreview-769543781
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/drawterm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
-index d3785a737f9c..f694cb935b42 100644
---- a/pkgs/tools/admin/drawterm/default.nix
-+++ b/pkgs/tools/admin/drawterm/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawterm";
--  version = "unstable-2021-08-02";
-+  version = "unstable-2021-10-02";
- 
-   src = fetchgit {
-     url = "git://git.9front.org/plan9front/drawterm";
--    rev = "a130d441722ac3f759d2d83b98eb6aef7e84f97e";
--    sha256 = "R+W1XMqQqCrMwgX9lHRhxJPG6ZOvtQrU6HUsKfvfrBQ=";
-+    rev = "c6f547e1a46ebbf7a290427fe3a0b66932d671a0";
-+    sha256 = "09v2vk5s23q0islfz273pqy696zhzh3gqi25hadr54lif0511wsl";
-   };
- 
-   buildInputs = [
+Reviewed-by: euank <euank@users.noreply.github.com>
