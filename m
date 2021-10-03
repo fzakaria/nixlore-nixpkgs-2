@@ -1,15 +1,15 @@
-From: "andyrichardson" <andyrichardson@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui 8.1.1 -> 8.2.0
-Date: Sat, 02 Oct 2021 23:33:59 +0000
-Message-ID: <139235.c932833988@nixpkgs.nixlore.dev>
-In-Reply-To: <139235@nixpkgs.nixlore.dev>
-References: <139235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pipewire: 0.3.36 -> 0.3.38
+Date: Sun, 03 Oct 2021 00:30:16 +0000
+Message-ID: <139451.merged.1633221016@nixpkgs.nixlore.dev>
+In-Reply-To: <139451@nixpkgs.nixlore.dev>
+References: <139451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139235#issuecomment-932833988
-X-GitHub-Login: andyrichardson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139451
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this @emptyflask - would love to see this merged now that 1password is not allowing 8.1.1 clients to launch
+Merged into master as 21b1cfe68404faf6082e8266d7ee1e10171a4fea.
