@@ -1,34 +1,33 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: Update vanilla keys.
-Date: Sun, 03 Oct 2021 12:40:49 +0000
-Message-ID: <140368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: Update vanilla keys.
+Date: Sun, 03 Oct 2021 12:40:50 +0000
+Message-ID: <140368.patch.729c241932fa@nixpkgs.nixlore.dev>
+In-Reply-To: <140368@nixpkgs.nixlore.dev>
+References: <140368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140368/commits/729c241932faee3ef9aeeeca1a861a4bc1aaf96a
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I bought a new Yubikeys and deprecated the one I previous used : )
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140368
-base-commit: d7fde9116c5da8884a6587bf7d08bb93cd85242d
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eaee7514a166..7b2356094ea0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11508,8 +11508,8 @@
+     githubId = 25173827;
+     name = "Vanilla";
+     keys = [{
+-      longkeyid = "rsa4096/0x4DFA2BDD7305E739";
+-      fingerprint = "5C16 5178 7DE2 EE5A AF98  3EA3 4DFA 2BDD 7305 E739";
++      longkeyid = "rsa4096/0x3750028ED04FA42E";
++      fingerprint = "2649 340C C909 F821 D251  6714 3750 028E D04F A42E";
+     }];
+   };
+   vanschelven = {
