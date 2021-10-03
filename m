@@ -1,50 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.toposort: 1.6 -> 1.7
-Date: Sun, 03 Oct 2021 19:04:36 +0000
-Message-ID: <140409.patch.52be208f205b@nixpkgs.nixlore.dev>
-In-Reply-To: <140409@nixpkgs.nixlore.dev>
-References: <140409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcat: init at unstable-2021-09-06
+Date: Sun, 03 Oct 2021 19:04:50 +0000
+Message-ID: <140202.rc720872600@nixpkgs.nixlore.dev>
+In-Reply-To: <140202.rc720737847@nixpkgs.nixlore.dev>
+References: <140202@nixpkgs.nixlore.dev> <140202.rc720737847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140409/commits/52be208f205b3e4ae40f1ce912c29d9db1273c65
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202#discussion_r720872600
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/toposort/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/misc/webcat/default.nix b/pkgs/tools/misc/webcat/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  pname = "webcat";
+> +  version = "unstable-20210906";
+> +
+> +  src = fetchgit {
+> +    url = "https://codeberg.org/rumpelsepp/webcat.git";
+> +    rev = "57a65558f0affac0b2f8f4831c52964eb9ad5386";
+> +    sha256 = "15c62sjr15l5hwkvc4xarfn76341wi16pjv9qbr1agaz1vqgr6rd";
+> +  };
 
-diff --git a/pkgs/development/python-modules/toposort/default.nix b/pkgs/development/python-modules/toposort/default.nix
-index 540835c7e310..e72ed9294e84 100644
---- a/pkgs/development/python-modules/toposort/default.nix
-+++ b/pkgs/development/python-modules/toposort/default.nix
-@@ -5,19 +5,23 @@
- 
- buildPythonPackage rec {
-   pname = "toposort";
--  version = "1.6";
-+  version = "1.7";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a7428f56ef844f5055bb9e9e44b343983773ae6dce0fe5b101e08e27ffbd50ac";
-+    sha256 = "sha256-3cIYLEKRKkQFEb1/9dPmocq8Osy8Z0oyWMjEHL+7ISU=";
-   };
- 
-+  pythonImportsCheck = [
-+    "toposort"
-+  ];
-+
-   meta = with lib; {
-     description = "A topological sort algorithm";
--    homepage = "https://pypi.python.org/pypi/toposort/1.1";
-+    homepage = "https://pypi.python.org/pypi/toposort/";
-     maintainers = with maintainers; [ tstrobel ];
-     platforms = platforms.unix;
-     license = licenses.asl20;
-   };
--
- }
+Done
