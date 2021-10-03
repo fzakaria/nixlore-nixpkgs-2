@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
-Date: Sat, 02 Oct 2021 19:21:14 +0000
-Message-ID: <130785.rc720718285@nixpkgs.nixlore.dev>
-In-Reply-To: <130785.patch.29274facde53@nixpkgs.nixlore.dev>
-References: <130785@nixpkgs.nixlore.dev> <130785.patch.29274facde53@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 19:39:39 +0000
+Message-ID: <130785.rc720876852@nixpkgs.nixlore.dev>
+In-Reply-To: <130785.rc720718285@nixpkgs.nixlore.dev>
+References: <130785@nixpkgs.nixlore.dev> <130785.rc720718285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#discussion_r720718285
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#discussion_r720876852
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "test_expression_diff"
 > +    "test_bpo_2142_workaround"
 
-```suggestion
-    # Fails on some darwin systems and hydra
-    # see https://github.com/NixOS/nixpkgs/pull/130785
-    "test_bpo_2142_workaround"
-```
+Apologies for forgetting all about this.
