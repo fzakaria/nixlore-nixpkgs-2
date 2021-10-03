@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] analog: Fix substitution so it can find its language files
-Date: Sat, 02 Oct 2021 19:34:56 +0000
-Message-ID: <133540.c932809717@nixpkgs.nixlore.dev>
-In-Reply-To: <133540@nixpkgs.nixlore.dev>
-References: <133540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add extraConfig
+Date: Sun, 03 Oct 2021 18:49:32 +0000
+Message-ID: <133318.closed.1633286972@nixpkgs.nixlore.dev>
+In-Reply-To: <133318@nixpkgs.nixlore.dev>
+References: <133318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133540#issuecomment-932809717
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133318
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #140313 for `release-21.05`.
+Closed without merging.
