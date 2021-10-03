@@ -1,19 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arpack fails to build under aarch64 Darwin
-Date: Sun, 03 Oct 2021 18:28:40 +0000
-Message-ID: <140041.c933001895@nixpkgs.nixlore.dev>
-In-Reply-To: <140041@nixpkgs.nixlore.dev>
-References: <140041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] common-updater-scripts: fixes
+Date: Sun, 03 Oct 2021 18:32:06 +0000
+Message-ID: <139913.r769614603@nixpkgs.nixlore.dev>
+In-Reply-To: <139913@nixpkgs.nixlore.dev>
+References: <139913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140041#issuecomment-933001895
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139913#pullrequestreview-769614603
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think `gfortran` couldn't possibly work otherwise.
-> 
-> But doesn't it work on x86_64 Darwin?
+Approved.
 
-@graham33 perhaps you could help us - does arpack and/or octave build currently on x86_64 Darwin?
+Looks great now.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
