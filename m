@@ -1,27 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chia: 1.2.7 -> 1.2.9
-Date: Sun, 03 Oct 2021 21:26:03 +0000
-Message-ID: <140148.rc720909650@nixpkgs.nixlore.dev>
-In-Reply-To: <140148.patch.a867c65d399a@nixpkgs.nixlore.dev>
-References: <140148@nixpkgs.nixlore.dev> <140148.patch.a867c65d399a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neuron-nvim: init at 2021-03-20
+Date: Sun, 03 Oct 2021 21:26:32 +0000
+Message-ID: <140404.c933028262@nixpkgs.nixlore.dev>
+In-Reply-To: <140404@nixpkgs.nixlore.dev>
+References: <140404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140148#discussion_r720909650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140404#issuecomment-933028262
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-> @@ -7,25 +7,16 @@
-> [...]
->      fetchSubmodules = true;
-> -    sha256 = "sha256-yjpBB51EgaJvFdfhC1AG5N7H5u6aJwD1UqJqIv22QpQ=";
-> +    sha256 = "sha256-ZDWkVCga/NsKOnj5HP0lnmnX6vqw+I0b3a1Wr1t1VN0=";
->    };
->  
-> -  patches = [
-> -    # Allow later websockets release, https://github.com/Chia-Network/chia-blockchain/pull/6304
-> -    (fetchpatch {
+Result of `nixpkgs-review pr 140404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove the unused fetchpatch from inputs.
+  24 packages built:
+
+- spacevim
+- vimPlugins.chadtree
+- vimPlugins.cmp_luasnip
+- vimPlugins.crates-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.feline-nvim
+- vimPlugins.goto-preview
+- vimPlugins.luasnip
+- vimPlugins.neogit
+- vimPlugins.neuron-nvim
+- vimPlugins.nginx-vim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-code-action-menu
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.nvim-web-devicons
+- vimPlugins.open-browser (vimPlugins.open-browser-vim)
+- vimPlugins.quickrun (vimPlugins.vim-quickrun)
+- vimPlugins.splitjoin-vim
+- vimPlugins.vim-flog
+- vimPlugins.vim-go
+- vimPlugins.vimtex
+- vimPlugins.wilder-nvim
