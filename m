@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] less: improve default settings
-Date: Sun, 03 Oct 2021 10:39:55 +0000
-Message-ID: <139988.r769570899@nixpkgs.nixlore.dev>
-In-Reply-To: <139988@nixpkgs.nixlore.dev>
-References: <139988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtbase: add patch from 363880 to fix MySQL support
+Date: Sun, 03 Oct 2021 13:05:28 +0000
+Message-ID: <140019.c932947532@nixpkgs.nixlore.dev>
+In-Reply-To: <140019@nixpkgs.nixlore.dev>
+References: <140019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988#pullrequestreview-769570899
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140019#issuecomment-932947532
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Much better, now Git is behaving as expected again.
+> Lets target staging to not needlessly rebuild most of plasma.
+
+What do you mean, @SuperSandro2000 - this PR is already targetted against `staging` - should it target another staging branch?
