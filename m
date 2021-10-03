@@ -1,30 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: init at 0.95a-RC15
-Date: Sun, 03 Oct 2021 00:10:28 +0000
-Message-ID: <140064.rc720745349@nixpkgs.nixlore.dev>
-In-Reply-To: <140064.patch.cfd7037d2a01@nixpkgs.nixlore.dev>
-References: <140064@nixpkgs.nixlore.dev> <140064.patch.cfd7037d2a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: set mainProgram to redis-cli
+Date: Sun, 03 Oct 2021 00:10:53 +0000
+Message-ID: <140335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140064#discussion_r720745349
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140335
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs} \
-> +      --run "mkdir -p \$XDG_DATA_HOME/starsector; cd $out"
-> +    ln -s $out/starsector.sh $out/bin/starsector
-> +  '';
-> +
-> +  # it tries to run everything with relative paths, which makes it CWD dependent
-> +  # also point mod, screenshot, and save directory to $XDG_DATA_HOME
-> +  prePatch = ''
+###### Motivation for this change
 
-```suggestion
-  postPatch = ''
-```
-If you still know from where you got this please pin point me to it so that we can fix it.
+cc @berdario @globin @marsam
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140335
+base-commit: 3c37b06f2821c7f35986150474b62bc69afe984f
