@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn/openssh_gssapi: Add CVE-2021-41617
-Date: Sun, 03 Oct 2021 16:21:28 +0000
-Message-ID: <140371.merged.1633278088@nixpkgs.nixlore.dev>
-In-Reply-To: <140371@nixpkgs.nixlore.dev>
-References: <140371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] openssh_hpn/openssh_gssapi: Add CVE-2021-41617
+Date: Sun, 03 Oct 2021 16:26:26 +0000
+Message-ID: <140395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140371
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140395
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb71590084258a79242e916d1595f3bab220d13b.
+Bot-based backport to `release-21.05`, triggered by a label in #140371.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140395
+base-commit: 7aa0a65b007337549a69a9183a20fced52d8a39a
