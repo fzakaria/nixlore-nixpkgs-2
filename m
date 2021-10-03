@@ -1,72 +1,34 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `programs.ccache.enable` + `.packageNames` has no effect
-Date: Sun, 03 Oct 2021 19:07:42 +0000
-Message-ID: <140410@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_iosevka:_10.0.0_=E2=86=92_10.3.1?=
+Date: Sun, 03 Oct 2021 19:09:08 +0000
+Message-ID: <140411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140410
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140411
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Enabling ccache seems to have no effect. Repeated builds aren't sped up, the cache seems to remain empty.
+###### Motivation for this change
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `ccache`:
-  ```nix
-  programs.ccache.enable = true;
-  programs.ccache.packageNames = [ "kalendar" "qt5" "qt5.qtbase" "kdeFrameworks" ];
-  ```
-2. `nixos-rebuild switch`
-3. Build one of the listed packages
-4. Check the cache:
-  ```console
-$ du -sh /var/cache/ccache
-4.0K    /var/cache/ccache
-$ nix-ccache --show-stats                 
-Summary:
-  Hits:               0 /    0
-    Direct:           0 /    0
-    Preprocessed:     0 /    0
-  Misses:             0
-    Direct:           0
-    Preprocessed:     0
-Primary storage:
-  Hits:               0 /    0
-  Misses:             0
-  Cache size (GB): 0.00 / 5.00 (0.00 %)
+###### Things done
 
-Use the -v/--verbose option for more details.
-  ```
-
-### Expected behavior
-- `ccache` is being used when building packages
-- objects accumulate in the cache
-
-### Notify maintainers
-There is no recent maintenance of the `programs/ccache.nix` module besides generic changes/fixes.
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.66, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.11pre319562.c21ba4f7bb4, unstable-small-21.11pre319918.96606addced"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: programs.ccache
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/140410
+GitHub: https://github.com/NixOS/nixpkgs/pull/140411
+base-commit: d5735ae18defec17313b82d8002b99ca40dd314e
