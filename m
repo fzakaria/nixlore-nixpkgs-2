@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: init at 0.15.1
-Date: Sun, 03 Oct 2021 16:54:36 +0000
-Message-ID: <140279.rc720856035@nixpkgs.nixlore.dev>
-In-Reply-To: <140279.patch.2803b68946db@nixpkgs.nixlore.dev>
-References: <140279@nixpkgs.nixlore.dev> <140279.patch.2803b68946db@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.merlin:_4.1_=E2=86=92_4.3.1?=
+Date: Sun, 03 Oct 2021 16:59:27 +0000
+Message-ID: <140377.merged.1633280367@nixpkgs.nixlore.dev>
+In-Reply-To: <140377@nixpkgs.nixlore.dev>
+References: <140377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140279#discussion_r720856035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140377
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    aioconsole
-> +    aiohttp
-> +    websockets
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Remove parsing of requirements.txt which doesn't exist
-> +    sed -i -e '6,7d' setup.py
-
-This is not really future proof. Can we use a patch instead?
+Merged into master as d7442dc613f8ba6d105b46b845dddbb2fc350b19.
