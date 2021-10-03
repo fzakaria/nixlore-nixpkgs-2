@@ -1,17 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libressl: 3.2.5 -> 3.4.0, enable tests, add patch for CVE-2021-41581
-Date: Sun, 03 Oct 2021 16:05:38 +0000
-Message-ID: <139545.c932979698@nixpkgs.nixlore.dev>
-In-Reply-To: <139545@nixpkgs.nixlore.dev>
-References: <139545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin: unwrap executable name for resource name
+Date: Sun, 03 Oct 2021 16:55:44 +0000
+Message-ID: <139459.rc720856206@nixpkgs.nixlore.dev>
+In-Reply-To: <139459.patch.60679c15e319@nixpkgs.nixlore.dev>
+References: <139459@nixpkgs.nixlore.dev> <139459.patch.60679c15e319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139545#issuecomment-932979698
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139459#discussion_r720856206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, including patch for https://nvd.nist.gov/vuln/detail/CVE-2021-41581 now - a single byte stack over-read.
+> diff --git a/pkgs/desktops/plasma-5/kwin/0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch b/pkgs/desktops/plasma-5/kwin/0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
+> @@ -8,22 +8,32 @@ Because it's completely bypassing argv0! This looks at the executable
+>  file in-use according to the kernel!
+> 
+>  Wrappers cannot affect the `/proc/.../exe` symlink!
+> +
+> +Co-authored-by: Yaroslav Bolyukin <iam@lach.pw>
+>  ---
 
-Also enabling tests, passing for me on linux x86_64 and macos 10.15.
+```suggestion
+```
