@@ -1,31 +1,22 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hqplayerd: do not make manual depend on (unfree) hqplayerd
-Date: Sun, 03 Oct 2021 10:28:51 +0000
-Message-ID: <140361.patch.2b0a7ef8f2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <140361@nixpkgs.nixlore.dev>
-References: <140361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior: 2.5.3 -> 2.6.0
+Date: Sun, 03 Oct 2021 10:30:02 +0000
+Message-ID: <140360.c932913414@nixpkgs.nixlore.dev>
+In-Reply-To: <140360@nixpkgs.nixlore.dev>
+References: <140360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140361/commits/2b0a7ef8f2e234470315e89c43765cb2258b2afe
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140360#issuecomment-932913414
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/hqplayerd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`nixpkgs-review` result on `x86_64-linux`:
+```
+11 packages updated:
+gnome-shell-extension-taskwhisperer ptask python3.8-bugwarrior python3.8-tasklib python3.8-taskw python3.9-bugwarrior python3.9-tasklib python3.9-taskw tasknc taskwarrior (2.5.3 → 2.6.0) vit
 
-diff --git a/nixos/modules/services/audio/hqplayerd.nix b/nixos/modules/services/audio/hqplayerd.nix
-index d549ac77e0e5..416d12ce2172 100644
---- a/nixos/modules/services/audio/hqplayerd.nix
-+++ b/nixos/modules/services/audio/hqplayerd.nix
-@@ -63,7 +63,7 @@ in
-         description = ''
-           HQplayer daemon configuration, written to /etc/hqplayer/hqplayerd.xml.
- 
--          Refer to ${pkg}/share/doc/hqplayerd/readme.txt for possible values.
-+          Refer to share/doc/hqplayerd/readme.txt in the hqplayerd derivation for possible values.
-         '';
-       };
-     };
+11 packages built:
+gnomeExtensions.taskwhisperer ptask python38Packages.bugwarrior python38Packages.tasklib python38Packages.taskw python39Packages.bugwarrior python39Packages.tasklib python39Packages.taskw tasknc taskwarrior vit
+```
