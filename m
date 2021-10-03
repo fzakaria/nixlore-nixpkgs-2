@@ -1,16 +1,15 @@
-From: "alex-robbins" <alex-robbins@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_GNOME_Tweaks_=E2=80=9CSuspend_when_lid_is_closed=E2=80=9D_b?= =?utf-8?q?roken?=
-Date: Sun, 03 Oct 2021 00:45:26 +0000
-Message-ID: <136066.c932841216@nixpkgs.nixlore.dev>
-In-Reply-To: <136066@nixpkgs.nixlore.dev>
-References: <136066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
+Date: Sun, 03 Oct 2021 09:55:07 +0000
+Message-ID: <136254.c932900444@nixpkgs.nixlore.dev>
+In-Reply-To: <136254@nixpkgs.nixlore.dev>
+References: <136254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136066#issuecomment-932841216
-X-GitHub-Login: alex-robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#issuecomment-932900444
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #140336 for this:
-> Additionally, the setting creates ~/.config/autostart/ignore-lid-switch-tweak.desktop which contains a store path, which might break on garbage collection.
+That's it, no more references to `python36Packages`.
