@@ -1,29 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Submit/fix vega lite
-Date: Sun, 03 Oct 2021 14:47:32 +0000
-Message-ID: <139876.rc720839525@nixpkgs.nixlore.dev>
-In-Reply-To: <139876.patch.7ce83b83ed82@nixpkgs.nixlore.dev>
-References: <139876@nixpkgs.nixlore.dev> <139876.patch.7ce83b83ed82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keystore-explorer: use latest available lts java version to run
+Date: Sun, 03 Oct 2021 14:48:55 +0000
+Message-ID: <139971.c932966516@nixpkgs.nixlore.dev>
+In-Reply-To: <139971@nixpkgs.nixlore.dev>
+References: <139971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139876#discussion_r720839525
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139971#issuecomment-932966516
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -387,18 +387,20 @@ let
-> [...]
-> -            --replace "npx -p vega vg2pdf"  "${self.vega-cli}/bin/vg2pdf"
-> -          substituteInPlace $out/lib/node_modules/vega-lite/bin/vl2svg \
-> -            --replace "npx -p vega vg2svg"  "${self.vega-cli}/bin/vg2svg"
-> -          substituteInPlace $out/lib/node_modules/vega-lite/bin/vl2png \
-> -            --replace "npx -p vega vg2png"  "${self.vega-cli}/bin/vg2png"
-> +          cd node_modules
-> +          vega_dependencies=$(ls ${self.vega-cli}/lib/node_modules/vega-cli/node_modules)
-> +          for dep in $vega_dependencies; do
-
-```suggestion
-          for dep in ${self.vega-cli}/lib/node_modules/vega-cli/node_modules/*; do
-```
+/marvin opt-in
+/marvin status needs_reviewer
