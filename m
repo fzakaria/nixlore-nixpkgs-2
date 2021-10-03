@@ -1,38 +1,98 @@
 From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] keycloak: wrap all the shell scripts
-Date: Sun, 03 Oct 2021 18:28:06 +0000
-Message-ID: <140406.patch.a12b2ce73c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] keycloak-metrics-spi: init at 2.5.3
+Date: Sun, 03 Oct 2021 18:28:07 +0000
+Message-ID: <140406.patch.6f5636223cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <140406@nixpkgs.nixlore.dev>
 References: <140406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406/commits/a12b2ce73c8cd2c2e1d7b469b205d5b93ec0949f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406/commits/6f5636223cf615d2c304c8335ee072726d775191
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of these just need JAVA_HOME, but a few assume that java is in PATH
 ---
- pkgs/servers/keycloak/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/tests/keycloak.nix                      | 16 +++++++++++-
+ pkgs/servers/keycloak/all-plugins.nix         |  1 +
+ .../keycloak/keycloak-metrics-spi/default.nix | 26 +++++++++++++++++++
+ 3 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 5913da777713..d9797de6d174 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -51,9 +51,11 @@ stdenv.mkDerivation rec {
-       ln -s ${mkModuleXml "com.mysql" "mysql-connector-java.jar"} $module_path/com/mysql/main/module.xml
-     ''}
+diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
+index a4beea40279f..fce8df2b7e3a 100644
+--- a/nixos/tests/keycloak.nix
++++ b/nixos/tests/keycloak.nix
+@@ -37,6 +37,7 @@ let
+             };
+             plugins = with config.services.keycloak.package.plugins; [
+               keycloak-discord
++              keycloak-metrics-spi
+             ];
+           };
  
--    wrapProgram $out/bin/standalone.sh --set JAVA_HOME ${jre}
--    wrapProgram $out/bin/add-user-keycloak.sh --set JAVA_HOME ${jre}
--    wrapProgram $out/bin/jboss-cli.sh --set JAVA_HOME ${jre}
-+    for script in add-user-keycloak.sh add-user.sh domain.sh elytron-tool.sh jboss-cli.sh jconsole.sh jdr.sh standalone.sh wsconsume.sh wsprovide.sh; do
-+      wrapProgram $out/bin/$script --set JAVA_HOME ${jre}
-+    done
-+    wrapProgram $out/bin/kcadm.sh --prefix PATH : ${jre}/bin
-+    wrapProgram $out/bin/kcreg.sh --prefix PATH : ${jre}/bin
-   '';
+@@ -104,8 +105,21 @@ let
+           ### Realm Setup ###
  
-   passthru = {
+           # Get an admin interface access token
++          keycloak.succeed("""
++              curl -sSf -d 'client_id=admin-cli' \
++                   -d 'username=admin' \
++                   -d 'password=${initialAdminPassword}' \
++                   -d 'grant_type=password' \
++                   '${frontendUrl}/realms/master/protocol/openid-connect/token' \
++                   | jq -r '"Authorization: bearer " + .access_token' >admin_auth_header
++          """)
++
++          # Register the metrics SPI
+           keycloak.succeed(
+-              "curl -sSf -d 'client_id=admin-cli' -d 'username=admin' -d 'password=${initialAdminPassword}' -d 'grant_type=password' '${frontendUrl}/realms/master/protocol/openid-connect/token' | jq -r '\"Authorization: bearer \" + .access_token' >admin_auth_header"
++              "${pkgs.jre}/bin/keytool -import -alias snakeoil -file ${certs.ca.cert} -storepass aaaaaa -keystore cacert.jks -noprompt",
++              "KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' ${pkgs.keycloak}/bin/kcadm.sh config credentials --server '${frontendUrl}' --realm master --user admin --password '${initialAdminPassword}'",
++              "KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' ${pkgs.keycloak}/bin/kcadm.sh update events/config -s 'eventsEnabled=true' -s 'adminEventsEnabled=true' -s 'eventsListeners+=metrics-listener'",
++              "curl -sSf '${frontendUrl}/realms/master/metrics' | grep '^keycloak_admin_event_UPDATE'"
+           )
+ 
+           # Publish the realm, including a test OIDC client and user
+diff --git a/pkgs/servers/keycloak/all-plugins.nix b/pkgs/servers/keycloak/all-plugins.nix
+index 84de940d0779..4dbd24872631 100644
+--- a/pkgs/servers/keycloak/all-plugins.nix
++++ b/pkgs/servers/keycloak/all-plugins.nix
+@@ -3,4 +3,5 @@
+ {
+   scim-for-keycloak = callPackage ./scim-for-keycloak {};
+   keycloak-discord = callPackage ./keycloak-discord {};
++  keycloak-metrics-spi = callPackage ./keycloak-metrics-spi {};
+ }
+diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+new file mode 100644
+index 000000000000..b5e23d0fe22d
+--- /dev/null
++++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "keycloak-metrics-spi";
++  version = "2.5.3";
++
++  src = fetchurl {
++    url = "https://github.com/aerogear/keycloak-metrics-spi/releases/download/${version}/keycloak-metrics-spi-${version}.jar";
++    sha256 = "15lsy8wjw6nlfdfhllc45z9l5474p0lsghrwzzsssvd68bw54gwv";
++  };
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out
++    install "$src" "$out"
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/aerogear/keycloak-metrics-spi";
++    description = "Keycloak Service Provider that adds a metrics endpoint";
++    license = licenses.apsl20;
++    maintainers = with maintainers; [ benley ];
++  };
++}
