@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.herepy: 3.5.3 -> 3.5.4
-Date: Sun, 03 Oct 2021 18:05:33 +0000
-Message-ID: <140073.c932998593@nixpkgs.nixlore.dev>
-In-Reply-To: <140073@nixpkgs.nixlore.dev>
-References: <140073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove trailing whitespaces
+Date: Sun, 03 Oct 2021 18:05:37 +0000
+Message-ID: <140401.c932998602@nixpkgs.nixlore.dev>
+In-Reply-To: <140401@nixpkgs.nixlore.dev>
+References: <140401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140073#issuecomment-932998593
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140401#issuecomment-932998602
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.herepy
-- python39Packages.herepy
+All `eggs.nix` files and `hackage-packages.nix` are generated automatically, it doesn't make sense to do whitespace “fixes” on them.
