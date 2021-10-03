@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.7 -> 6.1.8
-Date: Sun, 03 Oct 2021 17:06:23 +0000
-Message-ID: <140258.merged.1633280783@nixpkgs.nixlore.dev>
-In-Reply-To: <140258@nixpkgs.nixlore.dev>
-References: <140258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-kasa: init at 0.4.0
+Date: Sun, 03 Oct 2021 17:06:38 +0000
+Message-ID: <140184.merged.1633280798@nixpkgs.nixlore.dev>
+In-Reply-To: <140184@nixpkgs.nixlore.dev>
+References: <140184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140184
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5afb9a3499316771f51816107686b2d733d1a40.
+Merged into master as ba90b7acb954cb339eddeecbfca9183434bcbae9.
