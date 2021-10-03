@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.watchdog: 2.1.5 -> 2.1.6
-Date: Sun, 03 Oct 2021 14:52:01 +0000
-Message-ID: <140312.merged.1633272721@nixpkgs.nixlore.dev>
-In-Reply-To: <140312@nixpkgs.nixlore.dev>
-References: <140312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-msrv: 0.9.0 -> 0.10.0
+Date: Sun, 03 Oct 2021 14:53:12 +0000
+Message-ID: <140220.c932967279@nixpkgs.nixlore.dev>
+In-Reply-To: <140220@nixpkgs.nixlore.dev>
+References: <140220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140220#issuecomment-932967279
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c419405421d706d78f3ce44637ebc3fb0d3c13fd.
+Result of `nixpkgs-review pr 140220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-msrv
