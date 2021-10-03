@@ -1,28 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu: init at 0.10.0
-Date: Sun, 03 Oct 2021 21:18:53 +0000
-Message-ID: <140419.rc720908802@nixpkgs.nixlore.dev>
-In-Reply-To: <140419.patch.e6bdd9690ced@nixpkgs.nixlore.dev>
-References: <140419@nixpkgs.nixlore.dev> <140419.patch.e6bdd9690ced@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Waydroid
+Date: Sun, 03 Oct 2021 21:19:25 +0000
+Message-ID: <140200.c933027376@nixpkgs.nixlore.dev>
+In-Reply-To: <140200@nixpkgs.nixlore.dev>
+References: <140200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140419#discussion_r720908802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140200#issuecomment-933027376
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wgpu/default.nix b/pkgs/tools/graphics/wgpu/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    owner = "gfx-rs";
-> +    repo = pname;
-> +    rev = "9da5c1d3a026c275feb57606b8c8d61f82b43386";
-> +    sha256 = "sha256-DcIMP06tlMxI16jqpKqei32FY8h7z41Nvygap2MQC8A=";
-> +  };
-> +
-> +  # sourceRoot = "source/${pname}";
-> +
+I tried this but got stuck at `sudo waydroid init`, because I'm missing a kernel module.
 
-```suggestion
 ```
+(3232854) [23:15:00] % modprobe binder_linux
+(3232854) [23:15:00] run: ['modprobe', 'binder_linux']
+modprobe: FATAL: Module binder_linux not found in directory /run/current-system/kernel-modules/lib/modules/5.14.7
+(3232854) [23:15:00] Failed to load binder driver
+(3232854) [23:15:00] modprobe: FATAL: Module binder_linux not found in directory /run/current-system/kernel-modules/lib/modules/5.14.7
+(3232854) [23:15:00] ERROR: Binder node "binder" for waydroid not found
+```
+
+Do you have a config to enable that module by chance @CajuM?
