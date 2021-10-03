@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
-Date: Sun, 03 Oct 2021 11:25:58 +0000
-Message-ID: <139472.rc720813248@nixpkgs.nixlore.dev>
-In-Reply-To: <139472.patch.cb5186feead3@nixpkgs.nixlore.dev>
-References: <139472@nixpkgs.nixlore.dev> <139472.patch.cb5186feead3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libressl: 3.2.5 -> 3.4.0, enable tests, add patch for CVE-2021-41581
+Date: Sun, 03 Oct 2021 16:03:22 +0000
+Message-ID: <139545.c932979240@nixpkgs.nixlore.dev>
+In-Reply-To: <139545@nixpkgs.nixlore.dev>
+References: <139545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#discussion_r720813248
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139545#issuecomment-932979240
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    enable = mkEnableOption ''
-> +      start the signald service with the socket at
-> +      /run/signald/signald.sock
-> +    '';
-> +
-> +    user = mkOption {
-> +      type = types.str;
-> +      default = defaultUser;
-
-I'm currently running it with `DynamicUser`. Why do we need a user like this here?
+@ofborg build wasm-pack foundationdb
