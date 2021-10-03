@@ -1,22 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] black: Disable failing tests on Darwin
-Date: Sun, 03 Oct 2021 19:39:39 +0000
-Message-ID: <130785.rc720876852@nixpkgs.nixlore.dev>
-In-Reply-To: <130785.rc720718285@nixpkgs.nixlore.dev>
-References: <130785@nixpkgs.nixlore.dev> <130785.rc720718285@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 21:02:22 +0000
+Message-ID: <130785.merged.1633294942@nixpkgs.nixlore.dev>
+In-Reply-To: <130785@nixpkgs.nixlore.dev>
+References: <130785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785#discussion_r720876852
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130785
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-> @@ -54,6 +54,8 @@ buildPythonPackage rec {
->    ] ++ lib.optionals stdenv.isDarwin [
->      # fails on darwin
->      "test_expression_diff"
-> +    "test_bpo_2142_workaround"
-
-Apologies for forgetting all about this.
+Merged into master as be01e0f3bc8f11fffb4394caeab806350a2536ca.
