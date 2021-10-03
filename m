@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fnlfmt: 0.2.1 -> 0.2.2
-Date: Sun, 03 Oct 2021 21:03:49 +0000
-Message-ID: <140381.merged.1633295029@nixpkgs.nixlore.dev>
-In-Reply-To: <140381@nixpkgs.nixlore.dev>
-References: <140381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.22.4 -> 0.22.5
+Date: Sun, 03 Oct 2021 21:04:44 +0000
+Message-ID: <140417.c933025241@nixpkgs.nixlore.dev>
+In-Reply-To: <140417@nixpkgs.nixlore.dev>
+References: <140417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140417#issuecomment-933025241
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9336af2d1aa19247c9309227699ba1867b65e38b.
+@ofBorg build home-assistant
