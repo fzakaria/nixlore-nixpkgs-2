@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 1.5.4 -> 1.6.1
-Date: Sun, 03 Oct 2021 02:31:07 +0000
-Message-ID: <140322.merged.1633228267@nixpkgs.nixlore.dev>
-In-Reply-To: <140322@nixpkgs.nixlore.dev>
-References: <140322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdecor: fix cross compile
+Date: Sun, 03 Oct 2021 02:31:42 +0000
+Message-ID: <140334.merged.1633228302@nixpkgs.nixlore.dev>
+In-Reply-To: <140334@nixpkgs.nixlore.dev>
+References: <140334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 139c20c60d51f80aa7b9c0d7aa3a217b9a06daf5.
+Merged into master as c1a8920dc4bc7e00148b3c74567da9525ef790f2.
