@@ -1,22 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-enter: bind mount /etc/resolv.conf to chroot
-Date: Sat, 02 Oct 2021 23:11:16 +0000
-Message-ID: <137677.rc720740249@nixpkgs.nixlore.dev>
-In-Reply-To: <137677.rc720739401@nixpkgs.nixlore.dev>
-References: <137677@nixpkgs.nixlore.dev> <137677.rc720739401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapserver: init at 7.6.4
+Date: Sun, 03 Oct 2021 07:59:29 +0000
+Message-ID: <137964.c932884192@nixpkgs.nixlore.dev>
+In-Reply-To: <137964@nixpkgs.nixlore.dev>
+References: <137964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137677#discussion_r720740249
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137964#issuecomment-932884192
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
-> @@ -60,6 +60,34 @@ chmod 0755 "$mountPoint/dev" "$mountPoint/sys"
->  mount --rbind /dev "$mountPoint/dev"
->  mount --rbind /sys "$mountPoint/sys"
->  
-> +# modified from https://github.com/archlinux/arch-install-scripts/blob/master/arch-chroot.in#L26
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks
+https://discourse.nixos.org/t/prs-ready-for-review/3032/598
