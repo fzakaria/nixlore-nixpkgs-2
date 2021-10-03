@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
-Date: Sun, 03 Oct 2021 13:54:44 +0000
-Message-ID: <140136.c932956241@nixpkgs.nixlore.dev>
-In-Reply-To: <140136@nixpkgs.nixlore.dev>
-References: <140136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 3.0.5 -> 3.0.6
+Date: Sun, 03 Oct 2021 14:04:17 +0000
+Message-ID: <140370.merged.1633269857@nixpkgs.nixlore.dev>
+In-Reply-To: <140370@nixpkgs.nixlore.dev>
+References: <140370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932956241
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `@hmenke:matrix.org`
+Merged into master as 9b165a92634590971a4416e58bf1dababa82c23a.
