@@ -1,27 +1,19 @@
-From: "almostnobody" <almostnobody@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
-Date: Sun, 03 Oct 2021 16:28:47 +0000
-Message-ID: <140386.rc720852775@nixpkgs.nixlore.dev>
-In-Reply-To: <140386.rc720848171@nixpkgs.nixlore.dev>
-References: <140386@nixpkgs.nixlore.dev> <140386.rc720848171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs: 0.9.1 -> 0.10.0
+Date: Sun, 03 Oct 2021 16:30:51 +0000
+Message-ID: <140216.r769604724@nixpkgs.nixlore.dev>
+In-Reply-To: <140216@nixpkgs.nixlore.dev>
+References: <140216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#discussion_r720852775
-X-GitHub-Login: almostnobody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140216#pullrequestreview-769604724
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://elementumorg.github.io/";
-> +    description = "Elementum addon is an addon for Kodi, that manages your virtual library, syncs with your Trakt account .";
-> +    license = licenses.gpl2;
-> +    maintainers = teams.kodi.members;
+Approved.
 
-sure i will maintain it, should've fixed before making a pull request, this is a leftover from me copy pasting the initial code for derivation.
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `nixosTests.ipfs` passes.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
