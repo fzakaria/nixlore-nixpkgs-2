@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.xserver` naming is confusing
-Date: Thu, 30 Sep 2021 12:43:59 +0000
-Message-ID: <94799.c931287096@nixpkgs.nixlore.dev>
-In-Reply-To: <94799@nixpkgs.nixlore.dev>
-References: <94799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] borgbackup: Allow backup of data streams
+Date: Sun, 03 Oct 2021 13:15:28 +0000
+Message-ID: <94685.c932949116@nixpkgs.nixlore.dev>
+In-Reply-To: <94685@nixpkgs.nixlore.dev>
+References: <94685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94799#issuecomment-931287096
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94685#issuecomment-932949116
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/102542
+would be interested in having this. what can we do to help get this merged?
