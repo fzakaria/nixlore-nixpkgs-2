@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] graalvm-{8,11}-ce: reduce closure sizes on Linux for packages that builds on it
-Date: Sun, 03 Oct 2021 03:05:08 +0000
-Message-ID: <140287.c932853857@nixpkgs.nixlore.dev>
-In-Reply-To: <140287@nixpkgs.nixlore.dev>
-References: <140287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tuya-iot-py-sdk: init at 0.5.0
+Date: Sun, 03 Oct 2021 03:10:52 +0000
+Message-ID: <140280.merged.1633230652@nixpkgs.nixlore.dev>
+In-Reply-To: <140280@nixpkgs.nixlore.dev>
+References: <140280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140287#issuecomment-932853857
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000, you rock!
+Merged into master as 6a466069126a0cf4bbbbcf19d815debf5d36097e.
