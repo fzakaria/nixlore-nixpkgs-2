@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iosevka:_10.0.0_=E2=86=92_10.3.1?=
-Date: Sun, 03 Oct 2021 19:53:18 +0000
-Message-ID: <140411.merged.1633290798@nixpkgs.nixlore.dev>
-In-Reply-To: <140411@nixpkgs.nixlore.dev>
-References: <140411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] keycloak: add support for plugins
+Date: Sun, 03 Oct 2021 20:02:11 +0000
+Message-ID: <140406.rc720879484@nixpkgs.nixlore.dev>
+In-Reply-To: <140406.patch.467c3cc4cd9d@nixpkgs.nixlore.dev>
+References: <140406@nixpkgs.nixlore.dev> <140406.patch.467c3cc4cd9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406#discussion_r720879484
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a965243ec23a56ca1a023bbbc40adfddd3d0f2c.
+> diff --git a/pkgs/servers/keycloak/keycloak-discord/default.nix b/pkgs/servers/keycloak/keycloak-discord/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  dontUnpack = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    install -d "$out"
+> +    install "$src" "$out"
+
+install can create directories.
