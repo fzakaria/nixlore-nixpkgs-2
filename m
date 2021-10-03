@@ -1,58 +1,64 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nixos/keycloak: add plugins option
-Date: Sun, 03 Oct 2021 18:27:57 +0000
-Message-ID: <140406.patch.891f2053a019@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] keycloak.plugins.keycloak-discord: init at 0.3.1
+Date: Sun, 03 Oct 2021 18:27:58 +0000
+Message-ID: <140406.patch.985afdbb33cf@nixpkgs.nixlore.dev>
 In-Reply-To: <140406@nixpkgs.nixlore.dev>
 References: <140406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406/commits/891f2053a019c5fa834988e59c9639b4b47545c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406/commits/985afdbb33cf546191307a2df7191ef9f470baf4
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Kim Lindberger <kim.lindberger@gmail.com>
 ---
- nixos/modules/services/web-apps/keycloak.nix | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ pkgs/servers/keycloak/all-plugins.nix         |  1 +
+ .../keycloak/keycloak-discord/default.nix     | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/keycloak/keycloak-discord/default.nix
 
-diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-index df8c7114102f..699c88bc2395 100644
---- a/nixos/modules/services/web-apps/keycloak.nix
-+++ b/nixos/modules/services/web-apps/keycloak.nix
-@@ -216,6 +216,14 @@ in
-       '';
-     };
+diff --git a/pkgs/servers/keycloak/all-plugins.nix b/pkgs/servers/keycloak/all-plugins.nix
+index e821becc872e..84de940d0779 100644
+--- a/pkgs/servers/keycloak/all-plugins.nix
++++ b/pkgs/servers/keycloak/all-plugins.nix
+@@ -2,4 +2,5 @@
  
-+    plugins = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-+      default = [];
-+      description = ''
-+        Keycloak plugin jar, ear files or derivations with them
-+      '';
-+    };
+ {
+   scim-for-keycloak = callPackage ./scim-for-keycloak {};
++  keycloak-discord = callPackage ./keycloak-discord {};
+ }
+diff --git a/pkgs/servers/keycloak/keycloak-discord/default.nix b/pkgs/servers/keycloak/keycloak-discord/default.nix
+new file mode 100644
+index 000000000000..710e66eb747b
+--- /dev/null
++++ b/pkgs/servers/keycloak/keycloak-discord/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, lib
++, fetchurl
++}:
 +
-     initialAdminPassword = lib.mkOption {
-       type = lib.types.str;
-       default = "changeme";
-@@ -675,8 +683,18 @@ in
- 
-                   umask u=rwx,g=,o=
- 
-+                  install_plugin() {
-+                    if [ -d "$1" ]; then
-+                      find "$1" -type f \( -iname \*.ear -o -iname \*.jar \) -exec install -m 0500 -o keycloak -g keycloak "{}" "/run/keycloak/deployments/" \;
-+                    else
-+                      install -m 0500 -o keycloak -g keycloak "$1" "/run/keycloak/deployments/"
-+                    fi
-+                  }
++stdenv.mkDerivation rec {
++  pname = "keycloak-discord";
++  version = "0.3.1";
 +
-                   install -T -m 0400 -o keycloak -g keycloak '${cfg.database.passwordFile}' /run/keycloak/secrets/db_password
--                '' + lib.optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
-+                '' + lib.optionalString (cfg.plugins != []) (lib.concatStringsSep "\n" (map (pl: "install_plugin ${lib.escapeShellArg pl}") cfg.plugins))
-+                + lib.optionalString (cfg.sslCertificate != null && cfg.sslCertificateKey != null) ''
++  src = fetchurl {
++    url = "https://github.com/wadahiro/keycloak-discord/releases/download/v${version}/keycloak-discord-ear-${version}.ear";
++    sha256 = "0fswhbnxc80dpfqf5y6j29dxk3vcnm4kki6qdk22qliasvpw5n9c";
++  };
 +
-                   install -T -m 0400 -o keycloak -g keycloak '${cfg.sslCertificate}' /run/keycloak/secrets/ssl_cert
-                   install -T -m 0400 -o keycloak -g keycloak '${cfg.sslCertificateKey}' /run/keycloak/secrets/ssl_key
-                 '';
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    install "$src" "$out/${pname}-ear-${version}.ear"
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/wadahiro/keycloak-discord";
++    description = "Keycloak Social Login extension for Discord";
++    license = licenses.apsl20;
++    maintainers = with maintainers; [ mkg20001 ];
++  };
++}
