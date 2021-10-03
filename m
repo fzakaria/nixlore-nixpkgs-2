@@ -1,38 +1,37 @@
-From: "D4Delta" <D4Delta@users.noreply.github.com>
+From: "Delta" <d4delta@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.merlin:_4.1_=E2=86=92_4.3.1?=
-Date: Sun, 03 Oct 2021 14:31:14 +0000
-Message-ID: <140377@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.merlin:_4.1_=E2=86=92_4.3.1?=
+Date: Sun, 03 Oct 2021 14:31:15 +0000
+Message-ID: <140377.patch.4fa872a376c3@nixpkgs.nixlore.dev>
+In-Reply-To: <140377@nixpkgs.nixlore.dev>
+References: <140377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140377/commits/4fa872a376c3087cfb936617ed745a2ebf228977
 X-GitHub-Login: D4Delta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Merlin 4.1 https://github.com/ocaml/merlin/issues/1288 has a bug
-
-###### Things done
-
-Changed the versions and checksum of merlin (for both ocaml 4.11 and 4.12)
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140377
-base-commit: 441e405c77f73522cc6e39b864efd3facaffb8e2
+ pkgs/development/tools/ocaml/merlin/4.x.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index 76ef33f7947d..eda2bb4960c6 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -15,11 +15,11 @@
+ }:
+ 
+ let
+-  merlinVersion = "4.1";
++  merlinVersion = "4.3.1";
+ 
+   hashes = {
+-    "4.1-411" = "9e2e6fc799c93ce1f2c7181645eafa37f64e43ace062b69218e1c29ac459937d";
+-    "4.1-412" = "fb4caede73bdb8393bd60e31792af74b901ae2d319ac2f2a2252c694d2069d8d";
++    "4.3.1-411" = "0lhxkd1wa8k3fkcnhvzlahx3g519cdi5h7lgs60khqqm8nfvfcr5";
++    "4.3.1-412" = "0ah2zbj1hhrrfxp4nhfh47jsbkvm0b30dr7ikjpmvb13wa8h20sr";
+   };
+ 
+   ocamlVersionShorthand = lib.concatStrings
