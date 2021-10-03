@@ -1,27 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
-Date: Sun, 03 Oct 2021 12:56:48 +0000
-Message-ID: <140270.rc720825254@nixpkgs.nixlore.dev>
-In-Reply-To: <140270.rc720743385@nixpkgs.nixlore.dev>
-References: <140270@nixpkgs.nixlore.dev> <140270.rc720743385@nixpkgs.nixlore.dev>
+Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
+Date: Sun, 03 Oct 2021 13:01:57 +0000
+Message-ID: <140281.c932946883@nixpkgs.nixlore.dev>
+In-Reply-To: <140281@nixpkgs.nixlore.dev>
+References: <140281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#discussion_r720825254
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-932946883
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -66,9 +67,11 @@ in stdenvNoCC.mkDerivation rec {
-> [...]
->  
-> -  nativeBuildInputs = [ perl curl gnumake git bison ];
-> +  nativeBuildInputs = [ perl curl gnumake bison ];
->  
-> -  buildInputs = [ gnat11 flex zlib ];
-> +  buildInputs = [ flex gnat11 zlib ];
-> +
-> +  propagatedBuildInputs = [ git ncurses pkg-config python3Minimal ];
+Since we are using the hardened kernels on our infrastructure, I'm a big fan of changing the way it currently works. I don't know how many people other than us use the hardened kernels, but I don't think it's fesible for everybody to overlay in the hardened kernel **and** keep it up to date, especially for new users who are switching from other Distros and want to keep their kernels. For this reason, I tend to prefer your second idea.
 
-I just added libuuid since this is required to build TianoCore.
+I did this for OpenSSH in #115012 as well and I think most of the user base who are using the stock ssh benefit from this change with the others having to accept the less maintained packages.
