@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocl-icd: 2.2.10 -> 2.3.1
-Date: Sun, 03 Oct 2021 19:40:34 +0000
-Message-ID: <139969.merged.1633290034@nixpkgs.nixlore.dev>
-In-Reply-To: <139969@nixpkgs.nixlore.dev>
-References: <139969@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.gappalib:_1.4.5_=E2=86=92_1.5.0?=
+Date: Sun, 03 Oct 2021 19:57:48 +0000
+Message-ID: <139597.merged.1633291068@nixpkgs.nixlore.dev>
+In-Reply-To: <139597@nixpkgs.nixlore.dev>
+References: <139597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139969
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139597
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 440132a060a6a2d3fbb9e7579f9892be5742940e.
+Merged into master as 97fe835b44f6f3fe020db6e9a372a904750cc29f.
