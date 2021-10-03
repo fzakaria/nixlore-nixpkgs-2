@@ -1,30 +1,28 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu: init at 0.10.0
-Date: Sun, 03 Oct 2021 22:26:43 +0000
-Message-ID: <140419.rc720916459@nixpkgs.nixlore.dev>
-In-Reply-To: <140419.patch.e6bdd9690ced@nixpkgs.nixlore.dev>
-References: <140419@nixpkgs.nixlore.dev> <140419.patch.e6bdd9690ced@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proot: 20190510 -> 5.2.0
+Date: Sun, 03 Oct 2021 22:32:18 +0000
+Message-ID: <140197.rc720917146@nixpkgs.nixlore.dev>
+In-Reply-To: <140197.rc720908214@nixpkgs.nixlore.dev>
+References: <140197@nixpkgs.nixlore.dev> <140197.rc720908214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140419#discussion_r720916459
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140197#discussion_r720917146
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wgpu/default.nix b/pkgs/tools/graphics/wgpu/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+> @@ -19,8 +24,15 @@ stdenv.mkDerivation {
 > [...]
-> +  pname = "wgpu";
-> +  version = "0.10.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gfx-rs";
-> +    repo = pname;
-> +    rev = "9da5c1d3a026c275feb57606b8c8d61f82b43386";
-> +    sha256 = "sha256-DcIMP06tlMxI16jqpKqei32FY8h7z41Nvygap2MQC8A=";
+> -  nativeBuildInputs = [ docutils ] ++ lib.optional enablePython swig;
+> +  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
+> +  nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
+> +  patches = [
+> +    # without this patch the package does not build with python>3.7
+> +    (fetchpatch {
+> +      url = "https://github.com/proot-me/proot/pull/285.patch";
+> +      sha256= "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
 
-```suggestion
-    rev = "v${version}";
-    sha256 = "...";
-```
+@SuperSandro2000 
+What is the difference?
