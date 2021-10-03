@@ -1,17 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgpu: init at 0.10.0
-Date: Sun, 03 Oct 2021 23:36:44 +0000
-Message-ID: <140419.r769752757@nixpkgs.nixlore.dev>
-In-Reply-To: <140419@nixpkgs.nixlore.dev>
-References: <140419@nixpkgs.nixlore.dev>
+Subject: Re: docs say lustrate "won't touch", but it duplicates
+Date: Sun, 03 Oct 2021 23:48:39 +0000
+Message-ID: <140385.c933052580@nixpkgs.nixlore.dev>
+In-Reply-To: <140385@nixpkgs.nixlore.dev>
+References: <140385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140419#pullrequestreview-769752757
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140385#issuecomment-933052580
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+If someone wants to look into this 
+This is the lustrate script https://github.com/NixOS/nixpkgs/blob/612a8fa189dd1a9499d1c12d2b0d0bc3cf5b8969/nixos/modules/system/boot/stage-1-init.sh#L410
