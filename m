@@ -1,41 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gios: 2.0.0 -> 2.1.0
-Date: Sun, 03 Oct 2021 16:59:45 +0000
-Message-ID: <140397.patch.5d572155d472@nixpkgs.nixlore.dev>
-In-Reply-To: <140397@nixpkgs.nixlore.dev>
-References: <140397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rslint: init at 0.3.0
+Date: Sun, 03 Oct 2021 17:00:22 +0000
+Message-ID: <140398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140397/commits/5d572155d472aa2129736ddd4cba29f8bd2b083d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140398
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gios/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
-index 00e67e40ee17..559723862625 100644
---- a/pkgs/development/python-modules/gios/default.nix
-+++ b/pkgs/development/python-modules/gios/default.nix
-@@ -12,14 +12,15 @@
- 
- buildPythonPackage rec {
-   pname = "gios";
--  version = "2.0.0";
--  disabled = pythonOlder "3.7";
-+  version = "2.1.0";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = pname;
-     rev = version;
--    sha256 = "1xbbp08ssan0b9j6s3vzg8cn421avc0xvahx5fvrb8kcbzkg8ssl";
-+    sha256 = "sha256-WjuDsu0EA+KtErusw5VADyvleVegXHCTEkuQ1lU/SRU=";
-   };
- 
-   propagatedBuildInputs = [
+rslint is A fast, customizable, and easy to use JavaScript and TypeScript linter
+
+https://github.com/rslint/rslint
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140398
+base-commit: 8b9c30d55dfd3a8050ab0a321ac801236c189bd4
