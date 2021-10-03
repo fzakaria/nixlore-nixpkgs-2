@@ -1,31 +1,27 @@
-From: "Barry Moore" <3086255+chiroptical@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Use with maintainers to avoid duplication
-Date: Sun, 03 Oct 2021 14:55:10 +0000
-Message-ID: <140381.patch.414ddabcb322@nixpkgs.nixlore.dev>
-In-Reply-To: <140381@nixpkgs.nixlore.dev>
-References: <140381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gkraken: init at 1.1.6, nixos/gkraken: init
+Date: Sun, 03 Oct 2021 15:01:58 +0000
+Message-ID: <140309.rc720841505@nixpkgs.nixlore.dev>
+In-Reply-To: <140309.rc720744621@nixpkgs.nixlore.dev>
+References: <140309@nixpkgs.nixlore.dev> <140309.rc720744621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140381/commits/414ddabcb3223fb1f63010b4ec04c913797dd24d
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140309#discussion_r720841505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/tools/fnlfmt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/hardware/gkraken.nix b/nixos/modules/hardware/gkraken.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +{
+> +  options.hardware.gkraken = {
+> +    enable = mkEnableOption "gkraken's udev rules for NZXT AIO liquid coolers";
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    services.udev.packages = with pkgs; [
+> +      gkraken
 
-diff --git a/pkgs/development/tools/fnlfmt/default.nix b/pkgs/development/tools/fnlfmt/default.nix
-index a5bf3077184d..86ca6b843d24 100644
---- a/pkgs/development/tools/fnlfmt/default.nix
-+++ b/pkgs/development/tools/fnlfmt/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://git.sr.ht/~technomancy/fnlfmt";
-     license = licenses.lgpl3Plus;
-     platforms = lua.meta.platforms;
--    maintainers = [ maintainers.gpanders maintainers.chiroptical ];
-+    maintainers = with maintainers; [ gpanders chiroptical ];
-   };
- }
+Hmmm.... Not sure why this does not work. Sounds correct what you are doing.
