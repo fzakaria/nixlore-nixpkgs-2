@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nightfox-nvim: init at 2021-10-01
-Date: Sun, 03 Oct 2021 02:14:48 +0000
-Message-ID: <140340.merged.1633227288@nixpkgs.nixlore.dev>
-In-Reply-To: <140340@nixpkgs.nixlore.dev>
-References: <140340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_taggit: add djangorestframework
+Date: Sun, 03 Oct 2021 02:23:36 +0000
+Message-ID: <140182.merged.1633227816@nixpkgs.nixlore.dev>
+In-Reply-To: <140182@nixpkgs.nixlore.dev>
+References: <140182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140340
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 963e2196d7c7b638f8bc30983029779560e1191d.
+Merged into master as 46eff8be451cc1cc0ed7fc4b848bd52108129e25.
