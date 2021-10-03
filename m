@@ -1,39 +1,20 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpdevil: add missing libnotify dependency
-Date: Sun, 03 Oct 2021 13:12:30 +0000
-Message-ID: <140372.patch.e4f15f27fd51@nixpkgs.nixlore.dev>
-In-Reply-To: <140372@nixpkgs.nixlore.dev>
-References: <140372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] xfce.xfce4-notifyd: enable starting the daemon via DBus
+Date: Sun, 03 Oct 2021 13:30:23 +0000
+Message-ID: <140373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140372/commits/e4f15f27fd51c07843d5027537a474abf1b4687c
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140373
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mpdevil/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-21.05`, triggered by a label in #136705.
 
-diff --git a/pkgs/applications/audio/mpdevil/default.nix b/pkgs/applications/audio/mpdevil/default.nix
-index 6dd9b07bdb2a..b55cf9be3518 100644
---- a/pkgs/applications/audio/mpdevil/default.nix
-+++ b/pkgs/applications/audio/mpdevil/default.nix
-@@ -1,6 +1,7 @@
- { lib, fetchFromGitHub
- , python3Packages
- , gdk-pixbuf, glib, gobject-introspection, gtk3
-+, libnotify
- , intltool
- , wrapGAppsHook }:
- 
-@@ -20,7 +21,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    gdk-pixbuf glib
-+    gdk-pixbuf glib libnotify
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140373
+base-commit: 7bc4490174437f99ce74b321c2f633d46addabc5
