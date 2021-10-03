@@ -1,29 +1,17 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: openvscode-server
-Date: Sun, 03 Oct 2021 05:22:34 +0000
-Message-ID: <140344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfdyndns: fix startAt by setting it to *:0/5 instead of 5 minutes
+Date: Sun, 03 Oct 2021 05:22:50 +0000
+Message-ID: <140343.r769546511@nixpkgs.nixlore.dev>
+In-Reply-To: <140343@nixpkgs.nixlore.dev>
+References: <140343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140343#pullrequestreview-769546511
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-It's like `code-server` but closer to upstream, as I understand it.
-
-Maybe this can be packaged similarly to how `code-server` is packaged?
-
-shamelessly ccing past code-server contributors:  @offlinehacker  @dguenther (hi!) and maybe @ghuntley would be interested, or maybe has a nix derivation already?
-
-**Metadata**
-
-* homepage URL: https://github.com/gitpod-io/openvscode-server/
-* source URL: https://github.com/gitpod-io/openvscode-server/
-* license: **mit**
-* platforms: **linux**
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/140344
+Reviewed-by: colemickens <colemickens@users.noreply.github.com>
