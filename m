@@ -1,23 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] less: improve default settings
-Date: Sun, 03 Oct 2021 10:31:47 +0000
-Message-ID: <139988.rc720806713@nixpkgs.nixlore.dev>
-In-Reply-To: <139988.patch.fadc277973df@nixpkgs.nixlore.dev>
-References: <139988@nixpkgs.nixlore.dev> <139988.patch.fadc277973df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Submit/fix vega lite
+Date: Sun, 03 Oct 2021 10:33:20 +0000
+Message-ID: <139876.c932914030@nixpkgs.nixlore.dev>
+In-Reply-To: <139876@nixpkgs.nixlore.dev>
+References: <139876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139988#discussion_r720806713
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139876#issuecomment-932914030
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/less.nix b/nixos/modules/programs/less.nix
-> @@ -111,7 +112,7 @@ in
->      environment.systemPackages = [ pkgs.less ];
->  
->      environment.variables = {
-> -      LESSKEY_SYSTEM = toString lessKey;
-> +      LESSKEYIN_SYSTEM = toString lessKey;
-
-Even better would be to wrap less to set that env var as a default for less and directly take effect on generation switches. It's not a requirement for this PR to be merged in.
+Feel free to squash them, or we could squash all commits on merge
