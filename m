@@ -1,98 +1,37 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] keycloak-metrics-spi: init at 2.5.3
-Date: Sun, 03 Oct 2021 18:28:07 +0000
-Message-ID: <140406.patch.6f5636223cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <140406@nixpkgs.nixlore.dev>
-References: <140406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rapidfuzz: 1.7.0 -> 1.7.1
+Date: Sun, 03 Oct 2021 18:28:33 +0000
+Message-ID: <140407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140406/commits/6f5636223cf615d2c304c8335ee072726d775191
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140407
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/keycloak.nix                      | 16 +++++++++++-
- pkgs/servers/keycloak/all-plugins.nix         |  1 +
- .../keycloak/keycloak-metrics-spi/default.nix | 26 +++++++++++++++++++
- 3 files changed, 42 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
+###### Motivation for this change
+Update to latest upstream release 1.7.1
 
-diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
-index a4beea40279f..fce8df2b7e3a 100644
---- a/nixos/tests/keycloak.nix
-+++ b/nixos/tests/keycloak.nix
-@@ -37,6 +37,7 @@ let
-             };
-             plugins = with config.services.keycloak.package.plugins; [
-               keycloak-discord
-+              keycloak-metrics-spi
-             ];
-           };
- 
-@@ -104,8 +105,21 @@ let
-           ### Realm Setup ###
- 
-           # Get an admin interface access token
-+          keycloak.succeed("""
-+              curl -sSf -d 'client_id=admin-cli' \
-+                   -d 'username=admin' \
-+                   -d 'password=${initialAdminPassword}' \
-+                   -d 'grant_type=password' \
-+                   '${frontendUrl}/realms/master/protocol/openid-connect/token' \
-+                   | jq -r '"Authorization: bearer " + .access_token' >admin_auth_header
-+          """)
-+
-+          # Register the metrics SPI
-           keycloak.succeed(
--              "curl -sSf -d 'client_id=admin-cli' -d 'username=admin' -d 'password=${initialAdminPassword}' -d 'grant_type=password' '${frontendUrl}/realms/master/protocol/openid-connect/token' | jq -r '\"Authorization: bearer \" + .access_token' >admin_auth_header"
-+              "${pkgs.jre}/bin/keytool -import -alias snakeoil -file ${certs.ca.cert} -storepass aaaaaa -keystore cacert.jks -noprompt",
-+              "KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' ${pkgs.keycloak}/bin/kcadm.sh config credentials --server '${frontendUrl}' --realm master --user admin --password '${initialAdminPassword}'",
-+              "KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' ${pkgs.keycloak}/bin/kcadm.sh update events/config -s 'eventsEnabled=true' -s 'adminEventsEnabled=true' -s 'eventsListeners+=metrics-listener'",
-+              "curl -sSf '${frontendUrl}/realms/master/metrics' | grep '^keycloak_admin_event_UPDATE'"
-           )
- 
-           # Publish the realm, including a test OIDC client and user
-diff --git a/pkgs/servers/keycloak/all-plugins.nix b/pkgs/servers/keycloak/all-plugins.nix
-index 84de940d0779..4dbd24872631 100644
---- a/pkgs/servers/keycloak/all-plugins.nix
-+++ b/pkgs/servers/keycloak/all-plugins.nix
-@@ -3,4 +3,5 @@
- {
-   scim-for-keycloak = callPackage ./scim-for-keycloak {};
-   keycloak-discord = callPackage ./keycloak-discord {};
-+  keycloak-metrics-spi = callPackage ./keycloak-metrics-spi {};
- }
-diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
-new file mode 100644
-index 000000000000..b5e23d0fe22d
---- /dev/null
-+++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, lib, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "keycloak-metrics-spi";
-+  version = "2.5.3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/aerogear/keycloak-metrics-spi/releases/download/${version}/keycloak-metrics-spi-${version}.jar";
-+    sha256 = "15lsy8wjw6nlfdfhllc45z9l5474p0lsghrwzzsssvd68bw54gwv";
-+  };
-+
-+  dontUnpack = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    install "$src" "$out"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/aerogear/keycloak-metrics-spi";
-+    description = "Keycloak Service Provider that adds a metrics endpoint";
-+    license = licenses.apsl20;
-+    maintainers = with maintainers; [ benley ];
-+  };
-+}
+Change log: https://github.com/maxbachmann/RapidFuzz/releases/tag/v1.7.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140407
+base-commit: b2a8602bbf81f0c1860c0ffd12015ba857a36563
