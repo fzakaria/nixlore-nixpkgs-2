@@ -1,27 +1,15 @@
 From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] webcat: init at unstable-2021-09-06
-Date: Sun, 03 Oct 2021 19:04:50 +0000
-Message-ID: <140202.rc720872600@nixpkgs.nixlore.dev>
-In-Reply-To: <140202.rc720737847@nixpkgs.nixlore.dev>
-References: <140202@nixpkgs.nixlore.dev> <140202.rc720737847@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 19:06:00 +0000
+Message-ID: <140202.c933007760@nixpkgs.nixlore.dev>
+In-Reply-To: <140202@nixpkgs.nixlore.dev>
+References: <140202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202#discussion_r720872600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140202#issuecomment-933007760
 X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/webcat/default.nix b/pkgs/tools/misc/webcat/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  pname = "webcat";
-> +  version = "unstable-20210906";
-> +
-> +  src = fetchgit {
-> +    url = "https://codeberg.org/rumpelsepp/webcat.git";
-> +    rev = "57a65558f0affac0b2f8f4831c52964eb9ad5386";
-> +    sha256 = "15c62sjr15l5hwkvc4xarfn76341wi16pjv9qbr1agaz1vqgr6rd";
-> +  };
-
-Done
+@figsoda I've made all the changes requested! Thx for your review :+1:
