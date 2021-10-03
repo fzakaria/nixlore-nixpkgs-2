@@ -1,27 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: 5.15.5 -> 5.15.6
-Date: Sun, 03 Oct 2021 07:36:42 +0000
-Message-ID: <140330.rc720785418@nixpkgs.nixlore.dev>
-In-Reply-To: <140330.rc720743228@nixpkgs.nixlore.dev>
-References: <140330@nixpkgs.nixlore.dev> <140330.rc720743228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/maintainers-list: add Matrix IDs
+Date: Sun, 03 Oct 2021 07:43:18 +0000
+Message-ID: <140136.c932882161@nixpkgs.nixlore.dev>
+In-Reply-To: <140136@nixpkgs.nixlore.dev>
+References: <140136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140330#discussion_r720785418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140136#issuecomment-932882161
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -45,35 +45,36 @@ let
-> [...]
->            inherit rev branchName;
->            fetchSubmodules = true;
->            leaveDotGit = true;
->            name = "qtwebengine-${lib.substring 0 7 rev}.tar.gz";
->            postFetch = ''
->              # remove submodule .git directory
-> -            rm -rf $out/src/3rdparty/.git
-> +            rm -rf "$out/src/3rdparty/.git"
-
-You already suggested this change once: it doesn't work because .git directories are write protected.
+@mic92 @s1341 added. Thank you!
