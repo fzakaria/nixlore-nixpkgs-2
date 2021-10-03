@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Electron
-Date: Sun, 03 Oct 2021 02:44:28 +0000
-Message-ID: <139982.c932852119@nixpkgs.nixlore.dev>
-In-Reply-To: <139982@nixpkgs.nixlore.dev>
-References: <139982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtbase: add patch from 363880 to fix MySQL support
+Date: Sun, 03 Oct 2021 02:56:06 +0000
+Message-ID: <140019.c932853035@nixpkgs.nixlore.dev>
+In-Reply-To: <140019@nixpkgs.nixlore.dev>
+References: <140019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139982#issuecomment-932852119
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140019#issuecomment-932853035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-139982-to-release-21.05 origin/release-21.05
-cd .worktree/backport-139982-to-release-21.05
-git checkout -b backport-139982-to-release-21.05
-ancref=$(git merge-base 21b1cfe68404faf6082e8266d7ee1e10171a4fea 8ce19c9399370cb9c173af1b15bf970004946258)
-git cherry-pick -x $ancref..8ce19c9399370cb9c173af1b15bf970004946258
-```
+Lets target staging to not needlessly rebuild most of plasma.
