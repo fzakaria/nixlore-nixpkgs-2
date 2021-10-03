@@ -1,17 +1,26 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/doc: clean up defaults and examples
-Date: Sun, 03 Oct 2021 13:32:29 +0000
-Message-ID: <136909.r769587919@nixpkgs.nixlore.dev>
-In-Reply-To: <136909@nixpkgs.nixlore.dev>
-References: <136909@nixpkgs.nixlore.dev>
+Date: Sun, 03 Oct 2021 13:34:01 +0000
+Message-ID: <136909.rc720830029@nixpkgs.nixlore.dev>
+In-Reply-To: <136909.rc720823238@nixpkgs.nixlore.dev>
+References: <136909@nixpkgs.nixlore.dev> <136909.rc720823238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#pullrequestreview-769587919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#discussion_r720830029
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second half looks ok. Some removed invalid defaults on a module without maintainer, that's about it.
-My reviews of the code have been quick. I've looked for things that were unusual, but haven't checked every quotation mark and such. Those have low impact and can be fixed later if such mistakes remain. This PR fixes many more of those problems than it creates.
-I'll build the docs now and probably merge after if that's ok.
+> diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+> @@ -105,10 +106,7 @@ in {
+>            "open('/path/secret_file', 'r', encoding='utf8').read().strip()"
+>          It will be interpreted at the end of the notebookConfig.
+>        '';
+> -      example = [
+> -        "'sha1:1b961dc713fb:88483270a63e57d18d43cf337e629539de1436ba'"
+> -        "open('/path/secret_file', 'r', encoding='utf8').read().strip()"
+
+:facepalm:
+
+Seems like I had a problem going from reading really quickly to paying close attention :)
