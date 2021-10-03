@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sagemaker: 2.59.4 -> 2.59.6
-Date: Sun, 03 Oct 2021 15:48:05 +0000
-Message-ID: <140389.merged.1633276085@nixpkgs.nixlore.dev>
-In-Reply-To: <140389@nixpkgs.nixlore.dev>
-References: <140389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] added Kodi elementum plugin(binary)
+Date: Sun, 03 Oct 2021 15:48:56 +0000
+Message-ID: <140386.rc720847590@nixpkgs.nixlore.dev>
+In-Reply-To: <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
+References: <140386@nixpkgs.nixlore.dev> <140386.patch.1b3f31f56ed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140386#discussion_r720847590
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d20cc9e7f480c1bb6dd8a095fa8fa5044eb0e8.
+> diff --git a/pkgs/applications/video/kodi-packages/elementum/default.nix b/pkgs/applications/video/kodi-packages/elementum/default.nix
+> @@ -0,0 +1,61 @@
+> +{ stdenv, lib, pkgs, autoPatchelfHook, buildKodiAddon, ... }:
+
+- You can include `addonDir` in the parameters because it will get passed in.
+- Instead of including `pkgs` explicitly list every package or function required.
