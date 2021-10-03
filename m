@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "urlordjames" <urlordjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libqmi: 1.28.8 -> 1.30.2, modemmanager: 1.16.10 -> 1.18.2
-Date: Sun, 03 Oct 2021 14:48:08 +0000
-Message-ID: <137233.merged.1633272488@nixpkgs.nixlore.dev>
-In-Reply-To: <137233@nixpkgs.nixlore.dev>
-References: <137233@nixpkgs.nixlore.dev>
+Subject: Re: mnamer package broken
+Date: Sun, 03 Oct 2021 16:32:34 +0000
+Message-ID: <137188.c932983960@nixpkgs.nixlore.dev>
+In-Reply-To: <137188@nixpkgs.nixlore.dev>
+References: <137188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137233
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137188#issuecomment-932983960
+X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d1a18a3dbee802b1a249dc2733af38b29ca3ce0f.
+Thank you for updating this for me, I missed the notification until now.  I'm extremely sorry you had to figure this out on your own!
