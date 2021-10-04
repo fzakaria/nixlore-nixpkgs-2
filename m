@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.unidecode: 1.2.0 -> 1.3.1
-Date: Mon, 04 Oct 2021 12:31:13 +0000
-Message-ID: <137293.merged.1633350673@nixpkgs.nixlore.dev>
-In-Reply-To: <137293@nixpkgs.nixlore.dev>
-References: <137293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
+Date: Mon, 04 Oct 2021 14:50:21 +0000
+Message-ID: <137438.c933562543@nixpkgs.nixlore.dev>
+In-Reply-To: <137438@nixpkgs.nixlore.dev>
+References: <137438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137293
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-933562543
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4129f74eb0e86a50cc7c2e8e56321c66e3219b1.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
