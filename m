@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.distorm3: 3.3.4 -> 3.5.2
-Date: Mon, 04 Oct 2021 09:34:07 +0000
-Message-ID: <140464.c933312080@nixpkgs.nixlore.dev>
-In-Reply-To: <140464@nixpkgs.nixlore.dev>
-References: <140464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.multinomials: fix
+Date: Mon, 04 Oct 2021 09:35:53 +0000
+Message-ID: <140150.merged.1633340153@nixpkgs.nixlore.dev>
+In-Reply-To: <140150@nixpkgs.nixlore.dev>
+References: <140150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140464#issuecomment-933312080
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140150
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140464` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.distorm3
-- python39Packages.distorm3
+Merged into master as 4f762132b048c93605cf24ca51975cfba7245b0b.
