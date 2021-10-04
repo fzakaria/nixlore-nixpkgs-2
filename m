@@ -1,36 +1,67 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_cmake-language-server:_0.1.2_=E2=86=92_0.1.3?=
-Date: Mon, 04 Oct 2021 05:07:00 +0000
-Message-ID: <140440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_pythonPackages.pygls:_0.9.1_=E2=86=92_0.11.2?=
+Date: Mon, 04 Oct 2021 05:07:01 +0000
+Message-ID: <140440.patch.6d7c2d3db3cb@nixpkgs.nixlore.dev>
+In-Reply-To: <140440@nixpkgs.nixlore.dev>
+References: <140440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140440/commits/6d7c2d3db3cb4953eb62dccecfe2884f8b18130e
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the latest version: https://github.com/regen100/cmake-language-server/releases/tag/v0.1.3 and also update pygls as a requirement: https://github.com/openlawlibrary/pygls/releases/tag/v0.11.2.
-
-This change also fixes the test failure introduced when python3 was updated to v3.9: https://hydra.nixos.org/build/154473169.
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140440
-base-commit: ec2383ef4fc19ffba58c049e8ac1694d524ba031
+ .../python-modules/pygls/default.nix          | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
+index 1d08de404f0b..7e424f21dee8 100644
+--- a/pkgs/development/python-modules/pygls/default.nix
++++ b/pkgs/development/python-modules/pygls/default.nix
+@@ -2,6 +2,9 @@
+ , buildPythonPackage
+ , isPy3k
+ , fetchFromGitHub
++, setuptools-scm
++, pydantic
++, typeguard
+ , mock
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -9,17 +12,31 @@
+ 
+ buildPythonPackage rec {
+   pname = "pygls";
+-  version = "0.9.1";
++  version = "0.11.2";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "openlawlibrary";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1v7x5598d6jg8ya0spqjma56y062rznwimsrp8nq6fkskqgfm0ds";
++    sha256 = "sha256-zgQ5m198HMyFFrASSYCzn0EDLLeVy2j4LD0rEyEgahQ=";
+   };
+ 
+-  checkInputs = [ mock pytest-asyncio pytestCheckHook ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [
++    pydantic
++    typeguard
++  ];
++
++  checkInputs = [
++    mock
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pygls" ];
+ 
+   meta = with lib; {
+     description = "Pythonic generic implementation of the Language Server Protocol";
