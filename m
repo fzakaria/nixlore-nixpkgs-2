@@ -1,41 +1,90 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Mon, 04 Oct 2021 23:45:56 +0000
-Message-ID: <140545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Mon, 04 Oct 2021 23:45:57 +0000
+Message-ID: <140545.patch.ca585fb07d02@nixpkgs.nixlore.dev>
+In-Reply-To: <140545@nixpkgs.nixlore.dev>
+References: <140545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545/commits/ca585fb07d02d5db657629a8e58a2cce1a2ce66a
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mesonbuild.com/Release-notes-for-0-59-0.html
-
-Updated meson for compatibility with newer packages such as wlroots 0.16
-Updated gst-plugins-base for compatibility with meson >= 0.58
-
-I just stumbled upon the meson version issue when building gamescope since it requires wlroots 0.16. https://github.com/Plagman/gamescope
-
-nixpkgs-review is in progress although it might end up being more than practical to run on a single machine. i.e it seems this will trigger a rebuild of >40,000 packages just looking at nixpkgs-review now. :/
-
-I have built meson itself & gst-plugins-base without issue.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Updated meson for compatability with newer packages such as wlroots 0.16
+Updated gst-plugins-base for compatability with meson >= 0.58
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140545
-base-commit: f9ab4de69473167108eb15740a6da1601b249e30
+ pkgs/development/libraries/gstreamer/base/default.nix      | 4 ++--
+ pkgs/development/tools/build-managers/meson/default.nix    | 7 ++-----
+ .../tools/build-managers/meson/gir-fallback-path.patch     | 7 ++++---
+ 3 files changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 1edadf0a51bc..8b6073cb9588 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -41,13 +41,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-base";
+-  version = "1.18.4";
++  version = "1.18.5";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "08w3ivbc6n4vdds2ap6q7l8zdk9if8417nznyqidf0adm0lk5r99";
++    sha256 = "sha256-lgt69FhXANsP3VuENVThHiVk/tngYfWR+uiKe+ZEb6M=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index de82609a5486..6900a265020e 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,19 +1,16 @@
+ { lib
+ , python3
+-
+-, writeTextDir
+ , substituteAll
+-, fetchpatch
+ , installShellFiles
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "0.57.1";
++  version = "0.59.2";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "19n8alcpzv6npgp27iqljkmvdmr7s2c7zm8y997j1nlvpa1cgqbj";
++    sha256 = "sha256-E97lSae6dYt+M853GfKNHTN6mNENN4pHeczJlvWi/Ek=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch b/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
+index 0c924bacf73f..219c9d97ec58 100644
+--- a/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
++++ b/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
+@@ -1,6 +1,6 @@
+ --- a/mesonbuild/modules/gnome.py
+ +++ b/mesonbuild/modules/gnome.py
+-@@ -807,6 +807,13 @@ class GnomeModule(ExtensionModule):
++@@ -913,6 +913,14 @@ class GnomeModule(ExtensionModule):
+          if fatal_warnings:
+              scan_command.append('--warn-error')
+  
+@@ -11,6 +11,7 @@
+ +        if fallback_libpath is not None and isinstance(fallback_libpath, str) and len(fallback_libpath) > 0 and fallback_libpath[0] == "/":
+ +            scan_command += ['--fallback-library-path=' + fallback_libpath]
+ +
+-         scan_target = self._make_gir_target(state, girfile, scan_command, depends, kwargs)
+++
++         generated_files = [f for f in libsources if isinstance(f, (GeneratedList, CustomTarget, CustomTargetIndex))]
+  
+-         typelib_output = '%s-%s.typelib' % (ns, nsversion)
++         scan_target = self._make_gir_target(state, girfile, scan_command, generated_files, depends, kwargs)
