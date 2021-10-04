@@ -1,31 +1,19 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Fri, 01 Oct 2021 17:07:39 +0000
-Message-ID: <124556.rc720409055@nixpkgs.nixlore.dev>
-In-Reply-To: <124556.rc719491065@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev> <124556.rc719491065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
+Date: Mon, 04 Oct 2021 16:23:00 +0000
+Message-ID: <124806.c933646190@nixpkgs.nixlore.dev>
+In-Reply-To: <124806@nixpkgs.nixlore.dev>
+References: <124806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r720409055
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#issuecomment-933646190
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-> @@ -0,0 +1,198 @@
-> [...]
-> +    printf "%s\n" '    int zn = strlen(z);'
-> +    printf "%s\n" '    char *res = malloc(sizeof(*res)*(xn + yn + zn + 1));'
-> +    printf "%s\n" '    for (int i = 0; i < xn; ++i) res[i] = x[i];'
-> +    printf "%s\n" '    for (int i = 0; i < yn; ++i) res[xn+i] = y[i];'
-> +    printf "%s\n" '    for (int i = 0; i < zn; ++i) res[xn+yn+i] = z[i];'
-> +    printf "%s\n" "    res[xn+yn+zn] = '\0';"
-> +    printf "%s\n" '    return res;'
-> +    printf "%s\n" '}'
+@Pamplemousse gst_all_1.gst-plugins-base 1.18.5 fixes building with meson >=0.58:
 
-The reason I've been using printf over echo is that it is supposedly more standardized/more portable (https://unix.stackexchange.com/questions/65803/why-is-printf-better-than-echo/65819#65819)
+https://gitlab.freedesktop.org/gstreamer/gst-plugins-base/-/commit/90903917a8185e0f9add7af8153ae2fc9875fdcb
 
-That said, the edge cases where this is an issue might not apply/make a difference here.
-
-I've switched to using a multiline string instead of multiple printf-lines as you suggested
+It also built fine using meson 0.59.2 . Not sure if there is a preference for going to meson 0.58.x or 0.59.x.
