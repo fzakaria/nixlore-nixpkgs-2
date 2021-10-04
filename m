@@ -1,69 +1,42 @@
-From: "Jan Christoph Ebersbach" <jan-christoph.ebersbach@identinet.io>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] datree: init at 0.14.49
-Date: Mon, 04 Oct 2021 11:18:36 +0000
-Message-ID: <140473.patch.f238222f1bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <140473@nixpkgs.nixlore.dev>
-References: <140473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] firefox{,-bin}: 92.0.1 -> 93.0; 91.1.0esr -> 91.2.0esr; 78.14.0esr -> 78.15.0esr
+Date: Mon, 04 Oct 2021 11:29:14 +0000
+Message-ID: <140474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140473/commits/f238222f1bf43539397f241871922a866301bd13
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140474
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/datree/default.nix | 30 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/tools/datree/default.nix
+###### Motivation for this change
+Preview: https://www.mozilla.org/en-US/firefox/93.0beta/releasenotes/
 
-diff --git a/pkgs/development/tools/datree/default.nix b/pkgs/development/tools/datree/default.nix
-new file mode 100644
-index 000000000000..4950dca5add1
---- /dev/null
-+++ b/pkgs/development/tools/datree/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "datree";
-+  version = "0.14.49";
-+
-+  src = fetchFromGitHub {
-+    owner = "datreeio";
-+    repo = "datree";
-+    rev = version;
-+    sha256 = "0m126jjklkwiwzg44xkii9gx0pmhqm7xdj0hblsrp09jnym7rjns";
-+  };
-+
-+  vendorSha256 = "0msgq7bmy424bcyx23srjs7w2bck4b7zad8mi8l3j20ajya3amaa";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/datreeio/datree/cmd.CliVersion=${version}"
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "CLI tool to ensure K8s manifests and Helm charts follow best practices as well as your organization’s policies";
-+    homepage = "https://datree.io/";
-+    license = [ licenses.asl20 ];
-+    maintainers = [ maintainers.jceb ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 214e93b677d2..151afd5f3877 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14450,6 +14450,8 @@ with pkgs;
- 
-   cli11 = callPackage ../development/tools/misc/cli11 { };
- 
-+  datree = callPackage ../development/tools/datree { };
-+
-   dcadec = callPackage ../development/tools/dcadec { };
- 
-   dejagnu = callPackage ../development/tools/misc/dejagnu { };
+cc @taku0
+
+Firefox 93 does not build just yet. Saw two rust crates fail to build, did not dig into that further.
+
+> error: could not compile `style`
+> error: could not compile `gkrust`
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140474
+base-commit: b9a68a4c39156a4d41f85b049974bd84e3421cba
