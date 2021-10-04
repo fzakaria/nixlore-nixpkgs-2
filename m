@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Conduit
-Date: Thu, 30 Sep 2021 20:12:48 +0000
-Message-ID: <124435.rc719724971@nixpkgs.nixlore.dev>
+Date: Mon, 04 Oct 2021 16:06:59 +0000
+Message-ID: <124435.rc721509616@nixpkgs.nixlore.dev>
 In-Reply-To: <124435.rc701223074@nixpkgs.nixlore.dev>
 References: <124435@nixpkgs.nixlore.dev> <124435.rc701223074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r719724971
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r721509616
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        enable = mkDefault true;
 > +        virtualHosts.${cfg.settings.global.server_name} = {
 
-This isn't a complex thing. It should be the default. The other case should be the non-standard case.
+This seems to be the last blocker on this PR, and it may take some work to resolve. How about splitting it up into two pull requests – the second one containing the nginx option –, so that we can finally merge the most important part?
