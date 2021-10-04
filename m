@@ -1,19 +1,27 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] vscode-extensions: 2021-10-02
-Date: Mon, 04 Oct 2021 02:21:57 +0000
-Message-ID: <140326.r769808215@nixpkgs.nixlore.dev>
-In-Reply-To: <140326@nixpkgs.nixlore.dev>
-References: <140326@nixpkgs.nixlore.dev>
+Date: Mon, 04 Oct 2021 02:26:53 +0000
+Message-ID: <140326.rc720996970@nixpkgs.nixlore.dev>
+In-Reply-To: <140326.patch.72a71edda0fa@nixpkgs.nixlore.dev>
+References: <140326@nixpkgs.nixlore.dev> <140326.patch.72a71edda0fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140326#pullrequestreview-769808215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140326#discussion_r720996970
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+> @@ -8,23 +8,15 @@ in
+> [...]
+> -      sha256 = "0sm2fr9zbk1759r52dpnz9r7xbvxladlpinlf2i0hyaa06bhp3b1";
+> +      version = "17.0.8";
+> +      sha256 = "0bwnwnmkiv298d1fbd6i20c2k1s8lymhzmawva4zn6dckimllkd8";
+>      };
+>  
+> -    postPatch = ''
+> -      mkdir wakatime-cli
+> -      ln -s ${wakatime}/bin/wakatime ./wakatime-cli/wakatime-cli
 
-LGTM for both `vscode.cpptools` and `ms-python.python`. I will have to take the time to look into  #139813 and #137314 separately.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+`wakatime` no longer a dependency in new version but still taken as a parameter.
