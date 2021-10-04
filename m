@@ -1,19 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
-Date: Mon, 04 Oct 2021 07:29:54 +0000
-Message-ID: <140281.c933219173@nixpkgs.nixlore.dev>
-In-Reply-To: <140281@nixpkgs.nixlore.dev>
-References: <140281@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cudatext:_1.143.0_=E2=86=92_1.146.0?=
+Date: Mon, 04 Oct 2021 07:33:13 +0000
+Message-ID: <140450.c933221317@nixpkgs.nixlore.dev>
+In-Reply-To: <140450@nixpkgs.nixlore.dev>
+References: <140450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-933219173
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140450#issuecomment-933221317
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just one more detail. For zfs, there is the latestCompatibleLinuxPackages = linuxPackages_5_14; to track the latest kernel version compatible with zfs. It would be really nice to have something like latestCompatibleHardened.
+Result of `nixpkgs-review pr 140450` at 5b3750ed run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, I'm aware of that, but I don't think this is useful here. `linuxPackages_latest_hardened` isn't a good idea because this can lead to "silent" downgrades as mentioned in the OP.
+  2 packages built successfully:
 
-Also, this doesn't help when trying to update the "latest compatible version" in question, if no hardened patch is available for a new patch-release we can either delay the upgrade or ignore the hardened kernel.
+- cudatext (cudatext-qt)
+- cudatext-gtk
+
+--------
+
+Result of `nixpkgs-review pr 140450` at 5b3750ed run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- cudatext (cudatext-qt)
+- cudatext-gtk
