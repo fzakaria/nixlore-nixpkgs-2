@@ -1,34 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hstspreload: 2021.9.1 -> 2021.10.1
-Date: Mon, 04 Oct 2021 21:48:38 +0000
-Message-ID: <140536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hstspreload: 2021.9.1 -> 2021.10.1
+Date: Mon, 04 Oct 2021 21:48:39 +0000
+Message-ID: <140536.patch.a60c1ff998de@nixpkgs.nixlore.dev>
+In-Reply-To: <140536@nixpkgs.nixlore.dev>
+References: <140536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140536/commits/a60c1ff998dea0ed7ba489a76b69549b0e25f402
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140536
-base-commit: 35b808214a1ca158a04d6980cb95cc1a77ce1f94
+ pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+index ecdfb790ebca..be1d5f7c5844 100644
+--- a/pkgs/development/python-modules/hstspreload/default.nix
++++ b/pkgs/development/python-modules/hstspreload/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hstspreload";
+-  version = "2021.9.1";
++  version = "2021.10.1";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "sethmlarson";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-CZlXnRe4yA6VJF48t73m2PbBRFzg0XTgT7J1N83Ojc4=";
++    sha256 = "sha256-nd3k2enQvYzASFyLy8chBLGX8dXlLyMyg4yv06VSeUA=";
+   };
+ 
+   # tests require network connection
