@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datree: init at 0.13.4
-Date: Mon, 04 Oct 2021 14:12:35 +0000
-Message-ID: <140473.r770351839@nixpkgs.nixlore.dev>
-In-Reply-To: <140473@nixpkgs.nixlore.dev>
-References: <140473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pontos: 21.9.1 -> 21.10.0
+Date: Mon, 04 Oct 2021 14:12:55 +0000
+Message-ID: <140472.merged.1633356775@nixpkgs.nixlore.dev>
+In-Reply-To: <140472@nixpkgs.nixlore.dev>
+References: <140472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140473#pullrequestreview-770351839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140472
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@ofborg eval
+Merged into master as 38501bec61c1e9447aa4ffc01ba07c40f4515327.
