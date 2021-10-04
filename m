@@ -1,15 +1,15 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_13.compiler-rt: fails to build on aarch64 with /build/source/compiler-rt/build/lib/fuzzer/libcxx_fuzzer_aarch64/include/c++/v1/__config:1065:41: error: a destructor cannot be 'constexpr'
-Date: Mon, 04 Oct 2021 05:32:05 +0000
-Message-ID: <140441.c933156694@nixpkgs.nixlore.dev>
-In-Reply-To: <140441@nixpkgs.nixlore.dev>
-References: <140441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.60.1 -> 1.60.2
+Date: Mon, 04 Oct 2021 05:32:39 +0000
+Message-ID: <140269.merged.1633325559@nixpkgs.nixlore.dev>
+In-Reply-To: <140269@nixpkgs.nixlore.dev>
+References: <140269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140441#issuecomment-933156694
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140269
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[build log](https://github.com/NixOS/nixpkgs/files/7275684/llvmlog.txt)
+Merged into release-21.05 as 2406a0b2b8fe127410d5eae46076f9e4b08b0030.
