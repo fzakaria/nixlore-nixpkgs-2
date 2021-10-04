@@ -1,33 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_android-studio-canary:_2021.1.1.12_=E2=86=92_2021.1?= =?utf-8?q?.1.13?=
-Date: Mon, 04 Oct 2021 20:42:32 +0000
-Message-ID: <140531.patch.893647c91e13@nixpkgs.nixlore.dev>
-In-Reply-To: <140531@nixpkgs.nixlore.dev>
-References: <140531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbrip: init at unstable-2021-07-02
+Date: Mon, 04 Oct 2021 20:43:24 +0000
+Message-ID: <140529.c933840497@nixpkgs.nixlore.dev>
+In-Reply-To: <140529@nixpkgs.nixlore.dev>
+References: <140529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140531/commits/893647c91e133903254fd9bfefdd9e80740cbcef
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140529#issuecomment-933840497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 140529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 85cd9dd90598..5a3cd7b13f65 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -17,8 +17,8 @@ let
-     sha256Hash = "04k7c328bl8ixi8bvp2mm33q2hmv40yc9p5dff5cghyycarwpd3f";
-   };
-   latestVersion = { # canary & dev
--    version = "2021.1.1.12"; # "Android Studio Bumblebee (2021.1.1) Canary 12"
--    sha256Hash = "1dyn9435s0xbxwj28b0cciz6ry58pgfgba4rbny3jszxi5j3j0r1";
-+    version = "2021.1.1.13"; # "Android Studio Bumblebee (2021.1.1) Canary 13"
-+    sha256Hash = "04w5jw79fkxk4gy1n9iy8kjxg6k3zcl59z76f04rh556n12f01gm";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+  1 package built:
+
+- usbrip
