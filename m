@@ -1,13 +1,13 @@
-From: "hmac" <hmac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] codeql: 2.5.9 -> 2.6.2, support darwin
-Date: Mon, 04 Oct 2021 08:54:25 +0000
-Message-ID: <136592.rc721166025@nixpkgs.nixlore.dev>
+Date: Mon, 04 Oct 2021 09:24:35 +0000
+Message-ID: <136592.rc721189393@nixpkgs.nixlore.dev>
 In-Reply-To: <136592.rc720877037@nixpkgs.nixlore.dev>
 References: <136592@nixpkgs.nixlore.dev> <136592.rc720877037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#discussion_r721166025
-X-GitHub-Login: hmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#discussion_r721189393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url =
 > +      "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
 
-I've run this file through both `nixfmt` and `nixpkgs-fmt` and both produce this output. Are you sure we want to change it?
+Yes, I am sure. nixfmt has an old fashioned idea about line lengths and nixpkgs-fmt does not reverse that decission.
