@@ -1,36 +1,35 @@
-From: "dlip" <dlip@users.noreply.github.com>
+From: "Dane Lipscombe" <dane@lipscombe.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.chenglou92.rescript-vscode: init at 1.1.3
-Date: Mon, 04 Oct 2021 03:37:35 +0000
-Message-ID: <140433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dlip
+Date: Mon, 04 Oct 2021 03:37:36 +0000
+Message-ID: <140433.patch.bbe3bbbd9e0a@nixpkgs.nixlore.dev>
+In-Reply-To: <140433@nixpkgs.nixlore.dev>
+References: <140433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140433/commits/bbe3bbbd9e0ae1a9c6ab8828b302b792c70ac2f2
 X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This vscode plugin had an error running it's analysis binaries on nix
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140433
-base-commit: 9ac5c4d84649a20b1093f04f6b437c775117b98b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 07d76c8f343a..40acf1967554 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2832,6 +2832,12 @@
+     githubId = 28980797;
+     name = "David Leslie";
+   };
++  dlip = {
++    email = "dane@lipscombe.com.au";
++    github = "dlip";
++    githubId = 283316;
++    name = "Dane Lipscombe";
++  };
+   dmalikov = {
+     email = "malikov.d.y@gmail.com";
+     github = "dmalikov";
