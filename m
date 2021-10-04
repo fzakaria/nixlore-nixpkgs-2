@@ -1,27 +1,20 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] datree: init at 0.13.4
-Date: Mon, 04 Oct 2021 14:50:41 +0000
-Message-ID: <140473.rc721441919@nixpkgs.nixlore.dev>
-In-Reply-To: <140473.rc721405311@nixpkgs.nixlore.dev>
-References: <140473@nixpkgs.nixlore.dev> <140473.rc721405311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] redis: 6.2.5 -> 6.2.6
+Date: Mon, 04 Oct 2021 14:52:55 +0000
+Message-ID: <140491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140473#discussion_r721441919
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140491
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/datree/default.nix b/pkgs/development/tools/datree/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  ldflags = let t = "sigs.k8s.io/kustomize/api/provenance"; in
-> +    [
-> +      "-s"
-> +      "-X github.com/datreeio/datree/cmd.CliVersion=${version}"
-> +    ];
-> +
-> +  doCheck = false;
+Bot-based backport to `release-21.05`, triggered by a label in #140482.
 
-No specific reason, I copied it from another package. I enabled them now.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140491
+base-commit: 751110a6f65bc23138b804945fd426f1eae1de8b
