@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yeelight: 0.7.5 -> 0.7.6
-Date: Mon, 04 Oct 2021 20:37:50 +0000
-Message-ID: <140528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yeelight: 0.7.5 -> 0.7.6
+Date: Mon, 04 Oct 2021 20:37:51 +0000
+Message-ID: <140528.patch.04efd2898bff@nixpkgs.nixlore.dev>
+In-Reply-To: <140528@nixpkgs.nixlore.dev>
+References: <140528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140528/commits/04efd2898bff228bedbb3f57faba500ad8263e71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.6
-
-Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140528
-base-commit: d432fcbf37034ba102197d6e0756e972600bdbe2
+ pkgs/development/python-modules/yeelight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index b7472d68a83d..8c06676bb214 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "yeelight";
+-  version = "0.7.5";
++  version = "0.7.6";
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchFromGitLab {
+     owner = "stavros";
+     repo = "python-yeelight";
+     rev = "v${version}";
+-    sha256 = "sha256-lEroQ2Gy1ldeIkkSMYcXJk6j6Ls2zigImrIWOPq70D0=";
++    sha256 = "sha256-inp6JKHA1ZgYPNMcQbL/tXOfhBDeMycIycLr69cOEGE=";
+   };
+ 
+   propagatedBuildInputs = [
