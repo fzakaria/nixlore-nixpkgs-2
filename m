@@ -1,36 +1,57 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport release 21.05]: newlib: Add parameter for "nano" variant
-Date: Mon, 04 Oct 2021 17:55:24 +0000
-Message-ID: <140507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] newlib: Add parameter for "nano" variant
+Date: Mon, 04 Oct 2021 17:55:25 +0000
+Message-ID: <140507.patch.d1c08981f676@nixpkgs.nixlore.dev>
+In-Reply-To: <140507@nixpkgs.nixlore.dev>
+References: <140507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140507/commits/d1c08981f676d9205080ffec5cba364257b50aa0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/140055
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140507
-base-commit: 751110a6f65bc23138b804945fd426f1eae1de8b
+ pkgs/development/misc/newlib/default.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
+index 193ec53d5add..93c50ea3cc59 100644
+--- a/pkgs/development/misc/newlib/default.nix
++++ b/pkgs/development/misc/newlib/default.nix
+@@ -1,4 +1,9 @@
+-{ stdenv, fetchurl, buildPackages }:
++{ stdenv, fetchurl, buildPackages
++, # "newlib-nano" is what the official ARM embedded toolchain calls this build
++  # configuration that prioritizes low space usage. We include it as a preset
++  # for embedded projects striving for a similar configuration.
++  nanoizeNewlib ? false
++}:
+ 
+ let version = "3.3.0";
+ in stdenv.mkDerivation {
+@@ -22,10 +27,21 @@ in stdenv.mkDerivation {
+ 
+     "--disable-newlib-supplied-syscalls"
+     "--disable-nls"
++    "--enable-newlib-retargetable-locking"
++  ] ++ (if !nanoizeNewlib then [
+     "--enable-newlib-io-long-long"
+     "--enable-newlib-register-fini"
+-    "--enable-newlib-retargetable-locking"
+-  ];
++  ] else [
++    "--enable-newlib-reent-small"
++    "--disable-newlib-fvwrite-in-streamio"
++    "--disable-newlib-fseek-optimization"
++    "--disable-newlib-wide-orient"
++    "--enable-newlib-nano-malloc"
++    "--disable-newlib-unbuf-stream-opt"
++    "--enable-lite-exit"
++    "--enable-newlib-global-atexit"
++    "--enable-newlib-nano-formatted-io"
++  ]);
+ 
+   dontDisableStatic = true;
+ 
