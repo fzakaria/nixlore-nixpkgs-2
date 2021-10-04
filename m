@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cariddi: init at 1.1
-Date: Mon, 04 Oct 2021 08:15:25 +0000
-Message-ID: <139863.rc721136038@nixpkgs.nixlore.dev>
+Date: Mon, 04 Oct 2021 08:38:36 +0000
+Message-ID: <139863.rc721153762@nixpkgs.nixlore.dev>
 In-Reply-To: <139863.rc719887029@nixpkgs.nixlore.dev>
 References: <139863@nixpkgs.nixlore.dev> <139863.rc719887029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139863#discussion_r721136038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139863#discussion_r721153762
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/edoardottt/cariddi";
 > +    license = with licenses; [ gpl3Plus ];
 
-I don't get it, what's the issue here? Style?
-
-The license is [`GPLv3+`](https://github.com/edoardottt/cariddi/blob/main/output/txt.go#L6-L14).
+Either is fine. The with should be used when multiple licenses are used. If there is only one license it does not matter.
