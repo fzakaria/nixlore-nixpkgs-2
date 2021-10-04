@@ -1,34 +1,101 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autosuspend: init at 4.0.0
-Date: Mon, 04 Oct 2021 21:41:15 +0000
-Message-ID: <140532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autosuspend: init at 4.0.0
+Date: Mon, 04 Oct 2021 21:41:16 +0000
+Message-ID: <140532.patch.8ff52fb94680@nixpkgs.nixlore.dev>
+In-Reply-To: <140532@nixpkgs.nixlore.dev>
+References: <140532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140532/commits/8ff52fb94680ae60b7193d25592bdbed78673c9b
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140532
-base-commit: f8edb26a71b0a4a4023a00185048bb799617281b
+ .../os-specific/linux/autosuspend/default.nix | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/autosuspend/default.nix
+
+diff --git a/pkgs/os-specific/linux/autosuspend/default.nix b/pkgs/os-specific/linux/autosuspend/default.nix
+new file mode 100644
+index 000000000000..4eff01a0790b
+--- /dev/null
++++ b/pkgs/os-specific/linux/autosuspend/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "autosuspend";
++  version = "4.0.0";
++
++  src = fetchFromGitHub {
++    owner = "languitar";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "03qca6avn7bwxcavif7q2nqfzivzp0py7qw3i4hsb28gjrq9nz36";
++  };
++
++  # Disable coverage reports (can't send the data)
++
++  preInstall = ''
++    substituteInPlace setup.cfg \
++      --replace '--cov-config=setup.cfg' ""
++  '';
++
++  propagatedBuildInputs = with python3.pkgs; [
++    portalocker
++    psutil
++    dbus-python
++  ];
++
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++    python-dbusmock
++    pytest-httpserver
++    dateutils
++    freezegun
++    pytest-mock
++    requests
++    requests-file
++    icalendar
++    tzlocal
++    jsonpath-ng
++    mpd2
++    lxml
++    pytest-datadir
++  ];
++
++  # Disable tests that need root
++  disabledTests = [
++    "test_smoke"
++    "test_multiple_sessions"
++  ];
++
++  doCheck = true;
++
++  meta = with lib ; {
++    description = "A daemon to automatically suspend and wake up a system";
++    homepage = "https://autosuspend.readthedocs.io";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.bzizou ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8255d86d4b63..9ce7b81fa7c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1286,6 +1286,8 @@ with pkgs;
+ 
+   autospotting = callPackage ../applications/misc/autospotting { };
+ 
++  autosuspend = callPackage ../os-specific/linux/autosuspend { };
++
+   avfs = callPackage ../tools/filesystems/avfs { };
+ 
+   aws-iam-authenticator = callPackage ../tools/security/aws-iam-authenticator {};
