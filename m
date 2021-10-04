@@ -1,32 +1,30 @@
 From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/applications/backup/urbackup-client/default.nix
-Date: Mon, 04 Oct 2021 17:43:39 +0000
-Message-ID: <140504.patch.b3f134385eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Long description in longDescription
+Date: Mon, 04 Oct 2021 17:43:40 +0000
+Message-ID: <140504.patch.334f3b167696@nixpkgs.nixlore.dev>
 In-Reply-To: <140504@nixpkgs.nixlore.dev>
 References: <140504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140504/commits/b3f134385eae14fac4776d0874c4031e24ee800b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140504/commits/334f3b16769670d7a69aefe17ad28d0d11674cd1
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ryan Burns <52847440+r-burns@users.noreply.github.com>
 ---
- pkgs/applications/backup/urbackup-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/backup/urbackup-client/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/backup/urbackup-client/default.nix b/pkgs/applications/backup/urbackup-client/default.nix
-index 26dfad8b617a..28bf4384fdfc 100644
+index 28bf4384fdfc..16ae8fcf3e89 100644
 --- a/pkgs/applications/backup/urbackup-client/default.nix
 +++ b/pkgs/applications/backup/urbackup-client/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ wxGTK30 zlib zstd ];
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
  
    meta = with lib; {
--    description = "An easy to setup Open Source client/server backup system, that through a combination of image and file backups accomplishes both data safety and a fast restoration time";
-+    description = "An easy to setup Open Source client/server backup system";
+     description = "An easy to setup Open Source client/server backup system";
++    longDescription = "An easy to setup Open Source client/server backup system, that through a combination of image and file backups accomplishes both data safety and a fast restoration time";
      homepage = "https://www.urbackup.org/index.html";
      license = licenses.agpl3;
      platforms = platforms.linux;
