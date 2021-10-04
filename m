@@ -1,36 +1,40 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] containerd: 1.5.5 -> 1.5.7; containerd_1_4: 1.4.9 -> 1.4.11
-Date: Mon, 04 Oct 2021 16:16:35 +0000
-Message-ID: <140501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] containerd: 1.5.5 -> 1.5.7
+Date: Mon, 04 Oct 2021 16:16:36 +0000
+Message-ID: <140501.patch.aabceb8539b6@nixpkgs.nixlore.dev>
+In-Reply-To: <140501@nixpkgs.nixlore.dev>
+References: <140501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140501/commits/aabceb8539b694e8711b8632c18f21396aa6f34e
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-CVE fixes: https://github.com/containerd/containerd/security/advisories/GHSA-c2h3-6mxw-7mvq
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140501
-base-commit: 86a3d865f4b05fb8c913980b6d470802e70fe577
+ pkgs/applications/virtualization/containerd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index cce72e2a745f..844ab025f5c0 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule rec {
+   pname = "containerd";
+-  version = "1.5.5";
++  version = "1.5.7";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -18,7 +18,7 @@ buildGoModule rec {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "sha256-6mDTTXHpXBcKOcT+VrGgt6HJzvTeKgJ0ItJ+IjCTJxk=";
++    sha256 = "sha256-BHVlGXyTkaiRkG8WG1LdtxrQs8nKS8djZFnO/AfKBUw=";
+   };
+ 
+   vendorSha256 = null;
