@@ -1,12 +1,12 @@
 From: "hmac" <hmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] codeql: 2.5.9 -> 2.6.2, support darwin
-Date: Mon, 04 Oct 2021 08:52:44 +0000
-Message-ID: <136592.rc721164632@nixpkgs.nixlore.dev>
-In-Reply-To: <136592.rc720596708@nixpkgs.nixlore.dev>
-References: <136592@nixpkgs.nixlore.dev> <136592.rc720596708@nixpkgs.nixlore.dev>
+Date: Mon, 04 Oct 2021 08:54:25 +0000
+Message-ID: <136592.rc721166025@nixpkgs.nixlore.dev>
+In-Reply-To: <136592.rc720877037@nixpkgs.nixlore.dev>
+References: <136592@nixpkgs.nixlore.dev> <136592.rc720877037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#discussion_r721164632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#discussion_r721166025
 X-GitHub-Login: hmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
 > @@ -1,26 +1,18 @@
 > [...]
-> -}:
-> +{ lib, stdenv, fetchzip, zlib, xorg, freetype, alsa-lib, jdk11, curl, lttng-ust
-> +, autoPatchelfHook }:
+>    dontBuild = true;
+>    dontStrip = true;
 >  
->  stdenv.mkDerivation rec {
->    pname = "codeql";
-> -  version = "2.5.9";
-> +  version = "2.6.0";
+>    src = fetchzip {
+> -    url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
+> -    sha256 = "sha256-r3Jm+VYjn0Dz4BCSbADbgTWL1owbyIXlkoj6mOmZcZk=";
+> +    url =
+> +      "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
 
-I've bumped this to 2.6.2.
+I've run this file through both `nixfmt` and `nixpkgs-fmt` and both produce this output. Are you sure we want to change it?
