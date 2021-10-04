@@ -1,38 +1,24 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "JosephLucas" <JosephLucas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update docker-compose to 2.0.1
-Date: Mon, 04 Oct 2021 12:43:17 +0000
-Message-ID: <140476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] taler-exchange: 0.8.1 -> 0.8.5 and taler-merchant: 0.8.0 -> 0.8.3
+Date: Mon, 04 Oct 2021 12:48:26 +0000
+Message-ID: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140476
-X-GitHub-Login: djmaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477
+X-GitHub-Login: JosephLucas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Note
-
-Docker Compose has been ported to Golang since v2 and can now be used as a plugin for the Docker CLI.
-
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: docker-compose
-
-current version: 1.29.2
-desired version: 2.0.1
-
-###### Notify maintainers
-
-maintainers: @Frostman
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested via post install checks. For taler-exchange there is at least [an integration test of a reverse dependency](https://github.com/ngi-nix/anastasis)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of **some** binary files (usually in `./result/bin/`)
+- 21.11 Release Notes: -> not a breaking change
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] sandbox enabled.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/140476
+GitHub: https://github.com/NixOS/nixpkgs/pull/140477
+base-commit: 5328cb950409ebb0ae5d2809bcad58443a47c287
