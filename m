@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "elliot-u410" <elliot-u410@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Mon, 04 Oct 2021 14:50:21 +0000
-Message-ID: <137438.c933562543@nixpkgs.nixlore.dev>
-In-Reply-To: <137438@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocl-icd: update platforms, remove outdated postPatch
+Date: Mon, 04 Oct 2021 17:33:50 +0000
+Message-ID: <137342.c933702547@nixpkgs.nixlore.dev>
+In-Reply-To: <137342@nixpkgs.nixlore.dev>
+References: <137342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#issuecomment-933562543
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137342#issuecomment-933702547
+X-GitHub-Login: elliot-u410
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@trofi got this patch in before me but my patch is still necessary as it updates `platforms` and gets rid of the recursive record as requested. Please review!!
