@@ -1,18 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package major Minecraft server versions
-Date: Mon, 04 Oct 2021 16:06:34 +0000
-Message-ID: <140499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkleaks: init at 2.6.1
+Date: Mon, 04 Oct 2021 16:11:17 +0000
+Message-ID: <140498.c933636241@nixpkgs.nixlore.dev>
+In-Reply-To: <140498@nixpkgs.nixlore.dev>
+References: <140498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140499
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140498#issuecomment-933636241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there's one minecraft server version packaged, which is the latest. But it's very common in the minecraft community to play on older versions, such as 1.8, due to gamebreaking changes happening between versions.
+Result of `nixpkgs-review pr 140498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I realize that you could use an overlay to get the version you wanted but packaging all versions would be trivial. And could be fully automated, you'd only have to expand the current update script.
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/140499
+- apkleaks
