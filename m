@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dismap: init at 0.2
-Date: Mon, 04 Oct 2021 09:25:04 +0000
-Message-ID: <140457.merged.1633339504@nixpkgs.nixlore.dev>
-In-Reply-To: <140457@nixpkgs.nixlore.dev>
-References: <140457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos: init at 1.1.9
+Date: Mon, 04 Oct 2021 09:25:32 +0000
+Message-ID: <140458.rc721190195@nixpkgs.nixlore.dev>
+In-Reply-To: <140458.patch.476b094f2998@nixpkgs.nixlore.dev>
+References: <140458@nixpkgs.nixlore.dev> <140458.patch.476b094f2998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140458#discussion_r721190195
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e6f1fc40744e22afc6be6f54669d7316ec5693.
+> diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "sha256:1i6999nmg4pahpp4fz4qm4rx8iixa13zjwlhyixwjwbag1w8l3gp";
+> +
+> +  meta = with lib; {
+> +    description = "Source code spell checker";
+> +    homepage = "https://https://github.com/crate-ci/typos/";
+> +    license = [ licenses.asl20 licenses.mit ]; # dual licensed
+
+```suggestion
+    license = with licenses; [ asl20 /* or */ mit ];
+```
