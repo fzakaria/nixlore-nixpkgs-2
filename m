@@ -1,48 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] command-not-found: remove NIX_AUTO_INSTALL
-Date: Mon, 04 Oct 2021 19:48:40 +0000
-Message-ID: <140519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] command-not-found: remove NIX_AUTO_INSTALL
+Date: Mon, 04 Oct 2021 19:48:41 +0000
+Message-ID: <140519.patch.c301c1995e11@nixpkgs.nixlore.dev>
+In-Reply-To: <140519@nixpkgs.nixlore.dev>
+References: <140519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140519/commits/c301c1995e118c86308ed61359e45c96a741fac9
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I think at this point it's pretty much consensus within the community that
-`nix-env` is a footgun, especially for beginners. Previously we modified
-`command-not-found.pl` to suggest `nix-shell` instead of `nix-env`, to avoid
-newcomers from stumbling upon `nix-env` and taking that imperative escape hatch
-to hell.
-
-This PR removes the `NIX_AUTO_INSTALL` functionality from `command-not-found.pl`
-altogether. This would enable users to configure `command-not-found` to
-automatically install the missing binary for any command they type with
-`nix-env`. I cannot see how this is desirable, and I don't think we should have
-this option available. It's essentially a guaranteed way to cause havoc in your
-environment.
-
-cc. @edolstra
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140519
-base-commit: 25da0b3bbbeb703285a493c0773dcccf3d46009b
+ .../programs/command-not-found/command-not-found.pl      | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/nixos/modules/programs/command-not-found/command-not-found.pl b/nixos/modules/programs/command-not-found/command-not-found.pl
+index 6e275bcc8be6..220d057b7f4f 100644
+--- a/nixos/modules/programs/command-not-found/command-not-found.pl
++++ b/nixos/modules/programs/command-not-found/command-not-found.pl
+@@ -25,14 +25,7 @@ if (!defined $res || scalar @$res == 0) {
+     print STDERR "$program: command not found\n";
+ } elsif (scalar @$res == 1) {
+     my $package = @$res[0]->{package};
+-    if ($ENV{"NIX_AUTO_INSTALL"} // "") {
+-        print STDERR <<EOF;
+-The program '$program' is currently not installed. It is provided by
+-the package '$package', which I will now install for you.
+-EOF
+-        ;
+-        exit 126 if system("nix-env", "-iA", "nixos.$package") == 0;
+-    } elsif ($ENV{"NIX_AUTO_RUN"} // "") {
++    if ($ENV{"NIX_AUTO_RUN"} // "") {
+         exec("nix-shell", "-p", $package, "--run", shell_quote("exec", @ARGV));
+     } else {
+         print STDERR <<EOF;
