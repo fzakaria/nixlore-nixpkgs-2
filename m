@@ -1,17 +1,36 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dlip" <dlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
-Date: Mon, 04 Oct 2021 03:32:40 +0000
-Message-ID: <140281.c933114206@nixpkgs.nixlore.dev>
-In-Reply-To: <140281@nixpkgs.nixlore.dev>
-References: <140281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.chenglou92.rescript-vscode: init at 1.1.3
+Date: Mon, 04 Oct 2021 03:37:35 +0000
+Message-ID: <140433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-933114206
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140433
+X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just one more detail. For zfs, there is the `latestCompatibleLinuxPackages = linuxPackages_5_14;` to track the latest kernel version compatible with zfs. It would be really nice to have something like `latestCompatibleHardened`.
+###### Motivation for this change
 
-I don't use hardened yet, but I am interested in it, the second choice would be amazing.
+This vscode plugin had an error running it's analysis binaries on nix
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140433
+base-commit: 9ac5c4d84649a20b1093f04f6b437c775117b98b
