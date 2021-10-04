@@ -1,43 +1,36 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] displaylink: 5.4.0-55.153 -> 5.4.1-55.174
-Date: Mon, 04 Oct 2021 17:53:32 +0000
-Message-ID: <140506.patch.2631d851f9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <140506@nixpkgs.nixlore.dev>
-References: <140506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [backport release 21.05]: newlib: Add parameter for "nano" variant
+Date: Mon, 04 Oct 2021 17:55:24 +0000
+Message-ID: <140507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140506/commits/2631d851f9d4d5f5ae650c52d53156e68e66d0da
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140507
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/displaylink/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index ca3e38c2e707..6cc22c25602b 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -20,17 +20,17 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "displaylink";
--  version = "5.4.0-55.153";
-+  version = "5.4.1-55.174";
- 
-   src = requireFile rec {
-     name = "displaylink.zip";
--    sha256 = "1m2l3bnlfwfp94w7khr05npsbysg9mcyi7hi85n78xkd0xdcxml8";
-+    sha256 = "1biswvjz91gmx7xf9g05h3ra463hf2yv9mr2nkxclyrd283iiiqc";
-     message = ''
-       In order to install the DisplayLink drivers, you must first
-       comply with DisplayLink's EULA and download the binaries and
-       sources from here:
- 
--      https://www.synaptics.com/node/3751
-+      https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu-5.4.1
- 
-       Once you have downloaded the file, please use the following
-       commands and re-run the installation:
+Backport of https://github.com/NixOS/nixpkgs/pull/140055
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140507
+base-commit: 751110a6f65bc23138b804945fd426f1eae1de8b
