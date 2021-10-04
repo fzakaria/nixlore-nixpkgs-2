@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPi4: backport fix for C0 revisions
-Date: Mon, 04 Oct 2021 06:19:08 +0000
-Message-ID: <139865.c933177302@nixpkgs.nixlore.dev>
-In-Reply-To: <139865@nixpkgs.nixlore.dev>
-References: <139865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellz: init at 1.6.0
+Date: Mon, 04 Oct 2021 08:10:00 +0000
+Message-ID: <139762.rc721132047@nixpkgs.nixlore.dev>
+In-Reply-To: <139762.rc719799175@nixpkgs.nixlore.dev>
+References: <139762@nixpkgs.nixlore.dev> <139762.rc719799175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139865#issuecomment-933177302
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139762#discussion_r721132047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased the PR on latest master, also updated the prebuilt files to include a39ca1b8ee24f30f08ab37e858c57c3d992e5b88 - this should allow running the mainline kernel again.
+> diff --git a/pkgs/tools/security/shellz/default.nix b/pkgs/tools/security/shellz/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "evilsocket";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1mhl1y0jkycyl1hgwxavxkm1f6kdx1sz3bvpmkr46sdijji06imi";
+> +  };
+> +
+> +  vendorSha256 = "14rd9xd7s5sfmxgv5p9ka8x12xcimv5hrq7hzy0d1c3ddf50rr7n";
+
+Would only be a 4 MB win (approx. 9 %) for us if we strip the debugging information. As far as I remember is the DWARF symbol table omitted by default in Nix or at least the output looks like that nowadays.
+
+```bash
+...:~/shellz]$ du -h shellz-*
+35M	shellz-s-w
+39M	shellz-w
+48M	shellz-unstripped
+```
