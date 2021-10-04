@@ -1,10 +1,12 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hardware/nvidia: stricter constraints on PCI bus-id.
-Date: Mon, 04 Oct 2021 22:01:11 +0000
-Message-ID: <140539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hardware/nvidia: stricter constraints on PCI bus-id.
+Date: Mon, 04 Oct 2021 22:01:12 +0000
+Message-ID: <140539.patch.614b54d9b040@nixpkgs.nixlore.dev>
+In-Reply-To: <140539@nixpkgs.nixlore.dev>
+References: <140539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140539/commits/614b54d9b04092d6926afd49d64efe86272f7dd1
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +20,38 @@ This commit restricts the type to adhere to the B/D/F notation[1] for
 addressing devices as expected by the module option.
 
 [1] - https://wiki.osdev.org/PCI#Configuration_Space_Access_Mechanism_.231
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140539
-base-commit: f718d306566402ffb502001b2427629e4eadb12f
+ nixos/modules/hardware/video/nvidia.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 6de5b99a1ee6..c7c440bea19c 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -68,7 +68,7 @@ in
+     };
+ 
+     hardware.nvidia.prime.nvidiaBusId = mkOption {
+-      type = types.str;
++      type = types.strMatching "[[:print:]]+\:[0-9]{1,3}\:[0-9]{1,2}\:[0-9]";
+       default = "";
+       example = "PCI:1:0:0";
+       description = ''
+@@ -78,7 +78,7 @@ in
+     };
+ 
+     hardware.nvidia.prime.intelBusId = mkOption {
+-      type = types.str;
++      type = types.strMatching "[[:print:]]+\:[0-9]{1,3}\:[0-9]{1,2}\:[0-9]";
+       default = "";
+       example = "PCI:0:2:0";
+       description = ''
+@@ -88,7 +88,7 @@ in
+     };
+ 
+     hardware.nvidia.prime.amdgpuBusId = mkOption {
+-      type = types.str;
++      type = types.strMatching "[[:print:]]+\:[0-9]{1,3}\:[0-9]{1,2}\:[0-9]";
+       default = "";
+       example = "PCI:4:0:0";
+       description = ''
