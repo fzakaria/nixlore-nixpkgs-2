@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: 1.9.17 -> 1.9.19
-Date: Sun, 03 Oct 2021 22:06:15 +0000
-Message-ID: <136765.c933032963@nixpkgs.nixlore.dev>
-In-Reply-To: <136765@nixpkgs.nixlore.dev>
-References: <136765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krane: init at 2.3.0
+Date: Mon, 04 Oct 2021 08:36:51 +0000
+Message-ID: <136715.merged.1633336611@nixpkgs.nixlore.dev>
+In-Reply-To: <136715@nixpkgs.nixlore.dev>
+References: <136715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136765#issuecomment-933032963
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also closes #134000 #133933 when merged (both duplicates, but to staging)
+Merged into master as a357103958b4c6c80b80aefa8d32137a28f7c595.
