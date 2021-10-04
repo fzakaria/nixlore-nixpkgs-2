@@ -1,25 +1,46 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPi4: backport fix for C0 revisions
-Date: Mon, 04 Oct 2021 18:45:15 +0000
-Message-ID: <139865.rc721626282@nixpkgs.nixlore.dev>
-In-Reply-To: <139865.rc721618085@nixpkgs.nixlore.dev>
-References: <139865@nixpkgs.nixlore.dev> <139865.rc721618085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.23 -> 3.23.1
+Date: Mon, 04 Oct 2021 18:54:07 +0000
+Message-ID: <139794.c933761811@nixpkgs.nixlore.dev>
+In-Reply-To: <139794@nixpkgs.nixlore.dev>
+References: <139794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139865#discussion_r721626282
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139794#issuecomment-933761811
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -108,7 +108,12 @@ let
->        maintainers = with maintainers; [ dezgeg samueldr lopsided98 ];
->      } // extraMeta;
->    } // removeAttrs args [ "extraMeta" ]);
-> -
-> +  pi4ExtraPatches = [
-> +    (fetchpatch {
-> +      url = "https://patchwork.ozlabs.org/series/259129/mbox/";
+Result of `nixpkgs-review pr 139794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Updated with a slightly longer comment
+  5 packages marked as broken and skipped:
+
+- kexi
+- libsForQt512.kreport
+- libsForQt512.marble
+- libsForQt514.kreport
+- libsForQt514.marble
+
+  7 packages failed to build:
+
+- calligra
+- digikam
+- foxtrotgps
+- libsForQt5.kreport (libsForQt515.kreport ,plasma5Packages.kreport)
+- libsForQt5.marble (libsForQt515.marble ,plasma5Packages.marble)
+- timedoctor
+- zombietrackergps
+
+  10 packages built:
+
+- alfred
+- direwolf
+- gpredict
+- gpsd
+- indi-full
+- kstars
+- merkaartor
+- phd2
+- qlandkartegt
+- viking
