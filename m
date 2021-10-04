@@ -1,30 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "sidkshatriya" <sidkshatriya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: add webroots to ReadWritePaths
-Date: Mon, 04 Oct 2021 08:12:15 +0000
-Message-ID: <139311.rc721133724@nixpkgs.nixlore.dev>
-In-Reply-To: <139311.rc720676622@nixpkgs.nixlore.dev>
-References: <139311@nixpkgs.nixlore.dev> <139311.rc720676622@nixpkgs.nixlore.dev>
+Subject: Re: `erlang` always wants to update to odbc version
+Date: Mon, 04 Oct 2021 08:20:49 +0000
+Message-ID: <139473.c933255863@nixpkgs.nixlore.dev>
+In-Reply-To: <139473@nixpkgs.nixlore.dev>
+References: <139473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139311#discussion_r721133724
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139473#issuecomment-933255863
+X-GitHub-Login: sidkshatriya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -235,6 +243,7 @@ let
->  
->          StateDirectory = "acme/${cert}";
->  
-> +        ReadWritePaths = commonServiceConfig.ReadWritePaths ++ webroots;
-
-Indeed, looking at the script, I don't think we need a write access for a selfsigned renewal.
-
-> To solve the second point all you really have to do is add the webroots only in serviceConfig around line 243
-
-^ line 243 being the self-signed certificate service, it lead me to think I was missing something.
-
-That being said, we might both missing something here :smile: 
-
-@m1cr0man did you mistakenly pointed to the self-signed renewal part instead of the acme part or are we actually missing something?
+@happysalada Thanks for addressing this issue in #139581 --  Sadly, the nix package manager 7 days later is still saying that it will upgrade me from 'erlang-24.0.6' to 'erlang-24.0.6-odbc' if I do `nix-env -u '*' --dry-run`. I'm on the https://nixos.org/channels/nixpkgs-unstable channel. I know there is a sort of time delay between a fix on the repo and when the unstable channel received it but I'm thinking this should be live by now...?
