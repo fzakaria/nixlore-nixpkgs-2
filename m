@@ -1,27 +1,23 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.mautrix-facebook: init module
-Date: Mon, 04 Oct 2021 22:02:45 +0000
-Message-ID: <137438.rc721747890@nixpkgs.nixlore.dev>
-In-Reply-To: <137438.rc721733174@nixpkgs.nixlore.dev>
-References: <137438@nixpkgs.nixlore.dev> <137438.rc721733174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.tensorflow: 2.4.2 -> 2.6.0
+Date: Mon, 04 Oct 2021 23:20:32 +0000
+Message-ID: <137069.rc721780947@nixpkgs.nixlore.dev>
+In-Reply-To: <137069.rc719474570@nixpkgs.nixlore.dev>
+References: <137069@nixpkgs.nixlore.dev> <137069.rc719474570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137438#discussion_r721747890
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137069#discussion_r721780947
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mautrix-facebook.nix b/nixos/modules/services/misc/mautrix-facebook.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +        ++ optional cfg.configurePostgresql "postgresql.service";
-> +      after = wants;
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        Restart = "always";
-> +
-> +        User = "mautrix-facebook";
+> diff --git a/pkgs/development/python-modules/clang/common.nix b/pkgs/development/python-modules/clang/common.nix
+> @@ -14,12 +13,13 @@ buildPythonPackage rec {
+>      inherit pname sha256 version;
+>    };
+>  
+> -  checkInputs = [ nose ];
+> +  # The pypi distribution does not have any tests.
 
-For simplicity I think I'll leave this for now. I see this joins with your previous comment as well but I don't see much benefit at the moment. I think I'll wait for someone to come along who doesn't use configurePostgres to share their use case. Especially since one probably wants to pass secrets to this service and that is often done using filesystem permissions.
+There is no convenient GitHub repo for this package to fetch from unfortunately.
