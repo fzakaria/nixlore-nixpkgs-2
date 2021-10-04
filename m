@@ -1,19 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/multipath: add module for multipath-tools package
-Date: Mon, 04 Oct 2021 13:53:31 +0000
-Message-ID: <139833.rc721387370@nixpkgs.nixlore.dev>
-In-Reply-To: <139833@nixpkgs.nixlore.dev>
-References: <139833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keystore-explorer: use latest available lts java version to run
+Date: Mon, 04 Oct 2021 13:54:06 +0000
+Message-ID: <139971.r770327312@nixpkgs.nixlore.dev>
+In-Reply-To: <139971@nixpkgs.nixlore.dev>
+References: <139971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139833#discussion_r721387370
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139971#pullrequestreview-770327312
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/multipath-tools/stage1.patch b/pkgs/os-specific/linux/multipath-tools/stage1.patch
-> @@ -0,0 +1,60 @@
-> +diff --git a/multipathd/main.c b/multipathd/main.c
+Approved.
 
-Attempted to upstream in https://github.com/opensvc/multipath-tools/pull/17
+Thank you for testing the package with a newer jdk.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
