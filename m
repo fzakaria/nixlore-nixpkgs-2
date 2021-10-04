@@ -1,67 +1,84 @@
 From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_pythonPackages.pygls:_0.9.1_=E2=86=92_0.11.2?=
-Date: Mon, 04 Oct 2021 05:07:01 +0000
-Message-ID: <140440.patch.6d7c2d3db3cb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_cmake-language-server:_0.1.2_=E2=86=92_0.1.3?=
+Date: Mon, 04 Oct 2021 05:07:02 +0000
+Message-ID: <140440.patch.ec5455fc2311@nixpkgs.nixlore.dev>
 In-Reply-To: <140440@nixpkgs.nixlore.dev>
 References: <140440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140440/commits/6d7c2d3db3cb4953eb62dccecfe2884f8b18130e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140440/commits/ec5455fc231160d54b431295e3d0d8b882108dee
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygls/default.nix          | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../tools/cmake-language-server/default.nix   | 35 ++++++++-----------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
-index 1d08de404f0b..7e424f21dee8 100644
---- a/pkgs/development/python-modules/pygls/default.nix
-+++ b/pkgs/development/python-modules/pygls/default.nix
-@@ -2,6 +2,9 @@
- , buildPythonPackage
- , isPy3k
- , fetchFromGitHub
-+, setuptools-scm
-+, pydantic
-+, typeguard
- , mock
- , pytest-asyncio
- , pytestCheckHook
-@@ -9,17 +12,31 @@
+diff --git a/pkgs/development/tools/cmake-language-server/default.nix b/pkgs/development/tools/cmake-language-server/default.nix
+index 0540e5785f6e..663e0a5b66f1 100644
+--- a/pkgs/development/tools/cmake-language-server/default.nix
++++ b/pkgs/development/tools/cmake-language-server/default.nix
+@@ -1,46 +1,41 @@
+-{ lib, stdenv, buildPythonApplication, fetchFromGitHub
+-, poetry, pygls, pyparsing
+-, cmake, pytest, pytest-datadir
+-, fetchpatch
++{ lib
++, buildPythonApplication
++, fetchFromGitHub
++, poetry
++, pygls
++, pyparsing
++, cmake
++, pytest-datadir
++, pytestCheckHook
+ }:
  
- buildPythonPackage rec {
-   pname = "pygls";
--  version = "0.9.1";
-+  version = "0.11.2";
-   disabled = !isPy3k;
+ buildPythonApplication rec {
+   pname = "cmake-language-server";
+-  version = "0.1.2";
++  version = "0.1.3";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "openlawlibrary";
+     owner = "regen100";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1v7x5598d6jg8ya0spqjma56y062rznwimsrp8nq6fkskqgfm0ds";
-+    sha256 = "sha256-zgQ5m198HMyFFrASSYCzn0EDLLeVy2j4LD0rEyEgahQ=";
+-    sha256 = "0vz7bjxkk0phjhz3h9kj6yr7wnk3g7lqmkqraa0kw12mzcfck837";
++    sha256 = "sha256-eZBnygEYjLzk29tvLGg1JdhCECc5x2MewHRSChMuCjo=";
    };
  
--  checkInputs = [ mock pytest-asyncio pytestCheckHook ];
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+  nativeBuildInputs = [ setuptools-scm ];
-+
-+  propagatedBuildInputs = [
-+    pydantic
-+    typeguard
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pygls" ];
+   patches = [
++    # Test timeouts occasionally cause the build to fail
+     ./disable-test-timeouts.patch
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # can be removed after v0.1.2
+-    (fetchpatch {
+-      url = "https://github.com/regen100/cmake-language-server/commit/0ec120f39127f25898ab110b43819e3e9becb8a3.patch";
+-      sha256 = "1xbmarvsvzd61fnlap4qscnijli2rw2iqr7cyyvar2jd87z6sfp0";
+-    })
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'pygls = "^0.8.1"' 'pygls = "^0.9.0"'
+-  '';
+-
+   nativeBuildInputs = [ poetry ];
+   propagatedBuildInputs = [ pygls pyparsing ];
+ 
+-  checkInputs = [ cmake pytest pytest-datadir ];
++  checkInputs = [ cmake pytest-datadir pytestCheckHook ];
+   dontUseCmakeConfigure = true;
+-  checkPhase = "pytest";
++  pythonImportsCheck = [ "cmake_language_server" ];
  
    meta = with lib; {
-     description = "Pythonic generic implementation of the Language Server Protocol";
+-    homepage = "https://github.com/regen100/cmake-language-server";
+     description = "CMake LSP Implementation";
++    homepage = "https://github.com/regen100/cmake-language-server";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kira-bruneau ];
+   };
