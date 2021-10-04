@@ -1,23 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: reference sourceRoot in description of srcs
-Date: Mon, 04 Oct 2021 18:49:10 +0000
-Message-ID: <140396.rc721629113@nixpkgs.nixlore.dev>
-In-Reply-To: <140396.rc721628164@nixpkgs.nixlore.dev>
-References: <140396@nixpkgs.nixlore.dev> <140396.rc721628164@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server doesn't build on aarch64-darwin
+Date: Mon, 04 Oct 2021 18:50:28 +0000
+Message-ID: <140180.c933759453@nixpkgs.nixlore.dev>
+In-Reply-To: <140180@nixpkgs.nixlore.dev>
+References: <140180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140396#discussion_r721629113
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140180#issuecomment-933759453
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -373,7 +373,7 @@ Additional file types can be supported by setting the `unpackCmd` variable (see
->  
->  ##### `srcs` / `src` {#var-stdenv-src}
->  
-> -The list of source files or directories to be unpacked or copied. One of these must be set.
-> +The list of source files or directories to be unpacked or copied. One of these must be set. Note that if you use `srcs`, you should also set `sourceRoot` or `setSourceRoot`.
+> It also doesn't build for nixos 21.05: https://hydra.nixos.org/build/154147571
 
-Sorry for the tone just there. Nothing personal. In fact I really appreciate your doc PR!
+That’s an unrelated issue. That probably was a hardware/environment problem. I have restarted that build job in the hopes that it succeeds on the next run.
