@@ -1,74 +1,39 @@
-From: "happysalada" <raphael@megzari.com>
+From: "lelit" <lelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi: add caddy reverse proxy option
-Date: Mon, 04 Oct 2021 15:34:39 +0000
-Message-ID: <140495.patch.e34ad3969aed@nixpkgs.nixlore.dev>
-In-Reply-To: <140495@nixpkgs.nixlore.dev>
-References: <140495@nixpkgs.nixlore.dev>
+Subject: Possibly misleading/wrong explanation of fonts.fontDir.enable option
+Date: Mon, 04 Oct 2021 15:37:39 +0000
+Message-ID: <140496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140495/commits/e34ad3969aede162a12168e3c7af5b2f31cb1c0a
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140496
+X-GitHub-Login: lelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/web-apps/jitsi-meet.nix  | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
+### Describe the bug
+The description of the `fonts.fontDir.enable` options says:
 
-diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-index e4f31c3a9395..2eacd87ae6fd 100644
---- a/nixos/modules/services/web-apps/jitsi-meet.nix
-+++ b/nixos/modules/services/web-apps/jitsi-meet.nix
-@@ -144,6 +144,8 @@ in
-       '';
-     };
- 
-+    caddy.enable = mkEnableOption "Whether to enablle caddy reverse proxy to expose jitsi-meet";
-+
-     prosody.enable = mkOption {
-       type = bool;
-       default = true;
-@@ -322,6 +324,42 @@ in
-       };
-     };
- 
-+    services.caddy = mkIf cfg.caddy.enable {
-+      enable = mkDefault true;
-+      virtualHosts.${cfg.hostName} = {
-+        extraConfig =
-+        let
-+          templatedJitsiMeet = pkgs.runCommand "templated-jitsi-meet" {} ''
-+            cp -R ${pkgs.jitsi-meet}/* .
-+            for file in *.html **/*.html ; do
-+              ${pkgs.sd}/bin/sd '<!--#include virtual="(.*)" -->' '{{ include "$1" }}' $file
-+            done
-+            rm config.js
-+            rm interface_config.js
-+            cp -R . $out
-+            cp ${overrideJs "${pkgs.jitsi-meet}/config.js" "config" (recursiveUpdate defaultCfg cfg.config) cfg.extraConfig} $out/config.js
-+            cp ${overrideJs "${pkgs.jitsi-meet}/interface_config.js" "interfaceConfig" cfg.interfaceConfig ""} $out/interface_config.js
-+            cp ./libs/external_api.min.js $out/external_api.js
-+          '';
-+        in ''
-+          handle /http-bind {
-+            header Host ${cfg.hostName}
-+            reverse_proxy 127.0.0.1:5280
-+          }
-+          handle /xmpp-websocket {
-+            reverse_proxy 127.0.0.1:5280
-+          }
-+          handle {
-+            templates
-+            root * ${templatedJitsiMeet}
-+            try_files {path} {path}
-+            try_files {path} /index.html
-+            file_server
-+          }
-+        '';
-+      };
-+    };
-+
-     services.jitsi-videobridge = mkIf cfg.videobridge.enable {
-       enable = true;
-       xmppConfigs."localhost" = {
+> Whether to create a directory with links to all fonts in /run/current-system/sw/share/X11/fonts.
+
+but since NixOS 21.05 it does not do that, when set to `true`.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use the following configuration: `fonts = { enableDefaultFonts = true; fontDir = { enable = true; }; };`
+
+### Expected behavior
+Accordingly to the documentation, and what happened before 21.05, the set of _default fonts_ should be collected inside a subdirectory of `/run/current-system/sw/share`.
+
+### Additional context
+Commit eda7e23ea4c276e593bb399e552a5701a6e725f1 removed the `environment.pathsToLink = [ "/share/X11-fonts" ];`, replacing that with a new entry in the `services.xserver.filesSection` option. 
+
+Given that my usage does not involve the X server at all (it's a web application that requires some of those fonts to build a `PDF` report), as a workaround I re-added that `pathsToLink` setting in the app configuration.
+
+Am I missing something, or should the documentation be rectified?
+
+### Notify maintainers
+@rnhmjoj, author of ref'ed commit
+@lyodaom, committer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140496
