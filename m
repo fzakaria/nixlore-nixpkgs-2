@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.unidecode: 1.2.0 -> 1.3.1
-Date: Mon, 04 Oct 2021 10:58:00 +0000
-Message-ID: <137293.c933370353@nixpkgs.nixlore.dev>
-In-Reply-To: <137293@nixpkgs.nixlore.dev>
-References: <137293@nixpkgs.nixlore.dev>
+Subject: Re: Mimic (Mycroft's TTS engine)
+Date: Mon, 04 Oct 2021 12:12:33 +0000
+Message-ID: <137373.closed.1633349553@nixpkgs.nixlore.dev>
+In-Reply-To: <137373@nixpkgs.nixlore.dev>
+References: <137373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137293#issuecomment-933370353
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137373
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`spacy` build issue should be addressed with #139142.
+Closed.
