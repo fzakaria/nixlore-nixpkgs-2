@@ -1,41 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ucx: 1.11.1 -> 1.11.2, rdma-core: 36.0 -> 37.0
-Date: Mon, 04 Oct 2021 20:36:10 +0000
-Message-ID: <140527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ucx: 1.11.1 -> 1.11.2
+Date: Mon, 04 Oct 2021 20:36:11 +0000
+Message-ID: <140527.patch.fa9913589a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <140527@nixpkgs.nixlore.dev>
+References: <140527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140527/commits/fa9913589a5b06e0f6c1f302789948547912c988
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Infiniband and MPI relevant updates.
-
-Changelogs:
-https://github.com/openucx/ucx/releases/tag/v1.11.2
-https://github.com/linux-rdma/rdma-core/releases/tag/v37.0
-
-Tandem update to spare Hydra some work.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140527
-base-commit: d432fcbf37034ba102197d6e0756e972600bdbe2
+ pkgs/development/libraries/ucx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 22d2b314b2a9..0bb3fe135d66 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ucx";
+-  version = "1.11.1";
++  version = "1.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "openucx";
+     repo = "ucx";
+     rev = "v${version}";
+-    sha256 = "07yyvb87i2f4w9rlvkracwzm133phwjw4zv9rs7xw6ql4pkrhrr3";
++    sha256 = "0a4rbgr3hn3h42krb7lasfidhqcavacbpp1pv66l4lvfc0gkwi2i";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen ];
