@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_cmake-language-server:_0.1.2_=E2=86=92_0.1.3?=
-Date: Mon, 04 Oct 2021 12:26:23 +0000
-Message-ID: <140440.merged.1633350383@nixpkgs.nixlore.dev>
-In-Reply-To: <140440@nixpkgs.nixlore.dev>
-References: <140440@nixpkgs.nixlore.dev>
+Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
+Date: Mon, 04 Oct 2021 12:27:22 +0000
+Message-ID: <140281.c933434819@nixpkgs.nixlore.dev>
+In-Reply-To: <140281@nixpkgs.nixlore.dev>
+References: <140281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-933434819
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3572c0901a8b1154a7dc66513de0670c18e06cd.
+I have not had as much time to do this maintenance as I used to. I would go with the "keep a specific version for the hardened kernels"-approach.
