@@ -1,64 +1,74 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jitsi-meet: add caddy reverse proxy option
-Date: Mon, 04 Oct 2021 15:34:38 +0000
-Message-ID: <140495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi: add caddy reverse proxy option
+Date: Mon, 04 Oct 2021 15:34:39 +0000
+Message-ID: <140495.patch.e34ad3969aed@nixpkgs.nixlore.dev>
+In-Reply-To: <140495@nixpkgs.nixlore.dev>
+References: <140495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140495/commits/e34ad3969aede162a12168e3c7af5b2f31cb1c0a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-adds another way to expose jitsi-meet (through caddy).
-
-This has been tested on linux and is 90% ready.
-I'm using the following configuration
-```
-    enable = true;
-    hostName = "meet.union.rocks";
-    config = {
-      # use P2P for two-person chats, same settings as meet.jit.si
-      p2p = {
-        enabled = true;
-        disableH264 = true;
-        useStunTurn = true;
-      };
-    };
-    nginx.enable = false;
-    caddy.enable = true;
-```
-I'm still getting some errors, so I'm guessing I must be missing come configurations.
-
-the errors I'm getting are the following
-```
-2021-10-04T15:06:53.017Z [modules/xmpp/strophe.jingle.js] <getStunAndTurnCredentials/</<>:  is mod_turncredentials or similar installed and configured?
-```
-and
-```
-2021-10-04T15:06:54.264Z [modules/xmpp/ChatRoom.js] <discoRoomInfo/<>:  No meeting ID from backend
-```
-happy to add documentation if I ever figure it out.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140495
-base-commit: 073fe478e1ba748731d537bd38eac0969f503143
+ .../modules/services/web-apps/jitsi-meet.nix  | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index e4f31c3a9395..2eacd87ae6fd 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -144,6 +144,8 @@ in
+       '';
+     };
+ 
++    caddy.enable = mkEnableOption "Whether to enablle caddy reverse proxy to expose jitsi-meet";
++
+     prosody.enable = mkOption {
+       type = bool;
+       default = true;
+@@ -322,6 +324,42 @@ in
+       };
+     };
+ 
++    services.caddy = mkIf cfg.caddy.enable {
++      enable = mkDefault true;
++      virtualHosts.${cfg.hostName} = {
++        extraConfig =
++        let
++          templatedJitsiMeet = pkgs.runCommand "templated-jitsi-meet" {} ''
++            cp -R ${pkgs.jitsi-meet}/* .
++            for file in *.html **/*.html ; do
++              ${pkgs.sd}/bin/sd '<!--#include virtual="(.*)" -->' '{{ include "$1" }}' $file
++            done
++            rm config.js
++            rm interface_config.js
++            cp -R . $out
++            cp ${overrideJs "${pkgs.jitsi-meet}/config.js" "config" (recursiveUpdate defaultCfg cfg.config) cfg.extraConfig} $out/config.js
++            cp ${overrideJs "${pkgs.jitsi-meet}/interface_config.js" "interfaceConfig" cfg.interfaceConfig ""} $out/interface_config.js
++            cp ./libs/external_api.min.js $out/external_api.js
++          '';
++        in ''
++          handle /http-bind {
++            header Host ${cfg.hostName}
++            reverse_proxy 127.0.0.1:5280
++          }
++          handle /xmpp-websocket {
++            reverse_proxy 127.0.0.1:5280
++          }
++          handle {
++            templates
++            root * ${templatedJitsiMeet}
++            try_files {path} {path}
++            try_files {path} /index.html
++            file_server
++          }
++        '';
++      };
++    };
++
+     services.jitsi-videobridge = mkIf cfg.videobridge.enable {
+       enable = true;
+       xmppConfigs."localhost" = {
