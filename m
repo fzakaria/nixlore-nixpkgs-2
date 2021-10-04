@@ -1,38 +1,36 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgo-client: 4.7.2 -> 4.7.3
-Date: Mon, 04 Oct 2021 05:01:02 +0000
-Message-ID: <140438.patch.95c8ba90a44d@nixpkgs.nixlore.dev>
-In-Reply-To: <140438@nixpkgs.nixlore.dev>
-References: <140438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restinio: init 0.6.13
+Date: Mon, 04 Oct 2021 05:05:50 +0000
+Message-ID: <140439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140438/commits/95c8ba90a44de597fbb62838a69a7d61f6e8f0c2
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140439
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pgo-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/pgo-client/default.nix b/pkgs/applications/networking/cluster/pgo-client/default.nix
-index 8c74602465cc..87bde3c2eddb 100644
---- a/pkgs/applications/networking/cluster/pgo-client/default.nix
-+++ b/pkgs/applications/networking/cluster/pgo-client/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pgo-client";
--  version = "4.7.2";
-+  version = "4.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "CrunchyData";
-     repo = "postgres-operator";
-     rev = "v${version}";
--    sha256 = "sha256-SUv5896Ao+EQEM3Mb//rTDVXJgbK/cOGKBeazF/USfQ=";
-+    sha256 = "sha256-nIflJLHhzEMq4RZUHjZYvBW+cxsi/gc9ZnMoGCesbrc=";
-   };
- 
-   vendorSha256 = "sha256-m8b6Lh6it67A6cppdBDX4X0u7Kde4GQz9wln/TrHVwI=";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This is a header-only lib so I only download and unpack it. However, some deps are needed when using it. Should I add them? How can I do that?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140439
+base-commit: 4f762132b048c93605cf24ca51975cfba7245b0b
