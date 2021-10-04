@@ -1,17 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernels 2021-09-30
-Date: Mon, 04 Oct 2021 19:03:20 +0000
-Message-ID: <140110.c933768885@nixpkgs.nixlore.dev>
-In-Reply-To: <140110@nixpkgs.nixlore.dev>
-References: <140110@nixpkgs.nixlore.dev>
+Subject: Re: haskell-language-server doesn't build on aarch64-darwin
+Date: Mon, 04 Oct 2021 19:05:54 +0000
+Message-ID: <140180.c933771106@nixpkgs.nixlore.dev>
+In-Reply-To: <140180@nixpkgs.nixlore.dev>
+References: <140180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140110#issuecomment-933768885
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140180#issuecomment-933771106
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if complaints about this matter, then yes, I am complaining. please stop breaking the build for users who opt in to the hardened kernel.
+> > That’s an unrelated issue. That probably was a hardware/environment problem.
+> 
+> I had exactly the same error when hasskell-ide-ingine was building locally after nixpkgs update, so it seems indeed broken.
 
-Feel free to make a PR decoupling hardened builds from mainline sources. I'd love to merge it!
+Oh, okay. I can reproduce. Thank’s for the report. Will fix this asap.
