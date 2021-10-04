@@ -1,15 +1,15 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.1.6 -> 2.4.0
-Date: Sun, 03 Oct 2021 17:10:11 +0000
-Message-ID: <138102.closed.1633281011@nixpkgs.nixlore.dev>
-In-Reply-To: <138102@nixpkgs.nixlore.dev>
-References: <138102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: disable flaky test
+Date: Mon, 04 Oct 2021 03:11:13 +0000
+Message-ID: <138236.c933107516@nixpkgs.nixlore.dev>
+In-Reply-To: <138236@nixpkgs.nixlore.dev>
+References: <138236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138102
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138236#issuecomment-933107516
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm happy to, however, will you be able to test?
