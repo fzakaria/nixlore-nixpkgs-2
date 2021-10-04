@@ -1,49 +1,23 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Mon, 04 Oct 2021 20:54:16 +0000
-Message-ID: <124556.c933846941@nixpkgs.nixlore.dev>
-In-Reply-To: <124556@nixpkgs.nixlore.dev>
-References: <124556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
+Date: Mon, 04 Oct 2021 23:06:55 +0000
+Message-ID: <124806.rc721775703@nixpkgs.nixlore.dev>
+In-Reply-To: <124806.patch.277d025f7c6c@nixpkgs.nixlore.dev>
+References: <124806@nixpkgs.nixlore.dev> <124806.patch.277d025f7c6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#issuecomment-933846941
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#discussion_r721775703
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Golden tests
-I've created a system for writing golden tests for makeCWrapper. I added tests to at least cover every type of argument. For the time being, I copy-pasted some of the testing logic from the patch-shebangs-test.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -157,6 +157,13 @@ stdenv.mkDerivation {
+>        url = "https://github.com/systemd/systemd/commit/ab1aa6368a883bce88e3162fee2bea14aacedf23.patch";
+>        sha256 = "1b280l5jrjsg8qhsang199mpqjhkpix4c8bm3blknjnq9iv43add";
+>      })
+> +
+> +    # Fix build with meson ≥ 0.57.2.
 
-### Running the tests on Linux
-```sh
-git clone https://github.com/bergkvist/nixpkgs bergkvist-nixpkgs
-cd bergkvist-nixpkgs
-git checkout bergkvist/make-c-wrapper
-nix-build pkgs/top-level/release.nix -A tests.make-binary-wrapper.x86_64-linux
-```
-### Example test
-```c
-// makeCWrapper /hello/world \
-    --set PART1 HELLO \
-    --set-default PART2 WORLD \
-    --unset SOME_OTHER_VARIABLE \
-    --set PART3 $'"!!\n"'
-
-#include <unistd.h>
-#include <stdlib.h>
-
-int main(int argc, char **argv) {
-    putenv("PART1=HELLO");
-    setenv("PART2", "WORLD", 0);
-    unsetenv("SOME_OTHER_VARIABLE");
-    putenv("PART3=\"!!\n\"");
-    argv[0] = "/hello/world";
-    return execv("/hello/world", argv);
-}
-```
-Notice that the first comment serves as the input command (after `//` has been stripped away). Having both the input command and the generated code in the same file makes it easier to create new tests or modify existing ones.
-
-The backslashes serve a dual purpose:
-- Allow for writing the input command using more than one line
-- Ensure that the input command remains a comment when using C syntax highlighting, in spite of being spread across multiple lines.
+The was merged into upstream. https://github.com/systemd/systemd/pull/19297
