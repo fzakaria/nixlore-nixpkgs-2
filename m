@@ -1,16 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] searxng: init at 1.0.0
-Date: Mon, 04 Oct 2021 12:21:44 +0000
-Message-ID: <140461.c933430466@nixpkgs.nixlore.dev>
-In-Reply-To: <140461@nixpkgs.nixlore.dev>
-References: <140461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: add 'wrapGAppsHook' to fix FileChooser error (see also: https://github.com/NixOS/nixpkgs/issues/111368)
+Date: Mon, 04 Oct 2021 12:22:10 +0000
+Message-ID: <140470.c933430768@nixpkgs.nixlore.dev>
+In-Reply-To: <140470@nixpkgs.nixlore.dev>
+References: <140470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140461#issuecomment-933430466
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140470#issuecomment-933430768
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like this is exactly the same as searx 1.0.0 (see https://github.com/searxng/searxng/tree/v1.0.0 and https://github.com/searx/searx/tree/v1.0.0)
-maybe do an unstable version instead?
+Seems like https://github.com/NixOS/nixpkgs/pull/136071 could be related, cc @jtojnar.
