@@ -1,19 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Mon, 04 Oct 2021 16:08:42 +0000
-Message-ID: <136039.r770498424@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
+Date: Mon, 04 Oct 2021 22:05:23 +0000
+Message-ID: <135828.c933891361@nixpkgs.nixlore.dev>
+In-Reply-To: <135828@nixpkgs.nixlore.dev>
+References: <135828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#pullrequestreview-770498424
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828#issuecomment-933891361
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This honestly looks fine to me, either with or without the latest suggested changes from @SuperSandro2000.
-
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+https://discourse.nixos.org/t/planning-for-a-better-nixos-on-arm/15346/1
