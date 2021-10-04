@@ -1,22 +1,35 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asyncwhois: 0.3.2 -> 0.4.0
-Date: Mon, 04 Oct 2021 06:56:19 +0000
-Message-ID: <140447.c933197781@nixpkgs.nixlore.dev>
-In-Reply-To: <140447@nixpkgs.nixlore.dev>
-References: <140447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyflume: 0.7.0 -> 0.7.1
+Date: Mon, 04 Oct 2021 06:57:53 +0000
+Message-ID: <140448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140447#issuecomment-933197781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140448
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.7.1
 
-  4 packages built:
+###### Things done
 
-- python38Packages.asyncwhois
-- python38Packages.whodap
-- python39Packages.asyncwhois
-- python39Packages.whodap
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140448
+base-commit: ee084c02040e864eeeb4cf4f8538d92f7c675671
