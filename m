@@ -1,62 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pantheon: Manage user session with systemd
-Date: Mon, 04 Oct 2021 02:17:28 +0000
-Message-ID: <140429.patch.7522f97cbef2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixos/display-managers: Don't force graphical-session.target activation for Pantheon
+Date: Mon, 04 Oct 2021 02:17:29 +0000
+Message-ID: <140429.patch.0b41a85c95d1@nixpkgs.nixlore.dev>
 In-Reply-To: <140429@nixpkgs.nixlore.dev>
 References: <140429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429/commits/7522f97cbef26c7ca6b15615ad2144730232dbe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429/commits/0b41a85c95d15a72b9be9aca9d68d5dde46a1740
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now needed as gnome-session 46 drops `--builtin` option.
+See Nixpkgs pull request 233981.
 ---
- .../services/x11/desktop-managers/pantheon.nix     | 14 ++++++++++++--
- .../elementary-session-settings/default.nix        |  2 +-
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ nixos/modules/services/x11/display-managers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 59bc142eeb7f..b9ca6bd4ba8d 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -174,12 +174,22 @@ in
-         # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/1443
-         pkgs.pantheon.mutter
-       ];
--      systemd.packages = [
--        pkgs.pantheon.gnome-settings-daemon
-+      systemd.packages = with pkgs; [
-+        gnome.gnome-session
-+        pantheon.gala
-+        pantheon.gnome-settings-daemon
-+        pantheon.elementary-session-settings
-       ];
-       programs.dconf.enable = true;
-       networking.networkmanager.enable = mkDefault true;
- 
-+      systemd.user.targets."gnome-session-x11-services".wants = [
-+        "org.gnome.SettingsDaemon.XSettings.service"
-+      ];
-+      systemd.user.targets."gnome-session-x11-services-ready".wants = [
-+        "org.gnome.SettingsDaemon.XSettings.service"
-+      ];
-+
-       # Global environment
-       environment.systemPackages = (with pkgs.pantheon; [
-         elementary-session-settings
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-index d1d2b6533e93..3f9489231474 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
-@@ -72,7 +72,7 @@ let
-     export XDG_DATA_DIRS=@out@/share:$XDG_DATA_DIRS
- 
-     # Start pantheon session. Keep in sync with upstream
--    exec ${gnome-session}/bin/gnome-session --builtin --session=pantheon "$@"
-+    exec ${gnome-session}/bin/gnome-session --session=pantheon "$@"
-   '';
- 
-   # Absolute path patched version of the upstream xsession
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 3e2d5780a5cb..c22048c6692e 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -40,7 +40,7 @@ let
+         IFS=:
+         for i in $XDG_CURRENT_DESKTOP; do
+           case $i in
+-            KDE|GNOME|X-NIXOS-SYSTEMD-AWARE) echo "1"; exit; ;;
++            KDE|GNOME|Pantheon|X-NIXOS-SYSTEMD-AWARE) echo "1"; exit; ;;
+             *) ;;
+           esac
+         done
