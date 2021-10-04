@@ -1,36 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pantheon: manage user session with systemd
+Subject: [PATCH 0/1] dismap: init at 0.2
 Date: Mon, 04 Oct 2021 08:41:31 +0000
-Message-ID: <140429.rc721156003@nixpkgs.nixlore.dev>
-In-Reply-To: <140429.patch.a4bca9aaef02@nixpkgs.nixlore.dev>
-References: <140429@nixpkgs.nixlore.dev> <140429.patch.a4bca9aaef02@nixpkgs.nixlore.dev>
+Message-ID: <140457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140429#discussion_r721156003
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140457
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
-> @@ -71,12 +73,34 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/elementary/gala/commit/bd362ec0c89bd72c5afca3f8313ee70d7ee25357.patch";
-> +      sha256 = "1l8dzyk7yncppg8yzhk7ddpccg3c0j95sar19hckc4wy4c1bn1j0";
-> +    })
-> +    # Hope this can make WITH_SYSTEMD block functions
-> +    # and make libsystemd found by pkg-config
-> +    # https://github.com/NixOS/nixpkgs/issues/101817#issuecomment-932956940
-> +    ./fix-gala-x11-timeout.patch
+###### Motivation for this change
+Asset discovery and identification tools
 
-The patch has been accepted on upstream, however seems that I cannot change this part to `fetchpatch` as the file rename part is ignored and gala will fail to build because of that.
+https://github.com/zhzyker/dismap
 
-```nix
-(fetchpatch {
-  url = "https://github.com/elementary/gala/commit/cc8692ab2766d3fde42ebf8eaadeab3f5b3c45f7.patch";
-  sha256 = "0c2nwawfdikqfcas4mffcp7klfl9wxxr3m5b7pxwl6iyycg4mwg2";
-})
-```
+Related to #81418
 
-Related issue: https://github.com/NixOS/nixpkgs/issues/32084
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140457
+base-commit: 9a953bc2dd58131863762d83e709bf61ac231426
