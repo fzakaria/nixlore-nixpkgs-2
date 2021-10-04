@@ -1,24 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server doesn't build on aarch64-darwin
-Date: Mon, 04 Oct 2021 19:50:15 +0000
-Message-ID: <140180.c933803050@nixpkgs.nixlore.dev>
-In-Reply-To: <140180@nixpkgs.nixlore.dev>
-References: <140180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.10.2 -> 1.10.3
+Date: Mon, 04 Oct 2021 19:52:12 +0000
+Message-ID: <140509.c933804329@nixpkgs.nixlore.dev>
+In-Reply-To: <140509@nixpkgs.nixlore.dev>
+References: <140509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140180#issuecomment-933803050
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140509#issuecomment-933804329
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > That’s an unrelated issue. That probably was a hardware/environment problem.
-> > 
-> > 
-> > I had exactly the same error when hasskell-ide-ingine was building locally after nixpkgs update, so it seems indeed broken.
-> 
-> Oh, okay. I can reproduce. Thank’s for the report. Will fix this asap.
+Result of `nixpkgs-review pr 140509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will be fixed by #140518.
+  1 package built:
 
-Now back to the original topic. Sorry for the noise.
+- consul
