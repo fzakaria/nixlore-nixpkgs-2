@@ -1,57 +1,51 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] newlib: Add parameter for "nano" variant
-Date: Mon, 04 Oct 2021 17:55:25 +0000
-Message-ID: <140507.patch.d1c08981f676@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] newlib-nano: Init
+Date: Mon, 04 Oct 2021 17:55:26 +0000
+Message-ID: <140507.patch.92162ff87fb2@nixpkgs.nixlore.dev>
 In-Reply-To: <140507@nixpkgs.nixlore.dev>
 References: <140507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140507/commits/d1c08981f676d9205080ffec5cba364257b50aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140507/commits/92162ff87fb2bcf9099a2591dca0ee22446bab2c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/newlib/default.nix | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+This ensures CI tests the nano variant. It also makes it easier to use
+with `libc = "newlib-nano";` in a platform description.
 
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index 193ec53d5add..93c50ea3cc59 100644
---- a/pkgs/development/misc/newlib/default.nix
-+++ b/pkgs/development/misc/newlib/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchurl, buildPackages }:
-+{ stdenv, fetchurl, buildPackages
-+, # "newlib-nano" is what the official ARM embedded toolchain calls this build
-+  # configuration that prioritizes low space usage. We include it as a preset
-+  # for embedded projects striving for a similar configuration.
-+  nanoizeNewlib ? false
-+}:
+(cherry picked from commit e3ff6189f6aa641e108876de32ad83a542259b60)
+---
+ pkgs/top-level/all-packages.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 941dbd125f44..5eb15a817ca9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15006,6 +15006,7 @@ in
+     else if name == "newlib" && stdenv.targetPlatform.isVc4 then targetPackages.vc4-newlib or vc4-newlib
+     else if name == "newlib" && stdenv.targetPlatform.isOr1k then targetPackages.or1k-newlib or or1k-newlib
+     else if name == "newlib" then targetPackages.newlibCross or newlibCross
++    else if name == "newlib-nano" then targetPackages.newlib-nanoCross or newlib-nanoCross
+     else if name == "musl" then targetPackages.muslCross or muslCross
+     else if name == "msvcrt" then targetPackages.windows.mingw_w64 or windows.mingw_w64
+     else if name == "libSystem" then
+@@ -31635,7 +31636,15 @@ in
+   newlib = callPackage ../development/misc/newlib { };
+   newlibCross = callPackage ../development/misc/newlib {
+     stdenv = crossLibcStdenv;
+-    };
++  };
++
++  newlib-nano = callPackage ../development/misc/newlib {
++    nanoizeNewlib = true;
++  };
++  newlib-nanoCross = callPackage ../development/misc/newlib {
++    nanoizeNewlib = true;
++    stdenv = crossLibcStdenv;
++  };
  
- let version = "3.3.0";
- in stdenv.mkDerivation {
-@@ -22,10 +27,21 @@ in stdenv.mkDerivation {
- 
-     "--disable-newlib-supplied-syscalls"
-     "--disable-nls"
-+    "--enable-newlib-retargetable-locking"
-+  ] ++ (if !nanoizeNewlib then [
-     "--enable-newlib-io-long-long"
-     "--enable-newlib-register-fini"
--    "--enable-newlib-retargetable-locking"
--  ];
-+  ] else [
-+    "--enable-newlib-reent-small"
-+    "--disable-newlib-fvwrite-in-streamio"
-+    "--disable-newlib-fseek-optimization"
-+    "--disable-newlib-wide-orient"
-+    "--enable-newlib-nano-malloc"
-+    "--disable-newlib-unbuf-stream-opt"
-+    "--enable-lite-exit"
-+    "--enable-newlib-global-atexit"
-+    "--enable-newlib-nano-formatted-io"
-+  ]);
- 
-   dontDisableStatic = true;
+   omnisharp-roslyn = callPackage ../development/tools/omnisharp-roslyn { };
  
