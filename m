@@ -1,21 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possibly misleading/wrong explanation of fonts.fontDir.enable option
-Date: Mon, 04 Oct 2021 16:23:46 +0000
-Message-ID: <140496.c933646816@nixpkgs.nixlore.dev>
-In-Reply-To: <140496@nixpkgs.nixlore.dev>
-References: <140496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghost: init at 8.0.0
+Date: Mon, 04 Oct 2021 16:34:58 +0000
+Message-ID: <140502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140496#issuecomment-933646816
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that my usage does not involve the X server at all (it's a web application that requires some of those fonts to build a PDF report), as a workaround I re-added that pathsToLink setting in the app configuration.
+###### Motivation for this change
+Ghost Framework is an Android post-exploitation framework that exploits the Android Debug Bridge to remotely access an Android device.
 
-I did remove the `pathsToLink` line because the fonts directory has been moved to `/share/X11/fonts` and if `xserver.enable` is true, that directory is already being symlinked.
+https://github.com/EntySec/ghost
 
-The problem is that I (wrongly) assumed fontdir would only be used with X.org/wayland. The solution is exactly what you did: just add back `environment.pathsToLink = [ "/share/X11/fonts" ]`.
+Related to #81418
 
-I'll open a pull request later to fix it. Thank you for reporting this.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140502
+base-commit: 86a3d865f4b05fb8c913980b6d470802e70fe577
