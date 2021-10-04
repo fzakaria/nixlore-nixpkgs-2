@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.13.1 -> 0.14.0
-Date: Mon, 04 Oct 2021 14:43:52 +0000
-Message-ID: <140486.merged.1633358632@nixpkgs.nixlore.dev>
-In-Reply-To: <140486@nixpkgs.nixlore.dev>
-References: <140486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pep8-naming: remove unused input
+Date: Mon, 04 Oct 2021 14:44:21 +0000
+Message-ID: <140487.merged.1633358661@nixpkgs.nixlore.dev>
+In-Reply-To: <140487@nixpkgs.nixlore.dev>
+References: <140487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140487
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1120afa40d7da5255b6ee0bcf9fbbb713caac1d3.
+Merged into master as 43ac0d3001ac74e3f44c7315043e58ba4640eeb7.
