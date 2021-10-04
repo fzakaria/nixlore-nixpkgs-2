@@ -1,91 +1,56 @@
-From: "taylorsnead-outschool" <taylor@outschool.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn2nix-moretea: Support custom fetch functions
+Subject: [PATCH 1/1] cmark: 0.30.1 -> 0.30.2
 Date: Mon, 04 Oct 2021 19:06:26 +0000
-Message-ID: <140510.patch.57fdf42c8594@nixpkgs.nixlore.dev>
-In-Reply-To: <140510@nixpkgs.nixlore.dev>
-References: <140510@nixpkgs.nixlore.dev>
+Message-ID: <140511.patch.b649af00fb98@nixpkgs.nixlore.dev>
+In-Reply-To: <140511@nixpkgs.nixlore.dev>
+References: <140511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140510/commits/57fdf42c8594f691d49da90b9df560ed44cda90d
-X-GitHub-Login: loafofpiecrust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140511/commits/b649af00fb983698c999c49236f81b25093eee64
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change allows callers of mkYarnPackage or mkYarnWorkspace to pass
-`yarnNixOverrides` as an argument that can define `fetchurl` or
-`fetchgit` for the specific package being built.
-
-This is useful for passing extra arguments to `fetchurl`, for example,
-that define authentication headers for private NPM registries.
 ---
- .../tools/yarn2nix-moretea/yarn2nix/default.nix     | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/cmark/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-index cba0227fd1fa..8e6f3edde5a7 100644
---- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-+++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-@@ -48,9 +48,9 @@ in rec {
+diff --git a/pkgs/development/libraries/cmark/default.nix b/pkgs/development/libraries/cmark/default.nix
+index d78db53ea4b5..ad4804febbc1 100644
+--- a/pkgs/development/libraries/cmark/default.nix
++++ b/pkgs/development/libraries/cmark/default.nix
+@@ -1,29 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
  
-   # Loads the generated offline cache. This will be used by yarn as
-   # the package source.
--  importOfflineCache = yarnNix:
-+  importOfflineCache = yarnNix: overrides:
-     let
--      pkg = callPackage yarnNix { };
-+      pkg = callPackage yarnNix overrides;
-     in
-       pkg.offline_cache;
+ stdenv.mkDerivation rec {
+   pname = "cmark";
+-  version = "0.30.1";
++  version = "0.30.2";
  
-@@ -68,6 +68,7 @@ in rec {
-     packageJSON,
-     yarnLock,
-     yarnNix ? mkYarnNix { inherit yarnLock; },
-+    yarnNixOverrides ? {},
-     yarnFlags ? defaultYarnFlags,
-     pkgConfig ? {},
-     preBuild ? "",
-@@ -75,7 +76,7 @@ in rec {
-     workspaceDependencies ? [], # List of yarn packages
-   }:
-     let
--      offlineCache = importOfflineCache yarnNix;
-+      offlineCache = importOfflineCache yarnNix yarnNixOverrides;
+   src = fetchFromGitHub {
+     owner = "jgm";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-UjDM2N6gCwO94F1nW3qCP9JX42MYAicAuGTKAXMy1Gg=";
++    sha256 = "sha256-IkNybUe/XYwAvPowym3aqfVyvNdw2t/brRjhOrjVRpA=";
+   };
  
-       extraBuildInputs = (lib.flatten (builtins.map (key:
-         pkgConfig.${key}.buildInputs or []
-@@ -158,6 +159,7 @@ in rec {
-     src,
-     packageJSON ? src + "/package.json",
-     yarnLock ? src + "/yarn.lock",
-+    yarnNixOverrides ? {},
-     packageOverrides ? {},
-     ...
-   }@attrs:
-@@ -213,7 +215,7 @@ in rec {
-         inherit name;
-         value = mkYarnPackage (
-           builtins.removeAttrs attrs ["packageOverrides"]
--          // { inherit src packageJSON yarnLock workspaceDependencies; }
-+          // { inherit src packageJSON yarnLock yarnNixOverrides workspaceDependencies; }
-           // lib.attrByPath [name] {} packageOverrides
-         );
-       })
-@@ -227,6 +229,7 @@ in rec {
-     packageJSON ? src + "/package.json",
-     yarnLock ? src + "/yarn.lock",
-     yarnNix ? mkYarnNix { inherit yarnLock; },
-+    yarnNixOverrides ? {},
-     yarnFlags ? defaultYarnFlags,
-     yarnPreBuild ? "",
-     yarnPostBuild ? "",
-@@ -253,7 +256,7 @@ in rec {
-         preBuild = yarnPreBuild;
-         postBuild = yarnPostBuild;
-         workspaceDependencies = workspaceDependenciesTransitive;
--        inherit packageJSON pname version yarnLock yarnNix yarnFlags pkgConfig;
-+        inherit packageJSON pname version yarnLock yarnNix yarnFlags pkgConfig yarnNixOverrides;
-       };
+-  patches = [
+-    # Fix libcmark.pc paths (should be incorporated next release)
+-    (fetchpatch {
+-      url = "https://github.com/commonmark/cmark/commit/15762d7d391483859c241cdf82b1615c6b6a5a19.patch";
+-      sha256 = "sha256-wdyK1tQolgfiwYMAaWMQZdCSbMDCijug5ykpoDl/HwI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
  
-       publishBinsFor_ = unlessNull publishBinsFor [pname];
+   cmakeFlags = [
+-    # https://github.com/commonmark/cmark/releases/tag/0.30.1
+-    # recommends distributions dynamically link
++    # Link the executable with the shared library
+     "-DCMARK_STATIC=OFF"
+   ];
+ 
