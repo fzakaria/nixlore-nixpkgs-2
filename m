@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: fix checkInputs leakage into runtime dependencies
-Date: Sun, 03 Oct 2021 13:28:48 +0000
-Message-ID: <118452.c932951606@nixpkgs.nixlore.dev>
-In-Reply-To: <118452@nixpkgs.nixlore.dev>
-References: <118452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmscout-server: 1.17.1 -> 2.0.1
+Date: Mon, 04 Oct 2021 09:42:28 +0000
+Message-ID: <118339.c933317961@nixpkgs.nixlore.dev>
+In-Reply-To: <118339@nixpkgs.nixlore.dev>
+References: <118339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118452#issuecomment-932951606
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118339#issuecomment-933317961
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still todo.
+Still needed
