@@ -1,40 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kinnison" <kinnison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 9.1.2 -> 9.1.4
-Date: Mon, 04 Oct 2021 10:47:37 +0000
-Message-ID: <140468.patch.cd2e9e83e987@nixpkgs.nixlore.dev>
-In-Reply-To: <140468@nixpkgs.nixlore.dev>
-References: <140468@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.ms-python.python no longer works due to lttng update
+Date: Mon, 04 Oct 2021 10:48:35 +0000
+Message-ID: <140469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140468/commits/cd2e9e83e987cce308a76b8e00ccc8d785eca8c5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140469
+X-GitHub-Login: kinnison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index e94693b51e8b..f37eaf47eefd 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "9.1.2";
-+  version = "9.1.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rgRXJ0kbIHg8QpYdBXJ5KA2kU6lV14yuVfj5OjQvmU8=";
-+    sha256 = "sha256-I7SFujEh5s+WgRktmjTrcQlASOjywXvlC1SiltcKRAE=";
-   };
- 
-   propagatedBuildInputs = [
+When trying to use the `ms-python.python` extension for vscode from nixos-unstable I get a failure to build the extension because it contains binaries linked to `liblttng-ust.so.0` whereas the lttng version in nixos-unstable produces `liblttng-ust.so.1`.  Since this is a major SONAME update, I doubt that it can be directly substituted.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. Install vscode using `vscode.with-extensions.override { vscodeExtensions = [ vscode-extensions.ms-python.python ]; }`
+2. notice how it fails to build the expressions because it can't find `liblttng-ust.so.0`
+3. examine the lttng package in `/nix/store` and notice it has `liblttng-ust.so.1`
+
+### Expected behavior
+
+It should be possible to enable the extension for vscode.
+
+### Additional context
+
+Since the extension works in 21.05 it's likely part of this commit: https://github.com/NixOS/nixpkgs/commit/ab2501bd171f2c930ebd3f3bf6b6a1a228477a08
+
+### Notify maintainers
+
+@alyssais @bjornfor @jraygauthier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140469
