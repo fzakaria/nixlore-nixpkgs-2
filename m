@@ -1,17 +1,23 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
-Date: Mon, 04 Oct 2021 15:51:25 +0000
-Message-ID: <140270.c933619071@nixpkgs.nixlore.dev>
-In-Reply-To: <140270@nixpkgs.nixlore.dev>
-References: <140270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid use of lib.optional with list in inputs
+Date: Mon, 04 Oct 2021 15:52:45 +0000
+Message-ID: <140493.rc721497626@nixpkgs.nixlore.dev>
+In-Reply-To: <140493.rc721492798@nixpkgs.nixlore.dev>
+References: <140493@nixpkgs.nixlore.dev> <140493.rc721492798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#issuecomment-933619071
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140493#discussion_r721497626
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> According to the CI log, it seems like lzma causes some issues on Darwin. How can I fix this?
+> diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
+> @@ -12,9 +12,8 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> -  nativeBuildInputs = [ pkg-config meson ninja python3 ] ++ lib.optional stdenv.isDarwin [
+> -    ApplicationServices
 
-Seems like replacing lzma with xz solved the issue.
+makes sense to me, force pushed a commit
