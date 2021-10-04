@@ -1,27 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/htop: add module
-Date: Mon, 04 Oct 2021 12:21:51 +0000
-Message-ID: <138811.rc721310048@nixpkgs.nixlore.dev>
-In-Reply-To: <138811@nixpkgs.nixlore.dev>
-References: <138811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-firmware: 1.0.29 -> 1.0.31
+Date: Mon, 04 Oct 2021 18:10:38 +0000
+Message-ID: <138903.r770618528@nixpkgs.nixlore.dev>
+In-Reply-To: <138903@nixpkgs.nixlore.dev>
+References: <138903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138811#discussion_r721310048
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138903#pullrequestreview-770618528
+X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/force-etc.patch b/pkgs/tools/system/htop/force-etc.patch
-> @@ -0,0 +1,43 @@
-> [...]
-> +index ce50d0f..27af87e 100644
-> +--- a/Makefile.am
-> ++++ b/Makefile.am
-> +@@ -16,7 +16,7 @@ pixmap_DATA = htop.png
-> + appicondir = $(datadir)/icons/hicolor/scalable/apps
-> + appicon_DATA = htop.svg
-> +
-> +-AM_CFLAGS += -pedantic -std=c99 -D_XOPEN_SOURCE_EXTENDED -DSYSCONFDIR="\"$(sysconfdir)\"" -I"$(top_srcdir)/$(my_htop_platform)"
+Approved.
 
-this should be accessible via the `--sysconfdir` configure flag
+This looks good. Installed this version on my System76 box and ran it for a bit, didn't encounter any problems.
+
+Reviewed-by: jwoudenberg <jwoudenberg@users.noreply.github.com>
