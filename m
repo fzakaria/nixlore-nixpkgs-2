@@ -1,29 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.MDP: reenable tests
-Date: Mon, 04 Oct 2021 20:20:03 +0000
-Message-ID: <140516.c933824742@nixpkgs.nixlore.dev>
-In-Reply-To: <140516@nixpkgs.nixlore.dev>
-References: <140516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.13.1-beta -> 0.13.3-beta
+Date: Mon, 04 Oct 2021 20:21:50 +0000
+Message-ID: <140525.r770736155@nixpkgs.nixlore.dev>
+In-Reply-To: <140525@nixpkgs.nixlore.dev>
+References: <140525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140516#issuecomment-933824742
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140525#pullrequestreview-770736155
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140516` at 30453bbf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+~~Untested but~~ builds on Linux and binaries work.
 
-- python38Packages.MDP
-- python39Packages.MDP
+Edit: deployed & seems to be working normally.
 
---------
-
-Result of `nixpkgs-review pr 140516` at 30453bbf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.MDP
-- python39Packages.MDP
+Reviewed-by: mmilata <mmilata@users.noreply.github.com>
