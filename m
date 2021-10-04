@@ -1,36 +1,45 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exploitdb: clean up bin directory
-Date: Mon, 04 Oct 2021 06:27:52 +0000
-Message-ID: <140442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exploitdb: clean up bin directory
+Date: Mon, 04 Oct 2021 06:27:53 +0000
+Message-ID: <140442.patch.746f9e72d8c6@nixpkgs.nixlore.dev>
+In-Reply-To: <140442@nixpkgs.nixlore.dev>
+References: <140442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140442/commits/746f9e72d8c64e18f9ddc2591af23adc52cc44c6
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This package currently puts the entire exploitdb repo in the output bin directory.
-This change reduces the bin directory to contain only the "searchsploit" script that is actually needed.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140442
-base-commit: 820cc7decc82f2a5841c0a7789a783f7d1f3af61
+ pkgs/tools/security/exploitdb/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 492bfd63f402..486e48364861 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, lib, fetchFromGitHub }:
++{ stdenv, lib, fetchFromGitHub, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+@@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-gUjFFxzkHHhNMDAgFmmIAuEACSCn1YXuauvjGAkrK6k=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/bin
+-    cp --recursive ./* $out/bin
+-    cp ./.searchsploit_rc $out/bin
++    mkdir -p $out/bin $out/share
++    cp --recursive . $out/share/exploitdb
++    makeWrapper $out/share/exploitdb/searchsploit $out/bin/searchsploit
+     runHook postInstall
+   '';
+ 
