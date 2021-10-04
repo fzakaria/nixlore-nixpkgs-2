@@ -1,23 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: avoid use of lib.optional with list in inputs
-Date: Mon, 04 Oct 2021 16:48:14 +0000
-Message-ID: <140493.rc721541827@nixpkgs.nixlore.dev>
-In-Reply-To: <140493.rc721492798@nixpkgs.nixlore.dev>
-References: <140493@nixpkgs.nixlore.dev> <140493.rc721492798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerd: 1.5.5 -> 1.5.7; containerd_1_4: 1.4.9 -> 1.4.11
+Date: Mon, 04 Oct 2021 16:55:03 +0000
+Message-ID: <140501.r770545765@nixpkgs.nixlore.dev>
+In-Reply-To: <140501@nixpkgs.nixlore.dev>
+References: <140501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140493#discussion_r721541827
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140501#pullrequestreview-770545765
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-> @@ -12,9 +12,8 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkg-config meson ninja python3 ] ++ lib.optional stdenv.isDarwin [
-> -    ApplicationServices
+Approved.
 
-This part should be reverted, as it regresses from the target of one input per line we are gradually switching to in GNOME packages.
+:+1:
+
+Nothing actually uses `containerd_1_4` directly (the docker derivation overrides it to use the exact version it released with), but I assume there will be a new docker release soon enough, so I'm ok with leaving that alone.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
