@@ -1,36 +1,388 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.python-stdnum: 1.16 -> 1.17
-Date: Mon, 04 Oct 2021 10:24:35 +0000
-Message-ID: <140466.patch.011031876426@nixpkgs.nixlore.dev>
-In-Reply-To: <140466@nixpkgs.nixlore.dev>
-References: <140466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
+Date: Mon, 04 Oct 2021 10:34:39 +0000
+Message-ID: <140257.c933355975@nixpkgs.nixlore.dev>
+In-Reply-To: <140257@nixpkgs.nixlore.dev>
+References: <140257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140466/commits/011031876426009d398db7b1e17d20398a885fdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#issuecomment-933355975
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-stdnum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 140257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-stdnum/default.nix b/pkgs/development/python-modules/python-stdnum/default.nix
-index 581813fac4d9..bb809674e830 100644
---- a/pkgs/development/python-modules/python-stdnum/default.nix
-+++ b/pkgs/development/python-modules/python-stdnum/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchPypi, buildPythonPackage, nose }:
- 
- buildPythonPackage rec {
--  version = "1.16";
-+  version = "1.17";
-   pname = "python-stdnum";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4248d898042a801fc4eff96fbfe4bf63a43324854efe3b5534718c1c195c6f43";
-+    sha256 = "374e2b5e13912ccdbf50b0b23fca2c3e0531174805c32d74e145f37756328340";
-   };
- 
-   checkInputs = [ nose ];
+  15 packages marked as broken and skipped:
+
+- aldor
+- foo-yc20
+- junit
+- junixsocket
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- octave-jit
+- octavePackages.fem-fenics
+- octavePackages.vibes
+- octavePackages.vrml
+- openfire
+- purePackages.faust
+- python38Packages.skein
+- python39Packages.skein
+
+  352 packages failed to build:
+
+- DisnixWebService
+- adobe_flex_sdk (apache-flex-sdk)
+- agi
+- alchemy
+- alda
+- amidst
+- ammonite (ammonite-repl)
+- ammonite_2_12
+- android-backup-extractor
+- apache-directory-studio
+- apache-jena
+- fuseki (apache-jena-fuseki ,joseki)
+- apksigcopier
+- apksigner
+- apktool
+- archi
+- arduino
+- arduino-core (arduino_core)
+- asciidoc-full-with-plugins
+- asciidoctorj
+- aspectj
+- astrolabe-generator
+- atlassian-cli
+- avro-tools
+- aws_mturk_clt
+- awstats
+- axis2
+- basex
+- bfg-repo-cleaner
+- bftools
+- bitwig-studio1
+- bitwig-studio2
+- bloop
+- bonnmotion
+- boot
+- briss
+- ccemux
+- cfr
+- checkstyle
+- clooj
+- closurecompiler
+- confluent-platform
+- coursier
+- crowdin-cli
+- cryptomator
+- davmail
+- dbqn
+- dcs
+- dex2jar
+- diffoscope
+- ditaa
+- domination
+- ec2_api_tools
+- eddy
+- emem
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.libxml2
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.zlib
+- epubcheck
+- ergo
+- exhibitor
+- fabric-installer
+- faust
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faustPhysicalModeling
+- faustStk
+- faustlive
+- fdroidserver
+- flexibee
+- flink
+- flyway
+- frostwire
+- frostwire-bin
+- gama
+- ganttproject-bin
+- geogebra
+- geoipjava
+- gephi
+- global-platform-pro
+- gogui
+- google-java-format
+- gpsprune
+- groove
+- groovy
+- h2
+- haxePackages.hxjava
+- hdfview
+- hsqldb
+- html5validator
+- hydraAntLogger
+- imagej
+- ino
+- ipscan
+- jadx
+- jameica
+- java-language-server
+- jbake
+- jbang
+- jd-gui
+- jdiskreport
+- jdk
+- jdk17_headless
+- jedit
+- jenkins
+- jflex
+- jibri
+- jicofo
+- jing (trang)
+- jitsi-videobridge
+- jmeter
+- jmusicbot
+- jnetmap
+- josm
+- jre_minimal
+- jruby
+- jsvc
+- jugglinglab
+- jython
+- kapitonov-plugins-pack
+- key
+- keycloak
+- kotlin
+- ktlint
+- languagetool
+- leiningen
+- leo3-bin
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-still-unwrapped
+- librsb
+- liquibase
+- logisim
+- logisim-evolution
+- lombok
+- lumo
+- ma1sd
+- macse
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- makemkv
+- mars-mips
+- martyr
+- marvin
+- maven
+- metals
+- micronaut
+- minc_widgets
+- minecraft
+- minecraft-server
+- mkgmap
+- mkgmap-splitter
+- mooSpace
+- msgviewer
+- multimc
+- munin
+- nailgun
+- netlogo
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.geometry
+- octavePackages.gsl
+- octavePackages.image
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.level-set
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.mapping
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.octproj
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.parallel
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.sparsersb
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tisean
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- omegat
+- opa
+- open-ecard
+- openapi-generator-cli
+- openapi-generator-cli-unstable
+- openems
+- opengrok
+- openjump
+- openlp
+- openlpFull
+- optifine
+- papermc
+- perl532Packages.NetZooKeeper
+- perl534Packages.NetZooKeeper
+- picard-tools
+- picolisp
+- plantuml
+- plantuml-server
+- plm
+- polylith
+- polymake
+- portmod
+- prometheus-jmx-httpserver
+- python38Packages.databricks-connect
+- python38Packages.hydra
+- python38Packages.omegaconf
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.sphinxcontrib-plantuml (python38Packages.sphinxcontrib_plantuml)
+- python39Packages.databricks-connect
+- python39Packages.hydra
+- python39Packages.omegaconf
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.sphinxcontrib-plantuml (python39Packages.sphinxcontrib_plantuml)
+- quantomatic
+- rascal
+- riemann
+- runelite
+- saxon
+- saxon-he
+- saxonb
+- saxonb_9_1
+- sbt
+- sbt-extras
+- sbt-with-scala-native
+- scalafmt
+- scenic-view
+- schemaspy
+- selendroid
+- selenium-server-standalone
+- seyren
+- shattered-pixel-dungeon
+- signald
+- sleuthkit
+- smc
+- snapdragon-profiler
+- snpeff
+- solr (solr_8)
+- sonar-scanner-cli
+- sourcetrail
+- spring
+- spring-boot (spring-boot-cli)
+- springLobby
+- squirrel-sql
+- sshoogr
+- storm
+- subgit
+- subsonic
+- sumo
+- swagger-codegen
+- swagger-codegen3
+- swingsane
+- swt
+- tabula
+- tabula-java
+- tambura
+- teensyduino
+- tessera
+- timedoctor
+- tomcat-native
+- tomcat_connectors
+- tr-patcher
+- turbovnc
+- tvbrowser-bin
+- umlet
+- unciv
+- unoconv
+- varscan
+- vassal
+- vimPlugins.lens-vim
+- vimPlugins.vim-grammarous
+- visualvm
+- vscode-extensions.redhat.java
+- vue
+- vuze
+- weka
+- welkin
+- workcraft
+- xmind
+- xmloscopy
+- yed
+- yuicompressor
+- zap
+- zgrviewer
+- zipkin
+- zkfuse
+- zookeeper_mt
+- zxing
