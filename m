@@ -1,35 +1,40 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "Joseph Lucas" <lucas.jojo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sabnzbd: add guessit and puremagic to python env
-Date: Mon, 04 Oct 2021 12:48:32 +0000
-Message-ID: <140478.patch.460280ad70da@nixpkgs.nixlore.dev>
-In-Reply-To: <140478@nixpkgs.nixlore.dev>
-References: <140478@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] use mirror:// for fetching
+Date: Mon, 04 Oct 2021 12:48:33 +0000
+Message-ID: <140477.patch.a0ce935bf124@nixpkgs.nixlore.dev>
+In-Reply-To: <140477@nixpkgs.nixlore.dev>
+References: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140478/commits/460280ad70da94b2fcb7cc970b258d61303d89cc
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477/commits/a0ce935bf1247375a9332e64a7d138ce00604de4
+X-GitHub-Login: JosephLucas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sabnzbd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/taler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
-index 0669d1004be0..402c81e7a682 100644
---- a/pkgs/servers/sabnzbd/default.nix
-+++ b/pkgs/servers/sabnzbd/default.nix
-@@ -13,9 +13,11 @@ let
-     chardet
-     cheetah3
-     cherrypy
--    cryptography
-     configobj
-+    cryptography
-     feedparser
-+    guessit
-+    puremagic
-     sabyenc3
-   ]);
-   path = lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
+diff --git a/pkgs/applications/networking/taler/default.nix b/pkgs/applications/networking/taler/default.nix
+index 60377ce62d4d..0a116923c972 100644
+--- a/pkgs/applications/networking/taler/default.nix
++++ b/pkgs/applications/networking/taler/default.nix
+@@ -9,7 +9,7 @@ in rec {
+     pname = "taler-exchange";
+     version = "0.8.5";
+     src = fetchurl {
+-      url = "http://ftp.gnu.org/gnu/taler/${pname}-${version}.tar.gz";
++      url = "mirror://gnu/taler/${pname}-${version}.tar.gz";
+       sha256 = "sha256-jehQKkDYdDkEXen/LSn0gZi4tYpykYM92W35ZbSLNj4=";
+     };
+     postPatch = ''
+@@ -61,7 +61,7 @@ in rec {
+     pname = "taler-merchant";
+     version = "0.8.3";
+     src = fetchurl {
+-      url = "http://ftp.gnu.org/gnu/taler/${pname}-${version}.tar.gz";
++      url = "mirror://gnu/gnu/taler/${pname}-${version}.tar.gz";
+       sha256 = "sha256-n7YjJfY8HZevk9o4XbXs6isGFHLmusjCfEb+9maAK0U=";
+     };
+     postPatch = ''
