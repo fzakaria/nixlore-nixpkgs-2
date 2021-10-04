@@ -1,54 +1,69 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lowdown-0-9: init at 0.9.0
-Date: Mon, 04 Oct 2021 19:57:51 +0000
-Message-ID: <140522.patch.fe5e97cd74ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixUnstable: 2.4pre20210922 -> 2.4pre20211001
+Date: Mon, 04 Oct 2021 19:57:52 +0000
+Message-ID: <140522.patch.a8dc6be3c8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <140522@nixpkgs.nixlore.dev>
 References: <140522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140522/commits/fe5e97cd74ba488030b2a07c4e58f4a4a3d65b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140522/commits/a8dc6be3c8b43bfed48da810bdeb8f8c0bd205c7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport 6ea6a232cc62269866b5690094015fcab2184e18 as a separate
-attribute to save us from a breaking change (newer version needed
-by nixUnstable).
----
- pkgs/tools/typesetting/lowdown/0.9.x.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/tools/typesetting/lowdown/0.9.x.nix
+Now depends on lowdown >= 0.9.
 
-diff --git a/pkgs/tools/typesetting/lowdown/0.9.x.nix b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-new file mode 100644
-index 000000000000..1e1b4aad1819
---- /dev/null
-+++ b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-@@ -0,0 +1,12 @@
-+# Latest version of lowdown, backported from unstable separately due to breaking changes
-+{ lowdown
-+, fetchurl
-+}:
-+
-+lowdown.overrideAttrs (_: rec {
-+  version = "0.9.0";
-+  src = fetchurl {
-+    url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
-+    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3470d482a8ce..cd7b710e3b14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2858,6 +2858,8 @@ in
+(cherry picked from commit 25da0b3bbbeb703285a493c0773dcccf3d46009b)
+---
+ pkgs/tools/package-management/nix/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index a5fb98d75578..fa846f2f4716 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -14,7 +14,7 @@ common =
+   , pkg-config, boehmgc, libsodium, brotli, boost, editline, nlohmann_json
+   , autoreconfHook, autoconf-archive, bison, flex
+   , jq, libarchive, libcpuid
+-  , lowdown, mdbook
++  , lowdown-0-9, mdbook
+   # Used by tests
+   , gtest
+   , busybox-sandbox-shell
+@@ -45,7 +45,7 @@ common =
+           [ autoreconfHook
+             autoconf-archive
+             bison flex
+-            (lib.getBin lowdown) mdbook
++            (lib.getBin lowdown-0-9) mdbook
+             jq
+            ];
  
-   lowdown = callPackage ../tools/typesetting/lowdown { };
+@@ -55,7 +55,7 @@ common =
+         ]
+         ++ lib.optionals stdenv.isDarwin [ Security ]
+         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
+-        ++ lib.optionals is24 [ libarchive gtest lowdown ]
++        ++ lib.optionals is24 [ libarchive gtest lowdown-0-9 ]
+         ++ lib.optional (is24 && stdenv.isx86_64) libcpuid
+         ++ lib.optional withLibseccomp libseccomp
+         ++ lib.optional withAWS
+@@ -228,13 +228,13 @@ in rec {
+   nixUnstable = lib.lowPrio (callPackage common rec {
+     pname = "nix";
+     version = "2.4${suffix}";
+-    suffix = "pre20210922_${lib.substring 0 7 src.rev}";
++    suffix = "pre20211001_${lib.substring 0 7 src.rev}";
  
-+  lowdown-0-9 = lowPrio (callPackage ../tools/typesetting/lowdown/0.9.x.nix { });
-+
-   numatop = callPackage ../os-specific/linux/numatop { };
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "bcd73ebf60bb9ba6cb09f8df4366d5474c16e4a4";
+-      sha256 = "sha256-wRbz8c22tlRn2/va/yOoLJijdJn+JJqLRDPRlifaEEA=";
++      rev = "4f496150eb4e0012914c11f0a3ff4df2412b1d09";
++      sha256 = "00hxxk66f068588ymv60ygib6vgk7c97s9yia3qd561679rq3nsj";
+     };
  
-   numworks-udev-rules = callPackage ../os-specific/linux/numworks-udev-rules { };
+     boehmgc = boehmgc_nixUnstable;
