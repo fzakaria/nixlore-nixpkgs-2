@@ -1,36 +1,52 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] brave: 1.25.68 -> 1.30.87
-Date: Mon, 04 Oct 2021 07:00:02 +0000
-Message-ID: <140449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.25.68 -> 1.30.87
+Date: Mon, 04 Oct 2021 07:00:03 +0000
+Message-ID: <140449.patch.a3903d58c286@nixpkgs.nixlore.dev>
+In-Reply-To: <140449@nixpkgs.nixlore.dev>
+References: <140449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140449/commits/a3903d58c286674e0df787a2b2ec94469e810bac
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+this fixes many high-severity CVEs
 
-Fixes many CVEs which are actively being exploited
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b2f46b6e80c80953a64927bb9333cdef94ccbffe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140449
-base-commit: 2406a0b2b8fe127410d5eae46076f9e4b08b0030
+ pkgs/applications/networking/browsers/brave/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index feff2a74b14e..fe336fac7116 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -90,11 +90,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.25.68";
++  version = "1.30.87";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "OBf42L6pctflNLjtcbnw2wKo7TisRSMF3SriDPFlB6I=";
++    sha256 = "0mx1vnrip1y87g6zj9sdcf5siihwn0b6v1q106d9kz89znpzd64s";
+   };
+ 
+   dontConfigure = true;
+@@ -124,9 +124,11 @@ stdenv.mkDerivation rec {
+ 
+       ln -sf $BINARYWRAPPER $out/bin/brave
+ 
++      for exe in $out/opt/brave.com/brave/{brave,chrome_crashpad_handler}; do
+       patchelf \
+           --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          --set-rpath "${rpath}" $out/opt/brave.com/brave/brave
++          --set-rpath "${rpath}" $exe
++      done
+ 
+       # Fix paths
+       substituteInPlace $out/share/applications/brave-browser.desktop \
