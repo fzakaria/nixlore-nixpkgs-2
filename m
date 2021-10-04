@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.3.1 -> 14.3.2
-Date: Mon, 04 Oct 2021 08:27:51 +0000
-Message-ID: <140437.c933261150@nixpkgs.nixlore.dev>
-In-Reply-To: <140437@nixpkgs.nixlore.dev>
-References: <140437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathpix-snipping-tool: 03.00.0050 -> 03.00.0072
+Date: Mon, 04 Oct 2021 08:28:40 +0000
+Message-ID: <140453.merged.1633336120@nixpkgs.nixlore.dev>
+In-Reply-To: <140453@nixpkgs.nixlore.dev>
+References: <140453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140437#issuecomment-933261150
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #140456 for `release-21.05`.
+Merged into master as 2f574ed6978703314201d5a5dd2d28497b949612.
