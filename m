@@ -1,19 +1,41 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.10.2 -> 1.10.3
-Date: Mon, 04 Oct 2021 19:52:12 +0000
-Message-ID: <140509.c933804329@nixpkgs.nixlore.dev>
-In-Reply-To: <140509@nixpkgs.nixlore.dev>
-References: <140509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 20.10.8 -> 20.10.9
+Date: Mon, 04 Oct 2021 19:52:21 +0000
+Message-ID: <140520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140509#issuecomment-933804329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140520
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- https://docs.docker.com/engine/release-notes/#20109
+- https://github.com/moby/moby/releases/tag/v20.10.9
+- https://github.com/containerd/containerd/releases/tag/v1.4.11
+- https://github.com/containerd/containerd/releases/tag/v1.4.10
+- https://github.com/opencontainers/runc/releases/tag/v1.0.2
 
-  1 package built:
+###### Motivation for this change
+Addresses CVE-2021-41089, CVE-2021-41091, CVE-2021-41092, as well as CVE-2021-41103 in containerd.
 
-- consul
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140520
+base-commit: 25da0b3bbbeb703285a493c0773dcccf3d46009b
