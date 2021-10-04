@@ -1,36 +1,60 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solaar: add support for tray icon
-Date: Mon, 04 Oct 2021 19:18:13 +0000
-Message-ID: <140515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: add support for tray icon
+Date: Mon, 04 Oct 2021 19:18:14 +0000
+Message-ID: <140515.patch.b533f012ed55@nixpkgs.nixlore.dev>
+In-Reply-To: <140515@nixpkgs.nixlore.dev>
+References: <140515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140515/commits/b533f012ed55810268b4c71a38ecbb77e78cd9f5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix https://github.com/NixOS/nixpkgs/issues/118622
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140515
-base-commit: 0699530f08290f34c532beedd66046825d9756fa
+ pkgs/applications/misc/solaar/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
+index b6059ac1a71b..641353f53daf 100644
+--- a/pkgs/applications/misc/solaar/default.nix
++++ b/pkgs/applications/misc/solaar/default.nix
+@@ -1,4 +1,13 @@
+-{ fetchFromGitHub, lib, gobject-introspection, gtk3, python3Packages }:
++{ fetchFromGitHub
++, lib
++, gobject-introspection
++, gtk3
++, python3Packages
++, wrapGAppsHook
++, gdk-pixbuf
++, libappindicator
++, librsvg
++}:
+ 
+ # Although we copy in the udev rules here, you probably just want to use
+ # logitech-udev-rules instead of adding this to services.udev.packages on NixOS
+@@ -13,6 +22,9 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-Ys0005hIQ+fT4oMeU5iFtbLNqn1WM6iLdIKGwdyn7BM=";
+   };
+ 
++  nativeBuildInputs = [ wrapGAppsHook gdk-pixbuf ];
++  buildInputs = [ libappindicator librsvg ];
++
+   propagatedBuildInputs = with python3Packages; [
+     gobject-introspection
+     gtk3
+@@ -23,11 +35,6 @@ python3Packages.buildPythonApplication rec {
+     xlib
+   ];
+ 
+-  makeWrapperArgs = [
+-    "--prefix PYTHONPATH : $PYTHONPATH"
+-    "--prefix GI_TYPELIB_PATH : $GI_TYPELIB_PATH"
+-  ];
+-
+   # the -cli symlink is just to maintain compabilility with older versions where
+   # there was a difference between the GUI and CLI versions.
+   postInstall = ''
