@@ -1,19 +1,20 @@
-From: "zackelan" <zackelan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Kernels 2021-09-30
-Date: Mon, 04 Oct 2021 07:17:33 +0000
-Message-ID: <140110.c933211266@nixpkgs.nixlore.dev>
-In-Reply-To: <140110@nixpkgs.nixlore.dev>
-References: <140110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whirlpool-sixth-sense: init at 0.15.1
+Date: Mon, 04 Oct 2021 07:21:06 +0000
+Message-ID: <140279.c933213502@nixpkgs.nixlore.dev>
+In-Reply-To: <140279@nixpkgs.nixlore.dev>
+References: <140279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140110#issuecomment-933211266
-X-GitHub-Login: zackelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140279#issuecomment-933213502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, this isn't the first time and we didn't get any complaints. So I'm wondering if that's even used :D
+Result of `nixpkgs-review pr 140279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yes, it's used. and yes, there are complaints when it breaks. https://github.com/NixOS/nixpkgs/issues/138203
+  2 packages built:
 
-if complaints about this matter, then yes, I am complaining. please stop breaking the build for users who opt in to the hardened kernel.
+- python38Packages.whirlpool-sixth-sense
+- python39Packages.whirlpool-sixth-sense
