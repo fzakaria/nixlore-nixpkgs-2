@@ -1,17 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-language-server doesn't build on aarch64-darwin
-Date: Mon, 04 Oct 2021 18:50:28 +0000
-Message-ID: <140180.c933759453@nixpkgs.nixlore.dev>
-In-Reply-To: <140180@nixpkgs.nixlore.dev>
-References: <140180@nixpkgs.nixlore.dev>
+Subject: Re: Missing cursor theme in GNOME
+Date: Mon, 04 Oct 2021 18:52:25 +0000
+Message-ID: <140505.c933760713@nixpkgs.nixlore.dev>
+In-Reply-To: <140505@nixpkgs.nixlore.dev>
+References: <140505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140180#issuecomment-933759453
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140505#issuecomment-933760713
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It also doesn't build for nixos 21.05: https://hydra.nixos.org/build/154147571
+I'd only used KDE until very recently so I can't compare it to older nixpkgs revs. Could there be impurities from KDE that are causing this? I tried to make doubly sure I didn't have any options left from it.
+The cursor theme is still missing with `wayland = false`, but the white square doesn't appear.
+Here's an image that should illustrate that the Adwaita theme (which to my understanding is the intended default) is not being applied. This is what shows when hovering over a link.
 
-That’s an unrelated issue. That probably was a hardware/environment problem. I have restarted that build job in the hopes that it succeeds on the next run.
+https://user-images.githubusercontent.com/9434715/135907374-02d7d1bd-ebf9-4468-9f1c-b4624b1d23a5.png
