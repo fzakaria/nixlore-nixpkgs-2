@@ -1,87 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.whodap: init at 0.1.2
-Date: Mon, 04 Oct 2021 06:53:30 +0000
-Message-ID: <140447.patch.9b60174db20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asyncwhois: 0.3.2 -> 0.4.0
+Date: Mon, 04 Oct 2021 06:53:31 +0000
+Message-ID: <140447.patch.793bb4bd7af9@nixpkgs.nixlore.dev>
 In-Reply-To: <140447@nixpkgs.nixlore.dev>
 References: <140447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140447/commits/9b60174db20eadfaa1926c1eb048fa6ad78c14cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140447/commits/793bb4bd7af9949f9729d277c9bb2a176159b650
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whodap/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/whodap/default.nix
+ pkgs/development/python-modules/asyncwhois/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whodap/default.nix b/pkgs/development/python-modules/whodap/default.nix
-new file mode 100644
-index 000000000000..c09c8d7d4d00
---- /dev/null
-+++ b/pkgs/development/python-modules/whodap/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, asynctest
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, async_generator
-+, httpx
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "whodap";
-+  version = "0.1.2";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "pogzyb";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1map5m9i1hi4wb9mpp7hq89n8x9bgsi7gclqfixgqhpi5v5gybqc";
-+  };
-+
-+  propagatedBuildInputs = [
-+    httpx
-+  ] ++ lib.optionals (pythonOlder "3.7") [
-+    async_generator
-+  ];
-+
-+  checkInputs = [
-+    asynctest
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Requires network access
-+    "tests/test_client.py"
-+  ];
-+
-+  pythonImportsCheck = [ "whodap" ];
-+
-+  meta = with lib; {
-+    description = "Python RDAP utility for querying and parsing information about domain names";
-+    homepage = "https://github.com/pogzyb/whodap";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bab1fb4af2c2..70baa29ee1de 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9646,6 +9646,8 @@ in {
+diff --git a/pkgs/development/python-modules/asyncwhois/default.nix b/pkgs/development/python-modules/asyncwhois/default.nix
+index 3dffc71a9d55..c19dcda24522 100644
+--- a/pkgs/development/python-modules/asyncwhois/default.nix
++++ b/pkgs/development/python-modules/asyncwhois/default.nix
+@@ -6,23 +6,26 @@
+ , pytestCheckHook
+ , pythonOlder
+ , tldextract
++, whodap
+ }:
  
-   whitenoise = callPackage ../development/python-modules/whitenoise { };
- 
-+  whodap = callPackage ../development/python-modules/whodap { };
+ buildPythonPackage rec {
+   pname = "asyncwhois";
+-  version = "0.3.2";
++  version = "0.4.0";
 +
-   whois = callPackage ../development/python-modules/whois { };
+   disabled = pythonOlder "3.7";
  
-   whoosh = callPackage ../development/python-modules/whoosh { };
+   src = fetchFromGitHub {
+     owner = "pogzyb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0cxmvxc82dxrg18kcc321hfmp877knl76pa6dpfhwphwfs2v02f1";
++    sha256 = "sha256-yJ+AHUyzAl8lRcKcLfMJ8InhV0LVUK+Neb5ngQOwFTM=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiodns
+     tldextract
++    whodap
+   ];
+ 
+   checkInputs = [
