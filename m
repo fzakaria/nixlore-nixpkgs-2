@@ -1,27 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proot: 20190510 -> 5.2.0
-Date: Mon, 04 Oct 2021 20:53:01 +0000
-Message-ID: <140197.rc721709618@nixpkgs.nixlore.dev>
-In-Reply-To: <140197.rc720908214@nixpkgs.nixlore.dev>
-References: <140197@nixpkgs.nixlore.dev> <140197.rc720908214@nixpkgs.nixlore.dev>
+Subject: Re: docs say lustrate "won't touch", but it duplicates
+Date: Mon, 04 Oct 2021 20:55:02 +0000
+Message-ID: <140385.c933847420@nixpkgs.nixlore.dev>
+In-Reply-To: <140385@nixpkgs.nixlore.dev>
+References: <140385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140197#discussion_r721709618
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140385#issuecomment-933847420
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-> @@ -19,8 +24,15 @@ stdenv.mkDerivation {
-> [...]
-> -  nativeBuildInputs = [ docutils ] ++ lib.optional enablePython swig;
-> +  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
-> +  nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
-> +  patches = [
-> +    # without this patch the package does not build with python>3.7
-> +    (fetchpatch {
-> +      url = "https://github.com/proot-me/proot/pull/285.patch";
-> +      sha256= "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
-
-i have the same question. it does not help at all with the readability
+One more concern is that `cp` might have merged directories whereas `mv` would clash if a directory was already there. I think that's probably OK since there should be almost nothing there but maybe we should think about what this implies for instance if the `NIXOS_LUSTRATE` list contains both `/etc/nixos` and `/etc/nixos/configuration.nix`.
