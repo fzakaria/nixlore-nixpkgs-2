@@ -1,38 +1,41 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.done: 1.16.3 -> 1.16.5
-Date: Mon, 04 Oct 2021 19:37:29 +0000
-Message-ID: <140517.patch.50c8c2083a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <140517@nixpkgs.nixlore.dev>
-References: <140517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] haskell-language-server: remove ghc8107 from the wrapper
+Date: Mon, 04 Oct 2021 19:41:52 +0000
+Message-ID: <140518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140517/commits/50c8c2083a6e77c18afeea9bf657b71757332561
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140518
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/done.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+GHC 8.10.7 is only in 21.05 for bootstrapping GHCJS, so it shouldn't be
+included in the hls wrapper. This change was a result of an overeager
+backport and we'll revert it here.
 
-diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
-index 8d1a14e19f23..ffbd8dfdaa03 100644
---- a/pkgs/shells/fish/plugins/done.nix
-+++ b/pkgs/shells/fish/plugins/done.nix
-@@ -2,13 +2,13 @@
- 
- buildFishPlugin rec {
-   pname = "done";
--  version = "1.16.3";
-+  version = "1.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "franciscolourenco";
-     repo = "done";
-     rev = version;
--    sha256 = "Xld66z9vVp3kxikndZ9k/zlNvP0YSoSCNTBkJ8rT3uo=";
-+    sha256 = "E0wveeDw1VzEH2kzn63q9hy1xkccfxQHBV2gVpu2IdQ=";
-   };
- 
-   checkPlugins = [ fishtape ];
+Also rollback some unnecessary change to release-haskell.nix, so it can
+be used for testing evaluation still.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140518
+base-commit: 6314733b4ed543d461389e60a725c4ca9f601fe3
