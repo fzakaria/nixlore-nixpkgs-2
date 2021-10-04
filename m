@@ -1,39 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghost: init at 8.0.0
-Date: Mon, 04 Oct 2021 16:34:58 +0000
-Message-ID: <140502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghost: init at 8.0.0
+Date: Mon, 04 Oct 2021 16:34:59 +0000
+Message-ID: <140502.patch.901a86ce95c1@nixpkgs.nixlore.dev>
+In-Reply-To: <140502@nixpkgs.nixlore.dev>
+References: <140502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140502/commits/901a86ce95c1b90265fb3d15fa8c3a81b25976f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Ghost Framework is an Android post-exploitation framework that exploits the Android Debug Bridge to remotely access an Android device.
-
-https://github.com/EntySec/ghost
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140502
-base-commit: 86a3d865f4b05fb8c913980b6d470802e70fe577
+ pkgs/tools/security/ghost/default.nix | 34 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/security/ghost/default.nix
+
+diff --git a/pkgs/tools/security/ghost/default.nix b/pkgs/tools/security/ghost/default.nix
+new file mode 100644
+index 000000000000..124caef45c20
+--- /dev/null
++++ b/pkgs/tools/security/ghost/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "ghost";
++  version = "8.0.0";
++
++  disabled = python3.pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "EntySec";
++    repo = "Ghost";
++    rev = version;
++    sha256 = "13p3inw7v55na8438awr692v9vb7zgf5ggxpha9r3m8vfm3sb4iz";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    adb-shell
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "ghost" ];
++
++  meta = with lib; {
++    description = "Android post-exploitation framework";
++    homepage = "https://github.com/EntySec/ghost";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7a38a408f8c..10b09dd17402 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5303,6 +5303,8 @@ with pkgs;
+ 
+   ghorg = callPackage ../applications/version-management/git-and-tools/ghorg { };
+ 
++  ghost = callPackage ../tools/security/ghost { };
++
+   ghostunnel = callPackage ../tools/networking/ghostunnel { };
+ 
+   ghq = callPackage ../applications/version-management/git-and-tools/ghq { };
