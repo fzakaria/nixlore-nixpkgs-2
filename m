@@ -1,41 +1,23 @@
-From: "Vanilla" <osu_Vanilla@126.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.takayama.vscode-qq: init at 1.4.0
-Date: Mon, 04 Oct 2021 14:14:21 +0000
-Message-ID: <140489.patch.6b3c9e1400b7@nixpkgs.nixlore.dev>
-In-Reply-To: <140489@nixpkgs.nixlore.dev>
-References: <140489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepassxc: add 'wrapGAppsHook' to fix FileChooser error (see also: https://github.com/NixOS/nixpkgs/issues/111368)
+Date: Mon, 04 Oct 2021 14:15:26 +0000
+Message-ID: <140470.rc721408165@nixpkgs.nixlore.dev>
+In-Reply-To: <140470.patch.0ec778611d3d@nixpkgs.nixlore.dev>
+References: <140470@nixpkgs.nixlore.dev> <140470.patch.0ec778611d3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140489/commits/6b3c9e1400b737ef8e7d1eb4143de11323dec229
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140470#discussion_r721408165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -90,7 +91,7 @@ stdenv.mkDerivation rec {
+>      runHook postCheck
+>    '';
+>  
+> -  nativeBuildInputs = [ asciidoctor cmake wrapQtAppsHook qttools pkg-config ];
+> +  nativeBuildInputs = [ asciidoctor cmake wrapGAppsHook wrapQtAppsHook qttools pkg-config ];
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 579f080bbf1d..1c1db601da6c 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1472,6 +1472,18 @@ let
-         };
-       };
- 
-+      takayama.vscode-qq = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "takayama";
-+          name = "vscode-qq";
-+          version = "1.4.0";
-+          sha256 = "sha256-DYjNWSKOrDYvdiV7G24uKz6w4ggeYUMkQIiOGZAbMSI=";
-+        };
-+        meta = {
-+          license = lib.licenses.mpl20;
-+        };
-+      };
-+
-       tamasfe.even-better-toml = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "even-better-toml";
+This double wraps the binary if I am not mistaken. Please add the wrapper arguments to wrapperArgs.
