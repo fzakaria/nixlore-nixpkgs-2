@@ -1,37 +1,47 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpsd: patch dependent packages to be compatible with version in nixpkgs
-Date: Mon, 04 Oct 2021 19:59:16 +0000
-Message-ID: <140523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] marble: fix build with gpsd 3.23.1
+Date: Mon, 04 Oct 2021 19:59:17 +0000
+Message-ID: <140523.patch.e08f54959964@nixpkgs.nixlore.dev>
+In-Reply-To: <140523@nixpkgs.nixlore.dev>
+References: <140523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140523/commits/e08f54959964c966b027dbec84dd6e37070988b0
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-gpsd 3.23.1 update (#139794) broke compilation of packages by updating the names of c macros (particularly STATUS_NO_FIX -> STATUS_UNK). Auto-patching them with substituteInPlace until upstream supports the new macros solves the issue. The KDE packages that failed to build only transitively depend on GPSD via marble, so that fix should allow the rest of the kde packages (calligra, kreport etc) to build successfully.
-
-The only package that still seems to be broken is timedoctor, i'm not sure how to proceed on that one since its extracted from an appimage.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140523
-base-commit: 7882b7fa236d3f96836966a6bd2a4c3c3333f1a5
+ pkgs/applications/kde/marble.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+index 7fe3aa529fa2..637ae3bc977e 100644
+--- a/pkgs/applications/kde/marble.nix
++++ b/pkgs/applications/kde/marble.nix
+@@ -2,7 +2,7 @@
+ , extra-cmake-modules, kdoctools
+ , qtscript, qtsvg, qtquickcontrols, qtwebengine
+ , krunner, shared-mime-info, kparts, knewstuff
+-, gpsd, perl
++, gpsd, perl, fetchpatch
+ }:
+ 
+ mkDerivation {
+@@ -18,6 +18,15 @@ mkDerivation {
+     qtscript qtsvg qtquickcontrols qtwebengine shared-mime-info krunner kparts
+     knewstuff gpsd
+   ];
++  patches = [
++    (fetchpatch {
++      # Backport fix to allow compilation with gpsd 3.23.1
++      # Remove when marble compiles without the patch.
++      # See: https://invent.kde.org/education/marble/-/merge_requests/57
++      url = "https://invent.kde.org/education/marble/-/commit/8aadc3eb8f9484a65d497d442cd8c61fe1462bef.diff";
++      sha256 = "sha256-ZkPXyunVItSRctv6SLGIonvyZwLDhCz+wfJrIXeHcDo=";
++    })
++  ];
+   preConfigure = ''
+     cmakeFlags+=" -DINCLUDE_INSTALL_DIR=''${!outputDev}/include"
+   '';
