@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.49 -> 2.4.50
-Date: Tue, 05 Oct 2021 15:34:09 +0000
-Message-ID: <140631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpd: 2.4.49 -> 2.4.50
+Date: Tue, 05 Oct 2021 15:34:10 +0000
+Message-ID: <140631.patch.7c8412bccc80@nixpkgs.nixlore.dev>
+In-Reply-To: <140631@nixpkgs.nixlore.dev>
+References: <140631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140631/commits/7c8412bccc80540ef69a42cad6985ce2e63cffc2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #140606.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit b17c155720092dd04a2be0d096f43dae8c80d46f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140631
-base-commit: aff647e2704fa1223994604887bb78276dc57083
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 2ec30cbf0a75..a47156ea299c 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -17,12 +17,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.49";
+   pname = "apache-httpd";
++  version = "2.4.50";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "0fqkfjcpdd40ji2279wfxh5hddb5jdxlnpjr0sbhva8fi7b6bfb5";
++    sha256 = "6a2817c070c606682eb53ed963511407d3c3d7a379cdf855971467b00fb3890f";
+   };
+ 
+   # FIXME: -dev depends on -doc
