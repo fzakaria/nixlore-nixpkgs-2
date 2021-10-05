@@ -1,31 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: fix eval
-Date: Tue, 05 Oct 2021 18:08:30 +0000
-Message-ID: <140656.patch.3100e48e86cb@nixpkgs.nixlore.dev>
-In-Reply-To: <140656@nixpkgs.nixlore.dev>
-References: <140656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] mautrix-telegram: add `prometheus-client` for metrics
+Date: Tue, 05 Oct 2021 18:08:51 +0000
+Message-ID: <140633.c934645322@nixpkgs.nixlore.dev>
+In-Reply-To: <140633@nixpkgs.nixlore.dev>
+References: <140633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140656/commits/3100e48e86cb68b291e47306819208c0ab48bb1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140633#issuecomment-934645322
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mautrix-telegram/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+-> https://github.com/NixOS/nixpkgs/pull/140656
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index b2dd5f4a97c4..ebf87d95b671 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -60,7 +60,7 @@ in with python.pkgs; buildPythonPackage rec {
-     pillow
-     lxml
-     setuptools
--    prometheus-client
-+    prometheus_client
-   ] ++ lib.optionals withE2BE [
-     asyncpg
-     python-olm
+again, sorry for that! :/
