@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GraalVM native images unnecessarily reference the GraalVM store path
-Date: Tue, 05 Oct 2021 15:45:41 +0000
-Message-ID: <140544.c934529271@nixpkgs.nixlore.dev>
-In-Reply-To: <140544@nixpkgs.nixlore.dev>
-References: <140544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] taler-exchange: 0.8.1 -> 0.8.5 and taler-merchant: 0.8.0 -> 0.8.3
+Date: Tue, 05 Oct 2021 16:06:05 +0000
+Message-ID: <140477.c934547807@nixpkgs.nixlore.dev>
+In-Reply-To: <140477@nixpkgs.nixlore.dev>
+References: <140477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140544#issuecomment-934529271
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140477#issuecomment-934547807
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing that's suboptimal is that it needs manual intervention for downstream users to benefit from this. Can't we inject the library path option in a wrapper for `native-image` or something?
-
-Maybe we could do a `wrapProgram` on native-image and add that option. Not sure if this is a good idea though.
+Whenever I see an http/https download address that starts with ftp I long for the days when we could still use that. I will prod upstream that they do not seem to have an sftp server, although ftp.gnu.org does work with regular ftp.
