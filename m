@@ -1,16 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.clash-prelude is broken
-Date: Tue, 05 Oct 2021 15:01:30 +0000
-Message-ID: <140613.c934491452@nixpkgs.nixlore.dev>
-In-Reply-To: <140613@nixpkgs.nixlore.dev>
-References: <140613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfido2: 1.7.0 -> 1.8.0
+Date: Tue, 05 Oct 2021 15:01:58 +0000
+Message-ID: <140597.rc722333851@nixpkgs.nixlore.dev>
+In-Reply-To: <140597.rc722324547@nixpkgs.nixlore.dev>
+References: <140597@nixpkgs.nixlore.dev> <140597.rc722324547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140613#issuecomment-934491452
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140597#discussion_r722333851
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I am not sure how I touched it. But I don‘t assume any responsibility for it. This is an error while executing TH.
-The fix is probably simple, but I don‘t know it.
+> diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+> @@ -13,24 +13,14 @@
+> [...]
+> +    sha256 = "07gxyy5yzgfh5hg7q9fr77z5mkj0xjvd5ya7p5f5kar4iwc92hjm";
+>    };
+>  
+> -  patches = [
+> -    # fix log truncation
+> -    # https://github.com/Yubico/libfido2/issues/318
+> -    # https://github.com/Yubico/libfido2/pull/319
+> -    (fetchpatch {
+
+addressed in b164cfb611cf2cef5b4b4653da73bcce81c481b7
