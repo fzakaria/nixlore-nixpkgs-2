@@ -1,93 +1,78 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/79] nixos/containers-next: simplify networkd expressions, prohibit container host-side addrs when using a zone
-Date: Tue, 05 Oct 2021 19:47:36 +0000
-Message-ID: <140669.patch.b418f0e07c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/79] nixos/tests: default.nix for containers-next
+Date: Tue, 05 Oct 2021 19:47:37 +0000
+Message-ID: <140669.patch.ddd47d641e64@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/b418f0e07c126f94259e9402f4a66407eeb41021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/ddd47d641e64a178b10b80e985e91bafaa2f8bd8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../containers-next/default.nix               | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ jobset.nix                              | 10 +++++-----
+ nixos/tests/all-tests.nix               |  7 +------
+ nixos/tests/containers-next/default.nix | 13 +++++++++++++
+ 3 files changed, 19 insertions(+), 11 deletions(-)
+ create mode 100644 nixos/tests/containers-next/default.nix
 
-diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
-index dcd13f44065e..74ffe0e2fbec 100644
---- a/nixos/modules/virtualisation/containers-next/default.nix
-+++ b/nixos/modules/virtualisation/containers-next/default.nix
-@@ -371,7 +371,7 @@ in {
-       { assertion = config.networking.useNetworkd;
-         message = "Only networkd is supported!";
-       }
--    ] ++ (foldlAttrs (acc: n: inst: acc ++ [
-+    ] ++ foldlAttrs (acc: n: inst: acc ++ [
-       { assertion = inst.zone != null -> (config.nixos.containers.zones != null && config.nixos.containers.zones?${inst.zone});
-         message = ''
-           No configuration found for zone `${inst.zone}'!
-@@ -391,13 +391,19 @@ in {
-           (affected: ${n})!
-         '';
-       }
--    ]) [ ] cfg);
-+      { assertion = (inst.zone != null && inst.network != null) -> (inst.network.v4.static.hostAddresses ++ inst.network.v6.static.hostAddresses) == [];
-+        message = ''
-+          Container ${n} is in zone ${inst.zone}, but also attempts to define
-+          it's one host-side addresses. Use the host-side addresses of the zone instead.
-+        '';
-+      }
-+    ]) [ ] cfg;
+diff --git a/jobset.nix b/jobset.nix
+index e9b99a75a504..ae385119c1e4 100644
+--- a/jobset.nix
++++ b/jobset.nix
+@@ -10,10 +10,10 @@ in
  
-     services = { inherit radvd; };
- 
-     systemd = {
--      network.networks = mkMerge
--        ((flip mapAttrsToList cfg (name: config: optionalAttrs (config.network != null && config.zone == null) {
-+      network.networks =
-+        foldlAttrs (acc: name: config: acc // optionalAttrs (config.network != null && config.zone == null) {
-           "20-${ifacePrefix "veth"}-${name}" = {
-             matchConfig = mkMatchCfg "veth" name;
-             address = config.network.v4.addrPool
-@@ -408,20 +414,16 @@ in {
-                 config.network.v6.static.hostAddresses;
-             networkConfig = mkNetworkCfg (config.network.v4.addrPool != []) config.network.v4.nat;
-           };
--        }))
--        ++ (flip mapAttrsToList config.nixos.containers.zones (name: zone: {
-+        }) { } cfg
-+        // foldlAttrs (acc: name: zone: acc // {
-           "20-${ifacePrefix "zone"}-${name}" = {
-             matchConfig = mkMatchCfg "zone" name;
-             address = zone.v4.addrPool
-               ++ zone.v6.addrPool
--              ++ zone.hostAddresses
--              ++ (flatten (flip mapAttrsToList cfg
--                (name: config: optionals (config.zone != null && config.network != null)
--                  (config.network.v4.static.hostAddresses ++ config.network.v6.static.hostAddresses)
--                )));
-+              ++ zone.hostAddresses;
-             networkConfig = mkNetworkCfg true zone.v4.nat;
-           };
--        })));
-+        }) { } config.nixos.containers.zones;
- 
-       nspawn = mapAttrs (const mkContainer) images;
-       targets.machines.wants = map (x: "systemd-nspawn@${x}.service") (attrNames cfg);
-@@ -469,11 +471,11 @@ in {
-             (mkIf (elem activation.strategy [ "reload" "dynamic" ]) {
-               ExecReload = if activation.reloadScript != null
-                 then "${activation.reloadScript}"
--                else "${pkgs.writeShellScriptBin "activate" ''
-+                else "${pkgs.writeShellScript "activate" ''
-                   pid=$(machinectl show ${container} --value --property Leader)
-                   ${pkgs.util-linux}/bin/nsenter -t "$pid" -m -u -U -i -n -p \
-                     -- ${images.${container}.container.config.system.build.toplevel}/bin/switch-to-configuration test
--                ''}/bin/activate";
-+                ''}";
-             })
-           ];
-         }
+ {
+   container-tests = {
+-    general = release.tests.containers-next;
+-    migration = release.tests.containers-next-migration;
+-    activation = release.tests.containers-next-config-activation;
+-    imperative = release.tests.containers-next-imperative;
+-    wireguard = release.tests.containers-next-wireguard;
++    general = release.tests.containers-next.basic;
++    migration = release.tests.containers-next.migration;
++    activation = release.tests.containers-next.config-activation;
++    imperative = release.tests.containers-next.imperative;
++    wireguard = release.tests.containers-next.wireguard;
+   };
+ }
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c34fa238d06f..f386233ce3fd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -144,12 +144,7 @@ in {
+   collectd = handleTest ./collectd.nix {};
+   connman = handleTest ./connman.nix {};
+   consul = handleTest ./consul.nix {};
+-  containers-next = handleTest ./containers-next/basic.nix {};
+-  containers-next-imperative = handleTest ./containers-next/imperative.nix {};
+-  containers-next-macvlan = handleTest ./containers-next/macvlan.nix {};
+-  containers-next-migration = handleTest ./containers-next/migration.nix {};
+-  containers-next-config-activation = handleTest ./containers-next/config-activation.nix {};
+-  containers-next-wireguard = handleTest ./containers-next/wireguard.nix {};
++  containers-next = handleTest ./containers-next {};
+   containers-bridge = handleTest ./containers-bridge.nix {};
+   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
+   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+diff --git a/nixos/tests/containers-next/default.nix b/nixos/tests/containers-next/default.nix
+new file mode 100644
+index 000000000000..985f6de5b4db
+--- /dev/null
++++ b/nixos/tests/containers-next/default.nix
+@@ -0,0 +1,13 @@
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../../.. { inherit system config; }
++}:
++
++{
++  basic = import ./basic.nix { inherit system pkgs; };
++  config-activation = import ./config-activation.nix { inherit system pkgs; };
++  imperative = import ./imperative.nix { inherit system pkgs; };
++  macvlan = import ./macvlan.nix { inherit system pkgs; };
++  migration = import ./migration.nix { inherit system pkgs; };
++  wireguard = import ./wireguard.nix { inherit system pkgs; };
++}
