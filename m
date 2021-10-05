@@ -1,91 +1,66 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/79] sudo-nspawn: merge with `pkgs.sudo`
-Date: Tue, 05 Oct 2021 19:47:10 +0000
-Message-ID: <140669.patch.1fd3769c6cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/79] nixos-nspawn: refactor python setup
+Date: Tue, 05 Oct 2021 19:47:11 +0000
+Message-ID: <140669.patch.2f081850bfb9@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/1fd3769c6cb2fd66c0749eb40096e01eec93a4da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/2f081850bfb9682eb99f8059ed97c81925a3e569
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The feature can now be activated via `withStaticSudoers`. Also, the
-patches aren't needed anymore since these are part of the current
-`sudo`-release that's also in `nixpkgs`.
----
- pkgs/tools/security/sudo/default.nix |  5 ++++-
- pkgs/tools/security/sudo/nspawn.nix  | 18 ------------------
- pkgs/top-level/all-packages.nix      |  2 +-
- 3 files changed, 5 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/tools/security/sudo/nspawn.nix
+* Simplify shebangs
+* Fix `python3`-inclusion on `nix-shell`-shebang
+* Don't `flake8` the code on build.
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 58afd5318df0..88fcf0a3af9c 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -10,6 +10,7 @@
- , sendmailPath ? "/run/wrappers/bin/sendmail"
- , withInsults ? false
- , withSssd ? false
-+, withStaticSudoers ? false
- }:
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+---
+ pkgs/tools/virtualization/nixos-nspawn/default.nix    | 11 ++---------
+ .../tools/virtualization/nixos-nspawn/nixos-nspawn.py |  4 +++-
+ 2 files changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/nixos-nspawn/default.nix b/pkgs/tools/virtualization/nixos-nspawn/default.nix
+index e9575b011599..4d782f7f3122 100644
+--- a/pkgs/tools/virtualization/nixos-nspawn/default.nix
++++ b/pkgs/tools/virtualization/nixos-nspawn/default.nix
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ python3 python3.pkgs.wrapPython ];
  
- stdenv.mkDerivation rec {
-@@ -41,6 +42,8 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional withSssd [
-     "--with-sssd"
-     "--with-sssd-lib=${sssd}/lib"
-+  ] ++ lib.optionals withStaticSudoers [
-+    "--enable-static-sudoers"
-   ];
+   postPatch = ''
+-    sed -i -e '1,2d' ./nixos-nspawn.py
+-    sed -i -e '1s;^;#!${python3}/bin/python3;' ./nixos-nspawn.py
++    # remove nix-shell shebang
++    sed -i -e '1,3d' ./nixos-nspawn.py
  
-   configureFlagsArray = [
-@@ -86,7 +89,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace ./nixos-nspawn.py \
+       --replace "@eval@" "${./eval-container.nix}"
+@@ -22,13 +22,6 @@ stdenv.mkDerivation rec {
  
-     license = "https://www.sudo.ws/sudo/license.html";
+   passthru.tests = { inherit (nixosTests) containers-next-imperative; };
  
--    maintainers = with lib.maintainers; [ eelco delroth ];
-+    maintainers = with lib.maintainers; [ eelco delroth ma27 ];
- 
-     platforms = lib.platforms.linux;
-   };
-diff --git a/pkgs/tools/security/sudo/nspawn.nix b/pkgs/tools/security/sudo/nspawn.nix
-deleted file mode 100644
-index e0df86542aa4..000000000000
---- a/pkgs/tools/security/sudo/nspawn.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ sudo, fetchpatch, autoreconfHook, lib }:
+-  doCheck = true;
+-  checkInputs = [ python3.pkgs.flake8 ];
+-  checkPhase = ''
+-    flake8 ./nixos-nspawn.py --max-line-length 130 \
+-      --ignore E722,W503
+-  '';
 -
--sudo.overrideAttrs ({ nativeBuildInputs ? [], configureFlags ? [], patches ? [], meta, ... }: {
--  patches = patches ++ [
--    (fetchpatch {
--      url = "https://github.com/sudo-project/sudo/commit/4b365300a70900f000886729431be93dbbc323b0.patch";
--      sha256 = "sha256-1CB2vBf5FIsDeTBllklcSdCHw59pKtixwGGALlsHScM=";
--    })
--  ];
--  nativeBuildInputs = nativeBuildInputs ++ [ autoreconfHook ];
--  configureFlags = configureFlags ++ [
--    "--enable-static-sudoers"
--  ];
--  meta = meta // {
--    maintainers = meta.maintainers ++ [ lib.maintainers.ma27 ];
--    description = "`sudo(8)`, but with `--enable-static-sudoers`";
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1823fd3852f1..2c6cec419c74 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9894,7 +9894,7 @@ with pkgs;
+   installPhase = ''
+     buildPythonPath "${python3.pkgs.rich}"
+     install -Dm0755 ./nixos-nspawn.py $out/bin/nixos-nspawn
+diff --git a/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py b/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
+index 28fb25ccf66c..5fc9338b3131 100755
+--- a/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
++++ b/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
+@@ -1,5 +1,7 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -p python3 -i python3 python3Packages.rich
++#!nix-shell -i python3 -p "python3.withPackages(ps: with ps; [ rich ])"
++
++#!/usr/bin/env python3
  
-   sudo = callPackage ../tools/security/sudo { };
- 
--  sudo-nspawn = callPackage ../tools/security/sudo/nspawn.nix { };
-+  sudo-nspawn = sudo.override { withStaticSudoers = true; };
- 
-   suidChroot = callPackage ../tools/system/suid-chroot { };
- 
+ from argparse import ArgumentParser
+ from configparser import ConfigParser, Interpolation
