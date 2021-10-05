@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starsector: init at 0.95a-RC15
-Date: Tue, 05 Oct 2021 18:38:26 +0000
-Message-ID: <140064.merged.1633459106@nixpkgs.nixlore.dev>
-In-Reply-To: <140064@nixpkgs.nixlore.dev>
-References: <140064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 2.3.1 -> 2.3.2
+Date: Tue, 05 Oct 2021 18:44:35 +0000
+Message-ID: <140549.merged.1633459475@nixpkgs.nixlore.dev>
+In-Reply-To: <140549@nixpkgs.nixlore.dev>
+References: <140549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140549
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b21b2e38ef8b285f4eaa1cfd52dd852e4ca71fa3.
+Merged into master as 86cde2b4ae2fb7bdf6b288e992a94cca58038f40.
