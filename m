@@ -1,27 +1,38 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
-Date: Tue, 05 Oct 2021 12:29:10 +0000
-Message-ID: <140564.rc722189864@nixpkgs.nixlore.dev>
-In-Reply-To: <140564.rc722024289@nixpkgs.nixlore.dev>
-References: <140564@nixpkgs.nixlore.dev> <140564.rc722024289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbqn: remove vendoring using builtin capabilities
+Date: Tue, 05 Oct 2021 12:33:12 +0000
+Message-ID: <140612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#discussion_r722189864
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140612
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-> @@ -75,6 +75,21 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-> [...]
->        --replace "\"default\": \"ctags\"" "\"default\": \"${ctagsDefaultsTo}\""
-> +
-> +
-> +    # Similar cleanup to what's done in the `debugpy` python package.
-> +    # This prevent our autopatchelf logic to bark on unsupported binaries (`attach_x86.so`
-> +    # was problematic) but also should make our derivation less heavy.
-> +    (
-> +      set -x
+The makefile (counterintuitively) checks src/gen/customRuntime to see if
+the bytecode is up to date. By simply touch(1)-ing it, we can save
+maintaining a patch.
 
-Done. Included in `95e30ee27ee8c18c659758d6b43b6816ada8a60f`.
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140612
+base-commit: b510497c8b35e642faeac5bea5a63036e361ae5d
