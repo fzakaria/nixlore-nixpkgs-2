@@ -1,17 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-91-unwrapped: 91.1.0esr -> 91.2.0esr
-Date: Tue, 05 Oct 2021 20:56:37 +0000
-Message-ID: <140553.c934821952@nixpkgs.nixlore.dev>
-In-Reply-To: <140553@nixpkgs.nixlore.dev>
-References: <140553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
+Date: Tue, 05 Oct 2021 21:05:46 +0000
+Message-ID: <140189.c934834439@nixpkgs.nixlore.dev>
+In-Reply-To: <140189@nixpkgs.nixlore.dev>
+References: <140189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140553#issuecomment-934821952
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#issuecomment-934834439
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Duplicate of #140474. (I think I'm supposed to leave this open so it doesn't try again?)
+> To make sure I understand correctly - adding it to this PR is okay?
 
-Yes.
+Not a problem for me. It just can take a little it longer until we get this PR merged.
