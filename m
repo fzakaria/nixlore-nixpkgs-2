@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.19.0 -> 0.20.0
-Date: Tue, 05 Oct 2021 01:53:57 +0000
-Message-ID: <140550.merged.1633398837@nixpkgs.nixlore.dev>
-In-Reply-To: <140550@nixpkgs.nixlore.dev>
-References: <140550@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM native images unnecessarily reference the GraalVM store path
+Date: Tue, 05 Oct 2021 01:59:37 +0000
+Message-ID: <140544.c933995717@nixpkgs.nixlore.dev>
+In-Reply-To: <140544@nixpkgs.nixlore.dev>
+References: <140544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140550
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140544#issuecomment-933995717
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e49c9fe1c0d95a00c43a837934e0bf499e3ae784.
+@sternenseemann Did you take a look at PR https://github.com/NixOS/nixpkgs/pull/140287?
+
+That PR introduces the `lib` output that includes the dynamic libraries used at runtime. So if you link using `${graalvm11-ce.lib}/lib` instead of `${graalvm11-ce.out}/lib`, this will reduce the closure size a lot.
+
+You can see at the commits how much the closure sizes for GraalVM are currently. They're much smaller (`babashka` was 2GB before, now it is ~120MB).
