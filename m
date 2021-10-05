@@ -1,15 +1,15 @@
-From: "terinjokes" <terinjokes@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Mon, 27 Sep 2021 18:27:42 +0000
-Message-ID: <127519.c928161066@nixpkgs.nixlore.dev>
-In-Reply-To: <127519@nixpkgs.nixlore.dev>
-References: <127519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
+Date: Tue, 05 Oct 2021 01:18:38 +0000
+Message-ID: <127171.c933982173@nixpkgs.nixlore.dev>
+In-Reply-To: <127171@nixpkgs.nixlore.dev>
+References: <127171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-928161066
-X-GitHub-Login: terinjokes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-933982173
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq Is this a ticket to track work needed to begin considering allow `buildGo117{Module,Package}`?
+@mweinelt Python 3.10.0 stable is now released! Time for packaging : )
