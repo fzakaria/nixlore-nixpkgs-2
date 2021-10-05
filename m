@@ -1,50 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: fix license
-Date: Tue, 05 Oct 2021 17:56:46 +0000
-Message-ID: <140652.patch.5e718a7b252f@nixpkgs.nixlore.dev>
-In-Reply-To: <140652@nixpkgs.nixlore.dev>
-References: <140652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.05] firefox-bin: 91.0.2 -> 92.0.1
+Date: Tue, 05 Oct 2021 17:58:55 +0000
+Message-ID: <140653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140652/commits/5e718a7b252fc06dc1ce19f0d68d1c68e408d99d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140653
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Mozilla Trademark Policy is not a license, and applies equally to
-our own source builds of Firefox, so it doesn't make sense to mark the
-package as unfree because of that.
+This is a partial backport of #137047, and a backport of #139820.
 
-Quoting <about:license>:
+#137236 previously backported most of #137047, but omitted the firefox-bin update, I assume by mistake?
 
-> Binaries of this product have been made available to you by the
-> Mozilla Project under the Mozilla Public License 2.0 (MPL).
+###### Motivation for this change
 
-Since all this does is download a large binary and wrap it, there's
-still no point in it ending up in cache.nixos.org, so disable it on
-Hydra now that Hydra would otherwise try to build it.
+###### Things done
 
-(cherry picked from commit 6a71c7eb1acc70e5cc023dc7e1c9d1a144b9ca82)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/firefox-bin/default.nix             | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index fc7029933383..30a4cb6766c3 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -198,11 +198,9 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Mozilla Firefox, free web browser (binary package)";
-     homepage = "http://www.mozilla.org/firefox/";
--    license = {
--      free = false;
--      url = "http://www.mozilla.org/en-US/foundation/trademarks/policy/";
--    };
-+    license = licenses.mpl20;
-     platforms = builtins.attrNames mozillaPlatforms;
-+    hydraPlatforms = [];
-     maintainers = with maintainers; [ taku0 lovesegfault ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/140653
+base-commit: 4f7121d8d084401ca807db6919dd717d1d0a1f24
