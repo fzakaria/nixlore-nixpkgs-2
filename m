@@ -1,34 +1,50 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/79] nixos/containers-next: remove `|| true` from creation of `/etc/{os-release,machine-id}`
-Date: Tue, 05 Oct 2021 19:47:27 +0000
-Message-ID: <140669.patch.d6dded1a5e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/79] nixos/tests/containers-next/config-activation: remove unneeded f-str exprs
+Date: Tue, 05 Oct 2021 19:47:28 +0000
+Message-ID: <140669.patch.6ba0180f9404@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/d6dded1a5e10a2118f9b3f4d0320fe6ad0bc05ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/6ba0180f94048857351530a5e86cad2c4e51a93e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shouldn't fail anymore since it only gets executed on the first
-boot of a container where this doesn't exist. I.e. the case where this
-could fail because both files are symlinks doesn't exist anymore.
 ---
- nixos/modules/virtualisation/containers-next/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/containers-next/config-activation.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
-index 91deee7fac9a..f302834a60ae 100644
---- a/nixos/modules/virtualisation/containers-next/default.nix
-+++ b/nixos/modules/virtualisation/containers-next/default.nix
-@@ -435,7 +435,7 @@ in {
-           preStart = mkBefore ''
-             if [ ! -d /var/lib/machines/${container} ]; then
-               mkdir -p /var/lib/machines/${container}/{etc,var,nix/var/nix}
--              touch /var/lib/machines/${container}/etc/{os-release,machine-id} || true
-+              touch /var/lib/machines/${container}/etc/{os-release,machine-id}
-             fi
-           '';
+diff --git a/nixos/tests/containers-next/config-activation.nix b/nixos/tests/containers-next/config-activation.nix
+index c9a3ca1500c1..d640aba6aa92 100644
+--- a/nixos/tests/containers-next/config-activation.nix
++++ b/nixos/tests/containers-next/config-activation.nix
+@@ -159,12 +159,12 @@ in {
  
+         base.wait_until_succeeds("ping -c3 10.231.138.2 >&2")
+         base.succeed(
+-            f"systemd-run -M restart --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
++            "systemd-run -M restart --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
+         )
+ 
+         # A reload is forced for this machine, but a reload doesn't refresh bind mounts.
+         base.fail(
+-            f"systemd-run -M reload --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
++            "systemd-run -M reload --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
+         )
+ 
+     with subtest("More changes"):
+@@ -172,10 +172,10 @@ in {
+             "${change2}/bin/switch-to-configuration test 2>&1 | tee /dev/stderr"
+         )
+ 
+-        base.wait_until_succeeds(f"ping -c3 10.231.136.2 >&2")
++        base.wait_until_succeeds("ping -c3 10.231.136.2 >&2")
+ 
+         base.succeed(
+-            f"systemd-run -M dynamic --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
++            "systemd-run -M dynamic --pty --quiet -- /bin/sh --login -c 'test -e /foo/systemd'"
+         )
+ 
+         base.wait_until_succeeds("ping -c3 10.231.150.2 >&2")
