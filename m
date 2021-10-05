@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
-Date: Tue, 05 Oct 2021 15:10:24 +0000
-Message-ID: <140189.c934498407@nixpkgs.nixlore.dev>
-In-Reply-To: <140189@nixpkgs.nixlore.dev>
-References: <140189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fstar: 2021.09.11 -> 2021.09.30
+Date: Tue, 05 Oct 2021 15:14:08 +0000
+Message-ID: <140497.merged.1633446848@nixpkgs.nixlore.dev>
+In-Reply-To: <140497@nixpkgs.nixlore.dev>
+References: <140497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#issuecomment-934498407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140497
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it appropriate to remove pony-stable and update pony-corral in the same PR?
-
-Yeah, sure.
+Merged into master as d86e1706123b7e4d36fd6f3878a73827c84d5fda.
