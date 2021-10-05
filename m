@@ -1,15 +1,17 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnav: 0.10.0 -> 0.10.1-beta1
-Date: Tue, 05 Oct 2021 11:32:24 +0000
-Message-ID: <140591.c934324601@nixpkgs.nixlore.dev>
-In-Reply-To: <140591@nixpkgs.nixlore.dev>
-References: <140591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: clean up URLs
+Date: Tue, 05 Oct 2021 11:35:57 +0000
+Message-ID: <140602.c934327048@nixpkgs.nixlore.dev>
+In-Reply-To: <140602@nixpkgs.nixlore.dev>
+References: <140602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140591#issuecomment-934324601
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140602#issuecomment-934327048
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This beta fixes some really annoying regressions on the 0.10.0, so the reasoning behind jumping on it was to not keep users waiting for longer than necessary.
+Isn't that a duplicate to https://github.com/NixOS/nixpkgs/pull/140572?
+
+Also, I'm not a maintainer of this package anymore because I can't test it anymore :)
