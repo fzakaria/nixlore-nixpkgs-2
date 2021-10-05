@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring the Haskell documentation back into nixpkgs
-Date: Tue, 05 Oct 2021 09:17:06 +0000
-Message-ID: <121403.c934224027@nixpkgs.nixlore.dev>
-In-Reply-To: <121403@nixpkgs.nixlore.dev>
-References: <121403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/contributing: add lib.optional
+Date: Tue, 05 Oct 2021 19:40:58 +0000
+Message-ID: <121251.r771911214@nixpkgs.nixlore.dev>
+In-Reply-To: <121251@nixpkgs.nixlore.dev>
+References: <121251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-934224027
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121251#pullrequestreview-771911214
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [ ] Document how to use GHCJS <https://github.com/NixOS/nixpkgs/issues/140583#issuecomment-934221803>
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
