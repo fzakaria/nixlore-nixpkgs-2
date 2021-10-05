@@ -1,15 +1,41 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] Merge staging-next into staging
-Date: Tue, 05 Oct 2021 08:52:35 +0000
-Message-ID: <140584.patch.fd1906bf26e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] systemd: fix cross-compilation
+Date: Tue, 05 Oct 2021 08:52:36 +0000
+Message-ID: <140584.patch.eabd03a551bc@nixpkgs.nixlore.dev>
 In-Reply-To: <140584@nixpkgs.nixlore.dev>
 References: <140584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140584/commits/fd1906bf26e86f1979468ef87978954dc7f1b2a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140584/commits/eabd03a551bcc830f73a04dace21122c04b49922
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fd1906bf26e86f1979468ef87978954dc7f1b2a2 is a merge and has no patch of its own.]
+Instead of patching the ld path, it's now specified as meson option
+---
+ pkgs/os-specific/linux/systemd/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 9f92c34cee6b..e0a4128b0cdc 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -183,9 +183,6 @@ stdenv.mkDerivation {
+   postPatch = ''
+     substituteInPlace src/basic/path-util.h --replace "@defaultPathNormal@" "${placeholder "out"}/bin/"
+     substituteInPlace src/boot/efi/meson.build \
+-      --replace \
+-      "find_program('ld'" \
+-      "find_program('${stdenv.cc.bintools.targetPrefix}ld'" \
+       --replace \
+       "find_program('objcopy'" \
+       "find_program('${stdenv.cc.bintools.targetPrefix}objcopy'"
+@@ -408,6 +405,7 @@ stdenv.mkDerivation {
+     "-Dsmack=true"
+     "-Db_pie=true"
+     "-Dinstall-sysconfdir=false"
++    "-Defi-ld=${stdenv.cc.bintools.targetPrefix}ld"
+     /*
+       As of now, systemd doesn't allow runtime configuration of these values. So
+       the settings in /etc/login.defs have no effect on it. Many people think this
