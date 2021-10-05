@@ -1,48 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydaikin: 2.4.4 -> 2.6.0
-Date: Tue, 05 Oct 2021 06:15:20 +0000
-Message-ID: <140569.patch.7fafbcfae42d@nixpkgs.nixlore.dev>
-In-Reply-To: <140569@nixpkgs.nixlore.dev>
-References: <140569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.vt-py: 0.7.4 -> 0.7.5
+Date: Tue, 05 Oct 2021 06:17:52 +0000
+Message-ID: <140570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140569/commits/7fafbcfae42d0b523100bf43f7ed1d23d7436606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140570
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydaikin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.7.5
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index 5eefe5ade5ec..67f8da66be78 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.4.4";
-+  version = "2.6.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromBitbucket {
-     owner = "mustang51";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-G7SShq2zjd9KGM7t1KsAMehqm2onB5cYdcOO3k8Sb30=";
-+    sha256 = "sha256-Fk6zMWgvhKp+7BMDGw89Akb4fgK6+xi+AyvEY3pdTQQ=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
--  # while they have tests, they do not run them in their CI and they fail as of 2.4.4
-+  # while they have tests, they do not run them in their CI and they fail as of 2.6.0
-   # AttributeError: 'DaikinBRP069' object has no attribute 'last_hour_cool_energy_consumption'
-   doCheck = false;
- 
+Change log; https://github.com/VirusTotal/vt-py/releases/tag/0.7.5
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140570
+base-commit: 2084a6cf0cb051155a93c7f6461df02bebee7b21
