@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmacct: 1.7.5 -> 1.7.6
-Date: Tue, 05 Oct 2021 21:11:36 +0000
-Message-ID: <140210.rc722710479@nixpkgs.nixlore.dev>
-In-Reply-To: <140210.patch.fa3378e9c42c@nixpkgs.nixlore.dev>
-References: <140210@nixpkgs.nixlore.dev> <140210.patch.fa3378e9c42c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses: 2021-06 -> 2021-09
+Date: Tue, 05 Oct 2021 21:17:49 +0000
+Message-ID: <140526.merged.1633468669@nixpkgs.nixlore.dev>
+In-Reply-To: <140526@nixpkgs.nixlore.dev>
+References: <140526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140210#discussion_r722710479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140526
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pmacct/default.nix b/pkgs/tools/networking/pmacct/default.nix
-> @@ -1,55 +1,66 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "pmacct";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "17p5isrq5w58hvmzhc6akbd37ins3c95g0rvhhdm0v33khzxmran";
-> +    repo = "pmacct";
-> +    rev = "${version}";
-
-```suggestion
-    rev = version;
-```
+Merged into master as bd510f7df40934763d6188c4c041bf47b16d30fd.
