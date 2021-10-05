@@ -1,64 +1,15 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] tpm2-tss: fix cross-compilation, enable strictDeps
-Date: Tue, 05 Oct 2021 08:52:40 +0000
-Message-ID: <140584.patch.68b5339f0996@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Merge pull request #138303 from Mindavi/tpm2-tss/cross
+Date: Tue, 05 Oct 2021 08:52:41 +0000
+Message-ID: <140584.patch.54a55e9c3498@nixpkgs.nixlore.dev>
 In-Reply-To: <140584@nixpkgs.nixlore.dev>
 References: <140584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140584/commits/68b5339f0996099c1882e4df93ae32fd1bb29390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140584/commits/54a55e9c34983a6c27dcef9c8f000eafa1308043
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears some dependencies were listed in checkInputs, they're moved
-to the proper place in buildInputs & nativeBuildInputs.
-
-Since this library was added as dependency of systemd, it's needed for
-lots of packages to get cross-compilation working properly.
-
-Also fixes pkgsStatic build, which fails due to cmocka not building.
-Since we don't need it anyway when tests are disabled, gate it behind a
-test for stdenv.buildPlatform == stdenv.hostPlatform.
----
- pkgs/development/libraries/tpm2-tss/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 06e1ac9409a1..5ab4ff3b413f 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -26,11 +26,21 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoreconfHook autoconf-archive pkg-config doxygen perl
-   ];
--  buildInputs = [ openssl json_c curl libgcrypt ];
-+
-+  # cmocka is checked / used(?) in the configure script
-+  # when unit and/or integration testing is enabled
-+  buildInputs = [ openssl json_c curl libgcrypt uthash ]
-+    # cmocka doesn't build with pkgsStatic, and we don't need it anyway
-+    # when tests are not run
-+    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-+    cmocka
-+  ];
-+
-   checkInputs = [
--    cmocka uthash ibm-sw-tpm2 iproute2 procps_pkg which
-+    cmocka which openssl procps_pkg iproute2 ibm-sw-tpm2
-   ];
- 
-+  strictDeps = true;
-   preAutoreconf = "./bootstrap";
- 
-   enableParallelBuilding = true;
-@@ -49,7 +59,7 @@ stdenv.mkDerivation rec {
-       --replace '@PREFIX@' $out/lib
-   '';
- 
--  configureFlags = [
-+  configureFlags = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
-     "--enable-unit"
-     "--enable-integration"
-   ];
+[nixlore: commit 54a55e9c34983a6c27dcef9c8f000eafa1308043 is a merge and has no patch of its own.]
