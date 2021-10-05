@@ -1,40 +1,27 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.18.0 -> 5.18.1
-Date: Tue, 05 Oct 2021 18:26:09 +0000
-Message-ID: <140659.patch.d98ed0520bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <140659@nixpkgs.nixlore.dev>
-References: <140659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fonttools: 4.21.1 -> 4.26.2; psautohint: 2.3.0 -> 2.3.1; afdko: 3.5.1 -> 3.7.1; nototools: 0.2.13 -> 0.2.16
+Date: Tue, 05 Oct 2021 18:32:08 +0000
+Message-ID: <140650.rc722508980@nixpkgs.nixlore.dev>
+In-Reply-To: <140650.patch.0ae7f83cf933@nixpkgs.nixlore.dev>
+References: <140650@nixpkgs.nixlore.dev> <140650.patch.0ae7f83cf933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140659/commits/d98ed0520bbc858398e6385a22e3e1591ffebf62
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650#discussion_r722508980
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+> @@ -2,37 +2,50 @@
+> [...]
+> -    # https://github.com/adobe-type-tools/afdko/pull/1232
+> -    # https://github.com/NixOS/nixpkgs/pull/98158#issuecomment-704321117
+> -    (fetchpatch {
+> -      url = "https://github.com/adobe-type-tools/afdko/commit/2c36ad10f9d964759f643e8ed7b0972a27aa26bd.patch";
+> -      sha256 = "0p6a485mmzrbfldfbhgfghsypfiad3cabcw7qlw2rh993ivpnibf";
+> -    })
+> -    # fix tests for fonttools 4.21.1
+> -    (fetchpatch {
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 48ba14824cfa..51075425b4f9 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.18.0"; # Please backport all updates to the stable channel.
-+  version = "5.18.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1pajv9f6xl06597322swkjzhfqvlfavsbhbn1xnvy4r28i84mp7d";
-+    sha256 = "0x1wrzxyspghv0hwdh3sw8536c9qi7211d2g5cr3f33kz9db5xp4";
-   };
- 
-   nativeBuildInputs = [
+Please remove the unused fetchpatch from inputs.
