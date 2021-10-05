@@ -1,39 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.angrop: 9.0.10055 -> 9.0.10072
-Date: Tue, 05 Oct 2021 20:14:38 +0000
-Message-ID: <140675.patch.a0627a25647f@nixpkgs.nixlore.dev>
-In-Reply-To: <140675@nixpkgs.nixlore.dev>
-References: <140675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catgirl: fix path to openssl utility after configuring
+Date: Tue, 05 Oct 2021 20:16:04 +0000
+Message-ID: <140676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140675/commits/a0627a25647f00416a396b226ca0cfb7c4834c06
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140676
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angrop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+catgirl wants to invoke the openssl utility at runtime and tries to
+obtain a path to the binary as OPENSSL_BIN. This uses pkg-config's
+exec_prefix which is not where binaries are installed in nixpkgs,
+sadly. There is (at least as far as I know) no more appropriate
+pkg-config variable unfortunately.
 
-diff --git a/pkgs/development/python-modules/angrop/default.nix b/pkgs/development/python-modules/angrop/default.nix
-index 4b16964fa4f0..a71c6e3c7ef0 100644
---- a/pkgs/development/python-modules/angrop/default.nix
-+++ b/pkgs/development/python-modules/angrop/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "angrop";
--  version = "9.0.10055";
-+  version = "9.0.10072";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-OAn57lt25ZmEU62pJLJd+3T0v2nCYRDnwuVhiZfA7Uk=";
-+    sha256 = "sha256-FTKvGhONDUifwZhoKBXTZQFNbC/vTcHdLIge3j6U8uo=";
-   };
- 
-   propagatedBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140676
+base-commit: 5779732cdf9da7b2e3fb10380ee0c3f0355bd6d4
