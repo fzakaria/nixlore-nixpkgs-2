@@ -1,122 +1,184 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/79] sudo-nspawn: init
-Date: Tue, 05 Oct 2021 19:46:46 +0000
-Message-ID: <140669.patch.e12408af98b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/79] nixos/switch-to-configuration: fix a few problems with nspawn instances
+Date: Tue, 05 Oct 2021 19:46:47 +0000
+Message-ID: <140669.patch.10214d0b2cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/e12408af98b8903d295539a68d9d4fe9fd0a18fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/10214d0b2cb2a59d0129c071798b1d4c2c89c2e8
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a slightly modified sudo enabling `--enable-static-sudoers`
-which ensures that `sudoers.so` is linked statically into the
-executable[1]:
+Config activation of declarative containers used to be error-prone in
+some cases:
 
->  --enable-static-sudoers
->        By default, the sudoers plugin is built and installed as a
->        dynamic shared object.  When the --enable-static-sudoers
->        option is specified, the sudoers plugin is compiled directly
->        into the sudo binary.  Unlike --disable-shared, this does
->        not prevent other plugins from being used and the intercept
->        and noexec options will continue to function.
+* If a machine was powered off and had its config changed, the
+  activation broke like this:
 
-This is necessary here because of user-namespaced `nspawn`-instances:
-these have their own UID/GID-range. If a container called `ldap` has
-`PrivateUsers=pick` enabled, this may look like this:
+      systemd-nspawn@ldap.service is not active, cannot reload.
 
-    $ ls /var/lib/machines
-    drwxr-xr-x 15 vu-ldap-0  vg-ldap-0  15 Mar 11  2021 ldap
-    -rw-------  1 root       root        0 Sep 12 16:13 .#ldap.lck
-    $ id vu-ldap-0
-    uid=1758003200(vu-ldap-0) gid=65534(nogroup) groups=65534(nogroup)
+  The easiest workaround is to just skip inactive containers. The
+  host-side configuration - i.e. the `nspawn`-unit and (optionally) the
+  network configuration - is still activated and will be used on the
+  next start.
 
-However, this means that bind-mounts (such as `/nix/store`) will be
-owned by `nobody:nogroup` which is a problem for `sudo(8)` which expects
-`sudoers.so` being owned by `root`.
+* Sometimes, `systemd-nspawn@`-instances are marked to be started by the
+  diffing-code. This should not happen since `systemd-nspawn@`-instances
+  are now treated specially which means that these will only be started
+  if they're newly added.
 
-To work around this, the aforementioned configure-flag will be used to
-ensure that this library is statically linked into `bin/sudo` itself. We
-cannot do a full static build though since `sudo(8)` still needs to
-`dlopen(3)` various other libraries to function properly with PAM.
+* If both `dbus.service` and an arbitrary container will be reloaded in
+  the same transaction (i.e. in the same `systemctl reload`-call) this
+  will freeze the system making it unreachable even via `ssh(1)` for
+  about two minutes and leaving the following errors in the log:
 
-[1] https://www.sudo.ws/install.html
+      Sep 11 21:32:16 roflmayr systemd[1]: Reloading D-Bus System Message Bus.
+      Sep 11 21:32:41 roflmayr dbus-send[1868379]: Error org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+      Sep 11 21:32:41 roflmayr systemd[1]: dbus.service: Control process exited, code=exited, status=1/FAILURE
+      Sep 11 21:32:41 roflmayr systemd[1]: Reload failed for D-Bus System Message Bus.
+
+  While I'm not entirely sure what's going on here, I realized that this
+  issue disappears if all services that are scheduled for reload are
+  processed before the containers. I guess that this avoids host-side
+  system-services interfering with a container's system-manager.
 ---
- .../modules/virtualisation/containers-next.nix |  4 ++++
- nixos/tests/containers-next.nix                |  5 +++++
- pkgs/tools/security/sudo/nspawn.nix            | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  2 ++
- 4 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/security/sudo/nspawn.nix
+ .../activation/switch-to-configuration.pl     | 42 ++++++++++++++++---
+ nixos/tests/containers-config-activation.nix  | 17 +++++++-
+ 2 files changed, 52 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/containers-next.nix b/nixos/modules/virtualisation/containers-next.nix
-index 5283dc20f0d5..b9aed990dd62 100644
---- a/nixos/modules/virtualisation/containers-next.nix
-+++ b/nixos/modules/virtualisation/containers-next.nix
-@@ -150,6 +150,10 @@ let
-               useDHCP = false;
-               useNetworkd = true;
-             };
-+            # We need a static libsudoers if we bind-mount into a user-namespaced
-+            # container since the bind-mounts are owned by `nouser:nogroup` then (including
-+            # `/nix/store`) and this doesn't like sudo.
-+            security.sudo.package = mkDefault pkgs.sudo-nspawn;
-             # FIXME get rid of this hack!
-             # On a test-system I experienced that this service was hanging for no reason.
-             # After a config-activation in ExecReload which affected larger parts of the OS in the
-diff --git a/nixos/tests/containers-next.nix b/nixos/tests/containers-next.nix
-index 05100750bf6a..b7f7616a2172 100644
---- a/nixos/tests/containers-next.nix
-+++ b/nixos/tests/containers-next.nix
-@@ -385,6 +385,11 @@ in {
-             "systemd-run -M container0 --pty --quiet /bin/sh --login -c 'test -e /run/host/credentials/snens'"
-         )
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index f138b5d93b0c..e222e62ea7b8 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -228,12 +228,14 @@ sub handleModifiedUnit {
+                 # We write this to a file to ensure that the
+                 # service gets restarted if we're interrupted.
+                 if (!$socketActivated) {
+-                    $unitsToStart->{$unit} = 1;
+-                    recordUnit($startListFile, $unit);
++                    if (index($unit, "systemd-nspawn@") == -1) {
++                        $unitsToStart->{$unit} = 1;
++                        recordUnit($startListFile, $unit);
++                    }
+                 }
  
-+    with subtest("Proper sudo"):
-+        server.succeed(
-+            "systemd-run -M container0 --pty --quiet /bin/sh --login -c 'sudo -u root /run/current-system/sw/bin/ls'"
-+        )
+                 if (index($unit, "systemd-nspawn@") == -1) {
+-                    $unitsToStop{$unit} = 1;
++                    $unitsToStop->{$unit} = 1;
+                 }
+             }
+         }
+@@ -290,6 +292,15 @@ sub compareNspawnUnits {
+     return (0, $contentsNew->{'X-ActivationStrategy'}[0] // "dynamic");
+ }
+ 
++my $activeContainersOut = `machinectl list`;
++sub isContainerRunning {
++    my ($name) = @_;
++    if (index($activeContainersOut, $name) != -1) {
++        return 1;
++    }
++    return 0;
++}
 +
-     server.succeed("machinectl poweroff container0")
-     server.succeed("machinectl poweroff container1")
-     server.succeed("machinectl poweroff publicnet")
-diff --git a/pkgs/tools/security/sudo/nspawn.nix b/pkgs/tools/security/sudo/nspawn.nix
-new file mode 100644
-index 000000000000..e0df86542aa4
---- /dev/null
-+++ b/pkgs/tools/security/sudo/nspawn.nix
-@@ -0,0 +1,18 @@
-+{ sudo, fetchpatch, autoreconfHook, lib }:
+ my @currentNspawnUnits = glob("/etc/systemd/nspawn/*.nspawn");
+ my @upcomingNspawnUnits = glob("$out/etc/systemd/nspawn/*.nspawn");
+ foreach (@upcomingNspawnUnits) {
+@@ -303,7 +314,9 @@ foreach (@upcomingNspawnUnits) {
+             my ($eq, $strategy) = compareNspawnUnits($orig, $_);
+             if ($strategy ne "none") {
+                 if ($strategy ne "restart" and ($eq == 0 or $strategy eq "reload")) {
+-                    $unitsToReload{$unitName} = 1;
++                    if (isContainerRunning($unit) == 1) {
++                        $unitsToReload{$unitName} = 1;
++                    }
+                 } elsif ($eq == 1) {
+                     $unitsToRestart{$unitName} = 1;
+                 }
+@@ -567,8 +580,25 @@ system("@systemd@/bin/systemd-tmpfiles", "--create", "--remove", "--exclude-pref
+ # Reload units that need it. This includes remounting changed mount
+ # units.
+ if (scalar(keys %unitsToReload) > 0) {
+-    print STDERR "reloading the following units: ", join(", ", sort(keys %unitsToReload)), "\n";
+-    system("@systemd@/bin/systemctl", "reload", "--", sort(keys %unitsToReload)) == 0 or $res = 4;
++    my @to_reload = sort(keys %unitsToReload);
++    my (@services, @containers);
++    print STDERR "reloading the following units: ", join(", ", @to_reload), "\n";
++    foreach my $s (@to_reload) {
++        if (index($s, "systemd-nspawn@") == 0) {
++            push @containers, $s;
++        } else {
++            push @services, $s;
++        }
++    }
 +
-+sudo.overrideAttrs ({ nativeBuildInputs ? [], configureFlags ? [], patches ? [], meta, ... }: {
-+  patches = patches ++ [
-+    (fetchpatch {
-+      url = "https://github.com/sudo-project/sudo/commit/4b365300a70900f000886729431be93dbbc323b0.patch";
-+      sha256 = "sha256-1CB2vBf5FIsDeTBllklcSdCHw59pKtixwGGALlsHScM=";
-+    })
-+  ];
-+  nativeBuildInputs = nativeBuildInputs ++ [ autoreconfHook ];
-+  configureFlags = configureFlags ++ [
-+    "--enable-static-sudoers"
-+  ];
-+  meta = meta // {
-+    maintainers = meta.maintainers ++ [ lib.maintainers.ma27 ];
-+    description = "`sudo(8)`, but with `--enable-static-sudoers`";
++    # Reloading containers & dbus.service in the same transaction causes
++    # the system to stall for about 1 minute.
++    if (scalar(@services) > 0) {
++        system("@systemd@/bin/systemctl", "reload", "--", @services) == 0 or $res = 4;
++    }
++    if (scalar(@containers) > 0) {
++        system("@systemd@/bin/systemctl", "reload", "--", @containers) == 0 or $res = 4;
++    }
+     unlink($reloadListFile);
+     unlink($reloadByActivationFile);
+ }
+diff --git a/nixos/tests/containers-config-activation.nix b/nixos/tests/containers-config-activation.nix
+index 29bbfade1c66..16dabca4e59d 100644
+--- a/nixos/tests/containers-config-activation.nix
++++ b/nixos/tests/containers-config-activation.nix
+@@ -28,6 +28,12 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: let
+     network.v4.static.hostAddresses = [ "10.231.140.1/24" ];
+   };
+ 
++  instances.dynamic2 = {
++    activation.strategy = "dynamic";
++    network.v4.static.containerPool = [ "10.231.141.2/24" ];
++    network.v4.static.hostAddresses = [ "10.231.141.1/24" ];
 +  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7429c13c2cc4..1823fd3852f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9894,6 +9894,8 @@ with pkgs;
- 
-   sudo = callPackage ../tools/security/sudo { };
- 
-+  sudo-nspawn = callPackage ../tools/security/sudo/nspawn.nix { };
 +
-   suidChroot = callPackage ../tools/system/suid-chroot { };
+   testvm = { ... }: {
+     systemd.services.systemd-networkd.environment.SYSTEMD_LOG_LEVEL = "debug";
+     networking = {
+@@ -64,6 +70,11 @@ in {
+             networking.firewall.allowedTCPPorts = [ 80 ];
+           };
+         }
++        {
++          dynamic2.config = {
++            services.nginx.enable = true;
++          };
++        }
+       ];
  
-   sundtek = callPackage ../misc/drivers/sundtek { };
+       systemd.nspawn.restart.filesConfig.BindReadOnly = [ "/etc:/foo" ];
+@@ -99,7 +110,7 @@ in {
+         for i in ['dynamic', 'teststop', 'restart', 'reload']:
+             assert i in available, f"Expected machine {i} in `machinectl output!"
+ 
+-        for i in range(136, 141):
++        for i in range(136, 142):
+             base.wait_until_succeeds(f"ping -c3 10.231.{str(i)}.2 >&2")
+ 
+         base.fail("curl 10.231.136.2 -sSf --connect-timeout 10")
+@@ -110,6 +121,7 @@ in {
+             )
+ 
+     with subtest("Activate changes"):
++        base.succeed("machinectl stop dynamic2")
+         act_output = base.succeed(
+             "${change}/bin/switch-to-configuration test 2>&1 | tee /dev/stderr"
+         ).split('\n')
+@@ -128,6 +140,9 @@ in {
+         assert "systemd-nspawn@reload.service" in units['reloading']
+         assert "systemd-nspawn@reload.service" not in units['restarting']
+ 
++        assert "systemd-nspawn@dynamic2.service" not in units['reloading']
++        assert "systemd-nspawn@dynamic2.service" not in units['restarting']
++
+         assert "systemd-nspawn@restart.service" in units['restarting']
+         assert "systemd-nspawn@restart.service" not in units['reloading']
+ 
