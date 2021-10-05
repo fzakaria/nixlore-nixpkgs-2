@@ -1,41 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/79] nixos/containers-next-imperative: workarounds to get the test green for now
-Date: Tue, 05 Oct 2021 19:47:15 +0000
-Message-ID: <140669.patch.dc7aabac4f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/79] nixos/containers-next: fix option doc wording
+Date: Tue, 05 Oct 2021 19:47:16 +0000
+Message-ID: <140669.patch.e6cc908d0674@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/dc7aabac4f684c300ed20cd1cfe7ed3fecaab131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/e6cc908d0674013525bacfeb5879ca9bf67d1793
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Moritz Hedtke <Moritz.Hedtke@t-online.de>
 ---
- nixos/tests/containers-next-imperative.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/containers-next/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/containers-next-imperative.nix b/nixos/tests/containers-next-imperative.nix
-index 88b3ceda2008..4da55f524e84 100644
---- a/nixos/tests/containers-next-imperative.nix
-+++ b/nixos/tests/containers-next-imperative.nix
-@@ -106,7 +106,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         # expect python backtrace
-         assert 'File "/run/current-system/sw/bin/nixos-nspawn"' in out
-         # expect nix backtrace
--        assert 'Output from nix-env:        … while evaluating anonymous lambda' in out
-+        assert 'Output from nix-env:        … while calling anonymous lambda' in out
-         # expect actual error
-         assert "Experimental `sharedNix'-feature isn't supported for imperative containers!" in out
+diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
+index 0fd27269df72..6e79d126c256 100644
+--- a/nixos/modules/virtualisation/containers-next/default.nix
++++ b/nixos/modules/virtualisation/containers-next/default.nix
+@@ -326,7 +326,7 @@ in {
  
-@@ -159,7 +159,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+                 <literal>dynamic</literal> checks whether the <filename>.nspawn</filename>-unit
+                 has changed (apart from the init-script) and if that's the case, it will be
+-                rebooted, otherwise a restart will happen.
++                restarted, otherwise a reload will happen.
+               '';
+             };
  
-     with subtest("Networking"):
-         # Container is in the host network-namespace by default, so no own IP.
--        onlyimperative.fail("ping -c4 foo")
-+        # FIXME find out if this has changed and what we should do here.
-+        #onlyimperative.fail("ping -c4 foo >&2")
-         out = onlyimperative.succeed(
-             "nixos-nspawn create foonet ${pkgs.writeText "foo2.nix" ''
-               {
