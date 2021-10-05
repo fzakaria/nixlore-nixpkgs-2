@@ -1,40 +1,40 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_lqx: 5.14.6 -> 5.14.9
-Date: Tue, 05 Oct 2021 18:40:13 +0000
-Message-ID: <140660.patch.8dc03d0606fe@nixpkgs.nixlore.dev>
-In-Reply-To: <140660@nixpkgs.nixlore.dev>
-References: <140660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [21.05] onionshare: 2.3.1 -> 2.4
+Date: Tue, 05 Oct 2021 18:41:36 +0000
+Message-ID: <140661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140660/commits/8dc03d0606feb616b9b01e8c2cfc74c7096d8fd8
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140661
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-lqx.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-41868
+https://nvd.nist.gov/vuln/detail/CVE-2021-41867
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-lqx.nix b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-index e4c9f03539f6..e5a9032d3bda 100644
---- a/pkgs/os-specific/linux/kernel/linux-lqx.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-lqx.nix
-@@ -1,7 +1,7 @@
- { lib, fetchFromGitHub, buildLinux, linux_zen, ... } @ args:
- 
- let
--  version = "5.14.6";
-+  version = "5.14.9";
-   suffix = "lqx4";
- in
- 
-@@ -14,7 +14,7 @@ buildLinux (args // {
-     owner = "zen-kernel";
-     repo = "zen-kernel";
-     rev = "v${version}-${suffix}";
--    sha256 = "sha256-arje/B/oXW/2QUHKi1vJ2n20zNbri1bcMU58mE0evOM=";
-+    sha256 = "sha256-nT8lc/JeuXsKVHGPQxK+w8BTasxyIfxCdKbAvoFgbYg=";
-   };
- 
-   extraMeta = {
+**Cannot** merge this yet, because the tests fail on macos. Will need to fix those in master first, then will cherry-pick that on top of this.
+
+Update: see #140670
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140661
+base-commit: 16de7c2931ae14f5eb17f0e1a51d596743ec9336
