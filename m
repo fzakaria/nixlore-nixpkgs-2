@@ -1,31 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0_?= =?utf-8?q?=E2=86=92_4.13.1?=
-Date: Tue, 05 Oct 2021 20:47:58 +0000
-Message-ID: <140678.patch.a1e322624c25@nixpkgs.nixlore.dev>
-In-Reply-To: <140678@nixpkgs.nixlore.dev>
-References: <140678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quark-engine: init at 21.8.1
+Date: Tue, 05 Oct 2021 20:49:15 +0000
+Message-ID: <140662.rc722682129@nixpkgs.nixlore.dev>
+In-Reply-To: <140662.patch.4f72c154239f@nixpkgs.nixlore.dev>
+References: <140662@nixpkgs.nixlore.dev> <140662.patch.4f72c154239f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140678/commits/a1e322624c25c631a140af753a2a60c821b9fcd7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140662#discussion_r722682129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.13.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/quark-engine/default.nix b/pkgs/tools/security/quark-engine/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +}:
+> +let
+> +  py = python3.override {
+> +    packageOverrides = self: super: {
+> +
+> +      # Requires the latest androguard release
+> +      androguard = super.androguard.overridePythonAttrs (oldAttrs: rec {
+> +        version = "3.4.0a1";
 
-diff --git a/pkgs/development/compilers/ocaml/4.13.nix b/pkgs/development/compilers/ocaml/4.13.nix
-index 256242e9cbb5..4bfa949fa885 100644
---- a/pkgs/development/compilers/ocaml/4.13.nix
-+++ b/pkgs/development/compilers/ocaml/4.13.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "13";
--  patch_version = "0";
--  sha256 = "sha256:1f7gnndzs6qcyy2gnzalnhm808pifxhvxg2qp5dnsziz6li7x303";
-+  patch_version = "1";
-+  sha256 = "sha256:1s7xwqidpjwfhnpfma4nb93gxfr7g9jfn03s1j03iyavmpgph7ck";
- }
+Can we update the one in nixpkgs instead?
