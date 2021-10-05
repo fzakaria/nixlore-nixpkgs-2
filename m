@@ -1,15 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
-Date: Tue, 05 Oct 2021 07:05:29 +0000
-Message-ID: <140281.c934126490@nixpkgs.nixlore.dev>
-In-Reply-To: <140281@nixpkgs.nixlore.dev>
-References: <140281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Tue, 05 Oct 2021 07:12:41 +0000
+Message-ID: <140545.c934131238@nixpkgs.nixlore.dev>
+In-Reply-To: <140545@nixpkgs.nixlore.dev>
+References: <140545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-934126490
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545#issuecomment-934131238
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone who uses `-stable` wants to take up the maintenance of xanmod backports I'll happily help merge PRs. I live on `unstable-small` in all my systems, so I don't have time or a host to test the backports properly.
+* fwupd: builds OK
+* sssd: fails but its also failing in hydra staging... I have a in-progress update to switch it to the 2.x branch.
+* systemd: builds OK
+* gnome-shell: fails with meson error but the error is : ERROR: Program 'dot' not found...
+* thunderbird: TODO
+
+Checking now if gnome-shell fails in clean staging nixpkgs.
