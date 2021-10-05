@@ -1,19 +1,36 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Tue, 05 Oct 2021 22:24:13 +0000
-Message-ID: <140627.c934940715@nixpkgs.nixlore.dev>
-In-Reply-To: <140627@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] init: libbde at 20210605
+Date: Tue, 05 Oct 2021 22:24:28 +0000
+Message-ID: <140684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-934940715
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140684
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a breaking change introduced in 0.900. We'll need to package some additional packages.
+###### Motivation for this change
+Add an early alpha of libbde, which is a library to deal with the
+BitLocker Drive Encryption (BDE) format.
 
-> Mypy now only ships with type stubs for stdlib modules (plus typing_extensions and mypy_extensions). If you use third-party libraries that don’t include stubs or inline type annotations, you can explicitly install stub packages, usually called types-<name>.
+###### Things done
 
-https://mypy-lang.blogspot.com/2021/06/mypy-0900-released.html
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140684
+base-commit: 0a68ef410b40f49de76aecb5c8b5cc5111bac91d
