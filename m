@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s6-rc: fix source hash
-Date: Tue, 05 Oct 2021 10:31:35 +0000
-Message-ID: <140593.r771264625@nixpkgs.nixlore.dev>
-In-Reply-To: <140593@nixpkgs.nixlore.dev>
-References: <140593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: fix eval after #136909
+Date: Tue, 05 Oct 2021 10:35:35 +0000
+Message-ID: <140594.merged.1633430135@nixpkgs.nixlore.dev>
+In-Reply-To: <140594@nixpkgs.nixlore.dev>
+References: <140594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140593#pullrequestreview-771264625
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140594
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for your detailed investigation.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+Merged into master as 2384362ca765da34e4089b0dbb738d2ae0340cf3.
