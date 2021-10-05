@@ -1,36 +1,42 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-utils: fix configure and build phase
-Date: Tue, 05 Oct 2021 05:54:08 +0000
-Message-ID: <140566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-utils: fix configure and build phase
+Date: Tue, 05 Oct 2021 05:54:09 +0000
+Message-ID: <140566.patch.6575fff60f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <140566@nixpkgs.nixlore.dev>
+References: <140566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140566/commits/6575fff60f7ca5371ae8796415a98d0ef9256a11
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix problematic nix code that bit me while I was experimenting.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As it was, it was impossible to implement pre / post hook for those as
+their default implementation was not calling the run hook helper
+as they should have.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140566
-base-commit: 9f4ccabc7ebcb36204058c53449effeba4818cbf
+ pkgs/misc/vscode-extensions/vscode-utils.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
+index 1de3bce3d0db..da3630f97c41 100644
+--- a/pkgs/misc/vscode-extensions/vscode-utils.nix
++++ b/pkgs/misc/vscode-extensions/vscode-utils.nix
+@@ -6,8 +6,14 @@ let
+     # Same as "Unique Identifier" on the extension's web page.
+     # For the moment, only serve as unique extension dir.
+     vscodeExtUniqueId,
+-    configurePhase ? ":",
+-    buildPhase ? ":",
++    configurePhase ? ''
++      runHook preConfigure
++      runHook postConfigure
++    '',
++    buildPhase ?''
++      runHook preBuild
++      runHook postBuild
++    '',
+     dontPatchELF ? true,
+     dontStrip ? true,
+     buildInputs ? [],
