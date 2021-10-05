@@ -1,20 +1,27 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.MDP: reenable tests
-Date: Tue, 05 Oct 2021 22:35:27 +0000
-Message-ID: <140516.c934954422@nixpkgs.nixlore.dev>
-In-Reply-To: <140516@nixpkgs.nixlore.dev>
-References: <140516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmark: 0.30.1 -> 0.30.2
+Date: Tue, 05 Oct 2021 22:37:49 +0000
+Message-ID: <140511.rc722756287@nixpkgs.nixlore.dev>
+In-Reply-To: <140511.rc722733198@nixpkgs.nixlore.dev>
+References: <140511@nixpkgs.nixlore.dev> <140511.rc722733198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140516#issuecomment-934954422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140511#discussion_r722756287
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we have the missing deps in nixpkgs by now?
+> diff --git a/pkgs/development/libraries/cmark/default.nix b/pkgs/development/libraries/cmark/default.nix
+> @@ -2,28 +2,19 @@
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-UjDM2N6gCwO94F1nW3qCP9JX42MYAicAuGTKAXMy1Gg=";
+> +    sha256 = "sha256-IkNybUe/XYwAvPowym3aqfVyvNdw2t/brRjhOrjVRpA=";
+>    };
+>  
+> -  patches = [
+> -    # Fix libcmark.pc paths (should be incorporated next release)
+> -    (fetchpatch {
 
-joblib and scikit-learn are available in nixpkgs. If scikit-learn is used then the tests will find scipy and use it instead of numpy.
-I have shogun ready as a Python module but I need to prepare the PR.
-
-But then the tests may take more time to run so I wasn't too convinced to add them.
+Ugh, it's the second PR I forget to do that. Fixed.
