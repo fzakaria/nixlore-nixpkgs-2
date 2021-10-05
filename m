@@ -1,42 +1,31 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] earlyoom module: log stderr to journald
-Date: Tue, 05 Oct 2021 11:15:21 +0000
-Message-ID: <140604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] earlyoom module: log stderr to journald
+Date: Tue, 05 Oct 2021 11:15:22 +0000
+Message-ID: <140604.patch.b4981eb8e18c@nixpkgs.nixlore.dev>
+In-Reply-To: <140604@nixpkgs.nixlore.dev>
+References: <140604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140604/commits/b4981eb8e18c5d96e59b94b8b8acb51509ec7ed6
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Annoyingly, systemd defaults to inherit the behaviour of what's done for stdout (https://www.freedesktop.org/software/systemd/man/systemd-system.conf.html). For earlyoom, all the useful info is on stderr and there's noise on stdout.
-
-While stdout is set to /dev/null, we want to send stderr to the journal.
-
-Broken in #95353
-
-Cc @flokli @ljli
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(Default is to do the same as stdout which is > /dev/null)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140604
-base-commit: 2384362ca765da34e4089b0dbb738d2ae0340cf3
+ nixos/modules/services/system/earlyoom.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+index e29bdbe264cc..452efc736439 100644
+--- a/nixos/modules/services/system/earlyoom.nix
++++ b/nixos/modules/services/system/earlyoom.nix
+@@ -106,6 +106,7 @@ in
+       path = optional ecfg.enableNotifications pkgs.dbus;
+       serviceConfig = {
+         StandardOutput = "null";
++        StandardError = "journal";
+         ExecStart = ''
+           ${pkgs.earlyoom}/bin/earlyoom \
+           -m ${toString ecfg.freeMemThreshold} \
