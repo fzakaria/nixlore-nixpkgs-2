@@ -1,27 +1,23 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Jibri module
-Date: Tue, 05 Oct 2021 06:22:39 +0000
-Message-ID: <139948.rc721922162@nixpkgs.nixlore.dev>
-In-Reply-To: <139948.rc718767648@nixpkgs.nixlore.dev>
-References: <139948@nixpkgs.nixlore.dev> <139948.rc718767648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
+Date: Tue, 05 Oct 2021 06:58:05 +0000
+Message-ID: <139604.rc721942350@nixpkgs.nixlore.dev>
+In-Reply-To: <139604.patch.c5d08ebee180@nixpkgs.nixlore.dev>
+References: <139604@nixpkgs.nixlore.dev> <139604.patch.c5d08ebee180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948#discussion_r721922162
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#discussion_r721942350
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
-> @@ -0,0 +1,334 @@
-> [...]
-> +        usage-timeout = env.usageTimeout;
-> +        trust-all-xmpp-certs = env.disableCertificateVerification;
-> +      });
-> +    };
-> +
-> +    recording = {
-> +      recordings-directory = "/tmp/recordings";
-> +      finalize-script = "/path/to/finalize"; # TODO(puck): replace with actual noop default
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -479,14 +563,29 @@ in {
+>          nextcloud-setup = let
+>            c = cfg.config;
+>            writePhpArrary = a: "[${concatMapStringsSep "," (val: ''"${toString val}"'') a}]";
+> +          requiresReadSecretFunction = c.dbpassFile != null || c.objectstore.s3.enable;
+> +          objectstoreConfig = let s3 = c.objectstore.s3; in optionalString s3.enable '''objectstore' => [
 
-I don't believe we had this issue; I suspect there's something else obvious that's missing -- jibri's basically being `^C`'d by another process, and that's all your logs indicate (both error code 130 and the SIGINT point to that)-- try checking the full journal at the moment of finalizing; worst case cross-reference the `si_pid` with an output of `ps` :p
+PHP doesn't really care about indentation and this is not only weird to read, but also highly ambiguous because `'''` inside a multi-line string is actually `''` in the evaluated result.
