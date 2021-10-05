@@ -1,39 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mole: init at 2.0.0
-Date: Tue, 05 Oct 2021 08:32:19 +0000
-Message-ID: <140581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mole: init at 2.0.0
+Date: Tue, 05 Oct 2021 08:32:20 +0000
+Message-ID: <140581.patch.a13747dcac8c@nixpkgs.nixlore.dev>
+In-Reply-To: <140581@nixpkgs.nixlore.dev>
+References: <140581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140581/commits/a13747dcac8c36febb533dba67ad7b37c1105dc1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CLI application to create SSH tunnels
-
-https://github.com/davrodpin/mole
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140581
-base-commit: 9899f2b5602a6a8be6e79725d39856025861a5d0
+ pkgs/tools/networking/mole/default.nix | 31 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/networking/mole/default.nix
+
+diff --git a/pkgs/tools/networking/mole/default.nix b/pkgs/tools/networking/mole/default.nix
+new file mode 100644
+index 000000000000..da452b1bfae8
+--- /dev/null
++++ b/pkgs/tools/networking/mole/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "mole";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "davrodpin";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "11q48wfsr35xf2gmvh4biq4hlpba3fh6lrm3p9wni0rl1nxy40i7";
++  };
++
++  vendorSha256 = "1qm328ldkaifj1vsrz025vsa2wqzii9rky00b6wh8jf31f4ljbzv";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/davrodpin/mole/cmd.version=${version}"
++  ];
++
++  meta = with lib; {
++    description = "CLI application to create SSH tunnels";
++    homepage = "https://github.com/davrodpin/mole";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7a38a408f8c..a157aca625b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7402,6 +7402,8 @@ with pkgs;
+     docbook-xsl = docbook_xsl;
+   };
+ 
++  mole = callPackage ../tools/networking/mole { };
++
+   mosh = callPackage ../tools/networking/mosh { };
+ 
+   mpage = callPackage ../tools/text/mpage { };
