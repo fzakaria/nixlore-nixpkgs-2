@@ -1,66 +1,35 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "nicoo" <nicoo@debian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.types-typed-ast: init 1.4.4
-Date: Tue, 05 Oct 2021 15:22:41 +0000
-Message-ID: <140627.patch.d67b8e3f708c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] Add nicoo to the maintainers list
+Date: Tue, 05 Oct 2021 15:22:42 +0000
+Message-ID: <140627.patch.94331edaf1c3@nixpkgs.nixlore.dev>
 In-Reply-To: <140627@nixpkgs.nixlore.dev>
 References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627/commits/d67b8e3f708c42c5772c018f7cdb502b6a58da34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627/commits/94331edaf1c3cc6ad9b1c3c9335a594e8c2a6ead
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @jnetod @veehaitch @nbraud
 ---
- .../types-typed-ast/default.nix               | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-typed-ast/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
-new file mode 100644
-index 000000000000..2ba006b578c4
---- /dev/null
-+++ b/pkgs/development/python-modules/types-typed-ast/default.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-typed-ast";
-+  version = "1.4.4";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ffa0471e0ba19c4ea0cba0436d660871b5f5215854ea9ead3cb5b60f525af75a";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6459c81087cb..519b4af62aba 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8164,6 +8164,12 @@
+     githubId = 151337;
+     name = "Nick Novitski";
+   };
++  nicoo = {
++    email = "nicoo@debian.org";
++    github = "nbraud";
++    githubId = 1155801;
++    name = "nicoo";
 +  };
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "typed_ast-stubs" ];
-+
-+  meta = with lib; {
-+    description = "Typing stubs for typed-ast";
-+    homepage = "https://github.com/python/typeshed";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ superherointj veehaitch ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d065865a57d9..ac404a851082 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9463,6 +9463,8 @@ in {
- 
-   types-toml = callPackage ../development/python-modules/types-toml { };
- 
-+  types-typed-ast = callPackage ../development/python-modules/types-typed-ast { };
-+
-   typesentry = callPackage ../development/python-modules/typesentry { };
- 
-   typesystem = callPackage ../development/python-modules/typesystem { };
+   nico202 = {
+     email = "anothersms@gmail.com";
+     github = "nico202";
