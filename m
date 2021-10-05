@@ -1,77 +1,48 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/79] nixos/tests/containers-next: add testcase for custom `ResolvConf`-setting
-Date: Tue, 05 Oct 2021 19:46:54 +0000
-Message-ID: <140669.patch.62e452090531@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/79] nixos/container-migration-test: confirm that nixos-container is still usable after switching to the new API
+Date: Tue, 05 Oct 2021 19:46:55 +0000
+Message-ID: <140669.patch.6467ce6f5e78@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/62e452090531891eecc78370801a4e7a37c22f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/6467ce6f5e78dbfd761d22f59d02e6fc2d3c11ba
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/containers-next.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ nixos/tests/container-migration.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/tests/containers-next.nix b/nixos/tests/containers-next.nix
-index be6c4930a488..ea0aef25f5c9 100644
---- a/nixos/tests/containers-next.nix
-+++ b/nixos/tests/containers-next.nix
-@@ -210,6 +210,12 @@ in {
-           systemd.network.networks."20-host0".networkConfig.DNS = "fd24::1";
-         };
+diff --git a/nixos/tests/container-migration.nix b/nixos/tests/container-migration.nix
+index fa3df7c96b81..d23df0bab7d2 100644
+--- a/nixos/tests/container-migration.nix
++++ b/nixos/tests/container-migration.nix
+@@ -77,6 +77,14 @@ in {
+         interfaces.eth0.useDHCP = true;
        };
-+      container2 = {
-+        zone = "foo";
-+        network.v6.addrPool = lib.mkForce [];
-+        network.v4.addrPool = lib.mkForce [];
-+        network.v4.static.containerPool = [ "10.100.200.11/24" ];
+ 
++      # Also check if old containers can co-exist
++      containers.test3 = {
++        privateNetwork = true;
++        hostAddress = "10.232.13.1";
++        localAddress = "10.232.13.2";
++        config = {};
 +      };
-       publicnet = {};
- 
-       ephemeral = {
-@@ -218,6 +224,8 @@ in {
-       };
-     };
- 
-+    systemd.nspawn.container2.execConfig.ResolvConf = "bind-host";
 +
-     systemd.nspawn.publicnet.networkConfig.VirtualEthernet = "no";
+       systemd.nspawn.test1.networkConfig.MACVLAN = "eth1";
  
-     nixos.containers.zones = {
-@@ -255,12 +263,7 @@ in {
-     # proxies NDP traffic of container IPs.
-     services.ndppd = {
-       enable = true;
--      #proxies.ve-container0.rules."fd24::1/64" = {};
--      #proxies.ve-container0.rules."fd24::2/64" = {};
--      #proxies.ve-container0.rules."fd24::3/64" = {};
--      #proxies.eth1.rules."fd24::1/64" = {};
-       proxies.eth1.rules."fd24::2/64" = {};
--      #proxies.eth1.rules."fd24::3/64" = {};
-     };
- 
-     programs.mtr.enable = true;
-@@ -311,7 +314,7 @@ in {
-             "cat ${snakeOilPrivateKey} > privkey.snakeoil"
-         )
-         client.succeed("chmod 600 privkey.snakeoil")
--        client.succeed(
-+        client.wait_until_succeeds(
-             "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -i privkey.snakeoil root@fd24::2 true"
+       systemd.network.networks."40-eth0".linkConfig.RequiredForOnline = "no";
+@@ -217,6 +225,10 @@ in {
+             "systemd-run -M test2 --pty --quiet -- /bin/sh --login -c 'cat /root/tmpfile | grep foobar'"
          )
  
-@@ -339,6 +342,10 @@ in {
-             "systemd-run -M container1 --pty --quiet -- /bin/sh --login -c 'resolvectl query client.lan | grep fd23::1' >&2"
-         )
- 
-+        server.succeed(
-+            "systemd-run -M container2 --pty --quiet /bin/sh --login -c 'resolvectl query container2 | grep 127.0.0.2' >&2"
-+        )
++        legacy.succeed("nixos-container start test3")
++        legacy.succeed("ping 10.232.13.1 -c3 >&2")
++        legacy.succeed("ping 10.232.13.2 -c3 >&2")
 +
-     with subtest("MACVLANs"):
-         macvlan.wait_until_succeeds("ping 192.168.2.2 -c3 >&2")
-         macvlan.wait_until_succeeds("ping 192.168.2.5 -c3 >&2")
+     legacy.succeed("machinectl poweroff test1")
+     legacy.succeed("machinectl poweroff test2")
+ 
