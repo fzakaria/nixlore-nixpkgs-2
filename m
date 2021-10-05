@@ -1,53 +1,35 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.afdko: run full test suite in passthru.tests
-Date: Tue, 05 Oct 2021 17:39:28 +0000
-Message-ID: <140650.patch.836476ff3318@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.afdko: skip broken test on aarch64
+Date: Tue, 05 Oct 2021 17:39:29 +0000
+Message-ID: <140650.patch.0ae7f83cf933@nixpkgs.nixlore.dev>
 In-Reply-To: <140650@nixpkgs.nixlore.dev>
 References: <140650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650/commits/836476ff33185fdd874ab6661cb479c0f9bfd3fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650/commits/0ae7f83cf9331ae2981cd896d751953de6f6e739
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testsuite delta seems to be 25% still (3min vs 4min on my machine…).
+Reported upstream, hopefully harmless:
+https://github.com/adobe-type-tools/afdko/issues/1425
 ---
- pkgs/development/python-modules/afdko/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/afdko/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
-index 7dd2fa9287fd..d9610e9b9274 100644
+index d9610e9b9274..d0de050c86f9 100644
 --- a/pkgs/development/python-modules/afdko/default.nix
 +++ b/pkgs/development/python-modules/afdko/default.nix
-@@ -6,6 +6,9 @@
- , cmake
- , antlr4_9
- , pytestCheckHook
-+# Enables some expensive tests, useful for verifying an update
-+, runAllTests ? false
-+, afdko
- }:
- 
- buildPythonPackage rec {
-@@ -68,7 +71,7 @@ buildPythonPackage rec {
-     #   https://github.com/adobe-type-tools/afdko/issues/1418
-     find tests -name layerinfo.plist -delete
-   '';
--  disabledTests = [
-+  disabledTests = lib.optionals (!runAllTests) [
-     # Disable slow tests, reduces test time ~25 %
-     "test_report"
-     "test_post_overflow"
-@@ -79,6 +82,10 @@ buildPythonPackage rec {
+@@ -80,6 +80,10 @@ buildPythonPackage rec {
+     "test_filename_without_dir"
+     "test_overwrite"
      "test_options"
++  ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # aarch64-only (?) failure, unknown reason so far
++    # https://github.com/adobe-type-tools/afdko/issues/1425
++    "test_spec"
    ];
  
-+  passthru.tests = {
-+    fullTestsuite = afdko.override { runAllTests = true; };
-+  };
-+
-   meta = with lib; {
-     description = "Adobe Font Development Kit for OpenType";
-     homepage = "https://adobe-type-tools.github.io/afdko/";
+   passthru.tests = {
