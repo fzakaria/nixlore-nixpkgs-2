@@ -1,36 +1,53 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] util-linux: fix uuidd runtime directory
-Date: Tue, 05 Oct 2021 17:22:14 +0000
-Message-ID: <140647.patch.1137455f2735@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] util-linux: disable locales properly
+Date: Tue, 05 Oct 2021 17:22:15 +0000
+Message-ID: <140647.patch.938713b4e8a6@nixpkgs.nixlore.dev>
 In-Reply-To: <140647@nixpkgs.nixlore.dev>
 References: <140647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140647/commits/1137455f2735cfee0c2afe64c24e0427b64f1703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140647/commits/938713b4e8a69ab7ed706b4cd883eda7b14ee43d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting uuidd(8), as generated prior to this commit:
-
-> By default, the pid file is written to
-> /nix/store/6ig1awrlxd‐nadna38kxgfvds9kfr6ny2-util-linux-2.36.2/var/run/uuidd/uuidd.pid.
-
-That's not right...
+Removing the locales after they've been built and installed is a big
+hack when util-linux gives us an option to disable them directly.
+This way, the code in util-linux that deals with locales can be
+disabled as well, leading to a (very small) size reduction.
 ---
- pkgs/os-specific/linux/util-linux/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/util-linux/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index 073f94267b7f..089788aa8be3 100644
+index 089788aa8be3..294581b0e685 100644
 --- a/pkgs/os-specific/linux/util-linux/default.nix
 +++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-   # somewhat risky because we have to consider that mount can setuid
-   # root...
-   configureFlags = [
-+    "--localstatedir=/var"
-     "--enable-write"
-     "--enable-last"
-     "--enable-mesg"
+@@ -1,5 +1,8 @@
+ { lib, stdenv, fetchurl, pkg-config, zlib, shadow, libcap_ng
+-, ncurses ? null, pam, systemd ? null, minimal ? false }:
++, ncurses ? null, pam, systemd ? null
++, minimal ? false
++, nlsSupport ? !minimal
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "util-linux";
+@@ -38,6 +41,7 @@ stdenv.mkDerivation rec {
+     "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
+     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
+     "--disable-su" # provided by shadow
++    (lib.enableFeature nlsSupport "nls")
+     (lib.withFeature (ncurses != null) "ncursesw")
+     (lib.withFeature (systemd != null) "systemd")
+     (lib.withFeatureAs (systemd != null)
+@@ -59,7 +63,7 @@ stdenv.mkDerivation rec {
+   doCheck = false; # "For development purpose only. Don't execute on production system!"
+ 
+   postInstall = lib.optionalString minimal ''
+-    rm -rf $out/share/{locale,doc,bash-completion}
++    rm -rf $out/share/{doc,bash-completion}
+   '';
+ 
+   enableParallelBuilding = true;
