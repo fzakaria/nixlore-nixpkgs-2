@@ -1,44 +1,39 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] onionshare: disable test_receive_mode_webhook on darwin
-Date: Tue, 05 Oct 2021 18:41:40 +0000
-Message-ID: <140661.patch.2c53d0ae6a78@nixpkgs.nixlore.dev>
-In-Reply-To: <140661@nixpkgs.nixlore.dev>
-References: <140661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] quark-engine: init at 21.8.1
+Date: Tue, 05 Oct 2021 18:51:50 +0000
+Message-ID: <140662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140661/commits/2c53d0ae6a789e42d797df7c3ccbd30228039820
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in theory we could use libredirect to point it at a fake /etc/passwd
-but that seems a little much
+###### Motivation for this change
+Android malware (analysis and scoring) system
 
-(cherry picked from commit 51e1f1525149efbcc0f4f9cf6ffd8004cf8e4523)
+https://quark-engine.readthedocs.io/
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/onionshare/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
-index 074fb770b533..19188155862c 100644
---- a/pkgs/applications/networking/onionshare/default.nix
-+++ b/pkgs/applications/networking/onionshare/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonApplication
- , substituteAll
- , fetchFromGitHub
-@@ -111,6 +112,11 @@ rec {
-       "test_firefox_like_behavior"
-       "test_if_unmodified_since"
-       "test_get_tor_paths_linux"  # expects /usr instead of /nix/store
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      # on darwin (and only on darwin) onionshare attempts to discover
-+      # user's *real* homedir via /etc/passwd, making it more painful
-+      # to fake
-+      "test_receive_mode_webhook"
-     ];
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/140662
+base-commit: 1c1b567985bd1be77601657562ed20299d169529
