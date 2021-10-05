@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Tue, 05 Oct 2021 01:30:20 +0000
-Message-ID: <140545.c933986027@nixpkgs.nixlore.dev>
-In-Reply-To: <140545@nixpkgs.nixlore.dev>
-References: <140545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: clean up bin directory
+Date: Tue, 05 Oct 2021 01:38:00 +0000
+Message-ID: <140442.c933988644@nixpkgs.nixlore.dev>
+In-Reply-To: <140442@nixpkgs.nixlore.dev>
+References: <140442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545#issuecomment-933986027
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140442#issuecomment-933988644
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually build fwupd and gnome-shell, or NixOS VM with GNOME if I can.
+Result of `nixpkgs-review pr 140442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb
