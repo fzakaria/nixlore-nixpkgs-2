@@ -1,43 +1,49 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
-Date: Tue, 05 Oct 2021 05:45:27 +0000
-Message-ID: <140564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ms-python.python: fix #139813 (libstdc++ error)
+Date: Tue, 05 Oct 2021 05:45:28 +0000
+Message-ID: <140564.patch.95e30ee27ee8@nixpkgs.nixlore.dev>
+In-Reply-To: <140564@nixpkgs.nixlore.dev>
+References: <140564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564/commits/95e30ee27ee8c18c659758d6b43b6816ada8a60f
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Simply cleaned-up unsupported x86 binary (alongside other irrelevant
+files) that was giving trouble to our autopatchelf hook.
 
- -  Fix #139813
- -  Fix #137314
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tested the extension on an actual python project launching `code` from the following environment:
-```bash
-$ nix-shell -I nixpkgs=. -p 'with import <nixpkgs> {}; vscode-with-extensions.override{ vscodeExtensions = with vscode-extensions; [ ms-python.python ms-toolsai.jupyter ]; }'
-```
-Was able to debug, lint, type-check and use auto completion successfully. Seems to work fine.
-
+As a separate step, it might be worthwhile to investigate why the
+autopatchelf hook was puzzled by this x86 binary and how to fix it
+if this is actually possible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140564
-base-commit: 83ce6c844f48b80ca764331035b433e6c44afc8c
+ pkgs/misc/vscode-extensions/python/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index 89950a51598c..ac2a647fce4d 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -75,6 +75,20 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
+     # Patch `packages.json` so that nix's *ctags* is used as default value for `python.workspaceSymbols.ctagsPath`.
+     substituteInPlace "./package.json" \
+       --replace "\"default\": \"ctags\"" "\"default\": \"${ctagsDefaultsTo}\""
++
++
++    # Similar cleanup to what's done in the `debugpy` python package.
++    # This prevent our autopatchelf logic to bark on unsupported binaries (`attach_x86.so`
++    # was problematic) but also should make our derivation less heavy.
++    (
++      cd pythonFiles/lib/python/debugpy/_vendored/pydevd/pydevd_attach_to_process
++      declare kept_aside="${{
++        "x86_64-linux" = "attach_linux_amd64.so";
++      }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}")}"
++      mv "$kept_aside" "$kept_aside.hidden"
++      rm *.so *.dylib *.dll *.exe *.pdb
++      mv "$kept_aside.hidden" "$kept_aside"
++    )
+   '';
+ 
+   postInstall = ''
