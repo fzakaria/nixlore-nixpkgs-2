@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mole: init at 2.0.0
-Date: Tue, 05 Oct 2021 17:16:39 +0000
-Message-ID: <140581.rc722449773@nixpkgs.nixlore.dev>
-In-Reply-To: <140581.rc722179665@nixpkgs.nixlore.dev>
-References: <140581@nixpkgs.nixlore.dev> <140581.rc722179665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Tue, 05 Oct 2021 17:19:50 +0000
+Message-ID: <140627.rc722452059@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.patch.702a6b7e65d6@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.patch.702a6b7e65d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140581#discussion_r722449773
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r722452059
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mole/default.nix b/pkgs/tools/networking/mole/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
+> @@ -1,28 +1,57 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "davrodpin";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "11q48wfsr35xf2gmvh4biq4hlpba3fh6lrm3p9wni0rl1nxy40i7";
-> +  };
+> +, types-typed-ast
+>  }:
 > +
-> +  vendorSha256 = "1qm328ldkaifj1vsrz025vsa2wqzii9rky00b6wh8jf31f4ljbzv";
+>  buildPythonPackage rec {
+>    pname = "mypy";
+> -  version = "0.812";
+> +  version = "0.910";
+>    disabled = !isPy3k;
 
-Thanks, added.
+You didn't copy over the pythonOlder.
