@@ -1,36 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django-webpack-loader: 1.1.0 -> 1.4.1
-Date: Tue, 05 Oct 2021 03:24:25 +0000
-Message-ID: <140558.patch.59fb9f202f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <140558@nixpkgs.nixlore.dev>
-References: <140558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ms-dotnettools.csharp: 1.23.2 -> 1.23.15
+Date: Tue, 05 Oct 2021 03:30:54 +0000
+Message-ID: <140559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140558/commits/59fb9f202f8c078363a7574cf15f458190bd4e82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140559
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-webpack-loader/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-webpack-loader/default.nix b/pkgs/development/python-modules/django-webpack-loader/default.nix
-index c782a5f6746e..2656dd593c1c 100644
---- a/pkgs/development/python-modules/django-webpack-loader/default.nix
-+++ b/pkgs/development/python-modules/django-webpack-loader/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-webpack-loader";
--  version = "1.1.0";
-+  version = "1.4.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c7f89a272a177a17a045ceab26bbb7e35d28ca5597c384de96817784b610c977";
-+    sha256 = "7e34085b7fc4d352e482ff9cf7d09ae4524e730675e25432ab1d25a2dd94e583";
-   };
- 
-   # django.core.exceptions.ImproperlyConfigured (path issue with DJANGO_SETTINGS_MODULE?)
+###### Motivation for this change
+
+ -  Updating the package to latest.
+ -  Minor refactor to allow reuse of maintainer tools from other extension packages.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Test run of the extension in isolation on an actual C# project. Syntax highlight seemed fine. Successfully hit breakpoints using the debugger.
+
+Used the following shell to launch `code`:
+```bash
+$ nix-shell -I nixpkgs=. -p 'with import <nixpkgs> {}; vscode-with-extensions.override{ vscodeExtensions = with vscode-extensions; [ ms-dotnettools.csharp ]; }'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140559
+base-commit: c033ff53bbf6d02fe6d5863260a752892c2f6216
