@@ -1,36 +1,57 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfido2: 1.7.0 -> 1.8.0
-Date: Tue, 05 Oct 2021 10:45:20 +0000
-Message-ID: <140597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfido2: 1.7.0 -> 1.8.0
+Date: Tue, 05 Oct 2021 10:45:21 +0000
+Message-ID: <140597.patch.b164cfb611cf@nixpkgs.nixlore.dev>
+In-Reply-To: <140597@nixpkgs.nixlore.dev>
+References: <140597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140597/commits/b164cfb611cf2cef5b4b4653da73bcce81c481b7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140597
-base-commit: 87e431929b78396aae0b0e9066c778631c197ee6
+ pkgs/development/libraries/libfido2/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+index 64c16e92c44b..62a72175b8ee 100644
+--- a/pkgs/development/libraries/libfido2/default.nix
++++ b/pkgs/development/libraries/libfido2/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , hidapi
+@@ -13,24 +12,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfido2";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   # releases on https://developers.yubico.com/libfido2/Releases/ are signed
+   src = fetchurl {
+     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
+-    sha256 = "13khkp2q8g447797l09p83qxy0z8vgmzr54l8dcnapy9lsr4jrqi";
++    sha256 = "07gxyy5yzgfh5hg7q9fr77z5mkj0xjvd5ya7p5f5kar4iwc92hjm";
+   };
+ 
+-  patches = [
+-    # fix log truncation
+-    # https://github.com/Yubico/libfido2/issues/318
+-    # https://github.com/Yubico/libfido2/pull/319
+-    (fetchpatch {
+-      url = "https://github.com/Yubico/libfido2/commit/8edb9a204b2f4aeb487e282908c3187f1d02d606.patch";
+-      sha256 = "1i360bghwbdccgkzjfzvhilscnwsj9lhfiviy000n928698l4wan";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ libcbor openssl zlib ]
