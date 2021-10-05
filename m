@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxd: Unable to create a virtual machine
-Date: Tue, 05 Oct 2021 14:17:29 +0000
-Message-ID: <140431.c934455682@nixpkgs.nixlore.dev>
-In-Reply-To: <140431@nixpkgs.nixlore.dev>
-References: <140431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: add support for tray icon
+Date: Tue, 05 Oct 2021 14:19:46 +0000
+Message-ID: <140515.c934457671@nixpkgs.nixlore.dev>
+In-Reply-To: <140515@nixpkgs.nixlore.dev>
+References: <140515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140431#issuecomment-934455682
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140515#issuecomment-934457671
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try installing qemu
+Thanks for explaining, but that still is kind of strange. What kind of compatibility it is when you run cli tool and GUI tool starts opening?
