@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.proto-plus: 1.19.0 -> 1.19.2
-Date: Tue, 05 Oct 2021 08:46:31 +0000
-Message-ID: <140535.merged.1633423591@nixpkgs.nixlore.dev>
-In-Reply-To: <140535@nixpkgs.nixlore.dev>
-References: <140535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ums: 9.4.2 -> 10.12.0
+Date: Tue, 05 Oct 2021 08:49:22 +0000
+Message-ID: <140080.merged.1633423762@nixpkgs.nixlore.dev>
+In-Reply-To: <140080@nixpkgs.nixlore.dev>
+References: <140080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140080
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eb96038735a521eb063d493fba788b0bf6ec48c.
+Merged into master as 454a36a073fc6f881688c9dcb9814d3195916e73.
