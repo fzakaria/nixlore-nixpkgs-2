@@ -1,19 +1,26 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare: disable test_receive_mode_webhook on darwin
-Date: Tue, 05 Oct 2021 20:12:09 +0000
-Message-ID: <140670.r771938327@nixpkgs.nixlore.dev>
-In-Reply-To: <140670@nixpkgs.nixlore.dev>
-References: <140670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python39Packages.spacy: 3.0.6 -> 3.1.3 and fix build
+Date: Tue, 05 Oct 2021 20:13:36 +0000
+Message-ID: <140626.c934761527@nixpkgs.nixlore.dev>
+In-Reply-To: <140626@nixpkgs.nixlore.dev>
+References: <140626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140670#pullrequestreview-771938327
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140626#issuecomment-934761527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 140626` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It changes nothing on Linux so that's fine by me (as a maintainaire)
+8 packages built:
 
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.thinc
