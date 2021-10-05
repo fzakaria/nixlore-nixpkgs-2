@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pylast: 4.2.1 -> 4.3.0
-Date: Tue, 05 Oct 2021 08:34:08 +0000
-Message-ID: <140582.patch.6565732b630c@nixpkgs.nixlore.dev>
-In-Reply-To: <140582@nixpkgs.nixlore.dev>
-References: <140582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telepresence: 0.108 -> 0.109
+Date: Tue, 05 Oct 2021 08:36:21 +0000
+Message-ID: <140580.rc722014705@nixpkgs.nixlore.dev>
+In-Reply-To: <140580.patch.fb0c1c231fce@nixpkgs.nixlore.dev>
+References: <140580@nixpkgs.nixlore.dev> <140580.patch.fb0c1c231fce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140582/commits/6565732b630cad18815a9521ae9db542fca947e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140580#discussion_r722014705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/telepresence/default.nix b/pkgs/tools/networking/telepresence/default.nix
+> @@ -3,32 +3,18 @@
+> [...]
+> -        };
+> -
+> -        SETUPTOOLS_SCM_PRETEND_VERSION="${sshuttleTelepresenceRev}";
+> -
+> -        postPatch = "rm sshuttle/tests/client/test_methods_nat.py";
+> +  sshuttle-telepresence = lib.overrideDerivation sshuttle (p: {
+>          postInstall = "mv $out/bin/sshuttle $out/bin/sshuttle-telepresence";
+>        });
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 5a0a53005bb1..0306008aa785 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "pylast";
--  version = "4.2.1";
-+  version = "4.3.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-R1enQk6luuBiobMPDn5x1SXx7zUI/5c8dPtyWkmG/18=";
-+    sha256 = "71fd876e3753009bd10ea55b3f8f7c5d68591ee18a4127d257fc4a418010aa5c";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+```suggestion
+  sshuttle-telepresence = lib.overrideDerivation sshuttle (p: {
+    postInstall = "mv $out/bin/sshuttle $out/bin/sshuttle-telepresence";
+  });
+```
