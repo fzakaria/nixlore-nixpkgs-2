@@ -1,1343 +1,583 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/79] nixos/containers-next: move to subdir and factor out defaults for containers
-Date: Tue, 05 Oct 2021 19:46:49 +0000
-Message-ID: <140669.patch.cbdf5d34b35e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/79] nixos-nspawn: implement activation & networking
+Date: Tue, 05 Oct 2021 19:46:50 +0000
+Message-ID: <140669.patch.ea7bd5a34a94@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/cbdf5d34b35e02a438f3ede86f132fb8c61e9765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/ea7bd5a34a94be58db2e19ae8cabdfab85b37ad6
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was done because imperative & declarative containers have a common
-base configuration that was duplicated before, so moving it into a file
-used by both facilities is better here.
+However only in a simplified manner - my main intention was to write a
+replacement for the `containers`-module and this was just a side-effect,
+so further features should be implemented by the community.
 
-To avoid cluttering the `virtualisation/`-subtree of NixOS too much, I
-decided to create a new subdir for this.
+Basically, `nixos-nspawn` update now activates the config on its own,
+but without support for `strategy = "dynamic";` to avoid having to
+duplicate the Perl implementation here. Instead, either
+`reload`/`restart`/`none` is the default and can be overridden with
+`nixos-nspawn --reload` / `nixos-nspawn --restart`. Since this is a
+completely manual change anyways, this is IMHO good-enough for now. The
+same applies to `nixos-nspawn rollback`.
+
+Also, the rendered `.network`-units now support addresses just like
+declarative containers do with the exception of IPv6 SLAAC because I'd
+have to imperatively change `radvd` for this which is out of scope[1].
+
+Finally, the test was enhanced to cover more cases related to the new
+features.
+
+[1] Actually, this would introduce too much impurity anyways. Instead,
+    `networkd` should implement IPv6  SLAAC for nspawn on its own so we
+    can remove `radvd` and properly implement this here.
 ---
- nixos/modules/module-list.nix                 |   2 +-
- .../virtualisation/containers-next.nix        | 598 ------------------
- .../containers-next/container-profile.nix     |  43 ++
- .../containers-next/default.nix               | 566 +++++++++++++++++
- nixos/tests/containers-next-imperative.nix    |   2 +-
- .../nixos-nspawn/eval-container.nix           |  42 +-
- 6 files changed, 618 insertions(+), 635 deletions(-)
- delete mode 100644 nixos/modules/virtualisation/containers-next.nix
- create mode 100644 nixos/modules/virtualisation/containers-next/container-profile.nix
- create mode 100644 nixos/modules/virtualisation/containers-next/default.nix
+ .../containers-next/container-profile.nix     |   3 +-
+ nixos/tests/containers-next-imperative.nix    | 138 ++++++++++++++++--
+ nixos/tests/containers-next.nix               |   6 +-
+ .../nixos-nspawn/eval-container.nix           |  25 +++-
+ .../nixos-nspawn/nixos-nspawn.py              | 122 +++++++++++++---
+ 5 files changed, 254 insertions(+), 40 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5174896ddc15..a324db22b076 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1180,7 +1180,7 @@
-   ./virtualisation/container-config.nix
-   ./virtualisation/containerd.nix
-   ./virtualisation/containers.nix
--  ./virtualisation/containers-next.nix
-+  ./virtualisation/containers-next
-   ./virtualisation/nixos-containers.nix
-   ./virtualisation/oci-containers.nix
-   ./virtualisation/cri-o.nix
-diff --git a/nixos/modules/virtualisation/containers-next.nix b/nixos/modules/virtualisation/containers-next.nix
-deleted file mode 100644
-index b9aed990dd62..000000000000
---- a/nixos/modules/virtualisation/containers-next.nix
-+++ /dev/null
-@@ -1,598 +0,0 @@
--{ pkgs, lib, config, ... }:
--
--with lib;
--
--let
--  cfg = config.nixos.containers.instances;
--
--  yesNo = x: if x then "yes" else "no";
--  ifacePrefix = type: if type == "veth" then "ve" else "vz";
--
--  dynamicAddrsDisabled = inst:
--    inst.network == null || inst.network.v4.addrPool == [] && inst.network.v6.addrPool == [];
--
--  mkRadvdSection = type: name: v6Pool:
--    assert elem type [ "veth" "zone" ];
--    ''
--      interface ${ifacePrefix type}-${name} {
--        AdvSendAdvert on;
--        ${flip concatMapStrings v6Pool (x: ''
--          prefix ${x} {
--            AdvOnLink on;
--            AdvAutonomous on;
--          };
--        '')}
--      };
--    '';
--
--  radvd.enable = "" != stringAsChars (x: if x == " " || x == "\n" then "" else x) radvd.config;
--
--  radvd.config = ''
--    ${concatMapStrings
--      (x: mkRadvdSection "veth" x cfg.${x}.network.v6.addrPool)
--      (filter
--        (n: cfg.${n}.network != null && cfg.${n}.zone == null)
--        (attrNames cfg))
--    }
--    ${concatMapStrings
--      (x: mkRadvdSection "zone" x config.nixos.containers.zones.${x}.v6.addrPool)
--      (attrNames config.nixos.containers.zones)
--    }
--  '';
--
--  mkMatchCfg = type: name:
--    assert elem type [ "veth" "zone" ]; {
--      Name = "${ifacePrefix type}-${name}";
--      Driver = if type == "veth" then "veth" else "bridge";
--    };
--
--  mkNetworkCfg = dhcp: nat: {
--    LinkLocalAddressing = mkDefault "ipv6";
--    DHCPServer = yesNo dhcp;
--    IPMasquerade = yesNo nat;
--    IPForward = "yes";
--    LLDP = "yes";
--    EmitLLDP = "customer-bridge";
--    IPv6AcceptRA = "no";
--  };
--
--  recUpdate3 = a: b: c:
--    recursiveUpdate a (recursiveUpdate b c);
--
--  mkStaticNetOpts = v:
--    assert elem v [ 4 6 ]; {
--      "v${toString v}".static = {
--        hostAddresses = mkOption {
--          default = [];
--          type = types.listOf types.str;
--          example = literalExample (
--            if v == 4 then ''[ "10.151.1.1/24" ]''
--            else ''[ "fd23::/64" ]''
--          );
--          description = ''
--            Address of the container on the host-side, i.e. the
--            subnet and address assigned to <literal>ve-&lt;name&gt;</literal>.
--          '';
--        };
--        containerPool = mkOption {
--          default = [];
--          type = types.listOf types.str;
--          example = literalExample (
--            if v == 4 then ''[ "10.151.1.2/24" ]''
--            else ''[ "fd23::2/64" ]''
--          );
--
--          description = ''
--            Addresses to be assigned to the container, i.e. the
--            subnet and address assigned to the <literal>host0</literal>-interface.
--          '';
--        };
--      };
--    };
--
--  mkNetworkingOpts = type:
--    let
--      mkIPOptions = v: assert elem v [ 4 6 ]; {
--        addrPool = mkOption {
--          type = types.listOf types.str;
--          default = if v == 4
--            then [ "0.0.0.0/${toString (if type == "zone" then 24 else 28)}" ]
--            else [ "::/64" ];
--
--          description = ''
--            Address pool to assign to a network. If
--            <literal>::/64</literal> or <literal>0.0.0.0/24</literal> is specified,
--            <citerefentry><refentrytitle>systemd.network</refentrytitle><manvolnum>5</manvolnum>
--            </citerefentry> will assign an ULA IPv6 or private IPv4 address from
--            the address-pool of the given size to the interface.
--
--            Please note that NATv6 is currently not supported since <literal>IPMasquerade</literal>
--            doesn't support IPv6. If this is still needed, it's recommended to do it like this:
--
--            <screen>
--            <prompt># </prompt>ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
--            </screen>
--          '';
--        };
--      } // (optionalAttrs (v == 4) {
--        nat = mkOption {
--          default = true;
--          type = types.bool;
--          description = ''
--            Whether to set-up a basic NAT to enable internet access for the nspawn containers.
--          '';
--        };
--      });
--    in
--      assert elem type [ "veth" "zone" ]; {
--        v4 = mkIPOptions 4;
--        v6 = mkIPOptions 6;
--      } // optionalAttrs (type == "zone") {
--        hostAddresses = mkOption {
--          default = [];
--          type = types.listOf types.str;
--          description = ''
--            Address of the container on the host-side, i.e. the
--            subnet and address assigned to <literal>vz-&lt;name&gt;</literal>.
--          '';
--        };
--      };
--
--  mkImage = name: config:
--    { container = import "${toString config.nixpkgs}/nixos/lib/eval-config.nix" {
--        system = pkgs.system;
--        modules = [
--          ({ pkgs, ... }: {
--            boot.isContainer = true;
--            networking = {
--              hostName = name;
--              useHostResolvConf = false;
--              useDHCP = false;
--              useNetworkd = true;
--            };
--            # We need a static libsudoers if we bind-mount into a user-namespaced
--            # container since the bind-mounts are owned by `nouser:nogroup` then (including
--            # `/nix/store`) and this doesn't like sudo.
--            security.sudo.package = mkDefault pkgs.sudo-nspawn;
--            # FIXME get rid of this hack!
--            # On a test-system I experienced that this service was hanging for no reason.
--            # After a config-activation in ExecReload which affected larger parts of the OS in the
--            # container, `nixops` waited until the timeout was reached. However, the networkd
--            # was routable and the `host0` interface reached the state `configured`. Hence I'd guess
--            # that this is a networkd bug that requires investigation. Until then, I'll leave
--            # this as-is.
--            systemd.services.systemd-networkd-wait-online.serviceConfig.ExecStart = lib.mkForce [
--              ""
--              "/run/current-system/sw/bin/true"
--            ];
--            systemd.network.networks."20-host0" = {
--              matchConfig = {
--                Virtualization = "container";
--                Name = "host0";
--              };
--              linkConfig.RequiredForOnline = "no";
--              dhcpConfig.UseTimezone = "yes";
--              networkConfig = {
--                DHCP = "yes";
--                LLDP = "yes";
--                EmitLLDP = "customer-bridge";
--                LinkLocalAddressing = mkDefault "ipv6";
--              };
--              address = mkIf (cfg.${name}.network != null) (
--                cfg.${name}.network.v4.static.containerPool
--                ++ cfg.${name}.network.v6.static.containerPool
--              );
--            };
--          })
--        ] ++ (config.config);
--        prefix = [ "nixos" "containers" "instances" name "config" ];
--      };
--      inherit config;
--    };
--
--  mkContainer = cfg: let inherit (cfg) container config; in mkMerge [
--    {
--      execConfig = mkMerge [
--        {
--          Boot = false;
--          Parameters = "${container.config.system.build.toplevel}/init";
--          Ephemeral = yesNo config.ephemeral;
--          KillSignal = "SIGRTMIN+3";
--          X-ActivationStrategy = config.activation.strategy;
--          PrivateUsers = mkDefault "pick";
--        }
--        (mkIf (!config.ephemeral) {
--          LinkJournal = mkDefault "guest";
--        })
--      ];
--      filesConfig = mkMerge [
--        { PrivateUsersChown = mkDefault "yes"; }
--        (mkIf config.sharedNix {
--          BindReadOnly = [ "/nix/store" "/nix/var/nix/db" "/nix/var/nix/daemon-socket" ];
--        })
--      ];
--      networkConfig = mkMerge [
--        (mkIf (config.zone != null || config.network != null) {
--          Private = true;
--          VirtualEthernet = "yes";
--        })
--        (mkIf (config.zone != null) {
--          Zone = config.zone;
--        })
--        (mkIf (config.forwardPorts != []) {
--          Port = config.forwardPorts;
--        })
--      ];
--    }
--    (mkIf (!config.sharedNix) {
--      extraDrvConfig = let
--        info = pkgs.closureInfo {
--          rootPaths = [ container.config.system.build.toplevel ];
--        };
--      in pkgs.runCommand "bindmounts.nspawn" { }
--        ''
--          touch $out
--          echo "[Files]" > $out
--
--          cat ${info}/store-paths | while read line
--          do
--            echo "BindReadOnly=$line" >> $out
--          done
--        '';
--    })
--  ];
--
--  images = mapAttrs mkImage cfg;
--in {
--  options.nixos.containers = {
--    zones = mkOption {
--      type = types.attrsOf (types.submodule {
--        options = mkNetworkingOpts "zone";
--      });
--      default = {};
--      description = ''
--        Networking zones for nspawn containers. In this mode, the host-side
--        of the virtual ethernet of a machine is managed by an interface named
--        <literal>vz-&lt;name&gt;</literal>.
--      '';
--    };
--
--    rendered = mkOption {
--      type = types.attrsOf (types.attrsOf types.unspecified);
--      readOnly = true;
--      description = ''
--        Fully rendered configuration of each container. Helpful to introspect the config
--        from outside.
--      '';
--    };
--
--    instances = mkOption {
--      default = {};
--      type = types.attrsOf (types.submodule {
--        options = {
--          sharedNix = mkOption {
--            default = true;
--            type = types.bool;
--            description = ''
--              <warning>
--                <para>Experimental setting! Expect things to break!</para>
--              </warning>
--
--              With this option <emphasis>disabled</emphasis>, only the needed store-paths will
--              be mounted into the container rather than the entire store.
--            '';
--          };
--
--          ephemeral = mkEnableOption "ephemeral container" // {
--            description = ''
--              <literal>ephemeral</literal> means that the container's rootfs will be wiped
--              before every startup. See <citerefentry><refentrytitle>systemd.nspawn</refentrytitle>
--              <manvolnum>5</manvolnum></citerefentry> for further context.
--            '';
--          };
--
--          nixpkgs = mkOption {
--            default = ../../..;
--            type = types.path;
--            description = ''
--              Path to the `nixpkgs`-checkout or channel to use for the container.
--            '';
--          };
--
--          zone = mkOption {
--            type = types.nullOr types.str;
--            default = null;
--            description = ''
--              Name of the networking zone defined by <citerefentry>
--              <refentrytitle>systemd.nspawn</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
--            '';
--          };
--
--          credentials = mkOption {
--            type = types.listOf (types.submodule {
--              options = {
--                id = mkOption {
--                  type = types.str;
--                  description = ''
--                    ID of the credential under which the credential can be referenced by services
--                    inside the container.
--                  '';
--                };
--                path = mkOption {
--                  type = types.str;
--                  description = ''
--                    Path or ID of the credential passed to the container.
--                  '';
--                };
--              };
--            });
--            apply = concatMapStringsSep " " ({ id, path }: "--load-credential=${id}:${path}");
--            default = [];
--            description = ''
--              Credentials using the <literal>LoadCredential=</literal>-feature from
--              <citerefentry><refentrytitle>systemd.exec</refentrytitle><manvolnum>5</manvolnum>
--              </citerefentry>. These will be passed to the container's service-manager
--              and can be used in a service inside a container like
--
--              <programlisting>
--              {
--                <xref linkend="opt-systemd.services._name_.serviceConfig" />.LoadCredential = "foo:foo";
--              }
--              </programlisting>
--
--              where <literal>foo</literal> is the
--              <xref linkend="opt-nixos.containers.instances._name_.credentials._.id" /> of the
--              credential passed to the container.
--
--              See also <citerefentry><refentrytitle>systemd-nspawn</refentrytitle>
--              <manvolnum>1</manvolnum></citerefentry>.
--            '';
--          };
--
--          activation = {
--            strategy = mkOption {
--              type = types.enum [ "none" "reload" "restart" "dynamic" ];
--              default = "dynamic";
--              description = ''
--                Decide whether to <emphasis>restart</emphasis> or <emphasis>reload</emphasis>
--                the container during activation.
--
--                <literal>dynamic</literal> checks whether the <filename>.nspawn</filename>-unit
--                has changed (apart from the init-script) and if that's the case, it will be
--                rebooted, otherwise a restart will happen.
--              '';
--            };
--
--            reloadScript = mkOption {
--              default = null;
--              type = types.nullOr types.path;
--              description = ''
--                Script to run when a container is supposed to be reloaded.
--              '';
--            };
--          };
--
--          network = mkOption {
--            type = types.nullOr (types.submodule {
--              options = recUpdate3
--                (mkNetworkingOpts "veth")
--                (mkStaticNetOpts 4)
--                (mkStaticNetOpts 6);
--            });
--            default = null;
--            description = ''
--              Networking options for a single container. With this option used, a
--              <literal>veth</literal>-pair is created. It's possible to configure a dynamically
--              managed network with private IPv4 and ULA IPv6 the same way like zones.
--              Additionally, it's possible to statically assign addresses to a container here.
--            '';
--          };
--
--          forwardPorts = mkOption {
--            default = [];
--            example = literalExample
--              ''
--                [
--                  { containerPort = 80; hostPort = 8080; protocol = "tcp"; }
--                ]
--              '';
--
--            type = types.listOf (types.submodule {
--              options = {
--                containerPort = mkOption {
--                  type = types.nullOr types.port;
--                  default = null;
--                  description = ''
--                    Port to forward on the container-side. If <literal>null</literal>, the
--                    <xref linkend="opt-nixos.containers.instances._name_.forwardPorts._.hostPort" />-option
--                    will be used.
--                  '';
--                };
--
--                hostPort = mkOption {
--                  type = types.port;
--                  description = ''
--                    Source port on the host-side.
--                  '';
--                };
--
--                protocol = mkOption {
--                  default = "tcp";
--                  type = types.enum [ "udp" "tcp" ];
--                  description = ''
--                    Protocol specifier for the port-forward between host and container.
--                  '';
--                };
--              };
--            });
--
--            apply = map
--              ({ containerPort ? null, hostPort, protocol }:
--                let
--                  host = toString hostPort;
--                  container = if containerPort == null then host else toString containerPort;
--                in
--                  "${protocol}:${host}:${container}");
--
--            description = ''
--              Define port-forwarding from a container to host. See <literal>--port</literal>-section
--              of <citerefentry><refentrytitle>systemd-nspawn</refentrytitle><manvolnum>1</manvolnum>
--              </citerefentry> for further information.
--            '';
--          };
--
--          config = mkOption {
--            description = ''
--              NixOS configuration for the container. See <citerefentry>
--              <refentrytitle>configuration.nix</refentrytitle><manvolnum>5</manvolnum>
--              </citerefentry> for available options.
--            '';
--            default = {};
--            type = mkOptionType {
--              name = "NixOS configuration";
--              merge = const (map (x: rec { imports = [ x.value ]; key = _file; _file = x.file; }));
--            };
--          };
--        };
--      });
--
--      description = ''
--        Attribute set to define <citerefentry><refentrytitle>systemd.nspawn</refentrytitle>
--        <manvolnum>5</manvolnum></citerefentry>-managed containers. With this attribute-set,
--        a network, a shared store and a NixOS configuration can be declared for each running
--        container.
--
--        The container's state is managed in <filename>/var/lib/machines/&lt;name&gt;</filename>.
--        A machine can be started with the
--        <filename>systemd-nspawn@&lt;name&gt;.service</filename>-unit, during runtime it can
--        be accessed with <citerefentry><refentrytitle>machinectl</refentrytitle>
--        <manvolnum>1</manvolnum></citerefentry>.
--
--        Please note that if both <xref linkend="opt-nixos.containers.instances._name_.network" />
--        &amp; <xref linkend="opt-nixos.containers.instances._name_.zone" /> are
--        <literal>null</literal>, the container will use the host's network.
--      '';
--    };
--  };
--
--  config = mkIf (cfg != {}) {
--    assertions = [
--      { assertion = !config.boot.isContainer;
--        description = ''
--          Cannot start containers inside a container!
--        '';
--      }
--    ] ++ (flip concatMap (attrNames config.nixos.containers.instances) (n: let inst = cfg.${n}; in [
--      { assertion = inst.zone != null -> (config.nixos.containers.zones != null && config.nixos.containers.zones ? ${inst.zone});
--        message = ''
--          No configuration found for zone `${inst.zone}'!
--          (Invalid container: ${n})
--        '';
--      }
--      { assertion = inst.zone != null -> dynamicAddrsDisabled inst;
--        message = ''
--          Cannot assign additional generic address-pool to a veth-pair if corresponding
--          container `${n}' already uses zone `${inst.zone}'!
--        '';
--      }
--      { assertion = !inst.sharedNix -> inst.activation.strategy != "reload";
--        message = ''
--          Cannot reload a container with `sharedNix' disabled! As soon as the
--          `BindReadOnly='-options change, a config activation can't be done without a reboot
--          (affected: ${n})!
--        '';
--      }
--    ]));
--
--    services.radvd = {
--      inherit (radvd) config enable;
--    };
--
--    nixos.containers.rendered = mapAttrs (const (x: x.container)) images;
--
--    systemd = {
--      network.networks = mkMerge
--        ((flip mapAttrsToList cfg (name: config: optionalAttrs (config.network != null && config.zone == null) {
--          "20-${ifacePrefix "veth"}-${name}" = {
--            matchConfig = mkMatchCfg "veth" name;
--            address = config.network.v4.addrPool
--              ++ config.network.v6.addrPool
--              ++ optionals (config.network.v4.static.hostAddresses != null)
--                config.network.v4.static.hostAddresses
--              ++ optionals (config.network.v6.static.hostAddresses != null)
--                config.network.v6.static.hostAddresses;
--            networkConfig = mkNetworkCfg (config.network.v4.addrPool != []) config.network.v4.nat;
--          };
--        }))
--        ++ (flip mapAttrsToList config.nixos.containers.zones (name: zone: {
--          "20-${ifacePrefix "zone"}-${name}" = {
--            matchConfig = mkMatchCfg "zone" name;
--            address = zone.v4.addrPool
--              ++ zone.v6.addrPool
--              ++ zone.hostAddresses
--              ++ (flatten (flip mapAttrsToList cfg
--                (name: config: optionals (config.zone != null && config.network != null)
--                  (config.network.v4.static.hostAddresses ++ config.network.v6.static.hostAddresses)
--                )));
--            networkConfig = mkNetworkCfg true zone.v4.nat;
--          };
--        })));
--
--      nspawn = mapAttrs (const mkContainer) images;
--      targets.machines.wants = map (x: "systemd-nspawn@${x}.service") (attrNames cfg);
--      services = listToAttrs (flip map (attrNames cfg) (container:
--        let
--          inherit (cfg.${container}) activation credentials;
--        in nameValuePair "systemd-nspawn@${container}" {
--          preStart = mkBefore ''
--            mkdir -p /var/lib/machines/${container}/{etc,var,nix/var/nix}
--            touch /var/lib/machines/${container}/etc/{os-release,machine-id} || true
--          '';
--
--          partOf = [ "machines.target" ];
--          before = [ "machines.target" ];
--
--          serviceConfig = mkMerge [
--            {
--              # Inherit settings from `systemd-nspawn@.service`.
--              # Workaround since settings from `systemd-nspawn@.service`-settings are not
--              # picked up if an override exists and `systemd-nspawn@ldap` exists.
--              RestartForceExitStatus = 133;
--              Type = "notify";
--              TasksMax = 16384;
--              WatchdogSec = "3min";
--              SuccessExitStatus = 133;
--              Delegate = "yes";
--              KillMode = "mixed";
--              Slice = "machine.slice";
--              DevicePolicy = "closed";
--              DeviceAllow = [
--                "/dev/net/tun rwm"
--                "char-pts rw"
--                "/dev/loop-control rw"
--                "block-loop rw"
--                "block-blkext rw"
--                "/dev/mapper/control rw"
--                "block-device-mapper rw"
--              ];
--              X-ActivationStrategy = activation.strategy;
--              ExecStart = [
--                ""
--                "${config.systemd.package}/bin/systemd-nspawn ${credentials} --quiet --keep-unit --boot --network-veth --settings=override --machine=%i"
--              ];
--            }
--            (mkIf (elem activation.strategy [ "reload" "dynamic" ]) {
--              ExecReload = if activation.reloadScript != null
--                then "${activation.reloadScript}"
--                else "${pkgs.writeShellScriptBin "activate" ''
--                  pid=$(machinectl show ${container} --value --property Leader)
--                  ${pkgs.util-linux}/bin/nsenter -t "$pid" -m -u -U -i -n -p \
--                    -- ${images.${container}.container.config.system.build.toplevel}/bin/switch-to-configuration test
--                ''}/bin/activate";
--            })
--          ];
--        }
--      ));
--    };
--  };
--}
 diff --git a/nixos/modules/virtualisation/containers-next/container-profile.nix b/nixos/modules/virtualisation/containers-next/container-profile.nix
-new file mode 100644
-index 000000000000..da3fbc70c9f3
---- /dev/null
+index da3fbc70c9f3..c55309fac579 100644
+--- a/nixos/modules/virtualisation/containers-next/container-profile.nix
 +++ b/nixos/modules/virtualisation/containers-next/container-profile.nix
-@@ -0,0 +1,43 @@
-+{ pkgs, lib, ... }: with lib; {
-+  config = {
-+    boot.isContainer = true;
-+
-+    # We need a static libsudoers if we bind-mount into a user-namespaced
-+    # container since the bind-mounts are owned by `nouser:nogroup` then (including
-+    # `/nix/store`) and this doesn't like sudo.
-+    security.sudo.package = mkDefault pkgs.sudo-nspawn;
-+
-+    # FIXME get rid of this hack!
-+    # On a test-system I experienced that this service was hanging for no reason.
-+    # After a config-activation in ExecReload which affected larger parts of the OS in the
-+    # container, `nixops` waited until the timeout was reached. However, the networkd
-+    # was routable and the `host0` interface reached the state `configured`. Hence I'd guess
-+    # that this is a networkd bug that requires investigation. Until then, I'll leave
-+    # this as-is.
-+    systemd.services.systemd-networkd-wait-online.serviceConfig.ExecStart = mkForce [
-+      ""
-+      "/run/current-system/sw/bin/true"
-+    ];
-+
-+    networking = {
-+      useHostResolvConf = false;
-+      useDHCP = false;
-+      useNetworkd = true;
-+    };
-+
-+    systemd.network.networks."20-host0" = {
-+      matchConfig = {
-+        Virtualization = "container";
-+        Name = "host0";
-+      };
-+      linkConfig.RequiredForOnline = "no";
-+      dhcpConfig.UseTimezone = "yes";
-+      networkConfig = {
-+        DHCP = "yes";
-+        LLDP = "yes";
-+        EmitLLDP = "customer-bridge";
-+        LinkLocalAddressing = mkDefault "ipv6";
-+      };
-+    };
-+  };
-+}
-diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
-new file mode 100644
-index 000000000000..cfb829f20452
---- /dev/null
-+++ b/nixos/modules/virtualisation/containers-next/default.nix
-@@ -0,0 +1,566 @@
-+{ pkgs, lib, config, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.nixos.containers.instances;
-+
-+  yesNo = x: if x then "yes" else "no";
-+  ifacePrefix = type: if type == "veth" then "ve" else "vz";
-+
-+  dynamicAddrsDisabled = inst:
-+    inst.network == null || inst.network.v4.addrPool == [] && inst.network.v6.addrPool == [];
-+
-+  mkRadvdSection = type: name: v6Pool:
-+    assert elem type [ "veth" "zone" ];
-+    ''
-+      interface ${ifacePrefix type}-${name} {
-+        AdvSendAdvert on;
-+        ${flip concatMapStrings v6Pool (x: ''
-+          prefix ${x} {
-+            AdvOnLink on;
-+            AdvAutonomous on;
-+          };
-+        '')}
-+      };
-+    '';
-+
-+  radvd.enable = "" != stringAsChars (x: if x == " " || x == "\n" then "" else x) radvd.config;
-+
-+  radvd.config = ''
-+    ${concatMapStrings
-+      (x: mkRadvdSection "veth" x cfg.${x}.network.v6.addrPool)
-+      (filter
-+        (n: cfg.${n}.network != null && cfg.${n}.zone == null)
-+        (attrNames cfg))
-+    }
-+    ${concatMapStrings
-+      (x: mkRadvdSection "zone" x config.nixos.containers.zones.${x}.v6.addrPool)
-+      (attrNames config.nixos.containers.zones)
-+    }
-+  '';
-+
-+  mkMatchCfg = type: name:
-+    assert elem type [ "veth" "zone" ]; {
-+      Name = "${ifacePrefix type}-${name}";
-+      Driver = if type == "veth" then "veth" else "bridge";
-+    };
-+
-+  mkNetworkCfg = dhcp: nat: {
-+    LinkLocalAddressing = mkDefault "ipv6";
-+    DHCPServer = yesNo dhcp;
-+    IPMasquerade = yesNo nat;
-+    IPForward = "yes";
-+    LLDP = "yes";
-+    EmitLLDP = "customer-bridge";
-+    IPv6AcceptRA = "no";
-+  };
-+
-+  recUpdate3 = a: b: c:
-+    recursiveUpdate a (recursiveUpdate b c);
-+
-+  mkStaticNetOpts = v:
-+    assert elem v [ 4 6 ]; {
-+      "v${toString v}".static = {
-+        hostAddresses = mkOption {
-+          default = [];
-+          type = types.listOf types.str;
-+          example = literalExample (
-+            if v == 4 then ''[ "10.151.1.1/24" ]''
-+            else ''[ "fd23::/64" ]''
-+          );
-+          description = ''
-+            Address of the container on the host-side, i.e. the
-+            subnet and address assigned to <literal>ve-&lt;name&gt;</literal>.
-+          '';
-+        };
-+        containerPool = mkOption {
-+          default = [];
-+          type = types.listOf types.str;
-+          example = literalExample (
-+            if v == 4 then ''[ "10.151.1.2/24" ]''
-+            else ''[ "fd23::2/64" ]''
-+          );
-+
-+          description = ''
-+            Addresses to be assigned to the container, i.e. the
-+            subnet and address assigned to the <literal>host0</literal>-interface.
-+          '';
-+        };
-+      };
-+    };
-+
-+  mkNetworkingOpts = type:
-+    let
-+      mkIPOptions = v: assert elem v [ 4 6 ]; {
-+        addrPool = mkOption {
-+          type = types.listOf types.str;
-+          default = if v == 4
-+            then [ "0.0.0.0/${toString (if type == "zone" then 24 else 28)}" ]
-+            else [ "::/64" ];
-+
-+          description = ''
-+            Address pool to assign to a network. If
-+            <literal>::/64</literal> or <literal>0.0.0.0/24</literal> is specified,
-+            <citerefentry><refentrytitle>systemd.network</refentrytitle><manvolnum>5</manvolnum>
-+            </citerefentry> will assign an ULA IPv6 or private IPv4 address from
-+            the address-pool of the given size to the interface.
-+
-+            Please note that NATv6 is currently not supported since <literal>IPMasquerade</literal>
-+            doesn't support IPv6. If this is still needed, it's recommended to do it like this:
-+
-+            <screen>
-+            <prompt># </prompt>ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-+            </screen>
-+          '';
-+        };
-+      } // (optionalAttrs (v == 4) {
-+        nat = mkOption {
-+          default = true;
-+          type = types.bool;
-+          description = ''
-+            Whether to set-up a basic NAT to enable internet access for the nspawn containers.
-+          '';
-+        };
-+      });
-+    in
-+      assert elem type [ "veth" "zone" ]; {
-+        v4 = mkIPOptions 4;
-+        v6 = mkIPOptions 6;
-+      } // optionalAttrs (type == "zone") {
-+        hostAddresses = mkOption {
-+          default = [];
-+          type = types.listOf types.str;
-+          description = ''
-+            Address of the container on the host-side, i.e. the
-+            subnet and address assigned to <literal>vz-&lt;name&gt;</literal>.
-+          '';
-+        };
-+      };
-+
-+  mkImage = name: config:
-+    { container = import "${toString config.nixpkgs}/nixos/lib/eval-config.nix" {
-+        system = pkgs.system;
-+        modules = [
-+          ./container-profile.nix
-+          ({ pkgs, ... }: {
-+            networking.hostName = name;
-+            systemd.network.networks."20-host0" = {
-+              address = mkIf (cfg.${name}.network != null) (
-+                cfg.${name}.network.v4.static.containerPool
-+                ++ cfg.${name}.network.v6.static.containerPool
-+              );
-+            };
-+          })
-+        ] ++ (config.config);
-+        prefix = [ "nixos" "containers" "instances" name "config" ];
-+      };
-+      inherit config;
-+    };
-+
-+  mkContainer = cfg: let inherit (cfg) container config; in mkMerge [
-+    {
-+      execConfig = mkMerge [
-+        {
-+          Boot = false;
-+          Parameters = "${container.config.system.build.toplevel}/init";
-+          Ephemeral = yesNo config.ephemeral;
-+          KillSignal = "SIGRTMIN+3";
-+          X-ActivationStrategy = config.activation.strategy;
-+          PrivateUsers = mkDefault "pick";
-+        }
-+        (mkIf (!config.ephemeral) {
-+          LinkJournal = mkDefault "guest";
-+        })
-+      ];
-+      filesConfig = mkMerge [
-+        { PrivateUsersChown = mkDefault "yes"; }
-+        (mkIf config.sharedNix {
-+          BindReadOnly = [ "/nix/store" "/nix/var/nix/db" "/nix/var/nix/daemon-socket" ];
-+        })
-+      ];
-+      networkConfig = mkMerge [
-+        (mkIf (config.zone != null || config.network != null) {
-+          Private = true;
-+          VirtualEthernet = "yes";
-+        })
-+        (mkIf (config.zone != null) {
-+          Zone = config.zone;
-+        })
-+        (mkIf (config.forwardPorts != []) {
-+          Port = config.forwardPorts;
-+        })
-+      ];
-+    }
-+    (mkIf (!config.sharedNix) {
-+      extraDrvConfig = let
-+        info = pkgs.closureInfo {
-+          rootPaths = [ container.config.system.build.toplevel ];
-+        };
-+      in pkgs.runCommand "bindmounts.nspawn" { }
-+        ''
-+          touch $out
-+          echo "[Files]" > $out
-+
-+          cat ${info}/store-paths | while read line
-+          do
-+            echo "BindReadOnly=$line" >> $out
-+          done
-+        '';
-+    })
-+  ];
-+
-+  images = mapAttrs mkImage cfg;
-+in {
-+  options.nixos.containers = {
-+    zones = mkOption {
-+      type = types.attrsOf (types.submodule {
-+        options = mkNetworkingOpts "zone";
-+      });
-+      default = {};
-+      description = ''
-+        Networking zones for nspawn containers. In this mode, the host-side
-+        of the virtual ethernet of a machine is managed by an interface named
-+        <literal>vz-&lt;name&gt;</literal>.
-+      '';
-+    };
-+
-+    rendered = mkOption {
-+      type = types.attrsOf (types.attrsOf types.unspecified);
-+      readOnly = true;
-+      description = ''
-+        Fully rendered configuration of each container. Helpful to introspect the config
-+        from outside.
-+      '';
-+    };
-+
-+    instances = mkOption {
-+      default = {};
-+      type = types.attrsOf (types.submodule {
-+        options = {
-+          sharedNix = mkOption {
-+            default = true;
-+            type = types.bool;
-+            description = ''
-+              <warning>
-+                <para>Experimental setting! Expect things to break!</para>
-+              </warning>
-+
-+              With this option <emphasis>disabled</emphasis>, only the needed store-paths will
-+              be mounted into the container rather than the entire store.
-+            '';
-+          };
-+
-+          ephemeral = mkEnableOption "ephemeral container" // {
-+            description = ''
-+              <literal>ephemeral</literal> means that the container's rootfs will be wiped
-+              before every startup. See <citerefentry><refentrytitle>systemd.nspawn</refentrytitle>
-+              <manvolnum>5</manvolnum></citerefentry> for further context.
-+            '';
-+          };
-+
-+          nixpkgs = mkOption {
-+            default = ../../../..;
-+            type = types.path;
-+            description = ''
-+              Path to the `nixpkgs`-checkout or channel to use for the container.
-+            '';
-+          };
-+
-+          zone = mkOption {
-+            type = types.nullOr types.str;
-+            default = null;
-+            description = ''
-+              Name of the networking zone defined by <citerefentry>
-+              <refentrytitle>systemd.nspawn</refentrytitle><manvolnum>5</manvolnum></citerefentry>.
-+            '';
-+          };
-+
-+          credentials = mkOption {
-+            type = types.listOf (types.submodule {
-+              options = {
-+                id = mkOption {
-+                  type = types.str;
-+                  description = ''
-+                    ID of the credential under which the credential can be referenced by services
-+                    inside the container.
-+                  '';
-+                };
-+                path = mkOption {
-+                  type = types.str;
-+                  description = ''
-+                    Path or ID of the credential passed to the container.
-+                  '';
-+                };
-+              };
-+            });
-+            apply = concatMapStringsSep " " ({ id, path }: "--load-credential=${id}:${path}");
-+            default = [];
-+            description = ''
-+              Credentials using the <literal>LoadCredential=</literal>-feature from
-+              <citerefentry><refentrytitle>systemd.exec</refentrytitle><manvolnum>5</manvolnum>
-+              </citerefentry>. These will be passed to the container's service-manager
-+              and can be used in a service inside a container like
-+
-+              <programlisting>
-+              {
-+                <xref linkend="opt-systemd.services._name_.serviceConfig" />.LoadCredential = "foo:foo";
-+              }
-+              </programlisting>
-+
-+              where <literal>foo</literal> is the
-+              <xref linkend="opt-nixos.containers.instances._name_.credentials._.id" /> of the
-+              credential passed to the container.
-+
-+              See also <citerefentry><refentrytitle>systemd-nspawn</refentrytitle>
-+              <manvolnum>1</manvolnum></citerefentry>.
-+            '';
-+          };
-+
-+          activation = {
-+            strategy = mkOption {
-+              type = types.enum [ "none" "reload" "restart" "dynamic" ];
-+              default = "dynamic";
-+              description = ''
-+                Decide whether to <emphasis>restart</emphasis> or <emphasis>reload</emphasis>
-+                the container during activation.
-+
-+                <literal>dynamic</literal> checks whether the <filename>.nspawn</filename>-unit
-+                has changed (apart from the init-script) and if that's the case, it will be
-+                rebooted, otherwise a restart will happen.
-+              '';
-+            };
-+
-+            reloadScript = mkOption {
-+              default = null;
-+              type = types.nullOr types.path;
-+              description = ''
-+                Script to run when a container is supposed to be reloaded.
-+              '';
-+            };
-+          };
-+
-+          network = mkOption {
-+            type = types.nullOr (types.submodule {
-+              options = recUpdate3
-+                (mkNetworkingOpts "veth")
-+                (mkStaticNetOpts 4)
-+                (mkStaticNetOpts 6);
-+            });
-+            default = null;
-+            description = ''
-+              Networking options for a single container. With this option used, a
-+              <literal>veth</literal>-pair is created. It's possible to configure a dynamically
-+              managed network with private IPv4 and ULA IPv6 the same way like zones.
-+              Additionally, it's possible to statically assign addresses to a container here.
-+            '';
-+          };
-+
-+          forwardPorts = mkOption {
-+            default = [];
-+            example = literalExample
-+              ''
-+                [
-+                  { containerPort = 80; hostPort = 8080; protocol = "tcp"; }
-+                ]
-+              '';
-+
-+            type = types.listOf (types.submodule {
-+              options = {
-+                containerPort = mkOption {
-+                  type = types.nullOr types.port;
-+                  default = null;
-+                  description = ''
-+                    Port to forward on the container-side. If <literal>null</literal>, the
-+                    <xref linkend="opt-nixos.containers.instances._name_.forwardPorts._.hostPort" />-option
-+                    will be used.
-+                  '';
-+                };
-+
-+                hostPort = mkOption {
-+                  type = types.port;
-+                  description = ''
-+                    Source port on the host-side.
-+                  '';
-+                };
-+
-+                protocol = mkOption {
-+                  default = "tcp";
-+                  type = types.enum [ "udp" "tcp" ];
-+                  description = ''
-+                    Protocol specifier for the port-forward between host and container.
-+                  '';
-+                };
-+              };
-+            });
-+
-+            apply = map
-+              ({ containerPort ? null, hostPort, protocol }:
-+                let
-+                  host = toString hostPort;
-+                  container = if containerPort == null then host else toString containerPort;
-+                in
-+                  "${protocol}:${host}:${container}");
-+
-+            description = ''
-+              Define port-forwarding from a container to host. See <literal>--port</literal>-section
-+              of <citerefentry><refentrytitle>systemd-nspawn</refentrytitle><manvolnum>1</manvolnum>
-+              </citerefentry> for further information.
-+            '';
-+          };
-+
-+          config = mkOption {
-+            description = ''
-+              NixOS configuration for the container. See <citerefentry>
-+              <refentrytitle>configuration.nix</refentrytitle><manvolnum>5</manvolnum>
-+              </citerefentry> for available options.
-+            '';
-+            default = {};
-+            type = mkOptionType {
-+              name = "NixOS configuration";
-+              merge = const (map (x: rec { imports = [ x.value ]; key = _file; _file = x.file; }));
-+            };
-+          };
-+        };
-+      });
-+
-+      description = ''
-+        Attribute set to define <citerefentry><refentrytitle>systemd.nspawn</refentrytitle>
-+        <manvolnum>5</manvolnum></citerefentry>-managed containers. With this attribute-set,
-+        a network, a shared store and a NixOS configuration can be declared for each running
-+        container.
-+
-+        The container's state is managed in <filename>/var/lib/machines/&lt;name&gt;</filename>.
-+        A machine can be started with the
-+        <filename>systemd-nspawn@&lt;name&gt;.service</filename>-unit, during runtime it can
-+        be accessed with <citerefentry><refentrytitle>machinectl</refentrytitle>
-+        <manvolnum>1</manvolnum></citerefentry>.
-+
-+        Please note that if both <xref linkend="opt-nixos.containers.instances._name_.network" />
-+        &amp; <xref linkend="opt-nixos.containers.instances._name_.zone" /> are
-+        <literal>null</literal>, the container will use the host's network.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf (cfg != {}) {
-+    assertions = [
-+      { assertion = !config.boot.isContainer;
-+        description = ''
-+          Cannot start containers inside a container!
-+        '';
-+      }
-+    ] ++ (flip concatMap (attrNames config.nixos.containers.instances) (n: let inst = cfg.${n}; in [
-+      { assertion = inst.zone != null -> (config.nixos.containers.zones != null && config.nixos.containers.zones ? ${inst.zone});
-+        message = ''
-+          No configuration found for zone `${inst.zone}'!
-+          (Invalid container: ${n})
-+        '';
-+      }
-+      { assertion = inst.zone != null -> dynamicAddrsDisabled inst;
-+        message = ''
-+          Cannot assign additional generic address-pool to a veth-pair if corresponding
-+          container `${n}' already uses zone `${inst.zone}'!
-+        '';
-+      }
-+      { assertion = !inst.sharedNix -> inst.activation.strategy != "reload";
-+        message = ''
-+          Cannot reload a container with `sharedNix' disabled! As soon as the
-+          `BindReadOnly='-options change, a config activation can't be done without a reboot
-+          (affected: ${n})!
-+        '';
-+      }
-+    ]));
-+
-+    services.radvd = {
-+      inherit (radvd) config enable;
-+    };
-+
-+    nixos.containers.rendered = mapAttrs (const (x: x.container)) images;
-+
-+    systemd = {
-+      network.networks = mkMerge
-+        ((flip mapAttrsToList cfg (name: config: optionalAttrs (config.network != null && config.zone == null) {
-+          "20-${ifacePrefix "veth"}-${name}" = {
-+            matchConfig = mkMatchCfg "veth" name;
-+            address = config.network.v4.addrPool
-+              ++ config.network.v6.addrPool
-+              ++ optionals (config.network.v4.static.hostAddresses != null)
-+                config.network.v4.static.hostAddresses
-+              ++ optionals (config.network.v6.static.hostAddresses != null)
-+                config.network.v6.static.hostAddresses;
-+            networkConfig = mkNetworkCfg (config.network.v4.addrPool != []) config.network.v4.nat;
-+          };
-+        }))
-+        ++ (flip mapAttrsToList config.nixos.containers.zones (name: zone: {
-+          "20-${ifacePrefix "zone"}-${name}" = {
-+            matchConfig = mkMatchCfg "zone" name;
-+            address = zone.v4.addrPool
-+              ++ zone.v6.addrPool
-+              ++ zone.hostAddresses
-+              ++ (flatten (flip mapAttrsToList cfg
-+                (name: config: optionals (config.zone != null && config.network != null)
-+                  (config.network.v4.static.hostAddresses ++ config.network.v6.static.hostAddresses)
-+                )));
-+            networkConfig = mkNetworkCfg true zone.v4.nat;
-+          };
-+        })));
-+
-+      nspawn = mapAttrs (const mkContainer) images;
-+      targets.machines.wants = map (x: "systemd-nspawn@${x}.service") (attrNames cfg);
-+      services = listToAttrs (flip map (attrNames cfg) (container:
-+        let
-+          inherit (cfg.${container}) activation credentials;
-+        in nameValuePair "systemd-nspawn@${container}" {
-+          preStart = mkBefore ''
-+            mkdir -p /var/lib/machines/${container}/{etc,var,nix/var/nix}
-+            touch /var/lib/machines/${container}/etc/{os-release,machine-id} || true
-+          '';
-+
-+          partOf = [ "machines.target" ];
-+          before = [ "machines.target" ];
-+
-+          serviceConfig = mkMerge [
-+            {
-+              # Inherit settings from `systemd-nspawn@.service`.
-+              # Workaround since settings from `systemd-nspawn@.service`-settings are not
-+              # picked up if an override exists and `systemd-nspawn@ldap` exists.
-+              RestartForceExitStatus = 133;
-+              Type = "notify";
-+              TasksMax = 16384;
-+              WatchdogSec = "3min";
-+              SuccessExitStatus = 133;
-+              Delegate = "yes";
-+              KillMode = "mixed";
-+              Slice = "machine.slice";
-+              DevicePolicy = "closed";
-+              DeviceAllow = [
-+                "/dev/net/tun rwm"
-+                "char-pts rw"
-+                "/dev/loop-control rw"
-+                "block-loop rw"
-+                "block-blkext rw"
-+                "/dev/mapper/control rw"
-+                "block-device-mapper rw"
-+              ];
-+              X-ActivationStrategy = activation.strategy;
-+              ExecStart = [
-+                ""
-+                "${config.systemd.package}/bin/systemd-nspawn ${credentials} --quiet --keep-unit --boot --network-veth --settings=override --machine=%i"
-+              ];
-+            }
-+            (mkIf (elem activation.strategy [ "reload" "dynamic" ]) {
-+              ExecReload = if activation.reloadScript != null
-+                then "${activation.reloadScript}"
-+                else "${pkgs.writeShellScriptBin "activate" ''
-+                  pid=$(machinectl show ${container} --value --property Leader)
-+                  ${pkgs.util-linux}/bin/nsenter -t "$pid" -m -u -U -i -n -p \
-+                    -- ${images.${container}.container.config.system.build.toplevel}/bin/switch-to-configuration test
-+                ''}/bin/activate";
-+            })
-+          ];
-+        }
-+      ));
-+    };
-+  };
-+}
+@@ -19,12 +19,13 @@
+       "/run/current-system/sw/bin/true"
+     ];
+ 
++    # Containers are supposed to use systemd-networkd to have a proper
++    # networking stack even during boot-up.
+     networking = {
+       useHostResolvConf = false;
+       useDHCP = false;
+       useNetworkd = true;
+     };
+-
+     systemd.network.networks."20-host0" = {
+       matchConfig = {
+         Virtualization = "container";
 diff --git a/nixos/tests/containers-next-imperative.nix b/nixos/tests/containers-next-imperative.nix
-index 558f596ec3b7..02294c63eb60 100644
+index 02294c63eb60..f36162f49148 100644
 --- a/nixos/tests/containers-next-imperative.nix
 +++ b/nixos/tests/containers-next-imperative.nix
-@@ -26,7 +26,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         in with pkgs; [
+@@ -7,6 +7,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+   nodes =
+     let
+       base = { config, pkgs, ... }: {
++        # Needed to make sure that the DHCPServer of `systemd-networkd' properly works and
++        # can assign IPv4 addresses to containers.
++        time.timeZone = "Europe/Berlin";
++        networking.firewall.allowedUDPPorts = [ 53 67 68 546 547 ];
+         environment.systemPackages = [ pkgs.nixos-nspawn pkgs.jq ];
+         nix.nixPath = [ "nixpkgs=${../..}" ];
+         nix.useSandbox = false;
+@@ -15,6 +19,13 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+         virtualisation.writableStore = true;
+         system.extraDependencies = [ pkgs.hello ];
+ 
++        networking = {
++          useNetworkd = true;
++          useDHCP = false;
++          interfaces.eth0.useDHCP = true;
++          interfaces.eth1.useDHCP = true;
++        };
++
+         # from containers-imperative.nix
+         virtualisation.pathsInNixDB = let
+           emptyContainer = import ../lib/eval-config.nix {
+@@ -27,6 +38,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
            stdenv stdenvNoCC emptyContainer.config.containers.foo.path
            libxslt desktop-file-utils texinfo docbook5 libxml2
--          docbook_xsl_ns xorg.lndir documentation-highlighter
-+          docbook_xsl_ns xorg.lndir documentation-highlighter sudo-nspawn
+           docbook_xsl_ns xorg.lndir documentation-highlighter sudo-nspawn
++          nginxStable coreutils gixy mailcap
          ];
        };
      in {
+@@ -34,6 +46,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+         imports = [ base ];
+         nixos.containers.instances.bar = {
+           config.environment.systemPackages = [ pkgs.hello ];
++          zone = "foo";
++        };
++
++        nixos.containers.zones = {
++          foo.hostAddresses = [ "10.100.200.1/24" ];
+         };
+       };
+       only_imperative = { pkgs, ... }: {
+@@ -41,7 +58,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+       };
+     };
+ 
+-  testScript = ''
++  testScript = let empty = pkgs.writeText "foo.nix" "{ config.nixpkgs = \"${../..}\"; }"; in ''
+     start_all()
+ 
+     def create_container(vm):
+@@ -93,10 +110,30 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+         # expect actual error
+         assert "Experimental `sharedNix'-feature isn't supported for imperative containers!" in out
+ 
++        # Broken state will be left around for debugging purposes,
++        # but must be cleaned up properly, when removing.
++        only_imperative.fail(
++            "nixos-nspawn --show-trace create bar ${empty}"
++        )
++        only_imperative.succeed("nixos-nspawn remove bar")
++        only_imperative.succeed(
++            "nixos-nspawn create bar ${empty}"
++        )
++
+     with subtest("Update / Rollback"):
++        out = only_imperative.fail(
++            "nixos-nspawn 2>&1 create bar23 ${pkgs.writeText "bar23.nix" ''
++              {
++                config.activation.strategy = "dynamic";
++                config.nixpkgs = "${../..}";
++              }
++            ''}"
++        )
++
++        assert "`dynamic` is currently not supported!" in out
+         only_imperative.succeed("systemd-run -M foo --pty --quiet /bin/sh --login -c 'hello'")
+-        only_imperative.succeed(
+-            "nixos-nspawn update foo --config ${pkgs.writeText "foo2.nix" ''
++        out = only_imperative.succeed(
++            "nixos-nspawn update 2>&1 foo --reload --config ${pkgs.writeText "foo2.nix" ''
+               {
+                 config.nixpkgs = "${../..}";
+                 config.config = { pkgs, ... }: {};
+@@ -104,18 +141,101 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+             ''}"
+         )
+ 
+-        profile_actual = only_imperative.succeed(
+-            "readlink -f /nix/var/nix/profiles/per-nspawn/foo/system/bin/switch-to-configuration"
+-        ).strip()
++        assert "Reloading container foo" in out
+ 
+-        only_imperative.succeed(
+-            f"nsenter -t $(machinectl show foo --property Leader --value) -m -u -U -i -n -p -- {profile_actual} test"
++        only_imperative.fail(
++            "systemd-run -M foo --pty --quiet /bin/sh --login -c 'hello'"
+         )
+ 
++        only_imperative.succeed("test 2 = \"$(nixos-nspawn list-generations foo | wc -l)\"")
++        only_imperative.succeed("nixos-nspawn rollback foo --reload")
++
++        only_imperative.wait_until_succeeds("systemd-run -M foo --pty --quiet /bin/sh --login -c 'hello'")
++
++        # Existing container cannot be re-created
+         only_imperative.fail(
+-            "systemd-run -M foo --pty --quiet /bin/sh --login -c 'hello'"
++            "nixos-nspawn create foo ${empty}"
++        )
++
++    with subtest("Networking"):
++        # Container is in the host network-namespace by default, so no own IP.
++        only_imperative.fail("ping -c4 foo")
++        out = only_imperative.succeed(
++            "nixos-nspawn create foonet ${pkgs.writeText "foo2.nix" ''
++              {
++                config.nixpkgs = "${../..}";
++                config.config = { pkgs, ... }: { services.nginx.enable = true; networking.firewall.allowedTCPPorts = [ 80 ]; };
++                config.network = {};
++                config.forwardPorts = [ { hostPort = 8080; containerPort = 80; } ];
++              }
++            ''}"
++        )
++
++        assert "Warning: IPv6 SLAAC currently not supported for imperative containers!" in out
++
++        # RFC1918 private IP assigned via DHCP
++        only_imperative.wait_until_succeeds("ping -c4 foonet")
++
++        only_imperative.succeed("curl --fail -i >&2 foonet:80")
++        host_ip = only_imperative.succeed("ip --json a s ve-foonet | jq '.[].addr_info|.[]|select(.local|startswith(\"192.168\"))|.local' -r").strip()
++        only_imperative.succeed(f"curl --fail -i >&2 {host_ip}:8080")
++
++        only_imperative.succeed("test -e /etc/systemd/network/20-ve-foonet.network")
++
++        # Proper cleanup
++        only_imperative.succeed("nixos-nspawn remove foonet")
++        only_imperative.wait_until_fails("ping -c4 foonet")
++        only_imperative.fail("test -e /etc/systemd/network/20-ve-foonet.network")
++
++        imperative_and_declarative.succeed(
++            "nixos-nspawn create foozone ${pkgs.writeText "foo2.nix" ''
++              {
++                config.nixpkgs = "${../..}";
++                config.config = { pkgs, ... }: { services.nginx.enable = true; networking.firewall.allowedTCPPorts = [ 80 ]; };
++                config.network = {};
++                config.zone = "foo";
++              }
++            ''}"
++        )
++
++        imperative_and_declarative.wait_until_succeeds("ip a s vb-foozone")
++        imperative_and_declarative.fail("ip a s ve-foozone")
++
++        # Don't start a container if zone does not exist
++        imperative_and_declarative.fail(
++            "nixos-nspawn create foozone2 ${pkgs.writeText "foo2.nix" ''
++              {
++                config.nixpkgs = "${../..}";
++                config.config = { pkgs, ... }: { services.nginx.enable = true; networking.firewall.allowedTCPPorts = [ 80 ]; };
++                config.network = {};
++                config.zone = "foo2";
++              }
++            ''}"
++        )
++
++    with subtest("Removal"):
++        only_imperative.succeed("nixos-nspawn remove foo")
++        only_imperative.fail("systemd-run -M foo --pty --quiet /bin/sh --login -c 'hello'")
++        only_imperative.fail("test -e /etc/systemd/nspawn/foo.nspawn")
++
++    with subtest("Static networking"):
++        only_imperative.succeed(
++            "nixos-nspawn create foonet2 ${pkgs.writeText "foonet2.nix" ''
++              {
++                config.nixpkgs = "${../..}";
++                config.network.v4.static = {
++                  containerPool = [ "10.42.42.2/24" ];
++                  hostAddresses = [
++                    "10.42.42.1/24"
++                  ];
++                };
++              }
++            ''}"
+         )
+ 
++        only_imperative.wait_until_succeeds("ping >&2 -c4 10.42.42.2")
++        only_imperative.succeed("machinectl status foonet2 | grep 10.42.42.2")
++
+     only_imperative.shutdown()
+     imperative_and_declarative.shutdown()
+   '';
+diff --git a/nixos/tests/containers-next.nix b/nixos/tests/containers-next.nix
+index b7f7616a2172..a759cc81ccf0 100644
+--- a/nixos/tests/containers-next.nix
++++ b/nixos/tests/containers-next.nix
+@@ -168,9 +168,9 @@ in {
+       container0 = {
+         network.v6.static = {
+           containerPool = [ "fd24::2/64" ];
+-            hostAddresses = [
+-              "fd24::3/64"
+-            ];
++          hostAddresses = [
++            "fd24::3/64"
++          ];
+         };
+         network.v6.addrPool = lib.mkForce [];
+         credentials = [
 diff --git a/pkgs/tools/virtualization/nixos-nspawn/eval-container.nix b/pkgs/tools/virtualization/nixos-nspawn/eval-container.nix
-index 5e2779cee427..e13cc3fcec2f 100644
+index e13cc3fcec2f..f7a870b7fff4 100644
 --- a/pkgs/tools/virtualization/nixos-nspawn/eval-container.nix
 +++ b/pkgs/tools/virtualization/nixos-nspawn/eval-container.nix
-@@ -2,7 +2,7 @@
- 
- let
-   lib = import (nixpkgs + "/lib");
--  module = import (nixpkgs + "/nixos/modules/virtualisation/containers-next.nix");
-+  module = import (nixpkgs + "/nixos/modules/virtualisation/containers-next");
-   neededOptions = (module {
-     pkgs = null;
-     config = null;
-@@ -16,40 +16,12 @@ let
+@@ -12,23 +12,38 @@ let
+   dummy = (import (nixpkgs + "/lib")).evalModules {
+     modules = [
+       (nixpkgs + "/nixos/modules/misc/assertions.nix")
+-      { options = builtins.removeAttrs neededOptions [ "rendered" ]; }
++      { options = (builtins.removeAttrs neededOptions [ "rendered" ]); }
        {
          instances.imperative = lib.mkMerge [
            config
--          {
--            config.boot.isContainer = true;
--            nixpkgs = lib.mkDefault nixpkgs;
--            # FIXME get rid of this hack!
--            # On a test-system I experienced that this service was hanging for no reason.
--            # After a config-activation in ExecReload which affected larger parts of the OS in the
--            # container, `nixops` waited until the timeout was reached. However, the networkd
--            # was routable and the `host0` interface reached the state `configured`. Hence I'd guess
--            # that this is a networkd bug that requires investigation. Until then, I'll leave
--            # this as-is.
--            config.systemd.services.systemd-networkd-wait-online.serviceConfig.ExecStart = lib.mkForce [
--              ""
--              "/run/current-system/sw/bin/true"
--            ];
--            config.networking = {
--              useHostResolvConf = false;
--              useDHCP = false;
--              useNetworkd = true;
--            };
--            config.systemd.network.networks."20-host0" = {
--              matchConfig = {
--                Virtualization = "container";
--                Name = "host0";
--              };
--              linkConfig.RequiredForOnline = "no";
--              dhcpConfig.UseTimezone = "yes";
--              networkConfig = {
--                DHCP = "yes";
--                LLDP = "yes";
--                EmitLLDP = "customer-bridge";
--                LinkLocalAddressing = lib.mkDefault "ipv6";
--              };
--            };
--          }
-+          { nixpkgs = lib.mkDefault nixpkgs; }
-+        ];
-+      }
-+      {
-+        instances.imperative.config.imports = [
-+          (nixpkgs + "/nixos/modules/virtualisation/containers-next/container-profile.nix")
+-          { nixpkgs = lib.mkDefault nixpkgs; }
++          {
++            nixpkgs = lib.mkDefault nixpkgs;
++            activation.strategy = lib.mkDefault "restart";
++          }
          ];
        }
+-      {
++      ({ config, ... }: {
+         instances.imperative.config.imports = [
+-          (nixpkgs + "/nixos/modules/virtualisation/containers-next/container-profile.nix")
++          (import (nixpkgs + "/nixos/modules/virtualisation/containers-next/container-profile.nix"))
++          {
++            systemd.network = {
++              networks."20-host0".address =
++                (if config.instances.imperative.network != null
++                  then config.instances.imperative.network.v6.static.containerPool
++                    ++ config.instances.imperative.network.v4.static.containerPool
++                  else []);
++            };
++          }
+         ];
+-      }
++      })
        ({ config, ... }: {
+         assertions = [
+           { assertion = config.instances.imperative.sharedNix;
+             message = "Experimental `sharedNix'-feature isn't supported for imperative containers!";
+           }
++          { assertion = config.instances.imperative.activation.strategy != "dynamic";
++            message = "`dynamic` is currently not supported!";
++          }
+         ];
+       })
+     ];
+diff --git a/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py b/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
+index 19ecf63ec8d5..28fb25ccf66c 100755
+--- a/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
++++ b/pkgs/tools/virtualization/nixos-nspawn/nixos-nspawn.py
+@@ -1,10 +1,6 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -p python3 -i python3 python3Packages.rich
+ 
+-# TODO
+-# * support for extra-options
+-# * activation
+-
+ from argparse import ArgumentParser
+ from configparser import ConfigParser, Interpolation
+ from glob import glob
+@@ -154,7 +150,7 @@ class Container:
+         return 'imperative' if self.is_imperative() else 'declarative'
+ 
+     def list_generations(self):
+-        profile_dir = f"{PROFILE_BASE}/{self.name}"
++        profile_dir = self.__profile_dir()
+         run([
+             "nix-env",
+             "-p",
+@@ -162,8 +158,10 @@ class Container:
+             "--list-generations"
+         ], log_raw=True)
+ 
+-    def rollback(self):
+-        profile_dir = f"{PROFILE_BASE}/{self.name}"
++    def rollback(self, strategy=None):
++        data = self.__cfg_repr()
++
++        profile_dir = self.__profile_dir()
+         run([
+             "nix-env",
+             "-p",
+@@ -171,6 +169,12 @@ class Container:
+             "--rollback"
+         ], log_raw=True)
+ 
++        self.__activate(
++            data=data,
++            path=self.__nix_path(),
++            strategy=strategy
++        )
++
+     def remove(self):
+         logging.info(f"Removing {self.name}...")
+         run(["machinectl", "poweroff", self.name], must_succeed=False)
+@@ -178,8 +182,9 @@ class Container:
+         logging.info(f"Removing nspawn unit {self.path}")
+         try:
+             remove(self.path)
++            remove(f'/etc/systemd/network/20-ve-{self.name}.network')
+         except FileNotFoundError:
+-            logging.warn(f"{self.path} doesn't exist! Continuing with cleanup anyways")
++            logging.warn(f"{self.path} or network unit doesn't exist! Continuing with cleanup anyways")
+ 
+         rmtree(f"{PROFILE_BASE}/{self.name}", ignore_errors=True)
+ 
+@@ -195,7 +200,7 @@ class Container:
+                     f"Profile for {self.name} already exists! Perhaps some dirty state? Try removing with `remove'."
+                 )
+         else:
+-            profile_dir = f"{PROFILE_BASE}/{self.name}"
++            profile_dir = self.__profile_dir()
+ 
+         eval_code = getenv('NIXOS_NSPAWN_EVAL', '@eval@')
+         trace_arg = None if not show_trace else "--show-trace"
+@@ -207,41 +212,66 @@ class Container:
+             args.append(trace_arg)
+         run(args)
+ 
+-        return path.realpath(f"{profile_dir}/system")
++        return self.__nix_path()
+ 
+-    def install_container(self, nix_expr, update=False, show_trace=False):
++    def install_container(self, nix_expr, update=False, show_trace=False, strategy=None):
+         if not self.pending and not update:
+             raise Exception(f"Container {self.name} already exists!")
+ 
+-        path = self.build_nixos_config(nix_expr, update, show_trace)
+-
+-        with open(f"{path}/data") as f:
+-            data = loads(f.read())
++        path_ = self.build_nixos_config(nix_expr, update, show_trace)
++        data = self.__cfg_repr()
+ 
+         makedirs("/etc/systemd/nspawn", exist_ok=True)
+ 
++        if data['zone'] is not None and not path.exists(f"/sys/class/net/vz-{data['zone']}"):
++            raise Exception(f"Virtual zone {data['zone']} does not exist!")
++
+         zone = "" if data['zone'] is None else f"Zone={data['zone']}"
+         ephemeral = "" if not data['ephemeral'] else "Ephemeral=true"
+         link_journal = "" if ephemeral != "" else "LinkJournal=guest"
++        private_network_text = "" if data['network'] is None else "Private=true\nVirtualEthernet=true"
+         port_text = ""
+         for p in data['forwardPorts']:
+             port_text += f"Port={p}\n"
+ 
+-        if data['network'] is not None:
+-            network_file = f'/etc/systemd/network/20-ve-{self.name}'
++        if data['network'] is not None and data['zone'] is None:
++            network_file = f'/etc/systemd/network/20-ve-{self.name}.network'
++            nat_text = "IPMasquerade=yes" if data['network']['v4']['nat'] else ""
++            addr_text = ""
++            if data['network']['v6']['addrPool'] != []:
++                print('Warning: IPv6 SLAAC currently not supported for imperative containers!')
++
++            network_cfgs = [
++                data['network']['v4']['addrPool'],
++                data['network']['v6']['addrPool'],
++                data['network']['v4']['static']['hostAddresses'],
++                data['network']['v6']['static']['hostAddresses'],
++            ]
++            for ips in network_cfgs:
++                if ips != []:
++                    addr_text += "".join(f"Address={i}\n" for i in ips)
++
+             with open(network_file, 'w+') as f:
+                 f.write(f"""
+ [Match]
+ Driver=veth
+ Name=ve-{self.name}
+ [Network]
++{addr_text}
++DHCPServer=yes
++EmitLLDP=customer-bridge
++IPForward=yes
++{nat_text}
++LLDP=yes
+ """)
+ 
++            run(["systemctl", "restart", "systemd-networkd"])
++
+         with open(self.path, 'w+') as f:
+             f.write(f"""
+ [Exec]
+ Boot=false
+-Parameters={path}/init
++Parameters={path_}/init
+ PrivateUsers=yes
+ X-ActivationStrategy={data['activation']['strategy']}
+ X-Imperative=1
+@@ -255,6 +285,7 @@ PrivateUsersChown=yes
+ [Network]
+ {zone}
+ {port_text}
++{private_network_text}
+ """)
+ 
+         logging.info(f"Creating state-directory {self.name}")
+@@ -263,9 +294,40 @@ PrivateUsersChown=yes
+             open(f"/var/lib/machines/{self.name}/etc/os-release", 'w').close()
+ 
+         self.pending = False
+-        logging.info(f"Booting new container {self.name}")
+         sync()
+-        run(["machinectl", "start", self.name])
++
++        if update:
++            self.__activate(data, path_, strategy)
++        else:
++            logging.info(f"Booting new container {self.name}")
++            run(["machinectl", "start", self.name])
++
++    def __activate(self, data, path, strategy):
++        if strategy is None:
++            strategy = data['activation']['strategy']
++        if strategy == 'restart':
++            logging.info(f"Rebooting container {self.name}")
++            run(["machinectl", "reboot", self.name])
++        else:
++            logging.info(f"Reloading container {self.name}")
++            pid, _ = run(
++                ['machinectl', 'show', self.name, '--property', 'Leader', '--value'],
++                return_stdout=True
++            )
++            run([
++                "nsenter",
++                "-t",
++                pid.strip(),
++                "-m",
++                "-u",
++                "-U",
++                "-i",
++                "-n",
++                "-p",
++                "--",
++                f"{path}/bin/switch-to-configuration",
++                "test"
++            ])
+ 
+     def __machinectl_property(self, prop, default='<unknown>'):
+         str_ret, exit = run(
+@@ -297,6 +359,16 @@ PrivateUsersChown=yes
+         self.files = extract('Files', parser)
+         self.network = extract('Network', parser)
+ 
++    def __profile_dir(self):
++        return f"{PROFILE_BASE}/{self.name}"
++
++    def __nix_path(self):
++        return path.realpath(f"{self.__profile_dir()}/system")
++
++    def __cfg_repr(self):
++        with open(f"{self.__nix_path()}/data") as f:
++            return loads(f.read())
++
+ 
+ def create_container(name, expect_imperative=False, pending=False):
+     container = Container(
+@@ -335,11 +407,12 @@ def op_list(args):
+ def op_update(args):
+     name = args.name
+     cfg = args.config
++    strategy = 'reload' if args.reload else ('restart' if args.restart else None)
+ 
+     create_container(
+         name,
+         expect_imperative=True
+-    ).install_container(cfg, update=True, show_trace=args.show_trace)
++    ).install_container(cfg, update=True, show_trace=args.show_trace, strategy=strategy)
+ 
+ 
+ def op_remove(args):
+@@ -359,7 +432,8 @@ def op_list_gens(args):
+ 
+ 
+ def op_rollback(args):
+-    create_container(args.name, expect_imperative=True).rollback()
++    strategy = 'reload' if args.reload else ('restart' if args.restart else None)
++    create_container(args.name, expect_imperative=True).rollback(strategy=strategy)
+ 
+ 
+ if __name__ == '__main__':
+@@ -393,6 +467,8 @@ if __name__ == '__main__':
+     # expression (as used by `create`) to it.
+     update = cmd.add_parser('update')
+     update.add_argument('name', help='Name of the container')
++    update.add_argument('--reload', help='Whether to reload the container', action='store_true')
++    update.add_argument('--restart', help='Whether to restart the container', action='store_true')
+     update.add_argument('--config', help='Configuration file to use to update the container')
+ 
+     # Wrapper for `nix-env --list-generations` on an imperative container.
+@@ -402,6 +478,8 @@ if __name__ == '__main__':
+     # Wrapper for `nix-env --rollback` on an imperative container.
+     rollback = cmd.add_parser('rollback')
+     rollback.add_argument('name', help='Name of the container')
++    rollback.add_argument('--reload', help='Whether to reload the container', action='store_true')
++    rollback.add_argument('--restart', help='Whether to restart the container', action='store_true')
+ 
+     args = parser.parse_args()
+     dst = args.subcmd
