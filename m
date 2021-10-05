@@ -1,46 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] util-linux: replace "minimal" opt with more outputs
-Date: Tue, 05 Oct 2021 17:22:13 +0000
-Message-ID: <140647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] util-linux: fix uuidd runtime directory
+Date: Tue, 05 Oct 2021 17:22:14 +0000
+Message-ID: <140647.patch.1137455f2735@nixpkgs.nixlore.dev>
+In-Reply-To: <140647@nixpkgs.nixlore.dev>
+References: <140647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140647/commits/1137455f2735cfee0c2afe64c24e0427b64f1703
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Quoting uuidd(8), as generated prior to this commit:
 
-See commit messages for more details, but broadly:
+> By default, the pid file is written to
+> /nix/store/6ig1awrlxd‐nadna38kxgfvds9kfr6ny2-util-linux-2.36.2/var/run/uuidd/uuidd.pid.
 
-The "minimal" argument just removed some files to reduce package
-size.  Now that we have multiple output derivations in Nixpkgs (we
-didn't when "minimal" was added), we can just throw more outputs at
-this problem and get the same effect, with the advantage that those
-files are actually there, available for download without a rebuild, if
-they're ever needed.
-
-I've tested that with this change, there's no difference in the
-closure size of util-linuxMinimal.bin.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+That's not right...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140647
-base-commit: f4ec0a418f298c24b15bce747d7c7c825a5a9c72
+ pkgs/os-specific/linux/util-linux/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 073f94267b7f..089788aa8be3 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
+   # somewhat risky because we have to consider that mount can setuid
+   # root...
+   configureFlags = [
++    "--localstatedir=/var"
+     "--enable-write"
+     "--enable-last"
+     "--enable-mesg"
