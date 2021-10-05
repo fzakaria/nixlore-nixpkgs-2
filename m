@@ -1,34 +1,74 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray-domain-list-community: init at 20211005
-Date: Tue, 05 Oct 2021 02:55:23 +0000
-Message-ID: <140555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray-domain-list-community: init at 20211103073737
+Date: Tue, 05 Oct 2021 02:55:24 +0000
+Message-ID: <140555.patch.aefde7c02ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <140555@nixpkgs.nixlore.dev>
+References: <140555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140555/commits/aefde7c02ad52936ddea6bdfe66537625fd859ad
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140555
-base-commit: 516b49155ed88965bf02a61c6a70fc255ce5409c
+ .../v2ray-domain-list-community/default.nix   | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/data/misc/v2ray-domain-list-community/default.nix
+
+diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+new file mode 100644
+index 000000000000..bff703563d4b
+--- /dev/null
++++ b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, buildGoModule, fetchFromGitHub, lib }:
++
++let
++  generator = buildGoModule rec {
++    pname = "v2ray-domain-list-community";
++    version = "20211103073737";
++    src = fetchFromGitHub {
++      owner = "v2fly";
++      repo = "domain-list-community";
++      rev = version;
++      sha256 = "sha256-NYgEXbow16w+XMRjbQG1cIn/BjPbbcj+uzb4kcVR6eI=";
++    };
++    vendorSha256 = "sha256-JuLU9v1ukVfAEtz07tGk66st1+sO4SBz83BlK3IPQwU=";
++    meta = with lib; {
++      description = "community managed domain list";
++      homepage = "https://github.com/v2fly/domain-list-community";
++      license = licenses.mit;
++      maintainers = with maintainers; [ nickcao ];
++    };
++  };
++in
++stdenv.mkDerivation {
++  inherit (generator) pname version src meta;
++  buildPhase = ''
++    runHook preBuild
++    ${generator}/bin/domain-list-community -datapath $src/data --exportlists=category-ads-all,tld-cn,cn,tld-\!cn,geolocation-\!cn,apple,icloud
++    runHook postBuild
++  '';
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 dlc.dat $out/share/v2ray/geosite.dat
++    runHook postInstall
++  '';
++  passthru.generator = generator;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c26fa534310d..020cdbc4ee63 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10265,6 +10265,8 @@ with pkgs;
+ 
+   v2ray = callPackage ../tools/networking/v2ray { };
+ 
++  v2ray-domain-list-community = callPackage ../data/misc/v2ray-domain-list-community { };
++
+   vacuum = callPackage ../applications/networking/instant-messengers/vacuum {};
+ 
+   vampire = callPackage ../applications/science/logic/vampire {};
