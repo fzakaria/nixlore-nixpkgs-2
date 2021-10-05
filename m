@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
-Date: Tue, 05 Oct 2021 09:06:29 +0000
-Message-ID: <140281.c934215216@nixpkgs.nixlore.dev>
-In-Reply-To: <140281@nixpkgs.nixlore.dev>
-References: <140281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: init at 20211005
+Date: Tue, 05 Oct 2021 09:12:57 +0000
+Message-ID: <140555.rc722045346@nixpkgs.nixlore.dev>
+In-Reply-To: <140555.patch.aefde7c02ad5@nixpkgs.nixlore.dev>
+References: <140555@nixpkgs.nixlore.dev> <140555.patch.aefde7c02ad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-934215216
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140555#discussion_r722045346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hardened plan sounds fine to me.  I'm happy to be in the maintainer team
-so I get pinged if I'm around, as long as everybody has the expectation
-going in that I don't often find the time to do kernel patch releases.
+> diff --git a/pkgs/data/misc/v2ray-domain-list-community/default.nix b/pkgs/data/misc/v2ray-domain-list-community/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "sha256-sx+UtoLXjc+pV1t2FhJq7NsU3d3FM6Mb9kYqyWQBYrY=";
+> +  };
+> +  meta = with lib; {
+> +    description = "community managed domain list";
+> +    homepage = "https://github.com/v2fly/domain-list-community";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ nickcao ];
+> +  };
+
+All this does not belong into the let in.
