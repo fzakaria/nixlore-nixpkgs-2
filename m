@@ -1,34 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python39Packages.spacy: 3.0.6 -> 3.1.3 and fix build
-Date: Tue, 05 Oct 2021 15:05:58 +0000
-Message-ID: <140626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python39Packages.spacy-transformers: 1.0.2 -> 1.0.6
+Date: Tue, 05 Oct 2021 15:05:59 +0000
+Message-ID: <140626.patch.bd4a2fc8d28a@nixpkgs.nixlore.dev>
+In-Reply-To: <140626@nixpkgs.nixlore.dev>
+References: <140626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140626/commits/bd4a2fc8d28adb283807ab7ed945a12c94a854ec
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140626
-base-commit: b21b2e38ef8b285f4eaa1cfd52dd852e4ca71fa3
+ .../python-modules/spacy-transformers/default.nix          | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
+index c13ca4072074..94e7410d6c79 100644
+--- a/pkgs/development/python-modules/spacy-transformers/default.nix
++++ b/pkgs/development/python-modules/spacy-transformers/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , buildPythonPackage
+ , pytorch
++, pythonOlder
+ , spacy
+ , spacy-alignments
+ , srsly
+@@ -11,11 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "spacy-transformers";
+-  version = "1.0.2";
++  version = "1.0.6";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AYshH2trMTgeSkAPRb6wRWpm4gA5FaKV2NJd+PhzAy4=";
++    sha256 = "sha256-zkpSaiqb0wUTugmbeREVJyZzv5qxXXw4YFBpXzdSUXE=";
+   };
+ 
+   propagatedBuildInputs = [
