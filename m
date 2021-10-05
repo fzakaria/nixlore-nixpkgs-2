@@ -1,15 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.perl: fix build
-Date: Tue, 05 Oct 2021 19:10:17 +0000
-Message-ID: <138553.merged.1633461017@nixpkgs.nixlore.dev>
-In-Reply-To: <138553@nixpkgs.nixlore.dev>
-References: <138553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wandb: init at 0.12.7
+Date: Tue, 05 Oct 2021 21:42:11 +0000
+Message-ID: <138474.rc722728588@nixpkgs.nixlore.dev>
+In-Reply-To: <138474.rc722166758@nixpkgs.nixlore.dev>
+References: <138474@nixpkgs.nixlore.dev> <138474.rc722166758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138553
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474#discussion_r722728588
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807370df9481804598f06c9e17020cdb7f974a18.
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  # The wandb requirements.txt does not distinguish python2/3 dependencies. We
+> +  # need to drop the subprocess32 dependency when building for python3.
+> +  patchPhase = lib.optional python.isPy3 ''
+> +    sed -i 's/^subprocess32>=.*//' requirements.txt
+> +  '';
+> +
+> +  # git is not a setup.py dependency of wandb, but wandb does expect git to be
+> +  # in PATH.
+
+For better or worse, I believe that the git invocation is happening through `GitPython`, so if we want to patch the invocation it should happen in that derivation.
