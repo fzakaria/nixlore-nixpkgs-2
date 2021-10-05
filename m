@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr_3: 3.1.1 -> 3.1.2
-Date: Tue, 05 Oct 2021 08:39:51 +0000
-Message-ID: <140556.merged.1633423191@nixpkgs.nixlore.dev>
-In-Reply-To: <140556@nixpkgs.nixlore.dev>
-References: <140556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.9.2 -> 0.9.3
+Date: Tue, 05 Oct 2021 08:40:28 +0000
+Message-ID: <140571.c934194570@nixpkgs.nixlore.dev>
+In-Reply-To: <140571@nixpkgs.nixlore.dev>
+References: <140571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140556
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140571#issuecomment-934194570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d1ceb76c699854929324ec2dcaf57c614247bd2.
+@abathur maybe add yourself as a maintainer so that we don't break resholve.
