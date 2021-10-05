@@ -1,35 +1,22 @@
-From: "Dane Lipscombe" <dane@lipscombe.com.au>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add dlip
-Date: Tue, 05 Oct 2021 21:37:40 +0000
-Message-ID: <140683.patch.b54322135986@nixpkgs.nixlore.dev>
-In-Reply-To: <140683@nixpkgs.nixlore.dev>
-References: <140683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Tue, 05 Oct 2021 21:52:47 +0000
+Message-ID: <140627.c934900591@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140683/commits/b54322135986f717787468c5e0934d9f110bd961
-X-GitHub-Login: dlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-934900591
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+hydra-check fails now with the following:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 07d76c8f343a..40acf1967554 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2832,6 +2832,12 @@
-     githubId = 28980797;
-     name = "David Leslie";
-   };
-+  dlip = {
-+    email = "dane@lipscombe.com.au";
-+    github = "dlip";
-+    githubId = 283316;
-+    name = "Dane Lipscombe";
-+  };
-   dmalikov = {
-     email = "malikov.d.y@gmail.com";
-     github = "dmalikov";
+```
+hydracheck/cli.py:26: error:(B Library stubs not installed for (B"requests"(B (or incompatible with Python 3.9)(B
+hydracheck/cli.py:26: note:(B Hint: (B"python3 -m pip install types-requests"(B(B
+hydracheck/cli.py:26: note:(B (or run (B"mypy --install-types"(B to install all missing stub packages)(B
+hydracheck/cli.py:26: note:(B See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports(B(B
+```
