@@ -1,16 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: add support for tray icon
-Date: Tue, 05 Oct 2021 01:18:05 +0000
-Message-ID: <140515.c933981985@nixpkgs.nixlore.dev>
-In-Reply-To: <140515@nixpkgs.nixlore.dev>
-References: <140515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
+Date: Tue, 05 Oct 2021 01:27:20 +0000
+Message-ID: <140545.c933985000@nixpkgs.nixlore.dev>
+In-Reply-To: <140545@nixpkgs.nixlore.dev>
+References: <140545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140515#issuecomment-933981985
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545#issuecomment-933985000
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin thank you, that's good stuff.
-I tested and there seems to be one issue. Potentially wrapper breaks some solar arg0 detection and solaar-cli runs GUI with no argument.
+Due to this causing a mass rebuild, it needs to target staging.
