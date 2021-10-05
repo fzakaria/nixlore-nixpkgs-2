@@ -1,17 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/nextcloud: Add option for using object storage as primary storage
-Date: Tue, 05 Oct 2021 06:59:31 +0000
-Message-ID: <139604.r771045733@nixpkgs.nixlore.dev>
+Date: Tue, 05 Oct 2021 07:13:41 +0000
+Message-ID: <139604.c934131955@nixpkgs.nixlore.dev>
 In-Reply-To: <139604@nixpkgs.nixlore.dev>
 References: <139604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#pullrequestreview-771045733
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139604#issuecomment-934131955
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apart from a minor nitpick, the change is looking good now.
+> assuming you allow maintainers to push to this branch
 
-I'd like to test it against an S3 bucket (I'll get to it today or later this week), then we can merge. When I check it out locally, I can fix the styling-issue I pointed out by myself (assuming you allow maintainers to push to this branch).
+Is that what this refers to?
+
+![Screenshot from 2021-10-05 17-12-55](https://user-images.githubusercontent.com/4587373/135976883-ffe28628-c2ad-4748-8f73-977304290724.png)
+
+Either way, I've had a go at addressing the styling nit just in case.
