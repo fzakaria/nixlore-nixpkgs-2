@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.ms-python from unstable cannot be built due to too new lttng-ust
-Date: Tue, 05 Oct 2021 06:03:30 +0000
-Message-ID: <137314.c934093533@nixpkgs.nixlore.dev>
-In-Reply-To: <137314@nixpkgs.nixlore.dev>
-References: <137314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-tools.synadm: 0.29 -> 0.30
+Date: Tue, 05 Oct 2021 12:46:17 +0000
+Message-ID: <137483.merged.1633437977@nixpkgs.nixlore.dev>
+In-Reply-To: <137483@nixpkgs.nixlore.dev>
+References: <137483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137314#issuecomment-934093533
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137483
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dcbaker, @Bondrake, @jskrzypek, @ratsclub, @kinnison: Fix available at <https://github.com/NixOS/nixpkgs/pull/140564>.
+Merged into master as 8a14d9e81f442aa9fd5151cf7e2a8f6e61750144.
