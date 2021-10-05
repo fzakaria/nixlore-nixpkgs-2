@@ -1,70 +1,38 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] citrix-workspace: 21.08.0 -> 21.09.0
-Date: Tue, 05 Oct 2021 06:35:10 +0000
-Message-ID: <140572.patch.bdb28b80e10a@nixpkgs.nixlore.dev>
-In-Reply-To: <140572@nixpkgs.nixlore.dev>
-References: <140572@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] haskellPackages: update stackage and hackage
+Date: Tue, 05 Oct 2021 06:54:59 +0000
+Message-ID: <140573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140572/commits/bdb28b80e10a2322a5f55cfc722e39e6c1ed57b8
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140573
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/remote/citrix-workspace/sources.nix   | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                      |  3 ++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+### This Merge
 
-diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-index e492aac9773d..4d701f835bdc 100644
---- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-+++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
-@@ -100,6 +100,7 @@ let
-       x86suffix = "28";
-       homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-     };
-+
-     "21.08.0" = {
-       major     = "21";
-       minor     = "8";
-@@ -110,6 +111,17 @@ let
-       x86suffix = "40";
-       homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-     };
-+
-+    "21.09.0" = {
-+      major     = "21";
-+      minor     = "9";
-+      patch     = "0";
-+      x64hash   = "d58d5cbbcb5ace95b75b1400061d475b8e72dbdf5f03abacea6d39686991f848";
-+      x86hash   = "c646c52889e88aa0bb051070076763d5407f21fb6ad6dfcb0fe635ac01180c51";
-+      x64suffix = "25";
-+      x86suffix = "25";
-+      homepage  = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
-+    };
-   };
- 
-   # Retain attribute-names for abandoned versions of Citrix workspace to
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d0b49207a6f..9963b5cc609c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3831,7 +3831,7 @@ with pkgs;
- 
-   circus = callPackage ../tools/networking/circus { };
- 
--  citrix_workspace = citrix_workspace_21_08_0;
-+  citrix_workspace = citrix_workspace_21_09_0;
- 
-   inherit (callPackage ../applications/networking/remote/citrix-workspace { })
-     citrix_workspace_20_04_0
-@@ -3843,6 +3843,7 @@ with pkgs;
-     citrix_workspace_21_03_0
-     citrix_workspace_21_06_0
-     citrix_workspace_21_08_0
-+    citrix_workspace_21_09_0
-   ;
- 
-   citra = libsForQt5.callPackage ../misc/emulators/citra { };
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #140264. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140573
+base-commit: be4d1ca79c85cf42b35a71e9138ff8e32153c408
