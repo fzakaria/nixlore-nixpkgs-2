@@ -1,20 +1,50 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] firefox-bin: fix license
-Date: Tue, 05 Oct 2021 17:56:45 +0000
-Message-ID: <140652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: fix license
+Date: Tue, 05 Oct 2021 17:56:46 +0000
+Message-ID: <140652.patch.5e718a7b252f@nixpkgs.nixlore.dev>
+In-Reply-To: <140652@nixpkgs.nixlore.dev>
+References: <140652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140652/commits/5e718a7b252fc06dc1ce19f0d68d1c68e408d99d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #139650.
+The Mozilla Trademark Policy is not a license, and applies equally to
+our own source builds of Firefox, so it doesn't make sense to mark the
+package as unfree because of that.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+Quoting <about:license>:
 
+> Binaries of this product have been made available to you by the
+> Mozilla Project under the Mozilla Public License 2.0 (MPL).
+
+Since all this does is download a large binary and wrap it, there's
+still no point in it ending up in cache.nixos.org, so disable it on
+Hydra now that Hydra would otherwise try to build it.
+
+(cherry picked from commit 6a71c7eb1acc70e5cc023dc7e1c9d1a144b9ca82)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140652
-base-commit: 4f7121d8d084401ca807db6919dd717d1d0a1f24
+ .../networking/browsers/firefox-bin/default.nix             | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index fc7029933383..30a4cb6766c3 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -198,11 +198,9 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Mozilla Firefox, free web browser (binary package)";
+     homepage = "http://www.mozilla.org/firefox/";
+-    license = {
+-      free = false;
+-      url = "http://www.mozilla.org/en-US/foundation/trademarks/policy/";
+-    };
++    license = licenses.mpl20;
+     platforms = builtins.attrNames mozillaPlatforms;
++    hydraPlatforms = [];
+     maintainers = with maintainers; [ taku0 lovesegfault ];
+   };
+ }
