@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: 0.16.4 -> unstable-2021-09-24
-Date: Tue, 05 Oct 2021 17:11:53 +0000
-Message-ID: <140628.rc722446217@nixpkgs.nixlore.dev>
-In-Reply-To: <140628.patch.e1aed21464ca@nixpkgs.nixlore.dev>
-References: <140628@nixpkgs.nixlore.dev> <140628.patch.e1aed21464ca@nixpkgs.nixlore.dev>
+Subject: Re: lib389 (from 389-ds-base)
+Date: Tue, 05 Oct 2021 17:12:05 +0000
+Message-ID: <140637.c934601914@nixpkgs.nixlore.dev>
+In-Reply-To: <140637@nixpkgs.nixlore.dev>
+References: <140637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140628#discussion_r722446217
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140637#issuecomment-934601914
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
-> @@ -14,26 +16,38 @@
-> [...]
->      owner = "monocasual";
->      repo = pname;
-> -    rev = "v${version}";
-> -    sha256 = "0qyx0bvivlvly0vj5nnnbiks22xh13sqlw4mfgplq2lbbpgisigp";
-> +    # Using https://github.com/monocasual/giada/pull/509 till a new release is done.
-> +    rev = "f117a8b8eef08d904ef1ab22c45f0e1fad6b8a56";
-> +    sha256 = "01hb981lrsyk870zs8xph5fm0z7bbffpkxgw04hq487r804mkx9j";
-> +    fetchSubmodules = true;
+> I'm not great at `python` packaging for `nixpkgs` so don't know how to create a derivation that is a library and an application which depends on its own library. Anyone want to tackle this or help me?
 
-Is nlohmann/json devendored?
+This is done via `toPythonApplication`. Read the manual: 
+
+https://nixos.org/manual/nixpkgs/stable/#python
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md
