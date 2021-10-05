@@ -1,10 +1,12 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Emil Karlson" <jekarlson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_13.compiler-rt: disable libfuzzer for aarch64
-Date: Tue, 05 Oct 2021 07:24:48 +0000
-Message-ID: <140575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_13.compiler-rt: disable libfuzzer for aarch64
+Date: Tue, 05 Oct 2021 07:24:49 +0000
+Message-ID: <140575.patch.248936ea5700@nixpkgs.nixlore.dev>
+In-Reply-To: <140575@nixpkgs.nixlore.dev>
+References: <140575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140575/commits/248936ea5700b25cfa9b7eaf8abe13a11fe15617
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Libfuzzer fails to compile for aarch64 #140441.
 This change allows us to have sufficient functionality to build latest chromium.
-
-###### Motivation for this change
-Allow aarch64 to have chromium.
-Should not cause any rebuilds for x86_64 and only new builds for aarch64, please tell me, if I need to submit this to staging.
-Tested a system built with this change (including ungoogled-chromium) and 2 unrelated workarounds (revert pipewire version bump and doc generation fix).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140575
-base-commit: f91fec348dd7e6da0bb222c9470c7d1046dcec78
+ pkgs/development/compilers/llvm/13/compiler-rt/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+index 8fc32bbd0aec..403924547bfa 100644
+--- a/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/13/compiler-rt/default.nix
+@@ -5,7 +5,7 @@ let
+   useLLVM = stdenv.hostPlatform.useLLVM or false;
+   bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
+   haveLibc = stdenv.cc.libc != null;
+-  inherit (stdenv.hostPlatform) isMusl;
++  inherit (stdenv.hostPlatform) isMusl isAarch64;
+ 
+ in
+ 
+@@ -27,10 +27,11 @@ stdenv.mkDerivation {
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
++  ] ++ lib.optionals (useLLVM || bareMetal || isMusl || isAarch64) [
++    "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+   ] ++ lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+-    "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+   ] ++ lib.optionals ((useLLVM || bareMetal) && !haveLibc) [
+     "-DCMAKE_C_COMPILER_WORKS=ON"
+@@ -110,7 +111,5 @@ stdenv.mkDerivation {
+     # "All of the code in the compiler-rt project is dual licensed under the MIT
+     # license and the UIUC License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
+-    # TODO/FIXME: Build fails on Hydra:
+-    broken = stdenv.isAarch64;
+   };
+ }
