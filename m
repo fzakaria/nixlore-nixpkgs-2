@@ -1,24 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Tue, 05 Oct 2021 14:47:41 +0000
-Message-ID: <136039.c934480276@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: NixOS's systemd abstraction doesn't work with systemd template units
+Date: Tue, 05 Oct 2021 16:29:19 +0000
+Message-ID: <135557.c934568003@nixpkgs.nixlore.dev>
+In-Reply-To: <135557@nixpkgs.nixlore.dev>
+References: <135557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-934480276
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135557#issuecomment-934568003
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, so let's get this PR in order. To merge I need:
+using instances of systemd services create by the module system in `OnFailure=` clauses *does* work on recent nixos-unstable (c21ba4f7bb4a3d621eb1d187e6b5e816bb85380c), as does the snippet from https://github.com/NixOS/nixpkgs/issues/135557#issuecomment-904680065 after suffixing `.service` to each required unit.
 
-- 1 commit `maintainers: add <yourname>`
-- 1 commit `prowlarr: init at <version>` for the package
-- 1 commit `nixos/prowlarr: init` for the module
-  - the release note changes belongs to the module
-- 1 commit `nixos/tests/prowlarr: init` for the test
-  - in which you add the `passthru.tests` option to the package
-
-And let's discuss if we can simplify this alot with `DynamicUser` and `StateDirectory`. This is systemd hardening 101. :wink:
+this does feel like it's behaving correctly: referencing templated units with parameters elsewhere invokes them as expected, and defining them through the module system defines them as though they hadn't existed before. maybe we should have a `systemd.dropIn.<name>` to explicitly configure overrides?
