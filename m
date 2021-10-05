@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] do-agent: 3.10.0 -> 3.11.0
-Date: Tue, 05 Oct 2021 12:36:29 +0000
-Message-ID: <138891.merged.1633437389@nixpkgs.nixlore.dev>
-In-Reply-To: <138891@nixpkgs.nixlore.dev>
-References: <138891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cozy-drive: Add Cozy Drive package.
+Date: Tue, 05 Oct 2021 20:08:02 +0000
+Message-ID: <138730.merged.1633464482@nixpkgs.nixlore.dev>
+In-Reply-To: <138730@nixpkgs.nixlore.dev>
+References: <138730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138891
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3953ba7fdf7f1c2f0049802bdc25c17b7f57708.
+Merged into master as 9b60125d5dd2b335ef0356f5564da8a33894760d.
