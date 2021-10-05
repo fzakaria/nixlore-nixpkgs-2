@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow environment variable for /etc/ files (i.e. /etc/protocols)
-Date: Tue, 05 Oct 2021 15:01:38 +0000
-Message-ID: <137601.c934491574@nixpkgs.nixlore.dev>
-In-Reply-To: <137601@nixpkgs.nixlore.dev>
-References: <137601@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
+Date: Tue, 05 Oct 2021 19:42:36 +0000
+Message-ID: <138052.r771912666@nixpkgs.nixlore.dev>
+In-Reply-To: <138052@nixpkgs.nixlore.dev>
+References: <138052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137601#issuecomment-934491574
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#pullrequestreview-771912666
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fzakaria I think these variables should be added to `sysdeps/generic/unsecvars.h` so that they're ignored in setuid programs. The code reading those files is probably not written with the assumption that they can be redirected to untrusted user input, nor do setuid programs expect that the user can override protocol/port numbers...
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
