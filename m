@@ -1,55 +1,55 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/79] nixos/all-tests: register tests
-Date: Tue, 05 Oct 2021 19:46:36 +0000
-Message-ID: <140669.patch.bcf486461fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/79] nixos/containers-next: make sure that the module works fine with `restrictedEval` being active
+Date: Tue, 05 Oct 2021 19:46:37 +0000
+Message-ID: <140669.patch.a5db036e7122@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/bcf486461fd398422a87f1e51e5744f9fa90294b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/a5db036e7122635e9ee4215b0cc2873483d5695e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add a `jobset.nix` to test this on my self-hosted Hydra (which btw
-uses this feature already :p).
+This is necessary to get it running on my Hydra.
 ---
- jobset.nix                | 13 +++++++++++++
- nixos/tests/all-tests.nix |  3 +++
- 2 files changed, 16 insertions(+)
- create mode 100644 jobset.nix
+ jobset.nix                                       | 2 ++
+ nixos/modules/virtualisation/containers-next.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/jobset.nix b/jobset.nix
-new file mode 100644
-index 000000000000..cd3fe9e4ddf2
---- /dev/null
+index cd3fe9e4ddf2..e9c05cc330d8 100644
+--- a/jobset.nix
 +++ b/jobset.nix
-@@ -0,0 +1,13 @@
-+let
-+  release = import ./nixos/release.nix {
-+    supportedSystems = [ "x86_64-linux" ];
-+  };
-+in
-+
-+{
-+  container-tests = {
-+    general = release.tests.containers-next;
-+    migration = release.tests.container-migration;
-+    activation = release.tests.containers-config-activation;
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4f62980e8e91..e47eea857b02 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -72,6 +72,9 @@ in
-   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
-   collectd = handleTest ./collectd.nix {};
-   consul = handleTest ./consul.nix {};
-+  containers-next = handleTest ./containers-next.nix {};
-+  container-migration = handleTest ./container-migration.nix {};
-+  containers-config-activation = handleTest ./containers-config-activation.nix {};
-   containers-bridge = handleTest ./containers-bridge.nix {};
-   containers-custom-pkgs.nix = handleTest ./containers-custom-pkgs.nix {};
-   containers-ephemeral = handleTest ./containers-ephemeral.nix {};
+@@ -1,6 +1,8 @@
++{ nixpkgs }:
+ let
+   release = import ./nixos/release.nix {
+     supportedSystems = [ "x86_64-linux" ];
++    inherit nixpkgs;
+   };
+ in
+ 
+diff --git a/nixos/modules/virtualisation/containers-next.nix b/nixos/modules/virtualisation/containers-next.nix
+index f9c4fb231682..fb4705dfc686 100644
+--- a/nixos/modules/virtualisation/containers-next.nix
++++ b/nixos/modules/virtualisation/containers-next.nix
+@@ -139,7 +139,7 @@ let
+       };
+ 
+   mkImage = name: config:
+-    { container = import "${config.nixpkgs}/nixos/lib/eval-config.nix" {
++    { container = import "${toString config.nixpkgs}/nixos/lib/eval-config.nix" {
+         system = pkgs.system;
+         modules = [
+           ({ pkgs, ... }: {
+@@ -284,7 +284,7 @@ in {
+           };
+ 
+           nixpkgs = mkOption {
+-            default = pkgs.path;
++            default = ../../..;
+             type = types.path;
+             description = ''
+               Path to the `nixpkgs`-checkout or channel to use for the container.
