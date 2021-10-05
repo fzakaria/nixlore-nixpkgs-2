@@ -1,33 +1,24 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Tue, 05 Oct 2021 14:45:45 +0000
-Message-ID: <136039.rc722317458@nixpkgs.nixlore.dev>
-In-Reply-To: <136039.patch.3d79c9250aad@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev> <136039.patch.3d79c9250aad@nixpkgs.nixlore.dev>
+Date: Tue, 05 Oct 2021 14:47:41 +0000
+Message-ID: <136039.c934480276@nixpkgs.nixlore.dev>
+In-Reply-To: <136039@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r722317458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-934480276
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/prowlarr.nix b/nixos/modules/services/misc/prowlarr.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      description = "Prowlarr";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
+Awesome, so let's get this PR in order. To merge I need:
 
-Can we remove `dataDir`, `user` and `group` in favor of `DynamicUser`? We probably don't need a static uid/gid setup and `StateDirectory` takes care of permissions, so you could remove the tmpfiles rule as well.
+- 1 commit `maintainers: add <yourname>`
+- 1 commit `prowlarr: init at <version>` for the package
+- 1 commit `nixos/prowlarr: init` for the module
+  - the release note changes belongs to the module
+- 1 commit `nixos/tests/prowlarr: init` for the test
+  - in which you add the `passthru.tests` option to the package
 
-```
-DynamicUser = true;
-User = "prowlarr";
-StateDirectory = "prowlarr";
-```
+And let's discuss if we can simplify this alot with `DynamicUser` and `StateDirectory`. This is systemd hardening 101. :wink:
