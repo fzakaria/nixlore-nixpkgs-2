@@ -1,145 +1,179 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] antlr4_9: init at 4.9.2
-Date: Tue, 05 Oct 2021 17:39:25 +0000
-Message-ID: <140650.patch.f7b39636311d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.afdko: 3.5.1 -> 3.7.1
+Date: Tue, 05 Oct 2021 17:39:26 +0000
+Message-ID: <140650.patch.7bf9753195f8@nixpkgs.nixlore.dev>
 In-Reply-To: <140650@nixpkgs.nixlore.dev>
 References: <140650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650/commits/f7b39636311d935c7277bdc4829df9ddb91e8783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650/commits/7bf9753195f8eacc4e698cd6ea9c75e804a070ed
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Mostly copied from 4.8.nix
-
-* C++ runtime now requires utfcpp which is solved using an
-  ExternalProject in 4.9.2. Since this requires network access, we patch
-  it out using a patch picked from antlr4's master.
-
-* Change logs:
-
-  * https://github.com/antlr/antlr4/releases/tag/4.9
-  * https://github.com/antlr/antlr4/releases/tag/4.9.1
-  * https://github.com/antlr/antlr4/releases/tag/4.9.2
 ---
- pkgs/development/tools/parsing/antlr/4.9.nix | 95 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/antlr/4.9.nix
+ .../python-modules/afdko/default.nix          | 45 ++++++++++---------
+ .../afdko/no-pypi-build-tools.patch           | 24 ++++++++++
+ .../use-dynamic-system-antlr4-runtime.patch   | 43 ++++++++++++++++++
+ 3 files changed, 91 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/afdko/no-pypi-build-tools.patch
+ create mode 100644 pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
 
-diff --git a/pkgs/development/tools/parsing/antlr/4.9.nix b/pkgs/development/tools/parsing/antlr/4.9.nix
-new file mode 100644
-index 000000000000..efc478ecd987
---- /dev/null
-+++ b/pkgs/development/tools/parsing/antlr/4.9.nix
-@@ -0,0 +1,95 @@
-+{ lib, stdenv, fetchurl, jre
-+, fetchpatch, fetchFromGitHub, cmake, ninja, pkg-config, libuuid, utf8cpp, darwin }:
-+
-+let
-+  version = "4.9.2";
-+  source = fetchFromGitHub {
-+    owner = "antlr";
-+    repo = "antlr4";
-+    rev = version;
-+    sha256 = "0rpqgl2y22iiyg42y8jyiy2g7x421yf0q16cf17j76iai6y0bm5p";
-+  };
-+
-+  runtime = {
-+    cpp = stdenv.mkDerivation {
-+      pname = "antlr-runtime-cpp";
-+      inherit version;
-+      src = source;
-+
-+      outputs = [ "out" "dev" "doc" ];
-+
-+      patches = [
-+        (fetchpatch {
-+          name = "use-utfcpp-from-system.patch";
-+          url = "https://github.com/antlr/antlr4/commit/5a808b470e1314b63b0a921178040ccabb357945.patch";
-+          sha256 = "0nq7iajy9inllcspyqpxskfg3k5s1fwm7ph75i8lfc25rl35k1w7";
-+        })
-+      ];
-+
-+      patchFlags = [ "-p3" ];
-+
-+      nativeBuildInputs = [ cmake ninja pkg-config ];
-+      buildInputs = [ utf8cpp ]
-+        ++ lib.optional stdenv.isLinux libuuid
-+        ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.CoreFoundation;
-+
-+      postUnpack = ''
-+        export sourceRoot=$sourceRoot/runtime/Cpp
-+      '';
-+
-+      meta = with lib; {
-+        description = "C++ target for ANTLR 4";
-+        homepage = "https://www.antlr.org/";
-+        license = licenses.bsd3;
-+        platforms = platforms.unix;
-+      };
-+    };
-+  };
-+
-+  antlr = stdenv.mkDerivation {
-+    pname = "antlr";
-+    inherit version;
-+
-+    src = fetchurl {
-+      url = "https://www.antlr.org/download/antlr-${version}-complete.jar";
-+      sha256 = "1k9pw5gv2zhh06n1vys76kchlz4mz0vgv3iiba8w47b9fqa7n4dv";
-+    };
-+
-+    dontUnpack = true;
-+
-+    installPhase = ''
-+      mkdir -p "$out"/{share/java,bin}
-+      cp "$src" "$out/share/java/antlr-${version}-complete.jar"
-+
-+      echo "#! ${stdenv.shell}" >> "$out/bin/antlr"
-+      echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' -Xmx500M org.antlr.v4.Tool \"\$@\"" >> "$out/bin/antlr"
-+
-+      echo "#! ${stdenv.shell}" >> "$out/bin/grun"
-+      echo "'${jre}/bin/java' -cp '$out/share/java/antlr-${version}-complete.jar:$CLASSPATH' org.antlr.v4.gui.TestRig \"\$@\"" >> "$out/bin/grun"
-+
-+      chmod a+x "$out/bin/antlr" "$out/bin/grun"
-+      ln -s "$out/bin/antlr"{,4}
-+    '';
-+
-+    inherit jre;
-+
-+    passthru = {
-+      inherit runtime;
-+      jarLocation = "${antlr}/share/java/antlr-${version}-complete.jar";
-+    };
-+
-+    meta = with lib; {
-+      description = "Powerful parser generator";
-+      longDescription = ''
-+        ANTLR (ANother Tool for Language Recognition) is a powerful parser
-+        generator for reading, processing, executing, or translating structured
-+        text or binary files. It's widely used to build languages, tools, and
-+        frameworks. From a grammar, ANTLR generates a parser that can build and
-+        walk parse trees.
-+      '';
-+      homepage = "https://www.antlr.org/";
-+      license = licenses.bsd3;
-+      platforms = platforms.unix;
-+    };
-+  };
-+in antlr
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52d01737783a..6dc09cab8423 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13894,6 +13894,8 @@ with pkgs;
-     jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index c06929176d98..7dd2fa9287fd 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -1,38 +1,45 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, fetchpatch, pythonOlder
++{ lib, stdenv, buildPythonPackage, fetchPypi, pythonOlder
+ , fonttools, defcon, lxml, fs, unicodedata2, zopfli, brotlipy, fontpens
+ , brotli, fontmath, mutatormath, booleanoperations
+ , ufoprocessor, ufonormalizer, psautohint, tqdm
+-, setuptools-scm
++, setuptools-scm, scikit-build
++, cmake
++, antlr4_9
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "afdko";
+-  version = "3.5.1";
++  version = "3.7.1";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1qg7dgl81yq0sp50pkhgvmf8az1svx20zmpkfa68ka9d0ssh1wjw";
++    sha256 = "05hj2mw3ppfjaig5zdk5db9vfrbbq5gmv5rzggmvvrj0yyfpr0pd";
    };
  
-+  antlr4_9 = callPackage ../development/tools/parsing/antlr/4.9.nix { };
++  format = "pyproject";
 +
-   antlr4 = antlr4_8;
++  nativeBuildInputs = [
++    setuptools-scm
++    scikit-build
++    cmake
++  ];
++
++  buildInputs = [
++    antlr4_9.runtime.cpp
++  ];
++
+   patches = [
+-    # Skip date-dependent test. See
+-    # https://github.com/adobe-type-tools/afdko/pull/1232
+-    # https://github.com/NixOS/nixpkgs/pull/98158#issuecomment-704321117
+-    (fetchpatch {
+-      url = "https://github.com/adobe-type-tools/afdko/commit/2c36ad10f9d964759f643e8ed7b0972a27aa26bd.patch";
+-      sha256 = "0p6a485mmzrbfldfbhgfghsypfiad3cabcw7qlw2rh993ivpnibf";
+-    })
+-    # fix tests for fonttools 4.21.1
+-    (fetchpatch {
+-      url = "https://github.com/adobe-type-tools/afdko/commit/0919e7454a0a05a1b141c23bf8134c67e6b688fc.patch";
+-      sha256 = "0glly85swyl1kcc0mi8i0w4bm148bb001jz1winz5drfrw3a63jp";
+-    })
++    # Don't try to install cmake and ninja using pip
++    ./no-pypi-build-tools.patch
++    # Use antlr4 runtime from nixpkgs and link it dynamically
++    ./use-dynamic-system-antlr4-runtime.patch
+   ];
  
-   antlr = antlr4;
+-  nativeBuildInputs = [ setuptools-scm ];
++  # setup.py will always (re-)execute cmake in buildPhase
++  dontConfigure = true;
+ 
+   propagatedBuildInputs = [
+     booleanoperations
+@@ -53,10 +60,6 @@ buildPythonPackage rec {
+     tqdm
+   ];
+ 
+-  # tests are broken on non x86_64
+-  # https://github.com/adobe-type-tools/afdko/issues/1163
+-  # https://github.com/adobe-type-tools/afdko/issues/1216
+-  doCheck = stdenv.isx86_64;
+   checkInputs = [ pytestCheckHook ];
+   preCheck = ''
+     export PATH=$PATH:$out/bin
+diff --git a/pkgs/development/python-modules/afdko/no-pypi-build-tools.patch b/pkgs/development/python-modules/afdko/no-pypi-build-tools.patch
+new file mode 100644
+index 000000000000..4acc351e7bd7
+--- /dev/null
++++ b/pkgs/development/python-modules/afdko/no-pypi-build-tools.patch
+@@ -0,0 +1,24 @@
++commit 72b0ab672d1080049431eeee07ae6d2556ae9e4a
++Author: sternenseemann <sternenseemann@systemli.org>
++Date:   Tue Oct 5 18:17:20 2021 +0200
++
++    Don't use pypi distributions of build tools
++    
++    We want to use regular cmake and ninja and not the pypi projects which
++    somehow wrap and vendor a version of the proper tool.
++
++diff --git a/setup.py b/setup.py
++index 50deb781..81417971 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -196,9 +196,7 @@ def main():
++           setup_requires=[
++               'wheel',
++               'setuptools_scm',
++-              'scikit-build',
++-              'cmake',
++-              'ninja'
+++              'scikit-build'
++           ],
++           tests_require=[
++               'pytest',
+diff --git a/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch b/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
+new file mode 100644
+index 000000000000..25e399e78d9b
+--- /dev/null
++++ b/pkgs/development/python-modules/afdko/use-dynamic-system-antlr4-runtime.patch
+@@ -0,0 +1,43 @@
++commit 105daa26f09034af58eb13ac7c5c4ff5420c1724
++Author: sternenseemann <sternenseemann@systemli.org>
++Date:   Tue Oct 5 18:16:10 2021 +0200
++
++    Link against system antlr4 runtime, dynamically
++    
++    Instead of cloning a antlr4 version from git, use the system one. Also
++    don't link it statically, but dynamically by default (the library is
++    called antlr4-runtime, not antlr4_static).
++
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index d7f86fb6..c43c4456 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -36,13 +36,13 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
++ # https://www.antlr.org/download/antlr4-cpp-runtime-4.9.2-source.zip
++ # set(ANTLR4_ZIP_REPOSITORY "/path_to_antlr4_archive/a4.zip")
++ 
++-add_definitions(-DANTLR4CPP_STATIC)
++ set(ANTLR4_WITH_STATIC_CRT OFF)
++ # Use slightly more recent commit than 4.9.2 to deal with utfcpp test
++ # compilation problems
++ # set(ANTLR4_TAG tags/4.9.2)
++ set(ANTLR4_TAG 916f03366edf15bf8b50010b11d479c189bf9f96)
++-include(ExternalAntlr4Cpp)
+++find_path(ANTLR4_HEADER antlr4-runtime.h PATH_SUFFIXES antlr4-runtime)
+++set(ANTLR4_INCLUDE_DIRS ${ANTLR4_HEADER})
++ 
++ # sanitizer support
++ # work around https://github.com/pypa/setuptools/issues/1928 with environment
++diff --git a/c/makeotf/lib/hotconv/CMakeLists.txt b/c/makeotf/lib/hotconv/CMakeLists.txt
++index 82257bf2..02eb2e30 100644
++--- a/c/makeotf/lib/hotconv/CMakeLists.txt
+++++ b/c/makeotf/lib/hotconv/CMakeLists.txt
++@@ -69,7 +69,7 @@ add_library(hotconv STATIC
++ 
++ set_property(TARGET hotconv PROPERTY C_STANDARD 99)
++ target_include_directories(hotconv PRIVATE AFTER $<$<COMPILE_LANGUAGE:CXX>:${ANTLR4_INCLUDE_DIRS}>)
++-target_link_libraries(hotconv PUBLIC antlr4_static)
+++target_link_libraries(hotconv PUBLIC antlr4-runtime)
++ 
++ if ( CMAKE_COMPILER_IS_GNUCC )
++     target_compile_options(hotconv PRIVATE -Wall -Wno-attributes)
