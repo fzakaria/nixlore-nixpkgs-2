@@ -1,37 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.49 -> 2.4.50
-Date: Tue, 05 Oct 2021 11:27:04 +0000
-Message-ID: <140606.patch.b17c15572009@nixpkgs.nixlore.dev>
-In-Reply-To: <140606@nixpkgs.nixlore.dev>
-References: <140606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: 0.10.0 -> 0.10.1-beta1
+Date: Tue, 05 Oct 2021 11:32:24 +0000
+Message-ID: <140591.c934324601@nixpkgs.nixlore.dev>
+In-Reply-To: <140591@nixpkgs.nixlore.dev>
+References: <140591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140606/commits/b17c155720092dd04a2be0d096f43dae8c80d46f
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140591#issuecomment-934324601
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 2ec30cbf0a75..a47156ea299c 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -17,12 +17,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
- 
- stdenv.mkDerivation rec {
--  version = "2.4.49";
-   pname = "apache-httpd";
-+  version = "2.4.50";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "0fqkfjcpdd40ji2279wfxh5hddb5jdxlnpjr0sbhva8fi7b6bfb5";
-+    sha256 = "6a2817c070c606682eb53ed963511407d3c3d7a379cdf855971467b00fb3890f";
-   };
- 
-   # FIXME: -dev depends on -doc
+This beta fixes some really annoying regressions on the 0.10.0, so the reasoning behind jumping on it was to not keep users waiting for longer than necessary.
