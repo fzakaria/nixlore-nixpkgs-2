@@ -1,19 +1,22 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meson: 0.57.1 -> 0.59.2, gst-plugins-base 1.18.4 -> 1.18.5
-Date: Tue, 05 Oct 2021 23:15:25 +0000
-Message-ID: <140545.c935033513@nixpkgs.nixlore.dev>
-In-Reply-To: <140545@nixpkgs.nixlore.dev>
-References: <140545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpsd: patch dependent packages to be compatible with version in nixpkgs
+Date: Tue, 05 Oct 2021 23:23:37 +0000
+Message-ID: <140523.rc722775920@nixpkgs.nixlore.dev>
+In-Reply-To: <140523.rc722222143@nixpkgs.nixlore.dev>
+References: <140523@nixpkgs.nixlore.dev> <140523.rc722222143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140545#issuecomment-935033513
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140523#discussion_r722775920
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides the failing tests for a few python3 packages, gnome-shell builds and launches OK. The libnice fix is also in place.
+> diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+> @@ -18,6 +18,11 @@ mkDerivation {
+>      qtscript qtsvg qtquickcontrols qtwebengine shared-mime-info krunner kparts
+>      knewstuff gpsd
+>    ];
+> +  # Remove once upstream supports gpsd 3.23.1
 
-I went ahead and updated the remaining gstreamer (gst_all_1.*) packages to 1.18.5 and they all built fine. It seemed like a good idea to update those packages together.
-
-I am now going to go back and try to rerun tests for the packages that had test failures & then check if they are failing in regular staging.
+Switched from direct patching to calling fetchpatch on the (now merged) commit from that PR. Thanks!
