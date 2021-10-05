@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbqn: remove vendoring using builtin capabilities
-Date: Tue, 05 Oct 2021 20:24:23 +0000
-Message-ID: <140612.c934775300@nixpkgs.nixlore.dev>
-In-Reply-To: <140612@nixpkgs.nixlore.dev>
-References: <140612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 0.6.6 -> 0.6.8
+Date: Tue, 05 Oct 2021 20:32:26 +0000
+Message-ID: <140673.merged.1633465946@nixpkgs.nixlore.dev>
+In-Reply-To: <140673@nixpkgs.nixlore.dev>
+References: <140673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140612#issuecomment-934775300
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140673
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean this wouldn't really change the optimization flags used, just compile everything as a single compilation unit which allows cross file optimizations, a low tech `-flto`, if you will.
+Merged into master as c77f14672176a90489e17d4628dd2d0353f5e742.
