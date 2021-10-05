@@ -1,15 +1,15 @@
-From: "ahmedelgabri" <ahmedelgabri@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] @tailwindcss/language-server init at 0.0.4
-Date: Tue, 05 Oct 2021 13:15:44 +0000
-Message-ID: <140413.c934403801@nixpkgs.nixlore.dev>
-In-Reply-To: <140413@nixpkgs.nixlore.dev>
-References: <140413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpsd: patch dependent packages to be compatible with version in nixpkgs
+Date: Tue, 05 Oct 2021 13:15:48 +0000
+Message-ID: <140523.c934403868@nixpkgs.nixlore.dev>
+In-Reply-To: <140523@nixpkgs.nixlore.dev>
+References: <140523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140413#issuecomment-934403801
-X-GitHub-Login: ahmedelgabri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140523#issuecomment-934403868
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada rebased
+CC @kamadorueda regarding `timedoctor`. The package is currently broken because it is incompatible with gpsd 3.23.1.  If you have a way of contacting upstream, it may be a good idea to let them know.
