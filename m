@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/antennas: add service
-Date: Tue, 05 Oct 2021 21:35:22 +0000
-Message-ID: <139286.rc722724831@nixpkgs.nixlore.dev>
-In-Reply-To: <139286.patch.efba6e40cd71@nixpkgs.nixlore.dev>
-References: <139286@nixpkgs.nixlore.dev> <139286.patch.efba6e40cd71@nixpkgs.nixlore.dev>
+Date: Tue, 05 Oct 2021 21:45:06 +0000
+Message-ID: <139286.rc722730192@nixpkgs.nixlore.dev>
+In-Reply-To: <139286.rc722724831@nixpkgs.nixlore.dev>
+References: <139286@nixpkgs.nixlore.dev> <139286.rc722724831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139286#discussion_r722724831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139286#discussion_r722730192
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  version = "3.1+5e1f7375";
 
-```suggestion
-  pname = "antennas";
-  version = "3.1+5e1f7375";
-```
-Please use the unstable format.
+@SuperSandro2000 What you mean by unstable format?
