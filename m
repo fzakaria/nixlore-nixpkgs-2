@@ -1,36 +1,34 @@
-From: "happysalada" <raphael@megzari.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.9.2 -> 0.9.3
-Date: Tue, 05 Oct 2021 06:29:11 +0000
-Message-ID: <140571.patch.d0edc6a240ee@nixpkgs.nixlore.dev>
-In-Reply-To: <140571@nixpkgs.nixlore.dev>
-References: <140571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix-workspace: 21.08.0 -> 21.09.0
+Date: Tue, 05 Oct 2021 06:35:09 +0000
+Message-ID: <140572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140571/commits/d0edc6a240ee8f3be4dfbb40d75af26155d7c951
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140572
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index 48bd2fcd8382..3d9a2ec24e68 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    sha256 = "sha256-msPRus7J/qMfFFaayQfrjFFqhSvPuwpr6EaobOCBaUE=";
-+    sha256 = "sha256-YvNgcvafM3jgO3nY1SVcHRNglOwRQQ208W7oLxZg79o=";
-   };
- 
-   postPatch = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140572
+base-commit: 2084a6cf0cb051155a93c7f6461df02bebee7b21
