@@ -1,37 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.jupyter_server: 1.11.0 -> 1.11.1
-Date: Tue, 05 Oct 2021 11:03:00 +0000
-Message-ID: <140603.patch.415724f5f9ae@nixpkgs.nixlore.dev>
-In-Reply-To: <140603@nixpkgs.nixlore.dev>
-References: <140603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] earlyoom module: log stderr to journald
+Date: Tue, 05 Oct 2021 11:15:21 +0000
+Message-ID: <140604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140603/commits/415724f5f9ae51159d3117dbc3ddbf9ca5eec3c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140604
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyter_server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Annoyingly, systemd defaults to inherit the behaviour of what's done for stdout (https://www.freedesktop.org/software/systemd/man/systemd-system.conf.html). For earlyoom, all the useful info is on stderr and there's noise on stdout.
 
-diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
-index 76d0617f4c8a..68c6492bfc4b 100644
---- a/pkgs/development/python-modules/jupyter_server/default.nix
-+++ b/pkgs/development/python-modules/jupyter_server/default.nix
-@@ -26,12 +26,12 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter_server";
--  version = "1.11.0";
-+  version = "1.11.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-irT0hKSiaY91fP8HadJ7XZkeAjKmZtVPTWraTmphMws=";
-+    sha256 = "ab7ab1cc38512f15026cbcbb96300fb46ec8b24aa162263d9edd00e0a749b1e8";
-   };
- 
-   propagatedBuildInputs = [
+While stdout is set to /dev/null, we want to send stderr to the journal.
+
+Broken in #95353
+
+Cc @flokli @ljli
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140604
+base-commit: 2384362ca765da34e4089b0dbb738d2ae0340cf3
