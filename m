@@ -1,12 +1,12 @@
-From: "Vanilla" <neko@hydev.org>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zoom-us: 5.7.28852.0718 -> 5.7.28991.0726
-Date: Tue, 05 Oct 2021 18:01:56 +0000
-Message-ID: <140654.patch.cab461231966@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zoom-us: 5.7.28991.0726 -> 5.7.29123.0808
+Date: Tue, 05 Oct 2021 18:01:57 +0000
+Message-ID: <140654.patch.c486a1117ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <140654@nixpkgs.nixlore.dev>
 References: <140654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140654/commits/cab461231966bfa14fc5dea415ef8f29f3c13296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140654/commits/c486a1117ba33d6afea5536458ee2a00fc0f2b08
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Old versions have been blacklisted serverside.
 
-(cherry picked from commit 8d3fd95037d7283bea828e0b08169c7bcb8fded0)
+(cherry picked from commit cc7a5e69e396a7860398f3b7b9b33f423b731577)
 ---
  .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 70b40fc9ae1b..7b61171b0ea2 100644
+index 7b61171b0ea2..a65d1c33afc4 100644
 --- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
 @@ -29,11 +29,11 @@
  assert pulseaudioSupport -> libpulseaudio != null;
  
  let
--  version = "5.7.28852.0718";
-+  version = "5.7.28991.0726";
+-  version = "5.7.28991.0726";
++  version = "5.7.29123.0808";
    srcs = {
      x86_64-linux = fetchurl {
        url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "NoB9qxsuGsiwsZ3Y+F3WZpszujPBX/nehtFFI+KPV5E=";
-+      sha256 = "w1oeMKADG5+7EV1OXyuEbotrwcVywob82KOXKoRUifA=";
+-      sha256 = "w1oeMKADG5+7EV1OXyuEbotrwcVywob82KOXKoRUifA=";
++      sha256 = "WAeE/2hUaQbWwDg/iqlKSZVoH3ruVHvh+9SEWdPwCIc=";
      };
    };
  
