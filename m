@@ -1,38 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgvector: 0.1.8 -> 0.2.0
-Date: Tue, 05 Oct 2021 01:06:57 +0000
-Message-ID: <140548.patch.a9b3548fb6a4@nixpkgs.nixlore.dev>
-In-Reply-To: <140548@nixpkgs.nixlore.dev>
-References: <140548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgroonga: 2.3.1 -> 2.3.2
+Date: Tue, 05 Oct 2021 01:07:43 +0000
+Message-ID: <140549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140548/commits/a9b3548fb6a4d72c07eec73e0f3071f2dd21c3b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140549
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-index 2c67b65d7609..c1bd999ebf55 100644
---- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgvector";
--  version = "0.1.8";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ankane";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0kq28k96y5r0k6nhz78c3frqzhf8d1af54dqbpayn7fgvdl0vlm2";
-+    sha256 = "1jl6rpys24qxhkv3q798pp9v03z2z7gswivp19yria9xr3bg6wjv";
-   };
- 
-   buildInputs = [ postgresql ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140549
+base-commit: 820cc7decc82f2a5841c0a7789a783f7d1f3af61
