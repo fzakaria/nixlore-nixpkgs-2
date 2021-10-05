@@ -1,19 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.mkProvider: init
-Date: Tue, 05 Oct 2021 13:20:07 +0000
-Message-ID: <140465.r771435523@nixpkgs.nixlore.dev>
-In-Reply-To: <140465@nixpkgs.nixlore.dev>
-References: <140465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.9.6 -> 0.9.8
+Date: Tue, 05 Oct 2021 13:28:58 +0000
+Message-ID: <140481.r771447478@nixpkgs.nixlore.dev>
+In-Reply-To: <140481@nixpkgs.nixlore.dev>
+References: <140481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140465#pullrequestreview-771435523
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140481#pullrequestreview-771447478
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-A thing of beauty :clap:
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
