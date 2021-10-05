@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.types-toml: init 0.10.0
-Date: Tue, 05 Oct 2021 15:22:40 +0000
-Message-ID: <140627.patch.6b15adfa82d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.types-typed-ast: init 1.4.4
+Date: Tue, 05 Oct 2021 15:22:41 +0000
+Message-ID: <140627.patch.d67b8e3f708c@nixpkgs.nixlore.dev>
 In-Reply-To: <140627@nixpkgs.nixlore.dev>
 References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627/commits/6b15adfa82d5e348e69794cfb11aecdfc1842b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627/commits/d67b8e3f708c42c5772c018f7cdb502b6a58da34
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: @jnetod @veehaitch @nbraud
 ---
- .../python-modules/types-toml/default.nix     | 23 +++++++++++++++++++
+ .../types-typed-ast/default.nix               | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-toml/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-typed-ast/default.nix
 
-diff --git a/pkgs/development/python-modules/types-toml/default.nix b/pkgs/development/python-modules/types-toml/default.nix
+diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
 new file mode 100644
-index 000000000000..dafbb77e259c
+index 000000000000..2ba006b578c4
 --- /dev/null
-+++ b/pkgs/development/python-modules/types-toml/default.nix
-@@ -0,0 +1,23 @@
-+{ buildPythonPackage
++++ b/pkgs/development/python-modules/types-typed-ast/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildPythonPackage
 +, fetchPypi
-+, lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "types-toml";
-+  version = "0.10.0";
++  pname = "types-typed-ast";
++  version = "1.4.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "64f88a257dd62465b01fcf0d1ed4ffcaf19e320ee3e731c26a2e9dcc5090fdbb";
++    sha256 = "ffa0471e0ba19c4ea0cba0436d660871b5f5215854ea9ead3cb5b60f525af75a";
 +  };
 +
-+  pythonImportsCheck = [ "toml-stubs" ];
++  # Module doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "typed_ast-stubs" ];
 +
 +  meta = with lib; {
-+    description = "Typing stubs for toml";
-+    homepage = "https://github.com/python/typeshed/tree/master/stubs/toml";
++    description = "Typing stubs for typed-ast";
++    homepage = "https://github.com/python/typeshed";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ superherointj veehaitch ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a9afb4d2b81..d065865a57d9 100644
+index d065865a57d9..ac404a851082 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9461,6 +9461,8 @@ in {
+@@ -9463,6 +9463,8 @@ in {
  
-   types-requests = callPackage ../development/python-modules/types-requests { };
+   types-toml = callPackage ../development/python-modules/types-toml { };
  
-+  types-toml = callPackage ../development/python-modules/types-toml { };
++  types-typed-ast = callPackage ../development/python-modules/types-typed-ast { };
 +
    typesentry = callPackage ../development/python-modules/typesentry { };
  
