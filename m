@@ -1,39 +1,50 @@
-From: "Clemens Lutz" <lutzcle@cml.li>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zoom-us: 5.7.31792.0820 -> 5.8.0.16
-Date: Tue, 05 Oct 2021 18:01:59 +0000
-Message-ID: <140654.patch.3b736b932cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <140654@nixpkgs.nixlore.dev>
-References: <140654@nixpkgs.nixlore.dev>
+Subject: nginx: lua can't run with the current hardening
+Date: Tue, 05 Oct 2021 18:03:47 +0000
+Message-ID: <140655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140654/commits/3b736b932cd2a9093822dab8c25b9cd95d808024
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140655
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old versions have been blacklisted serverside.
+### Describe the bug
 
-(cherry picked from commit 54c3a9d6f8a5da4b2e3bff7d75599f6f212a3db0)
+I'm using lua with `services.nginx.package = pkgs.openresty;` and after updating to 21.05 I got:
+```
+oct 05 13:22:09 nixos nginx[652194]: nginx: lua atpanic: Lua VM crashed, reason: runtime code generation failed, restricted kernel?
+```
+### Steps To Reproduce
+
+### Expected behavior
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.70, NixOS, 21.05.3513.d550d4ebd5f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.3513.d550d4ebd5f"`
+ - channels(bbigras): `"home-manager-20.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 2e3da5564870..82a0e86683f0 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -29,11 +29,11 @@
- assert pulseaudioSupport -> libpulseaudio != null;
- 
- let
--  version = "5.7.31792.0820";
-+  version = "5.8.0.16";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "16p8wn67hb6p9rn684bbpwz8w5knyqw9rv2nnw6cwg949qjv43lm";
-+      sha256 = "1axnh81bf3ab5gzxxqm172wpqlpfbj9a2h3cry3kyxzmrihzbwdm";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/140655
