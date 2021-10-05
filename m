@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] annotator: init at 1.0.0
-Date: Tue, 05 Oct 2021 17:38:27 +0000
-Message-ID: <140643.rc722465503@nixpkgs.nixlore.dev>
-In-Reply-To: <140643.patch.82bd9b7c8bd2@nixpkgs.nixlore.dev>
-References: <140643@nixpkgs.nixlore.dev> <140643.patch.82bd9b7c8bd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.rdflib-jsonld: 0.5.0 -> 0.6.2
+Date: Tue, 05 Oct 2021 17:39:11 +0000
+Message-ID: <140642.merged.1633455551@nixpkgs.nixlore.dev>
+In-Reply-To: <140642@nixpkgs.nixlore.dev>
+References: <140642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140643#discussion_r722465503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140642
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/annotator/default.nix b/pkgs/applications/graphics/annotator/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  glib,
-> +  libgee,
-> +  libhandy,
-> +  libxml2,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "Annotator";
-
-```suggestion
-  pname = "annotator";
-```
+Merged into master as 535785d925763fdf6a401bb79fe631b8f2110757.
