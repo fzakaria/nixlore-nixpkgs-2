@@ -1,57 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orpie: fix build
-Date: Tue, 05 Oct 2021 05:37:31 +0000
-Message-ID: <140562.patch.8cc0385c8b1b@nixpkgs.nixlore.dev>
-In-Reply-To: <140562@nixpkgs.nixlore.dev>
-References: <140562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-cliff: 0.3.0 -> 0.4.0
+Date: Tue, 05 Oct 2021 05:45:25 +0000
+Message-ID: <140563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140562/commits/8cc0385c8b1b4d854a0cf8e45450a39774c43175
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140563
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/orpie/default.nix  |  8 +++-----
- pkgs/applications/misc/orpie/prefix.patch | 11 +++++++++++
- 2 files changed, 14 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/applications/misc/orpie/prefix.patch
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/orpie/default.nix b/pkgs/applications/misc/orpie/default.nix
-index 45e043b6dcfa..a1f119f6834c 100644
---- a/pkgs/applications/misc/orpie/default.nix
-+++ b/pkgs/applications/misc/orpie/default.nix
-@@ -13,12 +13,10 @@ ocamlPackages.buildDunePackage rec {
-     sha256 = "1rx2nl6cdv609pfymnbq53pi3ql5fr4kda8x10ycd9xq2gc4f21g";
-   };
- 
-+  patches = [ ./prefix.patch ];
-+
-   preConfigure = ''
--    patchShebangs scripts
--    substituteInPlace scripts/compute_prefix \
--      --replace '"topfind"' \
--      '"${ocamlPackages.findlib}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib/topfind"'
--    export PREFIX=$out
-+    substituteInPlace src/orpie/install.ml.in --replace '@prefix@' $out
-   '';
- 
-   buildInputs = with ocamlPackages; [ curses camlp5 num gsl ];
-diff --git a/pkgs/applications/misc/orpie/prefix.patch b/pkgs/applications/misc/orpie/prefix.patch
-new file mode 100644
-index 000000000000..41e72ca6d616
---- /dev/null
-+++ b/pkgs/applications/misc/orpie/prefix.patch
-@@ -0,0 +1,11 @@
-+--- a/src/orpie/dune	2021-10-05 06:09:09.040120000 +0200
-++++ b/src/orpie/dune	2021-10-05 06:10:06.568418512 +0200
-+@@ -18,7 +18,7 @@
-+ ; Support $PREFIX for overriding installation location
-+ (rule
-+   (targets install.ml)
-+-  (action (run %{project_root}/scripts/compute_prefix subst %{deps} %{targets}))
-++  (action (copy# %{deps} %{targets}))
-+   (deps (file install.ml.in)))
-+ 
-+ 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140563
+base-commit: 9f4ccabc7ebcb36204058c53449effeba4818cbf
