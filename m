@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: unstable-2020-12-29 -> unstable-2021-10-01
-Date: Tue, 05 Oct 2021 21:39:38 +0000
-Message-ID: <140435.merged.1633469978@nixpkgs.nixlore.dev>
-In-Reply-To: <140435@nixpkgs.nixlore.dev>
-References: <140435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vim-utils: fix dependency graph
+Date: Tue, 05 Oct 2021 21:40:39 +0000
+Message-ID: <140118.rc722727739@nixpkgs.nixlore.dev>
+In-Reply-To: <140118.patch.5985bbffbd7b@nixpkgs.nixlore.dev>
+References: <140118@nixpkgs.nixlore.dev> <140118.patch.5985bbffbd7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140118#discussion_r722727739
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 742d1db62b2f9a6be19f8900748c8f8fd7649360.
+> diff --git a/pkgs/applications/editors/neovim/tests.nix b/pkgs/applications/editors/neovim/tests.nix
+> @@ -87,7 +87,7 @@ rec {
+>    nvim_with_plug = neovim.override {
+>      extraName = "-with-plug";
+>      configure.plug.plugins = with pkgs.vimPlugins; [
+> -      base16-vim
+> +      (base16-vim.overrideAttrs(old: { pname = old.pname + "-unique-for-tests-please-dont-use"; }))
+
+can we get rid of that ?
