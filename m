@@ -1,44 +1,37 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/79] nixos/containers-next: test privateuserschown on container migration
-Date: Tue, 05 Oct 2021 19:47:43 +0000
-Message-ID: <140669.patch.d20ccb10efa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/79] nixos/containers-next: fix manual build
+Date: Tue, 05 Oct 2021 19:47:44 +0000
+Message-ID: <140669.patch.d09cddd6d02c@nixpkgs.nixlore.dev>
 In-Reply-To: <140669@nixpkgs.nixlore.dev>
 References: <140669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/d20ccb10efa94b01bad69dcb321c1d85d79dda60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140669/commits/d09cddd6d02cc9af4581af334073548947f8f43a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/containers-next/migration.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/virtualisation/containers-next/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/containers-next/migration.nix b/nixos/tests/containers-next/migration.nix
-index 2b1ef652d9f2..6b420983da6f 100644
---- a/nixos/tests/containers-next/migration.nix
-+++ b/nixos/tests/containers-next/migration.nix
-@@ -188,6 +188,10 @@ in {
-         machine.succeed(
-             "systemd-run -M test2 --pty --quiet -- /bin/sh --login -c 'cat /root/tmpfile | grep foobar'"
-         )
-+        machine.succeed("test 0 = $(stat /var/lib/nixos-containers/test2/root/tmpfile -c %u)")
-+        machine.succeed(
-+            "systemd-run -M test2 --pty --quiet -- /bin/sh --login -c 'test 0 = $(stat /root/tmpfile -c %u)'"
-+        )
+diff --git a/nixos/modules/virtualisation/containers-next/default.nix b/nixos/modules/virtualisation/containers-next/default.nix
+index 32fe38b263af..ea1f1b9838c6 100644
+--- a/nixos/modules/virtualisation/containers-next/default.nix
++++ b/nixos/modules/virtualisation/containers-next/default.nix
+@@ -225,12 +225,12 @@ in {
+             '';
+           };
  
-     with subtest("Prepare migration"):
-         machine.succeed("machinectl poweroff test1")
-@@ -217,6 +221,10 @@ in {
-         machine.succeed(
-             "systemd-run -M test2 --pty --quiet -- /bin/sh --login -c 'cat /root/tmpfile | grep foobar'"
-         )
-+        machine.succeed("test 60000 -lt $(stat /var/lib/machines/test2/root/tmpfile -c %u)")
-+        machine.succeed(
-+            "systemd-run -M test2 --pty --quiet -- /bin/sh --login -c 'test 0 = $(stat /root/tmpfile -c %u)'"
-+        )
+-          mountDaemonSocket = mkEnableOption "daemon-socket in the container";
++          mountDaemonSocket = mkEnableOption (lib.mdDoc "daemon-socket in the container");
  
-         machine.succeed("nixos-container start test3")
-         machine.succeed("ping 10.232.13.1 -c3 >&2")
+           timeoutStartSec = mkOption {
+             type = types.str;
+             default = "90s";
+-            description = ''
++            description = lib.mdDoc ''
+               Timeout for the startup of the container. Corresponds to `DefaultTimeoutStartSec`
+               of {manpage}`systemd.system(5)`.
+             '';
