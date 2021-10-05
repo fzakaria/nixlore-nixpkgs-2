@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autosuspend: init at 4.0.0
-Date: Tue, 05 Oct 2021 15:27:35 +0000
-Message-ID: <140532.merged.1633447655@nixpkgs.nixlore.dev>
-In-Reply-To: <140532@nixpkgs.nixlore.dev>
-References: <140532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starsector: init at 0.95a-RC15
+Date: Tue, 05 Oct 2021 15:29:16 +0000
+Message-ID: <140064.c934514648@nixpkgs.nixlore.dev>
+In-Reply-To: <140064@nixpkgs.nixlore.dev>
+References: <140064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140532
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140064#issuecomment-934514648
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9ab5bfe00c5c0dfa95351a32820acba889ea859.
+@SuperSandro2000 done.
