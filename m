@@ -1,22 +1,16 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: clean up bin directory
-Date: Tue, 05 Oct 2021 01:15:42 +0000
-Message-ID: <140442.rc721819318@nixpkgs.nixlore.dev>
-In-Reply-To: <140442.rc721806084@nixpkgs.nixlore.dev>
-References: <140442@nixpkgs.nixlore.dev> <140442.rc721806084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: add support for tray icon
+Date: Tue, 05 Oct 2021 01:18:05 +0000
+Message-ID: <140515.c933981985@nixpkgs.nixlore.dev>
+In-Reply-To: <140515@nixpkgs.nixlore.dev>
+References: <140515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140442#discussion_r721819318
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140515#issuecomment-933981985
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-> @@ -11,11 +11,13 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-gUjFFxzkHHhNMDAgFmmIAuEACSCn1YXuauvjGAkrK6k=";
->    };
->  
-> +  buildInputs = [ makeWrapper ];
-
-Updated, thanks.
+@Artturin thank you, that's good stuff.
+I tested and there seems to be one issue. Potentially wrapper breaks some solar arg0 detection and solaar-cli runs GUI with no argument.
