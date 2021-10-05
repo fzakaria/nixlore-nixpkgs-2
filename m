@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wandb: init at 0.12.7
-Date: Tue, 05 Oct 2021 11:59:07 +0000
-Message-ID: <138474.rc722167308@nixpkgs.nixlore.dev>
-In-Reply-To: <138474.patch.114470d28e7f@nixpkgs.nixlore.dev>
-References: <138474@nixpkgs.nixlore.dev> <138474.patch.114470d28e7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.rdflib-jsonld: 0.5.0 -> 0.6.2
+Date: Tue, 05 Oct 2021 12:04:30 +0000
+Message-ID: <138400.c934346231@nixpkgs.nixlore.dev>
+In-Reply-To: <138400@nixpkgs.nixlore.dev>
+References: <138400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138474#discussion_r722167308
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138400#issuecomment-934346231
+X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    repo = "client";
-> +    rev = "v${version}";
-> +    sha256 = "08m6mcskmv4cp4zm53cqgbnbwlk7jlqsrq1gxbwzsqwngw2hcwjq";
-> +  };
-> +
-> +  # The wandb requirements.txt does not distinguish python2/3 dependencies. We
-> +  # need to drop the subprocess32 dependency when building for python3.
-> +  patchPhase = lib.optional python.isPy3 ''
-
-Also if we would keep isPy3k is should be used as input directly.
+`rdflib-jsonld` is now deprecated and fully integrated inside `rdflib` v6.0.1. We should therefore remove this package.
