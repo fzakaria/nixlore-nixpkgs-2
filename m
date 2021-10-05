@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Mon, 04 Oct 2021 19:58:03 +0000
-Message-ID: <138052.r770715666@nixpkgs.nixlore.dev>
-In-Reply-To: <138052@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden-vault: 2.21.1 -> 2.22.3
+Date: Tue, 05 Oct 2021 12:09:04 +0000
+Message-ID: <137962.c934349745@nixpkgs.nixlore.dev>
+In-Reply-To: <137962@nixpkgs.nixlore.dev>
+References: <137962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#pullrequestreview-770715666
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137962#issuecomment-934349745
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> or is me enough? :)
 
-LGTM, might be a little verbose, but it's making tribal knowledge more explicit :+1:
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+yes
