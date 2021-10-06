@@ -1,17 +1,16 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Sat, 02 Oct 2021 14:02:30 +0000
-Message-ID: <100057.c932757171@nixpkgs.nixlore.dev>
-In-Reply-To: <100057@nixpkgs.nixlore.dev>
-References: <100057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agdarsec: init at 0.4.1
+Date: Wed, 06 Oct 2021 13:23:58 +0000
+Message-ID: <100351.c936228550@nixpkgs.nixlore.dev>
+In-Reply-To: <100351@nixpkgs.nixlore.dev>
+References: <100351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-932757171
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351#issuecomment-936228550
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While #118650 fixed with most bugs resolved, #139459 should also be merged before stabilizing plasma wayland session
-
-This patch changes detected app ids, and in case if someone adds window rules before applying this patch - those rules will be broken after merge
+@ofborg build agdaPackages.agdarsec
+@ofborg build agdaPackages.standard-library.passthru.tests
