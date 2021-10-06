@@ -1,39 +1,59 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Update liquidsoap to 2.0.5
-Date: Wed, 06 Oct 2021 16:55:23 +0000
-Message-ID: <140777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] ocamlPackages.cry: init at 0.6.5
+Date: Wed, 06 Oct 2021 16:55:24 +0000
+Message-ID: <140777.patch.174c0a086e60@nixpkgs.nixlore.dev>
+In-Reply-To: <140777@nixpkgs.nixlore.dev>
+References: <140777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/174c0a086e60e3ea2ac21077200145e054eda0c8
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Liquidsoap no longer provides liquidsoap-full source, so all the savonet libraries must be packaged properly as libraries now.
-
-Camomile's META file did not include a version, which is required for liquidsoap's configure step, so I added it.
-Feel free to suggest a better way to accomplish this
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140777
-base-commit: e2851dcdae0ce4f1deae76034b4e5691f8b0b38b
+ .../development/ocaml-modules/cry/default.nix | 20 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/cry/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/cry/default.nix b/pkgs/development/ocaml-modules/cry/default.nix
+new file mode 100644
+index 000000000000..510c8fd0e282
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/cry/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildDunePackage, fetchFromGitHub }:
++
++buildDunePackage rec {
++  pname = "cry";
++  version = "0.6.5";
++
++  src = fetchFromGitHub {
++    owner = "savonet";
++    repo = "ocaml-cry";
++    rev = version;
++    sha256 = "1g4smccj27sv8pb9az5hbzxi99swg3d55mp7j25lz30xyabvksc3";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/savonet/ocaml-cry";
++    description = "OCaml client for the various icecast & shoutcast source protocols";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ dandellion ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 053af5e6677b..f3e207fb8293 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -239,6 +239,8 @@ let
+ 
+     crunch = callPackage ../development/tools/ocaml/crunch { };
+ 
++    cry = callPackage ../development/ocaml-modules/cry { };
++
+     cryptokit = callPackage ../development/ocaml-modules/cryptokit { };
+ 
+     csexp = callPackage ../development/ocaml-modules/csexp { };
