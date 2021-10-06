@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: cont. remove <cyclades.h> from libsanitizer
-Date: Wed, 06 Oct 2021 02:11:57 +0000
-Message-ID: <139812.c935265137@nixpkgs.nixlore.dev>
-In-Reply-To: <139812@nixpkgs.nixlore.dev>
-References: <139812@nixpkgs.nixlore.dev>
+Subject: Re: Timeshift request
+Date: Wed, 06 Oct 2021 05:44:01 +0000
+Message-ID: <139659.c935510354@nixpkgs.nixlore.dev>
+In-Reply-To: <139659@nixpkgs.nixlore.dev>
+References: <139659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139812#issuecomment-935265137
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139659#issuecomment-935510354
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This (sadly) broke things now due to the patch having gone 404, I'm working on a fix.
+@meisme-dev Any further comments on this? If your use case is backing up user data/server state I can also recommend borgbackup. NixOS has [excellent support for borgbackup](https://nixos.org/manual/nixos/stable/index.html#module-borgbase).
