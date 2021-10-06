@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cbqn: 2021-10-01 -> 2021-10-05
-Date: Wed, 06 Oct 2021 21:52:33 +0000
-Message-ID: <140795.c937211943@nixpkgs.nixlore.dev>
+Date: Wed, 06 Oct 2021 22:00:01 +0000
+Message-ID: <140795.c937223980@nixpkgs.nixlore.dev>
 In-Reply-To: <140795@nixpkgs.nixlore.dev>
 References: <140795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140795#issuecomment-937211943
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140795#issuecomment-937223980
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you doing all of this confusion just to avoid compilation warnings (the reason that initially moved to "compile Clang but not locally"), only because the upstream makefile does not have a better detection than "is the binary name named GCC or CLANG?"?
-
-This is the job of upstream, not us, to take.
+Sure, why not? Of course we can achieve the same result with much less confusion: 0f2f5854b015280003e7888d0c126ada6bee3eb0.
