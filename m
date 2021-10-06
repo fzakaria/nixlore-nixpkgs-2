@@ -1,29 +1,24 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreboot-toolchain: Introduce update script
-Date: Wed, 06 Oct 2021 22:30:49 +0000
-Message-ID: <140383.rc723723691@nixpkgs.nixlore.dev>
-In-Reply-To: <140383.rc723702115@nixpkgs.nixlore.dev>
-References: <140383@nixpkgs.nixlore.dev> <140383.rc723702115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyefergy: init at 0.1.0
+Date: Wed, 06 Oct 2021 22:33:42 +0000
+Message-ID: <140274.c937274735@nixpkgs.nixlore.dev>
+In-Reply-To: <140274@nixpkgs.nixlore.dev>
+References: <140274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140383#discussion_r723723691
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140274#issuecomment-937274735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -75,14 +25,13 @@ in stdenvNoCC.mkDerivation rec {
-> [...]
-> -    ln -s ${tar_binutils}       util/crossgcc/tarballs/${tar_name_binutils}
-> -    ln -s ${tar_acpica}         util/crossgcc/tarballs/${tar_name_acpica}
-> -    ln -s ${tar_nasm}           util/crossgcc/tarballs/${tar_name_nasm}
-> +    mkdir -p util/crossgcc/tarballs
-> +
-> +    ${lib.concatMapStringsSep "\n" (
-> +      file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}"
-> +      ) (callPackage ./sources.nix { })
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-I don't know if this is correct or if there is a better solution. I copied most of the code from the corenix project, as I mentioned in the commit message.
+Result of `nixpkgs-review pr 140274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-However, I will change it to callPackages.
+4 packages built:
+
+- python38Packages.iso4217
+- python38Packages.pyefergy
+- python39Packages.iso4217
+- python39Packages.pyefergy
