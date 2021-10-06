@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyefergy: init at 0.1.0
-Date: Wed, 06 Oct 2021 22:33:48 +0000
-Message-ID: <140274.merged.1633559628@nixpkgs.nixlore.dev>
-In-Reply-To: <140274@nixpkgs.nixlore.dev>
-References: <140274@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: crash loop on start inside vmware guest
+Date: Wed, 06 Oct 2021 22:35:03 +0000
+Message-ID: <140513.c937277027@nixpkgs.nixlore.dev>
+In-Reply-To: <140513@nixpkgs.nixlore.dev>
+References: <140513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-937277027
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5379dde3f3320ea27773cd86a097b3190fb4fd.
+> Happens on my HW too. I guess it's kind of blocker.
+
+Are you also running inside a VM?
