@@ -1,19 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Wed, 06 Oct 2021 09:52:52 +0000
-Message-ID: <140701.c935872760@nixpkgs.nixlore.dev>
-In-Reply-To: <140701@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 1.7 -> 1.9
+Date: Wed, 06 Oct 2021 09:57:40 +0000
+Message-ID: <140742.c935880045@nixpkgs.nixlore.dev>
+In-Reply-To: <140742@nixpkgs.nixlore.dev>
+References: <140742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#issuecomment-935872760
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140742#issuecomment-935880045
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this sufficient to perform a proper build?
-> 
-> I would assume you tried, but we'll need to know.
+Result of `nixpkgs-review pr 140742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is sufficient to build an `offline_cache` equivalent to one provided by a yarn2nix `yarn.nix`. I have tested with some big yarn.lock files of applications packaged in nixpkgs, including hedgedoc, which has some git dependencies.
+  1 package built:
+
+- sof-firmware
