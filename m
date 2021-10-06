@@ -1,43 +1,17 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libredirect: handle mkdir(2) + mkdirat(2)
-Date: Wed, 06 Oct 2021 17:34:00 +0000
-Message-ID: <140784.patch.864f96cd7fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <140784@nixpkgs.nixlore.dev>
-References: <140784@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/networkmanager:_make_basePackages_configu?= =?utf-8?q?rable,_rename_packages=E2=80=A6?=
+Date: Wed, 06 Oct 2021 17:35:41 +0000
+Message-ID: <140666.c936758778@nixpkgs.nixlore.dev>
+In-Reply-To: <140666@nixpkgs.nixlore.dev>
+References: <140666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140784/commits/864f96cd7fd732b9339494b2890ebe0685b43a7f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140666#issuecomment-936758778
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/140735.
+Alright, I hope I did the right thing with the passthrus. Marked is as draft for now, until some (maybe me?) can test it on an actual system.
 
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- pkgs/build-support/libredirect/libredirect.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index 5b0ef4856708..c7058ce123c5 100644
---- a/pkgs/build-support/libredirect/libredirect.c
-+++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -279,3 +279,17 @@ int system(const char *command)
-     rewriteSystemCall(command, newCommand);
-     return _system(newCommand);
- }
-+
-+int mkdir(const char *path, mode_t mode)
-+{
-+    int (*mkdir_real) (const char *path, mode_t mode) = dlsym(RTLD_NEXT, "mkdir");
-+    char buf[PATH_MAX];
-+    return mkdir_real(rewrite(path, buf), mode);
-+}
-+
-+int mkdirat(int dirfd, const char *path, mode_t mode)
-+{
-+    int (*mkdirat_real) (int dirfd, const char *path, mode_t mode) = dlsym(RTLD_NEXT, "mkdirat");
-+    char buf[PATH_MAX];
-+    return mkdirat_real(dirfd, rewrite(path, buf), mode);
-+}
+Also I'm not sure if the split in basePackages + extraPackges is fine. Maybe we can write something in the release notes or add the packages depending on desktop environment so we have less complex code in the module.
