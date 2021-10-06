@@ -1,19 +1,24 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.combine: avoid sorting on store paths (fix CA stability)
-Date: Wed, 06 Oct 2021 07:40:58 +0000
-Message-ID: <140619.c935667894@nixpkgs.nixlore.dev>
-In-Reply-To: <140619@nixpkgs.nixlore.dev>
-References: <140619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamPackages.steam-runtime: 0.20210630.0 -> 0.20210906.1
+Date: Wed, 06 Oct 2021 07:41:40 +0000
+Message-ID: <140711.rc722968303@nixpkgs.nixlore.dev>
+In-Reply-To: <140711.patch.7e5136fcc483@nixpkgs.nixlore.dev>
+References: <140711@nixpkgs.nixlore.dev> <140711.patch.7e5136fcc483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140619#issuecomment-935667894
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140711#discussion_r722968303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for looking into this. I've noticed you are exchanging order of `lib.sort` and `lib.unique`. I would assume that the original ordering produces a better evaluation performance. Did you look at that before implementing the change?
+> diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+> @@ -7,12 +7,12 @@
+>  stdenv.mkDerivation rec {
+>  
+>    pname = "steam-runtime";
 
-https://github.com/NixOS/nixpkgs/commit/85605c8a296bd54e9c12e1bd1c33bf1e100d40b7 and https://github.com/NixOS/nixpkgs/commit/ce84cc06bf3a6311c67e73b6675fc5c1317dec23 for some discussion on this
-
-tl;dr The only thing that really matters here is using `builtins.foldl'` in the background, which `lib.unique` does, no matter what the order is.
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "steam-runtime";
+```
