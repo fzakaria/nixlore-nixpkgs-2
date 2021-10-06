@@ -1,38 +1,27 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "msimberg" <msimberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.283.1 -> 2.283.3
-Date: Wed, 06 Oct 2021 09:00:01 +0000
-Message-ID: <140736.patch.f6db20638624@nixpkgs.nixlore.dev>
-In-Reply-To: <140736@nixpkgs.nixlore.dev>
-References: <140736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpx: 1.6.0 -> 1.7.1
+Date: Wed, 06 Oct 2021 09:05:38 +0000
+Message-ID: <140622.rc723037133@nixpkgs.nixlore.dev>
+In-Reply-To: <140622.rc722323983@nixpkgs.nixlore.dev>
+References: <140622@nixpkgs.nixlore.dev> <140622.rc722323983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140736/commits/f6db2063862470a1edc9592222e18b8cf00a114e
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140622#discussion_r723037133
+X-GitHub-Login: msimberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/hpx/default.nix b/pkgs/development/libraries/hpx/default.nix
+> @@ -1,17 +1,19 @@
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-Fkntfk5AaWtS1x0fXfLSWW/9tvKcCBi1COqgNxurPmk=";
+> +    sha256 = "1knx7kr8iw4b7nh116ygd00y68y84jjb4fj58jkay7n5qlrxh604";
+>    };
+>  
+> -  buildInputs = [ boost hwloc gperftools ];
+> +  buildInputs =
+> +    [ (asio.override { boost = boost175; }) boost175 hwloc gperftools ];
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index c667eb8c12e9..8eb2ab61b487 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.283.1";
-+  version = "2.283.3";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    sha256 = "sha256-S4Mql8lyHxahhYGoo91mlN6DrwKhyj1em0dv561j2l8=";
-+    sha256 = "sha256-B2dn3AIGk+xMFqRsKv4pvlZ6K4xySsS0klk8vN8giso=";
-   };
- 
-   nativeBuildInputs = [
+Thanks! I've updated this part. Calling the overridden `asio` just `asio` did not work (recursive definition). Did I misunderstand what you were aiming for or is it ok the way I've updated it?
