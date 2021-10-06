@@ -1,19 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.warn: Add NIX_ABORT_ON_WARN for call traces
-Date: Wed, 06 Oct 2021 21:28:18 +0000
-Message-ID: <140763.r773243773@nixpkgs.nixlore.dev>
-In-Reply-To: <140763@nixpkgs.nixlore.dev>
-References: <140763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
+Date: Wed, 06 Oct 2021 21:34:02 +0000
+Message-ID: <140564.c937181846@nixpkgs.nixlore.dev>
+In-Reply-To: <140564@nixpkgs.nixlore.dev>
+References: <140564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140763#pullrequestreview-773243773
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#issuecomment-937181846
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 140564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this is a great idea to implement something like this, I'd have liked this a couple times before
+  3 packages built:
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+- liburcu-0-12
+- lttng-ust-2-10
+- vscode-extensions.ms-python.python
