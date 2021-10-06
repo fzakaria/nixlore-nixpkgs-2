@@ -1,34 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update version strings
-Date: Wed, 06 Oct 2021 20:42:25 +0000
-Message-ID: <140805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dbqn: update version format
+Date: Wed, 06 Oct 2021 20:42:26 +0000
+Message-ID: <140805.patch.3a3ad7ebafe5@nixpkgs.nixlore.dev>
+In-Reply-To: <140805@nixpkgs.nixlore.dev>
+References: <140805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140805/commits/3a3ad7ebafe50d84ff04b8e1ae510c8df54a2747
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140805
-base-commit: ea4524e6cc7761c3cc271233fa97b5e7473f760a
+ pkgs/development/interpreters/bqn/dzaima-bqn/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix b/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
+index 4d5568667fe9..846d6a045a99 100644
+--- a/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
++++ b/pkgs/development/interpreters/bqn/dzaima-bqn/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbqn" + lib.optionalString buildNativeImage "-native";
+-  version = "0.0.0+unstable=2021-10-05";
++  version = "0.pre+unstable=2021-10-05";
+ 
+   src = fetchFromGitHub {
+     owner = "dzaima";
