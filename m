@@ -1,38 +1,48 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agdaPackages.agda-prelude: compat-2.6.1 -> compat-2.6.2
-Date: Wed, 06 Oct 2021 13:10:55 +0000
-Message-ID: <140760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agdaPackages.agda-prelude: compat-2.6.1 -> compat-2.6.2
+Date: Wed, 06 Oct 2021 13:10:56 +0000
+Message-ID: <140760.patch.1929ba16250a@nixpkgs.nixlore.dev>
+In-Reply-To: <140760@nixpkgs.nixlore.dev>
+References: <140760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140760/commits/1929ba16250ae5ce7b894a8a98a682a4b07d8ffa
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/130424#issuecomment-885563001 when it was marked unbroken, and https://github.com/UlfNorell/agda-prelude/issues/86 for the fix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @mudri @alexarice
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140760
-base-commit: f99f09c4a36fd821c979213458527f03314f25ce
+ pkgs/development/libraries/agda/agda-prelude/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
+index c546badef2d2..693bad67d08e 100644
+--- a/pkgs/development/libraries/agda/agda-prelude/default.nix
++++ b/pkgs/development/libraries/agda/agda-prelude/default.nix
+@@ -1,14 +1,14 @@
+ { lib, mkDerivation, fetchFromGitHub }:
+ 
+ mkDerivation rec {
+-  version = "compat-2.6.1";
++  version = "compat-2.6.2";
+   pname = "agda-prelude";
+ 
+   src = fetchFromGitHub {
+     owner = "UlfNorell";
+     repo = "agda-prelude";
+     rev = version;
+-    sha256 = "128rbhd32qlq2nq3wgqni4ih58zzwvs9pkn9j8236ycxxp6x81sl";
++    sha256 = "0j2nip5fbn61fpkm3qz4dlazl4mzdv7qlgw9zm15bkcvaila0h14";
+   };
+ 
+   preConfigure = ''
+@@ -19,8 +19,6 @@ mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    # Remove if a version compatible with agda 2.6.2 is made
+-    broken = true;
+     homepage = "https://github.com/UlfNorell/agda-prelude";
+     description = "Programming library for Agda";
+     license = lib.licenses.mit;
