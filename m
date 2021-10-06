@@ -1,22 +1,17 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "jakefwoods" <jakefwoods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
-Date: Tue, 05 Oct 2021 23:58:51 +0000
-Message-ID: <139144.c935106782@nixpkgs.nixlore.dev>
-In-Reply-To: <139144@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support virtual Nintendo Switch Pro controllers in joycond
+Date: Wed, 06 Oct 2021 02:21:48 +0000
+Message-ID: <139502.c935276564@nixpkgs.nixlore.dev>
+In-Reply-To: <139502@nixpkgs.nixlore.dev>
+References: <139502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-935106782
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139502#issuecomment-935276564
+X-GitHub-Login: jakefwoods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to thank you for this work.
+@IvarWithoutBones: Done! Thanks for the feedback.
 
-I've given it just 15 minutes so far, but what I see seems to work fine, good enough to write this comment and beyond.
-I can log in, open dialogues in firefox and libreoffice look fine too.
-WebRTC screen sharing works in firefox. Videos shows videos.
-Smoke-tested (apps display a window, said window looks fine): calendar, weather, maps, videos, terminal, calculator, evince, file-roller, gucharmap).
-New 'multitasking' section has appeared in the settings just fine, power profiles are now visible in the drop-down in the top right corner.
-That's on wayland.
+I've also rebased and removed the `hid-nintendo` update since https://github.com/NixOS/nixpkgs/commit/bdcc25f2f5dc8c71ff2f35f6f2377149523d5ca6 is already merged and does the same thing.
