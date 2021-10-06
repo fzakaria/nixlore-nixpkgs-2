@@ -1,30 +1,29 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Restarting sysinit after rebuild
-Date: Wed, 06 Oct 2021 12:25:16 +0000
-Message-ID: <140755@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/networkmanager:_make_basePackages_configu?= =?utf-8?q?rable,_rename_packages=E2=80=A6?=
+Date: Wed, 06 Oct 2021 12:26:04 +0000
+Message-ID: <140666.c936138157@nixpkgs.nixlore.dev>
+In-Reply-To: <140666@nixpkgs.nixlore.dev>
+References: <140666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140755
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140666#issuecomment-936138157
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-rebuild test restarting sysinit leading to system shutdown so I can't update.
-nixos-rebuild switch leads to broken system (can't boot on stage2).
+> If I get this correctly, the passthru stuff should be added to each networkmanager package?
 
-![135708702-6ead3b0d-3eae-4958-b640-e1b2586e49a5](https://user-images.githubusercontent.com/205880/136201589-71ea93c4-f99d-4910-8588-4ced9eb5e013.jpg)
+Yes, I would imagine something like
 
 ```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.13.19, NixOS, 21.05.3367.fd8a7fd07da (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3443.ee90403e147, home-manager-20.09, nixos-hardware, nixos-unstable-21.11pre316684.79c444b5bde"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+passthru = {
+  networkManagerVpnPlugInName = "nm-strongswan-service";
+};
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/140755
+And the module would link those files.
+
+> Shouldn't this be an attrset? That way you can override specific packages.
+
+That would be nice but I have not seen any standard for this to emerge so far. I think @Infinisil was considering one?
