@@ -1,20 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocrmypdf: 12.5.0 -> 12.6.0
-Date: Tue, 05 Oct 2021 23:42:43 +0000
-Message-ID: <140378.c935087091@nixpkgs.nixlore.dev>
-In-Reply-To: <140378@nixpkgs.nixlore.dev>
-References: <140378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
+Date: Wed, 06 Oct 2021 00:09:35 +0000
+Message-ID: <140076.rc722793198@nixpkgs.nixlore.dev>
+In-Reply-To: <140076.rc722658020@nixpkgs.nixlore.dev>
+References: <140076@nixpkgs.nixlore.dev> <140076.rc722658020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140378#issuecomment-935087091
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#discussion_r722793198
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-hash mismatch in fixed-output derivation '/nix/store/w38w56px10rvgvcxn5s1a7k0w0jkncy0-source':
-  wanted: sha256:0nrr0m4ya4h7xpyvqhpi4r7axg5ngjclrb0ynm3sydyivb750nc0
-  got:    sha256:0i6b0i7kjqcwi7czf1ibr997cn5h2js7slmadasxdz8nvs24s5jg
-```
-https://github.com/jbarlow83/OCRmyPDF/issues/841
+> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+> @@ -1,16 +1,16 @@
+> [...]
+>    pname = "teamviewer";
+> -  version = "15.15.5";
+> +  version = "15.18.5";
+>  
+>    src = fetchurl {
+>      url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
+> -    sha256 = "sha256-H/CSc2RcjI+Fm8awYcXm3ioAJpbSNEMwGVrTozMux3A=";
+> +    sha256 = "sha256:03m8k6qr3mgylik1gqi8qlm0dngb3vf4p6gdwd5hyvz7gh5mdm2r";
+
+Why?
