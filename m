@@ -1,36 +1,85 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dateparser: 1.0.0 -> 1.1.0
-Date: Wed, 06 Oct 2021 00:45:45 +0000
-Message-ID: <140690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dateparser: 1.0.0 -> 1.1.0
+Date: Wed, 06 Oct 2021 00:45:46 +0000
+Message-ID: <140690.patch.5fb4d4488ec9@nixpkgs.nixlore.dev>
+In-Reply-To: <140690@nixpkgs.nixlore.dev>
+References: <140690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140690/commits/5fb4d4488ec96f73ea92d155914eea9c6c741086
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/scrapinghub/dateparser/releases/tag/v1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140690
-base-commit: 7882b7fa236d3f96836966a6bd2a4c3c3333f1a5
+ .../python-modules/dateparser/default.nix     | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
+index 6cbd1df32a57..e1f2f9336877 100644
+--- a/pkgs/development/python-modules/dateparser/default.nix
++++ b/pkgs/development/python-modules/dateparser/default.nix
+@@ -2,12 +2,15 @@
+ , buildPythonPackage
+ , isPy3k
+ , fetchFromGitHub
++, fetchpatch
+ , python-dateutil
+ , pytz
+ , regex
+ , tzlocal
+ , hijri-converter
+ , convertdate
++, fasttext
++, langdetect
+ , parameterized
+ , pytestCheckHook
+ , GitPython
+@@ -16,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dateparser";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   disabled = !isPy3k;
+ 
+@@ -24,14 +27,14 @@ buildPythonPackage rec {
+     owner = "scrapinghub";
+     repo = "dateparser";
+     rev = "v${version}";
+-    sha256 = "0i6ci14lqfsqrmaif57dyilrjbxzmbl98hps1b565gkiy1xqmjhl";
++    sha256 = "sha256-RpQWDsj7vGtfu6wf4yETdswfXDfoTkburTl6aOA03Ww=";
+   };
+ 
+   propagatedBuildInputs = [
+     # install_requires
+     python-dateutil pytz regex tzlocal
+     # extra_requires
+-    hijri-converter convertdate
++    hijri-converter convertdate fasttext langdetect
+   ];
+ 
+   checkInputs = [
+@@ -41,9 +44,19 @@ buildPythonPackage rec {
+     ruamel_yaml
+   ];
+ 
++  preCheck = ''
++    export HOME="$TEMPDIR"
++  '';
++
+   # Upstream only runs the tests in tests/ in CI, others use git clone
+   pytestFlagsArray = [ "tests" ];
+ 
++  disabledTests = [
++    # access network
++    "test_custom_language_detect_fast_text_0"
++    "test_custom_language_detect_fast_text_1"
++  ];
++
+   pythonImportsCheck = [ "dateparser" ];
+ 
+   meta = with lib; {
