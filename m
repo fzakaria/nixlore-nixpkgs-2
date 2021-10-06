@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lowdown: 0.8.6 -> 0.9.0; nixUnstable: 2.4pre20210922 -> 2.4pre20211001
-Date: Wed, 06 Oct 2021 19:32:35 +0000
-Message-ID: <139234.c936974285@nixpkgs.nixlore.dev>
-In-Reply-To: <139234@nixpkgs.nixlore.dev>
-References: <139234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rPackages: mark packages as broken when generating package sets
+Date: Wed, 06 Oct 2021 19:52:53 +0000
+Message-ID: <139312.c937009981@nixpkgs.nixlore.dev>
+In-Reply-To: <139312@nixpkgs.nixlore.dev>
+References: <139312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139234#issuecomment-936974285
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139312#issuecomment-937009981
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be no problem to make a PR bumping it to current master, I'll wait with backporting for that.
+#140747 just got merged and we have hydra building the rPackages tree. We can now work on the nixpkgs/r-updates branch and fix all the errors :). 
+
+https://hydra.nixos.org/jobset/nixpkgs/r-updates
