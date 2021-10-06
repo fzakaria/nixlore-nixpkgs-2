@@ -1,50 +1,83 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/wakeonlan: switch to systemd.link and to nixos/networking
-Date: Wed, 06 Oct 2021 17:12:13 +0000
-Message-ID: <140779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/networking: add the wakeonlan option
+Date: Wed, 06 Oct 2021 17:12:14 +0000
+Message-ID: <140779.patch.bb3ea37eeed0@nixpkgs.nixlore.dev>
+In-Reply-To: <140779@nixpkgs.nixlore.dev>
+References: <140779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140779/commits/bb3ea37eeed0da6dbd2c6a6c08abbdd16cf5f875
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Current implementation doesn't work for me, and others. Changes were discussed here: https://github.com/NixOS/nixpkgs/pull/97362#issuecomment-929201299
-
-This will (hopefully only temporarily) remove the secureon:tm: support, it seemed to me like nobody uses it anyway. Systemd didn't really support it and nobody complained for 3 years. I'll be sure to add support again once https://github.com/systemd/systemd/pull/20926 makes progress.
-
-EDIT: it got merged, all that's missing now is that the next systems version releases.
-
-Example from my config:
-```nix
-  networking.interfaces = {
-    enp8s0 = {
-      useDHCP = true;
-      wakeOnLan = {
-        enable = true;
-      };
-    };
-  };
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140779
-base-commit: 42142a6a2a11e64e934903bf971d514600f81338
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2111.section.md          | 2 ++
+ nixos/modules/tasks/network-interfaces-scripted.nix        | 2 ++
+ nixos/modules/tasks/network-interfaces.nix                 | 7 +++++++
+ 4 files changed, 18 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 0688de77af68..64ada2c75344 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -326,6 +326,13 @@
+   <section xml:id="sec-release-21.11-incompatibilities">
+     <title>Backward Incompatibilities</title>
+     <itemizedlist>
++      <listitem>
++        <para>
++          The <literal>services.wakeonlan</literal> option was removed,
++          and replaced with
++          <literal>networking.interfaces.&lt;name&gt;.wakeOnLan</literal>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>security.wrappers</literal> option now requires
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 56babf8ac006..3018a26d520f 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -101,6 +101,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
++- The `services.wakeonlan` option was removed, and replaced with `networking.interfaces.<name>.wakeOnLan`.
++
+ - The `security.wrappers` option now requires to always specify an owner, group and whether the setuid/setgid bit should be set.
+   This is motivated by the fact that before NixOS 21.11, specifying either setuid or setgid but not owner/group resulted in wrappers owned by nobody/nogroup, which is unsafe.
+ 
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index 11bd159319a3..79624ec7072c 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -61,6 +61,8 @@ let
+           MACAddress = i.macAddress;
+         } // optionalAttrs (i.mtu != null) {
+           MTUBytes = toString i.mtu;
++        } // optionalAttrs (i.wakeOnLan.enable == true) {
++          WakeOnLan = "magic";
+         };
+       };
+     in listToAttrs (map createNetworkLink interfaces);
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 34a44b383a49..82893d91fbba 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -284,6 +284,13 @@ let
+         '';
+       };
+ 
++      wakeOnLan = {
++        enable = mkOption {
++          type = types.bool;
++          default = false;
++          description = "Wether to enable wol on this interface.";
++        };
++      };
+     };
+ 
+     config = {
