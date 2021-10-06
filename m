@@ -1,66 +1,34 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jd-diff-patch: init at 1.4.0
-Date: Wed, 06 Oct 2021 00:09:20 +0000
-Message-ID: <140687.patch.e6ee9046786a@nixpkgs.nixlore.dev>
-In-Reply-To: <140687@nixpkgs.nixlore.dev>
-References: <140687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pikepdf: 3.1.0 -> 3.1.1
+Date: Wed, 06 Oct 2021 00:12:38 +0000
+Message-ID: <140688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140687/commits/e6ee9046786ab63aca9abf665ec5ffb82f56c07a
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140688
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/jd-diff-patch/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/jd-diff-patch/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/jd-diff-patch/default.nix b/pkgs/development/tools/jd-diff-patch/default.nix
-new file mode 100644
-index 000000000000..dae3cbea3e3d
---- /dev/null
-+++ b/pkgs/development/tools/jd-diff-patch/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "jd-diff-patch";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner  = "josephburnett";
-+    repo   = "jd";
-+    rev    = "v${version}";
-+    sha256 = "sha256-OAy4IS2JZYYPeJITNHZKiYEapzGqqYPDBCLflLYetzg=";
-+  };
-+
-+  # not including web ui
-+  excludedPackages = [ "gae" "pack" ];
-+
-+  vendorSha256 = "sha256-w3mFra7Je+8qIDQMSyUYucoLZ6GtrZmr56O6xmihIYc=";
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "Commandline utility and Go library for diffing and patching JSON values";
-+    homepage = "https://github.com/josephburnett/jd";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bryanasdev000 blaggacao ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f5f4114b467..b46bf71b3633 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6366,6 +6366,8 @@ with pkgs;
- 
-   jd = callPackage ../development/tools/jd { };
- 
-+  jd-diff-patch = callPackage ../development/tools/jd-diff-patch { };
-+
-   jd-gui = callPackage ../tools/security/jd-gui { };
- 
-   jdiskreport = callPackage ../tools/misc/jdiskreport { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140688
+base-commit: 40f95ae12ac630b76e8f4aa2d378fd2f2a959ff5
