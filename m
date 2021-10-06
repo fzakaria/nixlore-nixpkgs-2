@@ -1,172 +1,182 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos/qemu-vm: Rename pathsInNixDB to additionalPaths
-Date: Wed, 06 Oct 2021 18:51:06 +0000
-Message-ID: <140792.patch.da5e18f1b5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] trivial-builders: Add writeStringReferencesToFile
+Date: Wed, 06 Oct 2021 18:51:07 +0000
+Message-ID: <140792.patch.5a6520a45abe@nixpkgs.nixlore.dev>
 In-Reply-To: <140792@nixpkgs.nixlore.dev>
 References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/da5e18f1b5c1c0896a1921d893b7981852fbc8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/5a6520a45abea0988f441f2aac6aad971ed5e725
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pathsInNixDB isn't a very accurate name when a Nix store image is
-built (virtualisation.useNixStoreImage); rename it to additionalPaths,
-which should be general enough to cover both cases.
+Add writeStringReferencesToFile, a builder which extracts a string's
+references to derivations and paths and writes them to a text file,
+removing the input string itself from the dependency graph. This is
+useful when you want to make a derivation depend on the string's
+references, but not its content (to avoid unnecessary rebuilds, for
+example).
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 21 ++++++++++++++-------
- nixos/tests/containers-bridge.nix        |  2 +-
- nixos/tests/containers-extra_veth.nix    |  2 +-
- nixos/tests/containers-imperative.nix    |  2 +-
- nixos/tests/containers-ip.nix            |  2 +-
- nixos/tests/containers-portforward.nix   |  2 +-
- nixos/tests/containers-tmpfs.nix         |  2 +-
- 7 files changed, 20 insertions(+), 13 deletions(-)
+ pkgs/build-support/trivial-builders.nix       | 82 +++++++++++++++++++
+ pkgs/build-support/trivial-builders/test.nix  | 26 ++++--
+ .../trivial-builders/test/sample.nix          |  6 ++
+ 3 files changed, 109 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 6af5848b1682..b7a03eaac751 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -177,7 +177,7 @@ let
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index f06d2136b8c6..58cdeb269d58 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -465,6 +465,88 @@ rec {
      '';
  
  
--  regInfo = pkgs.closureInfo { rootPaths = config.virtualisation.pathsInNixDB; };
-+  regInfo = pkgs.closureInfo { rootPaths = config.virtualisation.additionalPaths; };
- 
- 
-   # Generate a hard disk image containing a /boot partition and GRUB
-@@ -286,6 +286,7 @@ in
++  /*
++   * Extract a string's references to derivations and paths (its
++   * context) and write them to a text file, removing the input string
++   * itself from the dependency graph. This is useful when you want to
++   * make a derivation depend on the string's references, but not its
++   * contents (to avoid unnecessary rebuilds, for example).
++   *
++   * Note that this only works as intended on Nix >= 2.3.
++   */
++  writeStringReferencesToFile = string:
++    /*
++    * The basic operation this performs is to copy the string context
++    * from `string' to a second string and wrap that string in a
++    * derivation. However, that alone is not enough, since nothing in the
++    * string refers to the output paths of the derivations/paths in its
++    * context, meaning they'll be considered build-time dependencies and
++    * removed from the wrapper derivation's closure. Putting the
++    * necessary output paths in the new string is however not very
++    * straightforward - the attrset returned by `getContext' contains
++    * only references to derivations' .drv-paths, not their output
++    * paths. In order to "convert" them, we try to extract the
++    * corresponding paths from the original string using regex.
++    */
++    let
++      # Taken from https://github.com/NixOS/nix/blob/130284b8508dad3c70e8160b15f3d62042fc730a/src/libutil/hash.cc#L84
++      nixHashChars = "0123456789abcdfghijklmnpqrsvwxyz";
++      context = builtins.getContext string;
++      derivations = lib.filterAttrs (n: v: v ? outputs) context;
++      # Objects copied from outside of the store, such as paths and
++      # `builtins.fetch*`ed ones
++      sources = lib.attrNames (lib.filterAttrs (n: v: v ? path) context);
++      packages =
++        lib.mapAttrs'
++          (name: value:
++            {
++              inherit value;
++              name = lib.head (builtins.match "${builtins.storeDir}/[${nixHashChars}]+-(.*)\.drv" name);
++            })
++          derivations;
++      # The syntax of output paths differs between outputs named `out`
++      # and other, explicitly named ones. For explicitly named ones,
++      # the output name is suffixed as `-name`, but `out` outputs
++      # aren't suffixed at all, and thus aren't easily distinguished
++      # from named output paths. Therefore, we find all the named ones
++      # first so we can use them to remove false matches when looking
++      # for `out` outputs (see the definition of `outputPaths`).
++      namedOutputPaths =
++        lib.flatten
++          (lib.mapAttrsToList
++            (name: value:
++              (map
++                (output:
++                  lib.filter
++                    lib.isList
++                    (builtins.split "(${builtins.storeDir}/[${nixHashChars}]+-${name}-${output})" string))
++                (lib.remove "out" value.outputs)))
++            packages);
++      # Only `out` outputs
++      outputPaths =
++        lib.flatten
++          (lib.mapAttrsToList
++            (name: value:
++              if lib.elem "out" value.outputs then
++                lib.filter
++                  (x: lib.isList x &&
++                      # If the matched path is in `namedOutputPaths`,
++                      # it's a partial match of an output path where
++                      # the output name isn't `out`
++                      lib.all (o: !lib.hasPrefix (lib.head x) o) namedOutputPaths)
++                  (builtins.split "(${builtins.storeDir}/[${nixHashChars}]+-${name})" string)
++              else
++                [])
++            packages);
++      allPaths = lib.concatStringsSep "\n" (lib.unique (sources ++ namedOutputPaths ++ outputPaths));
++      allPathsWithContext = builtins.appendContext allPaths context;
++    in
++      if builtins ? getContext then
++        writeText "string-references" allPathsWithContext
++      else
++        writeDirectReferencesToFile (writeText "string-file" string);
++
++
+   /* Print an error message if the file with the specified name and
+    * hash doesn't exist in the Nix store. This function should only
+    * be used by non-redistributable software with an unfree license
+diff --git a/pkgs/build-support/trivial-builders/test.nix b/pkgs/build-support/trivial-builders/test.nix
+index 204fb54fca3d..420a0fd0114d 100644
+--- a/pkgs/build-support/trivial-builders/test.nix
++++ b/pkgs/build-support/trivial-builders/test.nix
+@@ -38,11 +38,27 @@ nixosTest {
+       DIRECT_REFS = invokeSamples ./test/invoke-writeDirectReferencesToFile.nix;
+     };
+   };
+-  testScript = ''
+-    machine.succeed("""
+-      ${./test.sh} 2>/dev/console
+-    """)
+-  '';
++  testScript =
++    let
++      sample = import ./test/sample.nix { inherit pkgs; };
++      samplePaths = lib.unique (lib.attrValues sample);
++      sampleText = pkgs.writeText "sample-text" (lib.concatStringsSep "\n" samplePaths);
++      stringReferencesText =
++        pkgs.writeStringReferencesToFile
++          ((lib.concatMapStringsSep "fillertext"
++            (d: "${d}")
++            (lib.attrValues sample)) + ''
++              STORE=${builtins.storeDir};\nsystemctl start bar-foo.service
++            '');
++    in ''
++      machine.succeed("""
++        ${./test.sh} 2>/dev/console
++      """)
++      machine.succeed("""
++        echo >&2 Testing string references...
++        diff -U3 <(sort ${stringReferencesText}) <(sort ${sampleText})
++      """)
++    '';
+   meta = {
+     license = lib.licenses.mit; # nixpkgs license
+     maintainers = with lib.maintainers; [
+diff --git a/pkgs/build-support/trivial-builders/test/sample.nix b/pkgs/build-support/trivial-builders/test/sample.nix
+index 27aee6b73dbe..807594d74bb3 100644
+--- a/pkgs/build-support/trivial-builders/test/sample.nix
++++ b/pkgs/build-support/trivial-builders/test/sample.nix
+@@ -2,6 +2,7 @@
+ let
+   inherit (pkgs)
+     figlet
++    zlib
+     hello
+     writeText
+     ;
+@@ -9,8 +10,13 @@ in
  {
-   imports = [
-     ../profiles/qemu-guest.nix
-+    (mkRenamedOptionModule [ "virtualisation" "pathsInNixDB" ] [ "virtualisation" "additionalPaths" ])
-   ];
- 
-   options = {
-@@ -417,17 +418,23 @@ in
-           '';
-       };
- 
--    virtualisation.pathsInNixDB =
-+    virtualisation.additionalPaths =
-       mkOption {
-         type = types.listOf types.path;
-         default = [];
-         description =
-           ''
--            The list of paths whose closure is registered in the Nix
--            database in the VM.  All other paths in the host Nix store
-+            A list of paths whose closure should be made available to
-+            the VM.
-+
-+            When 9p is used, the closure is registered in the Nix
-+            database in the VM. All other paths in the host Nix store
-             appear in the guest Nix store as well, but are considered
-             garbage (because they are not registered in the Nix
--            database in the guest).
-+            database of the guest).
-+
-+            When <option>virtualisation.useNixStoreImage</option> is
-+            set, the closure is copied to the Nix store image.
-           '';
-       };
- 
-@@ -772,7 +779,7 @@ in
-       '';
- 
-     # After booting, register the closure of the paths in
--    # `virtualisation.pathsInNixDB' in the Nix database in the VM.  This
-+    # `virtualisation.additionalPaths' in the Nix database in the VM.  This
-     # allows Nix operations to work in the VM.  The path to the
-     # registration file is passed through the kernel command line to
-     # allow `system.build.toplevel' to be included.  (If we had a direct
-@@ -791,7 +798,7 @@ in
- 
-     virtualisation.bootDevice = mkDefault (driveDeviceName 1);
- 
--    virtualisation.pathsInNixDB = [ config.system.build.toplevel ];
-+    virtualisation.additionalPaths = [ config.system.build.toplevel ];
- 
-     virtualisation.sharedDirectories = {
-       nix-store = mkIf (!cfg.useNixStoreImage) {
-diff --git a/nixos/tests/containers-bridge.nix b/nixos/tests/containers-bridge.nix
-index 12fa67c8b015..a1b0c9469d83 100644
---- a/nixos/tests/containers-bridge.nix
-+++ b/nixos/tests/containers-bridge.nix
-@@ -56,7 +56,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         };
- 
- 
--      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
-+      virtualisation.additionalPaths = [ pkgs.stdenv ];
-     };
- 
-   testScript = ''
-diff --git a/nixos/tests/containers-extra_veth.nix b/nixos/tests/containers-extra_veth.nix
-index cbbb25258325..172409f56e89 100644
---- a/nixos/tests/containers-extra_veth.nix
-+++ b/nixos/tests/containers-extra_veth.nix
-@@ -45,7 +45,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-             };
-         };
- 
--      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
-+      virtualisation.additionalPaths = [ pkgs.stdenv ];
-     };
- 
-   testScript =
-diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
-index 1dcccfc306a3..361160b1fdc2 100644
---- a/nixos/tests/containers-imperative.nix
-+++ b/nixos/tests/containers-imperative.nix
-@@ -17,7 +17,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       virtualisation.memorySize = 1024;
-       # Make sure we always have all the required dependencies for creating a
-       # container available within the VM, because we don't have network access.
--      virtualisation.pathsInNixDB = let
-+      virtualisation.additionalPaths = let
-         emptyContainer = import ../lib/eval-config.nix {
-           inherit (config.nixpkgs.localSystem) system;
-           modules = lib.singleton {
-diff --git a/nixos/tests/containers-ip.nix b/nixos/tests/containers-ip.nix
-index 5abea2dbad9f..8fc42dab6241 100644
---- a/nixos/tests/containers-ip.nix
-+++ b/nixos/tests/containers-ip.nix
-@@ -27,7 +27,7 @@ in import ./make-test-python.nix ({ pkgs, lib, ... }: {
- 
-       containers.webserver4 = webserverFor "10.231.136.1" "10.231.136.2";
-       containers.webserver6 = webserverFor "fc00::2" "fc00::1";
--      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
-+      virtualisation.additionalPaths = [ pkgs.stdenv ];
-     };
- 
-   testScript = { nodes, ... }: ''
-diff --git a/nixos/tests/containers-portforward.nix b/nixos/tests/containers-portforward.nix
-index 221a6f50efd1..e21f6cee76a9 100644
---- a/nixos/tests/containers-portforward.nix
-+++ b/nixos/tests/containers-portforward.nix
-@@ -29,7 +29,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-             };
-         };
- 
--      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
-+      virtualisation.additionalPaths = [ pkgs.stdenv ];
-     };
- 
-   testScript =
-diff --git a/nixos/tests/containers-tmpfs.nix b/nixos/tests/containers-tmpfs.nix
-index fd9f9a252ca8..0185c2d91f23 100644
---- a/nixos/tests/containers-tmpfs.nix
-+++ b/nixos/tests/containers-tmpfs.nix
-@@ -26,7 +26,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-           config = { };
-         };
- 
--      virtualisation.pathsInNixDB = [ pkgs.stdenv ];
-+      virtualisation.additionalPaths = [ pkgs.stdenv ];
-     };
- 
-   testScript = ''
+   hello = hello;
+   figlet = figlet;
++  zlib = zlib;
++  zlib-dev = zlib.dev;
+   norefs = writeText "hi" "hello";
++  norefsDup = writeText "hi" "hello";
+   helloRef = writeText "hi" "hello ${hello}";
++  helloRefDup = writeText "hi" "hello ${hello}";
++  path = ./invoke-writeReferencesToFile.nix;
+   helloFigletRef = writeText "hi" "hello ${hello} ${figlet}";
+   inherit (pkgs)
+     emptyFile
