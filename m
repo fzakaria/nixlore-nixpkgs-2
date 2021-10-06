@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release-r.nix: init Hydra job set for rPackages
-Date: Wed, 06 Oct 2021 16:24:16 +0000
-Message-ID: <140747.c936608641@nixpkgs.nixlore.dev>
-In-Reply-To: <140747@nixpkgs.nixlore.dev>
-References: <140747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
+Date: Wed, 06 Oct 2021 16:29:04 +0000
+Message-ID: <140769.c936623554@nixpkgs.nixlore.dev>
+In-Reply-To: <140769@nixpkgs.nixlore.dev>
+References: <140769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140747#issuecomment-936608641
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#issuecomment-936623554
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both TODOs done: https://hydra.nixos.org/eval/1711274
+Ok I think it's better to have a reproducible build rather than enable a feature that's not required by everyone
+
+Also without it's 17 MB, with wasm eval it's 33 MB
