@@ -1,18 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn2nix: handle codeload.github.com uris in IFD mode
-Date: Wed, 06 Oct 2021 12:26:14 +0000
-Message-ID: <136922.c936138446@nixpkgs.nixlore.dev>
-In-Reply-To: <136922@nixpkgs.nixlore.dev>
-References: <136922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codeql: 2.5.9 -> 2.6.2, support darwin
+Date: Wed, 06 Oct 2021 20:40:40 +0000
+Message-ID: <136592.c937092459@nixpkgs.nixlore.dev>
+In-Reply-To: <136592@nixpkgs.nixlore.dev>
+References: <136592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922#issuecomment-936138446
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136592#issuecomment-937092459
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-codeload urls _are_ working, but only for the hydra mode, where the missing hashes of the tarballs can be added.
-In IFD-mode, we can't use fetchurl, because we are missing the hash. But we have the rev, so we can use builtins.fetchGit.
-
-element-desktop or schildichat-desktop can be used as an example: https://github.com/SchildiChat/element-desktop
+Result of `nixpkgs-review pr 136592` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
