@@ -1,23 +1,15 @@
-From: "balazs-lengyel" <balazs-lengyel@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: add 'wrapGAppsHook' to fix FileChooser error (see also: https://github.com/NixOS/nixpkgs/issues/111368)
-Date: Wed, 06 Oct 2021 10:57:20 +0000
-Message-ID: <140470.rc723126169@nixpkgs.nixlore.dev>
-In-Reply-To: <140470.rc721408165@nixpkgs.nixlore.dev>
-References: <140470@nixpkgs.nixlore.dev> <140470.rc721408165@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM native images unnecessarily reference the GraalVM store path
+Date: Wed, 06 Oct 2021 11:23:58 +0000
+Message-ID: <140544.c936036740@nixpkgs.nixlore.dev>
+In-Reply-To: <140544@nixpkgs.nixlore.dev>
+References: <140544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140470#discussion_r723126169
-X-GitHub-Login: balazs-lengyel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140544#issuecomment-936036740
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-> @@ -90,7 +91,7 @@ stdenv.mkDerivation rec {
->      runHook postCheck
->    '';
->  
-> -  nativeBuildInputs = [ asciidoctor cmake wrapQtAppsHook qttools pkg-config ];
-> +  nativeBuildInputs = [ asciidoctor cmake wrapGAppsHook wrapQtAppsHook qttools pkg-config ];
-
-is this a valid fix to your concerns? (taken from https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gnome.section.md)
+No more like patching the inner workings of `native-image` when/how it passes the library path.
