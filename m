@@ -1,31 +1,34 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroshare: update homepage
-Date: Wed, 06 Oct 2021 09:22:59 +0000
-Message-ID: <140738.patch.138b068c1a50@nixpkgs.nixlore.dev>
-In-Reply-To: <140738@nixpkgs.nixlore.dev>
-References: <140738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raylib: add changelog
+Date: Wed, 06 Oct 2021 09:24:41 +0000
+Message-ID: <140739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140738/commits/138b068c1a5066cd24f8c14e3cd2db20fd4d7415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140739
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/retroshare/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
-index e69155d4c2f4..7a213b880348 100644
---- a/pkgs/applications/networking/p2p/retroshare/default.nix
-+++ b/pkgs/applications/networking/p2p/retroshare/default.nix
-@@ -45,7 +45,7 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Decentralized peer to peer chat application.";
--    homepage = "http://retroshare.sourceforge.net/";
-+    homepage = "https://retroshare.cc/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ StijnDW ];
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [ ] NixOS
+  - [ ] macOS
+  - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140739
+base-commit: c24a48c092fe5064c62188814639e375f797a40c
