@@ -1,13 +1,13 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/multipath: add module for multipath-tools package
-Date: Wed, 06 Oct 2021 15:20:15 +0000
-Message-ID: <139833.rc723388795@nixpkgs.nixlore.dev>
+Date: Wed, 06 Oct 2021 15:56:48 +0000
+Message-ID: <139833.rc723426420@nixpkgs.nixlore.dev>
 In-Reply-To: <139833.rc721621598@nixpkgs.nixlore.dev>
 References: <139833@nixpkgs.nixlore.dev> <139833.rc721621598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139833#discussion_r723388795
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139833#discussion_r723426420
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "/etc/multipath/wwids" = "/etc/multipath/wwids";
 > +    };
 
-Thanks for this. I think it would be fair to say this:
-
-* _if_ multipath is required in stage-1 (i.e. for mounting `/` or `/nix`) then `/etc/multipath` will need to appear in the initrd - it won't work any other way
-* otherwise if multipath is not required in stage-1 then there's no reason to embed `/etc/multipath` secrets in the initrd
-
-With that, should we create a module `stage1Enable` boolean or similar, and then base the multipath invocations and `boot.initrd.secrets` additions based on the value of that variable? Also, to your point about the possibility of keeping secrets elsewhere, perhaps we solve that by creating a module `wwidsPath` variable or similar that defaults to `/etc/multipath/wwids`?
-
-I'm just looking to make it easy to use the module, and I would think that setting `stage1Enable = true` would be easier in the default case than having to parse (or write!) documentation about the requirement to modify `boot.initrd.secrets` in certain circumstances.
+There are different approaches that would also work. For example, a user could use `boot.initrd.extraFiles` to add the wwids file: https://github.com/flox/nixpkgs/pull/1/files#diff-9cdef7ae516a9fd962a15cb7cdf9a7c58dbfccfad5207b1b9b708f5545a6232dR160 or they may choose to embed it using initrd secrets, or other mechanisms unknown to us. The decision to add secrets in the module itself is choosing a specific implementation policy that doesn't generically apply. Indeed, the test I was able to put together for you _won't_ work and _can't_ work using the secrets approach.
