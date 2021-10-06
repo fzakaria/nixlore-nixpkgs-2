@@ -1,15 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/networkmanager:_make_basePackages_configu?= =?utf-8?q?rable,_rename_packages=E2=80=A6?=
-Date: Wed, 06 Oct 2021 01:13:17 +0000
-Message-ID: <140666.c935196206@nixpkgs.nixlore.dev>
-In-Reply-To: <140666@nixpkgs.nixlore.dev>
-References: <140666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.class-registry: make alias of phx-class-registry
+Date: Wed, 06 Oct 2021 01:16:00 +0000
+Message-ID: <140692.c935199289@nixpkgs.nixlore.dev>
+In-Reply-To: <140692@nixpkgs.nixlore.dev>
+References: <140692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140666#issuecomment-935196206
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140692#issuecomment-935199289
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also with that, there should not really be a need to distinguish the base and extra packages.
+Result of `nixpkgs-review pr 140692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- backblaze-b2
+- python38Packages.class-registry (python38Packages.phx-class-registry)
+- python39Packages.class-registry (python39Packages.phx-class-registry)
