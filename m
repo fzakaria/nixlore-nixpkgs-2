@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Wed, 06 Oct 2021 13:20:40 +0000
-Message-ID: <140627.c936224562@nixpkgs.nixlore.dev>
-In-Reply-To: <140627@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.3.6 -> 2.4.1
+Date: Wed, 06 Oct 2021 13:21:16 +0000
+Message-ID: <140752.c936225443@nixpkgs.nixlore.dev>
+In-Reply-To: <140752@nixpkgs.nixlore.dev>
+References: <140752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-936224562
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140752#issuecomment-936225443
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, thanks checking this out faster than I could @superherointj
-
-PS: Is it me or are the corresponding changes missing?
+I tried out 2.4.1 with neovim on nixos, worked fine so far
