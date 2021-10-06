@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Wed, 06 Oct 2021 21:51:49 +0000
-Message-ID: <140774.c937210787@nixpkgs.nixlore.dev>
-In-Reply-To: <140774@nixpkgs.nixlore.dev>
-References: <140774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbqn: 2021-10-01 -> 2021-10-05
+Date: Wed, 06 Oct 2021 21:52:33 +0000
+Message-ID: <140795.c937211943@nixpkgs.nixlore.dev>
+In-Reply-To: <140795@nixpkgs.nixlore.dev>
+References: <140795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-937210787
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140795#issuecomment-937211943
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #140180 for the same issue. Seems like haskell packages with separate `bin` outputs just don't work on `aarch64-darwin` for some reason, likely codesigning?!
+Are you doing all of this confusion just to avoid compilation warnings (the reason that initially moved to "compile Clang but not locally"), only because the upstream makefile does not have a better detection than "is the binary name named GCC or CLANG?"?
+
+This is the job of upstream, not us, to take.
