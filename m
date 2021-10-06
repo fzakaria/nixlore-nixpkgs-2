@@ -1,67 +1,66 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] ocamlPackages.taglib: init at 0.3.9
-Date: Wed, 06 Oct 2021 16:55:29 +0000
-Message-ID: <140777.patch.c035e81dacae@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] ocamlPackages.lilv: init at 0.1.0
+Date: Wed, 06 Oct 2021 16:55:30 +0000
+Message-ID: <140777.patch.592f58a1900b@nixpkgs.nixlore.dev>
 In-Reply-To: <140777@nixpkgs.nixlore.dev>
 References: <140777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/c035e81dacae0f74a5c81e08aefa904e8c418aee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/592f58a1900b95d814e545f38c95ec4c613f5075
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/taglib/default.nix          | 26 +++++++++++++++++++
+ .../ocaml-modules/lilv/default.nix            | 25 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/taglib/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lilv/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/taglib/default.nix b/pkgs/development/ocaml-modules/taglib/default.nix
+diff --git a/pkgs/development/ocaml-modules/lilv/default.nix b/pkgs/development/ocaml-modules/lilv/default.nix
 new file mode 100644
-index 000000000000..ecd33145614c
+index 000000000000..501182db7a96
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/taglib/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, pkg-config, taglib, zlib }:
++++ b/pkgs/development/ocaml-modules/lilv/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, ctypes, lilv }:
 +
 +buildDunePackage rec {
-+  pname = "taglib";
-+  version = "0.3.9";
++  pname = "lilv";
++  version = "0.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "savonet";
-+    repo = "ocaml-taglib";
++    repo = "ocaml-lilv";
 +    rev = "v${version}";
-+    sha256 = "sha256-n8Vv8Vepvhx7anZdWIdBfw+HSQShKWjNe6l0gqRRsSs=";
++    sha256 = "080ja8c4sxprk5qnldpfzxriag57m9603vny3b4bnwh5xm1id08c";
 +  };
 +
-+  minimalOCamlVersion = "4.05.0"; # Documented version 4.02.0. 4.05.0 actually required.
++  minimalOCamlVersion = "4.03.0";
 +
-+  nativeBuildInputs = [ pkg-config ];
 +  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ taglib zlib ];
++  propagatedBuildInputs = [ ctypes lilv ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-taglib";
-+    description = "Bindings for the taglib library which provides functions for reading tags in headers of audio files";
-+    license = with licenses; [ lgpl21Plus "link-exception" ]; # GNU Library Public License 2 Linking Exception
++    homepage = "https://github.com/savonet/ocaml-lilv";
++    description = "OCaml bindings for lilv";
++    license = licenses.lgpl21Only;
 +    maintainers = with maintainers; [ dandellion ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 53ea214cba40..9e852d31700e 100644
+index 9e852d31700e..5083f1733cd0 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1393,6 +1393,10 @@ let
+@@ -706,6 +706,10 @@ let
  
-     stringext = callPackage ../development/ocaml-modules/stringext { };
+     letsencrypt-dns = callPackage ../development/ocaml-modules/letsencrypt/dns.nix { };
  
-+    taglib = callPackage ../development/ocaml-modules/taglib {
-+      inherit (pkgs) taglib;
++    lilv = callPackage ../development/ocaml-modules/lilv {
++      inherit (pkgs) lilv;
 +    };
 +
-     tcslib = callPackage ../development/ocaml-modules/tcslib { };
+     linenoise = callPackage ../development/ocaml-modules/linenoise { };
  
-     telegraml = callPackage ../development/ocaml-modules/telegraml { };
+     llvm = callPackage ../development/ocaml-modules/llvm {
