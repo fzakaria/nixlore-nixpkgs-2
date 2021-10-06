@@ -1,34 +1,81 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wio: update repository
-Date: Wed, 06 Oct 2021 04:57:52 +0000
-Message-ID: <140710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wio: update repository
+Date: Wed, 06 Oct 2021 04:57:53 +0000
+Message-ID: <140710.patch.ef5e8cead5da@nixpkgs.nixlore.dev>
+In-Reply-To: <140710@nixpkgs.nixlore.dev>
+References: <140710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140710/commits/ef5e8cead5da6a417adb74b3a72ad4dee09ac1af
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140710
-base-commit: 01bd5f8e0dc866e28808bd6acc6e1fe65e08cf34
+ .../window-managers/wio/default.nix           | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/wio/default.nix b/pkgs/applications/window-managers/wio/default.nix
+index b5831d757756..86bbfd3dc72d 100644
+--- a/pkgs/applications/window-managers/wio/default.nix
++++ b/pkgs/applications/window-managers/wio/default.nix
+@@ -1,39 +1,40 @@
+ { lib
+ , stdenv
+-, fetchFromBitbucket
+-, meson
+-, ninja
+-, pkg-config
++, fetchFromGitHub
+ , alacritty
+ , cage
+ , cairo
+ , libxkbcommon
++, makeWrapper
++, mesa
++, meson
++, ninja
++, pkg-config
+ , udev
+ , wayland
+ , wayland-protocols
+ , wlroots
+-, mesa
+ , xwayland
+-, makeWrapper
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wio";
+   version = "0.pre+unstable=2021-06-27";
+ 
+-  src = fetchFromBitbucket {
+-    owner = "anderson_torres";
++  src = fetchFromGitHub {
++    owner = "museoa";
+     repo = pname;
+     rev = "e0b258777995055d69e61a0246a6a64985743f42";
+     sha256 = "sha256-8H9fOnZsNjjq9XvOv68F4RRglGNluxs5/jp/h4ROLiI=";
+   };
+ 
+   nativeBuildInputs = [
++    makeWrapper
+     meson
+     ninja
+     pkg-config
+-    makeWrapper
+   ];
++
+   buildInputs = [
+     cairo
+     libxkbcommon
+@@ -59,7 +60,7 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; linux;
++    inherit (wayland.meta) platforms;
+   };
+ 
+   passthru.providedSessions = [ "wio" ];
