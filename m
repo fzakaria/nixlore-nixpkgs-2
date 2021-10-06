@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
-Date: Wed, 06 Oct 2021 19:12:29 +0000
-Message-ID: <140769.rc723602705@nixpkgs.nixlore.dev>
-In-Reply-To: <140769.patch.cd8b4d3ba988@nixpkgs.nixlore.dev>
-References: <140769@nixpkgs.nixlore.dev> <140769.patch.cd8b4d3ba988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsh: 0.12.0 -> 0.12.1
+Date: Wed, 06 Oct 2021 19:15:32 +0000
+Message-ID: <140794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#discussion_r723602705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140794
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-> @@ -1,26 +1,58 @@
-> [...]
->    vendorSha256 = null;
->  
->    subPackages = [ "." ];
->  
->    ldflags = [ "-s" "-w" "-X github.com/open-policy-agent/opa/version.Version=${version}" ];
->  
-> +  preBuild = lib.optionalString (tags != [ ]) ''
-> +    buildFlagsArray+=("-tags=${lib.concatStringsSep " " tags}")
+###### Motivation for this change
 
-Please use tags attribute.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140794
+base-commit: 2924140fac5b61f56e040b350fa3396a0e0918e3
