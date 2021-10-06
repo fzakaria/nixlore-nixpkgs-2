@@ -1,40 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.dask: 2021.09.0 -> 2021.09.1
-Date: Wed, 06 Oct 2021 14:15:47 +0000
-Message-ID: <140766.patch.240e2d76aada@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.distributed: 2021.9.0 -> 2021.9.1
+Date: Wed, 06 Oct 2021 14:15:48 +0000
+Message-ID: <140766.patch.ca57fe27a055@nixpkgs.nixlore.dev>
 In-Reply-To: <140766@nixpkgs.nixlore.dev>
 References: <140766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140766/commits/240e2d76aadabdf17ed6d1b72c73e3ecbf54e62b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140766/commits/ca57fe27a05517c3cfc55f7cde94803d2f972145
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/distributed/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 7850861486c3..68e5304932df 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index 777d6d7d7400..049290081d62 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -19,13 +19,13 @@
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "2021.09.0";
-+  version = "2021.09.1";
-   format = "setuptools";
+   pname = "distributed";
+-  version = "2021.9.0";
++  version = "2021.9.1";
+   disabled = pythonOlder "3.6";
  
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Gb6eQ5Hebx3mBNGvgB5yvM4dPsIxJl9ka++yYC/Zf7Q=";
-+    sha256 = "sha256-+UkbXbWV5R/QtVb5rWm/5SA+IoWsIfBciL3vg138jkc=";
+   # get full repository need conftest.py to run tests
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-IiKc0rJYODCtGC9AAOkjbww/VG7PdfrqJ32IHU9xWbo=";
++    sha256 = "sha256-9N65ap2+9bBK0DCrkF3+1xuJPXmjaL1Xh7ISaLTtX/g=";
    };
  
    propagatedBuildInputs = [
