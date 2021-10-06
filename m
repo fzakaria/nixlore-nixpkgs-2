@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.class-registry: make alias of phx-class-registry
-Date: Wed, 06 Oct 2021 11:46:27 +0000
-Message-ID: <140692.merged.1633520787@nixpkgs.nixlore.dev>
-In-Reply-To: <140692@nixpkgs.nixlore.dev>
-References: <140692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: add an option for reloading systemd services after renewal
+Date: Wed, 06 Oct 2021 11:59:23 +0000
+Message-ID: <140743.c936098577@nixpkgs.nixlore.dev>
+In-Reply-To: <140743@nixpkgs.nixlore.dev>
+References: <140743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140692
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140743#issuecomment-936098577
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a896d686d17531fa4f7afb930b3b9e0a8a5c63e.
+Fixed as per request.
