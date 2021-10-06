@@ -1,34 +1,38 @@
-From: "fishi0x01" <fishi0x01@users.noreply.github.com>
+From: "Karl Fischer" <fishi0x01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsh: 0.12.0 -> 0.12.1
-Date: Wed, 06 Oct 2021 19:15:32 +0000
-Message-ID: <140794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsh: 0.12.0 -> 0.12.1
+Date: Wed, 06 Oct 2021 19:15:33 +0000
+Message-ID: <140794.patch.1fd150bf62b9@nixpkgs.nixlore.dev>
+In-Reply-To: <140794@nixpkgs.nixlore.dev>
+References: <140794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140794/commits/1fd150bf62b923cd55abe00a5f740b547e4fb490
 X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140794
-base-commit: 2924140fac5b61f56e040b350fa3396a0e0918e3
+ pkgs/tools/misc/vsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/vsh/default.nix b/pkgs/tools/misc/vsh/default.nix
+index 416dd4bfcc13..78cf177b3dec 100644
+--- a/pkgs/tools/misc/vsh/default.nix
++++ b/pkgs/tools/misc/vsh/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "vsh";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fishi0x01";
+     repo = "vsh";
+     rev = "v${version}";
+-    sha256 = "059zzsg94287sxlk5clz6in7jscqaq530c84xqgy537f6cq3vr2p";
++    sha256 = "0skd16j969mb2kgq503wskaw8clyhkw135ny2nsqv5j2zjpr71ap";
+   };
+ 
+   # vendor directory is part of repository
