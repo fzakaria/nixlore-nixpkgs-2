@@ -1,31 +1,20 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hci: Fix hydraPlatforms
-Date: Wed, 06 Oct 2021 10:55:47 +0000
-Message-ID: <140745.patch.d8a63a370862@nixpkgs.nixlore.dev>
-In-Reply-To: <140745@nixpkgs.nixlore.dev>
-References: <140745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fonttools: 4.21.1 -> 4.26.2; psautohint: 2.3.0 -> 2.3.1; afdko: 3.5.1 -> 3.7.1; nototools: 0.2.13 -> 0.2.16
+Date: Wed, 06 Oct 2021 10:57:49 +0000
+Message-ID: <140650.rc723126508@nixpkgs.nixlore.dev>
+In-Reply-To: <140650.rc722512316@nixpkgs.nixlore.dev>
+References: <140650@nixpkgs.nixlore.dev> <140650.rc722512316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140745/commits/d8a63a370862a6dcec8e9eefe4c2677a4611b0e7
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650#discussion_r723126508
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/parsing/antlr/4.9.nix b/pkgs/development/tools/parsing/antlr/4.9.nix
+> @@ -0,0 +1,95 @@
+> +{ lib, stdenv, fetchurl, jre
+> +, fetchpatch, fetchFromGitHub, cmake, ninja, pkg-config, libuuid, utf8cpp, darwin }:
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 46d9bb767422..203398c95d7d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1483,7 +1483,7 @@ self: super: {
-     addBuildDepend
-       (overrideCabal
-         (unmarkBroken super.hercules-ci-cli)
--        (drv: { hydraPlatforms = [ super.hercules-ci-cli.meta.platforms ]; }))
-+        (drv: { hydraPlatforms = super.hercules-ci-cli.meta.platforms; }))
-       super.hercules-ci-optparse-applicative
-   );
- 
+That doesn't work?!
