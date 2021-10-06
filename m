@@ -1,32 +1,30 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] hedgedoc: use fetchYarnDeps, add update script
-Date: Wed, 06 Oct 2021 02:57:49 +0000
-Message-ID: <140701.patch.e2b3b9562a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gitlab: use fetchYarnDeps
+Date: Wed, 06 Oct 2021 02:57:50 +0000
+Message-ID: <140701.patch.f40ff0c16144@nixpkgs.nixlore.dev>
 In-Reply-To: <140701@nixpkgs.nixlore.dev>
 References: <140701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701/commits/e2b3b9562a1ab93600258e1a05d10db41db487dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701/commits/f40ff0c161440959ea31ca1a93b5bda87f1a027c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/hedgedoc/default.nix |    17 +-
- pkgs/servers/web-apps/hedgedoc/pin.json    |     5 +
- pkgs/servers/web-apps/hedgedoc/update.sh   |    32 +
- pkgs/servers/web-apps/hedgedoc/yarn.nix    | 12589 -------------------
- 4 files changed, 50 insertions(+), 12593 deletions(-)
- create mode 100644 pkgs/servers/web-apps/hedgedoc/pin.json
- create mode 100755 pkgs/servers/web-apps/hedgedoc/update.sh
- delete mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.nix
+ .../version-management/gitlab/data.json       |     1 +
+ .../version-management/gitlab/default.nix     |     7 +-
+ .../version-management/gitlab/update.py       |    31 +-
+ .../version-management/gitlab/yarnPkgs.nix    | 13765 ----------------
+ 4 files changed, 15 insertions(+), 13789 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/gitlab/yarnPkgs.nix
 
-[nixlore: this patch is 496258 bytes, so its hunks are left out. The file headers below are complete.]
+[nixlore: this patch is 547590 bytes, so its hunks are left out. The file headers below are complete.]
 
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.nix b/pkgs/servers/web-apps/hedgedoc/yarn.nix
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+diff --git a/pkgs/applications/version-management/gitlab/yarnPkgs.nix b/pkgs/applications/version-management/gitlab/yarnPkgs.nix
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e2b3b9562a1ab93600258e1a05d10db41db487dd.patch
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f40ff0c161440959ea31ca1a93b5bda87f1a027c.patch
