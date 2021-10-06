@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ser2net: 4.3.3 -> 4.3.4
-Date: Wed, 06 Oct 2021 21:38:35 +0000
-Message-ID: <140808.patch.dffd972ab417@nixpkgs.nixlore.dev>
-In-Reply-To: <140808@nixpkgs.nixlore.dev>
-References: <140808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] firefox{,-bin}: 92.0.1 -> 93.0; 91.1.0esr -> 91.2.0esr; 78.14.0esr -> 78.15.0esr #140474
+Date: Wed, 06 Oct 2021 21:47:43 +0000
+Message-ID: <140759.c937204200@nixpkgs.nixlore.dev>
+In-Reply-To: <140759@nixpkgs.nixlore.dev>
+References: <140759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140808/commits/dffd972ab417c182dcad9524acfcf6f2a72160b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140759#issuecomment-937204200
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ser2net/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/ser2net/default.nix b/pkgs/servers/ser2net/default.nix
-index ce14e5d89650..c09b19378af4 100644
---- a/pkgs/servers/ser2net/default.nix
-+++ b/pkgs/servers/ser2net/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ser2net";
--  version = "4.3.3";
-+  version = "4.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "cminyard";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-p8iQifCf/IXXPdbjB3pgcw8FgkqRLShHSSeTzJ83Ecg=";
-+    sha256 = "sha256-J95WDF6x6nHF+r+97E4WdTkXWF98/lx1OSauZTy1/3Q=";
-   };
- 
-   passthru = {
+All build.  I tested using esr-78 and 93 so far (x86_64 NixOS, X).
