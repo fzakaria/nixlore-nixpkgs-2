@@ -1,17 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.urlextract: 1.3.0 -> 1.4.0
-Date: Wed, 06 Oct 2021 22:01:29 +0000
-Message-ID: <140802.r773266303@nixpkgs.nixlore.dev>
-In-Reply-To: <140802@nixpkgs.nixlore.dev>
-References: <140802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredirect: handle mkdir(2)
+Date: Wed, 06 Oct 2021 22:02:06 +0000
+Message-ID: <140784.c937227191@nixpkgs.nixlore.dev>
+In-Reply-To: <140784@nixpkgs.nixlore.dev>
+References: <140784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140802#pullrequestreview-773266303
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140784#issuecomment-937227191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> IMHO, because it's a bugfix. Do you think it's risky?
 
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+Tests that are currently broken on 21.05 are likely disabled so they can't use this without being enabled again. Is libredirect used outside of the nix snadbox? I think libredirect is mostly used to redirect /etc/protocols and /etc/services.
