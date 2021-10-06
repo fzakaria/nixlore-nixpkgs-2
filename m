@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Lemmy module with database
-Date: Wed, 06 Oct 2021 07:18:53 +0000
-Message-ID: <139174.rc722952543@nixpkgs.nixlore.dev>
+Date: Wed, 06 Oct 2021 07:19:11 +0000
+Message-ID: <139174.rc722952748@nixpkgs.nixlore.dev>
 In-Reply-To: <139174.rc722952218@nixpkgs.nixlore.dev>
 References: <139174@nixpkgs.nixlore.dev> <139174.rc722952218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r722952543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139174#discussion_r722952748
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  jwtSecretPath = "/run/secrets/lemmyJwt";
 > +  caddy.enable = true;
 
-just noticed that the doc is out of date.
+unfortunately this will need the xml doc generation after the fix.
