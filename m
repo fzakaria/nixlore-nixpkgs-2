@@ -1,32 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/qemu-vm: quote QEMU_NET_OPTS
-Date: Wed, 06 Oct 2021 12:14:08 +0000
-Message-ID: <140753.patch.f700a92d5c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <140753@nixpkgs.nixlore.dev>
-References: <140753@nixpkgs.nixlore.dev>
+Subject: Re: libredirect: missing 'mkdir' handling
+Date: Wed, 06 Oct 2021 12:16:43 +0000
+Message-ID: <140735.c936124123@nixpkgs.nixlore.dev>
+In-Reply-To: <140735@nixpkgs.nixlore.dev>
+References: <140735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140753/commits/f700a92d5c2b307c14ff2610ebfdfa0e98df2e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140735#issuecomment-936124123
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michele Guerini Rocco <rnhmjoj@users.noreply.github.com>
----
- nixos/modules/virtualisation/qemu-vm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I actually needed this for some hackery: https://github.com/Ma27/nixpkgs/commit/8c7b0d9a5a58ff89ace624901ea3128036f9c8b9
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 8f33ba4c5e04..c5f71b249a6d 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -780,7 +780,7 @@ in
-       in
-       [
-         "-net nic,netdev=user.0,model=virtio"
--        "-netdev user,id=user.0,${forwardingOptions}$QEMU_NET_OPTS"
-+        "-netdev user,id=user.0,${forwardingOptions}\"$QEMU_NET_OPTS\""
-       ];
- 
-     # FIXME: Consolidate this one day.
+Feel free to apply this onto master :)
