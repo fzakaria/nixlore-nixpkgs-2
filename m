@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aioesphomeapi: 9.1.4 -> 9.1.5
-Date: Wed, 06 Oct 2021 13:27:32 +0000
-Message-ID: <140698.closed.1633526852@nixpkgs.nixlore.dev>
-In-Reply-To: <140698@nixpkgs.nixlore.dev>
-References: <140698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.3.6 -> 2.4.1
+Date: Wed, 06 Oct 2021 13:32:30 +0000
+Message-ID: <140752.c936242754@nixpkgs.nixlore.dev>
+In-Reply-To: <140752@nixpkgs.nixlore.dev>
+References: <140752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140698
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140752#issuecomment-936242754
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok, I'll give it a try and update this MR then
