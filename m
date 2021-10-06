@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Tue, 05 Oct 2021 19:42:36 +0000
-Message-ID: <138052.r771912666@nixpkgs.nixlore.dev>
-In-Reply-To: <138052@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: 2021.815.0 -> 2021.907.0
+Date: Wed, 06 Oct 2021 12:11:04 +0000
+Message-ID: <137585.c936116056@nixpkgs.nixlore.dev>
+In-Reply-To: <137585@nixpkgs.nixlore.dev>
+References: <137585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#pullrequestreview-771912666
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137585#issuecomment-936116056
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+[2021.1006.0](https://github.com/ppy/osu/releases/tag/2021.1006.0) is released 14 hours ago xD.
