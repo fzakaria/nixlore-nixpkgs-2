@@ -1,30 +1,36 @@
-From: "Robin Townsend" <robin@robin.town>
+From: "jobojeha" <jobojeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux-testing-bcachefs: Add note about keeping bcachefs-tools up to date
-Date: Wed, 06 Oct 2021 22:36:31 +0000
-Message-ID: <140811.patch.a961352f5ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <140811@nixpkgs.nixlore.dev>
-References: <140811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utf8cpp: 3.1.2 -> 3.2.1
+Date: Wed, 06 Oct 2021 22:38:02 +0000
+Message-ID: <140812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140811/commits/a961352f5ebc021129ce529fda52968b0b0eb158
-X-GitHub-Login: robintown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140812
+X-GitHub-Login: jobojeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bump Package Version. Specify correct upstream license. Remove Cmake flags that are not required anymore.
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 378461f217e8..fa5729baf73a 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,6 +1,7 @@
- { lib, buildPackages, fetchFromGitHub, fetchpatch, perl, buildLinux, ... } @ args:
- 
- buildLinux (args // {
-+  # NOTE: bcachefs-tools should be updated simultaneously to preserve compatibility
-   version = "5.13.0-2021.10.01";
-   modDirVersion = "5.13.0";
- 
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140812
+base-commit: 3f5379dde3f3320ea27773cd86a097b3190fb4fd
