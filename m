@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "lammermann" <lammermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
-Date: Sun, 03 Oct 2021 18:44:36 +0000
-Message-ID: <128984.c933004534@nixpkgs.nixlore.dev>
-In-Reply-To: <128984@nixpkgs.nixlore.dev>
-References: <128984@nixpkgs.nixlore.dev>
+Subject: Re: vega-lite cli tools not working
+Date: Wed, 06 Oct 2021 12:58:56 +0000
+Message-ID: <128745.closed.1633525136@nixpkgs.nixlore.dev>
+In-Reply-To: <128745@nixpkgs.nixlore.dev>
+References: <128745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984#issuecomment-933004534
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128745
+X-GitHub-Login: lammermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @RaghavSood Anything still missing to get this merged?
+Closed.
