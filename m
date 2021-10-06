@@ -1,66 +1,59 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] ocamlPackages.lilv: init at 0.1.0
-Date: Wed, 06 Oct 2021 16:55:30 +0000
-Message-ID: <140777.patch.592f58a1900b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] ocamlPackages.ocurl: 0.9.1 -> 0.9.2
+Date: Wed, 06 Oct 2021 16:55:31 +0000
+Message-ID: <140777.patch.b64a90b182c7@nixpkgs.nixlore.dev>
 In-Reply-To: <140777@nixpkgs.nixlore.dev>
 References: <140777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/592f58a1900b95d814e545f38c95ec4c613f5075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/b64a90b182c7bd96a72fda511809ab65a50588f6
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/lilv/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lilv/default.nix
+ .../development/ocaml-modules/ocurl/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lilv/default.nix b/pkgs/development/ocaml-modules/lilv/default.nix
-new file mode 100644
-index 000000000000..501182db7a96
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/lilv/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, ctypes, lilv }:
-+
-+buildDunePackage rec {
-+  pname = "lilv";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "savonet";
-+    repo = "ocaml-lilv";
-+    rev = "v${version}";
-+    sha256 = "080ja8c4sxprk5qnldpfzxriag57m9603vny3b4bnwh5xm1id08c";
-+  };
-+
-+  minimalOCamlVersion = "4.03.0";
-+
-+  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ ctypes lilv ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/savonet/ocaml-lilv";
-+    description = "OCaml bindings for lilv";
-+    license = licenses.lgpl21Only;
-+    maintainers = with maintainers; [ dandellion ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 9e852d31700e..5083f1733cd0 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -706,6 +706,10 @@ let
+diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
+index 5e815d4dca6b..cb3c70198dc6 100644
+--- a/pkgs/development/ocaml-modules/ocurl/default.nix
++++ b/pkgs/development/ocaml-modules/ocurl/default.nix
+@@ -1,21 +1,18 @@
+-{ stdenv, lib, pkg-config, ocaml, findlib, fetchurl, curl, ncurses, lwt }:
+-
+-if lib.versionOlder ocaml.version "4.02"
++{ lib, stdenv, fetchurl, pkg-config, ocaml, findlib, curl, lwt, lwt_ppx }:
++if lib.versionOlder ocaml.version "4.04"
+ then throw "ocurl is not available for OCaml ${ocaml.version}"
+ else
+-
+ stdenv.mkDerivation rec {
+   pname = "ocurl";
+-  version = "0.9.1";
++  version = "0.9.2";
  
-     letsencrypt-dns = callPackage ../development/ocaml-modules/letsencrypt/dns.nix { };
+   src = fetchurl {
+-    url = "http://ygrek.org.ua/p/release/ocurl/ocurl-${version}.tar.gz";
+-    sha256 = "0n621cxb9012pj280c7821qqsdhypj8qy9qgrah79dkh6a8h2py6";
++    url = "https://github.com/ygrek/ocurl/releases/download/${version}/ocurl-${version}.tar.gz";
++    sha256 = "sha256-4DWXGMh02s1VwLWW5d7h0jtMOUubWmBPGm1hghfWd2M=";
+   };
  
-+    lilv = callPackage ../development/ocaml-modules/lilv {
-+      inherit (pkgs) lilv;
-+    };
-+
-     linenoise = callPackage ../development/ocaml-modules/linenoise { };
+   nativeBuildInputs = [ pkg-config ocaml findlib ];
+-  buildInputs = [ ncurses ];
+-  propagatedBuildInputs = [ curl lwt ];
++  propagatedBuildInputs = [ curl lwt lwt_ppx ];
  
-     llvm = callPackage ../development/ocaml-modules/llvm {
+   strictDeps = true;
+ 
+@@ -24,7 +21,7 @@ stdenv.mkDerivation rec {
+     description = "OCaml bindings to libcurl";
+     license = lib.licenses.mit;
+     homepage = "http://ygrek.org.ua/p/ocurl/";
+-    maintainers = with lib.maintainers; [ bennofs ];
++    maintainers = with lib.maintainers; [ dandellion bennofs ];
+     platforms = ocaml.meta.platforms or [ ];
+   };
+ }
