@@ -1,17 +1,21 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.7 -> 1.9
-Date: Wed, 06 Oct 2021 11:23:29 +0000
-Message-ID: <140742.r772532526@nixpkgs.nixlore.dev>
-In-Reply-To: <140742@nixpkgs.nixlore.dev>
-References: <140742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Wed, 06 Oct 2021 11:26:38 +0000
+Message-ID: <140627.c936044676@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140742#pullrequestreview-772532526
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-936044676
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Yes, I was packaging the new dependencies and got blocked by what looks (possibly) like a `mypy` bug (it wasn't finding the type hint files even though they were installed, might only be searching the first folder in `$PYTHONPATH` or such)
 
-Reviewed-by: lblasc <lblasc@users.noreply.github.com>
+Is there any upstream report? `pyEnv` workaround worked for `hydra-check`.
+
+> but @SuperSandro2000 closed the PR where I was doing that >_>'
+
+Realize we are just trying to sort things out. If you have a better understanding of the situation, just convey it, and we will do our best to understand and integrate the necessary changes. If your PR had anything not included here just point out what it is and we'll fix it. Your contribution here is appreciated and welcomed.
