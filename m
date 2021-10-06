@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i686-linux bash segfaults in QEMU VM on x86_64 host
-Date: Mon, 04 Oct 2021 20:24:51 +0000
-Message-ID: <133608.c933828300@nixpkgs.nixlore.dev>
-In-Reply-To: <133608@nixpkgs.nixlore.dev>
-References: <133608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.system.boot.kernel: stronger constraints for kernelParam type
+Date: Wed, 06 Oct 2021 11:56:45 +0000
+Message-ID: <133625.rc723167121@nixpkgs.nixlore.dev>
+In-Reply-To: <133625@nixpkgs.nixlore.dev>
+References: <133625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133608#issuecomment-933828300
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133625#discussion_r723167121
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using NixOS host with 5.10.69 now, and reverting glibc 2.32 -> 2.33 fixed an i686 test.  That revert was _both_ for qemu and the test itself.  Maybe the first was the key; qemu even needed patching to build after glibc update (04be5ced7e).
+> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+> @@ -171,7 +171,6 @@ pt-services.clipcat.enable).
+> 
+>  - `programs.neovim.runtime` switched to a `linkFarm` internally, making it impossible to use wildcards in the `source` argument.
+> 
+> -<<<<<<< HEAD
+
+You forgot this
