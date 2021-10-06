@@ -1,29 +1,35 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raylib: add changelog
-Date: Wed, 06 Oct 2021 09:24:42 +0000
-Message-ID: <140739.patch.7e26b36f7a51@nixpkgs.nixlore.dev>
-In-Reply-To: <140739@nixpkgs.nixlore.dev>
-References: <140739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vieb: use latest electron
+Date: Wed, 06 Oct 2021 09:29:30 +0000
+Message-ID: <140740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140739/commits/7e26b36f7a51ef422565d1476c52a93a868541f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140740
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/raylib/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-index 9843141fc008..c8465dbf297b 100644
---- a/pkgs/development/libraries/raylib/default.nix
-+++ b/pkgs/development/libraries/raylib/default.nix
-@@ -51,5 +51,6 @@ stdenv.mkDerivation rec {
-     license = licenses.zlib;
-     maintainers = with maintainers; [ adamlwgriffiths ];
-     platforms = platforms.linux;
-+    changelog = "https://github.com/raysan5/raylib/blob/${version}/CHANGELOG";
-   };
- }
+I am using it extensively and don't notice any problems with it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+  - [x] NixOS
+  - [ ] macOS
+  - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140740
+base-commit: c24a48c092fe5064c62188814639e375f797a40c
