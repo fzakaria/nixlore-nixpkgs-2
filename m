@@ -1,59 +1,204 @@
 From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] ocamlPackages.ocurl: 0.9.1 -> 0.9.2
-Date: Wed, 06 Oct 2021 16:55:31 +0000
-Message-ID: <140777.patch.b64a90b182c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] liquidsoap: 1.4.2 -> 2.0.5
+Date: Wed, 06 Oct 2021 16:55:32 +0000
+Message-ID: <140777.patch.a84778780345@nixpkgs.nixlore.dev>
 In-Reply-To: <140777@nixpkgs.nixlore.dev>
 References: <140777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/b64a90b182c7bd96a72fda511809ab65a50588f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140777/commits/a8477878034564a41419ec7c1343587936f6aa21
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/ocurl/default.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ pkgs/tools/audio/liquidsoap/full.nix | 155 +++++++++++++--------------
+ 1 file changed, 73 insertions(+), 82 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocurl/default.nix b/pkgs/development/ocaml-modules/ocurl/default.nix
-index 5e815d4dca6b..cb3c70198dc6 100644
---- a/pkgs/development/ocaml-modules/ocurl/default.nix
-+++ b/pkgs/development/ocaml-modules/ocurl/default.nix
-@@ -1,21 +1,18 @@
--{ stdenv, lib, pkg-config, ocaml, findlib, fetchurl, curl, ncurses, lwt }:
+diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+index 33e9831416f2..73e9bf51636e 100644
+--- a/pkgs/tools/audio/liquidsoap/full.nix
++++ b/pkgs/tools/audio/liquidsoap/full.nix
+@@ -1,108 +1,99 @@
+ { lib, stdenv, makeWrapper, fetchurl, which, pkg-config
+-, fetchFromGitLab
+-, fetchFromGitHub
++, libjpeg
+ , ocamlPackages
+-, libao, portaudio, alsa-lib, libpulseaudio, libjack2
+-, libsamplerate, libmad, taglib, lame, libogg
+-, libvorbis, speex, libtheora, libopus, zlib
+-, faad2, flac, ladspaH, ffmpeg, frei0r, dssi
++, awscli2, curl, ffmpeg, youtube-dl
++, runtimePackages ? [ awscli2 curl ffmpeg youtube-dl ]
+ }:
+ 
+ let
+   pname = "liquidsoap";
+-  version = "1.4.2";
 -
--if lib.versionOlder ocaml.version "4.02"
-+{ lib, stdenv, fetchurl, pkg-config, ocaml, findlib, curl, lwt, lwt_ppx }:
-+if lib.versionOlder ocaml.version "4.04"
- then throw "ocurl is not available for OCaml ${ocaml.version}"
- else
+-  ocaml-ffmpeg = fetchurl {
+-    url = "https://github.com/savonet/ocaml-ffmpeg/releases/download/v0.4.2/ocaml-ffmpeg-0.4.2.tar.gz";
+-    sha256 = "1lx5s1avds9fsh77828ifn71r2g89rxakhs8pp995a675phm9viw";
+-  };
 -
- stdenv.mkDerivation rec {
-   pname = "ocurl";
--  version = "0.9.1";
-+  version = "0.9.2";
+-  packageFilters = map (p: "-e '/ocaml-${p}/d'" )
+-    [ "gstreamer" "shine" "aacplus" "schroedinger"
+-      "voaacenc" "soundtouch" "gavl" "lo"
+-    ];
++  version = "2.0.5";
+ in
+-
+-# Liquidsoap 1.4.2 is not compatible with menhir ≥ 20220210
+-# Locally override menhir to an earlier version
+-let
+-  menhirLib = ocamlPackages.menhirLib.overrideAttrs (o: rec {
+-    version = "20211128";
+-    src = fetchFromGitLab {
+-      domain = "gitlab.inria.fr";
+-      owner = "fpottier";
+-      repo = "menhir";
+-      rev = version;
+-      sha256 = "sha256-L/zfjPZfn9L7qqqqJGk3Ge52rvujOVPiL8jxfH5R60g=";
+-    };
+-  });
+-
+-  menhirSdk = ocamlPackages.menhirSdk.override { inherit menhirLib; };
+-
+-  menhir = ocamlPackages.menhir.override {
+-    inherit menhirLib menhirSdk;
+-  };
+-
+-  srt = ocamlPackages.srt.overrideAttrs (old: rec {
+-    version = "0.1.1";
+-    src = fetchFromGitHub {
+-      owner = "savonet";
+-      repo = "ocaml-srt";
+-      rev = "v${version}";
+-      sha256 = "0xh89w4j7lljvpy2n08x6m9kw88f82snmzf23kp0gw637sjnrj6f";
+-    };
+-  });
+-in
+-
+ stdenv.mkDerivation {
+-  name = "${pname}-full-${version}";
++  inherit pname version;
  
    src = fetchurl {
--    url = "http://ygrek.org.ua/p/release/ocurl/ocurl-${version}.tar.gz";
--    sha256 = "0n621cxb9012pj280c7821qqsdhypj8qy9qgrah79dkh6a8h2py6";
-+    url = "https://github.com/ygrek/ocurl/releases/download/${version}/ocurl-${version}.tar.gz";
-+    sha256 = "sha256-4DWXGMh02s1VwLWW5d7h0jtMOUubWmBPGm1hghfWd2M=";
+-    url = "https://github.com/savonet/${pname}/releases/download/v${version}/${pname}-${version}-full.tar.gz";
+-    sha256 = "0wkwnzj1a0vizv7sr1blwk5gzm2qi0n02ndijnq1i50cwrgxs1a4";
++    url = "https://github.com/savonet/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
++    sha256 = "sha256-+BHRAnO2sKK504EhXc6LPabnOzcOAAHmtmqVNQ8OeZU=";
    };
  
-   nativeBuildInputs = [ pkg-config ocaml findlib ];
--  buildInputs = [ ncurses ];
--  propagatedBuildInputs = [ curl lwt ];
-+  propagatedBuildInputs = [ curl lwt lwt_ppx ];
+-  # Use ocaml-srt and ocaml-fdkaac from nixpkgs
+-  # Use ocaml-ffmpeg at 0.4.2 for compatibility with ffmpeg 4.3
+-  prePatch = ''
+-    rm -rf ocaml-srt*/ ocaml-fdkaac*/ ocaml-ffmpeg*/
+-    tar xzf ${ocaml-ffmpeg}
+-  '';
+-
+-  preConfigure = /* we prefer system-wide libs */ ''
+-    sed -i "s|gsed|sed|" Makefile
+-    make bootstrap
+-    # autoreconf -vi # use system libraries
+-
+-    sed ${toString packageFilters} PACKAGES.default > PACKAGES
+-  '';
+-
+   postFixup = ''
+-    wrapProgram $out/bin/liquidsoap --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa
++    wrapProgram $out/bin/liquidsoap \
++      --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa \
++      --prefix PATH : ${lib.makeBinPath runtimePackages}
+   '';
  
-   strictDeps = true;
+-  configureFlags = [ "--localstatedir=/var" ];
+-
+   nativeBuildInputs = [ makeWrapper pkg-config ];
+-  buildInputs =
+-    [ which ocamlPackages.ocaml ocamlPackages.findlib
+-      libao portaudio alsa-lib libpulseaudio libjack2
+-      libsamplerate libmad taglib lame libogg
+-      libvorbis speex libtheora libopus zlib
+-      faad2 flac ladspaH ffmpeg frei0r dssi
+-      ocamlPackages.xmlm ocamlPackages.ocaml_pcre
++  buildInputs = [
++      libjpeg
++      which
++      ocamlPackages.ocaml ocamlPackages.findlib
++
++      # Mandatory dependencies
++      ocamlPackages.dtools
++      ocamlPackages.duppy
++      ocamlPackages.mm
++      ocamlPackages.ocaml_pcre
++      ocamlPackages.menhir ocamlPackages.menhirLib
++      ocamlPackages.sedlex
++
++      # Recommended dependencies
+       ocamlPackages.camomile
++      ocamlPackages.samplerate
++
++      # Optional dependencies
++      ocamlPackages.camlimages
++      ocamlPackages.gd4o
++      ocamlPackages.alsa
++      ocamlPackages.ao
++      ocamlPackages.bjack
++      ocamlPackages.cry
++      ocamlPackages.dssi
++      ocamlPackages.faad
+       ocamlPackages.fdkaac
+-      srt ocamlPackages.sedlex menhir menhirLib
++      ocamlPackages.srt
++      ocamlPackages.ffmpeg
++      ocamlPackages.flac
++      ocamlPackages.frei0r
++      ocamlPackages.gstreamer
++      ocamlPackages.inotify
++      ocamlPackages.ladspa
++      ocamlPackages.lame
++      ocamlPackages.lastfm
++      ocamlPackages.lo
++      ocamlPackages.mad
++      ocamlPackages.magic
++      ocamlPackages.ogg
++      ocamlPackages.opus
++      ocamlPackages.portaudio
++      ocamlPackages.pulseaudio
++      ocamlPackages.shine
++      ocamlPackages.soundtouch
++      ocamlPackages.speex
++      ocamlPackages.srt
++      ocamlPackages.ssl
++      ocamlPackages.taglib
++      ocamlPackages.theora
++      ocamlPackages.vorbis
++      ocamlPackages.xmlplaylist
++      ocamlPackages.posix-time2
++      ocamlPackages.tsdl
++      ocamlPackages.tsdl-image
++      ocamlPackages.tsdl-ttf
++
++      # Undocumented dependencies
++      ocamlPackages.ocurl
++      ocamlPackages.lilv
++      ocamlPackages.graphics
++      ocamlPackages.yojson
++      ocamlPackages.cohttp-lwt-unix
+     ];
  
-@@ -24,7 +21,7 @@ stdenv.mkDerivation rec {
-     description = "OCaml bindings to libcurl";
-     license = lib.licenses.mit;
-     homepage = "http://ygrek.org.ua/p/ocurl/";
--    maintainers = with lib.maintainers; [ bennofs ];
-+    maintainers = with lib.maintainers; [ dandellion bennofs ];
-     platforms = ocaml.meta.platforms or [ ];
+-  hardeningDisable = [ "format" "fortify" ];
+-
+   meta = with lib; {
+     description = "Swiss-army knife for multimedia streaming";
+     homepage = "https://www.liquidsoap.info/";
+-    maintainers = with maintainers; [ ehmry ];
+-    license = licenses.gpl2;
++    maintainers = with maintainers; [ dandellion ehmry ];
++    license = licenses.gpl2Plus;
+     platforms = ocamlPackages.ocaml.meta.platforms or [];
    };
  }
