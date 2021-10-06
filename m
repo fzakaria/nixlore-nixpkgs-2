@@ -1,37 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pyenchant: 3.2.1 -> 3.2.2
-Date: Wed, 06 Oct 2021 12:23:00 +0000
-Message-ID: <140754.patch.a23ef6cb4e95@nixpkgs.nixlore.dev>
-In-Reply-To: <140754@nixpkgs.nixlore.dev>
-References: <140754@nixpkgs.nixlore.dev>
+Subject: Restarting sysinit after rebuild
+Date: Wed, 06 Oct 2021 12:25:16 +0000
+Message-ID: <140755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140754/commits/a23ef6cb4e95c2d56b623211a19ff12df2fb8724
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140755
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyenchant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nixos-rebuild test restarting sysinit leading to system shutdown so I can't update.
+nixos-rebuild switch leads to broken system (can't boot on stage2).
 
-diff --git a/pkgs/development/python-modules/pyenchant/default.nix b/pkgs/development/python-modules/pyenchant/default.nix
-index 3c5310690c1d..9238e381483a 100644
---- a/pkgs/development/python-modules/pyenchant/default.nix
-+++ b/pkgs/development/python-modules/pyenchant/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyenchant";
--  version = "3.2.1";
-+  version = "3.2.2";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5e206a1d6596904a922496f6c9f7d0b964b243905f401f5f2f40ea4d1f74e2cf";
-+    sha256 = "1cf830c6614362a78aab78d50eaf7c6c93831369c52e1bb64ffae1df0341e637";
-   };
- 
-   propagatedBuildInputs = [ enchant2 ];
+![135708702-6ead3b0d-3eae-4958-b640-e1b2586e49a5](https://user-images.githubusercontent.com/205880/136201589-71ea93c4-f99d-4910-8588-4ced9eb5e013.jpg)
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.13.19, NixOS, 21.05.3367.fd8a7fd07da (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.3443.ee90403e147, home-manager-20.09, nixos-hardware, nixos-unstable-21.11pre316684.79c444b5bde"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140755
