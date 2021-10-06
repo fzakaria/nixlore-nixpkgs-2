@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-runtimeconfig: 0.32.5 -> 0.32.6
-Date: Wed, 06 Oct 2021 06:55:44 +0000
-Message-ID: <140722.patch.6a3f62b11b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <140722@nixpkgs.nixlore.dev>
-References: <140722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fontdir: always link the font directory
+Date: Wed, 06 Oct 2021 07:02:17 +0000
+Message-ID: <140723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140722/commits/6a3f62b11b3e8ed156c60e778bd61dfe0702c136
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140723
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-runtimeconfig/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
-index 0da292a342c6..91a1e354acca 100644
---- a/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-runtimeconfig/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-runtimeconfig";
--  version = "0.32.5";
-+  version = "0.32.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "2f7b2a69f4506239a54f2d88dda872db27fdb0fdfa0d5a9494fefb7ae360aa20";
-+    sha256 = "3f333aa1f6a47cb5a38f3416c4ac9a4bbeaceeb1f3f2381fef9553c9fb665cc7";
-   };
- 
-   propagatedBuildInputs = [ google-api-core google-cloud-core ];
+Fix #140496 
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+@lelit @lyodaom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140723
+base-commit: 66b6bd0072143f955ab983222b54a8cc626f1651
