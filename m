@@ -1,50 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.18.1 -> 5.19.0
-Date: Wed, 06 Oct 2021 17:26:45 +0000
-Message-ID: <140782.patch.b9bc0b9480b6@nixpkgs.nixlore.dev>
-In-Reply-To: <140782@nixpkgs.nixlore.dev>
-References: <140782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] onionshare: 2.3.1 -> 2.4
+Date: Wed, 06 Oct 2021 17:29:02 +0000
+Message-ID: <140661.c936746522@nixpkgs.nixlore.dev>
+In-Reply-To: <140661@nixpkgs.nixlore.dev>
+References: <140661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140782/commits/b9bc0b9480b619d3d41cd0ad38d0850ccd3294ae
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140661#issuecomment-936746522
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/default.nix    | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+On a side note, I'm a bit surprised that it passed all the tests. I guess it isn't able to determine whether it's a usable tor until the daemon is started... and the tests are run against a mocked-out tor service?
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 51075425b4f9..81967bcbe2b7 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -18,14 +18,12 @@ let
-       # E.g. "de_DE" -> "de-de" (spellcheckerLanguage -> hunspellDict)
-       spellLangComponents = splitString "_" spellcheckerLanguage;
-       hunspellDict = elemAt spellLangComponents 0 + "-" + toLower (elemAt spellLangComponents 1);
--    in if spellcheckerLanguage != null
--      then ''
--        --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
--        --set LC_MESSAGES "${spellcheckerLanguage}"''
--      else "");
-+    in lib.optionalString (spellcheckerLanguage != null) ''
-+      --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
-+      --set LC_MESSAGES "${spellcheckerLanguage}"'');
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.18.1"; # Please backport all updates to the stable channel.
-+  version = "5.19.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0x1wrzxyspghv0hwdh3sw8536c9qi7211d2g5cr3f33kz9db5xp4";
-+    sha256 = "0avns5axcfs8x9sv7hyjxi1cr7gag00avfj0h99wgn251b313g1a";
-   };
- 
-   nativeBuildInputs = [
+I suppose adding a nixos test would have caught this.
