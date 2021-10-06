@@ -1,36 +1,53 @@
-From: "r-k-b" <r-k-b@users.noreply.github.com>
+From: "Robert K. Bell" <robert.k.bell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vpn-slice: 0.14 -> 0.15, add update-script
-Date: Wed, 06 Oct 2021 03:11:56 +0000
-Message-ID: <140702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vpn-slice: 0.14 -> 0.15
+Date: Wed, 06 Oct 2021 03:11:57 +0000
+Message-ID: <140702.patch.3ff3ec989cd9@nixpkgs.nixlore.dev>
+In-Reply-To: <140702@nixpkgs.nixlore.dev>
+References: <140702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702/commits/3ff3ec989cd9f7d7d426d3591bf9202323416b53
 X-GitHub-Login: r-k-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To make the latest version of [vpn-slice](https://github.com/dlenski/vpn-slice) available via nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And add an update-script, for automatic updates.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140702
-base-commit: 3f405ae7b550063ae5d8d581988f278eeac76d60
+ pkgs/tools/networking/vpn-slice/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+index 9511c214c08c..40ab66255b36 100644
+--- a/pkgs/tools/networking/vpn-slice/default.nix
++++ b/pkgs/tools/networking/vpn-slice/default.nix
+@@ -1,20 +1,26 @@
+-{ lib, buildPythonApplication, python3Packages, fetchFromGitHub }:
++{ lib, buildPythonApplication, nix-update-script, python3Packages, fetchFromGitHub }:
+ 
+ buildPythonApplication rec {
+   pname = "vpn-slice";
+-  version = "0.14";
++  version = "0.15";
+ 
+   src = fetchFromGitHub {
+     owner = "dlenski";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1z2mdl3arzl95zrj4ir57f762gcimmmq5nk91j679cshxz4snxyr";
++    sha256 = "sha256-9JnRuJkpcgW1cEgJPiqFDYotNSCl7XcmbHS6D4E13gM=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [ setproctitle dnspython ];
+ 
+   doCheck = false;
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = pname;
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/dlenski/vpn-slice";
+     description =
