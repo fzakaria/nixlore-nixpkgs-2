@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Wed, 06 Oct 2021 12:49:14 +0000
-Message-ID: <140168.c936173941@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox{,-bin}: 92.0.1 -> 93.0; 91.1.0esr -> 91.2.0esr; 78.14.0esr -> 78.15.0esr
+Date: Wed, 06 Oct 2021 12:52:32 +0000
+Message-ID: <140474.merged.1633524752@nixpkgs.nixlore.dev>
+In-Reply-To: <140474@nixpkgs.nixlore.dev>
+References: <140474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-936173941
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140474
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bulk update of `perlPackages` from CPAN is overdue and should imho be in for 21.11. An update was started a while back in #112386 but not completed. Help on getting this done is very much appreciated.
+Merged into master as f99f09c4a36fd821c979213458527f03314f25ce.
