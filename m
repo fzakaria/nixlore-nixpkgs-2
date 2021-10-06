@@ -1,37 +1,39 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pikepdf: 3.1.0 -> 3.1.1
-Date: Wed, 06 Oct 2021 00:12:39 +0000
-Message-ID: <140688.patch.80546a3fd147@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ocrmypdf: fix hash
+Date: Wed, 06 Oct 2021 00:12:40 +0000
+Message-ID: <140688.patch.8dab11404e50@nixpkgs.nixlore.dev>
 In-Reply-To: <140688@nixpkgs.nixlore.dev>
 References: <140688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140688/commits/80546a3fd1470871bd2c183143d234b52cfc4dd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140688/commits/8dab11404e50f48e303434b4923d086d165d0481
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+To prevent issues in the future, we remove the offending file from the
+tarball.
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ocrmypdf/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 027369d3d01a..7b380627d75a 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -24,12 +24,12 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "3.1.0";
-+  version = "3.1.1";
-   disabled = ! isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "aeb813b5f36534d2bedf08487ab2b022c43f4c8a3e86e611c5f7c8fb97309db5";
-+    sha256 = "sha256-klSUszWsIIz7o0/Ql8K4CWYujBH0mAbqyUcabpn1SkQ=";
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 0f2dd593c62e..5c6b87b38fed 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -34,7 +34,13 @@ buildPythonPackage rec {
+     owner = "jbarlow83";
+     repo = "OCRmyPDF";
+     rev = "v${version}";
+-    sha256 = "sha256-gFlQztrRN69HtR6sTJl8tryuTibxQrz97QcS5UkFOVs=";
++    # The content of .git_archival.txt is substituted upon tarball creation,
++    # which creates indeterminism if master no longer points to the tag.
++    # See https://github.com/jbarlow83/OCRmyPDF/issues/841
++    extraPostFetch = ''
++      rm "$out/.git_archival.txt"
++    '';
++    sha256 = "0zw7c6l9fkf128gxsbd7v4abazlxiygqys6627jpsjbmxg5jgp5w";
    };
  
-   patches = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
