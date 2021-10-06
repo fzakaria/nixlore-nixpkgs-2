@@ -1,182 +1,59 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] trivial-builders: Add writeStringReferencesToFile
-Date: Wed, 06 Oct 2021 18:51:07 +0000
-Message-ID: <140792.patch.5a6520a45abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] nixos/testing-python: Copy test script derivations to nodes
+Date: Wed, 06 Oct 2021 18:51:08 +0000
+Message-ID: <140792.patch.a570f25bfd83@nixpkgs.nixlore.dev>
 In-Reply-To: <140792@nixpkgs.nixlore.dev>
 References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/5a6520a45abea0988f441f2aac6aad971ed5e725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/a570f25bfd83b3235c37ce752a173d7d5881c036
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add writeStringReferencesToFile, a builder which extracts a string's
-references to derivations and paths and writes them to a text file,
-removing the input string itself from the dependency graph. This is
-useful when you want to make a derivation depend on the string's
-references, but not its content (to avoid unnecessary rebuilds, for
-example).
+Make sure the all derivations referenced by the test script are
+available on the nodes. Accessing these derivations works just fine
+without this change when using 9p to mount the host's store, but when
+an image is built (virtualisation.buildRootImage), the dependencies
+need to be copied to the image. We don't want to copy the script
+itself, though, since that would trigger unnecessary image rebuilds.
 ---
- pkgs/build-support/trivial-builders.nix       | 82 +++++++++++++++++++
- pkgs/build-support/trivial-builders/test.nix  | 26 ++++--
- .../trivial-builders/test/sample.nix          |  6 ++
- 3 files changed, 109 insertions(+), 5 deletions(-)
+ nixos/lib/testing-python.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index f06d2136b8c6..58cdeb269d58 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -465,6 +465,88 @@ rec {
-     '';
- 
- 
-+  /*
-+   * Extract a string's references to derivations and paths (its
-+   * context) and write them to a text file, removing the input string
-+   * itself from the dependency graph. This is useful when you want to
-+   * make a derivation depend on the string's references, but not its
-+   * contents (to avoid unnecessary rebuilds, for example).
-+   *
-+   * Note that this only works as intended on Nix >= 2.3.
-+   */
-+  writeStringReferencesToFile = string:
-+    /*
-+    * The basic operation this performs is to copy the string context
-+    * from `string' to a second string and wrap that string in a
-+    * derivation. However, that alone is not enough, since nothing in the
-+    * string refers to the output paths of the derivations/paths in its
-+    * context, meaning they'll be considered build-time dependencies and
-+    * removed from the wrapper derivation's closure. Putting the
-+    * necessary output paths in the new string is however not very
-+    * straightforward - the attrset returned by `getContext' contains
-+    * only references to derivations' .drv-paths, not their output
-+    * paths. In order to "convert" them, we try to extract the
-+    * corresponding paths from the original string using regex.
-+    */
-+    let
-+      # Taken from https://github.com/NixOS/nix/blob/130284b8508dad3c70e8160b15f3d62042fc730a/src/libutil/hash.cc#L84
-+      nixHashChars = "0123456789abcdfghijklmnpqrsvwxyz";
-+      context = builtins.getContext string;
-+      derivations = lib.filterAttrs (n: v: v ? outputs) context;
-+      # Objects copied from outside of the store, such as paths and
-+      # `builtins.fetch*`ed ones
-+      sources = lib.attrNames (lib.filterAttrs (n: v: v ? path) context);
-+      packages =
-+        lib.mapAttrs'
-+          (name: value:
-+            {
-+              inherit value;
-+              name = lib.head (builtins.match "${builtins.storeDir}/[${nixHashChars}]+-(.*)\.drv" name);
-+            })
-+          derivations;
-+      # The syntax of output paths differs between outputs named `out`
-+      # and other, explicitly named ones. For explicitly named ones,
-+      # the output name is suffixed as `-name`, but `out` outputs
-+      # aren't suffixed at all, and thus aren't easily distinguished
-+      # from named output paths. Therefore, we find all the named ones
-+      # first so we can use them to remove false matches when looking
-+      # for `out` outputs (see the definition of `outputPaths`).
-+      namedOutputPaths =
-+        lib.flatten
-+          (lib.mapAttrsToList
-+            (name: value:
-+              (map
-+                (output:
-+                  lib.filter
-+                    lib.isList
-+                    (builtins.split "(${builtins.storeDir}/[${nixHashChars}]+-${name}-${output})" string))
-+                (lib.remove "out" value.outputs)))
-+            packages);
-+      # Only `out` outputs
-+      outputPaths =
-+        lib.flatten
-+          (lib.mapAttrsToList
-+            (name: value:
-+              if lib.elem "out" value.outputs then
-+                lib.filter
-+                  (x: lib.isList x &&
-+                      # If the matched path is in `namedOutputPaths`,
-+                      # it's a partial match of an output path where
-+                      # the output name isn't `out`
-+                      lib.all (o: !lib.hasPrefix (lib.head x) o) namedOutputPaths)
-+                  (builtins.split "(${builtins.storeDir}/[${nixHashChars}]+-${name})" string)
-+              else
-+                [])
-+            packages);
-+      allPaths = lib.concatStringsSep "\n" (lib.unique (sources ++ namedOutputPaths ++ outputPaths));
-+      allPathsWithContext = builtins.appendContext allPaths context;
-+    in
-+      if builtins ? getContext then
-+        writeText "string-references" allPathsWithContext
-+      else
-+        writeDirectReferencesToFile (writeText "string-file" string);
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index dbba9e4c4452..b1e9bed4a5c1 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -209,11 +209,30 @@ rec {
+     let
+       nodes = qemu_pkg:
+         let
++          testScript' =
++            # Call the test script with the computed nodes.
++            if lib.isFunction testScript
++            then testScript { nodes = nodes qemu_pkg; }
++            else testScript;
 +
+           build-vms = import ./build-vms.nix {
+             inherit system lib pkgs minimal specialArgs;
+             extraConfigurations = extraConfigurations ++ [(
+               {
+                 virtualisation.qemu.package = qemu_pkg;
 +
-   /* Print an error message if the file with the specified name and
-    * hash doesn't exist in the Nix store. This function should only
-    * be used by non-redistributable software with an unfree license
-diff --git a/pkgs/build-support/trivial-builders/test.nix b/pkgs/build-support/trivial-builders/test.nix
-index 204fb54fca3d..420a0fd0114d 100644
---- a/pkgs/build-support/trivial-builders/test.nix
-+++ b/pkgs/build-support/trivial-builders/test.nix
-@@ -38,11 +38,27 @@ nixosTest {
-       DIRECT_REFS = invokeSamples ./test/invoke-writeDirectReferencesToFile.nix;
-     };
-   };
--  testScript = ''
--    machine.succeed("""
--      ${./test.sh} 2>/dev/console
--    """)
--  '';
-+  testScript =
-+    let
-+      sample = import ./test/sample.nix { inherit pkgs; };
-+      samplePaths = lib.unique (lib.attrValues sample);
-+      sampleText = pkgs.writeText "sample-text" (lib.concatStringsSep "\n" samplePaths);
-+      stringReferencesText =
-+        pkgs.writeStringReferencesToFile
-+          ((lib.concatMapStringsSep "fillertext"
-+            (d: "${d}")
-+            (lib.attrValues sample)) + ''
-+              STORE=${builtins.storeDir};\nsystemctl start bar-foo.service
-+            '');
-+    in ''
-+      machine.succeed("""
-+        ${./test.sh} 2>/dev/console
-+      """)
-+      machine.succeed("""
-+        echo >&2 Testing string references...
-+        diff -U3 <(sort ${stringReferencesText}) <(sort ${sampleText})
-+      """)
-+    '';
-   meta = {
-     license = lib.licenses.mit; # nixpkgs license
-     maintainers = with lib.maintainers; [
-diff --git a/pkgs/build-support/trivial-builders/test/sample.nix b/pkgs/build-support/trivial-builders/test/sample.nix
-index 27aee6b73dbe..807594d74bb3 100644
---- a/pkgs/build-support/trivial-builders/test/sample.nix
-+++ b/pkgs/build-support/trivial-builders/test/sample.nix
-@@ -2,6 +2,7 @@
- let
-   inherit (pkgs)
-     figlet
-+    zlib
-     hello
-     writeText
-     ;
-@@ -9,8 +10,13 @@ in
- {
-   hello = hello;
-   figlet = figlet;
-+  zlib = zlib;
-+  zlib-dev = zlib.dev;
-   norefs = writeText "hi" "hello";
-+  norefsDup = writeText "hi" "hello";
-   helloRef = writeText "hi" "hello ${hello}";
-+  helloRefDup = writeText "hi" "hello ${hello}";
-+  path = ./invoke-writeReferencesToFile.nix;
-   helloFigletRef = writeText "hi" "hello ${hello} ${figlet}";
-   inherit (pkgs)
-     emptyFile
++                # Make sure all derivations referenced by the test
++                # script are available on the nodes. When the store is
++                # accessed through 9p, this isn't important, since
++                # everything in the store is available to the guest,
++                # but when building a root image it is, as all paths
++                # that should be available to the guest has to be
++                # copied to the image.
++                virtualisation.additionalPaths =
++                  lib.optional
++                    (builtins.hasContext testScript')
++                    (pkgs.writeStringReferencesToFile testScript');
++
+                 # Ensure we do not use aliases. Ideally this is only set
+                 # when the test framework is used by Nixpkgs NixOS tests.
+                 nixpkgs.config.allowAliases = false;
