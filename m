@@ -1,34 +1,52 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sumneko-lua-language-server: 2.3.6 -> 2.4.1
-Date: Wed, 06 Oct 2021 12:04:18 +0000
-Message-ID: <140752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sumneko-lua-language-server: 2.3.6 -> 2.4.1
+Date: Wed, 06 Oct 2021 12:04:19 +0000
+Message-ID: <140752.patch.712755f36e62@nixpkgs.nixlore.dev>
+In-Reply-To: <140752@nixpkgs.nixlore.dev>
+References: <140752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140752/commits/712755f36e624193415d957c38d52b2a13e19bf3
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140752
-base-commit: 2b0082a68f810743c46a65289816313e87057d49
+ .../tools/sumneko-lua-language-server/default.nix     | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+index 1f2553e32f37..b388ec3c5e93 100644
+--- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
++++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sumneko-lua-language-server";
+-  version = "2.3.6";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sumneko";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "sha256-iwmH4pbeKNkEYsaSd6I7ULSoEMwAtxOanF7vAutuW64=";
++    sha256 = "sha256-RhjH/phRVlNO9nPL+TtcrZYpwqNygpXjI/Pdyrxxv/4=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -17,13 +17,6 @@ stdenv.mkDerivation rec {
+     makeWrapper
+   ];
+ 
+-  postPatch = ''
+-    # doesn't work on aarch64, already removed on master:
+-    # https://github.com/actboy168/bee.lua/commit/fd5ee552c8cff2c48eff72edc0c8db5b7bf1ee2c
+-    rm {3rd/luamake/,}3rd/bee.lua/test/test_platform.lua
+-    sed /test_platform/d -i {3rd/luamake/,}3rd/bee.lua/test/test.lua
+-  '';
+-
+   preBuild = ''
+     cd 3rd/luamake
+   '';
