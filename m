@@ -1,27 +1,35 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "m4dc4p" <m4dc4p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Wed, 06 Oct 2021 18:59:34 +0000
-Message-ID: <138052.rc723593821@nixpkgs.nixlore.dev>
-In-Reply-To: <138052.rc723319796@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev> <138052.rc723319796@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.beautifulsoup4 fails to build on Darwin
+Date: Wed, 06 Oct 2021 19:01:17 +0000
+Message-ID: <137678.c936915717@nixpkgs.nixlore.dev>
+In-Reply-To: <137678@nixpkgs.nixlore.dev>
+References: <137678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r723593821
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137678#issuecomment-936915717
+X-GitHub-Login: m4dc4p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -234,6 +234,21 @@ digraph {
-> [...]
-> +- Important update with rebuild count less than 1000 dependent packages. Batch close to 1000 should not contain heavyweight packages like `chromium` or `firefox`.
-> +- Kernel updates
-> +- Urgent security fixes
-> +
-> +Otherwise consider `staging` branch. Typical changes for `staging` are:
-> +
-> +- Any changes to `stdenv` (trigger full rebuld)
-> +- Any core language ecosystem changes like `python` or `ghc` update (usually trigger more than 1000 dependent packages rebuild)
-
-I don't think it makes sense here — except if you want to overwhelm the reader. There are a lot of differences wrt workflow for certain subsystems of nixpkgs. If you want to make contributions to the haskell ecosystem, you'll want to read the (currently lacking) haskell contribution docs anyways. Besides, so far there have been zero occasions of someone PR-ing a GHC change on their first day…
+After reading about overlays (https://nixos.org/manual/nixpkgs/stable/#chap-overlays), I realized I could use @jupblb's overlay with a `nix-shell` `!#` invocation, by adding it when I imported `<nixpkgs>`.  Long and ugly but it works:
+``` bash
+#! nix-shell -i python -p "let overlay = self: super: let lib = super.lib; in rec { python38 = super.python38.override { packageOverrides = self: super: { beautifulsoup4 = super.beautifulsoup4.overrideAttrs (old: { propagatedBuildInputs = lib.remove super.lxml old.propagatedBuildInputs; }); }; }; python38Packages = python38.pkgs; }; in with (import <nixpkgs> { overlays = [overlay];}); python38.withPackages (python38Packages: [python38Packages.beautifulsoup4])"
+```
+formatted, that expressions is:
+```nix
+let 
+  overlay = self: super: 
+    let lib = super.lib; 
+    in rec { 
+      python38 = super.python38.override { 
+        packageOverrides = self: super: { 
+          beautifulsoup4 = super.beautifulsoup4.overrideAttrs (old: { 
+            propagatedBuildInputs = lib.remove super.lxml old.propagatedBuildInputs; 
+          }); }; }; python38Packages = python38.pkgs; 
+  }; 
+in 
+  with (import <nixpkgs> { overlays = [overlay];}); 
+  python38.withPackages (python38Packages: [python38Packages.beautifulsoup4])
+```
+Thanks gain @jupblb for your work!
