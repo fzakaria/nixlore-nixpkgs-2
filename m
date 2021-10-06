@@ -1,23 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wakeonlan: switch to systemd.link and to nixos/networking
-Date: Wed, 06 Oct 2021 18:11:31 +0000
-Message-ID: <140779.rc723558965@nixpkgs.nixlore.dev>
-In-Reply-To: <140779.patch.bb3ea37eeed0@nixpkgs.nixlore.dev>
-References: <140779@nixpkgs.nixlore.dev> <140779.patch.bb3ea37eeed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: updateScript updated
+Date: Wed, 06 Oct 2021 18:14:20 +0000
+Message-ID: <140790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140779#discussion_r723558965
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140790
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -61,6 +61,10 @@ let
->            MACAddress = i.macAddress;
->          } // optionalAttrs (i.mtu != null) {
->            MTUBytes = toString i.mtu;
-> +        } // optionalAttrs (i.wakeOnLan.enable == true) {
-> +          NamePolicy = "kernel database onboard slot path";
+* k3s: updateScript updated
 
-Why are you changing the name policy?
+@JesusMtnez Update script is working for me. Feel free to test it. 
+On nixpkgs root, run: `pkgs/applications/networking/cluster/k3s/update.sh`
+It should properly update `pkgs/applications/networking/cluster/k3s/default.nix`.
+
+Once PR is merged, the bot will update overnight (runs once a day), logs here:
+https://r.ryantm.com/log/updatescript/k3s/
+
+On any problem, feel free to fix the script (that is the real solution).
+
+Look forward to more contributions from you. :-)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140790
+base-commit: 8b512253b4b680b0eac13f30d93f8ec42406c5e1
