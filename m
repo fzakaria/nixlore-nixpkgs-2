@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.21.4+k3s1 -> 1.22.2+k3s2
-Date: Wed, 06 Oct 2021 07:40:00 +0000
-Message-ID: <140712.rc722967120@nixpkgs.nixlore.dev>
-In-Reply-To: <140712.patch.fd607ae918ed@nixpkgs.nixlore.dev>
-References: <140712@nixpkgs.nixlore.dev> <140712.patch.fd607ae918ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-synapse-spark: 0.6.0 -> 0.7.0
+Date: Wed, 06 Oct 2021 07:40:13 +0000
+Message-ID: <140708.merged.1633506013@nixpkgs.nixlore.dev>
+In-Reply-To: <140708@nixpkgs.nixlore.dev>
+References: <140708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140712#discussion_r722967120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140708
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-> @@ -43,12 +43,12 @@ with lib;
-> [...]
->  
-> -  traefikChartVersion = "9.18.2"; # taken from ./scripts/download at TRAEFIK_VERSION
-> -  traefikChartSha256 = "sha256-9d7p0ngyMN27u4OPgz7yI14Zj9y36t9o/HMX5wyDpUI=";
-> +  traefikChartVersion = "10.3.6"; # taken from ./scripts/download at TRAEFIK_VERSION
-> +  traefikChartSha256 = "1qzshvvy1xiakvsa56h95q64si17an6pccimzjcd7sprq4lfdbry";
->  
->    k3sRootVersion = "0.9.1";       # taken from ./scripts/download at ROOT_VERSION
->    k3sRootSha256 = "sha256-qI84KYJKY/T6pqWZW9lOTq5NzZiu//v1zrMzUCiRTGQ=";
-
-Those stayed the same?
+Merged into master as 0b4164c05ace15c7a26490599388bac23bd7af52.
