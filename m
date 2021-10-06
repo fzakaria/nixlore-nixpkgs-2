@@ -1,19 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: updateScript updated
-Date: Wed, 06 Oct 2021 19:18:50 +0000
-Message-ID: <140790.r773134335@nixpkgs.nixlore.dev>
-In-Reply-To: <140790@nixpkgs.nixlore.dev>
-References: <140790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Wed, 06 Oct 2021 19:21:49 +0000
+Message-ID: <140792.rc723608630@nixpkgs.nixlore.dev>
+In-Reply-To: <140792.patch.9d8ec97bb7f7@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev> <140792.patch.9d8ec97bb7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140790#pullrequestreview-773134335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r723608630
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -163,7 +175,14 @@ let format' = format; in let
+>    users   = map (x: x.user  or "''") contents;
+>    groups  = map (x: x.group or "''") contents;
+>  
+> -  closureInfo = pkgs.closureInfo { rootPaths = [ config.system.build.toplevel channelSources ]; };
+> +  basePaths = [ config.system.build.toplevel ]
+> +              ++ lib.optional copyChannel channelSources;
 
-I didn't check if it works correct but I have no important suggestions.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    ++ lib.optional copyChannel channelSources;
+```
