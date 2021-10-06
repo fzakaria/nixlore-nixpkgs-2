@@ -1,37 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sqlparse: 0.4.1 -> 0.4.2
-Date: Wed, 06 Oct 2021 17:50:20 +0000
-Message-ID: <140787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sqlparse: 0.4.1 -> 0.4.2
+Date: Wed, 06 Oct 2021 17:50:21 +0000
+Message-ID: <140787.patch.5f141cb5152f@nixpkgs.nixlore.dev>
+In-Reply-To: <140787@nixpkgs.nixlore.dev>
+References: <140787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140787/commits/5f141cb5152f90600ec91cc4a9f124a24d950610
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-32839
-
-Have built all packages matching `.*django.*` on master on macos 10.15 & nixos x86_64 with no problems.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140787
-base-commit: 3edaee3ccfdef8b9b33fd04a7ab51dfc455a25ed
+ pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
+index 3ee59c391f88..012b325de57b 100644
+--- a/pkgs/development/python-modules/sqlparse/default.nix
++++ b/pkgs/development/python-modules/sqlparse/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "sqlparse";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0f91fd2e829c44362cbcfab3e9ae12e22badaa8a29ad5ff599f9ec109f0454e8";
++    sha256 = "1bkx52c2jh28c528b69qfk2ijfzw1laxx6lim7jr8fi6fh67600c";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
