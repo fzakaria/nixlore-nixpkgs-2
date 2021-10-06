@@ -1,27 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Wed, 06 Oct 2021 00:09:35 +0000
-Message-ID: <140076.rc722793198@nixpkgs.nixlore.dev>
-In-Reply-To: <140076.rc722658020@nixpkgs.nixlore.dev>
-References: <140076@nixpkgs.nixlore.dev> <140076.rc722658020@nixpkgs.nixlore.dev>
+Subject: Re: `jd` - JSON diff and patch
+Date: Wed, 06 Oct 2021 00:13:01 +0000
+Message-ID: <140311.c935124630@nixpkgs.nixlore.dev>
+In-Reply-To: <140311@nixpkgs.nixlore.dev>
+References: <140311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#discussion_r722793198
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140311#issuecomment-935124630
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
->    pname = "teamviewer";
-> -  version = "15.15.5";
-> +  version = "15.18.5";
->  
->    src = fetchurl {
->      url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
-> -    sha256 = "sha256-H/CSc2RcjI+Fm8awYcXm3ioAJpbSNEMwGVrTozMux3A=";
-> +    sha256 = "sha256:03m8k6qr3mgylik1gqi8qlm0dngb3vf4p6gdwd5hyvz7gh5mdm2r";
+@blaggacao done at https://github.com/NixOS/nixpkgs/pull/140687 , could you give me an input at the package name and if you want to maintain it too?
 
-Why?
+We already have a different `jd` package (https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/jd/default.nix#L17).
+
+Also, I'm not including the demo web UI, not sure if it's needed.
