@@ -1,50 +1,15 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: 1.0.0.70 -> 1.0.0.72
-Date: Wed, 06 Oct 2021 05:55:18 +0000
-Message-ID: <140716.patch.5ac32013ca5f@nixpkgs.nixlore.dev>
-In-Reply-To: <140716@nixpkgs.nixlore.dev>
-References: <140716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: generate package.xml
+Date: Wed, 06 Oct 2021 05:57:07 +0000
+Message-ID: <140715.closed.1633499827@nixpkgs.nixlore.dev>
+In-Reply-To: <140715@nixpkgs.nixlore.dev>
+References: <140715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140716/commits/5ac32013ca5f58863e1846621c808c4d2819efcd
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140715
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/steam.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
-index f9883633576c..74ee8778b393 100644
---- a/pkgs/games/steam/steam.nix
-+++ b/pkgs/games/steam/steam.nix
-@@ -2,15 +2,15 @@
- 
- let
-   traceLog = "/tmp/steam-trace-dependencies.log";
--  version = "1.0.0.70";
-+  version = "1.0.0.72";
- 
- in stdenv.mkDerivation {
-   pname = "steam-original";
-   inherit version;
- 
-   src = fetchurl {
--    url = "https://repo.steampowered.com/steam/archive/stable/steam_${version}.tar.gz";
--    sha256 = "sha256-n/iKV3jHsA77GPMk1M0MKC1fQ42tEgG8Ppgi4/9qLf8=";
-+    url = "https://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
-+    sha256 = "0l54ljnlnx289i1ssnss78251vyga726dnzsrhgnxwn1p1125m45";
-   };
- 
-   makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-@@ -40,7 +40,7 @@ in stdenv.mkDerivation {
- 
-   meta = with lib; {
-     description = "A digital distribution platform";
--    homepage = "http://store.steampowered.com/";
-+    homepage = "https://store.steampowered.com/";
-     license = licenses.unfreeRedistributable;
-     maintainers = with maintainers; [ jagajaga jonringer ];
-   };
+Closed without merging.
