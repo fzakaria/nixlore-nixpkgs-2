@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.3.3 -> 4.3.4
-Date: Wed, 06 Oct 2021 22:16:22 +0000
-Message-ID: <140808.merged.1633558582@nixpkgs.nixlore.dev>
-In-Reply-To: <140808@nixpkgs.nixlore.dev>
-References: <140808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-diff-patch: init at 1.4.0
+Date: Wed, 06 Oct 2021 22:19:21 +0000
+Message-ID: <140687.r773277247@nixpkgs.nixlore.dev>
+In-Reply-To: <140687@nixpkgs.nixlore.dev>
+References: <140687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140808
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140687#pullrequestreview-773277247
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4d557e1250ad80609dac3d80ba3fb3240ca2e87.
+Approved.
+
+LGTM
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
