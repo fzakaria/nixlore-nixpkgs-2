@@ -1,73 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox: 92.0.1 -> 93.0
-Date: Wed, 06 Oct 2021 13:02:09 +0000
-Message-ID: <140759.patch.5c7df0b18c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-esr-91: 91.1.0esr -> 91.2.0esr
+Date: Wed, 06 Oct 2021 13:02:10 +0000
+Message-ID: <140759.patch.e09bee748f46@nixpkgs.nixlore.dev>
 In-Reply-To: <140759@nixpkgs.nixlore.dev>
 References: <140759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140759/commits/5c7df0b18c9f81e1434d370783487577653aece2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140759/commits/e09bee748f462949dc5c1edb15e5cca7dfbcdf4d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7dfcaf5e73feebe12606dbc4c08128af75797fa4)
+(cherry picked from commit 1edb8c9622ea3a4157e27ce6577c4590d11aaaee)
 ---
- .../networking/browsers/firefox/common.nix     | 18 +-----------------
- .../networking/browsers/firefox/packages.nix   |  4 ++--
- 2 files changed, 3 insertions(+), 19 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index f7c92be9a8a1..f623f78a5cb1 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -163,23 +163,6 @@ buildStdenv.mkDerivation ({
-       sha256 = "0qc62di5823r7ly2lxkclzj9rhg2z7ms81igz44nv0fzv3dszdab";
-     })
- 
--  # These fix Firefox on sway and other non-Gnome wayland WMs. They should be
--  # removed whenever the following two patches make it onto a release:
--  # 1. https://hg.mozilla.org/mozilla-central/rev/51c13987d1b8
--  # 2. https://hg.mozilla.org/integration/autoland/rev/3b856ecc00e4
--  # This will probably happen in the next point release, but let's be careful
--  # and double check whether it's working on sway on the next v bump.
--  ++ lib.optionals (lib.versionAtLeast ffversion "92") [
--      (fetchpatch {
--        url = "https://hg.mozilla.org/integration/autoland/raw-rev/3b856ecc00e4";
--        sha256 = "sha256-d8IRJD6ELC3ZgEs1ES/gy2kTNu/ivoUkUNGMEUoq8r8=";
--      })
--      (fetchpatch {
--        url = "https://hg.mozilla.org/mozilla-central/raw-rev/51c13987d1b8";
--        sha256 = "sha256-C2jcoWLuxW0Ic+Mbh3UpEzxTKZInljqVdcuA9WjspoA=";
--      })
--  ]
--
-   ++ patches;
- 
- 
-@@ -270,6 +253,7 @@ buildStdenv.mkDerivation ({
-     # this will run autoconf213
-     configureScript="$(realpath ./mach) configure"
-     export MOZCONFIG=$(pwd)/mozconfig
-+    export MOZBUILD_STATE_PATH=$(pwd)/mozbuild
- 
-     # Set C flags for Rust's bindgen program. Unlike ordinary C
-     # compilation, bindgen does not invoke $CC directly. Instead it
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index ed1351cf8d6f..2209f2563bcd 100644
+index 2209f2563bcd..0ec96401ecfe 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "92.0";
-+    ffversion = "93.0";
+@@ -33,10 +33,10 @@ rec {
+ 
+   firefox-esr-91 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "91.1.0esr";
++    ffversion = "91.2.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "1a73cc275ea1790120845f579a7d21713ea78db0867ced767f393dfc25b132292dfbb673290fccdb9dcde86684e0300d56565841985fa3f0115376c91154ba8e";
-+      sha512 = "b29890e331819d47201b599b9feaaa7eaa0b02088fcbf980efc4f289d43da4f73970bf35ba2f763a2a892fd5318deb68cb9a66e71e9bc0c603642434c7e32e91";
+-      sha512 = "dad0249eb2ce66eb90ff5daf0dfb63105a19790dd45661d977f7cc889644e86b33b9b0c472f46d4032ae2e4fe02c2cf69d552156fb0ad4cf77a15b3542556ed3";
++      sha512 = "f4cff7e43ff9927cbab3f02d37d360ee8bb0dbe988e280cb0638ee67bfe3c76e3a0469336de1b212fba66c958d58594b1739aafee1ebb84695d098c1e5c77b9d";
      };
  
      meta = {
