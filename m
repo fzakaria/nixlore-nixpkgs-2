@@ -1,24 +1,17 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.8 -> 5.0.0
-Date: Wed, 06 Oct 2021 07:55:41 +0000
-Message-ID: <140707.rc722978568@nixpkgs.nixlore.dev>
-In-Reply-To: <140707.rc722967726@nixpkgs.nixlore.dev>
-References: <140707@nixpkgs.nixlore.dev> <140707.rc722967726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: avoid sorting on store paths (fix CA stability)
+Date: Wed, 06 Oct 2021 07:56:49 +0000
+Message-ID: <140619.c935691737@nixpkgs.nixlore.dev>
+In-Reply-To: <140619@nixpkgs.nixlore.dev>
+References: <140619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140707#discussion_r722978568
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140619#issuecomment-935691737
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -34,7 +34,8 @@ buildGoModule rec {
->    installCheckPhase = ''
->      runHook preInstallCheck
->      $out/bin/k3d --help
-> -    $out/bin/k3d version | grep "k3d version v${version}"
-> +    $out/bin/k3d --version | grep "k3d version v${version}"
-> +    $out/bin/k3d --version | grep "k3s version v${k3sVersion}"
+Sorting by pname is a good idea. In principle also by tlType, but if lib.sort is stable, the order should be deterministic no matter what.
 
-Thanks for the improvement! 👍🏼
+Re performance, wouldn't `genericClosure` be a lot faster?
