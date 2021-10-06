@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] agdarsec: init at 0.4.1
-Date: Wed, 06 Oct 2021 20:02:07 +0000
-Message-ID: <100351.r773171842@nixpkgs.nixlore.dev>
+Date: Wed, 06 Oct 2021 20:48:26 +0000
+Message-ID: <100351.merged.1633553306@nixpkgs.nixlore.dev>
 In-Reply-To: <100351@nixpkgs.nixlore.dev>
 References: <100351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351#pullrequestreview-773171842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no clue about agda but I did not see anything which is worth a comment.
+Merged into master as d3ee4ba650985024fe56e6c9af4f60e5ec3b3f45.
