@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.8 -> 5.0.0
-Date: Wed, 06 Oct 2021 07:40:53 +0000
-Message-ID: <140707.rc722967726@nixpkgs.nixlore.dev>
-In-Reply-To: <140707.patch.2961446fec86@nixpkgs.nixlore.dev>
-References: <140707@nixpkgs.nixlore.dev> <140707.patch.2961446fec86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: avoid sorting on store paths (fix CA stability)
+Date: Wed, 06 Oct 2021 07:40:58 +0000
+Message-ID: <140619.c935667894@nixpkgs.nixlore.dev>
+In-Reply-To: <140619@nixpkgs.nixlore.dev>
+References: <140619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140707#discussion_r722967726
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140619#issuecomment-935667894
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
-> @@ -34,7 +34,8 @@ buildGoModule rec {
->    installCheckPhase = ''
->      runHook preInstallCheck
->      $out/bin/k3d --help
-> -    $out/bin/k3d version | grep "k3d version v${version}"
-> +    $out/bin/k3d --version | grep "k3d version v${version}"
-> +    $out/bin/k3d --version | grep "k3s version v${k3sVersion}"
+> Thank you for looking into this. I've noticed you are exchanging order of `lib.sort` and `lib.unique`. I would assume that the original ordering produces a better evaluation performance. Did you look at that before implementing the change?
 
-```suggestion
-    $out/bin/k3d --version | grep -e "k3d version v${version}" -e "k3s version v${k3sVersion}"
-```
+https://github.com/NixOS/nixpkgs/commit/85605c8a296bd54e9c12e1bd1c33bf1e100d40b7 and https://github.com/NixOS/nixpkgs/commit/ce84cc06bf3a6311c67e73b6675fc5c1317dec23 for some discussion on this
+
+tl;dr The only thing that really matters here is using `builtins.foldl'` in the background, which `lib.unique` does, no matter what the order is.
