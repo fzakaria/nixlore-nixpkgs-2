@@ -1,19 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 1.7 -> 1.9
-Date: Wed, 06 Oct 2021 09:57:40 +0000
-Message-ID: <140742.c935880045@nixpkgs.nixlore.dev>
-In-Reply-To: <140742@nixpkgs.nixlore.dev>
-References: <140742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: Improve socket handling
+Date: Wed, 06 Oct 2021 09:58:20 +0000
+Message-ID: <140668.c935881083@nixpkgs.nixlore.dev>
+In-Reply-To: <140668@nixpkgs.nixlore.dev>
+References: <140668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140742#issuecomment-935880045
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140668#issuecomment-935881083
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> If the service was changed and the service was active, both were stopped and the socket got restarted
 
-  1 package built:
-
-- sof-firmware
+I was expecting you to say that the service was untouched in this scenario. Isn't one of the benefits of socket activation that the socket can stay up and queue connections while the service restarts?
