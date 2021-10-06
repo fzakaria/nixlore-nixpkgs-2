@@ -1,23 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: Improve socket handling
-Date: Wed, 06 Oct 2021 10:49:05 +0000
-Message-ID: <140668.c935957388@nixpkgs.nixlore.dev>
-In-Reply-To: <140668@nixpkgs.nixlore.dev>
-References: <140668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quark-engine: init at 21.8.1
+Date: Wed, 06 Oct 2021 10:51:23 +0000
+Message-ID: <140662.c935960772@nixpkgs.nixlore.dev>
+In-Reply-To: <140662@nixpkgs.nixlore.dev>
+References: <140662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140668#issuecomment-935957388
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140662#issuecomment-935960772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is now tested on a production server
+Result of `nixpkgs-review pr 140662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Do test cases exist for the current switch behavior? Will you add new test cases?
+  6 packages built:
 
-This is code is terrifying because of its importance.
-
-The tests should also include a test case that shows that socket activation still works when the socket is unchanged.
-
-You could write a simple echo server that waits for certain file paths to appear at times where the test script needs to control the order of certain events. For example, I think you'll need it to wait before exiting the process on service shutdown.
+- fdroidserver
+- python38Packages.androguard
+- python38Packages.rzpipe
+- python39Packages.androguard
+- python39Packages.rzpipe
+- quark-engine
