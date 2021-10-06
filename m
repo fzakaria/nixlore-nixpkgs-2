@@ -1,31 +1,21 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onionshare: fix stem override
-Date: Wed, 06 Oct 2021 07:57:07 +0000
-Message-ID: <140730.patch.39af076d0062@nixpkgs.nixlore.dev>
-In-Reply-To: <140730@nixpkgs.nixlore.dev>
-References: <140730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] onionshare: 2.3.1 -> 2.4
+Date: Wed, 06 Oct 2021 07:57:57 +0000
+Message-ID: <140661.c935693453@nixpkgs.nixlore.dev>
+In-Reply-To: <140661@nixpkgs.nixlore.dev>
+References: <140661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140730/commits/39af076d006228a789791a47cf58ff7c12ab33a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140661#issuecomment-935693453
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/onionshare/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Somehow I convinced myself that it was working on master. Anyway fixing it in #140730
 
-diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
-index 074fb770b533..54b2e17403c6 100644
---- a/pkgs/applications/networking/onionshare/default.nix
-+++ b/pkgs/applications/networking/onionshare/default.nix
-@@ -54,7 +54,7 @@ let
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ lourkeur ];
-   };
--  stem' = stem.overrideAttrs (_: rec {
-+  stem' = stem.overridePythonAttrs (_: rec {
-     version = "1.8.1";
- 
-     src = fetchFromGitHub {
+As far as 21.05 is concerned, it needs to use tor 0.4.6+ for stealth onion addresses to work, even with the right stem.
+
+```
+Client authentication support for v3 onions was added to ADD_ONION in tor version 0.4.6.1-alpha
+```
