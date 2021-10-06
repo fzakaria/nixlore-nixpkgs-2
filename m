@@ -1,110 +1,106 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] make-disk-image: Add an argument to only build a Nix store image
-Date: Wed, 06 Oct 2021 18:51:11 +0000
-Message-ID: <140792.patch.9d8ec97bb7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] rl-2111: Note the addition of virtualisation.useNixStoreImage...
+Date: Wed, 06 Oct 2021 18:51:12 +0000
+Message-ID: <140792.patch.51e634512ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <140792@nixpkgs.nixlore.dev>
 References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/9d8ec97bb7f7a5c39d9471942b74ba80b0319ac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792/commits/51e634512ffd82160056a6e71d3ce4eb04a0db42
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the `onlyNixStore` argument which enables building images
-containing the contents of the Nix store at the root, instead of a
-full system.
+...and rename of virtualisation.pathsInNixDB.
 ---
- nixos/lib/make-disk-image.nix | 49 +++++++++++++++++++++++------------
- 1 file changed, 32 insertions(+), 17 deletions(-)
+ .../from_md/release-notes/rl-2111.section.xml | 27 ++++++++++++++-----
+ .../manual/release-notes/rl-2111.section.md   | 12 ++++++---
+ 2 files changed, 28 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 9bbfc6c490e3..0a4a71fadc42 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -51,7 +51,7 @@
-   fsType ? "ext4"
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 77830676e7da..aabe17cb328b 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -1176,6 +1176,13 @@ Superuser created successfully.
+           dropped because it was EOLed by upstream in 2021-10.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>virtualisation.pathsInNixDB</literal> option was
++          renamed
++          <link xlink:href="options.html#opt-virtualisation.additionalPaths"><literal>virtualisation.additionalPaths</literal></link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-notable-changes">
+@@ -1199,25 +1206,31 @@ Superuser created successfully.
+         <para>
+           In NixOS virtual machines (QEMU), the
+           <literal>virtualisation</literal> module has been updated with
+-          new options to configure:
++          new options:
+         </para>
+         <itemizedlist spacing="compact">
+           <listitem>
+             <para>
+-              IPv4 port forwarding
+-              (<link xlink:href="options.html#opt-virtualisation.forwardPorts"><literal>virtualisation.forwardPorts</literal></link>),
++              <link xlink:href="options.html#opt-virtualisation.forwardPorts"><literal>forwardPorts</literal></link>
++              to configure IPv4 port forwarding,
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              <link xlink:href="options.html#opt-virtualisation.sharedDirectories"><literal>sharedDirectories</literal></link>
++              to set up shared host directories,
+             </para>
+           </listitem>
+           <listitem>
+             <para>
+-              shared host directories
+-              (<link xlink:href="options.html#opt-virtualisation.sharedDirectories"><literal>virtualisation.sharedDirectories</literal></link>),
++              <link xlink:href="options.html#opt-virtualisation.resolution"><literal>resolution</literal></link>
++              to set the screen resolution,
+             </para>
+           </listitem>
+           <listitem>
+             <para>
+-              screen resolution
+-              (<link xlink:href="options.html#opt-virtualisation.resolution"><literal>virtualisation.resolution</literal></link>).
++              <link xlink:href="options.html#opt-virtualisation.useNixStoreImage"><literal>useNixStoreImage</literal></link>
++              to use a disk image for the Nix store instead of 9P.
+             </para>
+           </listitem>
+         </itemizedlist>
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 4a47a50b3658..e500d77fa5da 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -362,16 +362,20 @@ In addition to numerous new and upgraded packages, this release has the followin
  
- , # Filesystem label
--  label ? "nixos"
-+  label ? if onlyNixStore then "nix-store" else "nixos"
+ - Nextcloud 20 (`pkgs.nextcloud20`) has been dropped because it was EOLed by upstream in 2021-10.
  
- , # The initial NixOS configuration file to be copied to
-   # /etc/nixos/configuration.nix.
-@@ -60,6 +60,11 @@
- , # Shell code executed after the VM has finished.
-   postVM ? ""
- 
-+, # Copy the contents of the Nix store to the root of the image and
-+  # skip further setup. Incompatible with `contents`,
-+  # `installBootLoader` and `configFile`.
-+  onlyNixStore ? false
++- The `virtualisation.pathsInNixDB` option was renamed
++  [`virtualisation.additionalPaths`](options.html#opt-virtualisation.additionalPaths).
 +
- , name ? "nixos-disk-image"
+ ## Other Notable Changes {#sec-release-21.11-notable-changes}
  
- , # Disk image format, one of qcow2, qcow2-compressed, vdi, vpc, raw.
-@@ -83,6 +88,7 @@ assert lib.all
-          (attrs: ((attrs.user  or null) == null)
-               == ((attrs.group or null) == null))
-          contents;
-+assert onlyNixStore -> contents == [] && configFile == null && !installBootLoader;
  
- with lib;
+ - The linux kernel package infrastructure was moved out of `all-packages.nix`, and restructured. Linux related functions and attributes now live under the `pkgs.linuxKernel` attribute set.
+   In particular the versioned `linuxPackages_*` package sets (such as `linuxPackages_5_4`) and kernels from `pkgs` were moved there and now live under `pkgs.linuxKernel.packages.*`. The unversioned ones (such as `linuxPackages_latest`) remain untouched.
  
-@@ -345,25 +351,29 @@ let format' = format; in let
-     ''}
+-- In NixOS virtual machines (QEMU), the `virtualisation` module has been updated with new options to configure:
+-    - IPv4 port forwarding ([`virtualisation.forwardPorts`](options.html#opt-virtualisation.forwardPorts)),
+-    - shared host directories ([`virtualisation.sharedDirectories`](options.html#opt-virtualisation.sharedDirectories)),
+-    - screen resolution ([`virtualisation.resolution`](options.html#opt-virtualisation.resolution)).
++- In NixOS virtual machines (QEMU), the `virtualisation` module has been updated with new options:
++    - [`forwardPorts`](options.html#opt-virtualisation.forwardPorts) to configure IPv4 port forwarding,
++    - [`sharedDirectories`](options.html#opt-virtualisation.sharedDirectories) to set up shared host directories,
++    - [`resolution`](options.html#opt-virtualisation.resolution) to set the screen resolution,
++    - [`useNixStoreImage`](options.html#opt-virtualisation.useNixStoreImage) to use a disk image for the Nix store instead of 9P.
  
-     echo "copying staging root to image..."
--    cptofs -p ${optionalString (partitionTableType != "none") "-P ${rootPartition}"} -t ${fsType} -i $diskImage $root/* / ||
-+    cptofs -p ${optionalString (partitionTableType != "none") "-P ${rootPartition}"} \
-+           -t ${fsType} \
-+           -i $diskImage \
-+           $root${optionalString onlyNixStore builtins.storeDir}/* / ||
-       (echo >&2 "ERROR: cptofs failed. diskSize might be too small for closure."; exit 1)
-   '';
--in pkgs.vmTools.runInLinuxVM (
--  pkgs.runCommand name
--    { preVM = prepareImage;
-+
-+  moveOrConvertImage = ''
-+    ${if format == "raw" then ''
-+      mv $diskImage $out/${filename}
-+    '' else ''
-+      ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} ${compress} $diskImage $out/${filename}
-+    ''}
-+    diskImage=$out/${filename}
-+  '';
-+
-+  buildImage = pkgs.vmTools.runInLinuxVM (
-+    pkgs.runCommand name {
-+      preVM = prepareImage;
-       buildInputs = with pkgs; [ util-linux e2fsprogs dosfstools ];
--      postVM = ''
--        ${if format == "raw" then ''
--          mv $diskImage $out/${filename}
--        '' else ''
--          ${pkgs.qemu}/bin/qemu-img convert -f raw -O ${format} ${compress} $diskImage $out/${filename}
--        ''}
--        diskImage=$out/${filename}
--        ${postVM}
--      '';
-+      postVM = moveOrConvertImage + postVM;
-       memSize = 1024;
--    }
--    ''
-+    } ''
-       export PATH=${binPath}:$PATH
+   In addition, the default [`msize`](options.html#opt-virtualisation.msize) parameter in 9P filesystems (including /nix/store and all shared directories) has been increased to 16K for improved performance.
  
-       rootDisk=${if partitionTableType != "none" then "/dev/vda${rootPartition}" else "/dev/vda"}
-@@ -425,4 +435,9 @@ in pkgs.vmTools.runInLinuxVM (
-         tune2fs -T now -c 0 -i 0 $rootDisk
-       ''}
-     ''
--)
-+  );
-+in
-+  if onlyNixStore then
-+    pkgs.runCommand name {}
-+      (prepareImage + moveOrConvertImage + postVM)
-+  else buildImage
