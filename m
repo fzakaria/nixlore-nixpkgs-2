@@ -1,34 +1,19 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hushboard: init at 2021-03-17
-Date: Thu, 07 Oct 2021 01:42:29 +0000
-Message-ID: <140682.rc723788520@nixpkgs.nixlore.dev>
-In-Reply-To: <140682.rc722865872@nixpkgs.nixlore.dev>
-References: <140682@nixpkgs.nixlore.dev> <140682.rc722865872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [21.05] firefox{,-bin}: 92.0.1 -> 93.0; 91.1.0esr -> 91.2.0esr; 78.14.0esr -> 78.15.0esr #140474
+Date: Thu, 07 Oct 2021 01:51:07 +0000
+Message-ID: <140759.c937379591@nixpkgs.nixlore.dev>
+In-Reply-To: <140759@nixpkgs.nixlore.dev>
+References: <140759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140682#discussion_r723788520
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140759#issuecomment-937379591
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    # Fix tray icon, see e.g. https://github.com/NixOS/nixpkgs/pull/43421
-> +    wrapProgram $out/bin/hushboard \
-> +      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
-> +
-> +    mkdir -p $out/share/applications
-> +    cp snap/gui/hushboard.desktop $out/share/applications
+> This is the final planned ESR78 release. Eligible users will be automatically updated to the ESR91 release on November 2.
 
-`copyDesktopIcons` doesn't seem to work or be referenced anywhere else. `copyDesktopItems` seems useful but doesn't do anything if I call it like that, and adding it to nativeBuildInputs and then doing `desktopItems = [ "snap/gui/hushboard.desktop" ];` fails weirdly:
+And so will we. https://www.mozilla.org/en-US/firefox/78.15.0/releasenotes/
 
-```
-Copying '' into '/nix/store/l0wir5gg0645hwbl45j9sf4ismgni31z-hushboard-unstable-2021-03-17/share/applications'
-install: cannot stat '': No such file or directory
-```
-
-(also, just so I don't forget, I just noticed there's a `${SNAP}` in the upstream desktop entry that will need patching)
+Will test 91esr and 93 on sway/pipewire.
