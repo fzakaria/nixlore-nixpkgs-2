@@ -1,26 +1,33 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Kata Containers
-Date: Thu, 07 Oct 2021 18:52:44 +0000
-Message-ID: <138595.c938065231@nixpkgs.nixlore.dev>
-In-Reply-To: <138595@nixpkgs.nixlore.dev>
-References: <138595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
+Date: Thu, 07 Oct 2021 19:22:06 +0000
+Message-ID: <138849.rc724466848@nixpkgs.nixlore.dev>
+In-Reply-To: <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
+References: <138849@nixpkgs.nixlore.dev> <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138595#issuecomment-938065231
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r724466848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-possible alternatives:
+> diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "molecule" ];
+> +
+> +  meta = {
+> +    description = "Molecule aids in the development and testing of Ansible roles";
+> +    homepage = "https://github.com/ansible-community/molecule";
+> +    maintainers = with lib.maintainers; [ ilpianista ];
+> +    license = lib.licenses.mit;
 
-* [ignite](https://github.com/weaveworks/ignite) ([nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/ignite/default.nix)) based on [firecracker](https://github.com/firecracker-microvm/firecracker) ([nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/firecracker/default.nix))
-
-related:
-
-* kata-containers version 2 in [Mic92/doctor-cluster-config#0c40be8](https://github.com/Mic92/doctor-cluster-config/blob/0c40be8dd86282122f8f04df738c409ef5e3da1c/modules/k3s/kata-containers.nix)
-   * via https://discourse.nixos.org/t/firecracker-or-kata-on-nixos/11169/12
-   * removed in [4fda448](https://github.com/Mic92/doctor-cluster-config/commit/4fda4484582c54048d26d6fb239d30e63c0ff297) on 2021-09-01
-     * @Mic92 why? easier to use firecracker directly?
-* kata-containers version 1 in https://github.com/NixOS/nixpkgs/pull/93526
-* firecracker in https://github.com/astro/microvm.nix via https://discourse.nixos.org/t/firecracker-or-kata-on-nixos/11169
+```suggestion
+  meta = with lib; {
+    description = "Molecule aids in the development and testing of Ansible roles";
+    homepage = "https://github.com/ansible-community/molecule";
+    maintainers = with maintainers; [ ilpianista ];
+    license = licenses.mit;
+```
