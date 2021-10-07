@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 07 Oct 2021 14:31:08 +0000
-Message-ID: <106846.rc724239502@nixpkgs.nixlore.dev>
-In-Reply-To: <106846.patch.2e9eb9442d55@nixpkgs.nixlore.dev>
-References: <106846@nixpkgs.nixlore.dev> <106846.patch.2e9eb9442d55@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 14:56:09 +0000
+Message-ID: <106846.rc724263530@nixpkgs.nixlore.dev>
+In-Reply-To: <106846.rc724239502@nixpkgs.nixlore.dev>
+References: <106846@nixpkgs.nixlore.dev> <106846.rc724239502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724239502
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724263530
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildDTBs = stdenv.platform.kernelDTB or false;
 
-had to delete this line and replace `buildDTBs` with `kernelConf.DTB or false` throughout to get a correct kernel with parallel dtb build. with that change applied it builds a functional pinebook pro kernel though.
+Ah, thanks for checking, I forgot to check if there were DTBs in the result :facepalm: ! We should probably still use the `buildDTBs` variable, setting it to `kernelConf.DTB or stdenv.platform.kernelDTB or false`, in order to prioritise observable kernel config while falling back to the platform default and false otherwise.
