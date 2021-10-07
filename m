@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
-Date: Thu, 07 Oct 2021 20:06:24 +0000
-Message-ID: <140769.rc724495151@nixpkgs.nixlore.dev>
-In-Reply-To: <140769.rc724463712@nixpkgs.nixlore.dev>
-References: <140769@nixpkgs.nixlore.dev> <140769.rc724463712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 20:06:40 +0000
+Message-ID: <140627.rc724495346@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724490984@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724490984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#discussion_r724495151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724495346
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-> @@ -1,26 +1,55 @@
+> diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +, buildGoModule
-> +, fetchFromGitHub
+> +  version = "0.7.0";
 > +
-> +# Below you can add go tags.
-> +# You can enable wasm evaluation by adding "opa_wasm" at the cost of
-> +# reproducability and slightly longer build and testing.
-> +# If you only use open-policy-agent wasm compiling you don't need this.
-> +, tags ? [ ]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "49b0169fe05233db19997ec94474cbf4c5369095523416e85c9a0317f8b22c85";
+> +  };
+> +
+> +  # Don't use autoconf. Errors with wget at: https://github.com/nexB/pygmars/blob/main/configure#L123
 
-I don't know. Is that something you would want to activate? You can always use overwriteAttr.
+Done
