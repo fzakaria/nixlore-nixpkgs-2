@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godns: init at 2.5
-Date: Thu, 07 Oct 2021 19:14:12 +0000
-Message-ID: <140827.rc724461914@nixpkgs.nixlore.dev>
-In-Reply-To: <140827.patch.bd47be3c8653@nixpkgs.nixlore.dev>
-References: <140827@nixpkgs.nixlore.dev> <140827.patch.bd47be3c8653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 19:14:19 +0000
+Message-ID: <140627.rc724461970@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724459428@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724459428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827#discussion_r724461914
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724461970
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
+> +  version = "0.7.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "49b0169fe05233db19997ec94474cbf4c5369095523416e85c9a0317f8b22c85";
 > +  };
 > +
-> +  vendorSha256 = "sha256-FZLDaMrPEyoTGFmGBlpqPWsMuobqwkBaot5qjcRJe9w=";
-> +
-> +  # Some tests require internet access, broken in sandbox
-> +  doCheck = false;
-> +
-> +  ldflags = [ "-X main.Version=${version}" ];
+> +  dontConfigure = true;
 
-Missing -s -w
+Errors with `wget`: https://github.com/nexB/pygmars/blob/main/configure#L123
