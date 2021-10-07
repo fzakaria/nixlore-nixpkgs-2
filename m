@@ -1,15 +1,15 @@
-From: "phirsch" <phirsch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: mark packages as broken when generating package sets
-Date: Thu, 07 Oct 2021 07:29:36 +0000
-Message-ID: <139312.c937528989@nixpkgs.nixlore.dev>
-In-Reply-To: <139312@nixpkgs.nixlore.dev>
-References: <139312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 6.56.0 -> 7.0.0
+Date: Thu, 07 Oct 2021 08:06:39 +0000
+Message-ID: <139521.closed.1633593999@nixpkgs.nixlore.dev>
+In-Reply-To: <139521@nixpkgs.nixlore.dev>
+References: <139521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139312#issuecomment-937528989
-X-GitHub-Login: phirsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great news (I had missed #129746 and #140747). Great to see so much improvement in the `rPackages` area! Thanks for all your work everybody!
+Closed without merging.
