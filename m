@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/33] python3Packages.streamlabswater: 0.3.2 -> 1.0.1
-Date: Thu, 07 Oct 2021 00:20:58 +0000
-Message-ID: <140821.patch.7732603f3e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/33] python3Packages.surepy: 0.7.1 -> 0.7.2
+Date: Thu, 07 Oct 2021 00:20:59 +0000
+Message-ID: <140821.patch.b2d385c0dac9@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/7732603f3e903256ca9506bacbc1adbb12051d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/b2d385c0dac97f694227298ffbb703263c2787cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/streamlabswater/default.nix       | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/surepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/streamlabswater/default.nix b/pkgs/development/python-modules/streamlabswater/default.nix
-index fc90ea222c77..0e864960caba 100644
---- a/pkgs/development/python-modules/streamlabswater/default.nix
-+++ b/pkgs/development/python-modules/streamlabswater/default.nix
-@@ -1,22 +1,20 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
-+, fetchPypi
- , pythonOlder
- , requests
- }:
+diff --git a/pkgs/development/python-modules/surepy/default.nix b/pkgs/development/python-modules/surepy/default.nix
+index ed408d2b418e..1d0b938d4944 100644
+--- a/pkgs/development/python-modules/surepy/default.nix
++++ b/pkgs/development/python-modules/surepy/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "streamlabswater";
--  version = "0.3.2";
-+  version = "1.0.1";
-   format = "setuptools";
+   pname = "surepy";
+-  version = "0.7.1";
++  version = "0.7.2";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
  
-   disabled = pythonOlder "3.6";
- 
--  src = fetchFromGitHub {
--    owner = pname;
--    repo = "stream-python";
--    rev = "v${version}";
--    sha256 = "1lh1i1ksic9yhxnwc7mqm5qla98x85dfwj846kwldwam0vcrqlk7";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-kXG0Wg3PVryMBQ9RMMtEzudMiwVQq7Ikw2OK7JcBojA=";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "benleb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-h2PEzS3R7NXIUWYOiTpe5ZEU1RopaRj1phudmvcklug=";
++    sha256 = "sha256-yc+jXA4ndFhRZmFPz11HbVs9qaPFNa6WdwXj6hRyjw4=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
