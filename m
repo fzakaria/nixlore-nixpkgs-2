@@ -1,39 +1,37 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] fflas-ffpack: 2.4.3 -> 2.5.0
-Date: Thu, 07 Oct 2021 20:24:49 +0000
-Message-ID: <140889.patch.96f9532dd2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] givaro: 4.1.1 -> 4.2.0
+Date: Thu, 07 Oct 2021 20:24:50 +0000
+Message-ID: <140889.patch.728c0431b769@nixpkgs.nixlore.dev>
 In-Reply-To: <140889@nixpkgs.nixlore.dev>
 References: <140889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889/commits/96f9532dd2fbf29a6995787f04868325f708bf3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140889/commits/728c0431b769a46b9cac9177a78059674871856e
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fflas-ffpack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/givaro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fflas-ffpack/default.nix b/pkgs/development/libraries/fflas-ffpack/default.nix
-index ca2f3b0e381d..134d9031e97e 100644
---- a/pkgs/development/libraries/fflas-ffpack/default.nix
-+++ b/pkgs/development/libraries/fflas-ffpack/default.nix
-@@ -6,13 +6,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
+diff --git a/pkgs/development/libraries/givaro/default.nix b/pkgs/development/libraries/givaro/default.nix
+index 29674118dfee..83f7854a73b0 100644
+--- a/pkgs/development/libraries/givaro/default.nix
++++ b/pkgs/development/libraries/givaro/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, automake, autoconf, libtool, autoreconfHook, gmpxx }:
  stdenv.mkDerivation rec {
-   pname = "fflas-ffpack";
--  version = "2.4.3";
-+  version = "2.5.0";
- 
+   pname = "givaro";
+-  version = "4.1.1";
++  version = "4.2.0";
    src = fetchFromGitHub {
      owner = "linbox-team";
      repo = pname;
--    rev = version;
--    sha256 = "1ynbjd72qrwp0b4kpn0p5d7gddpvj8dlb5fwdxajr5pvkvi3if74";
-+    rev = "v${version}";
-+    sha256 = "sha256-Eztc2jUyKRVUiZkYEh+IFHkDuPIy+Gx3ZW/MsuOVaMc=";
+     rev = "v${version}";
+-    sha256 = "11wz57q6ijsvfs5r82masxgr319as92syi78lnl9lgdblpc6xigk";
++    sha256 = "sha256-KR0WJc0CSvaBnPRott4hQJhWNBb/Wi6MIhcTExtVobQ=";
    };
  
-   checkInputs = [
+   enableParallelBuilding = true;
