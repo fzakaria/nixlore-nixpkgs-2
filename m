@@ -1,27 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Thu, 07 Oct 2021 19:51:29 +0000
-Message-ID: <140627.rc724485695@nixpkgs.nixlore.dev>
-In-Reply-To: <140627.rc724458310@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev> <140627.rc724458310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.9 -> 5.14.10
+Date: Thu, 07 Oct 2021 19:54:01 +0000
+Message-ID: <140871.c938108176@nixpkgs.nixlore.dev>
+In-Reply-To: <140871@nixpkgs.nixlore.dev>
+References: <140871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724485695
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140871#issuecomment-938108176
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mypy-zope/default.nix b/pkgs/development/python-modules/mypy-zope/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "8eea53a0ecce8bce433527d1cccb4e2e32da07b730f4730c6a503ebddf297520";
-> +  };
-> +
-> +  postPatch = ''
-> +    sed -i "s/mypy==0.910/mypy/" setup.cfg
+> b/c as you can see the build is broken, and yet you approved it.
 
-Done
+You're right, my bad, i just assumed it will work just fine because it did for the past 10+ bumps :)
