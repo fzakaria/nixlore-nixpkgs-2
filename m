@@ -1,36 +1,67 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "Julius de Bruijn" <julius+github@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prisma-engines: add support for darwin
-Date: Thu, 07 Oct 2021 11:14:46 +0000
-Message-ID: <140855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prisma-engines: add support for darwin
+Date: Thu, 07 Oct 2021 11:14:47 +0000
+Message-ID: <140855.patch.d08986bdaf44@nixpkgs.nixlore.dev>
+In-Reply-To: <140855@nixpkgs.nixlore.dev>
+References: <140855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140855/commits/d08986bdaf448e87eb2ce3af6ae9e71a2a777c28
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Got access to a few macOS computers, so made the prisma-engines to support Intel and M1 macos.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140855
-base-commit: 1948e7cae91312ae3beff62adf756f61496c4ef5
+ .../tools/database/prisma-engines/default.nix            | 9 +++++++--
+ pkgs/top-level/all-packages.nix                          | 4 +++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+index c8fe44c5d04b..5417f2b83a5d 100644
+--- a/pkgs/development/tools/database/prisma-engines/default.nix
++++ b/pkgs/development/tools/database/prisma-engines/default.nix
+@@ -1,5 +1,6 @@
+ { fetchFromGitHub
+ , lib
++, Security
+ , openssl
+ , pkg-config
+ , protobuf
+@@ -26,7 +27,11 @@ in rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-NAXoKz+tZmjmZ/PkDaXEp9D++iu/3Knp0Yy6NJWEoDM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl protobuf ];
++
++  buildInputs = [
++    openssl
++    protobuf
++  ] ++ lib.optionals stdenv.isDarwin [ Security ];
+ 
+   preBuild = ''
+     export OPENSSL_DIR=${lib.getDev openssl}
+@@ -52,7 +57,7 @@ in rustPlatform.buildRustPackage rec {
+     description = "A collection of engines that power the core stack for Prisma";
+     homepage = "https://www.prisma.io/";
+     license = licenses.asl20;
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ pamplemousse pimeys ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9884c41da34a..b0cd0f11db12 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -311,7 +311,9 @@ with pkgs;
+ 
+   mix2nix = callPackage ../development/tools/mix2nix/default.nix { };
+ 
+-  prisma-engines = callPackage ../development/tools/database/prisma-engines { };
++  prisma-engines = callPackage ../development/tools/database/prisma-engines {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   proto-contrib = callPackage ../development/tools/proto-contrib {};
+ 
