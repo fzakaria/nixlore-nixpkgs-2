@@ -1,15 +1,15 @@
-From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
+From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add overwriteWebroot option
-Date: Thu, 07 Oct 2021 21:13:40 +0000
-Message-ID: <137937.closed.1633641220@nixpkgs.nixlore.dev>
-In-Reply-To: <137937@nixpkgs.nixlore.dev>
-References: <137937@nixpkgs.nixlore.dev>
+Subject: Re: autoPatchelfHook fails badly with stdenvNoCC
+Date: Thu, 07 Oct 2021 23:38:39 +0000
+Message-ID: <137982.c938228504@nixpkgs.nixlore.dev>
+In-Reply-To: <137982@nixpkgs.nixlore.dev>
+References: <137982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137937
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137982#issuecomment-938228504
+X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nomeata, this change has hit unstable since a few days ago. When you get a moment, could you verify that what you tried originally is now working? Thanks!
