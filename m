@@ -1,35 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/33] home-assistant: 2021.9.7 -> 2021.10.0
-Date: Thu, 07 Oct 2021 00:20:29 +0000
-Message-ID: <140821@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/33] python3Packages.hass-nabucasa: 0.46.0 -> 0.47.1
+Date: Thu, 07 Oct 2021 00:20:30 +0000
+Message-ID: <140821.patch.8d249347bb77@nixpkgs.nixlore.dev>
+In-Reply-To: <140821@nixpkgs.nixlore.dev>
+References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/8d249347bb77bb9747f9bce500ae58c8517bfc24
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.home-assistant.io/blog/2021/10/06/release-202110/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140821
-base-commit: 8d4b70dfec8661e8d304e7ea5dd0e3e220016dc6
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 1bd8fd5f63cc..695dd0111760 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hass-nabucasa";
+-  version = "0.46.0";
++  version = "0.47.1";
+ 
+   src = fetchFromGitHub {
+     owner = "nabucasa";
+     repo = pname;
+     rev = version;
+-    sha256 = "109ma1qlhifj5hs530zfnvc6mqv5grfmcq3s57wawq9nzq0gpfy8";
++    sha256 = "sha256-VlNmW4SM+qyrC2T+/41zwRTYKDq/wyty7UUPC7Egf7g=";
+   };
+ 
+   propagatedBuildInputs = [
