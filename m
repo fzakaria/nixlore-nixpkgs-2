@@ -1,12 +1,12 @@
 From: "Tobias Stenzel" <ts@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] discourse.plugins.discourse-chat-integration: Init
-Date: Thu, 07 Oct 2021 22:05:24 +0000
-Message-ID: <140904.patch.ecb1b736c702@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] discourse.plugins.discourse-docs: Init
+Date: Thu, 07 Oct 2021 22:05:25 +0000
+Message-ID: <140904.patch.9ede32d45ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <140904@nixpkgs.nixlore.dev>
 References: <140904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140904/commits/ecb1b736c702e1e7228b6419726b3c8bc0ec2a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140904/commits/9ede32d45ca6e54c81de2ef43beb78c7067e7f0c
 X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../web-apps/discourse/plugins/all-plugins.nix  |  1 +
- .../discourse-chat-integration/default.nix      | 17 +++++++++++++++++
+ .../plugins/discourse-docs/default.nix          | 17 +++++++++++++++++
  pkgs/servers/web-apps/discourse/update.py       |  1 +
  3 files changed, 19 insertions(+)
- create mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-chat-integration/default.nix
+ create mode 100644 pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
 
 diff --git a/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix b/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
-index 35c4b5b37491..f81fb121070c 100644
+index f81fb121070c..f54b53a3445b 100644
 --- a/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
 +++ b/pkgs/servers/web-apps/discourse/plugins/all-plugins.nix
-@@ -6,6 +6,7 @@ in
-   discourse-assign = callPackage ./discourse-assign {};
-   discourse-calendar = callPackage ./discourse-calendar {};
-   discourse-canned-replies = callPackage ./discourse-canned-replies {};
-+  discourse-chat-integration = callPackage ./discourse-chat-integration {};
+@@ -9,6 +9,7 @@ in
+   discourse-chat-integration = callPackage ./discourse-chat-integration {};
    discourse-checklist = callPackage ./discourse-checklist {};
    discourse-data-explorer = callPackage ./discourse-data-explorer {};
++  discourse-docs = callPackage ./discourse-docs {};
    discourse-github = callPackage ./discourse-github {};
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-chat-integration/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-chat-integration/default.nix
+   discourse-ldap-auth = callPackage ./discourse-ldap-auth {};
+   discourse-math = callPackage ./discourse-math {};
+diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
 new file mode 100644
-index 000000000000..3079447dbb0a
+index 000000000000..1206fb0cd6ad
 --- /dev/null
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-chat-integration/default.nix
++++ b/pkgs/servers/web-apps/discourse/plugins/discourse-docs/default.nix
 @@ -0,0 +1,17 @@
 +{ lib, mkDiscoursePlugin, fetchFromGitHub }:
 +
 +mkDiscoursePlugin {
-+  name = "discourse-chat-integration";
++  name = "discourse-docs";
 +  src = fetchFromGitHub {
 +    owner = "discourse";
-+    repo = "discourse-chat-integration";
-+    rev = "8ade892b387f0ce843d5e78ef4a271b0d35847ff";
-+    sha256 = "1qn1bm09i9gzmh74ws32zgc89hrqzyhmh63qvmv0h00r52rmgxvx";
++    repo = "discourse-docs";
++    rev = "72cdd8d415ae3f797c0d5e2c857370714a42c54a";
++    sha256 = "07hvw8lpg8873vhwh8rrbml3s5hq606b7sw93r2xv38gxfhmx5lq";
 +  };
 +  meta = with lib; {
-+    homepage = "https://github.com/discourse/discourse-chat-integration";
++    homepage = "https://github.com/discourse/discourse-docs";
 +    maintainers = with maintainers; [ dpausp ];
 +    license = licenses.mit;
-+    description = "This plugin integrates Discourse with a number of external chatroom systems";
++    description = "Find and filter knowledge base topics";
 +  };
 +}
 diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
-index ac61791e6c68..f3769dee9259 100755
+index f3769dee9259..74872e326f69 100755
 --- a/pkgs/servers/web-apps/discourse/update.py
 +++ b/pkgs/servers/web-apps/discourse/update.py
-@@ -204,6 +204,7 @@ def update_plugins():
-         {'name': 'discourse-assign'},
-         {'name': 'discourse-calendar'},
-         {'name': 'discourse-canned-replies'},
-+        {'name': 'discourse-chat-integration'},
+@@ -207,6 +207,7 @@ def update_plugins():
+         {'name': 'discourse-chat-integration'},
          {'name': 'discourse-checklist'},
          {'name': 'discourse-data-explorer'},
++        {'name': 'discourse-docs'},
          {'name': 'discourse-github'},
+         {'name': 'discourse-ldap-auth', 'owner': 'jonmbake'},
+         {'name': 'discourse-math'},
