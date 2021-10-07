@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proot: 20190510 -> 5.2.0
-Date: Thu, 07 Oct 2021 20:35:32 +0000
-Message-ID: <140197.rc724513918@nixpkgs.nixlore.dev>
-In-Reply-To: <140197.patch.1f14a74ec248@nixpkgs.nixlore.dev>
-References: <140197@nixpkgs.nixlore.dev> <140197.patch.1f14a74ec248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreboot-toolchain: Introduce update script
+Date: Thu, 07 Oct 2021 21:04:45 +0000
+Message-ID: <140383.rc724532666@nixpkgs.nixlore.dev>
+In-Reply-To: <140383.rc724501099@nixpkgs.nixlore.dev>
+References: <140383@nixpkgs.nixlore.dev> <140383.rc724501099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140197#discussion_r724513918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140383#discussion_r724532666
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-> @@ -19,8 +24,15 @@ stdenv.mkDerivation {
-> [...]
-> -  nativeBuildInputs = [ docutils ] ++ lib.optional enablePython swig;
-> +  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
-> +  nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
-> +  patches = [
-> +    # without this patch the package does not build with python>3.7
-> +    (fetchpatch {
-> +      url = "https://github.com/proot-me/proot/pull/285.patch";
-> +      sha256= "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+> @@ -75,14 +25,13 @@ in stdenvNoCC.mkDerivation rec {
+>    dontInstall = true;
+>  
+>    patchPhase = ''
 
-```suggestion
-      sha256 = "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
-```
+That doesn't solve the issue with callPackages
