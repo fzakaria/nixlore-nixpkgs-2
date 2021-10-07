@@ -1,27 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: add missing TPM2 build dependencies
-Date: Thu, 07 Oct 2021 13:56:03 +0000
-Message-ID: <139864.rc724206169@nixpkgs.nixlore.dev>
-In-Reply-To: <139864.rc724069052@nixpkgs.nixlore.dev>
-References: <139864@nixpkgs.nixlore.dev> <139864.rc724069052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: cleanup; point dotnet-sdk alias to 5.0; remove unsupported SDKs
+Date: Thu, 07 Oct 2021 15:00:40 +0000
+Message-ID: <139571.c937878047@nixpkgs.nixlore.dev>
+In-Reply-To: <139571@nixpkgs.nixlore.dev>
+References: <139571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#discussion_r724206169
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139571#issuecomment-937878047
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-cryptenroll.nix b/nixos/tests/systemd-cryptenroll.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    machine.succeed("echo 'luks /dev/vdb - tpm2-device=auto' >> /etc/crypttab")
-> +    machine.shutdown()
-> +    # previously started swtpm instance exited with VM shutdown
-> +    start_swtpm()
-> +    machine.wait_for_unit("systemd-cryptsetup@luks.service")
-> +    machine.succeed("mkdir -p /tmp/luks")
-> +    machine.succeed("mount /dev/mapper/luks /tmp/luks")
-> +    machine.succeed("systemd-cryptenroll --wipe-slot=tpm2 /dev/vdb")
-
-I assume that was the case before, because I can't see the dir on my host machine during/after the test, but suggested way is much cleaner and more explicit indeed.
+@GrahamcOfBorg build wasabiwallet osu-lazer ryujinx jellyfin opentabletdriver msbuild omnisharp-roslyn radarr
