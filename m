@@ -1,17 +1,15 @@
-From: "ivmai" <ivmai@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boehmgc: 8.0.4 -> 8.0.6
-Date: Thu, 07 Oct 2021 22:10:15 +0000
-Message-ID: <140800.c938190984@nixpkgs.nixlore.dev>
-In-Reply-To: <140800@nixpkgs.nixlore.dev>
-References: <140800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/varnish: add enableConfigCheck
+Date: Thu, 07 Oct 2021 22:12:11 +0000
+Message-ID: <140799.merged.1633644731@nixpkgs.nixlore.dev>
+In-Reply-To: <140799@nixpkgs.nixlore.dev>
+References: <140799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140800#issuecomment-938190984
-X-GitHub-Login: ivmai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140799
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> meta.maintainers
-
-Got it, thank you for the explanation
+Merged into master as 36187264df3564c5e962823688f947b707cc3ecd.
