@@ -1,36 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcanberra: support cross-compilation
-Date: Thu, 07 Oct 2021 18:26:04 +0000
-Message-ID: <140873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcanberra: support cross-compilation
+Date: Thu, 07 Oct 2021 18:26:05 +0000
+Message-ID: <140873.patch.c5fb35d838e3@nixpkgs.nixlore.dev>
+In-Reply-To: <140873@nixpkgs.nixlore.dev>
+References: <140873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140873/commits/c5fb35d838e3429002f08ede40bd991d97da896a
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Shuffling around dependencies to make cross-compilation work.
-
-Content-addressed outputs for native are the same, so should be good like this for the native case.
-
-Tested building with `nix build .#pkgsCross-aarch64-multiplatform.libcanberra`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+content-addressed outputs for native are the same, so should be good like this
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140873
-base-commit: 761a12153edec063e7362c0f4c9172b83b3b4f08
+ pkgs/development/libraries/libcanberra/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
+index 92f05b8cd303..e5525a2bd827 100644
+--- a/pkgs/development/libraries/libcanberra/default.nix
++++ b/pkgs/development/libraries/libcanberra/default.nix
+@@ -13,9 +13,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0wps39h8rx2b00vyvkia5j40fkak3dpipp1kzilqla0cgvk73dn2";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config libtool ];
++  strictDeps = true;
++  nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     libpulseaudio libvorbis
++    libtool # in buildInputs rather than nativeBuildInputs since libltdl is used (not libtool itself)
+   ] ++ (with gst_all_1; [ gstreamer gst-plugins-base ])
+     ++ lib.optional (gtkSupport == "gtk2") gtk2-x11
+     ++ lib.optional (gtkSupport == "gtk3") gtk3-x11
