@@ -1,15 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: Can't mount SD card during boot [new model]
-Date: Wed, 06 Oct 2021 20:52:17 +0000
-Message-ID: <135828.closed.1633553537@nixpkgs.nixlore.dev>
-In-Reply-To: <135828@nixpkgs.nixlore.dev>
-References: <135828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Thu, 07 Oct 2021 01:41:54 +0000
+Message-ID: <135789.c937376246@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135828
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-937376246
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
