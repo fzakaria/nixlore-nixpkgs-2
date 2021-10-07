@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django-storages: 1.11.1 -> 1.12
-Date: Thu, 07 Oct 2021 06:29:27 +0000
-Message-ID: <140833.patch.73ca104249d3@nixpkgs.nixlore.dev>
-In-Reply-To: <140833@nixpkgs.nixlore.dev>
-References: <140833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] superTuxKart: 1.2 -> 1.3
+Date: Thu, 07 Oct 2021 06:31:20 +0000
+Message-ID: <140804.rc723883204@nixpkgs.nixlore.dev>
+In-Reply-To: <140804.rc723713806@nixpkgs.nixlore.dev>
+References: <140804@nixpkgs.nixlore.dev> <140804.rc723713806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140833/commits/73ca104249d3ae4cf69008b1a7f1fe4d16093bf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140804#discussion_r723883204
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-storages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
+> @@ -65,24 +67,16 @@ in
+> [...]
+>      rev = version;
+> -    sha256 = "1f98whk0v45jgwcsbdsb1qfambvrnbbgwq0w28kjz4278hinwzq6";
+> +    sha256 = "1llyxkdc4m9gnjxqaxlpwvv3ayvpw2bfjzfkkrljaxhznq811g0l";
+>      name = dir;
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
 
-diff --git a/pkgs/development/python-modules/django-storages/default.nix b/pkgs/development/python-modules/django-storages/default.nix
-index 6efba78d4ca5..cc5a1ba01b8f 100644
---- a/pkgs/development/python-modules/django-storages/default.nix
-+++ b/pkgs/development/python-modules/django-storages/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "django-storages";
--  version = "1.11.1";
-+  version = "1.12";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c823dbf56c9e35b0999a13d7e05062b837bae36c518a40255d522fbe3750fbb4";
-+    sha256 = "b3fdb4337b1e54b8a23fe41c62d91648e26249f9fc00e882d1d09e16207aa204";
-   };
- 
-   propagatedBuildInputs = [ django ];
+Done.
