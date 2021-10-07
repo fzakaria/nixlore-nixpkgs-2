@@ -1,29 +1,21 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bareos: 17.2.7 -> 20.0.3
-Date: Thu, 07 Oct 2021 20:11:05 +0000
-Message-ID: <140834.rc724498107@nixpkgs.nixlore.dev>
-In-Reply-To: <140834.rc724494246@nixpkgs.nixlore.dev>
-References: <140834@nixpkgs.nixlore.dev> <140834.rc724494246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-engines: add support for darwin
+Date: Thu, 07 Oct 2021 20:12:24 +0000
+Message-ID: <140855.rc724498923@nixpkgs.nixlore.dev>
+In-Reply-To: <140855.patch.d08986bdaf44@nixpkgs.nixlore.dev>
+References: <140855@nixpkgs.nixlore.dev> <140855.patch.d08986bdaf44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140834#discussion_r724498107
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140855#discussion_r724498923
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/bareos/default.nix b/pkgs/tools/backup/bareos/default.nix
-> @@ -1,82 +1,106 @@
-> [...]
-> +    openssl
-> +    postgresql
-> +    python3
-> +    readline
-> +    systemd.dev
-> +    zlib
-> +    libxml2.dev
-> +    json_c.dev
+> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+> @@ -1,5 +1,6 @@
+>  { fetchFromGitHub
+>  , lib
+> +, Security
 
-I need the .devs at configure time, otherwise cmake can't find the .h files and either fails completely, or disables chunks of functionality. For each of the deps with .dev, I checked the build with and without, and found that .dev was required to successfully use the deps.
-
-The .devs are not needed at runtime, just the base derivation, but my assumption is Nix itself will handle trimming this list down to the runtime closure.
+This needs an inherit in top-level.
