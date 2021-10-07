@@ -1,20 +1,15 @@
-From: "jobojeha" <jobojeha@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 0.7.6 -> 0.7.7
-Date: Thu, 07 Oct 2021 13:01:26 +0000
-Message-ID: <140838.c937769753@nixpkgs.nixlore.dev>
-In-Reply-To: <140838@nixpkgs.nixlore.dev>
-References: <140838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2021-10-05 -> 2021-10-06
+Date: Thu, 07 Oct 2021 13:02:52 +0000
+Message-ID: <140826.merged.1633611772@nixpkgs.nixlore.dev>
+In-Reply-To: <140826@nixpkgs.nixlore.dev>
+References: <140826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140838#issuecomment-937769753
-X-GitHub-Login: jobojeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140826
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of nixpkgs-review:
-
-1 package built:
-lefthook
-
-system: x86_64-linux
+Merged into master as 40fd8c9c24980dbb38769b2544ea318ab175761c.
