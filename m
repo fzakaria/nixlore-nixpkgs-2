@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
-Date: Wed, 06 Oct 2021 08:24:11 +0000
-Message-ID: <107056.rc723001235@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 19:14:52 +0000
+Message-ID: <107056.rc724462338@nixpkgs.nixlore.dev>
 In-Reply-To: <107056.rc721652500@nixpkgs.nixlore.dev>
 References: <107056@nixpkgs.nixlore.dev> <107056.rc721652500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r723001235
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r724462338
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  # by overriding `hdf5-forced` and `netcdf-forced`.
 > +  # Do so at your own risk.
 
-The package `netcdf` relies on the dependent `hdf4` to decide if `mpiSupport` should be enabled and which `mpi` package to use.
+OK I see. It'd be nice to add the logic of:
 
-Both HDF5 and NetCDF are file formats. As far as I know, there are different version of HDF5 specifications (the API Specification). The current version is v1.12, but some programs still require the v1.10 specification.
+>   * Default to the v1.10 specification in `hdf5` when `enableMPI` (currently used)
 
-For some reason, when mpiSupport is specified in the `hdf5` dependency of `netcdf`, `netcdf` will require a `hdf5` package default to the v1.10 specification.
-
-Some options that I have thought of so far:
-*   Disable `mpiSupport` in `hdf5` by default
-*   Default to the v1.10 specification in `hdf5` when `enableMPI` (currently used)
-*   Feed `netcdf` with a specifically overridden `hdf5` with `mpiSupport=false`
-*   Feed `netcdf` with a specifically overridden `hdf5` with `usev110Api=true`
+To netcdf. Indeed there's no need for another `enableNetcdfMpi` flag. I'm also convinced that even if that logic is there, it's nice to have the `*-forced` arguments for easy overriding just dependencies without `overrideAttrs`.
