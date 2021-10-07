@@ -1,77 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python39Packages.paste: enable tests
-Date: Thu, 07 Oct 2021 18:47:04 +0000
-Message-ID: <140875.patch.6f9982c2d969@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python39Packages.pastescript: remove chetaah, add python namespace, add meta.maintainers, format
+Date: Thu, 07 Oct 2021 18:47:05 +0000
+Message-ID: <140875.patch.41db5e3b41d2@nixpkgs.nixlore.dev>
 In-Reply-To: <140875@nixpkgs.nixlore.dev>
 References: <140875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875/commits/6f9982c2d969a585dcebae579210d5792d38f7f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875/commits/41db5e3b41d25157c58e5230906ef819d67e427d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paste/default.nix          | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ .../python-modules/pastescript/default.nix    | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
-index 71b670b707cc..c3a082c6c230 100644
---- a/pkgs/development/python-modules/paste/default.nix
-+++ b/pkgs/development/python-modules/paste/default.nix
-@@ -1,34 +1,42 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
+index 1fbc627d9a9c..bc15e5e9f2a6 100644
+--- a/pkgs/development/python-modules/pastescript/default.nix
++++ b/pkgs/development/python-modules/pastescript/default.nix
+@@ -5,27 +5,32 @@
  , six
--, pytest-runner
--, pytest
-+, pytestCheckHook
+ , paste
+ , pastedeploy
+-, cheetah
  }:
  
  buildPythonPackage rec {
-   pname = "paste";
-   version = "3.5.0";
++  pname = "pastescript";
+   version = "3.2.1";
+-  pname = "PasteScript";
  
--  src = fetchPypi {
--    pname = "Paste";
--    inherit version;
--    sha256 = "17f3zppjjprs2jnklvzkz23mh9jdn6b1f445mvrjdm4ivi15q28v";
-+  src = fetchFromGitHub {
-+    owner = "cdent";
-+    repo = "paste";
-+    rev = version;
-+    sha256 = "sha256-yaOxbfQ8rdViepxhdF0UzlelC/ozdsP1lOdU5w4OPEQ=";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "PasteScript";
++    inherit version;
+     sha256 = "f3ef819785e1b284e6fc108a131bce7e740b18255d96cd2e99ee3f00fd452468";
    };
  
--  propagatedBuildInputs = [ six ];
-+  postPatch = ''
-+    patchShebangs tests/cgiapp_data/
-+  '';
- 
--  checkInputs = [ pytest-runner pytest ];
-+  # propagatedBuildInputs = [ six ];
- 
--  # Certain tests require network
--  checkPhase = ''
--    py.test -k "not test_cgiapp and not test_proxy"
--  '';
-+  checkInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # broken test
-+    "test_file_cache"
-+    # requires network connection
-+    "test_proxy_to_website"
+-  buildInputs = [ nose ];
+-  propagatedBuildInputs = [ six paste pastedeploy cheetah ];
++  propagatedBuildInputs = [
++    paste
++    pastedeploy
++    six
 +  ];
+ 
+-  doCheck = false;
++  checkInputs = [ nose ];
 +
 +  pythonNamespaces = [ "paste" ];
  
    meta = with lib; {
-     description = "Tools for using a Web Server Gateway Interface stack";
-     homepage = "http://pythonpaste.org/";
+     description = "A pluggable command-line frontend, including commands to setup package file layouts";
+     homepage = "https://github.com/cdent/pastescript/";
      license = licenses.mit;
 +    maintainers = with maintainers; [ ];
    };
