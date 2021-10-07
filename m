@@ -1,28 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boehmgc: 8.0.4 -> 8.0.6
-Date: Thu, 07 Oct 2021 05:21:42 +0000
-Message-ID: <140800.rc723855708@nixpkgs.nixlore.dev>
-In-Reply-To: <140800.patch.d219f102bb36@nixpkgs.nixlore.dev>
-References: <140800@nixpkgs.nixlore.dev> <140800.patch.d219f102bb36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Patch gtk-mac-integration to disable building Carbon components
+Date: Thu, 07 Oct 2021 06:09:28 +0000
+Message-ID: <140819.rc723873046@nixpkgs.nixlore.dev>
+In-Reply-To: <140819.patch.64f65330b01b@nixpkgs.nixlore.dev>
+References: <140819@nixpkgs.nixlore.dev> <140819.patch.64f65330b01b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140800#discussion_r723855708
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140819#discussion_r723873046
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-> @@ -22,8 +22,7 @@ stdenv.mkDerivation rec {
->      export NIX_CFLAGS_COMPILE+=" -D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
->    '';
+> diff --git a/pkgs/development/libraries/gtk-mac-integration/default.nix b/pkgs/development/libraries/gtk-mac-integration/default.nix
+> @@ -2,16 +2,18 @@
+> [...]
+>      owner = "GNOME";
+>      repo = pname;
+>      rev = "${pname}-${version}";
+> -    sha256 = "1w0agv4r0daklv5d2f3l0c10krravjq8bj9hsdsrpka48dbnqmap";
+> +    sha256 = "0sc0m3p8r5xfh5i4d7dg72kfixx9yi4f800y43bszyr88y52jkga";
+>    };
 >  
-> -  patches = # https://github.com/ivmai/bdwgc/pull/208
-> -    lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch
-> +  patches =
->      # boehm-gc whitelists GCC threading models
->      ++ lib.optional stdenv.hostPlatform.isMinGW ./mcfgthread.patch;
+> +  patches = [ ./disable-carbon-components.patch ];
 
 ```suggestion
-    lib.optional stdenv.hostPlatform.isMinGW ./mcfgthread.patch;
+  patches =
+    # Workaround for https://gitlab.gnome.org/GNOME/gtk-mac-integration/-/issues/7
+    lib.optional (stdenv.isDarwin && stdenv.isAarch64) ./disable-carbon-components.patch;
 ```
