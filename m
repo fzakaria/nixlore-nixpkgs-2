@@ -1,82 +1,78 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flashrom: Use Makefile instead of Meson
-Date: Thu, 07 Oct 2021 21:52:00 +0000
-Message-ID: <140902.patch.42ef9b1a20d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flashrom: Add support for Segger J-Link devices
+Date: Thu, 07 Oct 2021 21:52:01 +0000
+Message-ID: <140902.patch.20785d5f4dad@nixpkgs.nixlore.dev>
 In-Reply-To: <140902@nixpkgs.nixlore.dev>
 References: <140902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902/commits/42ef9b1a20d330c10268440d53edd02f805991dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902/commits/20785d5f4dad88138a2c9299de1d944438b4fc24
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Meson build system is not fully integrated, it's work in progress.
-For example, it doesn't know some programmers yet. Thus, use Makefile
-instead. To make the compilation working again, use GCC 9 instead of
-GCC 10.
-
-Also, put udev rules into the lib directory instead of etc, since it
-exists already.
+Add the build option `jlinkSupport`, which allows using libjaylink. It
+is necessary for Segger J-Link devices. This option is set to false by
+default.
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/tools/misc/flashrom/default.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/tools/misc/flashrom/default.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-index e4e4868e4d9f..d1a106549ab0 100644
+index d1a106549ab0..03465d593ff4 100644
 --- a/pkgs/tools/misc/flashrom/default.nix
 +++ b/pkgs/tools/misc/flashrom/default.nix
-@@ -1,8 +1,6 @@
- { lib
--, stdenv
-+, gcc9Stdenv
- , fetchurl
--, meson
--, ninja
- , pkg-config
+@@ -1,11 +1,13 @@
+-{ lib
++{ fetchurl
+ , gcc9Stdenv
+-, fetchurl
+-, pkg-config
++, installShellFiles
++, lib
  , libftdi1
++, libjaylink
  , libusb1
-@@ -10,7 +8,7 @@
- , installShellFiles
+ , pciutils
+-, installShellFiles
++, pkg-config
++, jlinkSupport ? false
  }:
  
--stdenv.mkDerivation rec {
-+gcc9Stdenv.mkDerivation rec {
-   pname = "flashrom";
-   version = "1.2";
+ gcc9Stdenv.mkDerivation rec {
+@@ -17,23 +19,26 @@ gcc9Stdenv.mkDerivation rec {
+     sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
+   };
  
-@@ -24,17 +22,15 @@ stdenv.mkDerivation rec {
++  nativeBuildInputs = [ pkg-config installShellFiles ];
++  buildInputs = [ libftdi1 libusb1 ]
++    # https://github.com/flashrom/flashrom/issues/125
++    ++ lib.optional (!gcc9Stdenv.isAarch64) pciutils
++    ++ lib.optional jlinkSupport libjaylink;
++
+   postPatch = ''
+     substituteInPlace util/z60_flashrom.rules \
        --replace "plugdev" "flashrom"
    '';
  
--  # Meson build doesn't build and install manpage. Only Makefile can.
--  # Build manpage from source directory. Here we're inside the ./build subdirectory
-+  makeFlags = [ "PREFIX=$(out)" "libinstall" ];
-+
+-  makeFlags = [ "PREFIX=$(out)" "libinstall" ];
++  makeFlags = [ "PREFIX=$(out)" "libinstall" ]
++    ++ lib.optional jlinkSupport "CONFIG_JLINK_SPI=yes";
+ 
    postInstall = ''
--    make flashrom.8 -C ..
--    installManPage ../flashrom.8
--    install -Dm644 ../util/z60_flashrom.rules $out/etc/udev/rules.d/flashrom.rules
-+    install -Dm644 util/z60_flashrom.rules $out/lib/udev/rules.d/flashrom.rules
+     install -Dm644 util/z60_flashrom.rules $out/lib/udev/rules.d/flashrom.rules
    '';
  
--  mesonFlags = lib.optionals stdenv.isAarch64 [ "-Dpciutils=false" ];
--  nativeBuildInputs = [ meson pkg-config ninja installShellFiles ];
--  buildInputs = [ libftdi1 libusb1 pciutils ];
-+  nativeBuildInputs = [ pkg-config installShellFiles ];
-+  buildInputs = [ libftdi1 libusb1 ]
-+                ++ lib.optional (!gcc9Stdenv.isAarch64) pciutils;
- 
+-  nativeBuildInputs = [ pkg-config installShellFiles ];
+-  buildInputs = [ libftdi1 libusb1 ]
+-                ++ lib.optional (!gcc9Stdenv.isAarch64) pciutils;
+-
    meta = with lib; {
-     homepage = "http://www.flashrom.org";
-@@ -42,6 +38,6 @@ stdenv.mkDerivation rec {
+-    homepage = "http://www.flashrom.org";
++    homepage = "https://www.flashrom.org";
+     description = "Utility for reading, writing, erasing and verifying flash ROM chips";
      license = licenses.gpl2;
      maintainers = with maintainers; [ funfunctor fpletz felixsinger ];
-     platforms = platforms.all;
--    broken = stdenv.isDarwin; # requires DirectHW
-+    broken = gcc9Stdenv.isDarwin; # requires DirectHW
-   };
- }
