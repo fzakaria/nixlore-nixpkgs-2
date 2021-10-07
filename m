@@ -1,23 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wakeonlan: switch to systemd.link and to nixos/networking
-Date: Thu, 07 Oct 2021 19:41:44 +0000
-Message-ID: <140779.rc724479512@nixpkgs.nixlore.dev>
-In-Reply-To: <140779.rc723558965@nixpkgs.nixlore.dev>
-References: <140779@nixpkgs.nixlore.dev> <140779.rc723558965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] time-ghc-modules: init at 1.0.0
+Date: Thu, 07 Oct 2021 19:42:01 +0000
+Message-ID: <140847.rc724479698@nixpkgs.nixlore.dev>
+In-Reply-To: <140847.patch.39818a0c2cb5@nixpkgs.nixlore.dev>
+References: <140847@nixpkgs.nixlore.dev> <140847.patch.39818a0c2cb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140779#discussion_r724479512
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140847#discussion_r724479698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -61,6 +61,10 @@ let
->            MACAddress = i.macAddress;
->          } // optionalAttrs (i.mtu != null) {
->            MTUBytes = toString i.mtu;
-> +        } // optionalAttrs (i.wakeOnLan.enable == true) {
-> +          NamePolicy = "kernel database onboard slot path";
+> diff --git a/pkgs/development/tools/time-ghc-modules/default.nix b/pkgs/development/tools/time-ghc-modules/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp ./time-ghc-modules $out/bin/time-ghc-modules
+> +    wrapProgram $out/bin/time-ghc-modules --prefix PATH : ${lib.makeBinPath [ sqlite python3 coreutils findutils gnused ]}
+> +
+> +    mkdir -p $out/bin/scripts
+> +    cp ./scripts/process $out/bin/scripts/process
+> +
+> +    mkdir -p $out/bin/dist
 
-Oh, i never questioned them. The arch wiki said to use them. I'll remove them and test again.
+bin should not contain directories, only executables.
