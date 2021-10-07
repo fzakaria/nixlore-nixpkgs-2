@@ -1,39 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytmx: 3.25 -> 3.26
-Date: Thu, 07 Oct 2021 18:32:57 +0000
-Message-ID: <140874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytmx: 3.25 -> 3.26
+Date: Thu, 07 Oct 2021 18:32:58 +0000
+Message-ID: <140874.patch.9948ae9ae4ae@nixpkgs.nixlore.dev>
+In-Reply-To: <140874@nixpkgs.nixlore.dev>
+References: <140874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140874/commits/9948ae9ae4aeb190ddc21445f392871c2b4d2d80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.26
-
-Change log: https://github.com/bitcraft/pytmx/releases/tag/3.26
-
-- Run `nixpkgs-fmt`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140874
-base-commit: ac96a27f7a4ad98bda56816fbe3091de6b80460e
+ .../python-modules/pytmx/default.nix           | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytmx/default.nix b/pkgs/development/python-modules/pytmx/default.nix
+index 6d88f4b636b1..2058e443a57a 100644
+--- a/pkgs/development/python-modules/pytmx/default.nix
++++ b/pkgs/development/python-modules/pytmx/default.nix
+@@ -1,19 +1,25 @@
+-{ lib, fetchFromGitHub
+-, python, buildPythonPackage, isPy27
+-, pygame, pyglet, pysdl2, six
++{ lib
++, fetchFromGitHub
++, python
++, buildPythonPackage
++, pythonOlder
++, pygame
++, pyglet
++, pysdl2
++, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytmx";
+-  version = "3.25";
++  version = "3.26";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "bitcraft";
+     repo = "PyTMX";
+     rev = version;
+-    sha256 = "0v07zhvzvl2qcqhjzgfzm8hgayq38gaqcxxkyhlq9n0hlk93nm97";
++    sha256 = "sha256-mBJ8DuwFppiyKhQNT8keFIcC4pjJgK1qPMeZlRvRtxU=";
+   };
+ 
+   propagatedBuildInputs = [ pygame pyglet pysdl2 six ];
