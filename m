@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: add missing TPM2 build dependencies
-Date: Thu, 07 Oct 2021 13:19:23 +0000
-Message-ID: <139864.rc724172176@nixpkgs.nixlore.dev>
-In-Reply-To: <139864.rc724102954@nixpkgs.nixlore.dev>
-References: <139864@nixpkgs.nixlore.dev> <139864.rc724102954@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 13:20:40 +0000
+Message-ID: <139864.rc724173406@nixpkgs.nixlore.dev>
+In-Reply-To: <139864.rc724069448@nixpkgs.nixlore.dev>
+References: <139864@nixpkgs.nixlore.dev> <139864.rc724069448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#discussion_r724172176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#discussion_r724173406
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/tests/systemd-cryptenroll.nix b/nixos/tests/systemd-cryptenroll.nix
-> @@ -0,0 +1,69 @@
+> @@ -0,0 +1,50 @@
 > [...]
+> +    machine.succeed("test -e /dev/tpmrm0")
 > +    machine.succeed("systemd-cryptenroll --tpm2-device=list")
-> +
-> +    # Create LUKS partition
 > +    machine.succeed("echo -n lukspass | cryptsetup luksFormat -q /dev/vdb -")
-> +    # Enroll new LUKS key and bind it to Secure Boot state
 > +    machine.succeed("PASSWORD=lukspass systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/vdb")
-> +    # PASSWORD variable is undocumented and systemd-cryptenroll lacks non-interactive password arg
-> +    # Check if PASSWORD variable still works by providing wrong password and expecting failure
+> +    machine.fail("PASSWORD=wrongpass systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/vdb")
+> +    machine.succeed("${pkgs.systemd}/lib/systemd/systemd-cryptsetup attach luks /dev/vdb - tpm2-device=auto")
+> +    machine.succeed("mkfs.ext4 /dev/mapper/luks")
+> +    machine.succeed("echo 'luks /dev/vdb - tpm2-device=auto' >> /etc/crypttab")
 
-As written below, let's shuffle things around here, explain the use of PASSWORD (with link to the issue) the first time it's used, and for the fail part describe what we test.
+No, not before every comment, but to split logical blocks - and I'd consider adding it to crypttab, then rebooting (and bringing the tpm stuff backup) one of these logical blocks - hence the proposal to add a newline before the "adding to crypttab" comment.
