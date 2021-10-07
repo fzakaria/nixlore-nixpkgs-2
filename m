@@ -1,27 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreboot-toolchain: Introduce update script
-Date: Wed, 06 Oct 2021 23:50:26 +0000
-Message-ID: <140383.rc723755098@nixpkgs.nixlore.dev>
-In-Reply-To: <140383.rc723702115@nixpkgs.nixlore.dev>
-References: <140383@nixpkgs.nixlore.dev> <140383.rc723702115@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: crash loop on start inside vmware guest
+Date: Thu, 07 Oct 2021 02:45:45 +0000
+Message-ID: <140513.c937399185@nixpkgs.nixlore.dev>
+In-Reply-To: <140513@nixpkgs.nixlore.dev>
+References: <140513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140383#discussion_r723755098
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-937399185
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -75,14 +25,13 @@ in stdenvNoCC.mkDerivation rec {
-> [...]
-> -    ln -s ${tar_binutils}       util/crossgcc/tarballs/${tar_name_binutils}
-> -    ln -s ${tar_acpica}         util/crossgcc/tarballs/${tar_name_acpica}
-> -    ln -s ${tar_nasm}           util/crossgcc/tarballs/${tar_name_nasm}
-> +    mkdir -p util/crossgcc/tarballs
-> +
-> +    ${lib.concatMapStringsSep "\n" (
-> +      file: "ln -s ${file.archive} util/crossgcc/tarballs/${file.name}"
-> +      ) (callPackage ./sources.nix { })
+Sorry I am relatively new to Pantheon packaging and cannot find out the real issue so far. And sadly, while I am using Pantheon daily I cannot reproduce this issue (both on my physical machine and on QEMU via `nixos-rebuild build-vm`) and I think [related NixOS test](https://github.com/NixOS/nixpkgs/runs/3751164653) should fail if this is 100% reproducible as it contains a check [in logging in](https://github.com/NixOS/nixpkgs/blob/ea4524e6cc7761c3cc271233fa97b5e7473f760a/nixos/tests/pantheon.nix#L27-L39).
 
-It seems, `callPackages` breaks the build.
+I currently have no idea besides trying to reproduce the issue in elementary OS 6 (to make sure this is not upstream issue) and try to use a different version of mutter and gnome-settings-daemon (to make sure this is not caused by 3.38 binding generation like #139404, to be honest I am not sure if this is really related in this case though), apologize for that.
