@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/varnish: add enableConfigCheck
-Date: Thu, 07 Oct 2021 22:12:11 +0000
-Message-ID: <140799.merged.1633644731@nixpkgs.nixlore.dev>
-In-Reply-To: <140799@nixpkgs.nixlore.dev>
-References: <140799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.vyper: 0.2.16 -> 0.3.0
+Date: Thu, 07 Oct 2021 22:24:32 +0000
+Message-ID: <140691.c938197657@nixpkgs.nixlore.dev>
+In-Reply-To: <140691@nixpkgs.nixlore.dev>
+References: <140691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140799
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140691#issuecomment-938197657
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36187264df3564c5e962823688f947b707cc3ecd.
+https://nvd.nist.gov/vuln/detail/CVE-2021-41122
