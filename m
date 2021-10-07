@@ -1,19 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
-Date: Thu, 07 Oct 2021 08:53:14 +0000
-Message-ID: <140769.c937589174@nixpkgs.nixlore.dev>
-In-Reply-To: <140769@nixpkgs.nixlore.dev>
-References: <140769@nixpkgs.nixlore.dev>
+Subject: Re: Help updating bluejeans-gui
+Date: Thu, 07 Oct 2021 08:55:06 +0000
+Message-ID: <140843.c937590578@nixpkgs.nixlore.dev>
+In-Reply-To: <140843@nixpkgs.nixlore.dev>
+References: <140843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#issuecomment-937589174
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140843#issuecomment-937590578
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- open-policy-agent
+something like this will work:
+```patch
+version="$(curl -Ls https://www.bluejeans.com/downloads | \
+    pup 'a[href$=".rpm"] attr{href}' | \
++   # output contains app and events
++   grep "desktop-app" | \
+    awk -F'[ ._ ]' '{printf $6"."$7"."$8"."$9"\n"}')"
+```
