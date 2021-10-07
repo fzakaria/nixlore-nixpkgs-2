@@ -1,21 +1,27 @@
-From: "jdbaldry" <jdbaldry@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpn-slice: 0.14 -> 0.15, add update-script
-Date: Thu, 07 Oct 2021 10:31:06 +0000
-Message-ID: <140702.r773727051@nixpkgs.nixlore.dev>
-In-Reply-To: <140702@nixpkgs.nixlore.dev>
-References: <140702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] time-ghc-modules: init at 1.0.0
+Date: Thu, 07 Oct 2021 10:38:58 +0000
+Message-ID: <140847.rc724060101@nixpkgs.nixlore.dev>
+In-Reply-To: <140847.rc724018310@nixpkgs.nixlore.dev>
+References: <140847@nixpkgs.nixlore.dev> <140847.rc724018310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702#pullrequestreview-773727051
-X-GitHub-Login: jdbaldry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140847#discussion_r724060101
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/time-ghc-modules/default.nix b/pkgs/development/tools/time-ghc-modules/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    owner = "codedownio";
+> +    repo = "time-ghc-modules";
+> +    rev = version;
+> +    sha256 = "sha256:1fa1lz0r8s8q664z4303y3b9jqa6d7wv53bnh7pifj0fm45xqznp";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  buildInputs = [makeWrapper];
 
-This looks good to me.
-
-I no longer use the package, I'm not sure what would need to be done to get this a more appropriate maintainer. Though as long as the PRs are just version bumps and sha256 updates, it shouldn't be too bad :)
-
-Reviewed-by: jdbaldry <jdbaldry@users.noreply.github.com>
+Done
