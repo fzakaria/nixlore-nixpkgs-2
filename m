@@ -1,26 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsLLVM.grpc: fix build
-Date: Thu, 07 Oct 2021 19:47:29 +0000
-Message-ID: <140880.rc724483133@nixpkgs.nixlore.dev>
-In-Reply-To: <140880.rc724482020@nixpkgs.nixlore.dev>
-References: <140880@nixpkgs.nixlore.dev> <140880.rc724482020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 19:51:16 +0000
+Message-ID: <140627.rc724485537@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724459428@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724459428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140880#discussion_r724483133
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724485537
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-> @@ -57,7 +57,12 @@ stdenv.mkDerivation rec {
->      "-DgRPC_ABSL_PROVIDER=package"
->      "-DBUILD_SHARED_LIBS=ON"
->      "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-> -    "-DCMAKE_CXX_STANDARD=17"
-> +    # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
-> +    # only an issue with the useLLVM stdenv, not the darwin stdenv…
-> +    # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
-> +    (if (stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0"
+> diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  version = "0.7.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "49b0169fe05233db19997ec94474cbf4c5369095523416e85c9a0317f8b22c85";
+> +  };
+> +
+> +  dontConfigure = true;
 
-It's not always part of the platform set — that's just how it is.
+Done
