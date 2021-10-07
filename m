@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 07 Oct 2021 15:38:38 +0000
-Message-ID: <106846.rc724302563@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 17:16:04 +0000
+Message-ID: <106846.rc724380638@nixpkgs.nixlore.dev>
 In-Reply-To: <106846.rc724239502@nixpkgs.nixlore.dev>
 References: <106846@nixpkgs.nixlore.dev> <106846.rc724239502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724302563
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724380638
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildDTBs = stdenv.platform.kernelDTB or false;
 
-I haven't been able to build this yet because my connection isn't super stable, but I've had a look at the nix-diff and it looks sensible.
+tested again: no kernel rebuild, so presumably still works. not sure about the `config.isSet "DTB"` though since there doesn't seem to be a DTB kconfig option. `hardware.deviceTree` exclusive uses `stdenv.hostPlatform.linux-kernel.DTB` to enable device tree support too, maybe that's the way to go?
