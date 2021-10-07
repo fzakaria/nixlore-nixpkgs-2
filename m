@@ -1,23 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jd-diff-patch: init at 1.4.0
-Date: Thu, 07 Oct 2021 02:32:21 +0000
-Message-ID: <140687.r773385131@nixpkgs.nixlore.dev>
-In-Reply-To: <140687@nixpkgs.nixlore.dev>
-References: <140687@nixpkgs.nixlore.dev>
+Subject: Replace gnome-keyring ssh-agent by gcr
+Date: Thu, 07 Oct 2021 02:36:05 +0000
+Message-ID: <140824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140687#pullrequestreview-773385131
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140824
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ssh agent moved from gnome-keyring to gcr: https://gitlab.gnome.org/GNOME/gcr/-/merge_requests/67
 
-LGTM
+but it still has not been removed from gnome-keyring so let's wait for that
 
-Result of nixpkgs-review pr 140687 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+will require nixos module
 
-- jd-diff-patch
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140824
