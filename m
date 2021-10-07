@@ -1,39 +1,115 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rainbowstream: 1.5.2 -> 1.5.5
-Date: Thu, 07 Oct 2021 12:19:41 +0000
-Message-ID: <140857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rainbowstream: 1.5.2 -> 1.5.5
+Date: Thu, 07 Oct 2021 12:19:42 +0000
+Message-ID: <140857.patch.fc3ac0dbccd7@nixpkgs.nixlore.dev>
+In-Reply-To: <140857@nixpkgs.nixlore.dev>
+References: <140857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140857/commits/fc3ac0dbccd75feebf65a3419653969f2ad849c1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.5.5
-
-- Fix build (https://hydra.nixos.org/build/155331033)
-- Add `pythonImportsCheck`
-- Run `nixpkgs-fmt`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140857
-base-commit: 708694e0813499346bb3b01abccd9d943e63d5b8
+ .../python-modules/rainbowstream/default.nix  | 60 +++++++++++++------
+ 1 file changed, 43 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rainbowstream/default.nix b/pkgs/development/python-modules/rainbowstream/default.nix
+index 02c948fd405a..a210429e9850 100644
+--- a/pkgs/development/python-modules/rainbowstream/default.nix
++++ b/pkgs/development/python-modules/rainbowstream/default.nix
+@@ -1,27 +1,51 @@
+ { lib
++, arrow
+ , buildPythonPackage
+-, fetchPypi
+-, python
+-, pkgs
++, fetchFromGitHub
++, freetype
++, glibcLocales
++, libjpeg
+ , pillow
+-, twitter
++, pocket
+ , pyfiglet
+-, requests
+-, arrow
+-, python-dateutil
+ , pysocks
+-, pocket
++, python
++, python-dateutil
++, requests
++, twitter
++, zlib
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rainbowstream";
+-  version = "1.5.2";
++  version = "1.5.5";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "527d39778c55d88300fe2017913341bfa1b1f0ffdc1fe5eab57a82bf4cd2edb3";
++  src = fetchFromGitHub {
++    owner = "orakaro";
++    repo = pname;
++    # Request for tagging, https://github.com/orakaro/rainbowstream/issues/314
++    rev = "96141fac10675e0775d703f65a59c4477a48c57e";
++    sha256 = "0j0qcc428lk9b3l0cr2j418gd6wd5k4160ham2zn2mmdmxn5bldg";
+   };
+ 
++  buildInputs = [
++    freetype
++    glibcLocales
++    libjpeg
++    zlib
++  ];
++
++  propagatedBuildInputs = [
++    arrow
++    pillow
++    pocket
++    pyfiglet
++    pysocks
++    python-dateutil
++    requests
++    twitter
++  ];
++
+   patches = [ ./image.patch ];
+ 
+   postPatch = ''
+@@ -31,7 +55,7 @@ buildPythonPackage rec {
+     sed -i 's/requests.*"/requests"/' setup.py
+   '';
+ 
+-  LC_ALL="en_US.UTF-8";
++  LC_ALL = "en_US.UTF-8";
+ 
+   postInstall = ''
+     mkdir -p $out/lib
+@@ -42,13 +66,15 @@ buildPythonPackage rec {
+     done
+   '';
+ 
+-  buildInputs =  [ pkgs.libjpeg pkgs.freetype pkgs.zlib pkgs.glibcLocales pillow twitter pyfiglet requests arrow python-dateutil pysocks pocket ];
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "rainbowstream" ];
+ 
+   meta = with lib; {
+     description = "Streaming command-line twitter client";
+-    homepage    = "http://www.rainbowstream.org/";
+-    license     = licenses.mit;
++    homepage = "https://github.com/orakaro/rainbowstream";
++    license = licenses.mit;
+     maintainers = with maintainers; [ thoughtpolice ];
+   };
+-
+ }
