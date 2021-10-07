@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.303.1 -> 2.303.2
-Date: Thu, 07 Oct 2021 01:39:34 +0000
-Message-ID: <140823.patch.40af0c95442c@nixpkgs.nixlore.dev>
-In-Reply-To: <140823@nixpkgs.nixlore.dev>
-References: <140823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hushboard: init at 2021-03-17
+Date: Thu, 07 Oct 2021 01:42:29 +0000
+Message-ID: <140682.rc723788520@nixpkgs.nixlore.dev>
+In-Reply-To: <140682.rc722865872@nixpkgs.nixlore.dev>
+References: <140682@nixpkgs.nixlore.dev> <140682.rc722865872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140823/commits/40af0c95442cac186917437d6ce3cba8d7d41ff8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140682#discussion_r723788520
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    # Fix tray icon, see e.g. https://github.com/NixOS/nixpkgs/pull/43421
+> +    wrapProgram $out/bin/hushboard \
+> +      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+> +
+> +    mkdir -p $out/share/applications
+> +    cp snap/gui/hushboard.desktop $out/share/applications
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index a7d9aeda000b..df16670470cf 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.303.1";
-+  version = "2.303.2";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "0rf06axz1hxssg942w2g66avak30jy6rfdwxynhriqv3vrf17bja";
-+    sha256 = "1kr9gn0nac38kf1qdd1rwan56jb6gbc3qgc8v2ih2c534lp57f64";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`copyDesktopIcons` doesn't seem to work or be referenced anywhere else. `copyDesktopItems` seems useful but doesn't do anything if I call it like that, and adding it to nativeBuildInputs and then doing `desktopItems = [ "snap/gui/hushboard.desktop" ];` fails weirdly:
+
+```
+Copying '' into '/nix/store/l0wir5gg0645hwbl45j9sf4ismgni31z-hushboard-unstable-2021-03-17/share/applications'
+install: cannot stat '': No such file or directory
+```
+
+(also, just so I don't forget, I just noticed there's a `${SNAP}` in the upstream desktop entry that will need patching)
