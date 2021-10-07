@@ -1,15 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] home-assistant: 2021.9.7 -> 2021.10.0
-Date: Thu, 07 Oct 2021 01:09:46 +0000
-Message-ID: <140821.c937364521@nixpkgs.nixlore.dev>
-In-Reply-To: <140821@nixpkgs.nixlore.dev>
-References: <140821@nixpkgs.nixlore.dev>
+Subject: https://search.nixos.org/options show strange example for httpd .listen ? (json? python?)
+Date: Thu, 07 Oct 2021 01:20:20 +0000
+Message-ID: <140822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821#issuecomment-937364521
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140822
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg eval
+### Describe the bug
+
+on 
+
+https://search.nixos.org/options?channel=21.05&show=services.httpd.virtualHosts.%3Cname%3E.listen&from=0&size=50&sort=relevance&type=packages&query=services.httpd.virtualHosts.%3Cname%3E.listen
+
+code given in the example section is 
+
+
+`[
+  {
+    "ip": "195.154.1.1",
+    "port": 443,
+    "ssl": true
+  },
+  {
+    "ip": "192.154.1.1",
+    "port": 80
+  },
+  {
+    "ip": "*",
+    "port": 8080
+  }
+]
+`
+
+is that even valid nix notation, of have i drank too much coffee?
+
+`
+          services.httpd.enable = true;
+          services.httpd.virtualHosts.localhost = {
+            listen = [{ ip = "*"; port = 9000; }];
+            adminAddr = "foo@example.org";
+            documentRoot = "/tmp";
+          };
+`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140822
