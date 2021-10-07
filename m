@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
-Date: Thu, 07 Oct 2021 19:22:17 +0000
-Message-ID: <138849.rc724467042@nixpkgs.nixlore.dev>
-In-Reply-To: <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
-References: <138849@nixpkgs.nixlore.dev> <138849.patch.07a666040bf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.poetry: 1.1.8 -> 1.1.11
+Date: Thu, 07 Oct 2021 20:08:23 +0000
+Message-ID: <138601.merged.1633637303@nixpkgs.nixlore.dev>
+In-Reply-To: <138601@nixpkgs.nixlore.dev>
+References: <138601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r724467042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    cookiecutter
-> +    pluggy
-> +    pyyaml
-> +    selinux-python
-> +    subprocess-tee
-> +  ];
-> +
-> +  nativeBuildInputs = [
-
-native goes before propagated.
+Merged into staging as 080cff50324f91e155cf3779f4e3a2e1967e96ec.
