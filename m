@@ -1,29 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: fix paths
-Date: Thu, 07 Oct 2021 19:44:18 +0000
-Message-ID: <140817.rc724481172@nixpkgs.nixlore.dev>
-In-Reply-To: <140817.patch.5ed4736b2733@nixpkgs.nixlore.dev>
-References: <140817@nixpkgs.nixlore.dev> <140817.patch.5ed4736b2733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 19:44:44 +0000
+Message-ID: <140627.rc724481460@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724457867@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724457867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140817#discussion_r724481172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724481460
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
-> @@ -8,13 +8,31 @@ buildGoModule rec {
-> [...]
+> diff --git a/pkgs/development/python-modules/hydra-check/default.nix b/pkgs/development/python-modules/hydra-check/default.nix
+> @@ -22,6 +23,10 @@ buildPythonPackage rec {
+>      sha256 = "EegoQ8qTrFGFYbCDsbAOE4Afg9haLjYdC0Cux/yvSk8=";
+>    };
 >  
->    vendorSha256 = "sha256-8l+Kb1ADMLwv0Hf/ikok8eUcEEST07rhk8BjHxJI0lc=";
->  
->    buildInputs = [ readline ];
->  
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  prePatch = ''
+> +  nativeBuildInputs = [
 
-```suggestion
-  postPatch = ''
-```
+Didn't error. Sorry, you are right.
