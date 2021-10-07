@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] cargo-criterion: 1.0.1 -> 1.1.0
-Date: Thu, 07 Oct 2021 14:22:49 +0000
-Message-ID: <140859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-criterion: 1.0.1 -> 1.1.0
+Date: Thu, 07 Oct 2021 14:22:50 +0000
+Message-ID: <140859.patch.bb3fe4d42666@nixpkgs.nixlore.dev>
+In-Reply-To: <140859@nixpkgs.nixlore.dev>
+References: <140859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140859/commits/bb3fe4d426664f7c18c87ee95c19e966c96c3b56
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #132077.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 4e0d282b7f92ba5d7b46d39068cb01a046d09c05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140859
-base-commit: 215c25348c2932c6205c1bb4220a28af5617d95f
+ pkgs/development/tools/rust/cargo-criterion/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-criterion/default.nix b/pkgs/development/tools/rust/cargo-criterion/default.nix
+index 38723bbf3c1c..d33f455c9b93 100644
+--- a/pkgs/development/tools/rust/cargo-criterion/default.nix
++++ b/pkgs/development/tools/rust/cargo-criterion/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-criterion";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bheisler";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-NiuK+PexfF2wmA8drqqkv/RQlVwYLT3q2QWvV0ghJwg=";
++    sha256 = "sha256-RPix9DM6E32PhObvV3xPGrnXrrVHn3auxLUhysP8GM0=";
+   };
+ 
+-  cargoSha256 = "sha256-5Z9Oz8jjyM3+cHAZ++thRDdNlb0Kj54Mg7JjF9JrLdw=";
++  cargoSha256 = "sha256-L/ILHKWlcYTkbEi2qDu7tf/3NHfTl6GhW0s+fUlsW08=";
+ 
+   meta = with lib; {
+     description = "Cargo extension for running Criterion.rs benchmarks";
