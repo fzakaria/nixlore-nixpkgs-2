@@ -1,26 +1,27 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] elfx86exts: remove unused patch
-Date: Thu, 07 Oct 2021 15:28:32 +0000
-Message-ID: <140864.patch.c4994585299a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] effitask: 1.4.0 -> 1.4.1, fix build, remove patch
+Date: Thu, 07 Oct 2021 15:28:33 +0000
+Message-ID: <140864.patch.9d838fe0b90f@nixpkgs.nixlore.dev>
 In-Reply-To: <140864@nixpkgs.nixlore.dev>
 References: <140864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140864/commits/c4994585299ad717a57453d5c4cd11e2dd338f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140864/commits/9d838fe0b90f38c6fed0b8651085b73ea833c37b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/elfx86exts/cargo-lock.patch          | 1091 -----------------
- 1 file changed, 1091 deletions(-)
- delete mode 100644 pkgs/applications/misc/elfx86exts/cargo-lock.patch
+ .../misc/effitask/cargo-lock.patch            | 1091 -----------------
+ pkgs/applications/misc/effitask/default.nix   |   14 +-
+ 2 files changed, 6 insertions(+), 1099 deletions(-)
+ delete mode 100644 pkgs/applications/misc/effitask/cargo-lock.patch
 
-diff --git a/pkgs/applications/misc/elfx86exts/cargo-lock.patch b/pkgs/applications/misc/elfx86exts/cargo-lock.patch
+diff --git a/pkgs/applications/misc/effitask/cargo-lock.patch b/pkgs/applications/misc/effitask/cargo-lock.patch
 deleted file mode 100644
 index 4f56b82368fa..000000000000
---- a/pkgs/applications/misc/elfx86exts/cargo-lock.patch
+--- a/pkgs/applications/misc/effitask/cargo-lock.patch
 +++ /dev/null
 @@ -1,1091 +0,0 @@
 -diff --git a/Cargo.lock b/Cargo.lock
@@ -1114,3 +1115,46 @@ index 4f56b82368fa..000000000000
 -+"checksum winapi-x86_64-pc-windows-gnu 0.4.0 (registry+https://github.com/rust-lang/crates.io-index)" = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 -+"checksum ws2_32-sys 0.2.1 (registry+https://github.com/rust-lang/crates.io-index)" = "d59cefebd0c892fa2dd6de581e937301d8552cb44489cdff035c6187cb63fa5e"
 -+"checksum xdg 2.2.0 (registry+https://github.com/rust-lang/crates.io-index)" = "d089681aa106a86fade1b0128fb5daf07d5867a509ab036d99988dec80429a57"
+diff --git a/pkgs/applications/misc/effitask/default.nix b/pkgs/applications/misc/effitask/default.nix
+index a01d55ae20e8..f237998f53a6 100644
+--- a/pkgs/applications/misc/effitask/default.nix
++++ b/pkgs/applications/misc/effitask/default.nix
+@@ -1,32 +1,30 @@
+-{ lib, stdenv
++{ lib
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+ , openssl
+ , gtk3
++, stdenv
+ , rust
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "effitask";
+-  version = "1.4.0";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sanpii";
+     repo = pname;
+     rev = version;
+-    sha256 = "09bffxdp43s8b1rpmsgqr2kyz3i4jbd2yrwbxw21fj3sf3mwb9ig";
++    sha256 = "sha256-nZn+mINIqAnaCKZCiywG8/BOPx6TlSe0rKV/8gcW/B4=";
+   };
+ 
+-  # workaround for missing Cargo.lock file https://github.com/sanpii/effitask/issues/48
+-  cargoPatches = [ ./cargo-lock.patch ];
++  cargoSha256 = "sha256-aCjZRJNsxx75ghK0N95Q9w0h5H5mW9/77j/fumDrvyM=";
+ 
+-  cargoSha256 = "1a80kf95kr94l6jzxdj4i09x1342x358fqjy6119qjg3q3bj0y3p";
++  nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl gtk3 ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-
+   # default installPhase don't install assets
+   installPhase = ''
+     runHook preInstall
