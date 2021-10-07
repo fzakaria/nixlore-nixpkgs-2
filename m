@@ -1,21 +1,32 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Thu, 07 Oct 2021 01:41:54 +0000
-Message-ID: <135789.c937376246@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchgit: Support sparse checkout
+Date: Thu, 07 Oct 2021 15:12:22 +0000
+Message-ID: <135881.c937888849@nixpkgs.nixlore.dev>
+In-Reply-To: <135881@nixpkgs.nixlore.dev>
+References: <135881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-937376246
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135881#issuecomment-937888849
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Could you please give some tips about how to write and run tests?
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+I read https://nixos.org/manual/nixpkgs/stable/#sec-package-tests, but can not figure out.
 
----
+```
+❯ nix-build -A hello.tests   
+these derivations will be built:
+  /nix/store/k7xrpk94bz0ny7ql321v0z2lwf4mhfyb-test-version.drv
+these paths will be fetched (5.57 MiB download, 29.61 MiB unpacked):
+  /nix/store/2yccw7959qx77a5yw612xd54mclmnxag-gmp-6.2.1
+  /nix/store/3z7w87pg7xcghgdmw450qc25ws99wpfj-libiconv-50
+  ...
+building '/nix/store/k7xrpk94bz0ny7ql321v0z2lwf4mhfyb-test-version.drv'...
+hello (GNU Hello) 2.10
+/nix/store/a29vrm7h17cyxpcpaqa0m2wymidw1d59-test-version
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+❯ nix-build -A fetchgit.tests
+error: cannot auto-call a function that has an argument without a default value ('url')
