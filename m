@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
-Date: Thu, 07 Oct 2021 19:14:52 +0000
-Message-ID: <107056.rc724462338@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 19:19:55 +0000
+Message-ID: <107056.rc724465514@nixpkgs.nixlore.dev>
 In-Reply-To: <107056.rc721652500@nixpkgs.nixlore.dev>
 References: <107056@nixpkgs.nixlore.dev> <107056.rc721652500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r724462338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r724465514
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # by overriding `hdf5-forced` and `netcdf-forced`.
 > +  # Do so at your own risk.
 
-OK I see. It'd be nice to add the logic of:
-
->   * Default to the v1.10 specification in `hdf5` when `enableMPI` (currently used)
-
-To netcdf. Indeed there's no need for another `enableNetcdfMpi` flag. I'm also convinced that even if that logic is there, it's nice to have the `*-forced` arguments for easy overriding just dependencies without `overrideAttrs`.
+I also trust your judgment regarding the v1.10 specification decision. The PR seems pretty ready to me overall.
