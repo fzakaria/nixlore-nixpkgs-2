@@ -1,17 +1,22 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/isso: systemd unit hardening
-Date: Thu, 07 Oct 2021 08:46:31 +0000
-Message-ID: <140840.r773613402@nixpkgs.nixlore.dev>
-In-Reply-To: <140840@nixpkgs.nixlore.dev>
-References: <140840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pantheon.evince: init
+Date: Thu, 07 Oct 2021 08:48:47 +0000
+Message-ID: <140828.rc723977946@nixpkgs.nixlore.dev>
+In-Reply-To: <140828.rc723879257@nixpkgs.nixlore.dev>
+References: <140828@nixpkgs.nixlore.dev> <140828.rc723879257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140840#pullrequestreview-773613402
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140828#discussion_r723977946
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/desktops/gnome/core/evince/default.nix b/pkgs/desktops/gnome/core/evince/default.nix
+> @@ -40,6 +42,7 @@
+>  , supportMultimedia ? true # PDF multimedia
+>  , libgxps
+>  , supportXPS ? true # Open XML Paper Specification via libgxps
+> +, withPantheon ? false
 
-Reviewed-by: eliasp <eliasp@users.noreply.github.com>
+I think with `withPantheon` enabled, evince will only respect dark mode setting from Pantheon and no longer respect `gtk-application-prefer-dark-theme` from `~/.config/gtk-3.0/settings.ini`. Though I guess things will change soon (see [this blog post](https://blogs.gnome.org/alexm/2021/10/04/dark-style-preference/)).
