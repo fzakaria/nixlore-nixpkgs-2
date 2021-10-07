@@ -1,17 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitlbee-plugins: use runCommandLocal instead of mkDerivation
-Date: Wed, 06 Oct 2021 19:30:47 +0000
-Message-ID: <134899.c936971127@nixpkgs.nixlore.dev>
-In-Reply-To: <134899@nixpkgs.nixlore.dev>
-References: <134899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.9.1 -> 3.10.0
+Date: Thu, 07 Oct 2021 14:27:54 +0000
+Message-ID: <134801.closed.1633616874@nixpkgs.nixlore.dev>
+In-Reply-To: <134801@nixpkgs.nixlore.dev>
+References: <134801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134899#issuecomment-936971127
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134801
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for not getting back on this sooner. The system died because of the rebuild to test this. I'm on a less anemic machine now and it looks like my overlaying of `bitlbee-plugins` isn't doing anything. It doesn't result in a rebuild.
-
-Hence, how do I actually test this?
+Closed without merging.
