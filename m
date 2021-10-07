@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 07 Oct 2021 14:56:09 +0000
-Message-ID: <106846.rc724263530@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 15:08:23 +0000
+Message-ID: <106846.rc724275058@nixpkgs.nixlore.dev>
 In-Reply-To: <106846.rc724239502@nixpkgs.nixlore.dev>
 References: <106846@nixpkgs.nixlore.dev> <106846.rc724239502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724263530
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724275058
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildDTBs = stdenv.platform.kernelDTB or false;
 
-Ah, thanks for checking, I forgot to check if there were DTBs in the result :facepalm: ! We should probably still use the `buildDTBs` variable, setting it to `kernelConf.DTB or stdenv.platform.kernelDTB or false`, in order to prioritise observable kernel config while falling back to the platform default and false otherwise.
+sounds good :D we've also just noticed that on the PBP at least there is no `stdenv.platform.kernelDTB` key, and `kernelDTB` does not seem to appear in the entirety of nixpkgs. there is `stdenv.targetPlatform.linux-kernel.DTB` though, did it get renamed in the almost-year since you opened this PR?
