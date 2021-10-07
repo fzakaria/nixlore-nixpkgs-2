@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.phonenumbers: 8.12.33 -> 8.12.34
-Date: Thu, 07 Oct 2021 19:21:13 +0000
-Message-ID: <140856.merged.1633634473@nixpkgs.nixlore.dev>
-In-Reply-To: <140856@nixpkgs.nixlore.dev>
-References: <140856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boehmgc: 8.0.4 -> 8.0.6
+Date: Thu, 07 Oct 2021 19:24:00 +0000
+Message-ID: <140800.rc724468084@nixpkgs.nixlore.dev>
+In-Reply-To: <140800.patch.d219f102bb36@nixpkgs.nixlore.dev>
+References: <140800@nixpkgs.nixlore.dev> <140800.patch.d219f102bb36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140800#discussion_r724468084
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e0c5ec5d9925eac81c2dd75ebddc11fa8c6aa85.
+> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+> @@ -22,10 +22,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  patches = # https://github.com/ivmai/bdwgc/pull/208
+> -    lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch
+> +  patches =
+>      # boehm-gc whitelists GCC threading models
+> -    ++ lib.optional stdenv.hostPlatform.isMinGW ./mcfgthread.patch;
+> +    lib.optional stdenv.hostPlatform.isMinGW ./mcfgthread.patch;
+
+```suggestion
+```
