@@ -1,40 +1,39 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove unnecessary Cargo.lock patches
-Date: Thu, 07 Oct 2021 18:29:10 +0000
-Message-ID: <140864.r774257087@nixpkgs.nixlore.dev>
-In-Reply-To: <140864@nixpkgs.nixlore.dev>
-References: <140864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytmx: 3.25 -> 3.26
+Date: Thu, 07 Oct 2021 18:32:57 +0000
+Message-ID: <140874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140864#pullrequestreview-774257087
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140874
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 3.26
 
-This is a much cleaner approach. All the affected packages build fine, but it looks like there are still some lock patches left:
-```
-❯ git pr checkout 140864
-From github.com:NixOS/nixpkgs
- * [new ref]                 refs/pull/140864/head -> remove-cargo-lock-patch
-Switched to branch 'remove-cargo-lock-patch'
-❯ fd cargo-lock.patch
-pkgs/applications/audio/librespot/cargo-lock.patch
-pkgs/applications/audio/netease-music-tui/cargo-lock.patch
-pkgs/applications/blockchains/ethabi/add-Cargo-lock.patch
-pkgs/applications/misc/joshuto/fix-cargo-lock.patch
-pkgs/applications/virtualization/railcar/cargo-lock.patch
-pkgs/development/tools/diesel-cli/cargo-lock.patch
-pkgs/development/tools/geckodriver/cargo-lock.patch
-pkgs/development/tools/misc/itm-tools/cargo-lock.patch
-pkgs/games/eidolon/cargo-lock.patch
-pkgs/games/shticker-book-unwritten/cargo-lock.patch
-pkgs/tools/misc/as-tree/cargo-lock.patch
-pkgs/tools/misc/bottom-rs/cargo-lock.patch
-```
+Change log: https://github.com/bitcraft/pytmx/releases/tag/3.26
 
-I'm assuming that's what you meant by a sequel? Either way, these packages are all fine so we can always save those for later.
+- Run `nixpkgs-fmt`
 
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140874
+base-commit: ac96a27f7a4ad98bda56816fbe3091de6b80460e
