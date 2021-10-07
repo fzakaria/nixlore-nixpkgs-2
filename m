@@ -1,32 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpx: 1.6.0 -> 1.7.1
-Date: Thu, 07 Oct 2021 21:59:11 +0000
-Message-ID: <140622.rc724562750@nixpkgs.nixlore.dev>
-In-Reply-To: <140622.patch.2b39d083ba5e@nixpkgs.nixlore.dev>
-References: <140622@nixpkgs.nixlore.dev> <140622.patch.2b39d083ba5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjaylink: Init at 0.2.0
+Date: Thu, 07 Oct 2021 21:59:34 +0000
+Message-ID: <140901.rc724562935@nixpkgs.nixlore.dev>
+In-Reply-To: <140901.patch.d66a5122227d@nixpkgs.nixlore.dev>
+References: <140901@nixpkgs.nixlore.dev> <140901.patch.d66a5122227d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140622#discussion_r724562750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140901#discussion_r724562935
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hpx/default.nix b/pkgs/development/libraries/hpx/default.nix
-> @@ -1,17 +1,20 @@
+> diff --git a/pkgs/development/libraries/libjaylink/default.nix b/pkgs/development/libraries/libjaylink/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
->      rev = version;
-> -    sha256 = "sha256-Fkntfk5AaWtS1x0fXfLSWW/9tvKcCBi1COqgNxurPmk=";
-> +    sha256 = "1knx7kr8iw4b7nh116ygd00y68y84jjb4fj58jkay7n5qlrxh604";
->    };
->  
-> -  buildInputs = [ boost hwloc gperftools ];
-> +  boost = boost175;
-> +  asio_override = asio.override { boost = boost175; };
-
-This should be moved to top-level.
+> +in stdenv.mkDerivation rec {
+> +  pname = "libjaylink";
+> +  inherit src version;
+> +
+> +  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
+> +  buildInputs = [ libusb1 ];
+> +
+> +  patchPhase = ''
 
 ```suggestion
-  boost = boost175;
-  asio = asio.override { boost = boost175; };
+  postPatch = ''
 ```
