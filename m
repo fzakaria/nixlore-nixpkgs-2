@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picard: 2.6.3 -> 2.6.4
-Date: Thu, 07 Oct 2021 00:10:21 +0000
-Message-ID: <140818.patch.a42ff278d3fe@nixpkgs.nixlore.dev>
-In-Reply-To: <140818@nixpkgs.nixlore.dev>
-References: <140818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Patch gtk-mac-integration to disable building Carbon components
+Date: Thu, 07 Oct 2021 00:11:23 +0000
+Message-ID: <140819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140818/commits/a42ff278d3fe2090cde4b98e4ae1fbc44d79ed8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140819
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index dc030cc708b5..0a7c28f3a637 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -18,13 +18,13 @@ let
- in
- pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "sha256-bSqGgRXqHGjT+OYCEafsT/btVe+n91+L0kB8fnrywss=";
-+    sha256 = "0lm7s9jy7z4an3xxj3gnxxf2xx045i157qaxysbdhcq5lwlmznc7";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+gtk-mac-integration no longer builds if Carbon components are enabled
+Also upgrade to v3.0.1
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140819
+base-commit: 8d4b70dfec8661e8d304e7ea5dd0e3e220016dc6
