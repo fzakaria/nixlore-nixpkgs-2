@@ -1,290 +1,127 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos: init moosefs module
-Date: Thu, 07 Oct 2021 20:33:59 +0000
-Message-ID: <140891.patch.b302bda010aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests: add moosefs test
+Date: Thu, 07 Oct 2021 20:34:00 +0000
+Message-ID: <140891.patch.b74dc1a2308f@nixpkgs.nixlore.dev>
 In-Reply-To: <140891@nixpkgs.nixlore.dev>
 References: <140891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891/commits/b302bda010aada3452e21c6b0ae5284605fa3734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891/commits/b74dc1a2308feeedb93e56c6f33e45d5b9812c69
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/network-filesystems/moosefs.nix  | 252 ++++++++++++++++++
- 2 files changed, 253 insertions(+)
- create mode 100644 nixos/modules/services/network-filesystems/moosefs.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/moosefs.nix   | 89 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 nixos/tests/moosefs.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4b2cb803e20e..d8bbda67805d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -684,6 +684,7 @@
-   ./services/network-filesystems/litestream/default.nix
-   ./services/network-filesystems/netatalk.nix
-   ./services/network-filesystems/nfsd.nix
-+  ./services/network-filesystems/moosefs.nix
-   ./services/network-filesystems/openafs/client.nix
-   ./services/network-filesystems/openafs/server.nix
-   ./services/network-filesystems/orangefs/server.nix
-diff --git a/nixos/modules/services/network-filesystems/moosefs.nix b/nixos/modules/services/network-filesystems/moosefs.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 62bc8acef606..222516db129c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -303,6 +303,7 @@ in
+   moodle = handleTest ./moodle.nix {};
+   morty = handleTest ./morty.nix {};
+   mosquitto = handleTest ./mosquitto.nix {};
++  moosefs = handleTest ./moosefs.nix {};
+   mpd = handleTest ./mpd.nix {};
+   mpv = handleTest ./mpv.nix {};
+   mumble = handleTest ./mumble.nix {};
+diff --git a/nixos/tests/moosefs.nix b/nixos/tests/moosefs.nix
 new file mode 100644
-index 000000000000..bbaa17c080d5
+index 000000000000..0dc08748b828
 --- /dev/null
-+++ b/nixos/modules/services/network-filesystems/moosefs.nix
-@@ -0,0 +1,252 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
++++ b/nixos/tests/moosefs.nix
+@@ -0,0 +1,89 @@
++import ./make-test-python.nix ({ pkgs, ... } :
 +
 +let
-+  cfg = config.services.moosefs;
++  master = { pkgs, ... } : {
++    # data base is stored in memory
++    # server crashes with default memory size
++    virtualisation.memorySize = 1024;
 +
-+  mfsUser = if cfg.runAsUser then "moosefs" else "root";
++    services.moosefs.master = {
++      enable = true;
++      openFirewall = true;
++      exports = [
++        "* / rw,alldirs,admin,maproot=0:0"
++        "* . rw"
++      ];
++    };
++  };
 +
-+  settingsFormat = let
++  chunkserver = { pkgs, ... } : {
++    virtualisation.emptyDiskImages = [ 4096 ];
++    boot.initrd.postDeviceCommands = ''
++      ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L data /dev/vdb
++    '';
 +
-+    listSep = " ";
-+    allowedTypes = with types; [ bool int float str ];
-+    valueToString = val:
-+        if isList val then concatStringsSep listSep (map (x: valueToString x) val)
-+        else if isBool val then (if val then "1" else "0")
-+        else toString val;
-+
-+    in {
-+      type = with types; let
-+        valueType = oneOf ([
-+          (listOf valueType)
-+        ] ++ allowedTypes) // {
-+          description = "Flat key-value file";
-+        };
-+      in attrsOf valueType;
-+
-+      generate = name: value:
-+        pkgs.writeText name ( lib.concatStringsSep "\n" (
-+          lib.mapAttrsToList (key: val: "${key} = ${valueToString val}") value ));
++    fileSystems = pkgs.lib.mkVMOverride {
++      "/data" = {
++        device = "/dev/disk/by-label/data";
++        fsType = "ext4";
++      };
 +    };
 +
++    services.moosefs = {
++      masterHost = "master";
++      chunkserver = {
++        openFirewall = true;
++        enable = true;
++        hdds = [ "~/data" ];
++      };
++    };
++  };
 +
-+  initTool = pkgs.writeShellScriptBin "mfsmaster-init" ''
-+    if [ ! -e ${cfg.master.settings.DATA_PATH}/metadata.mfs ]; then
-+      cp ${pkgs.moosefs}/var/mfs/metadata.mfs.empty ${cfg.master.settings.DATA_PATH}
-+      chmod +w ${cfg.master.settings.DATA_PATH}/metadata.mfs.empty
-+      ${pkgs.moosefs}/bin/mfsmaster -a -c ${masterCfg} start
-+      ${pkgs.moosefs}/bin/mfsmaster -c ${masterCfg} stop
-+      rm ${cfg.master.settings.DATA_PATH}/metadata.mfs.empty
-+    fi
-+  '';
++  metalogger = { pkgs, ... } : {
++    services.moosefs = {
++      masterHost = "master";
++      metalogger.enable = true;
++    };
++  };
 +
-+  # master config file
-+  masterCfg = settingsFormat.generate
-+    "mfsmaster.cfg" cfg.master.settings;
-+
-+  # metalogger config file
-+  metaloggerCfg = settingsFormat.generate
-+    "mfsmetalogger.cfg" cfg.metalogger.settings;
-+
-+  # chunkserver config file
-+  chunkserverCfg = settingsFormat.generate
-+    "mfschunkserver.cfg" cfg.chunkserver.settings;
-+
-+  # generic template for all deamons
-+  systemdService = name: extraConfig: configFile: {
-+    wantedBy = [ "multi-user.target" ];
-+    wants = [ "network-online.target" ];
-+    after = [ "network.target" "network-online.target" ];
-+
-+    serviceConfig = {
-+      Type = "forking";
-+      ExecStart  = "${pkgs.moosefs}/bin/mfs${name} -c ${configFile} start";
-+      ExecStop   = "${pkgs.moosefs}/bin/mfs${name} -c ${configFile} stop";
-+      ExecReload = "${pkgs.moosefs}/bin/mfs${name} -c ${configFile} reload";
-+      PIDFile = "${cfg."${name}".settings.DATA_PATH}/.mfs${name}.lock";
-+    } // extraConfig;
++  client = { pkgs, ... } : {
++    services.moosefs.client.enable = true;
 +  };
 +
 +in {
-+  ###### interface
++  name = "moosefs";
 +
-+  options = {
-+    services.moosefs = {
-+      masterHost = mkOption {
-+        type = types.str;
-+        default = null;
-+        description = "IP or DNS name of master host.";
-+      };
-+
-+      runAsUser = mkOption {
-+        type = types.bool;
-+        default = true;
-+        example = true;
-+        description = "Run daemons as user moosefs instead of root.";
-+      };
-+
-+      client.enable = mkEnableOption "Moosefs client.";
-+
-+      master = {
-+        enable = mkOption {
-+          type = types.bool;
-+          description = ''
-+            Enable Moosefs master daemon.
-+
-+            You need to run <literal>mfsmaster-init</literal> on a freshly installed master server to
-+            initialize the <literal>DATA_PATH</literal> direcory.
-+          '';
-+          default = false;
-+        };
-+
-+
-+        exports = mkOption {
-+          type = with types; listOf str;
-+          default = null;
-+          description = "Paths to export (see mfsexports.cfg).";
-+          example = [
-+            "* / rw,alldirs,admin,maproot=0:0"
-+            "* . rw"
-+          ];
-+        };
-+
-+        openFirewall = mkOption {
-+          type = types.bool;
-+          description = "Whether to automatically open the necessary ports in the firewall.";
-+          default = false;
-+        };
-+
-+        settings = mkOption {
-+          type = types.submodule {
-+            freeformType = settingsFormat.type;
-+
-+            options.DATA_PATH = mkOption {
-+              type = types.str;
-+              default = "/var/lib/mfs";
-+              description = "Data storage directory.";
-+            };
-+          };
-+
-+          description = "Contents of config file (mfsmaster.cfg).";
-+        };
-+      };
-+
-+      metalogger = {
-+        enable = mkEnableOption "Moosefs metalogger daemon.";
-+
-+        settings = mkOption {
-+          type = types.submodule {
-+            freeformType = settingsFormat.type;
-+
-+            options.DATA_PATH = mkOption {
-+              type = types.str;
-+              default = "/var/lib/mfs";
-+              description = "Data storage directory";
-+            };
-+          };
-+
-+          description = "Contents of metalogger config file (mfsmetalogger.cfg).";
-+        };
-+      };
-+
-+      chunkserver = {
-+        enable = mkEnableOption "Moosefs chunkserver daemon.";
-+
-+        openFirewall = mkOption {
-+          type = types.bool;
-+          description = "Whether to automatically open the necessary ports in the firewall.";
-+          default = false;
-+        };
-+
-+        hdds = mkOption {
-+          type = with types; listOf str;
-+          default =  null;
-+          description = "Mount points to be used by chunkserver for storage (see mfshdd.cfg).";
-+          example = [ "/mnt/hdd1" ];
-+        };
-+
-+        settings = mkOption {
-+          type = types.submodule {
-+            freeformType = settingsFormat.type;
-+
-+            options.DATA_PATH = mkOption {
-+              type = types.str;
-+              default = "/var/lib/mfs";
-+              description = "Directory for lock file.";
-+            };
-+          };
-+
-+          description = "Contents of chunkserver config file (mfschunkserver.cfg).";
-+        };
-+      };
-+    };
++  nodes= {
++    inherit master;
++    inherit metalogger;
++    chunkserver1 = chunkserver;
++    chunkserver2 = chunkserver;
++    client1 = client;
++    client2 = client;
 +  };
 +
-+  ###### implementation
++  testScript = ''
++    # prepare master server
++    master.start()
++    master.wait_for_unit("multi-user.target")
++    master.succeed("mfsmaster-init")
++    master.succeed("systemctl restart mfs-master")
++    master.wait_for_unit("mfs-master.service")
 +
-+  config =  mkIf ( cfg.client.enable || cfg.master.enable || cfg.metalogger.enable || cfg.chunkserver.enable ) {
++    metalogger.wait_for_unit("mfs-metalogger.service")
 +
-+    warnings = [ ( mkIf (!cfg.runAsUser) "Running moosefs services as root is not recommended.") ];
++    for chunkserver in [chunkserver1, chunkserver2]:
++        chunkserver.wait_for_unit("multi-user.target")
++        chunkserver.succeed("chown moosefs:moosefs /data")
++        chunkserver.succeed("systemctl restart mfs-chunkserver")
++        chunkserver.wait_for_unit("mfs-chunkserver.service")
 +
-+    # Service settings
-+    services.moosefs = {
-+      master.settings = mkIf cfg.master.enable {
-+        WORKING_USER = mfsUser;
-+        EXPORTS_FILENAME = toString ( pkgs.writeText "mfsexports.cfg"
-+          (concatStringsSep "\n" cfg.master.exports));
-+      };
++    for client in [client1, client2]:
++        client.wait_for_unit("multi-user.target")
++        client.succeed("mkdir /moosefs")
++        client.succeed("mount -t moosefs master:/ /moosefs")
 +
-+      metalogger.settings = mkIf cfg.metalogger.enable {
-+        WORKING_USER = mfsUser;
-+        MASTER_HOST = cfg.masterHost;
-+      };
-+
-+      chunkserver.settings = mkIf cfg.chunkserver.enable {
-+        WORKING_USER = mfsUser;
-+        MASTER_HOST = cfg.masterHost;
-+        HDD_CONF_FILENAME = toString ( pkgs.writeText "mfshdd.cfg"
-+          (concatStringsSep "\n" cfg.chunkserver.hdds));
-+      };
-+    };
-+
-+    # Create system user account for daemons
-+    users = mkIf ( cfg.runAsUser && ( cfg.master.enable || cfg.metalogger.enable || cfg.chunkserver.enable ) ) {
-+      users.moosefs = {
-+        isSystemUser = true;
-+        description = "moosefs daemon user";
-+        group = "moosefs";
-+      };
-+      groups.moosefs = {};
-+    };
-+
-+    environment.systemPackages =
-+      (lib.optional cfg.client.enable pkgs.moosefs) ++
-+      (lib.optional cfg.master.enable initTool);
-+
-+    networking.firewall.allowedTCPPorts =
-+      (lib.optionals cfg.master.openFirewall [ 9419 9420 9421 ]) ++
-+      (lib.optional cfg.chunkserver.openFirewall 9422);
-+
-+    # Ensure storage directories exist
-+    systemd.tmpfiles.rules =
-+         optional cfg.master.enable "d ${cfg.master.settings.DATA_PATH} 0700 ${mfsUser} ${mfsUser}"
-+      ++ optional cfg.metalogger.enable "d ${cfg.metalogger.settings.DATA_PATH} 0700 ${mfsUser} ${mfsUser}"
-+      ++ optional cfg.chunkserver.enable "d ${cfg.chunkserver.settings.DATA_PATH} 0700 ${mfsUser} ${mfsUser}";
-+
-+    # Service definitions
-+    systemd.services.mfs-master = mkIf cfg.master.enable
-+    ( systemdService "master" {
-+      TimeoutStartSec = 1800;
-+      TimeoutStopSec = 1800;
-+      Restart = "no";
-+    } masterCfg );
-+
-+    systemd.services.mfs-metalogger = mkIf cfg.metalogger.enable
-+      ( systemdService "metalogger" { Restart = "on-abnormal"; } metaloggerCfg );
-+
-+    systemd.services.mfs-chunkserver = mkIf cfg.chunkserver.enable
-+      ( systemdService "chunkserver" { Restart = "on-abnormal"; } chunkserverCfg );
-+    };
-+}
-+
++    client1.succeed("echo test > /moosefs/file")
++    client2.succeed("grep test /moosefs/file")
++  '';
++})
