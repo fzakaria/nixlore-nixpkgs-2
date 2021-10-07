@@ -1,12 +1,12 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Thu, 07 Oct 2021 15:20:46 +0000
-Message-ID: <106846.rc724286600@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 15:38:38 +0000
+Message-ID: <106846.rc724302563@nixpkgs.nixlore.dev>
 In-Reply-To: <106846.rc724239502@nixpkgs.nixlore.dev>
 References: <106846@nixpkgs.nixlore.dev> <106846.rc724239502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724286600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724302563
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildDTBs = stdenv.platform.kernelDTB or false;
 
-Yes, presumably. `or` can be practical, but it can also obscure breakage due to renames… Will fix!
+I haven't been able to build this yet because my connection isn't super stable, but I've had a look at the nix-diff and it looks sensible.
