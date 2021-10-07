@@ -1,58 +1,72 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix_2_4: init at 2.4pre-rc1
-Date: Thu, 07 Oct 2021 21:02:21 +0000
-Message-ID: <140896.patch.f7a1df955530@nixpkgs.nixlore.dev>
-In-Reply-To: <140896@nixpkgs.nixlore.dev>
-References: <140896@nixpkgs.nixlore.dev>
+Subject: Installing the bind package does not enable `dig` command
+Date: Thu, 07 Oct 2021 21:02:54 +0000
+Message-ID: <140897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140896/commits/f7a1df955530f4e190db017c242b96d4abddf0a6
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140897
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 16 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 17 insertions(+)
+### Describe the bug
+After `nix-shell -p bind` the `dig` command is not available, contrary to the "command not found" output.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index d822e6dee3ac..2302e14b1aaa 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -231,6 +231,22 @@ in rec {
-     inherit storeDir stateDir confDir;
-   });
- 
-+  nix_2_4 = callPackage common (rec {
-+    pname = "nix";
-+    version = "2.4pre-rc1";
-+
-+    src = fetchFromGitHub {
-+      owner = "NixOS";
-+      repo = "nix";
-+      rev = version;
-+      sha256 = "sha256-KOb8etMm5LksvT2l+CkvqzMO1bgmo9tJmyaNh0LvaR8=";
-+    };
-+
-+    boehmgc = boehmgc_nixUnstable;
-+
-+    inherit storeDir stateDir confDir;
-+  });
-+
-   nixUnstable = lib.lowPrio (callPackage common rec {
-     pname = "nix";
-     version = "2.5${suffix}";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54ff05cf4c47..ebe1b45fd954 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31865,6 +31865,7 @@ with pkgs;
-       })
-     nix
-     nixStable
-+    nix_2_4
-     nixUnstable;
- 
-   nixStatic = pkgsStatic.nix;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enter a shell where the `dig` command is unavailable
+2. Run `nix-shell -p bind`
+3. Run `dig`
+
+### Expected behavior
+
+`dig` should run.
+
+### Actual behavior
+
+I get the following error message:
+```text
+The program 'dig' is not in your PATH. You can make it available in an
+ephemeral shell by typing:
+  nix-shell -p bind
+```
+### Additional context
+
+An actual shell session:
+```console
+$ dig example.org
+The program 'dig' is not in your PATH. You can make it available in an
+ephemeral shell by typing:
+  nix-shell -p bind
+$ nix-shell -p bind
+these paths will be fetched (0.26 MiB download, 1.57 MiB unpacked):
+  /nix/store/946536x76q28agq77s4r13826p2q0cp9-bind-9.16.16-dev
+copying path '/nix/store/946536x76q28agq77s4r13826p2q0cp9-bind-9.16.16-dev' from 'https://cache.nixos.org'...
+$ dig example.org
+The program 'dig' is not in your PATH. You can make it available in an
+ephemeral shell by typing:
+  nix-shell -p bind
+```
+### Notify maintainers
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.70, NixOS, 21.05.3532.aff647e2704 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.3532.aff647e2704"`
+ - channels(victor): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140897
