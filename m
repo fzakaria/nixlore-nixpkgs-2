@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i-dot-ming: init 7.01
-Date: Thu, 07 Oct 2021 20:00:39 +0000
-Message-ID: <140830.rc724491646@nixpkgs.nixlore.dev>
-In-Reply-To: <140830.patch.813fb1e6ac21@nixpkgs.nixlore.dev>
-References: <140830@nixpkgs.nixlore.dev> <140830.patch.813fb1e6ac21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 20:02:42 +0000
+Message-ID: <140627.rc724492942@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724458103@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724458103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140830#discussion_r724491646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724492942
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/i-dot-ming/default.nix b/pkgs/data/fonts/i-dot-ming/default.nix
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
+> @@ -1,25 +1,37 @@
 > [...]
-> +  postFetch = ''
-> +    install -DT -m444 $downloadedFile $out/share/fonts/truetype/I.Ming/I.Ming.ttf
-> +  '';
+> +    sha256 = "sha256-hwfYKKalo8WYFwPCsRRXNz+/F8/42PXA8jxbIQjJH/g=";
+>    };
+> -  postPatch = "patchShebangs ./configure";
+>  
+> -  propagatedBuildInputs = [ boolean-py ];
+> +  dontConfigure = true;
 > +
-> +  meta = {
-> +    description = "An open source Pan-CJK serif typeface";
-> +    homepage = "https://github.com/ichitenfont/I.Ming";
-> +    license = lib.licenses.ipa;
+> +  buildInputs = [
 
-Missing maintainer.
+I have just tested it (that is how I got the error message). You can try it and see for yourself.
+Also this is what caused confusion on the other cases you were right. (This was the actual case.)
