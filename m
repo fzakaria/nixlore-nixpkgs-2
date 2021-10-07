@@ -1,27 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godns: init at 2.5
-Date: Thu, 07 Oct 2021 21:14:33 +0000
-Message-ID: <140827.rc724538500@nixpkgs.nixlore.dev>
-In-Reply-To: <140827.rc724461914@nixpkgs.nixlore.dev>
-References: <140827@nixpkgs.nixlore.dev> <140827.rc724461914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] camlboot: init unstable-2021-09-08
+Date: Thu, 07 Oct 2021 21:15:12 +0000
+Message-ID: <140900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827#discussion_r724538500
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140900
+X-GitHub-Login: pnmadelaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = "sha256-FZLDaMrPEyoTGFmGBlpqPWsMuobqwkBaot5qjcRJe9w=";
-> +
-> +  # Some tests require internet access, broken in sandbox
-> +  doCheck = false;
-> +
-> +  ldflags = [ "-X main.Version=${version}" ];
+###### Motivation for this change
 
-They may be used frequently but they aren't a good default. Some upstreams don't bother with it at all or it may need to be set conditionally e.g. linux and not darwin or for only some of the binaries in a package.
+Bootstrap ocaml with https://github.com/Ekdohibs/camlboot.
+Replaces #138519.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140900
+base-commit: 1948e7cae91312ae3beff62adf756f61496c4ef5
