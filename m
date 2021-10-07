@@ -1,21 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: fix crash
-Date: Wed, 06 Oct 2021 10:38:47 +0000
-Message-ID: <126302.r772492118@nixpkgs.nixlore.dev>
-In-Reply-To: <126302@nixpkgs.nixlore.dev>
-References: <126302@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Thu, 07 Oct 2021 19:43:23 +0000
+Message-ID: <126141.c938101134@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126302#pullrequestreview-772492118
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-938101134
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for the fix, as a user of this, I can confirm it works. Can you resolve the merge conflict?
-
-As this is staled for too long and debugging with this package is hard, I will merge this as soon as ofborg eval passes, further improvements and version updates can be made by new pull requests.
-
-Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-install-cant-find-iana-etc/15390/2
