@@ -1,17 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "yellowgh0st" <yellowgh0st@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-with-fonts: fix lilypond not finding its libraries
-Date: Thu, 07 Oct 2021 06:58:26 +0000
-Message-ID: <140490.r773505587@nixpkgs.nixlore.dev>
-In-Reply-To: <140490@nixpkgs.nixlore.dev>
-References: <140490@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: crash loop on start inside vmware guest
+Date: Thu, 07 Oct 2021 09:18:39 +0000
+Message-ID: <140513.c937609410@nixpkgs.nixlore.dev>
+In-Reply-To: <140513@nixpkgs.nixlore.dev>
+References: <140513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140490#pullrequestreview-773505587
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-937609410
+X-GitHub-Login: yellowgh0st
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@davidarmstronglewis No, it's real HW. First boot is always OK, then after messing with UI something goes wrong and greeter perhaps crashes. There's blinking wingpanel + tty for some time. Imho it might be related to some of the helper services?
 
-Thanks for calling this out! I've made some inline comments and suggestions. By the way, we should probably migrate from https://github.com/OpenLilyPondFonts/ to https://github.com/openlilylib/notation-fonts at some point.
+In journalctl there's just lightdm greeter core dump :/
