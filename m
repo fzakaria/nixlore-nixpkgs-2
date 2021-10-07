@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ilpianista" <ilpianista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing_bcachefs: 5.13-2021-07-08 -> 5.13.2021-09-22
-Date: Wed, 06 Oct 2021 23:50:21 +0000
-Message-ID: <138986.closed.1633564221@nixpkgs.nixlore.dev>
-In-Reply-To: <138986@nixpkgs.nixlore.dev>
-References: <138986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport 137264 to release 21.05
+Date: Thu, 07 Oct 2021 11:49:47 +0000
+Message-ID: <138941.c937717171@nixpkgs.nixlore.dev>
+In-Reply-To: <138941@nixpkgs.nixlore.dev>
+References: <138941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138986
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138941#issuecomment-937717171
+X-GitHub-Login: ilpianista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@benley @Mic92 up! what's blocking this?
