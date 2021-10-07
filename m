@@ -1,18 +1,31 @@
-From: "yellowgh0st" <yellowgh0st@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: crash loop on start inside vmware guest
-Date: Thu, 07 Oct 2021 09:21:50 +0000
-Message-ID: <140513.c937611907@nixpkgs.nixlore.dev>
-In-Reply-To: <140513@nixpkgs.nixlore.dev>
-References: <140513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: add 'graceful' configuration option
+Date: Thu, 07 Oct 2021 12:04:01 +0000
+Message-ID: <140278.rc724114046@nixpkgs.nixlore.dev>
+In-Reply-To: <140278.rc721172305@nixpkgs.nixlore.dev>
+References: <140278@nixpkgs.nixlore.dev> <140278.rc721172305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-937611907
-X-GitHub-Login: yellowgh0st
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140278#discussion_r724114046
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I currently have no idea besides trying to reproduce the issue in elementary OS 6 (to make sure this is not upstream issue) and try to use a different version of mutter and gnome-settings-daemon (to make sure this is not caused by 3.38 binding generation like #139404, to be honest I am not sure if this is really related in this case though), apologize for that.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -126,6 +126,19 @@ in {
+> [...]
+> +      default = false;
+> +
+> +      type = types.bool;
+> +
+> +      description = ''
+> +        Ignore errors during random seed operations. This can serve as a workaround
+> +        for systems on which the <literal>LoaderSystemToken</literal> EFI variable
+> +        is not writable, without disabling EFI variable access globally.
 
-As you suggest I'm pretty convinced it's one of these. It works for me before some changes handled by g-s-d are made.
-Unfortunately I had no time to do real debug :(
+My grief with this is that even upstream isn't happy with the name (https://github.com/systemd/systemd/pull/14083#discussion_r348703846), it was never changed, and it's semantics might still be in flux.
+
+If we now add a NixOS option, and the underlying semantics there change, it's really problematic.
+
+This probably shouldn't block introducing it, but we should probably at least add a note that this is somewhat squishy, and its meaning might change - causing unbootable systems…
