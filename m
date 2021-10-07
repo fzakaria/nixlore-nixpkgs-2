@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/33] home-assistant: remove pyjwt override
-Date: Thu, 07 Oct 2021 00:20:48 +0000
-Message-ID: <140821.patch.a9c0e1bfed01@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/33] python3Packages.pyvicare: 2.8.1 -> 2.9.1
+Date: Thu, 07 Oct 2021 00:20:49 +0000
+Message-ID: <140821.patch.3e02d644758f@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/a9c0e1bfed012fe94e5b823903f50516567a504c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/3e02d644758f3e17df129712eb098539aa0f6688
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f264e4dabcb4..f8cb082ba4ae 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -39,20 +39,6 @@ let
-       });
-     })
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index 7016fbbb9576..6db3eaae2bd2 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
+@@ -10,14 +10,14 @@
  
--    # Pinned due to API changes in pyjwt>=2.0
--    (self: super: {
--      pyjwt = super.pyjwt.overridePythonAttrs (oldAttrs: rec {
--        version = "1.7.1";
--        src = oldAttrs.src.override {
--          inherit version;
--          sha256 = "15hflax5qkw1v6nssk1r0wkj83jgghskcmn875m3wgvpzdvajncd";
--        };
--        disabledTests = [
--          "test_ec_verify_should_return_false_if_signature_invalid"
--        ];
--      });
--    })
--
-     # Pinned due to API changes in pyruckus>0.12
-     (self: super: {
-       pyruckus = super.pyruckus.overridePythonAttrs (oldAttrs: rec {
+ buildPythonPackage rec {
+   pname = "pyvicare";
+-  version = "2.8.1";
++  version = "2.9.1";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "somm15";
+     repo = "PyViCare";
+     rev = version;
+-    sha256 = "sha256-SmbsEN6vZ28ihgUggtcF2AjbmUVaqLLweh7cKipr6u4=";
++    sha256 = "sha256-Uzz2mWBT5BaMxYeR6YFIP1BqTWye1Hz9CTTg/bg4kSU=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
