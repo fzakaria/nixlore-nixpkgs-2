@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VScodium 1.55.0 not working on darwin
-Date: Sun, 03 Oct 2021 04:44:54 +0000
-Message-ID: <119360.closed.1633236294@nixpkgs.nixlore.dev>
-In-Reply-To: <119360@nixpkgs.nixlore.dev>
-References: <119360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Thu, 07 Oct 2021 16:04:59 +0000
+Message-ID: <119110.c937934971@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119360
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-937934971
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The lockfile problem might be fixed by https://github.com/NixOS/nixpkgs/pull/140701
