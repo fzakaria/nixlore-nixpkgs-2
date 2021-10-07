@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foot: 1.9.0 -> 1.9.2
-Date: Thu, 07 Oct 2021 14:18:59 +0000
-Message-ID: <140741.merged.1633616339@nixpkgs.nixlore.dev>
-In-Reply-To: <140741@nixpkgs.nixlore.dev>
-References: <140741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] cargo-criterion: 1.0.1 -> 1.1.0
+Date: Thu, 07 Oct 2021 14:22:49 +0000
+Message-ID: <140859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140741
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140859
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a76986ee0d46ea8074c9a8992df531dd90ac261.
+Bot-based backport to `release-21.05`, triggered by a label in #132077.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140859
+base-commit: 215c25348c2932c6205c1bb4220a28af5617d95f
