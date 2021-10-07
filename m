@@ -1,22 +1,36 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] superTuxKart: 1.2 -> 1.3
-Date: Thu, 07 Oct 2021 08:42:57 +0000
-Message-ID: <140804.c937581427@nixpkgs.nixlore.dev>
-In-Reply-To: <140804@nixpkgs.nixlore.dev>
-References: <140804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove changlinli from rstudio maintainers list
+Date: Thu, 07 Oct 2021 08:43:51 +0000
+Message-ID: <140844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140804#issuecomment-937581427
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140844
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` on Darwin is still failing for me but everything looks alright? Checking out the branch & `nix-build`ing STK works fine :man_shrugging:.
+###### Motivation for this change
 
-![Bildschirmfoto_2021-10-07_08-54-57](https://user-images.githubusercontent.com/23431373/136334442-c1c1e0a1-1105-43f0-a4f4-166794809108.png)
-![Bildschirmfoto_2021-10-07_09-44-12](https://user-images.githubusercontent.com/23431373/136344570-c66f11ab-c163-4030-8f91-3ff367d94400.png)
+I don't have bandwidth to actually maintain this package and respond to edits in a timely manner.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-For the x86_64-linux failure on OfBorg I'm even more clueless. It WorksForMe:tm:
+GitHub: https://github.com/NixOS/nixpkgs/pull/140844
+base-commit: 9544c029c082a7e545ec75c101f0202f18eb3874
