@@ -1,53 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] python3Packages.pysyncthru: 0.7.8 -> 0.7.10
-Date: Thu, 07 Oct 2021 00:20:37 +0000
-Message-ID: <140821.patch.8a5b11a4a970@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] python3Packages.pydeconz: 83 -> 84
+Date: Thu, 07 Oct 2021 00:20:38 +0000
+Message-ID: <140821.patch.e733d8ea0aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/8a5b11a4a9708cb1451c1affe303e77c6529d0bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/e733d8ea0aaf0f9fa67a6a89ec3cbcb9d51b0907
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysyncthru/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysyncthru/default.nix b/pkgs/development/python-modules/pysyncthru/default.nix
-index 67194d51cb2f..d5761bebee7f 100644
---- a/pkgs/development/python-modules/pysyncthru/default.nix
-+++ b/pkgs/development/python-modules/pysyncthru/default.nix
-@@ -3,13 +3,13 @@
- , buildPythonPackage
- , fetchFromGitHub
- , aiohttp
--, demjson
-+, demjson3
- , python
- }:
+diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
+index 07fe662f6ec0..54219e75735b 100644
+--- a/pkgs/development/python-modules/pydeconz/default.nix
++++ b/pkgs/development/python-modules/pydeconz/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "pysyncthru";
--  version = "0.7.8";
-+  version = "0.7.10";
+   pname = "pydeconz";
+-  version = "83";
++  version = "84";
+   disabled = pythonOlder "3.7";
  
-   disabled = isPy27;
- 
-@@ -17,12 +17,12 @@ buildPythonPackage rec {
-     owner = "nielstron";
-     repo = "pysyncthru";
-     rev = "release-${version}";
--    sha256 = "17k9dhnya4304gqmkyvvf94jvikmnkf2lqairl3rfrl7w68jm3vp";
-+    sha256 = "1c29w2ldrnq0vxr9cfa2pjhwdvrpw393c84khgg2y56jrkbidq53";
+   src = fetchFromGitHub {
+     owner = "Kane610";
+     repo = "deconz";
+     rev = "v${version}";
+-    sha256 = "0azpdgmfby8plsp22hy1ip9vzbnmvf9brmah7hcwkpypg31rb61y";
++    sha256 = "sha256-SVWz6r5UiAS7gCpkgN2Swy8dAon26XY9JZucV/eE0t8=";
    };
  
    propagatedBuildInputs = [
-     aiohttp
--    demjson
-+    demjson3
-   ];
- 
-   checkPhase = ''
