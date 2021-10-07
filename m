@@ -1,40 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] superTuxKart: 1.2 -> 1.3
-Date: Thu, 07 Oct 2021 20:47:02 +0000
-Message-ID: <140804.c938143793@nixpkgs.nixlore.dev>
-In-Reply-To: <140804@nixpkgs.nixlore.dev>
-References: <140804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 20:47:32 +0000
+Message-ID: <140627.rc724522038@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724458103@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724458103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140804#issuecomment-938143793
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724522038
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/license-expression/default.nix b/pkgs/development/python-modules/license-expression/default.nix
+> @@ -1,25 +1,37 @@
+> [...]
+> +    sha256 = "sha256-hwfYKKalo8WYFwPCsRRXNz+/F8/42PXA8jxbIQjJH/g=";
+>    };
+> -  postPatch = "patchShebangs ./configure";
+>  
+> -  propagatedBuildInputs = [ boolean-py ];
+> +  dontConfigure = true;
+> +
+> +  buildInputs = [
 
-  3 packages built:
-
-- angelscript
-- libopenglrecorder
-- superTuxKart
-
----
-
-Result of `nixpkgs-review pr 140804` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- angelscript
-- libopenglrecorder
-- superTuxKart
-
----
-
-Result of `nixpkgs-review pr 140804` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- angelscript
-- superTuxKart
+It worked as you expected. I might have made a typo as you said. Maybe nativeBuildInputs VS buildNativeInputs, not sure. Idk. Anyway, what a shame.
