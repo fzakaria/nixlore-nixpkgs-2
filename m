@@ -1,46 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/33] python3Packages.python-smarttub: 0.0.25 -> 0.0.27
-Date: Thu, 07 Oct 2021 00:20:50 +0000
-Message-ID: <140821.patch.45a9a24aee46@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/33] python3Packages.aiohue: 2.6.2 -> 2.6.3
+Date: Thu, 07 Oct 2021 00:20:51 +0000
+Message-ID: <140821.patch.10e0d2bd66df@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/45a9a24aee46ede11303cb79c9a1086b828c3673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/10e0d2bd66df608abd9ac773089a79c9f5b93ccb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-smarttub/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
-index 0d7a15aec918..b4c994b24560 100644
---- a/pkgs/development/python-modules/python-smarttub/default.nix
-+++ b/pkgs/development/python-modules/python-smarttub/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
+index e3ddee320274..645563495c35 100644
+--- a/pkgs/development/python-modules/aiohue/default.nix
++++ b/pkgs/development/python-modules/aiohue/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "python-smarttub";
--  version = "0.0.25";
-+  version = "0.0.27";
-   disabled = pythonOlder "3.8";
+   pname = "aiohue";
+-  version = "2.6.2";
++  version = "2.6.3";
  
-   src = fetchFromGitHub {
-     owner = "mdz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "13yf75vmn15g2hrbiv78mws96qbk40p5pz7vc6ljyp41y2lc9wpm";
-+    sha256 = "sha256-EoZn5yxj18hi4oEMuUcB5UN2xQFkLbSG/awp+Qh029E=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-qLs5k4hKdF0zCpgvYAi5V1VXT8rAwzxzlFpS2WYcpHk=";
++    sha256 = "sha256-zpwkDKPrE5TFZQO0A1ifTQ7n+TRFpXi3jai3h5plyGM=";
    };
  
    propagatedBuildInputs = [
-@@ -43,6 +43,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/mdz/python-smarttub";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
--    broken = pyjwt.version != "1.7.1";
-   };
- }
