@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godns: init at 2.5
-Date: Thu, 07 Oct 2021 14:46:35 +0000
-Message-ID: <140827.merged.1633617995@nixpkgs.nixlore.dev>
-In-Reply-To: <140827@nixpkgs.nixlore.dev>
-References: <140827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] cargo-criterion: 1.0.1 -> 1.1.0
+Date: Thu, 07 Oct 2021 14:47:55 +0000
+Message-ID: <140859.merged.1633618075@nixpkgs.nixlore.dev>
+In-Reply-To: <140859@nixpkgs.nixlore.dev>
+References: <140859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140859
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70088dc29994c32f8520150e34c6e57e8453f895.
+Merged into release-21.05 as ab54145047cc1ed52d6852c8d8bad017fd5b7dbe.
