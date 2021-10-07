@@ -1,49 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/33] python3Packages.netdisco: 2.9.0 -> 3.0.0
-Date: Thu, 07 Oct 2021 00:20:54 +0000
-Message-ID: <140821.patch.4540d8c3a777@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/33] python3Packages.pyatmo: 6.0.0 -> 6.1.0
+Date: Thu, 07 Oct 2021 00:20:55 +0000
+Message-ID: <140821.patch.cc31d9451411@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/4540d8c3a77750e40474ee3e77ec43a29a09d3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/cc31d94514110f6e2e91d547199dc32f4a42021f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/netdisco/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/netdisco/default.nix b/pkgs/development/python-modules/netdisco/default.nix
-index 08dc44a95c9a..0017483eca27 100644
---- a/pkgs/development/python-modules/netdisco/default.nix
-+++ b/pkgs/development/python-modules/netdisco/default.nix
-@@ -2,19 +2,24 @@
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index 5476cda31a18..bff5a9b6d14c 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "netdisco";
--  version = "2.9.0";
-+  version = "3.0.0";
+   pname = "pyatmo";
+-  version = "6.0.0";
++  version = "6.1.0";
  
-   disabled = !isPy3k;
+   disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-OpLFM+0ZmhggJ1SuLoSO+qWLcKcpS65sd7u2zkzPys4=";
-+    sha256 = "sha256-TbtZBILzd8zEYeAXQnB8y+jx0tGyhXivkdybf+vNy9I=";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "jabesq";
+     repo = "pyatmo";
+     rev = "v${version}";
+-    sha256 = "sha256-PFVa2koLaoiaZ9uqSeFwLy/nVHCQBOlRXNsRmgXrWIo=";
++    sha256 = "sha256-Iscnv3hfYa8QFiXMUN334Muo0oGqnnK11RPNxQJggG0=";
    };
  
-   propagatedBuildInputs = [ requests zeroconf ];
- 
-   checkInputs = [ pytestCheckHook ];
- 
-+  disabledTestPaths = [
-+    # Broken due to removed discoverables in https://github.com/home-assistant-libs/netdisco/commit/477db5a1dc93919a6c5bd61b4b1d3c80e75785bd
-+    "tests/test_xboxone.py"
-+  ];
-+
-   pythonImportsCheck = [
-     "netdisco"
-     "netdisco.discovery"
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
