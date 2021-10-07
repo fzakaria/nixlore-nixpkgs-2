@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] systemd: add missing TPM2 build dependencies
-Date: Thu, 07 Oct 2021 13:20:40 +0000
-Message-ID: <139864.rc724173406@nixpkgs.nixlore.dev>
-In-Reply-To: <139864.rc724069448@nixpkgs.nixlore.dev>
-References: <139864@nixpkgs.nixlore.dev> <139864.rc724069448@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 13:24:15 +0000
+Message-ID: <139864.rc724176537@nixpkgs.nixlore.dev>
+In-Reply-To: <139864.rc724069052@nixpkgs.nixlore.dev>
+References: <139864@nixpkgs.nixlore.dev> <139864.rc724069052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#discussion_r724173406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139864#discussion_r724176537
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/systemd-cryptenroll.nix b/nixos/tests/systemd-cryptenroll.nix
 > @@ -0,0 +1,50 @@
 > [...]
-> +    machine.succeed("test -e /dev/tpmrm0")
-> +    machine.succeed("systemd-cryptenroll --tpm2-device=list")
-> +    machine.succeed("echo -n lukspass | cryptsetup luksFormat -q /dev/vdb -")
-> +    machine.succeed("PASSWORD=lukspass systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/vdb")
-> +    machine.fail("PASSWORD=wrongpass systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/vdb")
-> +    machine.succeed("${pkgs.systemd}/lib/systemd/systemd-cryptsetup attach luks /dev/vdb - tpm2-device=auto")
-> +    machine.succeed("mkfs.ext4 /dev/mapper/luks")
 > +    machine.succeed("echo 'luks /dev/vdb - tpm2-device=auto' >> /etc/crypttab")
+> +    machine.shutdown()
+> +    # previously started swtpm instance exited with VM shutdown
+> +    start_swtpm()
+> +    machine.wait_for_unit("systemd-cryptsetup@luks.service")
+> +    machine.succeed("mkdir -p /tmp/luks")
+> +    machine.succeed("mount /dev/mapper/luks /tmp/luks")
+> +    machine.succeed("systemd-cryptenroll --wipe-slot=tpm2 /dev/vdb")
 
-No, not before every comment, but to split logical blocks - and I'd consider adding it to crypttab, then rebooting (and bringing the tpm stuff backup) one of these logical blocks - hence the proposal to add a newline before the "adding to crypttab" comment.
+Yeah, I initially missed that part. We mix state and the socket file.
+
+I'd propose using something like `/tmp/swtpm-sock` for the socket, but a `tempfile.TemporaryDirectory` for the state.
