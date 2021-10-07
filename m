@@ -1,15 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.8 -> 5.0.0
-Date: Thu, 07 Oct 2021 21:58:28 +0000
-Message-ID: <140707.merged.1633643908@nixpkgs.nixlore.dev>
-In-Reply-To: <140707@nixpkgs.nixlore.dev>
-References: <140707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpx: 1.6.0 -> 1.7.1
+Date: Thu, 07 Oct 2021 21:59:11 +0000
+Message-ID: <140622.rc724562750@nixpkgs.nixlore.dev>
+In-Reply-To: <140622.patch.2b39d083ba5e@nixpkgs.nixlore.dev>
+References: <140622@nixpkgs.nixlore.dev> <140622.patch.2b39d083ba5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140622#discussion_r724562750
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada0046cb396e988011f3baeb885795119ea0585.
+> diff --git a/pkgs/development/libraries/hpx/default.nix b/pkgs/development/libraries/hpx/default.nix
+> @@ -1,17 +1,20 @@
+> [...]
+>      rev = version;
+> -    sha256 = "sha256-Fkntfk5AaWtS1x0fXfLSWW/9tvKcCBi1COqgNxurPmk=";
+> +    sha256 = "1knx7kr8iw4b7nh116ygd00y68y84jjb4fj58jkay7n5qlrxh604";
+>    };
+>  
+> -  buildInputs = [ boost hwloc gperftools ];
+> +  boost = boost175;
+> +  asio_override = asio.override { boost = boost175; };
+
+This should be moved to top-level.
+
+```suggestion
+  boost = boost175;
+  asio = asio.override { boost = boost175; };
+```
