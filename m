@@ -1,15 +1,26 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling Clang_12 for aarch64
-Date: Thu, 07 Oct 2021 08:13:18 +0000
-Message-ID: <140813.c937559046@nixpkgs.nixlore.dev>
-In-Reply-To: <140813@nixpkgs.nixlore.dev>
-References: <140813@nixpkgs.nixlore.dev>
+Subject: pkg request: poweralertd: "UPower-powered power alerter"
+Date: Thu, 07 Oct 2021 08:20:08 +0000
+Message-ID: <140842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140813#issuecomment-937559046
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140842
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to use clang 12 to compile for aarch64 from your current system, you might instead want `pkgsCross.aarch64-multiplatform.buildPackages.clang_12`. This is already built for cross-trunk so it should be in the cache.
+**Project description**
+>Gives you power notifications as you need them. Just run it.
+
+>Depends on UPower and a notification daemon such as mako.
+
+**Metadata**
+
+* homepage URL: https://sr.ht/~kennylevinsen/poweralertd/
+* source URL: https://sr.ht/~kennylevinsen/poweralertd/
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/140842
