@@ -1,27 +1,27 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Thu, 07 Oct 2021 19:51:16 +0000
-Message-ID: <140627.rc724485537@nixpkgs.nixlore.dev>
-In-Reply-To: <140627.rc724459428@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev> <140627.rc724459428@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 19:51:29 +0000
+Message-ID: <140627.rc724485695@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc724458310@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc724458310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724485537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724485695
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/mypy-zope/default.nix b/pkgs/development/python-modules/mypy-zope/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  version = "0.7.0";
 > +
 > +  src = fetchPypi {
 > +    inherit pname version;
-> +    sha256 = "49b0169fe05233db19997ec94474cbf4c5369095523416e85c9a0317f8b22c85";
+> +    sha256 = "8eea53a0ecce8bce433527d1cccb4e2e32da07b730f4730c6a503ebddf297520";
 > +  };
 > +
-> +  dontConfigure = true;
+> +  postPatch = ''
+> +    sed -i "s/mypy==0.910/mypy/" setup.cfg
 
 Done
