@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] time-ghc-modules: init at 1.0.0
-Date: Thu, 07 Oct 2021 19:42:43 +0000
-Message-ID: <140847.rc724480161@nixpkgs.nixlore.dev>
-In-Reply-To: <140847.patch.39818a0c2cb5@nixpkgs.nixlore.dev>
-References: <140847@nixpkgs.nixlore.dev> <140847.patch.39818a0c2cb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpn-slice: 0.14 -> 0.15, add update-script
+Date: Thu, 07 Oct 2021 19:43:26 +0000
+Message-ID: <140702.rc724480680@nixpkgs.nixlore.dev>
+In-Reply-To: <140702.patch.3ff3ec989cd9@nixpkgs.nixlore.dev>
+References: <140702@nixpkgs.nixlore.dev> <140702.patch.3ff3ec989cd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140847#discussion_r724480161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702#discussion_r724480680
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/time-ghc-modules/default.nix b/pkgs/development/tools/time-ghc-modules/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+> @@ -22,4 +22,10 @@ buildPythonApplication rec {
 > [...]
-> +  version = "1.0.0";
+>      maintainers = with maintainers; [ jdbaldry ];
+>    };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "codedownio";
-> +    repo = "time-ghc-modules";
-> +    rev = version;
-> +    sha256 = "sha256:1fa1lz0r8s8q664z4303y3b9jqa6d7wv53bnh7pifj0fm45xqznp";
-> +    fetchSubmodules = true;
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = pname;
+> +    };
+> +  };
 
-Repo does not contain any submodules.
+First this belongs before meta because meta is always last and second you can just use nix-update which does not require any code changes.
