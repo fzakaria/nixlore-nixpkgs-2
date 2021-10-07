@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/contributing: add lib.optional
-Date: Wed, 06 Oct 2021 10:21:51 +0000
-Message-ID: <121251.c935917447@nixpkgs.nixlore.dev>
-In-Reply-To: <121251@nixpkgs.nixlore.dev>
-References: <121251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add support for Plasma Mobile
+Date: Thu, 07 Oct 2021 01:11:56 +0000
+Message-ID: <121345.c937365433@nixpkgs.nixlore.dev>
+In-Reply-To: <121345@nixpkgs.nixlore.dev>
+References: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121251#issuecomment-935917447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#issuecomment-937365433
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, missed them.
+This latest push includes changes from #130151, in addition to the *Plasma Mobile shell* additions.
 
-Spell checker does not work great because they highlight every other technical word.
+This should represent the state of the start for Plasma Mobile on NixOS.
