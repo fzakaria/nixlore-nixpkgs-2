@@ -1,27 +1,36 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godns: init at 2.5
-Date: Thu, 07 Oct 2021 04:50:27 +0000
-Message-ID: <140827.rc723846253@nixpkgs.nixlore.dev>
-In-Reply-To: <140827.rc723834451@nixpkgs.nixlore.dev>
-References: <140827@nixpkgs.nixlore.dev> <140827.rc723834451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pybind11: 2.7.1 -> 2.8.0
+Date: Thu, 07 Oct 2021 05:03:29 +0000
+Message-ID: <140831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827#discussion_r723846253
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140831
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "godns";
-> +  version = "2.5";
-> +  src = fetchgit {
-> +    url = "https://github.com/TimothyYe/godns";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-ia0FmV2KlFPh9gmKOqVxiStgmBbX9vUIc7KllpUt44Q=";
-> +  };
 
-Thank you! I have changed it to using `fetchFromGitHub`.
+###### Motivation for this change
+https://github.com/pybind/pybind11/releases/tag/v2.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140831
+base-commit: ae9f8ec1b6b639963a3837358a49dbd6f8e7383f
