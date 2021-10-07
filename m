@@ -1,127 +1,77 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests: add moosefs test
-Date: Thu, 07 Oct 2021 20:34:00 +0000
-Message-ID: <140891.patch.b74dc1a2308f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc: add moosefs module to release notes
+Date: Thu, 07 Oct 2021 20:34:01 +0000
+Message-ID: <140891.patch.d86fef1a5728@nixpkgs.nixlore.dev>
 In-Reply-To: <140891@nixpkgs.nixlore.dev>
 References: <140891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891/commits/b74dc1a2308feeedb93e56c6f33e45d5b9812c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891/commits/d86fef1a57282cd1891688b540caf5caa1127eb4
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/moosefs.nix   | 89 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 nixos/tests/moosefs.nix
+ nixos/doc/manual/from_md/release-notes/rl-2205.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2205.section.md          | 3 +++
+ nixos/modules/services/network-filesystems/moosefs.nix     | 3 ---
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 62bc8acef606..222516db129c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -303,6 +303,7 @@ in
-   moodle = handleTest ./moodle.nix {};
-   morty = handleTest ./morty.nix {};
-   mosquitto = handleTest ./mosquitto.nix {};
-+  moosefs = handleTest ./moosefs.nix {};
-   mpd = handleTest ./mpd.nix {};
-   mpv = handleTest ./mpv.nix {};
-   mumble = handleTest ./mumble.nix {};
-diff --git a/nixos/tests/moosefs.nix b/nixos/tests/moosefs.nix
-new file mode 100644
-index 000000000000..0dc08748b828
---- /dev/null
-+++ b/nixos/tests/moosefs.nix
-@@ -0,0 +1,89 @@
-+import ./make-test-python.nix ({ pkgs, ... } :
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 9f5279732fe4..06e776253cc8 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -162,6 +162,13 @@
+           <link linkend="opt-services.baget.enable">services.baget</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://moosefs.com">moosefs</link>, fault
++          tolerant petabyte distributed file system. Available as
++          <link linkend="opt-services.moosefs">moosefs</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://github.com/ThomasLeister/prosody-filer">prosody-filer</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index 629672259b21..96ae0b4c5a45 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -49,6 +49,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [BaGet](https://loic-sharma.github.io/BaGet/), a lightweight NuGet and symbol server. Available at [services.baget](#opt-services.baget.enable).
+ 
++- [moosefs](https://moosefs.com), fault tolerant petabyte distributed file system.
++  Available as [moosefs](#opt-services.moosefs).
 +
-+let
-+  master = { pkgs, ... } : {
-+    # data base is stored in memory
-+    # server crashes with default memory size
-+    virtualisation.memorySize = 1024;
-+
-+    services.moosefs.master = {
-+      enable = true;
-+      openFirewall = true;
-+      exports = [
-+        "* / rw,alldirs,admin,maproot=0:0"
-+        "* . rw"
-+      ];
-+    };
-+  };
-+
-+  chunkserver = { pkgs, ... } : {
-+    virtualisation.emptyDiskImages = [ 4096 ];
-+    boot.initrd.postDeviceCommands = ''
-+      ${pkgs.e2fsprogs}/bin/mkfs.ext4 -L data /dev/vdb
-+    '';
-+
-+    fileSystems = pkgs.lib.mkVMOverride {
-+      "/data" = {
-+        device = "/dev/disk/by-label/data";
-+        fsType = "ext4";
-+      };
-+    };
-+
-+    services.moosefs = {
-+      masterHost = "master";
-+      chunkserver = {
-+        openFirewall = true;
-+        enable = true;
-+        hdds = [ "~/data" ];
-+      };
-+    };
-+  };
-+
-+  metalogger = { pkgs, ... } : {
-+    services.moosefs = {
-+      masterHost = "master";
-+      metalogger.enable = true;
-+    };
-+  };
-+
-+  client = { pkgs, ... } : {
-+    services.moosefs.client.enable = true;
-+  };
-+
-+in {
-+  name = "moosefs";
-+
-+  nodes= {
-+    inherit master;
-+    inherit metalogger;
-+    chunkserver1 = chunkserver;
-+    chunkserver2 = chunkserver;
-+    client1 = client;
-+    client2 = client;
-+  };
-+
-+  testScript = ''
-+    # prepare master server
-+    master.start()
-+    master.wait_for_unit("multi-user.target")
-+    master.succeed("mfsmaster-init")
-+    master.succeed("systemctl restart mfs-master")
-+    master.wait_for_unit("mfs-master.service")
-+
-+    metalogger.wait_for_unit("mfs-metalogger.service")
-+
-+    for chunkserver in [chunkserver1, chunkserver2]:
-+        chunkserver.wait_for_unit("multi-user.target")
-+        chunkserver.succeed("chown moosefs:moosefs /data")
-+        chunkserver.succeed("systemctl restart mfs-chunkserver")
-+        chunkserver.wait_for_unit("mfs-chunkserver.service")
-+
-+    for client in [client1, client2]:
-+        client.wait_for_unit("multi-user.target")
-+        client.succeed("mkdir /moosefs")
-+        client.succeed("mount -t moosefs master:/ /moosefs")
-+
-+    client1.succeed("echo test > /moosefs/file")
-+    client2.succeed("grep test /moosefs/file")
-+  '';
-+})
+ - [prosody-filer](https://github.com/ThomasLeister/prosody-filer), a server for handling XMPP HTTP Upload requests. Available at [services.prosody-filer](#opt-services.prosody-filer.enable).
+ 
+ - [timetagger](https://timetagger.app), an open source time-tracker with an intuitive user experience and powerful reporting. [services.timetagger](options.html#opt-services.timetagger.enable).
+diff --git a/nixos/modules/services/network-filesystems/moosefs.nix b/nixos/modules/services/network-filesystems/moosefs.nix
+index bbaa17c080d5..88b2ada37e75 100644
+--- a/nixos/modules/services/network-filesystems/moosefs.nix
++++ b/nixos/modules/services/network-filesystems/moosefs.nix
+@@ -8,7 +8,6 @@ let
+   mfsUser = if cfg.runAsUser then "moosefs" else "root";
+ 
+   settingsFormat = let
+-
+     listSep = " ";
+     allowedTypes = with types; [ bool int float str ];
+     valueToString = val:
+@@ -100,7 +99,6 @@ in {
+           default = false;
+         };
+ 
+-
+         exports = mkOption {
+           type = with types; listOf str;
+           default = null;
+@@ -249,4 +247,3 @@ in {
+       ( systemdService "chunkserver" { Restart = "on-abnormal"; } chunkserverCfg );
+     };
+ }
+-
