@@ -1,25 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.5.6 -> 10.5.8
-Date: Thu, 07 Oct 2021 21:27:45 +0000
-Message-ID: <140885.c938168426@nixpkgs.nixlore.dev>
-In-Reply-To: <140885@nixpkgs.nixlore.dev>
-References: <140885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: support proxy
+Date: Thu, 07 Oct 2021 21:27:47 +0000
+Message-ID: <140746.rc724546246@nixpkgs.nixlore.dev>
+In-Reply-To: <140746.patch.57a1b8476b0d@nixpkgs.nixlore.dev>
+References: <140746@nixpkgs.nixlore.dev> <140746.patch.57a1b8476b0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140885#issuecomment-938168426
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140746#discussion_r724546246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+> @@ -15,28 +35,44 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ] ++ lib.optionals (enableProxyServer || enableProxyClient) [
+> +      jsoncpp
+> +      restinio
+> +      http-parser
+> +      openssl
+> +      fmt
+>      ] ++ lib.optionals stdenv.isDarwin [
+>        darwin.apple_sdk.frameworks.Security
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-140885-to-release-21.05 origin/release-21.05
-cd .worktree/backport-140885-to-release-21.05
-git checkout -b backport-140885-to-release-21.05
-ancref=$(git merge-base ba24275f11eeb9b7f1145c554e791f8d6ff2c262 1a534754569d1f7c6f1e2a74f61ada46556d2d4b)
-git cherry-pick -x $ancref..1a534754569d1f7c6f1e2a74f61ada46556d2d4b
+```suggestion
+      Security
 ```
+darwin should like pkgs not be used as an input.
