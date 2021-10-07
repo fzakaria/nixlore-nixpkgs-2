@@ -1,39 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/33] python3Packages.aiohomekit: 0.6.2 -> 0.6.3
-Date: Thu, 07 Oct 2021 00:20:32 +0000
-Message-ID: <140821.patch.b74834c3a396@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/33] python3Packages.zwave-js-server-python: 0.30.0 -> 0.31.1
+Date: Thu, 07 Oct 2021 00:20:33 +0000
+Message-ID: <140821.patch.41dbe2e5060e@nixpkgs.nixlore.dev>
 In-Reply-To: <140821@nixpkgs.nixlore.dev>
 References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/b74834c3a396807ce0a32d622fbbab772f91ad88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821/commits/41dbe2e5060e9e894c2a07f2a06fe3a085bcee72
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 4561b79f4ae3..562a39a96f08 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index a37ee67ed828..9c6be739be8a 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "0.6.2";
-+  version = "0.6.3";
-   format = "pyproject";
+   pname = "zwave-js-server-python";
+-  version = "0.30.0";
++  version = "0.31.1";
+   disabled = pythonOlder "3.8";
  
-   src = fetchFromGitHub {
-     owner = "Jc2k";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
      repo = pname;
      rev = version;
--    sha256 = "16lfav83g12vzs3ssfva7chcqqb7xdx54djwfwyn9xcwfaa7cwhw";
-+    sha256 = "sha256-XBinbhYUB9BuQxxmWfZUw276uNam4DgBpiCAjT7KDlg=";
+-    sha256 = "sha256-KYMq0qDVLHzgaYljwYeK58aggD5kBAI1J/RsirGcVvs=";
++    sha256 = "sha256-lGsG4Q1VcJlj1cZn3j6ZnuZ30SmlBcds3ROZkZEVPCU=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
