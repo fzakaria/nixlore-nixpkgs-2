@@ -1,20 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgrss: support cross-compilation
-Date: Thu, 07 Oct 2021 19:19:04 +0000
-Message-ID: <140877.rc724464995@nixpkgs.nixlore.dev>
-In-Reply-To: <140877.rc724460087@nixpkgs.nixlore.dev>
-References: <140877@nixpkgs.nixlore.dev> <140877.rc724460087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rainbowstream: 1.5.2 -> 1.5.5
+Date: Thu, 07 Oct 2021 19:20:57 +0000
+Message-ID: <140857.merged.1633634457@nixpkgs.nixlore.dev>
+In-Reply-To: <140857@nixpkgs.nixlore.dev>
+References: <140857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140877#discussion_r724464995
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgrss/default.nix b/pkgs/development/libraries/libgrss/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, fetchpatch, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome }:
-> +{ lib, stdenv, fetchurl, fetchpatch, pkg-config, vala, gobject-introspection, gtk-doc, docbook_xsl, docbook_xml_dtd_412, glib, libxml2, libsoup, gnome, buildPackages }:
-
-It's indeed better to split it up, done.
+Merged into master as 07d5c348c84fd08b53df62d3b61186d6f5b3bc69.
