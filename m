@@ -1,15 +1,20 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Subject: [PATCH 0/7] [Backport release-21.05] Kernels 2021-10-07
 Date: Thu, 07 Oct 2021 22:04:24 +0000
-Message-ID: <140792.c938188088@nixpkgs.nixlore.dev>
-In-Reply-To: <140792@nixpkgs.nixlore.dev>
-References: <140792@nixpkgs.nixlore.dev>
+Message-ID: <140903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-938188088
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140903
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea but could https://virtio-fs.gitlab.io/ be an alternative?
+Bot-based backport to `release-21.05`, triggered by a label in #140765.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140903
+base-commit: 96cf5a2b2d4486f9559a429e48d55ed017134824
