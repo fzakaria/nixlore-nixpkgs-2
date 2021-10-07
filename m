@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [darwin] rustPlatform.buildRustPackage: do not add libiconv to buildInputs
-Date: Wed, 06 Oct 2021 12:02:59 +0000
-Message-ID: <122231.c936103942@nixpkgs.nixlore.dev>
-In-Reply-To: <122231@nixpkgs.nixlore.dev>
-References: <122231@nixpkgs.nixlore.dev>
+Subject: Re: size_ < capacity_' failed. error trying to install chromium package
+Date: Thu, 07 Oct 2021 19:11:55 +0000
+Message-ID: <122504.c938079416@nixpkgs.nixlore.dev>
+In-Reply-To: <122504@nixpkgs.nixlore.dev>
+References: <122504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122231#issuecomment-936103942
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122504#issuecomment-938079416
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From a quick look, lorri seems to use Carnix? Carnix doesn't use `buildRustPackage`, but `buildRusetCrate`, so an override needs to be added to
-
-The PR I linked actually switches it over to crate2nix since carnix is super out of date at this point and failed with the newer lock file format.
+Please reopen if still an issue.
