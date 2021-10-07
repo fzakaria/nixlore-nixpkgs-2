@@ -1,27 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
-Date: Thu, 07 Oct 2021 08:50:13 +0000
-Message-ID: <140769.rc723979077@nixpkgs.nixlore.dev>
-In-Reply-To: <140769.rc723602705@nixpkgs.nixlore.dev>
-References: <140769@nixpkgs.nixlore.dev> <140769.rc723602705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] home-assistant: 2021.9.7 -> 2021.10.0
+Date: Thu, 07 Oct 2021 08:52:15 +0000
+Message-ID: <140821.merged.1633596735@nixpkgs.nixlore.dev>
+In-Reply-To: <140821@nixpkgs.nixlore.dev>
+References: <140821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#discussion_r723979077
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140821
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-> @@ -1,26 +1,58 @@
-> [...]
->    vendorSha256 = null;
->  
->    subPackages = [ "." ];
->  
->    ldflags = [ "-s" "-w" "-X github.com/open-policy-agent/opa/version.Version=${version}" ];
->  
-> +  preBuild = lib.optionalString (tags != [ ]) ''
-> +    buildFlagsArray+=("-tags=${lib.concatStringsSep " " tags}")
-
-Ah I thought I looked in buildGoModule for that :upside_down_face:
+Merged into master as a0382501f8086bdd70ed1ef34570e114a5b0073c.
