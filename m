@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.phonenumbers: 8.12.33 -> 8.12.34
-Date: Thu, 07 Oct 2021 12:10:38 +0000
-Message-ID: <140856.patch.7efffa6104f8@nixpkgs.nixlore.dev>
-In-Reply-To: <140856@nixpkgs.nixlore.dev>
-References: <140856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rainbowstream: 1.5.2 -> 1.5.5
+Date: Thu, 07 Oct 2021 12:19:41 +0000
+Message-ID: <140857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140856/commits/7efffa6104f84f9e0874c0710da370486236302c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 1.5.5
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 2e3a0cb2c7ce..39c7e077a628 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.12.33";
-+  version = "8.12.34";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "de3d5a3cb421c7421f584bb13cb9287e23ee2dd97d832fc35c9b55b96a576a3c";
-+    sha256 = "2d0f3db2944130f4a842f37a3b252f4a32cc0454a1a2e992c6480c7c17f1b121";
-   };
- 
-   checkInputs = [
+- Fix build (https://hydra.nixos.org/build/155331033)
+- Add `pythonImportsCheck`
+- Run `nixpkgs-fmt`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140857
+base-commit: 708694e0813499346bb3b01abccd9d943e63d5b8
