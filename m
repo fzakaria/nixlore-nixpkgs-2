@@ -1,17 +1,26 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ivmai" <ivmai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling Clang_12 for aarch64
-Date: Thu, 07 Oct 2021 06:18:20 +0000
-Message-ID: <140813.c937484528@nixpkgs.nixlore.dev>
-In-Reply-To: <140813@nixpkgs.nixlore.dev>
-References: <140813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boehmgc: 8.0.4 -> 8.0.6
+Date: Thu, 07 Oct 2021 06:18:21 +0000
+Message-ID: <140800.rc723876906@nixpkgs.nixlore.dev>
+In-Reply-To: <140800.rc723855708@nixpkgs.nixlore.dev>
+References: <140800@nixpkgs.nixlore.dev> <140800.rc723855708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140813#issuecomment-937484528
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140800#discussion_r723876906
+X-GitHub-Login: ivmai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-llvm works (unstable), but haven't tried clang yet. This always requires you to build it yourself, since the cache doesn't contain (much) cross-compiled packages.
+> diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+> @@ -22,8 +22,7 @@ stdenv.mkDerivation rec {
+>      export NIX_CFLAGS_COMPILE+=" -D_GNU_SOURCE -DUSE_MMAP -DHAVE_DL_ITERATE_PHDR"
+>    '';
+>  
+> -  patches = # https://github.com/ivmai/bdwgc/pull/208
+> -    lib.optional stdenv.hostPlatform.isRiscV ./riscv.patch
+> +  patches =
+>      # boehm-gc whitelists GCC threading models
+>      ++ lib.optional stdenv.hostPlatform.isMinGW ./mcfgthread.patch;
 
-See also https://nixpk.gs/pr-tracker.html?pr=136923 for the llvm package.
+Fixed.
