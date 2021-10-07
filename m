@@ -1,27 +1,20 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godns: init at 2.5
-Date: Thu, 07 Oct 2021 12:21:34 +0000
-Message-ID: <140827.rc724126048@nixpkgs.nixlore.dev>
-In-Reply-To: <140827.rc724095050@nixpkgs.nixlore.dev>
-References: <140827@nixpkgs.nixlore.dev> <140827.rc724095050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rainbowstream: 1.5.2 -> 1.5.5
+Date: Thu, 07 Oct 2021 12:22:39 +0000
+Message-ID: <140857.c937740343@nixpkgs.nixlore.dev>
+In-Reply-To: <140857@nixpkgs.nixlore.dev>
+References: <140857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827#discussion_r724126048
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140857#issuecomment-937740343
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  ldflags = [ "-X main.Version=${version}" ];
-> +
-> +  meta = with lib; {
-> +    description = "A dynamic DNS client tool supports AliDNS, Cloudflare, Google Domains, DNSPod, HE.net & DuckDNS & DreamHost, etc";
-> +    homepage = "https://github.com/TimothyYe/godns";
-> +    license = licenses.asl20;
-> +    maintainers = with lib.maintainers; [ yinfeng ];
+Result of `nixpkgs-review pr 140857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your suggestions!
+  2 packages built:
+
+- python38Packages.rainbowstream
+- python39Packages.rainbowstream
