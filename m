@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ambee: 0.3.0 -> 0.4.0
-Date: Thu, 07 Oct 2021 20:49:53 +0000
-Message-ID: <140893.patch.ba81f10fcefa@nixpkgs.nixlore.dev>
-In-Reply-To: <140893@nixpkgs.nixlore.dev>
-References: <140893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bareos: 17.2.7 -> 20.0.3
+Date: Thu, 07 Oct 2021 20:51:27 +0000
+Message-ID: <140834.rc724524609@nixpkgs.nixlore.dev>
+In-Reply-To: <140834.rc724494035@nixpkgs.nixlore.dev>
+References: <140834@nixpkgs.nixlore.dev> <140834.rc724494035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140893/commits/ba81f10fcefaeaf4bf021c031ff51f41f24bc3c9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140834#discussion_r724524609
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ambee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/backup/bareos/default.nix b/pkgs/tools/backup/bareos/default.nix
+> @@ -1,82 +1,106 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, pkg-config
+> +, rpcsvc-proto
+> +, libtirpc
+> +, gtest
+> +, gmock ? null # not available on darwin
 
-diff --git a/pkgs/development/python-modules/ambee/default.nix b/pkgs/development/python-modules/ambee/default.nix
-index 2649d0fdd0b1..203254717933 100644
---- a/pkgs/development/python-modules/ambee/default.nix
-+++ b/pkgs/development/python-modules/ambee/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "ambee";
--  version = "0.3.0";
-+  version = "0.4.0";
-   disabled = pythonOlder "3.8";
-   format = "pyproject";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-ambee";
-     rev = "v${version}";
--    sha256 = "0vivzpfsmb4gy7k5wlbk5ylkpqy4jhki9lbgxyrrqj5yhhzz6cwy";
-+    sha256 = "sha256-2wX2CLr6kdVw2AGPW6DmYI2OBfQFI/iWVorok2d3wx4=";
-   };
- 
-   nativeBuildInputs = [
+The eval failure:
+
+```
+checking Nixpkgs on aarch64-darwin
+error: while evaluating 'callPackageWith' at /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/lib/customisation.nix:117:35, called from /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/pkgs/top-level/all-packages.nix:3600:12:
+while evaluating 'makeOverridable' at /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/lib/customisation.nix:67:24, called from /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/lib/customisation.nix:121:8:
+anonymous function at /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/pkgs/tools/backup/bareos/default.nix:1:1 called without required argument 'gmock', at /nix/store/zwycr9rym5yfw8ipsrgchl3gkigd32cb-source/lib/customisation.nix:69:16
+builder for '/nix/store/i071y4si4h5a562xk0rvd3r9g3fndi66-nixpkgs-release-checks.drv' failed with exit code 1
+```
+
+So, it looks like that CI check is trying to eval this derivation on darwin, even though meta.platforms doesn't list darwin.
+
+One possible explanation: the previous version of this derivation _did_ ship for both linux and darwin. Maybe the eval step is using a cached map of which packages are valid where? I plan to try and re-add darwin support in a followup, but the changes were substantial enough that I wanted to make the broken->not-broken rewrite transition first.
