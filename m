@@ -1,34 +1,27 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmidecode: support cross-compilation
-Date: Thu, 07 Oct 2021 19:09:17 +0000
-Message-ID: <140878.patch.8fc6a95bff21@nixpkgs.nixlore.dev>
-In-Reply-To: <140878@nixpkgs.nixlore.dev>
-References: <140878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Thu, 07 Oct 2021 19:10:02 +0000
+Message-ID: <140627.rc724459314@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140878/commits/8fc6a95bff210c6465f242f87b9dc36afd24d972
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r724459314
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dmidecode/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "49b0169fe05233db19997ec94474cbf4c5369095523416e85c9a0317f8b22c85";
+> +  };
+> +
+> +  dontConfigure = true;
+> +
+> +  buildInputs = [
 
-diff --git a/pkgs/os-specific/linux/dmidecode/default.nix b/pkgs/os-specific/linux/dmidecode/default.nix
-index a12d97280f19..ae4e19ef0f84 100644
---- a/pkgs/os-specific/linux/dmidecode/default.nix
-+++ b/pkgs/os-specific/linux/dmidecode/default.nix
-@@ -53,7 +53,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  makeFlags = [ "prefix=$(out)" ];
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://www.nongnu.org/dmidecode/";
+nativeBuildInputs
