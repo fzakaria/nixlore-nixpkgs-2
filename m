@@ -1,39 +1,36 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: 2.3.15 -> 2.3.16
-Date: Thu, 07 Oct 2021 16:18:39 +0000
-Message-ID: <140868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: 2.3.15 -> 2.3.16
+Date: Thu, 07 Oct 2021 16:18:40 +0000
+Message-ID: <140868.patch.202554980aec@nixpkgs.nixlore.dev>
+In-Reply-To: <140868@nixpkgs.nixlore.dev>
+References: <140868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140868/commits/202554980aec22f35078bf4c0878e2a0974cb2ce
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release
-That also happen to fix the sandbox dns resolution failures NixOS/nix#5228
-
-I believe (hope) this should fix the build failures we're seeing over at https://r13y.com
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140868
-base-commit: 6755a884b24038a73dd4c8022dbb05375feef0a7
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index a07c503a845c..e000346666cc 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -220,10 +220,10 @@ in rec {
+ 
+   nixStable = callPackage common (rec {
+     pname = "nix";
+-    version = "2.3.15";
++    version = "2.3.16";
+     src = fetchurl {
+       url = "https://nixos.org/releases/nix/${pname}-${version}/${pname}-${version}.tar.xz";
+-      sha256 = "sha256-N+MxClX94eUOfUMh0puRgNHp16+cjSEdtqZn5u5OtBA=";
++      sha256 = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
+     };
+ 
+     boehmgc = boehmgc_nix;
