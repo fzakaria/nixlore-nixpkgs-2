@@ -1,34 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python39Packages.*: cleanups
-Date: Thu, 07 Oct 2021 18:46:58 +0000
-Message-ID: <140875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python39Packages.plaster-pastedeploy: add meta, switch to pytestCheckHook
+Date: Thu, 07 Oct 2021 18:46:59 +0000
+Message-ID: <140875.patch.68370cf310bc@nixpkgs.nixlore.dev>
+In-Reply-To: <140875@nixpkgs.nixlore.dev>
+References: <140875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140875/commits/68370cf310bc18c53631e92d5e3cd77aaba52187
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140875
-base-commit: 16d0a1310cea49db28683d7c473e42bf27b2ebe9
+ .../plaster-pastedeploy/default.nix           | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plaster-pastedeploy/default.nix b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
+index 57b4e2f1b1b2..84a85de82057 100644
+--- a/pkgs/development/python-modules/plaster-pastedeploy/default.nix
++++ b/pkgs/development/python-modules/plaster-pastedeploy/default.nix
+@@ -1,10 +1,14 @@
+-{ buildPythonPackage, fetchPypi, fetchpatch
+-, plaster, pastedeploy
+-, pytest, pytest-cov
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchpatch
++, plaster
++, pastedeploy
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "plaster_pastedeploy";
++  pname = "plaster-pastedeploy";
+   version = "0.6";
+ 
+   src = fetchPypi {
+@@ -21,10 +25,14 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
+-
+   propagatedBuildInputs = [ plaster pastedeploy ];
+-  checkInputs = [ pytest pytest-cov ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "PasteDeploy binding to the plaster configuration loader";
++    homepage = "https://github.com/Pylons/plaster_pastedeploy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
+ }
