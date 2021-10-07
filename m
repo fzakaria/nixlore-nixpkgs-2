@@ -1,22 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "John-Colvin" <John-Colvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Help updating bluejeans-gui
-Date: Thu, 07 Oct 2021 08:55:06 +0000
-Message-ID: <140843.c937590578@nixpkgs.nixlore.dev>
+Date: Thu, 07 Oct 2021 08:57:22 +0000
+Message-ID: <140843.c937592328@nixpkgs.nixlore.dev>
 In-Reply-To: <140843@nixpkgs.nixlore.dev>
 References: <140843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140843#issuecomment-937590578
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140843#issuecomment-937592328
+X-GitHub-Login: John-Colvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something like this will work:
-```patch
-version="$(curl -Ls https://www.bluejeans.com/downloads | \
-    pup 'a[href$=".rpm"] attr{href}' | \
-+   # output contains app and events
-+   grep "desktop-app" | \
-    awk -F'[ ._ ]' '{printf $6"."$7"."$8"."$9"\n"}')"
-```
+Oh! I thought the `...` I saw when checking `$version` was from something else. Thanks.
