@@ -1,32 +1,36 @@
-From: "Kaz Wesley" <keziahw@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] (squashme) more specific platform test
-Date: Fri, 08 Oct 2021 19:18:36 +0000
-Message-ID: <141009.patch.454f2ec2f0ec@nixpkgs.nixlore.dev>
-In-Reply-To: <141009@nixpkgs.nixlore.dev>
-References: <141009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.powerlineMemSegment: kebab-case
+Date: Fri, 08 Oct 2021 19:21:21 +0000
+Message-ID: <141010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141009/commits/454f2ec2f0ec4780da0aa17bee08d80beb0ba528
-X-GitHub-Login: kazcw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ryan Burns <52847440+r-burns@users.noreply.github.com>
----
- pkgs/servers/clickhouse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index a4e8f5b88004..28a6536cfaed 100644
---- a/pkgs/servers/clickhouse/default.nix
-+++ b/pkgs/servers/clickhouse/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     icu jemalloc libxml2 lld llvm lz4 libmysqlclient openssl perl
-     poco protobuf python3 rapidjson re2 rdkafka readline sparsehash unixODBC
-     xxHash zstd
--  ] ++ lib.optional stdenv.isx86_64 libcpuid;
-+  ] ++ lib.optional stdenv.hostPlatform.isx86 libcpuid;
- 
-   postPatch = ''
-     patchShebangs src/
+All `pythonPackages` seem to be named in kebab-case. This commit renames `pythonPackages.powerlineMemSegment` to `powerline-mem-segment` and adds a backward compatibility alias to `python-aliases.nix`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141010
+base-commit: 95dbe413320a5d9c21a9eeb8f1b2c185bdf15a08
