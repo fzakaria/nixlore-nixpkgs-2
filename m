@@ -1,38 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.15.3 -> 1.15.4
-Date: Fri, 08 Oct 2021 20:41:21 +0000
-Message-ID: <141016.patch.5a2ecde0daa0@nixpkgs.nixlore.dev>
-In-Reply-To: <141016@nixpkgs.nixlore.dev>
-References: <141016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [21.05] tix: fix build on darwin
+Date: Fri, 08 Oct 2021 20:50:08 +0000
+Message-ID: <141017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141016/commits/5a2ecde0daa038cda090fef88d32e3a110c21e6f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141017
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.15.4
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This is a backport of  #139114 to fix the build of `tix` on darwin which has been broken on 21.05 since #135738
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 30ffc2b3295e..3088a68ca699 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.15.3";
-+  version = "1.15.4";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-r8FP9jEIChg4XDb0AF9riQBpNCVmffrVI0yzI83qwA0=";
-+    sha256 = "sha256-UsaTA6bI5pr3vbvO3jFn8A8qVRi385fbiJQD09Ut/X0=";
-   };
- 
-   unpackPhase = ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141017
+base-commit: e5a64907e5efde0af9f306699eed03a21de0bff0
