@@ -1,38 +1,38 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "mpoquet" <mpoquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srtp: 2.4.0 -> 2.4.2
-Date: Fri, 08 Oct 2021 23:16:11 +0000
-Message-ID: <141039.patch.379757c56d20@nixpkgs.nixlore.dev>
-In-Reply-To: <141039@nixpkgs.nixlore.dev>
-References: <141039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simgrid: 3.28 -> 3.29 + python + clean
+Date: Fri, 08 Oct 2021 23:16:34 +0000
+Message-ID: <141040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141039/commits/379757c56d202b7e2e80cc7ebc6ee2665bd42f8c
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141040
+X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/srtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This commit makes nixpkgs simgrid in sync with NUR-Kapack's.
+- use latest SimGrid release
+- enable the python binding (in new output "python")
 
-diff --git a/pkgs/development/libraries/srtp/default.nix b/pkgs/development/libraries/srtp/default.nix
-index b0ab391a89f0..6c903805175f 100644
---- a/pkgs/development/libraries/srtp/default.nix
-+++ b/pkgs/development/libraries/srtp/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsrtp";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "libsrtp";
-     rev = "v${version}";
--    sha256 = "0syl2ywddgqz29h43d6rc7waf3hp2yc14yhnrvdsja2bg8wrv6sb";
-+    sha256 = "sha256-6FAkfxC7Tg7uIAmTmRt5Sn8/YofILfpe7Y4pSaq8XL8=";
-   };
- 
-   outputs = [ "out" "dev" ];
+[Here](https://github.com/oar-team/nur-kapack/commits/57f34c9de41d6ffe71b74ea0b87e3cf52fb81361/pkgs/simgrid/simgrid329.nix) is the detailed history of changes in NUR-Kapack that led to this commit.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.
+- [x] Checked that closure size did not increase.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141040
+base-commit: f23731c7681a2aa74f5f8ac20363c8eb17ca148a
