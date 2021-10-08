@@ -1,15 +1,17 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "omidmnz" <omidmnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ponyc: 0.42.0 -> 0.44.0, pony-corral: 0.5.3 -> 0.5.4, pony-stable: removal
-Date: Fri, 08 Oct 2021 21:14:28 +0000
-Message-ID: <140189.c939119552@nixpkgs.nixlore.dev>
-In-Reply-To: <140189@nixpkgs.nixlore.dev>
-References: <140189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-with-fonts: fix lilypond not finding its libraries
+Date: Fri, 08 Oct 2021 21:36:36 +0000
+Message-ID: <140490.c939129278@nixpkgs.nixlore.dev>
+In-Reply-To: <140490@nixpkgs.nixlore.dev>
+References: <140490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140189#issuecomment-939119552
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140490#issuecomment-939129278
+X-GitHub-Login: omidmnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All three changes in the PR.  They need to be grouped together because corral will not build against the previous version and the new version of corral won't compile against the older ponyc.
+> Thanks for calling this out! I've made some inline comments and suggestions. By the way, we should probably migrate from https://github.com/OpenLilyPondFonts/ to https://github.com/openlilylib/notation-fonts at some point.
+
+I fixed the PR with your suggestions, I agree with you that `wrapProgram` is preferred.
