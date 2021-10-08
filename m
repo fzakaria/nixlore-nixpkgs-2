@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.google-cloud-kms: 2.6.1 -> 2.8.0
-Date: Fri, 08 Oct 2021 22:48:32 +0000
-Message-ID: <141037.patch.e5527213563a@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.google-cloud-monitoring: 2.5.1 -> 2.6.0
+Date: Fri, 08 Oct 2021 22:48:33 +0000
+Message-ID: <141037.patch.2470f1e8c2b5@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/e5527213563a8a94c732bf60ce1cd5a3f118a37d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/2470f1e8c2b561283593894fad5aaa6958e2c0f4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
+ .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index 2264cb74824e..8f77730bef41 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+index 938c97689aaa..1ebb1fa6332e 100644
+--- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
++++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "2.6.1";
-+  version = "2.8.0";
+   pname = "google-cloud-monitoring";
+-  version = "2.5.1";
++  version = "2.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ccf90b2a14098258648364dc16a0a58a3d281b8c7c6050fb9c05640c3809e7bb";
-+    sha256 = "e11402a6027e4244e0340bbff6b2669c0d30c4e526dc77801032d605b30cb92a";
+-    sha256 = "f8b3842fd11965a3872622988359a21bff62bd1b7b9be3ccf095b7ae2f4c796f";
++    sha256 = "47feb2e635ef79af98696eb22a5af1db8a78b3a2919e39bdec65ba45659b59ac";
    };
  
-   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
