@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linux: build dtbs in parallel
-Date: Fri, 08 Oct 2021 09:43:57 +0000
-Message-ID: <106846.rc724864379@nixpkgs.nixlore.dev>
+Date: Fri, 08 Oct 2021 13:02:22 +0000
+Message-ID: <106846.rc724990563@nixpkgs.nixlore.dev>
 In-Reply-To: <106846.rc724239502@nixpkgs.nixlore.dev>
 References: <106846@nixpkgs.nixlore.dev> <106846.rc724239502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724864379
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106846#discussion_r724990563
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  buildDTBs = stdenv.platform.kernelDTB or false;
 
-Sorry, got the definition completely wrong, I thoroughly misunderstood what you'd written at the beginning >_< fixed, episode 2. And it built with DTBs :)
+eh, that happens. :) LGTM!
