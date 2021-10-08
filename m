@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.cftime: 1.5.0 -> 1.5.1
-Date: Fri, 08 Oct 2021 22:47:56 +0000
-Message-ID: <141037.patch.a3082f83ed59@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.click-didyoumean: 0.0.3 -> 0.3.0
+Date: Fri, 08 Oct 2021 22:47:57 +0000
+Message-ID: <141037.patch.225e2073170b@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/a3082f83ed5985150fd49b1365fe5b3cd1b34e09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/225e2073170baeab034b0aafd880d5b775eb2c26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cftime/default.nix | 4 ++--
+ pkgs/development/python-modules/click-didyoumean/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cftime/default.nix b/pkgs/development/python-modules/cftime/default.nix
-index 46fad656cabe..7688851ecf11 100644
---- a/pkgs/development/python-modules/cftime/default.nix
-+++ b/pkgs/development/python-modules/cftime/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/click-didyoumean/default.nix b/pkgs/development/python-modules/click-didyoumean/default.nix
+index c4574072b4ca..565663aee0cc 100644
+--- a/pkgs/development/python-modules/click-didyoumean/default.nix
++++ b/pkgs/development/python-modules/click-didyoumean/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "cftime";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "click-didyoumean";
+-  version = "0.0.3";
++  version = "0.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b644bcb53346b6f4fe2fcc9f3b574740a2097637492dcca29632c817e0604f29";
-+    sha256 = "8a398caed78389b366f1037ca62939ff01af2f1789c77bce05eb903f19ffd840";
+-    sha256 = "1svaza5lpvdbmyrx5xi0riqzq4hb9wnlpqrg6r8zy14pbi42j8hi";
++    sha256 = "f184f0d851d96b6d29297354ed981b7dd71df7ff500d82fa6d11f0856bee8035";
    };
  
-   checkInputs = [
+   propagatedBuildInputs = [ click ];
