@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] grafana: 7.5.10 -> 7.5.11, fix CVE-2021-39226
-Date: Fri, 08 Oct 2021 18:19:52 +0000
-Message-ID: <140748.c939032145@nixpkgs.nixlore.dev>
-In-Reply-To: <140748@nixpkgs.nixlore.dev>
-References: <140748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Fri, 08 Oct 2021 18:22:39 +0000
+Message-ID: <140627.c939033645@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140748#issuecomment-939032145
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-939033645
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears to WFM on nixos x86_64, along with `nixosTests.grafana`.
+Is there a reason this is one big PR instead of multiple smaller PRs? Do all of these packages rely on each other?
