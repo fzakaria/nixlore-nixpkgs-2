@@ -1,33 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-16_x: 16.10.0 -> 16.11.0
-Date: Fri, 08 Oct 2021 21:44:21 +0000
-Message-ID: <141031.patch.545fca99f20d@nixpkgs.nixlore.dev>
-In-Reply-To: <141031@nixpkgs.nixlore.dev>
-References: <141031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: avoid sorting on store paths (fix CA stability)
+Date: Fri, 08 Oct 2021 21:46:19 +0000
+Message-ID: <140619.r775425204@nixpkgs.nixlore.dev>
+In-Reply-To: <140619@nixpkgs.nixlore.dev>
+References: <140619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141031/commits/545fca99f20d7109e6ffe50f985de50e7392ad52
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140619#pullrequestreview-775425204
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.11.0
----
- pkgs/development/web/nodejs/v16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index f89f98f63200..89a35565064d 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.10.0";
--    sha256 = "04krpy0r8msv64rcf0vy2l2yzf0a401km8p5p7h12j9b4g51mp4p";
-+    version = "16.11.0";
-+    sha256 = "1bk5f47hm409129w437h8qdvmqjdr11awblvnhkfsp911nyk3xnk";
-     patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
-   }
+I think to solve CA stability but also keep some performance, it's better to drop sort altogether except for where it's actually needed.
