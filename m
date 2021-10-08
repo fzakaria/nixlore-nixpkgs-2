@@ -1,36 +1,44 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hurl: fix build on darwin
-Date: Fri, 08 Oct 2021 06:36:35 +0000
-Message-ID: <140941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hurl: fix build on darwin
+Date: Fri, 08 Oct 2021 06:36:36 +0000
+Message-ID: <140941.patch.0a33beadb36e@nixpkgs.nixlore.dev>
+In-Reply-To: <140941@nixpkgs.nixlore.dev>
+References: <140941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140941/commits/0a33beadb36ee02255cc216b31ac45664b109ec2
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #140870
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140941
-base-commit: f9fbffdf02ef19dde4290706044f72b4b81e6bd4
+ pkgs/tools/networking/hurl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
+index 7caabc9d37cc..1bd64250ae25 100644
+--- a/pkgs/tools/networking/hurl/default.nix
++++ b/pkgs/tools/networking/hurl/default.nix
+@@ -1,9 +1,11 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+ , libxml2
+ , openssl
++, curl
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -24,6 +26,8 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     libxml2
+     openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    curl
+   ];
+ 
+   # Tests require network access to a test server
