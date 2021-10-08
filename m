@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.54.2 -> 0.55.0
-Date: Fri, 08 Oct 2021 12:00:41 +0000
-Message-ID: <140971.c938585471@nixpkgs.nixlore.dev>
-In-Reply-To: <140971@nixpkgs.nixlore.dev>
-References: <140971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorecard: 2.2.8 -> 3.0.1
+Date: Fri, 08 Oct 2021 12:02:02 +0000
+Message-ID: <140968.rc724950176@nixpkgs.nixlore.dev>
+In-Reply-To: <140968.patch.0efe135d9931@nixpkgs.nixlore.dev>
+References: <140968@nixpkgs.nixlore.dev> <140968.patch.0efe135d9931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140971#issuecomment-938585471
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140968#discussion_r724950176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/tools/security/scorecard/default.nix b/pkgs/tools/security/scorecard/default.nix
+> @@ -20,10 +22,17 @@ buildGoModule rec {
+> [...]
+> -    "-X github.com/ossf/scorecard/v2/pkg.gitTreeState=clean"
+> +    "-X github.com/ossf/scorecard/v${lib.versions.major version}/pkg.gitVersion=v${version}"
+> +    "-X github.com/ossf/scorecard/v${lib.versions.major version}/pkg.gitTreeState=clean"
+>    ];
+>  
+> +  # Access SOURCE_DATE_EPOCH variable within bash
+> +  preBuild = ''
+> +    if [ -n "$SOURCE_DATE_EPOCH" ]; then
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Why do we need this check?
