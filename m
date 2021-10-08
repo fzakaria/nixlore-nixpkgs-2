@@ -1,36 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-monitoring: 2.5.1 -> 2.6.0
-Date: Fri, 08 Oct 2021 06:07:50 +0000
-Message-ID: <140931.patch.df7ff9c12bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <140931@nixpkgs.nixlore.dev>
-References: <140931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dateparser: 1.0.0 -> 1.1.0
+Date: Fri, 08 Oct 2021 06:10:57 +0000
+Message-ID: <140690.c938372538@nixpkgs.nixlore.dev>
+In-Reply-To: <140690@nixpkgs.nixlore.dev>
+References: <140690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140931/commits/df7ff9c12bd48f57a7de8ef0c21b3fcfe279c7e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140690#issuecomment-938372538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-monitoring/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 140690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-monitoring/default.nix b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-index 938c97689aaa..1ebb1fa6332e 100644
---- a/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-monitoring/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-monitoring";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f8b3842fd11965a3872622988359a21bff62bd1b7b9be3ccf095b7ae2f4c796f";
-+    sha256 = "47feb2e635ef79af98696eb22a5af1db8a78b3a2919e39bdec65ba45659b59ac";
-   };
- 
-   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
+  1 package marked as broken and skipped:
+
+- invoice2data
+
+  42 packages built:
+
+- archivebox
+- aws-sam-cli
+- backblaze-b2
+- csvs-to-sqlite
+- home-assistant
+- home-assistant-cli
+- paperless-ng
+- python38Packages.aio-georss-client
+- python38Packages.aio-georss-gdacs
+- python38Packages.dateparser
+- python38Packages.flask-common
+- python38Packages.georss-client
+- python38Packages.georss-generic-client
+- python38Packages.georss-ign-sismologia-client
+- python38Packages.georss-ingv-centro-nazionale-terremoti-client
+- python38Packages.georss-nrcan-earthquakes-client
+- python38Packages.georss-qld-bushfire-alert-client
+- python38Packages.georss-tfs-incidents-client
+- python38Packages.georss-wa-dfes-client
+- python38Packages.maya
+- python38Packages.parsedmarc
+- python38Packages.python-binance
+- python38Packages.renault-api
+- python38Packages.secure
+- python39Packages.aio-georss-client
+- python39Packages.aio-georss-gdacs
+- python39Packages.dateparser
+- python39Packages.flask-common
+- python39Packages.georss-client
+- python39Packages.georss-generic-client
+- python39Packages.georss-ign-sismologia-client
+- python39Packages.georss-ingv-centro-nazionale-terremoti-client
+- python39Packages.georss-nrcan-earthquakes-client
+- python39Packages.georss-qld-bushfire-alert-client
+- python39Packages.georss-tfs-incidents-client
+- python39Packages.georss-wa-dfes-client
+- python39Packages.maya
+- python39Packages.parsedmarc
+- python39Packages.python-binance
+- python39Packages.renault-api
+- python39Packages.secure
+- webmacs
