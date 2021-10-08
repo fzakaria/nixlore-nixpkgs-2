@@ -1,36 +1,36 @@
-From: "kazcw" <kazcw@users.noreply.github.com>
+From: "Kaz Wesley" <kaz@lambdaverse.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clickhouse: fix non-x86 build
-Date: Fri, 08 Oct 2021 19:18:34 +0000
-Message-ID: <141009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clickhouse: fix non-x86 build
+Date: Fri, 08 Oct 2021 19:18:35 +0000
+Message-ID: <141009.patch.3ea7e4cd365c@nixpkgs.nixlore.dev>
+In-Reply-To: <141009@nixpkgs.nixlore.dev>
+References: <141009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141009/commits/3ea7e4cd365ca7ae79e813fc3165bbbf4c093cd0
 X-GitHub-Login: kazcw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libcpuid is only needed, and only available, on x86. After this change, I have successfully (cross) compiled clickhouse for aarch64.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libcpuid is only needed, and only available, on x86.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141009
-base-commit: 95dbe413320a5d9c21a9eeb8f1b2c185bdf15a08
+ pkgs/servers/clickhouse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index ce514ea31c03..a4e8f5b88004 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -22,10 +22,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake libtool llvm-bintools ninja ];
+   buildInputs = [
+     boost brotli capnproto cctz clang-unwrapped double-conversion
+-    icu jemalloc libcpuid libxml2 lld llvm lz4 libmysqlclient openssl perl
++    icu jemalloc libxml2 lld llvm lz4 libmysqlclient openssl perl
+     poco protobuf python3 rapidjson re2 rdkafka readline sparsehash unixODBC
+     xxHash zstd
+-  ];
++  ] ++ lib.optional stdenv.isx86_64 libcpuid;
+ 
+   postPatch = ''
+     patchShebangs src/
