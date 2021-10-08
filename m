@@ -1,36 +1,36 @@
-From: "John-Colvin" <John-Colvin@users.noreply.github.com>
+From: "John Loughran Colvin" <john.loughran.colvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluejeans-gui: 2.23.0.39 -> 2.24.0.89
-Date: Fri, 08 Oct 2021 15:29:50 +0000
-Message-ID: <140989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluejeans-gui: 2.23.0.39 -> 2.24.0.89
+Date: Fri, 08 Oct 2021 15:29:51 +0000
+Message-ID: <140989.patch.90969d7921a1@nixpkgs.nixlore.dev>
+In-Reply-To: <140989@nixpkgs.nixlore.dev>
+References: <140989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140989/commits/90969d7921a16b5d126f185a052ca57bcc1c1fd5
 X-GitHub-Login: John-Colvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update bluejeans to latest
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140989
-base-commit: 5b03d53f707d1bcad1513d0bdf6f8425c4057ec9
+ .../networking/instant-messengers/bluejeans/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+index bca1a1affc0d..bb87bd38dc6b 100644
+--- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+@@ -44,11 +44,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "bluejeans";
+-  version = "2.23.0.39";
++  version = "2.24.0.89";
+ 
+   src = fetchurl {
+     url = "https://swdl.bluejeans.com/desktop-app/linux/${getFirst 3 version}/BlueJeans_${version}.rpm";
+-    sha256 = "sha256-LGg14KJ/hEnSaSrdTltY9YXv7Nekkfo66uLkxjMx8AI=";
++    sha256 = "sha256-rneX8ys/oKfVLavAZk5RJouOZkVsp+9BIAReSeYiKJc=";
+   };
+ 
+   nativeBuildInputs = [ rpmextract makeWrapper ];
