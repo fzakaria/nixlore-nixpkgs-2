@@ -1,50 +1,35 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] avogadro2: initialise a translation repo
-Date: Fri, 08 Oct 2021 12:28:48 +0000
-Message-ID: <140975.patch.aa02e7f8280f@nixpkgs.nixlore.dev>
-In-Reply-To: <140975@nixpkgs.nixlore.dev>
-References: <140975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.orjson: 3.6.3 -> 3.6.4
+Date: Fri, 08 Oct 2021 12:30:39 +0000
+Message-ID: <140976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140975/commits/aa02e7f8280f93199e2adb6d36a8fa5f3163bca0
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140976
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/avogadro2/default.nix        | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/ijl/orjson/releases/tag/3.6.4
 
-diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
-index 6cf599030f9c..6931c8621c96 100644
---- a/pkgs/applications/science/chemistry/avogadro2/default.nix
-+++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
-@@ -2,7 +2,15 @@
- , openbabel, qttools, wrapQtAppsHook
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  avogadroI18N = fetchFromGitHub {
-+    owner = "OpenChemistry";
-+    repo = "avogadro-i18n";
-+    rev = "3b8a86cc37e988b043d1503d2f11068389b0aca3";
-+    sha256 = "9wLY7/EJyIZYnlUAMsViCwD5kGc1vCNbk8vUhb90LMQ=";
-+  };
-+
-+in stdenv.mkDerivation rec {
-   pname = "avogadro2";
-   version = "1.95.1";
- 
-@@ -13,6 +21,10 @@ stdenv.mkDerivation rec {
-     sha256 = "9GnsxQsMuik6CPDmJbJPF0/+LXbZHf/JLevpSsMEoP0=";
-   };
- 
-+  postUnpack = ''
-+    cp -r ${avogadroI18N} avogadro-i18n
-+  '';
-+
-   nativeBuildInputs = [ cmake wrapQtAppsHook ];
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140976
+base-commit: b27d18a412b071f5d7991d1648cfe78ee7afe68a
