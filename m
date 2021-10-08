@@ -1,37 +1,56 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.50 -> 2.4.51
+Subject: [PATCH 1/1] tdesktop: 3.1.1 -> 3.1.8
 Date: Fri, 08 Oct 2021 14:07:57 +0000
-Message-ID: <140981.patch.97c88703729b@nixpkgs.nixlore.dev>
-In-Reply-To: <140981@nixpkgs.nixlore.dev>
-References: <140981@nixpkgs.nixlore.dev>
+Message-ID: <140982.patch.f6243ca1e6e8@nixpkgs.nixlore.dev>
+In-Reply-To: <140982@nixpkgs.nixlore.dev>
+References: <140982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140981/commits/97c88703729be0ed30a8b515506595f0637fe853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140982/commits/f6243ca1e6e8490e971f8c69f6678f0b60e4747f
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7381e553a56da34465b813ad75024cd0bd651682)
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/telegram/tdesktop/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index a47156ea299c..748bdf421280 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -18,11 +18,11 @@ assert http2Support -> nghttp2 != null;
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 669e7de99fb8..6fa76685a80d 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -46,6 +46,7 @@
+ , libpsl
+ , brotli
+ , microsoft_gsl
++, rlottie
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.50";
-+  version = "2.4.51";
+ # Main reference:
+@@ -60,7 +61,7 @@ let
+ in
+ mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "3.1.1";
++  version = "3.1.8";
+   # Note: Update via pkgs/applications/networking/instant-messengers/telegram/tdesktop/update.py
  
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "6a2817c070c606682eb53ed963511407d3c3d7a379cdf855971467b00fb3890f";
-+    sha256 = "20e01d81fecf077690a4439e3969a9b22a09a8d43c525356e863407741b838f4";
+   # Telegram-Desktop with submodules
+@@ -69,7 +70,7 @@ mkDerivation rec {
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0h4g8lw9hf9pwmdljavflyn9g9jvjvany7y4vji0qcc1kd99vsnp";
++    sha256 = "129x733a5h6d5xdf3zdz5j5lz8mv6gas5jcnyhwzyk79df138whq";
    };
  
-   # FIXME: -dev depends on -doc
+   postPatch = ''
+@@ -138,6 +139,7 @@ mkDerivation rec {
+     libpsl
+     brotli
+     microsoft_gsl
++    rlottie
+   ];
+ 
+   cmakeFlags = [
