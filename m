@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.43.0 -> 1.44.0
-Date: Fri, 08 Oct 2021 15:33:51 +0000
-Message-ID: <139916.c938735832@nixpkgs.nixlore.dev>
-In-Reply-To: <139916@nixpkgs.nixlore.dev>
-References: <139916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
+Date: Fri, 08 Oct 2021 18:00:20 +0000
+Message-ID: <139887.c938991767@nixpkgs.nixlore.dev>
+In-Reply-To: <139887@nixpkgs.nixlore.dev>
+References: <139887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139916#issuecomment-938735832
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#issuecomment-938991767
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+updating to the new format gives
+```
+> trying https://github.com/rstudio/rstudio/archive/v2021.09.0+351.tar.gz
+>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+>                                  Dload  Upload   Total   Spent    Left  Speed
+> 100   133  100   133    0     0    142      0 --:--:-- --:--:-- --:--:--   142
+>   0    14    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+> curl: (22) The requested URL returned error: 404
+> error: cannot download source from any mirror
+```
+
+
+i'd like to merge this as it is and someone could try updating to the new format in a new pr.
