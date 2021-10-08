@@ -1,31 +1,32 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] aws-c-auth: init at 0.6.4
-Date: Fri, 08 Oct 2021 20:05:12 +0000
-Message-ID: <141014.patch.bc62bf52e34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] aws-c-s3: init at 0.1.27
+Date: Fri, 08 Oct 2021 20:05:13 +0000
+Message-ID: <141014.patch.b01ae7ae3550@nixpkgs.nixlore.dev>
 In-Reply-To: <141014@nixpkgs.nixlore.dev>
 References: <141014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014/commits/bc62bf52e34f59ad811eaba06caca8a7f0821f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014/commits/b01ae7ae3550d60672d123714af822185caec088
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/aws-c-auth/default.nix          | 48 +++++++++++++++++++
+ .../libraries/aws-c-s3/default.nix            | 50 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/libraries/aws-c-auth/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/aws-c-s3/default.nix
 
-diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
+diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
 new file mode 100644
-index 000000000000..5969de54682e
+index 000000000000..514fdee1d4e2
 --- /dev/null
-+++ b/pkgs/development/libraries/aws-c-auth/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/libraries/aws-c-s3/default.nix
+@@ -0,0 +1,50 @@
 +{ lib, stdenv
 +, fetchFromGitHub
++, aws-c-auth
 +, aws-c-cal
 +, aws-c-common
 +, aws-c-compression
@@ -36,14 +37,14 @@ index 000000000000..5969de54682e
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "aws-c-auth";
-+  version = "0.6.4";
++  pname = "aws-c-s3";
++  version = "0.1.27";
 +
 +  src = fetchFromGitHub {
 +    owner = "awslabs";
-+    repo = "aws-c-auth";
++    repo = "aws-c-s3";
 +    rev = "v${version}";
-+    sha256 = "120p69lj279yq3d2b81f45kgfrvf32j6m7s03m8hh27w8yd4vbfp";
++    sha256 = "sha256-GtBUC5cKMN9rd5GQbYoipVvxrUCCNKbb5vhHUGQpeH8=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -51,6 +52,7 @@ index 000000000000..5969de54682e
 +  ];
 +
 +  buildInputs = [
++    aws-c-auth
 +    aws-c-cal
 +    aws-c-common
 +    aws-c-compression
@@ -65,23 +67,23 @@ index 000000000000..5969de54682e
 +  ];
 +
 +  meta = with lib; {
-+    description = "C99 library implementation of AWS client-side authentication";
-+    homepage = "https://github.com/awslabs/aws-c-auth";
++    description = "C99 library implementation for communicating with the S3 service";
++    homepage = "https://github.com/awslabs/aws-c-s3";
 +    license = licenses.asl20;
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ r-burns ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df15e4fcc0da..123d9f6a441c 100644
+index 123d9f6a441c..c6b28f721ab7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15316,6 +15316,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AudioUnit CoreServices;
-   };
- 
-+  aws-c-auth = callPackage ../development/libraries/aws-c-auth { };
-+
-   aws-c-cal = callPackage ../development/libraries/aws-c-cal {
+@@ -15334,6 +15334,8 @@ with pkgs;
      inherit (darwin.apple_sdk.frameworks) Security;
    };
+ 
++  aws-c-s3 = callPackage ../development/libraries/aws-c-s3 { };
++
+   aws-checksums = callPackage ../development/libraries/aws-checksums { };
+ 
+   aws-sdk-cpp = callPackage ../development/libraries/aws-sdk-cpp {
