@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.browser-cookie3: 0.12.1 -> 0.13.0
-Date: Fri, 08 Oct 2021 22:47:54 +0000
-Message-ID: <141037.patch.133bb3054d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.cfn-lint: 0.53.1 -> 0.54.2
+Date: Fri, 08 Oct 2021 22:47:55 +0000
+Message-ID: <141037.patch.42c964163f21@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/133bb3054d18d46bf051ddbe5e05625496d62634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/42c964163f21db9364d29d2f7f8132ffbc852d6c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/browser-cookie3/default.nix | 4 ++--
+ pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/browser-cookie3/default.nix b/pkgs/development/python-modules/browser-cookie3/default.nix
-index d4d52b9b03b1..7bfd288bc884 100644
---- a/pkgs/development/python-modules/browser-cookie3/default.nix
-+++ b/pkgs/development/python-modules/browser-cookie3/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index 6f6d55502958..f0769f57275a 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -21,13 +21,13 @@
  
  buildPythonPackage rec {
-   pname = "browser-cookie3";
--  version = "0.12.1";
-+  version = "0.13.0";
+   pname = "cfn-lint";
+-  version = "0.53.1";
++  version = "0.54.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "72c1e6aa6a98adab3a6797b889664bdbfddc287474dd8e774da37a854ec32185";
-+    sha256 = "9f8e5ddf5a6641a1fdca12d82b0923777ba59a988b68c9bcf358bfb7c42ef25b";
+   src = fetchFromGitHub {
+     owner = "aws-cloudformation";
+     repo = "cfn-python-lint";
+     rev = "v${version}";
+-    sha256 = "1wj2pzrrmrdf3mkhnz1qx41rshvfpgwlrxrb80d63r098pnq6df8";
++    sha256 = "04d5zyjnrl3b6cb2fxmbpii27mnq77wqsglfxfv2a1zj2p9xby0p";
    };
  
-   disabled = !isPy3k;
+   postPatch = ''
