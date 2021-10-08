@@ -1,10 +1,12 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Emil Karlson" <jekarlson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-daemon: Clarify daemonNiceLevel
-Date: Fri, 08 Oct 2021 07:35:31 +0000
-Message-ID: <140949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-daemon: Clarify daemonNiceLevel
+Date: Fri, 08 Oct 2021 07:35:32 +0000
+Message-ID: <140949.patch.d77c75a98eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <140949@nixpkgs.nixlore.dev>
+References: <140949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140949/commits/d77c75a98eb18f9c79d0e31d27973033e4e83d42
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 The option doesn not currently do what some people expect,
 clarify the limitations in documentation.
-
-###### Motivation for this change
-This item surprised me, imo it's not unreasonable to bloat docs this much
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140949
-base-commit: f5c5f132684b0c0f6b43e07ff21c9ef380e870e3
+ nixos/modules/services/misc/nix-daemon.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 1cf892e61c14..d5d2a7d8b878 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -189,7 +189,9 @@ in
+         default = 0;
+         description = ''
+           Nix daemon process priority. This priority propagates to build processes.
+-          0 is the default Unix process priority, 19 is the lowest.
++          0 is the default Unix process priority, 19 is the lowest. Note that nix
++          bypasses nix-daemon when running as root and this option does not have
++          any effect in such a case.
+ 
+           Please note that if used on a recent Linux kernel with group scheduling,
+           setting the nice level will only have an effect relative to other threads
