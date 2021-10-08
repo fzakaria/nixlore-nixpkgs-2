@@ -1,39 +1,38 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: 1.1 -> 1.2
-Date: Fri, 08 Oct 2021 07:34:23 +0000
-Message-ID: <140948.patch.5a223b4d545a@nixpkgs.nixlore.dev>
-In-Reply-To: <140948@nixpkgs.nixlore.dev>
-References: <140948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: Clarify daemonNiceLevel
+Date: Fri, 08 Oct 2021 07:35:31 +0000
+Message-ID: <140949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140948/commits/5a223b4d545ae6b51db93f90535293534b687284
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140949
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/crun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The option doesn not currently do what some people expect,
+clarify the limitations in documentation.
 
-diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-index 3175e00f4a9b..1788c970f298 100644
---- a/pkgs/applications/virtualization/crun/default.nix
-+++ b/pkgs/applications/virtualization/crun/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "crun";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-0UyxQ0eOsU3hIh7B56ClynjLFBIsBF+WTqOw4mSqulQ=";
-+    sha256 = "sha256-7YDU7H4dVT6qI+Gt3bkm7vqHlU0Fr7ZhF4SWcA+RhYw=";
-     fetchSubmodules = true;
-   };
- 
+###### Motivation for this change
+This item surprised me, imo it's not unreasonable to bloat docs this much
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140949
+base-commit: f5c5f132684b0c0f6b43e07ff21c9ef380e870e3
