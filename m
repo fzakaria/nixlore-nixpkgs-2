@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] gitui: 0.16.0 -> 0.16.1
-Date: Fri, 08 Oct 2021 02:50:48 +0000
-Message-ID: <134922.merged.1633661448@nixpkgs.nixlore.dev>
-In-Reply-To: <134922@nixpkgs.nixlore.dev>
-References: <134922@nixpkgs.nixlore.dev>
+Subject: Re: cryptsetup cannot be built statically
+Date: Fri, 08 Oct 2021 11:44:46 +0000
+Message-ID: <134948.c938576090@nixpkgs.nixlore.dev>
+In-Reply-To: <134948@nixpkgs.nixlore.dev>
+References: <134948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134922
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134948#issuecomment-938576090
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 2f47065bcd33bb78bad2c5981698091a89b8ea86.
+From reviewing the gentoo ebuild for cryptsetup, it should be possible to statically compile the cryptsetup and veritysetup binaries.
+As @alyssais notes, you need to feed the `--enable-static-cryptsetup` flag to the configure script. You also need to ensure that you do not enable udev with the flag `--disable-udev` and ensure that gcrypt isn't in the list of crypto backends given to the flag `--with-crypto_backend=`.
