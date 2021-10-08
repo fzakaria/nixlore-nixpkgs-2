@@ -1,35 +1,35 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreboot-toolchain: Set pname instead of name
-Date: Fri, 08 Oct 2021 02:39:40 +0000
-Message-ID: <140920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreboot-toolchain: Set pname instead of name
+Date: Fri, 08 Oct 2021 02:39:41 +0000
+Message-ID: <140920.patch.6d7fd894532f@nixpkgs.nixlore.dev>
+In-Reply-To: <140920@nixpkgs.nixlore.dev>
+References: <140920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140920/commits/6d7fd894532f094b6d60267c3f340b3e0a671e9b
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Set `pname` instead of `name` since `name` is derived from `${pname}-${version}`.
+Set `pname` instead of `name` since `name` is derived from
+`${pname}-${version}`.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140920
-base-commit: a78bc17923672d34ed445bd9670900feeece73f2
+ pkgs/development/tools/misc/coreboot-toolchain/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index 3c22e0d64ebc..c8f1a3e420a2 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -62,7 +62,7 @@ let
+     sha256 = "0viw2x4ckjwiylb92w85k06b0g9pmamjy2yqs7fxfqbmfadkf1yr";
+   };
+ in stdenvNoCC.mkDerivation rec {
+-  name = "coreboot-toolchain";
++  pname = "coreboot-toolchain";
+   version = version_coreboot;
+   src = tar_coreboot;
+ 
