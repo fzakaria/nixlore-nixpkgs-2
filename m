@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.jupyter_client: 7.0.2 -> 7.0.6
-Date: Fri, 08 Oct 2021 22:49:00 +0000
-Message-ID: <141037.patch.bab5673c1658@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.jupyter_core: 4.7.1 -> 4.8.1
+Date: Fri, 08 Oct 2021 22:49:01 +0000
+Message-ID: <141037.patch.444fb7ccf409@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/bab5673c165854d05d3b687a1e05c73821a3c36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/444fb7ccf4095cb46f3a8975b48d075eb34b55d7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyter_client/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter_core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter_client/default.nix b/pkgs/development/python-modules/jupyter_client/default.nix
-index e30b3cb63a71..b543008988ea 100644
---- a/pkgs/development/python-modules/jupyter_client/default.nix
-+++ b/pkgs/development/python-modules/jupyter_client/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/jupyter_core/default.nix b/pkgs/development/python-modules/jupyter_core/default.nix
+index cdd0485b6843..f83ba1362341 100644
+--- a/pkgs/development/python-modules/jupyter_core/default.nix
++++ b/pkgs/development/python-modules/jupyter_core/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "jupyter_client";
--  version = "7.0.2";
-+  version = "7.0.6";
+   pname = "jupyter_core";
+-  version = "4.7.1";
++  version = "4.8.1";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0c6cabd07e003a2e9692394bf1ae794188ad17d2e250ed747232d7a473aa772c";
-+    sha256 = "8b6e06000eb9399775e0a55c52df6c1be4766666209c22f90c2691ded0e338dc";
+-    sha256 = "79025cb3225efcd36847d0840f3fc672c0abd7afd0de83ba8a1d3837619122b4";
++    sha256 = "ef210dcb4fca04de07f2ead4adf408776aca94d17151d6f750ad6ded0b91ea16";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ pytest mock glibcLocales nose ];
