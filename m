@@ -1,16 +1,15 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cryptsetup cannot be built statically
-Date: Fri, 08 Oct 2021 11:44:46 +0000
-Message-ID: <134948.c938576090@nixpkgs.nixlore.dev>
-In-Reply-To: <134948@nixpkgs.nixlore.dev>
-References: <134948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman: 3.2.3 -> 3.3.0
+Date: Fri, 08 Oct 2021 23:36:27 +0000
+Message-ID: <134998.c939179205@nixpkgs.nixlore.dev>
+In-Reply-To: <134998@nixpkgs.nixlore.dev>
+References: <134998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134948#issuecomment-938576090
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134998#issuecomment-939179205
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From reviewing the gentoo ebuild for cryptsetup, it should be possible to statically compile the cryptsetup and veritysetup binaries.
-As @alyssais notes, you need to feed the `--enable-static-cryptsetup` flag to the configure script. You also need to ensure that you do not enable udev with the flag `--disable-udev` and ensure that gcrypt isn't in the list of crypto backends given to the flag `--with-crypto_backend=`.
+Adding pointer to https://github.com/NixOS/nixpkgs/issues/141041... it seems recent `podman` changes regarding runtime resolution of the path to `gvproxy` broke this.
