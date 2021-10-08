@@ -1,33 +1,29 @@
-From: "ash" <ash@sorrel.sh>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copyDesktopItems: fix handling of plain paths
-Date: Fri, 08 Oct 2021 00:48:16 +0000
-Message-ID: <140911.patch.c6b024706771@nixpkgs.nixlore.dev>
-In-Reply-To: <140911@nixpkgs.nixlore.dev>
-References: <140911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hushboard: init at 2021-03-17
+Date: Fri, 08 Oct 2021 00:50:24 +0000
+Message-ID: <140682.rc724626610@nixpkgs.nixlore.dev>
+In-Reply-To: <140682.rc722865872@nixpkgs.nixlore.dev>
+References: <140682@nixpkgs.nixlore.dev> <140682.rc722865872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140911/commits/c6b024706771461bbb168b6c0e575ff07764fb63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140682#discussion_r724626610
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/copy-desktop-items.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    # Fix tray icon, see e.g. https://github.com/NixOS/nixpkgs/pull/43421
+> +    wrapProgram $out/bin/hushboard \
+> +      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+> +
+> +    mkdir -p $out/share/applications
+> +    cp snap/gui/hushboard.desktop $out/share/applications
 
-diff --git a/pkgs/build-support/setup-hooks/copy-desktop-items.sh b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
-index f96a10f33d5c..b5c5ed81eb97 100644
---- a/pkgs/build-support/setup-hooks/copy-desktop-items.sh
-+++ b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
-@@ -30,8 +30,8 @@ copyDesktopItems() {
- 
-     for desktopItem in $desktopItems; do
-         if [[ -f "$desktopItem" ]]; then
--            echo "Copying '$f' into '$out/share/applications'"
--            install -D -m 444 -t "$out"/share/applications "$f"
-+            echo "Copying '$desktopItem' into '$out/share/applications'"
-+            install -D -m 444 -t "$out"/share/applications "$desktopItem"
-         else
-             for f in "$desktopItem"/share/applications/*.desktop; do
-                 echo "Copying '$f' into '$out/share/applications'"
+right, ok, that is in fact a bug in copyDesktopItems: #140911
+
+I'm not actually sure how to deal with installing the icon, I've looked at one or two other derivations and they seem to just copy it across by hand into share/icons/hicolor/... – is that sensible, or is there a more idiomatic way of doing it?
