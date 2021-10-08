@@ -1,50 +1,19 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor-browser-bundle-bin: 10.5.8 -> 10.5.10
-Date: Fri, 08 Oct 2021 10:24:25 +0000
-Message-ID: <140966.patch.e7b37c62f6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <140966@nixpkgs.nixlore.dev>
-References: <140966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_ACME_=E2=80=9Eupdates=E2=80=9D_my_Let's_encrypt_certificate?= =?utf-8?q?_daily_making_electron_apps_unable_to_connect_to_my_server?=
+Date: Fri, 08 Oct 2021 10:31:44 +0000
+Message-ID: <140906.c938533606@nixpkgs.nixlore.dev>
+In-Reply-To: <140906@nixpkgs.nixlore.dev>
+References: <140906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140966/commits/e7b37c62f6b7b06b73f49c3ce6ef9c7dc570caa1
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140906#issuecomment-938533606
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30a9e56295a987b5a498d21482d6e64aaea7b542)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+cc @NixOS/acme 
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 1206709d2ea6..95cced56ba13 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,7 +88,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "10.5.8";
-+  version = "10.5.10";
- 
-   lang = "en-US";
- 
-@@ -98,7 +98,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1bn31r3cayv79pjw5ndji5qzxy552cb2mcavij3nwchsmnfqp4z1";
-+      sha256 = "0mvclh2f2lqj5kf98p0xdbaa6wxshwb8dkcna5sl561cw8nnayc2";
-     };
- 
-     i686-linux = fetchurl {
-@@ -106,7 +106,7 @@ let
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "1j3xxflwwjwxfayixj75dn6a2ka751s53f60dpkfzwpp5rfwl572";
-+      sha256 = "1g714abhh3ynmparb516z5syl7i64n7s5mga0zxb4598bhzi5zkg";
-     };
-   };
- in
+This is functionally a duplicate of #138478 in that adding some higher level "default" options for each of the common option in certs would resolve your request :) I am planning to do this work quite soon, and I will be sure to notify the relevant tickets on the PR.
+
+Wrt what you're attempting to solve for here, full.pem should only be regenerated [if the fullchain.pem is edited](https://github.com/NixOS/nixpkgs/blob/4bed9d16ccae795014fb47df30de1e452f62f313/nixos/modules/security/acme.nix#L387-L394), which in turn should only happen if the certs itself are changed (which should only be on their renewal interval). Is this bug specific to NixOS or is this actually an upstream/lego thing?
