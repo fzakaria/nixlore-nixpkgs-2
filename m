@@ -1,49 +1,34 @@
 From: "thomassdk" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nftables: extend meta & add installCheck
-Date: Fri, 08 Oct 2021 15:48:10 +0000
-Message-ID: <140994.patch.ddb7e14a807c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libnetfilter_queue: extend meta
+Date: Fri, 08 Oct 2021 15:48:11 +0000
+Message-ID: <140994.patch.c56f8129f79d@nixpkgs.nixlore.dev>
 In-Reply-To: <140994@nixpkgs.nixlore.dev>
 References: <140994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994/commits/ddb7e14a807cd2763906ba262cda0e0793cc8b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994/commits/c56f8129f79d9f029214fce0ee43a394291a2da5
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta added: mainProgram & longDescription
 ---
- pkgs/os-specific/linux/nftables/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/libraries/libnetfilter_queue/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index e0e69adb4b6b..f2abcb65b180 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -40,11 +40,25 @@ stdenv.mkDerivation rec {
-     ++ optional withPython "--enable-python"
-     ++ optional withXtables "--with-xtables";
- 
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    $out/bin/${meta.mainProgram} --help > /dev/null
-+  '';
-+
-   meta = {
-     description = "The project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
-     homepage = "https://netfilter.org/projects/nftables/";
+diff --git a/pkgs/development/libraries/libnetfilter_queue/default.nix b/pkgs/development/libraries/libnetfilter_queue/default.nix
+index d1783289965e..dddb729194a5 100644
+--- a/pkgs/development/libraries/libnetfilter_queue/default.nix
++++ b/pkgs/development/libraries/libnetfilter_queue/default.nix
+@@ -17,5 +17,11 @@ stdenv.mkDerivation rec {
+     description = "Userspace API to packets queued by the kernel packet filter";
      license = licenses.gpl2;
      platforms = platforms.linux;
-     maintainers = with maintainers; [ izorkin ];
-+    mainProgram = "nft";
 +    longDescription = ''
-+      nftables replaces the popular {ip,ip6,arp,eb}tables.
-+      This software provides a new in-kernel packet classification framework that is based
-+      on a network-specific Virtual Machine (VM) and a new nft userspace command line tool.
-+      nftables reuses the existing Netfilter subsystems such as the existing hook infrastructure,
-+      the connection tracking system, NAT, userspace queueing and logging subsystem.
++       libnetfilter_queue is a userspace library providing an API to packets that have been queued by the kernel packet filter
++       It is is part of a system that deprecates the old ip_queue / libipq mechanism.
++
++       libnetfilter_queue has been previously known as libnfnetlink_queue.
 +    '';
    };
  }
