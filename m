@@ -1,40 +1,26 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 21.08.1.1 -> 21.08.2.1
-Date: Fri, 08 Oct 2021 09:01:35 +0000
-Message-ID: <140957.patch.a4fbde2c36cc@nixpkgs.nixlore.dev>
-In-Reply-To: <140957@nixpkgs.nixlore.dev>
-References: <140957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
+Date: Fri, 08 Oct 2021 09:05:46 +0000
+Message-ID: <140769.c938476577@nixpkgs.nixlore.dev>
+In-Reply-To: <140769@nixpkgs.nixlore.dev>
+References: <140769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140957/commits/a4fbde2c36cc58c48786d60e817024ff997a7026
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#issuecomment-938476577
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 140769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 546c56788ab9..bdc0377038ae 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "21.08.1.1";
-+  version = "21.08.2.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    sha256 = "13fd72ifa1ar8yjavdywzvlk4fzxzhybi30pzcdvjnijc9y52j4m";
-+    sha256 = "1nx5j82hvcifq6j59b8pm5dxmxhb2820kicfkl0gbyw63yx1izjn";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package failed to build:
+
+- open-policy-agent
+
+---
+
+Edit: some tls errors from an e2e test... ? looking into it
+no idea why it's started failing now. Maybe it's flakey?
+
+Just going to try drop all e2e tests
