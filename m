@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Clarify daemonNiceLevel
-Date: Fri, 08 Oct 2021 10:14:52 +0000
-Message-ID: <140949.c938523031@nixpkgs.nixlore.dev>
-In-Reply-To: <140949@nixpkgs.nixlore.dev>
-References: <140949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Fri, 08 Oct 2021 10:18:10 +0000
+Message-ID: <140627.c938525176@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140949#issuecomment-938523031
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-938525176
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reminded me of #139325 which wasn't merged yet. Your observation isn't in there yet, so could you rebase? Sorry for the inconvenience.
+> Also please drop the hypothesis update again. It is a core part of the python eco system and causes a mass rebuild and probably breakages.
+
+Sorry about the `hypothesis` update. You are very right here.
