@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lean:_3.32.1_=E2=86=92_3.33.0?=
-Date: Fri, 08 Oct 2021 08:37:23 +0000
-Message-ID: <140916.merged.1633682243@nixpkgs.nixlore.dev>
-In-Reply-To: <140916@nixpkgs.nixlore.dev>
-References: <140916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compilation against `<bpf/btf.h>` on pre-5.13 kernels (including bpftrace)
+Date: Fri, 08 Oct 2021 08:41:29 +0000
+Message-ID: <140930.c938457647@nixpkgs.nixlore.dev>
+In-Reply-To: <140930@nixpkgs.nixlore.dev>
+References: <140930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140916
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140930#issuecomment-938457647
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be4d1ca79c85cf42b35a71e9138ff8e32153c408.
+The kernel update only got to nixpkgs master a few days ago (c55acca2a).  Now I'd also think that we don't need this PR.  https://hydra.nixos.org/job/nixpkgs/trunk/linuxKernel.packages.linux_5_10.bpftrace.x86_64-linux
