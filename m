@@ -1,37 +1,37 @@
-From: "Ryan Rix" <ryan@whatthefuck.computer>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update koreader to 2021.09
-Date: Fri, 08 Oct 2021 01:09:40 +0000
-Message-ID: <140912.patch.56fa7bd6b4c8@nixpkgs.nixlore.dev>
-In-Reply-To: <140912@nixpkgs.nixlore.dev>
-References: <140912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] treewide: remove unnecessary vendors of Cargo.lock
+Date: Fri, 08 Oct 2021 01:23:17 +0000
+Message-ID: <140913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140912/commits/56fa7bd6b4c817c0b3a2b54c7869619735c6a827
-X-GitHub-Login: rrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140913
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/koreader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
-index 249569ffbab0..af66e2282b40 100644
---- a/pkgs/applications/misc/koreader/default.nix
-+++ b/pkgs/applications/misc/koreader/default.nix
-@@ -13,12 +13,12 @@
- let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
- in stdenv.mkDerivation rec {
-   pname = "koreader";
--  version = "2021.03";
-+  version = "2021.09";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/koreader/koreader/releases/download/v${version}/koreader-${version}-amd64.deb";
--    sha256 = "sha256-XdCyx+SdcV1QitDVkOl9EZCHpU8Qiwu0qhcXkU6b+9o=";
-+    sha256 = "1q2mbmczx2y5ylriq4k3lbjlpw4pwfq2vvcx06ymax31fsrvix84";
-   };
- 
-   sourceRoot = ".";
+sequel to #140864
+I will have another sequel targeting staging
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140913
+base-commit: 842cdaae873deaf4e859119f2aa2e6f85c3dc694
