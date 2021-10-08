@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.python-didl-lite: 1.2.6 -> 1.3.0
-Date: Fri, 08 Oct 2021 22:03:23 +0000
-Message-ID: <141035.patch.c1cf3662a148@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.async-upnp-client: 0.22.5 -> 0.22.8
+Date: Fri, 08 Oct 2021 22:03:24 +0000
+Message-ID: <141035.patch.4a7a5d175ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <141035@nixpkgs.nixlore.dev>
 References: <141035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141035/commits/c1cf3662a1488840420f25ebb95c0fdeb20f3b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141035/commits/4a7a5d175ab5419fb170bb46dea2b2409e271c7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-didl-lite/default.nix | 4 ++--
+ pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-didl-lite/default.nix b/pkgs/development/python-modules/python-didl-lite/default.nix
-index 64fcd189c749..cab8bc0c0b0c 100644
---- a/pkgs/development/python-modules/python-didl-lite/default.nix
-+++ b/pkgs/development/python-modules/python-didl-lite/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 2f5bb183795f..a921948bcfe6 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "python-didl-lite";
--  version = "1.2.6";
-+  version = "1.3.0";
-   disabled = pythonOlder "3.5.3";
+   pname = "async-upnp-client";
+-  version = "0.22.5";
++  version = "0.22.8";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "StevenLooman";
-     repo = pname;
+     repo = "async_upnp_client";
      rev = version;
--    sha256 = "sha256-1rr26dnV5As15HeFLWEDBDYPiRDHkGfYOYFhSJi7iyU=";
-+    sha256 = "sha256-NsZ/VQlKEp4p3JRSNQKTGvzLrKgDCkkT81NzgS3UHos=";
+-    sha256 = "sha256-/GELV94m75jSIFR4Ua3Sr+L9iGmzRQxPMIK2yfDiX9E=";
++    sha256 = "sha256-0McLH5iNiA6aIyk6OaN57JAs97R+/4M7xaUDmh+xV6c=";
    };
  
    propagatedBuildInputs = [
