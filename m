@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-daemon: Clarify daemonNiceLevel
-Date: Fri, 08 Oct 2021 13:07:40 +0000
-Message-ID: <140949.c938628993@nixpkgs.nixlore.dev>
-In-Reply-To: <140949@nixpkgs.nixlore.dev>
-References: <140949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] {cargo-c,rav1e}: switch to fetchCrate
+Date: Fri, 08 Oct 2021 13:17:06 +0000
+Message-ID: <140914.c938635897@nixpkgs.nixlore.dev>
+In-Reply-To: <140914@nixpkgs.nixlore.dev>
+References: <140914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140949#issuecomment-938628993
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140914#issuecomment-938635897
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I targetted the wrong branch ....
