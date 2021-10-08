@@ -1,77 +1,49 @@
 From: "thomassdk" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] ulogd: init at 2.0.7
-Date: Fri, 08 Oct 2021 15:48:09 +0000
-Message-ID: <140994.patch.76bdd515c471@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] nftables: extend meta & add installCheck
+Date: Fri, 08 Oct 2021 15:48:10 +0000
+Message-ID: <140994.patch.ddb7e14a807c@nixpkgs.nixlore.dev>
 In-Reply-To: <140994@nixpkgs.nixlore.dev>
 References: <140994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994/commits/76bdd515c4710d22b6d0c3a6245e9fa3e3b89eeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994/commits/ddb7e14a807cd2763906ba262cda0e0793cc8b00
 X-GitHub-Login: inkpot-monkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+meta added: mainProgram & longDescription
 ---
- pkgs/os-specific/linux/ulogd/default.nix | 38 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ulogd/default.nix
+ pkgs/os-specific/linux/nftables/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/ulogd/default.nix b/pkgs/os-specific/linux/ulogd/default.nix
-new file mode 100644
-index 000000000000..72793625a9a9
---- /dev/null
-+++ b/pkgs/os-specific/linux/ulogd/default.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchurl, pkg-config, libnfnetlink,
-+  libnetfilter_log, libnetfilter_conntrack, libnetfilter_acct,
-+  libmnl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ulogd";
-+  version = "2.0.7";
-+
-+  src = fetchurl {
-+    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
-+    sha256 = "sha256-mQoFSU2cFgKboKg/O3KU/AXHVlRrjWDRwVctwlJJqSs=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    libnfnetlink libnetfilter_log libnetfilter_conntrack libnetfilter_acct libmnl
-+  ];
-+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index e0e69adb4b6b..f2abcb65b180 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -40,11 +40,25 @@ stdenv.mkDerivation rec {
+     ++ optional withPython "--enable-python"
+     ++ optional withXtables "--with-xtables";
+ 
 +  doInstallCheck = true;
 +
 +  installCheckPhase = ''
-+    $out/bin/ulogd -h > /dev/null
++    $out/bin/${meta.mainProgram} --help > /dev/null
 +  '';
 +
-+  meta = with lib; {
-+    description = "A userspace logging daemon for netfilter/iptables related logging";
-+    homepage = "https://www.netfilter.org/projects/ulogd/index.html";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ thomassdk ];
-+    license = licenses.gpl2;
-+    downloadPage = "https://www.netfilter.org/projects/ulogd/files/";
+   meta = {
+     description = "The project that aims to replace the existing {ip,ip6,arp,eb}tables framework";
+     homepage = "https://netfilter.org/projects/nftables/";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ izorkin ];
++    mainProgram = "nft";
 +    longDescription = ''
-+      ulogd is a userspace logging daemon for netfilter/iptables related logging.
-+      This includes per-packet logging of security violations,
-+      per-packet logging for accounting, per-flow logging and flexible user-defined accounting.
++      nftables replaces the popular {ip,ip6,arp,eb}tables.
++      This software provides a new in-kernel packet classification framework that is based
++      on a network-specific Virtual Machine (VM) and a new nft userspace command line tool.
++      nftables reuses the existing Netfilter subsystems such as the existing hook infrastructure,
++      the connection tracking system, NAT, userspace queueing and logging subsystem.
 +    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e71b94d340a..364f9bd7e5e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22160,6 +22160,8 @@ with pkgs;
- 
-   ugtrain = callPackage ../tools/misc/ugtrain { };
- 
-+  ulogd = callPackage ../os-specific/linux/ulogd { };
-+
-   untie = callPackage ../os-specific/linux/untie { };
- 
-   upower = callPackage ../os-specific/linux/upower { };
+   };
+ }
