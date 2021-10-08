@@ -1,37 +1,38 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] srtp: 2.4.0 -> 2.4.2
-Date: Fri, 08 Oct 2021 23:16:10 +0000
-Message-ID: <141039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] srtp: 2.4.0 -> 2.4.2
+Date: Fri, 08 Oct 2021 23:16:11 +0000
+Message-ID: <141039.patch.379757c56d20@nixpkgs.nixlore.dev>
+In-Reply-To: <141039@nixpkgs.nixlore.dev>
+References: <141039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141039/commits/379757c56d202b7e2e80cc7ebc6ee2665bd42f8c
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/cisco/libsrtp/releases
-Diff: https://github.com/cisco/libsrtp/compare/v2.4.0...v2.4.2
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141039
-base-commit: 27e0b4bd1e00f71e342ffdaace35be46aa6dfb64
+ pkgs/development/libraries/srtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/srtp/default.nix b/pkgs/development/libraries/srtp/default.nix
+index b0ab391a89f0..6c903805175f 100644
+--- a/pkgs/development/libraries/srtp/default.nix
++++ b/pkgs/development/libraries/srtp/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsrtp";
+-  version = "2.4.0";
++  version = "2.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "libsrtp";
+     rev = "v${version}";
+-    sha256 = "0syl2ywddgqz29h43d6rc7waf3hp2yc14yhnrvdsja2bg8wrv6sb";
++    sha256 = "sha256-6FAkfxC7Tg7uIAmTmRt5Sn8/YofILfpe7Y4pSaq8XL8=";
+   };
+ 
+   outputs = [ "out" "dev" ];
