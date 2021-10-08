@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluejeans-gui: 2.23.0.39 -> 2.24.0.89
-Date: Fri, 08 Oct 2021 00:24:47 +0000
-Message-ID: <140910.patch.468514fdaa13@nixpkgs.nixlore.dev>
-In-Reply-To: <140910@nixpkgs.nixlore.dev>
-References: <140910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.vyper: 0.2.16 -> 0.3.0
+Date: Fri, 08 Oct 2021 00:35:45 +0000
+Message-ID: <140691.merged.1633653345@nixpkgs.nixlore.dev>
+In-Reply-To: <140691@nixpkgs.nixlore.dev>
+References: <140691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140910/commits/468514fdaa134ba2ba64ad5a28ea0ebce3d6aeba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140691
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/bluejeans/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-index bca1a1affc0d..bb87bd38dc6b 100644
---- a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
-@@ -44,11 +44,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "bluejeans";
--  version = "2.23.0.39";
-+  version = "2.24.0.89";
- 
-   src = fetchurl {
-     url = "https://swdl.bluejeans.com/desktop-app/linux/${getFirst 3 version}/BlueJeans_${version}.rpm";
--    sha256 = "sha256-LGg14KJ/hEnSaSrdTltY9YXv7Nekkfo66uLkxjMx8AI=";
-+    sha256 = "sha256-rneX8ys/oKfVLavAZk5RJouOZkVsp+9BIAReSeYiKJc=";
-   };
- 
-   nativeBuildInputs = [ rpmextract makeWrapper ];
+Merged into master as 842cdaae873deaf4e859119f2aa2e6f85c3dc694.
