@@ -1,36 +1,44 @@
-From: "nivadis" <nivadis@users.noreply.github.com>
+From: "Valentin Conrad" <nivadis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] update nextcloud.nix to change log type
-Date: Fri, 08 Oct 2021 20:53:22 +0000
-Message-ID: <141018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] update nextcloud.nix to change log type
+Date: Fri, 08 Oct 2021 20:53:23 +0000
+Message-ID: <141018.patch.d4b1064312bb@nixpkgs.nixlore.dev>
+In-Reply-To: <141018@nixpkgs.nixlore.dev>
+References: <141018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018/commits/d4b1064312bb0166675df6579b573e13ae3e11f1
 X-GitHub-Login: nivadis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 enable ability to change logtype for nextcloud
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141018
-base-commit: 57db0cc14f708ec76c052d69ca66d19e0c5cb0f0
+ nixos/modules/services/web-apps/nextcloud.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 886e030b80c9..678ea948ad70 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -84,6 +84,11 @@ in {
+       default = 2;
+       description = "Log level value between 0 (DEBUG) and 4 (FATAL).";
+     };
++    logType = mkOption {
++      type = types.str;
++      default = "syslog";
++      description = "log driver used, could be errorlog, file, syslog or systemd";
++    };
+     https = mkOption {
+       type = types.bool;
+       default = false;
+@@ -605,7 +610,7 @@ in {
+               'datadirectory' => '${cfg.home}/data',
+               'skeletondirectory' => '${cfg.skeletonDirectory}',
+               ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
+-              'log_type' => 'syslog',
++              'log_type' => '${cfg.logType}',
+               'log_level' => '${builtins.toString cfg.logLevel}',
+               ${optionalString (c.overwriteProtocol != null) "'overwriteprotocol' => '${c.overwriteProtocol}',"}
+               ${optionalString (c.dbname != null) "'dbname' => '${c.dbname}',"}
