@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
-Date: Fri, 08 Oct 2021 15:04:46 +0000
-Message-ID: <140979.rc725091238@nixpkgs.nixlore.dev>
-In-Reply-To: <140979.rc725037867@nixpkgs.nixlore.dev>
-References: <140979@nixpkgs.nixlore.dev> <140979.rc725037867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-icon-theme: 2021-01-21 -> 2021-10-08
+Date: Fri, 08 Oct 2021 15:07:36 +0000
+Message-ID: <140977.merged.1633705656@nixpkgs.nixlore.dev>
+In-Reply-To: <140977@nixpkgs.nixlore.dev>
+References: <140977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979#discussion_r725091238
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/0002-Expose-generic-worker-as-binary-under-NixOS.patch b/pkgs/servers/matrix-synapse/0002-Expose-generic-worker-as-binary-under-NixOS.patch
-> @@ -0,0 +1,43 @@
-> [...]
-> ++++ b/setup.py
-> +@@ -135,7 +135,8 @@ setup(
-> +     python_requires="~=3.6",
-> +     entry_points={
-> +         'console_scripts': [
-> +-            'homeserver = synapse.app.homeserver:main'
-> ++            'homeserver = synapse.app.homeserver:main',
-> ++            'worker = synapse.app.generic_worker:main'
-
-Yeah, this was just a POC, but you're right, I guess I should add all of them before merging this :)
+Merged into master as 9ab12c67549f70c155cbb14dabb4fb6ed47c61f9.
