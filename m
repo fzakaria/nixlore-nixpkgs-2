@@ -1,49 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynws: 1.3.1 -> 1.3.2
-Date: Fri, 08 Oct 2021 06:49:14 +0000
-Message-ID: <140945.patch.3eb47ca5db48@nixpkgs.nixlore.dev>
-In-Reply-To: <140945@nixpkgs.nixlore.dev>
-References: <140945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cdk-go: init at 1.0.4
+Date: Fri, 08 Oct 2021 07:05:19 +0000
+Message-ID: <140946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140945/commits/3eb47ca5db48642abf8b2bba91d3d6082f0ade20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140946
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynws/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Container penetration toolkit
 
-diff --git a/pkgs/development/python-modules/pynws/default.nix b/pkgs/development/python-modules/pynws/default.nix
-index df258cad930b..8de3e0985537 100644
---- a/pkgs/development/python-modules/pynws/default.nix
-+++ b/pkgs/development/python-modules/pynws/default.nix
-@@ -14,13 +14,14 @@
- buildPythonPackage rec {
-   pname = "pynws";
-   version = "1.3.2";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "MatthewFlamm";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0d2x3vlm444aar4wbdg48xzpgwng5m7i2d7h1z0pb6c514747sd1";
-+    sha256 = "sha256-oelDDgmFmXXBD/A0EU8tz/J3f0fktcVJVooQUukeXTQ=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -36,7 +37,9 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "pynws" ];
-+  pythonImportsCheck = [
-+    "pynws"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library to retrieve data from NWS/NOAA";
+https://github.com/cdk-team/CDK
+
+Related to #81418
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140946
+base-commit: f9fbffdf02ef19dde4290706044f72b4b81e6bd4
