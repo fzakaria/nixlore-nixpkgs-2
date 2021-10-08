@@ -1,15 +1,15 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bcompare fails to start due to missing libraries
-Date: Fri, 08 Oct 2021 21:01:06 +0000
-Message-ID: <141019.c939113153@nixpkgs.nixlore.dev>
-In-Reply-To: <141019@nixpkgs.nixlore.dev>
-References: <141019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] aws-sdk-cpp: 1.8.130 -> 1.9.119, init new dependency packages
+Date: Fri, 08 Oct 2021 21:05:56 +0000
+Message-ID: <141014.c939115526@nixpkgs.nixlore.dev>
+In-Reply-To: <141014@nixpkgs.nixlore.dev>
+References: <141014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141019#issuecomment-939113153
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014#issuecomment-939115526
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ktor for review
+I've built nix and nixUnstable on x86_64-linux. I'm trying to do the same on darwin but the hydra jobs are lagging far behind so it might take a while.
