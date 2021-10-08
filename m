@@ -1,15 +1,17 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38Packages.chess: 1.6.1 -> 1.7.0
-Date: Fri, 08 Oct 2021 22:45:51 +0000
-Message-ID: <140944.c939153844@nixpkgs.nixlore.dev>
+Date: Fri, 08 Oct 2021 22:46:15 +0000
+Message-ID: <140944.r775497747@nixpkgs.nixlore.dev>
 In-Reply-To: <140944@nixpkgs.nixlore.dev>
 References: <140944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140944#issuecomment-939153844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140944#pullrequestreview-775497747
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>
