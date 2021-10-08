@@ -1,39 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cdk-go: init at 1.0.4
-Date: Fri, 08 Oct 2021 07:05:19 +0000
-Message-ID: <140946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cdk-go: init at 1.0.4
+Date: Fri, 08 Oct 2021 07:05:20 +0000
+Message-ID: <140946.patch.a1128e9f25cc@nixpkgs.nixlore.dev>
+In-Reply-To: <140946@nixpkgs.nixlore.dev>
+References: <140946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140946/commits/a1128e9f25cceb308de82773fe85f9c03c26548c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Container penetration toolkit
-
-https://github.com/cdk-team/CDK
-
-Related to #81418
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140946
-base-commit: f9fbffdf02ef19dde4290706044f72b4b81e6bd4
+ pkgs/tools/security/cdk-go/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/cdk-go/default.nix
+
+diff --git a/pkgs/tools/security/cdk-go/default.nix b/pkgs/tools/security/cdk-go/default.nix
+new file mode 100644
+index 000000000000..5b0472a7d55b
+--- /dev/null
++++ b/pkgs/tools/security/cdk-go/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "cdk-go";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "cdk-team";
++    repo = "CDK";
++    rev = "v${version}";
++    sha256 = "1zz9jaz5nlvs52nqlaisivrnz7lz8g48qii0n2s1783a5jpkk9ml";
++  };
++
++  vendorSha256 = "0sn709mbhfymwwfdqc5xpdz2lgimqx3xycfmq24vbfmlh8wqcs7l";
++
++  # At least one test is outdated
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Container penetration toolkit";
++    homepage = "https://github.com/cdk-team/CDK";
++    license = with licenses; [ gpl2Only ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c475ee35060..5077b86c68ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15444,6 +15444,8 @@ with pkgs;
+ 
+   cdk = callPackage ../development/libraries/cdk {};
+ 
++  cdk-go = callPackage ../tools/security/cdk-go {};
++
+   cdo = callPackage ../development/libraries/cdo { };
+ 
+   cimg = callPackage  ../development/libraries/cimg { };
