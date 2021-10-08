@@ -1,20 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfis: 0.6.5 -> 0.6.9
-Date: Fri, 08 Oct 2021 12:46:40 +0000
-Message-ID: <138103.c938614913@nixpkgs.nixlore.dev>
-In-Reply-To: <138103@nixpkgs.nixlore.dev>
-References: <138103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland: 1.1.7 -> 1.1.9
+Date: Fri, 08 Oct 2021 22:35:37 +0000
+Message-ID: <138180.c939151058@nixpkgs.nixlore.dev>
+In-Reply-To: <138180@nixpkgs.nixlore.dev>
+References: <138180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138103#issuecomment-938614913
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180#issuecomment-939151058
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- alfis
-- alfis-nogui
+https://discourse.nixos.org/t/nvidia-users-testers-requested-sway-on-nvidia-steam-on-wayland/15264/7
