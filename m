@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python3Packages.line_profiler: 3.3.0 -> 3.3.1
-Date: Fri, 08 Oct 2021 22:49:09 +0000
-Message-ID: <141037.patch.60bea085f334@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python3Packages.makefun: 1.11.3 -> 1.12.1
+Date: Fri, 08 Oct 2021 22:49:10 +0000
+Message-ID: <141037.patch.92747ed6d821@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/60bea085f33499ac0da0ac69945dafcd64b9a4bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/92747ed6d8213d49b08f45ff8ae3db5763147b7c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/line_profiler/default.nix | 4 ++--
+ pkgs/development/python-modules/makefun/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/line_profiler/default.nix b/pkgs/development/python-modules/line_profiler/default.nix
-index aac026cea929..3ca82c968966 100644
---- a/pkgs/development/python-modules/line_profiler/default.nix
-+++ b/pkgs/development/python-modules/line_profiler/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/makefun/default.nix b/pkgs/development/python-modules/makefun/default.nix
+index 12655c0d6de1..8287d1c6e7ca 100644
+--- a/pkgs/development/python-modules/makefun/default.nix
++++ b/pkgs/development/python-modules/makefun/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "line_profiler";
--  version = "3.3.0";
-+  version = "3.3.1";
+   pname = "makefun";
+-  version = "1.11.3";
++  version = "1.12.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8bd8353e9403b226def4438dbfdb57cafefb24488e49a6039cc63906c0bc8836";
-+    sha256 = "6e2fb792ca022f900f374f9659fd3e7c530cd4df7d3b7e84be889093b487639f";
+-    sha256 = "033eed65e2c1804fca84161a38d1fc8bb8650d32a89ac1c5dc7e54b2b2c2e88c";
++    sha256 = "4d0e90ca3fdbdeb6a4a0891e2da7d4b8e80386e19e6db91ce29b8aa5c876ecfe";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ setuptools-scm ];
