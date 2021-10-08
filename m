@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.devtools: 0.6.1 -> 0.8.0
-Date: Fri, 08 Oct 2021 22:48:05 +0000
-Message-ID: <141037.patch.7a63595277f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.distlib: 0.3.2 -> 0.3.3
+Date: Fri, 08 Oct 2021 22:48:06 +0000
+Message-ID: <141037.patch.5f03e9314935@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/7a63595277f62566111bdae285b73e79f55ce42b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/5f03e9314935c252f78fb06ef9c3426108afa75b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/devtools/default.nix | 4 ++--
+ pkgs/development/python-modules/distlib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
-index 32050acfdf27..fdb240dde842 100644
---- a/pkgs/development/python-modules/devtools/default.nix
-+++ b/pkgs/development/python-modules/devtools/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/python-modules/distlib/default.nix b/pkgs/development/python-modules/distlib/default.nix
+index 002c0923c26f..1c565b3f158b 100644
+--- a/pkgs/development/python-modules/distlib/default.nix
++++ b/pkgs/development/python-modules/distlib/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "devtools";
--  version = "0.6.1";
-+  version = "0.8.0";
-   disabled = pythonOlder "3.6";
+   pname = "distlib";
+-  version = "0.3.2";
++  version = "0.3.3";
  
-   src = fetchFromGitHub {
-     owner = "samuelcolvin";
-     repo = "python-${pname}";
-     rev = "v${version}";
--    sha256 = "0s1d2jwijini7y1a3318yhb98mh1mw4pzlfx2zck3a8nqw984ki3";
-+    sha256 = "0yavcbxzxi1nfa1k326gsl03y8sadi5z5acamwd8b1bsiv15p757";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "106fef6dc37dd8c0e2c0a60d3fca3e77460a48907f335fa28420463a6f799736";
++    sha256 = "d982d0751ff6eaaab5e2ec8e691d949ee80eddf01a62eaa96ddb11531fe16b05";
+     extension = "zip";
    };
  
-   propagatedBuildInputs = [ pygments ];
