@@ -1,17 +1,21 @@
-From: "georgefst" <georgefst@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasklig: 1.1 -> 1.2
-Date: Fri, 08 Oct 2021 17:20:18 +0000
-Message-ID: <135938.c938905740@nixpkgs.nixlore.dev>
-In-Reply-To: <135938@nixpkgs.nixlore.dev>
-References: <135938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
+Date: Fri, 08 Oct 2021 18:00:53 +0000
+Message-ID: <136039.c938992999@nixpkgs.nixlore.dev>
+In-Reply-To: <136039@nixpkgs.nixlore.dev>
+References: <136039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135938#issuecomment-938905740
-X-GitHub-Login: georgefst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-938992999
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I closed this because the font was not working right for me
+**Reminder: Please review!**
 
-In what way, out of interest? It's working fine for me on MacOS Big Sur.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
