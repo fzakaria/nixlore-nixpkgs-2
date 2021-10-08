@@ -1,40 +1,19 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 94.0.4606.71 -> 94.0.4606.81
-Date: Fri, 08 Oct 2021 21:08:45 +0000
-Message-ID: <141020.patch.d406bca7461e@nixpkgs.nixlore.dev>
-In-Reply-To: <141020@nixpkgs.nixlore.dev>
-References: <141020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 91.1.2 -> 91.2.0
+Date: Fri, 08 Oct 2021 21:09:05 +0000
+Message-ID: <140810.r775409953@nixpkgs.nixlore.dev>
+In-Reply-To: <140810@nixpkgs.nixlore.dev>
+References: <140810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141020/commits/d406bca7461e94cb3c9544e7ccfb3c3bba6df1d2
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140810#pullrequestreview-775409953
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/10/stable-channel-update-for-desktop.html
+Approved.
 
-This update includes 4 security fixes.
+I've ran into no issues so far.
 
-CVEs:
-CVE-2021-37977 CVE-2021-37978 CVE-2021-37979 CVE-2021-37980
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 05f69e48aa59..a91b8709b86a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "94.0.4606.71",
--    "sha256": "0nywwcdjda1b1swfslks8i28qq6jx9gyw50bhl8c2plcc0pbmfya",
--    "sha256bin64": "1ffa9hqs7ibch0by574l01lwhi5a1mhcyy1qrlr81ssq4pyygrq4",
-+    "version": "94.0.4606.81",
-+    "sha256": "16755mfqxxmvslm9ix060safrnml91ckj5p85960jj5g5hmslwbh",
-+    "sha256bin64": "1d3z5np6b6jax7afak7f0yh76kmmdggdjlrzwyhy8hgrv7c7rsdz",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
