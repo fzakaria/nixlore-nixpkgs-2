@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.holoviews: 1.14.5 -> 1.14.6
-Date: Fri, 08 Oct 2021 22:48:44 +0000
-Message-ID: <141037.patch.5c8039c2e4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.humanize: 3.11.0 -> 3.12.0
+Date: Fri, 08 Oct 2021 22:48:45 +0000
+Message-ID: <141037.patch.67b1f4b11bff@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/5c8039c2e4ad56e30740adde3831d7f043318989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/67b1f4b11bff7991937c36f22d3eab733f1a956b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/holoviews/default.nix | 4 ++--
+ pkgs/development/python-modules/humanize/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index 1b4996f4cb47..a95d4816c497 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+index 85ec6257ea5d..f878320e5d47 100644
+--- a/pkgs/development/python-modules/humanize/default.nix
++++ b/pkgs/development/python-modules/humanize/default.nix
+@@ -9,13 +9,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "holoviews";
--  version = "1.14.5";
-+  version = "1.14.6";
+-  version = "3.11.0";
++  version = "3.12.0";
+   pname = "humanize";
+   disabled = isPy27; # setup.py no longer compatible
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "268e07c09012d24233d8957f0207b9aec33000b639e661ca50e68458d735e6be";
-+    sha256 = "3a25c4fe3195fdc4639461abbfa5a8bebce8ab737674b6673da2236a901cfefd";
+-    sha256 = "4160cdc63fcd0daac27d2e1e218a31bb396fc3fe5712d153675d89432a03778f";
++    sha256 = "5ec1a66e230a3e31fb3f184aab9436ea13d4e37c168e0ffc345ae5bb57e58be6";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ setuptools-scm ];
