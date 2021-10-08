@@ -1,41 +1,58 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [21.05] calibre-web: 0.6.11 -> 0.6.13
-Date: Fri, 08 Oct 2021 17:51:58 +0000
-Message-ID: <141008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] calibre-web: 0.6.11 -> 0.6.12
+Date: Fri, 08 Oct 2021 17:51:59 +0000
+Message-ID: <141008.patch.dd209a901a21@nixpkgs.nixlore.dev>
+In-Reply-To: <141008@nixpkgs.nixlore.dev>
+References: <141008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141008/commits/dd209a901a21f6a07f50b3c29b9e2f698b9f2fe6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-25964
-
-A backport of  #128265 and #139651
-
-This also has the side effect of bringing pypdf3 to 21.05, which I don't know might bring some joy to someone.
-
-Broken on darwin due to a `tix` breakage slipping in in september
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 62bdc5114a08040f2e03bac9f0c6a38f343ce29e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141008
-base-commit: ce7a1190a0fa4ba3465b5f5471b08567060ca14c
+ pkgs/servers/calibre-web/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+index 240aae229deb..ef322524ca92 100644
+--- a/pkgs/servers/calibre-web/default.nix
++++ b/pkgs/servers/calibre-web/default.nix
+@@ -7,22 +7,20 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "calibre-web";
+-  version = "0.6.11";
++  version = "0.6.12";
+ 
+   src = fetchFromGitHub {
+     owner = "janeczku";
+     repo = "calibre-web";
+     rev = version;
+-    sha256 = "10sjllhhcamswpa1wlim4mbm2zl4g804bwly5p4nmklg7n1v226g";
++    sha256 = "sha256-IgS281qDxG302UznC63nZH8/ty4fgFtn+lLYdakGA4w=";
+   };
+ 
+   prePatch = ''
+     substituteInPlace setup.cfg \
+-        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
+         --replace "requests>=2.11.1,<2.25.0" "requests>=2.11.1,<2.26.0" \
+-        --replace "unidecode>=0.04.19,<1.2.0" "unidecode>=0.04.19" \
+         --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
+-        --replace "Babel>=1.3, <2.9" "Babel>=1.3, <=2.9"
++        --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0"
+   '';
+ 
+   patches = [
+@@ -54,7 +52,7 @@ python3.pkgs.buildPythonApplication rec {
+     flask_login
+     flask_principal
+     iso-639
+-    pypdf2
++    pypdf3
+     requests
+     sqlalchemy
+     tornado
