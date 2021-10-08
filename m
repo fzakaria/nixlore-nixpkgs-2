@@ -1,19 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.50 -> 2.4.51
-Date: Fri, 08 Oct 2021 23:54:38 +0000
-Message-ID: <140981.r775514291@nixpkgs.nixlore.dev>
-In-Reply-To: <140981@nixpkgs.nixlore.dev>
-References: <140981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_78: use LLVM 12
+Date: Fri, 08 Oct 2021 23:57:14 +0000
+Message-ID: <141043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140981#pullrequestreview-775514291
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141043
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `nixosTests.php.httpd` `nixosTests.php80.httpd` `nixosTests.ipv6` `nixosTests.proxy` `nixosTests.wordpress` `nixosTests.acme` pass
+Similar to https://github.com/NixOS/nixpkgs/pull/113213. This avoids having to build multiple LLVM versions for my systems, which is very helpful for platforms without a binary cache (e.g. 32-bit ARM), and we might as well use a newer version anyway.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141043
+base-commit: 0bb8cb9c7a2b9ed3c04c9b886dd675690acdcd62
