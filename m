@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-21.05] Kernels 2021-10-07
-Date: Fri, 08 Oct 2021 13:50:23 +0000
-Message-ID: <140903.merged.1633701023@nixpkgs.nixlore.dev>
-In-Reply-To: <140903@nixpkgs.nixlore.dev>
-References: <140903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: support proxy
+Date: Fri, 08 Oct 2021 13:52:47 +0000
+Message-ID: <140746.rc725031901@nixpkgs.nixlore.dev>
+In-Reply-To: <140746.rc724546246@nixpkgs.nixlore.dev>
+References: <140746@nixpkgs.nixlore.dev> <140746.rc724546246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140903
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140746#discussion_r725031901
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as bc66bad58ccceccae361e84628702cfc7694efda.
+> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+> @@ -15,28 +35,44 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ] ++ lib.optionals (enableProxyServer || enableProxyClient) [
+> +      jsoncpp
+> +      restinio
+> +      http-parser
+> +      openssl
+> +      fmt
+>      ] ++ lib.optionals stdenv.isDarwin [
+>        darwin.apple_sdk.frameworks.Security
+
+This doesn't build.
