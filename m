@@ -1,23 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Fri, 08 Oct 2021 18:25:15 +0000
-Message-ID: <140627.c939035096@nixpkgs.nixlore.dev>
-In-Reply-To: <140627@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
+Date: Fri, 08 Oct 2021 18:25:21 +0000
+Message-ID: <140701.c939035150@nixpkgs.nixlore.dev>
+In-Reply-To: <140701@nixpkgs.nixlore.dev>
+References: <140701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-939035096
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#issuecomment-939035150
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason this is one big PR instead of multiple smaller PRs? Do all of these packages rely on each other?
+Result of `nixpkgs-review pr 140701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is a chain of breakage. MyPy being updated breaks other python packages.
-All packages here are related but possibly one (`errbot`) which showed up on `nixpkgs-review pr 140627` only once.
-I'll remove `errbot`.
+  6 packages built:
 
-I did not mean this PR to get any big.
-
-I'll break things down.
+- element-desktop
+- element-desktop-wayland
+- gitlab
+- gitlab-ee
+- hedgedoc
+- prefetch-yarn-deps
