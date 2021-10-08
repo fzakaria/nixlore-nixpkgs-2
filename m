@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn2nix: handle codeload.github.com uris in IFD mode
-Date: Fri, 08 Oct 2021 12:18:57 +0000
-Message-ID: <136922.merged.1633695537@nixpkgs.nixlore.dev>
-In-Reply-To: <136922@nixpkgs.nixlore.dev>
-References: <136922@nixpkgs.nixlore.dev>
+Subject: Re: `enableDebugging` does not work anymore: `error: attribute 'override' missing`
+Date: Fri, 08 Oct 2021 17:53:17 +0000
+Message-ID: <136756.c938976540@nixpkgs.nixlore.dev>
+In-Reply-To: <136756@nixpkgs.nixlore.dev>
+References: <136756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136922
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136756#issuecomment-938976540
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b27d18a412b071f5d7991d1648cfe78ee7afe68a.
+I ran into this.
