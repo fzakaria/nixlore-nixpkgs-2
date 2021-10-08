@@ -1,38 +1,38 @@
 From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] avogadrolibs: 1.94.0 -> 1.95.1
-Date: Fri, 08 Oct 2021 12:28:45 +0000
-Message-ID: <140975.patch.510ed22d7495@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] avogadro2: 1.94.0 -> 1.95.1
+Date: Fri, 08 Oct 2021 12:28:46 +0000
+Message-ID: <140975.patch.181689dfea3c@nixpkgs.nixlore.dev>
 In-Reply-To: <140975@nixpkgs.nixlore.dev>
 References: <140975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140975/commits/510ed22d749529f685318766737a4be75e6fe32c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140975/commits/181689dfea3cbf41ec616e012b9ee5c172d3213f
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/avogadrolibs/default.nix      | 4 ++--
+ pkgs/applications/science/chemistry/avogadro2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-index 1130f5c44e70..b7f5f5f6d90e 100644
---- a/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/avogadrolibs/default.nix
-@@ -21,13 +21,13 @@ let
+diff --git a/pkgs/applications/science/chemistry/avogadro2/default.nix b/pkgs/applications/science/chemistry/avogadro2/default.nix
+index 437123faafd8..6cf599030f9c 100644
+--- a/pkgs/applications/science/chemistry/avogadro2/default.nix
++++ b/pkgs/applications/science/chemistry/avogadro2/default.nix
+@@ -4,13 +4,13 @@
  
- in stdenv.mkDerivation rec {
-   pname = "avogadrolibs";
+ stdenv.mkDerivation rec {
+   pname = "avogadro2";
 -  version = "1.94.0";
 +  version = "1.95.1";
  
    src = fetchFromGitHub {
      owner = "OpenChemistry";
-     repo = pname;
+     repo = "avogadroapp";
      rev = version;
--    sha256 = "6bChJhqrjOxeEWZBNToq3JExHPu7DUMsEHWBDe75zAo=";
-+    sha256 = "0zzVg8xNqFwDrK8gRkDm3tRgBt7fD4K3Uy/ajUBc+eQ=";
+-    sha256 = "6RaiX23YUMfTYAuSighcLGGlJtqeydNgi3PWGF77Jp8=";
++    sha256 = "9GnsxQsMuik6CPDmJbJPF0/+LXbZHf/JLevpSsMEoP0=";
    };
  
-   postUnpack = ''
+   nativeBuildInputs = [ cmake wrapQtAppsHook ];
