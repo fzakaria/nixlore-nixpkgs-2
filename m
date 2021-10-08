@@ -1,22 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: crash loop on start inside vmware guest
-Date: Fri, 08 Oct 2021 00:53:20 +0000
-Message-ID: <140513.c938255487@nixpkgs.nixlore.dev>
-In-Reply-To: <140513@nixpkgs.nixlore.dev>
-References: <140513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proot: 20190510 -> 5.2.0
+Date: Fri, 08 Oct 2021 02:53:06 +0000
+Message-ID: <140197.rc724663917@nixpkgs.nixlore.dev>
+In-Reply-To: <140197.rc720908214@nixpkgs.nixlore.dev>
+References: <140197@nixpkgs.nixlore.dev> <140197.rc720908214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-938255487
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140197#discussion_r724663917
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to prepare a mutter & g-s-d 3.36 downgrade (as 3.36 is what upstream is using, maybe it is not useful in this issue, I want to backup this before elementary OS 7 is out so we can switch back at anytime) and a mutter & g-s-d 40/41 upgrade.
+> diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
+> @@ -19,8 +24,15 @@ stdenv.mkDerivation {
+> [...]
+> -  nativeBuildInputs = [ docutils ] ++ lib.optional enablePython swig;
+> +  buildInputs = [ ncurses libarchive talloc ] ++ lib.optional enablePython python3;
+> +  nativeBuildInputs = [ pkg-config docutils ] ++ lib.optional enablePython swig;
+> +  patches = [
+> +    # without this patch the package does not build with python>3.7
+> +    (fetchpatch {
+> +      url = "https://github.com/proot-me/proot/pull/285.patch";
+> +      sha256= "1vncq36pr4v0h63fijga6zrwlsb0vb4pj25zxf1ni15ndxv63pxj";
 
-Update: 3.36 downgrade https://gist.github.com/bobby285271/d5f5a4d50cbb9bd35e16157756a975b9
-Update: 41 upgrade https://gist.github.com/bobby285271/b12ef3743a779efc55dbd0f8b4803236
-
-> It works for me before some changes...
-
-To help me reproduce the issue, would you like to describe what changes did you make?
+Let's just merge and address possible issues with follow-up PRs
