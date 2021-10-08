@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix compilation against `<bpf/btf.h>` on pre-5.13 kernels (including bpftrace)
-Date: Fri, 08 Oct 2021 08:27:13 +0000
-Message-ID: <140930.c938448169@nixpkgs.nixlore.dev>
-In-Reply-To: <140930@nixpkgs.nixlore.dev>
-References: <140930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Fri, 08 Oct 2021 08:27:46 +0000
+Message-ID: <140627.c938448500@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140930#issuecomment-938448169
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-938448500
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure this is needed? Since the user-facing linux headers are backwards-compatible, our global linuxHeaders is at 5.14. Any package should pick up those headers via glibc. I'm able to build `linuxPackages_5_10.bpftrace` just fine on master.
+> python3Packages.pyls-mypy depends on python3Packages.python-language-server which does not support python39. So pyls-mypy only builds using Python38 (or lower?).
+
+yes, but you don't need to change anything for pyls-mpypy as disabled/broken propagates.
+
+Also please drop the hypothesis update again. It is a core part of the python eco system and causes a mass rebuild and probably breakages. We should bump it in a python-unstable run.
