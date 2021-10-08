@@ -1,27 +1,39 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: support proxy
-Date: Fri, 08 Oct 2021 01:24:41 +0000
-Message-ID: <140746.rc724637098@nixpkgs.nixlore.dev>
-In-Reply-To: <140746.rc724545611@nixpkgs.nixlore.dev>
-References: <140746@nixpkgs.nixlore.dev> <140746.rc724545611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] {cargo-c,rav1e}: switch to fetchCrate
+Date: Fri, 08 Oct 2021 01:32:59 +0000
+Message-ID: <140914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140746#discussion_r724637098
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140914
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
-> @@ -1,8 +1,28 @@
-> [...]
-> +, fmt ? null
-> +, enableProxyServer ? false
-> +, enableProxyClient ? false
-> +, enablePushNotifications ? false
->  }:
->  
-> +assert enableProxyServer || enableProxyClient
-> +  -> jsoncpp != null && restinio != null && http-parser != null && openssl != null && fmt != null;
+###### Motivation for this change
 
-Could you tell me why this is not needed? Thanks!
+this avoids unnecessary vendors of Cargo.lock and just overall looks cleaner
+might be able to target master if there isn't too much rebuilds
+
+Probably the end of the triology: #140864, #140913
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140914
+base-commit: 5da3c99f543152602c6bf421e4ad70e159bc16b4
