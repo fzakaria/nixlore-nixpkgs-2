@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.awscrt: 0.12.4 -> 0.12.5
-Date: Fri, 08 Oct 2021 22:47:47 +0000
-Message-ID: <141037.patch.bf2cbb023c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.aws-lambda-builders: 1.6.0 -> 1.8.1
+Date: Fri, 08 Oct 2021 22:47:48 +0000
+Message-ID: <141037.patch.29ab11edb46c@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/bf2cbb023c96dafe6bcf519f073546acce12b17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/29ab11edb46cdf3bc27ee464d6f2c82d4f639906
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
+ .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index 4b48d74c43f7..fbdd15522e6a 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+index c967e6b7b468..b93ba47c72a4 100644
+--- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
++++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.12.4";
-+  version = "0.12.5";
+   pname = "aws-lambda-builders";
+-  version = "1.6.0";
++  version = "1.8.1";
  
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6ad69336bc5277f501bd7e33f82e11db2665370c7d279496ee39fe2f369baeb2";
-+    sha256 = "8bb80b37ebfd01f6078c60bb3231118380ac06842de692f6e37b6f8643e15a1d";
+   # No tests available in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-lambda-builders";
+     rev = "v${version}";
+-    sha256 = "sha256-H25Y1gusV+sSX0f6ii49bE36CgM1E3oWsX8AiVH85Y4=";
++    sha256 = "1avq04hmps2cd33dd5n4bc3lclqg0hv6khn804fbv0hmy7lywp8b";
    };
  
-   meta = with lib; {
+   # Package is not compatible with Python 3.5
