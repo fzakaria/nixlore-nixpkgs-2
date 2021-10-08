@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Fri, 08 Oct 2021 01:42:20 +0000
-Message-ID: <138343.c938272288@nixpkgs.nixlore.dev>
-In-Reply-To: <138343@nixpkgs.nixlore.dev>
-References: <138343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] github-runner: 2.282.0 -> 2.282.1
+Date: Fri, 08 Oct 2021 02:46:38 +0000
+Message-ID: <138194.c938295203@nixpkgs.nixlore.dev>
+In-Reply-To: <138194@nixpkgs.nixlore.dev>
+References: <138194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-938272288
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138194#issuecomment-938295203
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 138194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+  1 package built:
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- github-runner
