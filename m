@@ -1,30 +1,28 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests: register `kexec' test
-Date: Fri, 08 Oct 2021 21:21:44 +0000
-Message-ID: <141025.patch.6125e306bb1a@nixpkgs.nixlore.dev>
-In-Reply-To: <141025@nixpkgs.nixlore.dev>
-References: <141025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
+Date: Fri, 08 Oct 2021 21:22:45 +0000
+Message-ID: <140970.rc725307941@nixpkgs.nixlore.dev>
+In-Reply-To: <140970.patch.1dc5f5d3c7ce@nixpkgs.nixlore.dev>
+References: <140970@nixpkgs.nixlore.dev> <140970.patch.1dc5f5d3c7ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141025/commits/6125e306bb1aba758f22b569232f258f4a6e0613
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#discussion_r725307941
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -333,6 +333,8 @@ stdenv.mkDerivation {
+>      # XXX: Some tests added in 2.24.0 fail.
+>      # Please try to re-enable on the next release.
+>      disable_test t7816-grep-binary-pattern
+> +    # hangs for ever (as of 2.33.0)
+> +    disable_test t9902-completion
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b0623896a2da..9071430d1028 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -220,6 +220,7 @@ in
-   kerberos = handleTest ./kerberos/default.nix {};
-   kernel-generic = handleTest ./kernel-generic.nix {};
-   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
-+  kexec = handleTest ./kexec.nix {};
-   keycloak = discoverTests (import ./keycloak.nix);
-   keymap = handleTest ./keymap.nix {};
-   knot = handleTest ./knot.nix {};
+Since this doesn't affect Linux (AFAIK) we might want to only disable the test on Darwin (or am I missing something?):
+```suggestion
+'' + lib.optionalString stdenv.isDarwin ''
+    # hangs for ever (as of 2.33.0)
+    disable_test t9902-completion
+```
