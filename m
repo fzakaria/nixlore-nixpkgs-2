@@ -1,48 +1,37 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vyper: 0.2.11 -> 0.2.15
-Date: Fri, 08 Oct 2021 21:09:09 +0000
-Message-ID: <141021.patch.6744ef677702@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python38Packages.vyper: 0.2.15 -> 0.2.16
+Date: Fri, 08 Oct 2021 21:09:10 +0000
+Message-ID: <141021.patch.abe56759a8f7@nixpkgs.nixlore.dev>
 In-Reply-To: <141021@nixpkgs.nixlore.dev>
 References: <141021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141021/commits/6744ef67770291deb74aeea8637355b5254ae64c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141021/commits/abe56759a8f761a7d3c581bfbc6af878e8016b54
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63510151a8590a55efa6ef3984b6f7f62cc6d5c9)
+(cherry picked from commit 1025f271896570f8110368dfddb64fc26b7cbfb3)
 ---
- pkgs/development/compilers/vyper/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/vyper/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
-index d0bfa5b0b962..510c1c2a9189 100644
+index 510c1c2a9189..8376b3a5cf02 100644
 --- a/pkgs/development/compilers/vyper/default.nix
 +++ b/pkgs/development/compilers/vyper/default.nix
-@@ -14,20 +14,21 @@ in
+@@ -14,11 +14,11 @@ in
  
  buildPythonPackage rec {
    pname = "vyper";
--  version = "0.2.11";
-+  version = "0.2.15";
+-  version = "0.2.15";
++  version = "0.2.16";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "e763561a161c35c03b92a0c176096dd9b4c78ab003c2f08324d443f459b3de84";
-+    sha256 = "sha256-cNnKHVKwIx0miC2VhGYBzcSckTnyWYmjNzW0bEzP4bU=";
+-    sha256 = "sha256-cNnKHVKwIx0miC2VhGYBzcSckTnyWYmjNzW0bEzP4bU=";
++    sha256 = "6cf347440716964012d46686faefc9c689f01872f19736287a63aa8652ac3ddd";
    };
  
    nativeBuildInputs = [ pytestrunner ];
- 
-+  # Replace the dynamic commit hash lookup with the hash from the tag
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace 'asttokens==' 'asttokens>=' \
-       --replace 'subprocess.check_output("git rev-parse HEAD".split())' "' '" \
--      --replace 'commithash.decode("utf-8").strip()' "'069936fa3fee8646ff362145593128d7ef07da38'"
-+      --replace 'commithash.decode("utf-8").strip()' "'6e7dba7a8b5f29762d3470da4f44634b819c808d'"
-   '';
- 
-   propagatedBuildInputs = [
