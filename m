@@ -1,39 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.async-upnp-client: 0.22.5 -> 0.22.8
-Date: Fri, 08 Oct 2021 22:03:24 +0000
-Message-ID: <141035.patch.4a7a5d175ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] home-assistant: 2021.10.1 -> 2021.10.2
+Date: Fri, 08 Oct 2021 22:03:25 +0000
+Message-ID: <141035.patch.a1d3f8f48e56@nixpkgs.nixlore.dev>
 In-Reply-To: <141035@nixpkgs.nixlore.dev>
 References: <141035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141035/commits/4a7a5d175ab5419fb170bb46dea2b2409e271c7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141035/commits/a1d3f8f48e56cc4de2417a576ee9f82f8a2f4758
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 2f5bb183795f..a921948bcfe6 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 9299679dcc1c..13547f56a2ab 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.22.5";
-+  version = "0.22.8";
-   disabled = pythonOlder "3.6";
+ {
+-  version = "2021.10.1";
++  version = "2021.10.2";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 2a9c660be670..af49670b9114 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -114,7 +114,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
-   src = fetchFromGitHub {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.10.1";
++  hassVersion = "2021.10.2";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -131,7 +131,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = version;
--    sha256 = "sha256-/GELV94m75jSIFR4Ua3Sr+L9iGmzRQxPMIK2yfDiX9E=";
-+    sha256 = "sha256-0McLH5iNiA6aIyk6OaN57JAs97R+/4M7xaUDmh+xV6c=";
+-    sha256 = "11bg3pik2ib87wnzww7415aihv90rmqqb2fhna71dw3qjqx4359v";
++    sha256 = "0nds4491v8wy4d8w842asjpjj7xhqghlq0h61i7z6wp8jln7m418";
    };
  
-   propagatedBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
