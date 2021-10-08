@@ -1,38 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.FormEncode: 2.0.0 -> 2.0.1
-Date: Fri, 08 Oct 2021 22:48:16 +0000
-Message-ID: <141037.patch.50274ba693e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.frozendict: 2.0.5 -> 2.0.6
+Date: Fri, 08 Oct 2021 22:48:17 +0000
+Message-ID: <141037.patch.e234b57d1327@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/50274ba693e065f688452f0692f8d93c33c18c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/e234b57d13278886cca6d56ab061f27fe225383d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/FormEncode/default.nix | 4 ++--
+ pkgs/development/python-modules/frozendict/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
-index 7a3967404c94..70e7e09bbbea 100644
---- a/pkgs/development/python-modules/FormEncode/default.nix
-+++ b/pkgs/development/python-modules/FormEncode/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
+index 4acf53563ded..4e486ae6016e 100644
+--- a/pkgs/development/python-modules/frozendict/default.nix
++++ b/pkgs/development/python-modules/frozendict/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "FormEncode";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pname = "frozendict";
+-  version = "2.0.5";  # 2.0.6 breaks canonicaljson
++  version = "2.0.6";  # 2.0.6 breaks canonicaljson
+   format = "setuptools";
  
-   disabled = isPy27;
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "049pm276140h30xgzwylhpii24xcln1qfdlfmbj69sqpfhlr5szj";
-+    sha256 = "8f2974112c2557839d5bae8b76490104c03830785d923abbdef148bf3f710035";
+-    sha256 = "sha256-wb7hwHDY2fZA4SjluHV2pEAAhgCfeGLRPAv4YA5iE9M=";
++    sha256 = "3f00de72805cf4c9e81b334f3f04809278b967d2fed84552313a0fcce511beb1";
    };
  
-   postPatch = ''
+   pythonImportsCheck = [
