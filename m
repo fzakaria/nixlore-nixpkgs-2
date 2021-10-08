@@ -1,36 +1,44 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "inty" <interruptinuse@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.powerlineMemSegment: kebab-case
-Date: Fri, 08 Oct 2021 19:21:21 +0000
-Message-ID: <141010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.powerlineMemSegment: kebab-case
+Date: Fri, 08 Oct 2021 19:21:22 +0000
+Message-ID: <141010.patch.aaada4a1bd48@nixpkgs.nixlore.dev>
+In-Reply-To: <141010@nixpkgs.nixlore.dev>
+References: <141010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010/commits/aaada4a1bd48e4d91847b75b563affc854ea401e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-All `pythonPackages` seem to be named in kebab-case. This commit renames `pythonPackages.powerlineMemSegment` to `powerline-mem-segment` and adds a backward compatibility alias to `python-aliases.nix`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141010
-base-commit: 95dbe413320a5d9c21a9eeb8f1b2c185bdf15a08
+ pkgs/top-level/python-aliases.nix  | 1 +
+ pkgs/top-level/python-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 00b97d1c6590..143eb01017ff 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -56,6 +56,7 @@ mapAliases ({
+   MechanicalSoup = mechanicalsoup; # added 2021-06-01
+   pam = python-pam; # added 2020-09-07.
+   PasteDeploy = pastedeploy;
++  powerlineMemSegment = powerline-mem-segment;
+   privacyidea = throw "renamed to pkgs.privacyidea"; # added 2021-06-20
+   prometheus_client = prometheus-client; # added 2021-06-10
+   prompt_toolkit = prompt-toolkit;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8488698b855c..ade79ce0da2d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5796,7 +5796,7 @@ in {
+ 
+   powerline = callPackage ../development/python-modules/powerline { };
+ 
+-  powerlineMemSegment = callPackage ../development/python-modules/powerline-mem-segment { };
++  powerline-mem-segment = callPackage ../development/python-modules/powerline-mem-segment { };
+ 
+   pox = callPackage ../development/python-modules/pox { };
+ 
