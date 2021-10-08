@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.awscrt: 0.12.4 -> 0.12.5
-Date: Fri, 08 Oct 2021 05:27:17 +0000
-Message-ID: <140929.patch.110f2b5bea3d@nixpkgs.nixlore.dev>
-In-Reply-To: <140929@nixpkgs.nixlore.dev>
-References: <140929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] time-ghc-modules: init at 1.0.0
+Date: Fri, 08 Oct 2021 05:34:28 +0000
+Message-ID: <140847.rc724712907@nixpkgs.nixlore.dev>
+In-Reply-To: <140847.rc724479825@nixpkgs.nixlore.dev>
+References: <140847@nixpkgs.nixlore.dev> <140847.rc724479825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140929/commits/110f2b5bea3dce4dce9928ff0f600c90fd87f71f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140847#discussion_r724712907
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/time-ghc-modules/default.nix b/pkgs/development/tools/time-ghc-modules/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    mkdir -p $out/bin
+> +    cp ./time-ghc-modules $out/bin/time-ghc-modules
+> +    wrapProgram $out/bin/time-ghc-modules --prefix PATH : ${lib.makeBinPath [ sqlite python3 coreutils findutils gnused ]}
+> +
+> +    mkdir -p $out/bin/scripts
+> +    cp ./scripts/process $out/bin/scripts/process
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index 4b48d74c43f7..fbdd15522e6a 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6ad69336bc5277f501bd7e33f82e11db2665370c7d279496ee39fe2f369baeb2";
-+    sha256 = "8bb80b37ebfd01f6078c60bb3231118380ac06842de692f6e37b6f8643e15a1d";
-   };
- 
-   meta = with lib; {
+Okay, I took a stab at this, let me know if it's what you had in mind!
