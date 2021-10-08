@@ -1,15 +1,21 @@
-From: "pnmadelaine" <pnmadelaine@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] camlboot: init unstable-2021-09-08
-Date: Thu, 07 Oct 2021 21:15:36 +0000
-Message-ID: <138519.closed.1633641336@nixpkgs.nixlore.dev>
-In-Reply-To: <138519@nixpkgs.nixlore.dev>
-References: <138519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
+Date: Fri, 08 Oct 2021 01:42:20 +0000
+Message-ID: <138343.c938272288@nixpkgs.nixlore.dev>
+In-Reply-To: <138343@nixpkgs.nixlore.dev>
+References: <138343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138519
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-938272288
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
