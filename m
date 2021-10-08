@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.censys: 2.0.8 -> 2.0.9
-Date: Fri, 08 Oct 2021 15:17:56 +0000
-Message-ID: <140939.closed.1633706276@nixpkgs.nixlore.dev>
-In-Reply-To: <140939@nixpkgs.nixlore.dev>
-References: <140939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendht: support proxy
+Date: Fri, 08 Oct 2021 15:18:13 +0000
+Message-ID: <140746.rc725101315@nixpkgs.nixlore.dev>
+In-Reply-To: <140746.rc724545611@nixpkgs.nixlore.dev>
+References: <140746@nixpkgs.nixlore.dev> <140746.rc724545611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140939
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140746#discussion_r725101315
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+> @@ -1,8 +1,28 @@
+> [...]
+> +, fmt ? null
+> +, enableProxyServer ? false
+> +, enableProxyClient ? false
+> +, enablePushNotifications ? false
+>  }:
+>  
+> +assert enableProxyServer || enableProxyClient
+> +  -> jsoncpp != null && restinio != null && http-parser != null && openssl != null && fmt != null;
+
+Got it!
