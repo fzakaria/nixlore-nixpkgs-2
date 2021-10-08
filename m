@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.multidict: improve expression
-Date: Fri, 08 Oct 2021 11:14:03 +0000
-Message-ID: <140724.c938558099@nixpkgs.nixlore.dev>
-In-Reply-To: <140724@nixpkgs.nixlore.dev>
-References: <140724@nixpkgs.nixlore.dev>
+Subject: Re: evolution-ews: Crashes in GNOME
+Date: Fri, 08 Oct 2021 11:22:29 +0000
+Message-ID: <140853.c938562982@nixpkgs.nixlore.dev>
+In-Reply-To: <140853@nixpkgs.nixlore.dev>
+References: <140853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140724#issuecomment-938558099
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140853#issuecomment-938562982
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I currently can't test build home-assistant because aiohttp has 600 failing tests. Not sure if it already fails on staging or this is a regression from this branch.
+@hmenke: Do you have the message `Settings schema 'org.gnome.evolution.calendar' is not installed` in the logs?
+
+**edit**
+I re-ran tests without `evolution-ews` and without previously having set up an `ews` account which works fine, also without schema warning. So this problem seems limited to `evolution` with `evolution-ews`. Description and title was updated accordingly.
