@@ -1,101 +1,36 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "nivadis" <nivadis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tix: fix build on darwin
-Date: Fri, 08 Oct 2021 20:50:10 +0000
-Message-ID: <141017.patch.469c60729c46@nixpkgs.nixlore.dev>
-In-Reply-To: <141017@nixpkgs.nixlore.dev>
-References: <141017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update nextcloud.nix to change log type
+Date: Fri, 08 Oct 2021 20:53:22 +0000
+Message-ID: <141018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141017/commits/469c60729c46b8462c71091ffc943200080f16f1
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018
+X-GitHub-Login: nivadis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 56d9b433368cf65bc2a0d238a4b0701508f5bef1)
----
- pkgs/development/libraries/tix/default.nix    | 10 +++-
- .../tix/duplicated-xlowerwindow.patch         | 49 +++++++++++++++++++
- 2 files changed, 58 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/tix/duplicated-xlowerwindow.patch
+enable ability to change logtype for nextcloud
 
-diff --git a/pkgs/development/libraries/tix/default.nix b/pkgs/development/libraries/tix/default.nix
-index e0f91330efca..c580bb8bccee 100644
---- a/pkgs/development/libraries/tix/default.nix
-+++ b/pkgs/development/libraries/tix/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchurl, tcl, tk, fetchpatch } :
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, tcl
-+, tk
-+}:
- 
- stdenv.mkDerivation {
-   version = "8.4.3";
-@@ -13,6 +19,8 @@ stdenv.mkDerivation {
-     url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-tcltk/tix/files/tix-8.4.3-tcl8.5.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
-     sha256 = "0wzqmcxxq0rqpnjgxz10spw92yhfygnlwv0h8pcx2ycnqiljz6vj";
-     })
-+    # Remove duplicated definition of XLowerWindow
-+    ./duplicated-xlowerwindow.patch
-   ] ++ lib.optional (tcl.release == "8.6")
-   (fetchpatch {
-     name = "tix-8.4.3-tcl8.6.patch";
-diff --git a/pkgs/development/libraries/tix/duplicated-xlowerwindow.patch b/pkgs/development/libraries/tix/duplicated-xlowerwindow.patch
-new file mode 100644
-index 000000000000..0ea888749a2f
---- /dev/null
-+++ b/pkgs/development/libraries/tix/duplicated-xlowerwindow.patch
-@@ -0,0 +1,49 @@
-+This is duplicated code from Tk.
-+It causes errors during build since XLowerWindow is not only a function but also "defined" in tkIntXlibDecls.h.
-+
-+See
-+https://github.com/tcltk/tk/blob/71dcaddc69769cbd3e2c4b5edb5810f974579527/generic/tkIntXlibDecls.h#L396
-+and
-+https://github.com/tcltk/tk/blob/71dcaddc69769cbd3e2c4b5edb5810f974579527/generic/tkIntXlibDecls.h#L1487
-+
-+--- a/unix/tixUnixWm.c	2005-03-25 13:15:53.000000000 -0700
-++++ b/unix/tixUnixWm.c	2021-03-20 07:31:52.000000000 -0700
-+@@ -24,38 +24,3 @@
-+ {
-+     return TCL_OK;
-+ }
-+-
-+-#ifdef MAC_OSX_TK
-+-#include "tkInt.h"
-+-/*
-+- *----------------------------------------------------------------------
-+- *
-+- * XLowerWindow --
-+- *
-+- *	Change the stacking order of a window.
-+- *
-+- * Results:
-+- *	None.
-+- *
-+- * Side effects:
-+- *	Changes the stacking order of the specified window.
-+- *
-+- *----------------------------------------------------------------------
-+- */
-+-
-+-int 
-+-XLowerWindow(
-+-    Display* display,		/* Display. */
-+-    Window window)		/* Window. */
-+-{
-+-    TkWindow *winPtr = *((TkWindow **) window);
-+-    
-+-    display->request++;
-+-    if (Tk_IsTopLevel(winPtr) && !Tk_IsEmbedded(winPtr)) {
-+-	TkWmRestackToplevel(winPtr, Below, NULL);
-+-    } else {
-+-    	/* TODO: this should generate damage */
-+-    }
-+-    return 0;
-+-}
-+-#endif
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141018
+base-commit: 57db0cc14f708ec76c052d69ca66d19e0c5cb0f0
