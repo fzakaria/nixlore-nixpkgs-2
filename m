@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.aws-lambda-builders: 1.6.0 -> 1.8.1
-Date: Fri, 08 Oct 2021 22:47:48 +0000
-Message-ID: <141037.patch.29ab11edb46c@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.aws-sam-translator: 1.38.0 -> 1.39.0
+Date: Fri, 08 Oct 2021 22:47:49 +0000
+Message-ID: <141037.patch.bb66c8f45d69@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/29ab11edb46cdf3bc27ee464d6f2c82d4f639906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/bb66c8f45d696de554a18bc439f5c8b7970ede39
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
+ .../development/python-modules/aws-sam-translator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index c967e6b7b468..b93ba47c72a4 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 8bf823e83f0a..9807c6581c55 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.6.0";
-+  version = "1.8.1";
+   pname = "aws-sam-translator";
+-  version = "1.38.0";
++  version = "1.39.0";
  
-   # No tests available in PyPI tarball
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
+     owner = "aws";
+     repo = "serverless-application-model";
      rev = "v${version}";
--    sha256 = "sha256-H25Y1gusV+sSX0f6ii49bE36CgM1E3oWsX8AiVH85Y4=";
-+    sha256 = "1avq04hmps2cd33dd5n4bc3lclqg0hv6khn804fbv0hmy7lywp8b";
+-    sha256 = "0nn9jfqz13kzmxm0r9vy24p8sqxv3mrm5d3lx7ah6rc581q8nv1k";
++    sha256 = "1a9m7zyqc414adw1i0sr2n9nlnmry0gi1ah1qna3yv9dx4ql9v9c";
    };
  
-   # Package is not compatible with Python 3.5
+   propagatedBuildInputs = [
