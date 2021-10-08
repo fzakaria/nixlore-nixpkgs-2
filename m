@@ -1,38 +1,44 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ec2_ami_tools -> ec2-ami-tools
-Date: Fri, 08 Oct 2021 08:48:28 +0000
-Message-ID: <140956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ec2_ami_tools -> ec2-ami-tools
+Date: Fri, 08 Oct 2021 08:48:29 +0000
+Message-ID: <140956.patch.57346520fcdf@nixpkgs.nixlore.dev>
+In-Reply-To: <140956@nixpkgs.nixlore.dev>
+References: <140956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140956/commits/57346520fcdfa8ff78278585f8851e9803303d0a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Principle of least surprise.
-
-No in-nixpkgs usage. Referenced here though https://nixos.wiki/wiki/Install_NixOS_on_Amazon_EC2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/140956
-base-commit: be4d1ca79c85cf42b35a71e9138ff8e32153c408
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 04b150288a3a..76ce27fbd856 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -211,6 +211,7 @@ mapAliases ({
+   dwarf_fortress = dwarf-fortress; # added 2016-01-23
+   dwm-git = throw "dwm-git has been removed from nixpkgs, as it had no updates for 2 years not serving it's purpose."; # added 2021-02-07
+   dylibbundler = macdylibbundler; # added 2021-04-24
++  ec2_ami_tools = ec2-ami-tools; # added 2021-10-08
+   elasticmq = throw "elasticmq has been removed in favour of elasticmq-server-bin"; # added 2021-01-17
+   emacsPackagesGen = emacsPackagesFor; # added 2018-08-18
+   emacsPackagesNgGen = emacsPackagesFor; # added 2018-08-18
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47e307a2ed3e..a236a6d92fd3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1371,7 +1371,7 @@ with pkgs;
+ 
+   ec2_api_tools = callPackage ../tools/virtualization/ec2-api-tools { };
+ 
+-  ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
++  ec2-ami-tools = callPackage ../tools/virtualization/ec2-ami-tools { };
+ 
+   ec2-utils = callPackage ../tools/virtualization/ec2-utils { };
+ 
