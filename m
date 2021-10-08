@@ -1,31 +1,25 @@
-From: "Joan Arnaldich" <jarnaldich@gmail.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Replaced libspatialite -> libspatialite.dev in configureFlags so that it gets actually enabled
-Date: Fri, 08 Oct 2021 07:48:13 +0000
-Message-ID: <140950.patch.d2ef345f75b7@nixpkgs.nixlore.dev>
-In-Reply-To: <140950@nixpkgs.nixlore.dev>
-References: <140950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix compilation against `<bpf/btf.h>` on pre-5.13 kernels (including bpftrace)
+Date: Fri, 08 Oct 2021 07:54:06 +0000
+Message-ID: <140930.c938426219@nixpkgs.nixlore.dev>
+In-Reply-To: <140930@nixpkgs.nixlore.dev>
+References: <140930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140950/commits/d2ef345f75b77eee17d4efc7722226a8f58f2823
-X-GitHub-Login: jarnaldich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140930#issuecomment-938426219
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdal/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+And back in business:
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index d00b184cae43..62735dfa9b0c 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-     "--with-mysql=${getDev libmysqlclient}/bin/mysql_config"
-     "--with-geotiff=${libgeotiff}"
-     "--with-sqlite3=${sqlite.dev}"
--    "--with-spatialite=${libspatialite}"
-+    "--with-spatialite=${libspatialite.dev}"
-     "--with-python" # optional
-     "--with-proj=${proj.dev}" # optional
-     "--with-geos=${geos}/bin/geos-config" # optional
+```
+nix-repl> :b pkgs.linuxPackages_zen.bpftrace
+
+this derivation produced the following outputs:
+  man -> /nix/store/7k3caak5hwqk5czd5n1axakc22ch9whz-bpftrace-0.13.0-man
+  out -> /nix/store/id7xd3jga8j5vsyrfz2y93k4f0zgfzr8-bpftrace-0.13.0
+```
+
+Thanks!
