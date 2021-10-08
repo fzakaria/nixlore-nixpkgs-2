@@ -1,29 +1,28 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hushboard: init at 2021-03-17
-Date: Fri, 08 Oct 2021 00:50:24 +0000
-Message-ID: <140682.rc724626610@nixpkgs.nixlore.dev>
-In-Reply-To: <140682.rc722865872@nixpkgs.nixlore.dev>
-References: <140682@nixpkgs.nixlore.dev> <140682.rc722865872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godns: init at 2.5
+Date: Fri, 08 Oct 2021 01:01:09 +0000
+Message-ID: <140827.rc724630034@nixpkgs.nixlore.dev>
+In-Reply-To: <140827.rc724461914@nixpkgs.nixlore.dev>
+References: <140827@nixpkgs.nixlore.dev> <140827.rc724461914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140682#discussion_r724626610
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140827#discussion_r724630034
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
+> +  };
 > +
-> +  postInstall = ''
-> +    # Fix tray icon, see e.g. https://github.com/NixOS/nixpkgs/pull/43421
-> +    wrapProgram $out/bin/hushboard \
-> +      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+> +  vendorSha256 = "sha256-FZLDaMrPEyoTGFmGBlpqPWsMuobqwkBaot5qjcRJe9w=";
 > +
-> +    mkdir -p $out/share/applications
-> +    cp snap/gui/hushboard.desktop $out/share/applications
+> +  # Some tests require internet access, broken in sandbox
+> +  doCheck = false;
+> +
+> +  ldflags = [ "-X main.Version=${version}" ];
 
-right, ok, that is in fact a bug in copyDesktopItems: #140911
-
-I'm not actually sure how to deal with installing the icon, I've looked at one or two other derivations and they seem to just copy it across by hand into share/icons/hicolor/... – is that sensible, or is there a more idiomatic way of doing it?
+Thank you! I tested the package with these flags. It's running well and the binary size is reduced from 8.7M to 8.0M.
+Should I open a new pull request adding these missing link flags now?
