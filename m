@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-datacatalog: 3.4.2 -> 3.4.3
-Date: Fri, 08 Oct 2021 06:33:07 +0000
-Message-ID: <140940.patch.eee7a432039d@nixpkgs.nixlore.dev>
-In-Reply-To: <140940@nixpkgs.nixlore.dev>
-References: <140940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.censys: 2.0.8 -> 2.0.9
+Date: Fri, 08 Oct 2021 06:33:14 +0000
+Message-ID: <140939.c938382588@nixpkgs.nixlore.dev>
+In-Reply-To: <140939@nixpkgs.nixlore.dev>
+References: <140939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140940/commits/eee7a432039dcf06415ad401f4b75c260ad0b9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140939#issuecomment-938382588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-index 6e9bf1aa29e1..74410ea129df 100644
---- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datacatalog";
--  version = "3.4.2";
-+  version = "3.4.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f16ff1bb49ff760cdc0ff30bbc352f0c27b8bdd2ba76d8bf22e0fd9af3a2ca16";
-+    sha256 = "1b0f7bb8aaf8a3e0f4b4509808ee9e1de77b5f076214b0b3e52e0ce86734fd84";
-   };
- 
-   propagatedBuildInputs = [ libcst google-api-core grpc-google-iam-v1 proto-plus ];
+Duplicate of #140935
