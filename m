@@ -1,39 +1,41 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.283.1 -> 2.283.3
-Date: Fri, 08 Oct 2021 13:27:31 +0000
-Message-ID: <140978.patch.287cf39c3464@nixpkgs.nixlore.dev>
-In-Reply-To: <140978@nixpkgs.nixlore.dev>
-References: <140978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
+Date: Fri, 08 Oct 2021 13:43:32 +0000
+Message-ID: <140979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140978/commits/287cf39c3464b3195c5c134315f1b9c3a46ed770
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6db2063862470a1edc9592222e18b8cf00a114e)
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index c667eb8c12e9..8eb2ab61b487 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "github-runner";
--  version = "2.283.1";
-+  version = "2.283.3";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    sha256 = "sha256-S4Mql8lyHxahhYGoo91mlN6DrwKhyj1em0dv561j2l8=";
-+    sha256 = "sha256-B2dn3AIGk+xMFqRsKv4pvlZ6K4xySsS0klk8vN8giso=";
-   };
- 
-   nativeBuildInputs = [
+This doesn't contain changes for actual worker-support as I haven't figured out (yet) how to properly implement this in this module.
+
+However, there are two changes that I needed to implement it in my personal Matrix configuration:
+
+* Expose config file for matrix-synapse as read-only option to make sure that custom worker services can access it.
+* Expose `synapse.app.generic_worker` as executable in `pkgs.matrix-synapse`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/140979
+base-commit: ef1e6f5526c43cef913e25466237bdf6e642fece
