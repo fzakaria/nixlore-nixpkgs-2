@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.google-cloud-firestore: 2.3.3 -> 2.3.4
-Date: Fri, 08 Oct 2021 22:48:31 +0000
-Message-ID: <141037.patch.49b5db6670c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.google-cloud-kms: 2.6.1 -> 2.8.0
+Date: Fri, 08 Oct 2021 22:48:32 +0000
+Message-ID: <141037.patch.e5527213563a@nixpkgs.nixlore.dev>
 In-Reply-To: <141037@nixpkgs.nixlore.dev>
 References: <141037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/49b5db6670c3836bf378f9f8ea1125eddfcae139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037/commits/e5527213563a8a94c732bf60ce1cd5a3f118a37d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-firestore/default.nix         | 4 ++--
+ pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-firestore/default.nix b/pkgs/development/python-modules/google-cloud-firestore/default.nix
-index f476dcea7a43..bdd1e1583d90 100644
---- a/pkgs/development/python-modules/google-cloud-firestore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-firestore/default.nix
-@@ -13,11 +13,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
+index 2264cb74824e..8f77730bef41 100644
+--- a/pkgs/development/python-modules/google-cloud-kms/default.nix
++++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-firestore";
--  version = "2.3.3";
-+  version = "2.3.4";
+   pname = "google-cloud-kms";
+-  version = "2.6.1";
++  version = "2.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ef7572cbc83412dbc9cadd95962e77bfa9962a5cb030706638a4aafa7cad84aa";
-+    sha256 = "714e1bc1fc51029d78aa64933bef2efc03daedc9565ea79ec91b843b052016ec";
+-    sha256 = "ccf90b2a14098258648364dc16a0a58a3d281b8c7c6050fb9c05640c3809e7bb";
++    sha256 = "e11402a6027e4244e0340bbff6b2669c0d30c4e526dc77801032d605b30cb92a";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ grpc-google-iam-v1 google-api-core libcst proto-plus ];
