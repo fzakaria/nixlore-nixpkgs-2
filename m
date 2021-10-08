@@ -1,42 +1,31 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 94.0.4606.71 -> 94.0.4606.81
-Date: Fri, 08 Oct 2021 21:38:32 +0000
-Message-ID: <141030.patch.b68a066466e0@nixpkgs.nixlore.dev>
-In-Reply-To: <141030@nixpkgs.nixlore.dev>
-References: <141030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.combine: avoid sorting on store paths (fix CA stability)
+Date: Fri, 08 Oct 2021 21:39:46 +0000
+Message-ID: <140619.rc725314466@nixpkgs.nixlore.dev>
+In-Reply-To: <140619.patch.832c5d5cf334@nixpkgs.nixlore.dev>
+References: <140619@nixpkgs.nixlore.dev> <140619.patch.832c5d5cf334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141030/commits/b68a066466e05ed606ef29f79d2a5f5130f9e2fc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140619#discussion_r725314466
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/10/stable-channel-update-for-desktop.html
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -33,10 +33,11 @@ let
+> [...]
+> -  uniqueStrings = list: lib.sort (a: b: a < b) (lib.unique list);
+> +  sortedByPN = pkgs: lib.sort (a: b: a.pname < b.pname) pkgs;
+> +  sortedUniqueStrings = list: lib.sort (a: b: a < b) (lib.unique list);
+> 
+> -  mkUniqueOutPaths = pkgs: uniqueStrings
+> -    (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
+> +  mkUniqueOutPaths = pkgs: lib.unique
+> +    (map (p: p.outPath) (sortedByPN (builtins.filter lib.isDerivation pkgs)));
 
-This update includes 4 security fixes.
-
-CVEs:
-CVE-2021-37977 CVE-2021-37978 CVE-2021-37979 CVE-2021-37980
-
-(cherry picked from commit d406bca7461e94cb3c9544e7ccfb3c3bba6df1d2)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3bbe0443c018..531f50a3e329 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "94.0.4606.71",
--    "sha256": "0nywwcdjda1b1swfslks8i28qq6jx9gyw50bhl8c2plcc0pbmfya",
--    "sha256bin64": "1ffa9hqs7ibch0by574l01lwhi5a1mhcyy1qrlr81ssq4pyygrq4",
-+    "version": "94.0.4606.81",
-+    "sha256": "16755mfqxxmvslm9ix060safrnml91ckj5p85960jj5g5hmslwbh",
-+    "sha256bin64": "1d3z5np6b6jax7afak7f0yh76kmmdggdjlrzwyhy8hgrv7c7rsdz",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
+```suggestion
+  mkUniqueOutPaths = pkgs: lib.unique
+    (map (p: p.outPath) (builtins.filter lib.isDerivation pkgs));
+```
+There is no need to sort the paths, as far as I can tell (and test).
