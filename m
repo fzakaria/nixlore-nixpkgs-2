@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.32.1 -> 0.33.1
-Date: Fri, 08 Oct 2021 12:10:58 +0000
-Message-ID: <140769.c938592098@nixpkgs.nixlore.dev>
-In-Reply-To: <140769@nixpkgs.nixlore.dev>
-References: <140769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Fri, 08 Oct 2021 12:11:57 +0000
+Message-ID: <140792.c938592798@nixpkgs.nixlore.dev>
+In-Reply-To: <140792@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140769#issuecomment-938592098
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-938592798
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 140769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I have no idea but could https://virtio-fs.gitlab.io/ be an alternative?
 
-  1 package built:
-
-- open-policy-agent
+That currently requires cooperation from the Host OS as virtiofs requires a daemon running as root (and a socket available to QEmu during execution).
