@@ -1,25 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: init at 3.88.4
-Date: Fri, 08 Oct 2021 11:54:22 +0000
-Message-ID: <139454.c938581752@nixpkgs.nixlore.dev>
-In-Reply-To: <139454@nixpkgs.nixlore.dev>
-References: <139454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
+Date: Fri, 08 Oct 2021 17:15:50 +0000
+Message-ID: <139144.c938896091@nixpkgs.nixlore.dev>
+In-Reply-To: <139144@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139454#issuecomment-938581752
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-938896091
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The main issue is that their AppImage download link goes directly to the release version (no version is specified on the URL), which makes it troublesome if there is an update.
+I somehow still can't figure out a way to rebase this to master and not trigger a huge rebuild, so I'm mildly cautious about that claim.
 
-Just upload it to web.archive.org and use that link as the url.
+Running it for 3 days already, still can't find much to complain about
+(which kinda undermines my whole reason for trying it: dispelling boredom)
+Brightness icon is occasionally volume icon and vice versa when I adjust them, but I seriously doubt this is a packaging issue.
 
-> EDIT: Oh, it already got merged. Won't the derivation break once a new release is made?
-
-As long as the hash got into the cache in time it will be pulled from that. Only if you invalidate the hash somehow it will refetch or if you have no cache.
-
-> ... A darn shame. Were you able to make any progress building from source?
-
-Building js/ts programs from source is a pain and adds a lot of lock files to the repo.
+Got any testing guidelines or something?
