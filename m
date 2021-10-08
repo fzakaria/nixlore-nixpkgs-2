@@ -1,37 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python38Packages.vyper: 0.2.16 -> 0.3.0
-Date: Fri, 08 Oct 2021 21:09:11 +0000
-Message-ID: <141021.patch.8201f9bb6975@nixpkgs.nixlore.dev>
-In-Reply-To: <141021@nixpkgs.nixlore.dev>
-References: <141021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 95.0.4638.32 -> 95.0.4638.40
+Date: Fri, 08 Oct 2021 21:09:56 +0000
+Message-ID: <141022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141021/commits/8201f9bb697596394bf604056cfd6cacf0091003
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141022
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e47dd11f4ae5c2d089cb32618e019eb67a5469ef)
----
- pkgs/development/compilers/vyper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
-index 8376b3a5cf02..ea38f34cb2fc 100644
---- a/pkgs/development/compilers/vyper/default.nix
-+++ b/pkgs/development/compilers/vyper/default.nix
-@@ -14,11 +14,11 @@ in
- 
- buildPythonPackage rec {
-   pname = "vyper";
--  version = "0.2.16";
-+  version = "0.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6cf347440716964012d46686faefc9c689f01872f19736287a63aa8652ac3ddd";
-+    sha256 = "3e50cd802696ea3f5e6ab1bf4c9a90a39c332591d416c99f3d2fa93d7d7ba394";
-   };
- 
-   nativeBuildInputs = [ pytestrunner ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141022
+base-commit: 57db0cc14f708ec76c052d69ca66d19e0c5cb0f0
