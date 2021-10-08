@@ -1,80 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.smbus2: init at 0.4.1
-Date: Fri, 08 Oct 2021 21:27:46 +0000
-Message-ID: <141026.patch.e59dd593c8ed@nixpkgs.nixlore.dev>
-In-Reply-To: <141026@nixpkgs.nixlore.dev>
-References: <141026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Drop Python 2
+Date: Fri, 08 Oct 2021 21:29:52 +0000
+Message-ID: <141027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141026/commits/e59dd593c8ed9271c3f568a9972ed0a697731ca9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141027
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/smbus2/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/smbus2/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/smbus2/default.nix b/pkgs/development/python-modules/smbus2/default.nix
-new file mode 100644
-index 000000000000..b3116bd3182e
---- /dev/null
-+++ b/pkgs/development/python-modules/smbus2/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, nose
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "smbus2";
-+  version = "0.4.1";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "kplindegaard";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0xgqs7bzhr8y3irc9gq3dnw1l3f5gc1yv4r2v4qxj95i3vvzpg5s";
-+  };
-+
-+  checkInputs = [
-+    nose
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    nosetests
-+    runHook postCheck
-+  '';
-+
-+  pythonImportsCheck = [
-+    "smbus2"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Drop-in replacement for smbus-cffi/smbus-python";
-+    homepage = "https://smbus2.readthedocs.io/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95af7eef4d72..4ce9523a34ac 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8437,6 +8437,8 @@ in {
- 
-   smbus-cffi = callPackage ../development/python-modules/smbus-cffi { };
- 
-+  smbus2 = callPackage ../development/python-modules/smbus2 { };
-+
-   smdebug-rulesconfig = callPackage ../development/python-modules/smdebug-rulesconfig { };
- 
-   smhi-pkg = callPackage ../development/python-modules/smhi-pkg { };
+~~The build doesn't succeed yet but this should be fixable. I currently lack time but I'll try to get it to work within a few weeks (I should have some time during the weekends).
+Feel free to help if you have time (you can also replace my PR and reuse my work).~~
+
+Relevant upstream issue: [Get chromium/src/ compiling with Python 3](https://bugs.chromium.org/p/chromium/issues/detail?id=1112471)
+- Related issues:
+  - [Make our code work with Python 3](https://bugs.chromium.org/p/chromium/issues/detail?id=942720)
+  - [Support Python 3 for Chromium development (in src.git)](https://bugs.chromium.org/p/chromium/issues/detail?id=941669)
+
+(https://app.element.io/#/room/#dev:nixos.org/$nRxBuaBwE-00H9XdIMGUmlhuWsb9JHK55aakd_nuTig)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141027
+base-commit: ba1fedf17526c07d434c01c0a575a0b746d743fc
