@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytmx: 3.25 -> 3.27
-Date: Thu, 07 Oct 2021 20:32:59 +0000
-Message-ID: <138583.rc724512067@nixpkgs.nixlore.dev>
-In-Reply-To: <138583.patch.dbfca76af06e@nixpkgs.nixlore.dev>
-References: <138583@nixpkgs.nixlore.dev> <138583.patch.dbfca76af06e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
+Date: Fri, 08 Oct 2021 05:57:58 +0000
+Message-ID: <138849.rc724721534@nixpkgs.nixlore.dev>
+In-Reply-To: <138849.rc724467042@nixpkgs.nixlore.dev>
+References: <138849@nixpkgs.nixlore.dev> <138849.rc724467042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138583#discussion_r724512067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r724721534
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytmx/default.nix b/pkgs/development/python-modules/pytmx/default.nix
-> @@ -5,15 +5,16 @@
+> diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
->    disabled = isPy27;
->  
->    src = fetchFromGitHub {
->      owner = "bitcraft";
->      repo = "PyTMX";
-> -    rev = version;
-> -    sha256 = "0v07zhvzvl2qcqhjzgfzm8hgayq38gaqcxxkyhlq9n0hlk93nm97";
-> +    # Release was not tagged.
+> +    cookiecutter
+> +    pluggy
+> +    pyyaml
+> +    selinux-python
+> +    subprocess-tee
+> +  ];
+> +
+> +  nativeBuildInputs = [
 
-https://github.com/bitcraft/pytmx/issues/147#issuecomment-938134807
+This is pure bikeshedding: the package is not building currently, so pointing out these sort of stylistic changes is completely unhelpful.
