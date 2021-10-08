@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.815.0 -> 2021.1006.1
-Date: Fri, 08 Oct 2021 16:13:24 +0000
-Message-ID: <140925.merged.1633709604@nixpkgs.nixlore.dev>
-In-Reply-To: <140925@nixpkgs.nixlore.dev>
-References: <140925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdk-go: init at 1.0.4
+Date: Fri, 08 Oct 2021 16:13:59 +0000
+Message-ID: <140946.r775195590@nixpkgs.nixlore.dev>
+In-Reply-To: <140946@nixpkgs.nixlore.dev>
+References: <140946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140925
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140946#pullrequestreview-775195590
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbe30152339386b5cf44bad6518eca2c21607b21.
+Approved.
+
+Reviewed-by: eliasp <eliasp@users.noreply.github.com>
