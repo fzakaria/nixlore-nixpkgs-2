@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Jonasmadsen" <Jonasmadsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Tutanota
-Date: Fri, 08 Oct 2021 02:49:31 +0000
-Message-ID: <131829.c938296087@nixpkgs.nixlore.dev>
-In-Reply-To: <131829@nixpkgs.nixlore.dev>
-References: <131829@nixpkgs.nixlore.dev>
+Subject: Re: pgadmin -> PostgreSQL administration GUI tool
+Date: Fri, 08 Oct 2021 06:38:42 +0000
+Message-ID: <131571.c938384989@nixpkgs.nixlore.dev>
+In-Reply-To: <131571@nixpkgs.nixlore.dev>
+References: <131571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131829#issuecomment-938296087
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131571#issuecomment-938384989
+X-GitHub-Login: Jonasmadsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#140921 This is the PR based on the tar.
+I just wanna inform you that while the DBeaver package installs and runs. It crashes when you try to use any complex functionality like looking at the dashboard (One of the main attractions of such a program)
