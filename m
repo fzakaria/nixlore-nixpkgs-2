@@ -1,91 +1,63 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-c: switch to fetchCrate
-Date: Fri, 08 Oct 2021 01:33:00 +0000
-Message-ID: <140914.patch.10666c661313@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rav1e: switch to fetchCrate
+Date: Fri, 08 Oct 2021 01:33:01 +0000
+Message-ID: <140914.patch.88b50fce1182@nixpkgs.nixlore.dev>
 In-Reply-To: <140914@nixpkgs.nixlore.dev>
 References: <140914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140914/commits/10666c661313a5489456924b84f3aa157a148101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140914/commits/88b50fce11824133007bfefb2e2734e9e71fb675
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/cargo-c/default.nix            | 48 ++++++++-----------
- 1 file changed, 21 insertions(+), 27 deletions(-)
+ pkgs/tools/video/rav1e/default.nix | 28 ++++++----------------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
-index 8b4780d7ea08..0b82c1b5a366 100644
---- a/pkgs/development/tools/rust/cargo-c/default.nix
-+++ b/pkgs/development/tools/rust/cargo-c/default.nix
-@@ -1,39 +1,34 @@
--{ rustPlatform, stdenv, lib, fetchFromGitHub, fetchurl
--, pkg-config, curl, openssl
--, CoreFoundation, libiconv, Security
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+, pkg-config
-+, curl
-+, openssl
-+, stdenv
-+, CoreFoundation
-+, libiconv
-+, Security
- }:
+diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
+index 53e139cde3bb..d6fc422b4cd4 100644
+--- a/pkgs/tools/video/rav1e/default.nix
++++ b/pkgs/tools/video/rav1e/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, rustPlatform, rust, fetchurl, fetchFromGitHub, lib, nasm, cargo-c, libiconv }:
++{ lib, rust, stdenv, rustPlatform, fetchCrate, nasm, cargo-c, libiconv }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-c";
-   version = "0.9.2";
+ let
+   rustTargetPlatformSpec = rust.toRustTargetSpec stdenv.hostPlatform;
+@@ -6,29 +6,13 @@ in rustPlatform.buildRustPackage rec {
+   pname = "rav1e";
+   version = "0.4.1";
  
 -  src = stdenv.mkDerivation rec {
--    name = "${pname}-source-${version}";
+-    name = "${pname}-${version}-source";
 -
 -    src = fetchFromGitHub {
--      owner = "lu-zero";
--      repo = pname;
+-      owner = "xiph";
+-      repo = "rav1e";
 -      rev = "v${version}";
--      sha256 = "0hvlrhmbplx4cj4l5fynihgr9cdh0rkpwvipizk1gpp6p1ksr5hz";
+-      sha256 = "0jnq5a3fv6fzzbmprzfxidlcwwgblkwwm0135cfw741wjv7f7h6r";
 -    };
+-
 -    cargoLock = fetchurl {
--      url = "https://github.com/lu-zero/${pname}/releases/download/v${version}/Cargo.lock";
--      sha256 = "0ckn31asz7013206j153ig96602dxvxm6skdz1plan0h05j5mgah";
+-      url = "https://github.com/xiph/rav1e/releases/download/v${version}/Cargo.lock";
+-      sha256 = "14fi9wam9rs5206rvcd2f3sjpzq41pnfml14w74wn2ws3gpi46zn";
 -    };
 -
 -    installPhase = ''
 -      mkdir -p $out
--      cp -R ./* $out/
+-      cp -r ./* $out/
 -      cp ${cargoLock} $out/Cargo.lock
 -    '';
 +  src = fetchCrate {
-+    inherit pname;
-+    # this version may need to be updated along with package version
-+    version = "${version}+cargo-0.55";
-+    sha256 = "sha256-yh5vAtKlBvoSlJBsW2RSduSK6T8aOssM84WQMNjLZqA=";
++    inherit pname version;
++    sha256 = "sha256-9fBAH1vuLJ3yu8X5+CQGLQFDlzTYoFBUTy3Muo6hLkw=";
    };
  
--  cargoSha256 = "0c0vn2pcy5px02mc0l4a3w7z9n8hc6br5w3ww6nrav5w6911jp52";
--
-+  cargoSha256 = "sha256-YikTjAeroaHyNe3ygUWRHSXJwdm2BSBV7RgIDN4suZ4=";
+-  cargoSha256 = "0miq6iiywwbxm6k0alnqg6bnd14pwc8vl9d8fgg6c0vjlfy5zhlb";
++  cargoSha256 = "sha256-QhWVqHcNjJF94uTvHGVnV8MTp2bYOuCEjaMBfViOLRo=";
++
+   nativeBuildInputs = [ nasm cargo-c ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
  
-   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
--  buildInputs = [ openssl curl ]
--  ++ lib.optionals stdenv.isDarwin [ CoreFoundation libiconv Security ];
-+  buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
-+    CoreFoundation
-+    libiconv
-+    Security
-+  ];
- 
-   # Ensure that we are avoiding build of the curl vendored in curl-sys
-   doInstallCheck = stdenv.hostPlatform.libc == "glibc";
-@@ -55,7 +50,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/lu-zero/cargo-c";
-     changelog = "https://github.com/lu-zero/cargo-c/releases/tag/v${version}";
-     license = licenses.mit;
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ ];
-   };
- }
