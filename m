@@ -1,15 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
-Date: Sat, 09 Oct 2021 13:00:50 +0000
-Message-ID: <140979.c939293484@nixpkgs.nixlore.dev>
-In-Reply-To: <140979@nixpkgs.nixlore.dev>
-References: <140979@nixpkgs.nixlore.dev>
+Subject: Re: https://search.nixos.org/options show strange example for httpd .listen ? (json? python?)
+Date: Sat, 09 Oct 2021 13:01:33 +0000
+Message-ID: <140822.c939293581@nixpkgs.nixlore.dev>
+In-Reply-To: <140822@nixpkgs.nixlore.dev>
+References: <140822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979#issuecomment-939293484
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140822#issuecomment-939293581
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right. Forgot that got merged in :)
+See https://github.com/NixOS/nixos-search/issues/351 and https://github.com/NixOS/nixos-search/pull/357. This isn't a problem with nixpkgs.
