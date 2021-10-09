@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/doc: clean up defaults and examples
-Date: Sat, 09 Oct 2021 12:42:41 +0000
-Message-ID: <136909.rc725483095@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 13:10:22 +0000
+Message-ID: <136909.rc725486028@nixpkgs.nixlore.dev>
 In-Reply-To: <136909.rc725330021@nixpkgs.nixlore.dev>
 References: <136909@nixpkgs.nixlore.dev> <136909.rc725330021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#discussion_r725483095
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136909#discussion_r725486028
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  literalExample = lib.warn "literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description." literalExpression;
 
-> effectively give you an unexpected high prio task to resolve this.
-
-I did not see it that way, because a warning is not an error, but I understand that you have to deal with it somehow.
-
-The flip side is that if we do remove the warning, new PRs in Nixpkgs will regress to the old habit. How do we prevent that?
-
-While it's not your ideal solution, this should help a bit: https://github.com/NixOS/nixpkgs/pull/141099
+We're also adding shims [in home-manager](https://github.com/nix-community/home-manager/pull/2371/commits/bdf8e925200a2693acb86c25de392caaeb27b9d4) so I don't think this will be enough of a problem to justify removing the warnings.
