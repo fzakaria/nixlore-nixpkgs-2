@@ -1,37 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marwaita: 10.3 -> 11.1
-Date: Sat, 09 Oct 2021 16:17:16 +0000
-Message-ID: <141119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marwaita: 10.3 -> 11.1
+Date: Sat, 09 Oct 2021 16:17:17 +0000
+Message-ID: <141119.patch.11e5bc6438b7@nixpkgs.nixlore.dev>
+In-Reply-To: <141119@nixpkgs.nixlore.dev>
+References: <141119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141119/commits/11e5bc6438b7bdbbf2caf889dc7bd20cbd29185d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-~Update to version [11.0](https://github.com/darkomarko42/Marwaita/releases/tag/11.0)~
-Update to version [11.1](https://github.com/darkomarko42/Marwaita/releases/tag/11.1)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141119
-base-commit: 28b259bbb4d464bd5378fc21116ecdf71b50435e
+ pkgs/data/themes/marwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
+index bdb14be0bdd8..809b45a0fda0 100644
+--- a/pkgs/data/themes/marwaita/default.nix
++++ b/pkgs/data/themes/marwaita/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "marwaita";
+-  version = "10.3";
++  version = "11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "darkomarko42";
+     repo = pname;
+     rev = version;
+-    sha256 = "0v9sxjy4x03y3hcgbkn9lj010kd5csiyc019dwxzvx5kg8xh8qca";
++    sha256 = "0jzjrx21i9bny4117nlwkrvjc4cg2w6r42ra66hxzaazcs9hvny2";
+   };
+ 
+   buildInputs = [
