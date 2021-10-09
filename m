@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.colorlog: 6.4.1 -> 6.5.0
-Date: Sat, 09 Oct 2021 11:40:22 +0000
-Message-ID: <141074.merged.1633779622@nixpkgs.nixlore.dev>
-In-Reply-To: <141074@nixpkgs.nixlore.dev>
-References: <141074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spidermonkey_*: updates and cleanup
+Date: Sat, 09 Oct 2021 11:43:08 +0000
+Message-ID: <141056.r775571966@nixpkgs.nixlore.dev>
+In-Reply-To: <141056@nixpkgs.nixlore.dev>
+References: <141056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141056#pullrequestreview-775571966
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a111e246c851d09068ae0dc4a36551e5d5d3a9f0.
+Approved.
+
+The updates and addition of esr91 look good. (On autoconf I would use spidermonkey-embedding-examples' next branch as a reference to review this but it doesn't seem to include anything about using the included autoconf so I don't know how to review that. I think that documentation may need to be added in [ embedding examples bug 41]( https://github.com/mozilla-spidermonkey/spidermonkey-embedding-examples/issues/41) )
+
+Reviewed-by: lostnet <lostnet@users.noreply.github.com>
