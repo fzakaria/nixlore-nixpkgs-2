@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Tue, 05 Oct 2021 20:06:30 +0000
-Message-ID: <124435.rc722625055@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.patch.ebce1ba5acdc@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.patch.ebce1ba5acdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.77.0
+Date: Sat, 09 Oct 2021 19:57:33 +0000
+Message-ID: <124502.c939353994@nixpkgs.nixlore.dev>
+In-Reply-To: <124502@nixpkgs.nixlore.dev>
+References: <124502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r722625055
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124502#issuecomment-939353994
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, lib, fetchFromGitLab, rustPlatform, }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +
-> +  pname = "matrix-conduit";
-
-```suggestion
-rustPlatform.buildRustPackage rec {
-  pname = "matrix-conduit";
-```
+Has anyone mentioned this to upstream? I'm sure a project as low-level as curl would be sympathetic to this breakage and be willing to provide a blessed path for systemconfiguration-less building.
