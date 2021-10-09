@@ -1,97 +1,66 @@
-From: "Popa Ioan Alexandru" <alexioanpopa11@gmail.com>
+From: "ALEX11BR" <49609151+ALEX11BR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] themechanger: init 0.10.0
-Date: Sat, 09 Oct 2021 17:39:06 +0000
-Message-ID: <141123.patch.cc5baaada69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Apply suggestions from code review
+Date: Sat, 09 Oct 2021 17:39:07 +0000
+Message-ID: <141123.patch.5164efef5eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <141123@nixpkgs.nixlore.dev>
 References: <141123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141123/commits/cc5baaada69afce8c54e94c733602838f5bd1944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141123/commits/5164efef5eaf60356cbaf0593cc93e099e1c0650
 X-GitHub-Login: ALEX11BR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../misc/themechanger/default.nix             | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/applications/misc/themechanger/default.nix
+ pkgs/applications/misc/themechanger/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/misc/themechanger/default.nix b/pkgs/applications/misc/themechanger/default.nix
-new file mode 100644
-index 000000000000..efcf5d64aae9
---- /dev/null
+index efcf5d64aae9..9e3c7b616490 100644
+--- a/pkgs/applications/misc/themechanger/default.nix
 +++ b/pkgs/applications/misc/themechanger/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, gobject-introspection
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook
-+, desktop-file-utils
-+, glib
-+, gtk3
-+, python3
-+, gsettings-desktop-schemas
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "themechanger";
-+  version = "0.10.0";
-+  format = "other";
-+  src = fetchFromGitHub {
-+    owner = "ALEX11BR";
-+    repo = "ThemeChanger";
-+    rev = "v${version}";
-+    sha256 = "1v08fypbkwsgb78xam3ij5vrlrf67nb58mv7c7d9d9f7lflb3kwl";
-+  };
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook
-+    desktop-file-utils
-+    gtk3
-+  ];
-+  buildInputs = [
-+    glib
-+    gtk3
-+    python3
-+    gsettings-desktop-schemas
-+  ];
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-+  ];
-+  postPatch = ''
-+    patchShebangs postinstall.py
-+  '';
-+  meta = with lib; {
-+    homepage = "https://github.com/ALEX11BR/ThemeChanger";
-+    description = "A theme changing utility for Linux, BSDs, and whatnots";
-+    longDescription = ''
-+      This app is a theme changing utility for Linux, BSDs, and whatnots.
-+      It lets the user change GTK 2/3/4, Kvantum, icon and cursor themes, edit GTK CSS with live preview, and set some related options.
-+      It also lets the user install icon and widget theme archives.
-+    '';
-+    maintainers = with maintainers; [ ALEX11BR ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e05755cea5a..7f984dce9877 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27409,6 +27409,8 @@ in
- 
-   tev = callPackage ../applications/graphics/tev { };
- 
-+  themechanger = callPackage ../applications/misc/themechanger { };
+@@ -12,16 +12,19 @@
+ , python3Packages
+ , fetchFromGitHub
+ }:
 +
-   thinkingRock = callPackage ../applications/misc/thinking-rock { };
- 
-   thonny = callPackage ../applications/editors/thonny { };
+ python3Packages.buildPythonApplication rec {
+   pname = "themechanger";
+   version = "0.10.0";
+   format = "other";
++
+   src = fetchFromGitHub {
+     owner = "ALEX11BR";
+     repo = "ThemeChanger";
+     rev = "v${version}";
+     sha256 = "1v08fypbkwsgb78xam3ij5vrlrf67nb58mv7c7d9d9f7lflb3kwl";
+   };
++
+   nativeBuildInputs = [
+     gobject-introspection
+     meson
+@@ -31,18 +34,22 @@ python3Packages.buildPythonApplication rec {
+     desktop-file-utils
+     gtk3
+   ];
++
+   buildInputs = [
+     glib
+     gtk3
+     python3
+     gsettings-desktop-schemas
+   ];
++
+   propagatedBuildInputs = with python3Packages; [
+     pygobject3
+   ];
++
+   postPatch = ''
+     patchShebangs postinstall.py
+   '';
++
+   meta = with lib; {
+     homepage = "https://github.com/ALEX11BR/ThemeChanger";
+     description = "A theme changing utility for Linux, BSDs, and whatnots";
