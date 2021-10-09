@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] nixos/nextcloud: put secrets into the environment of nextcloud-setup.service
-Date: Sat, 09 Oct 2021 18:21:09 +0000
-Message-ID: <141129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: put secrets into the environment of nextcloud-setup.service
+Date: Sat, 09 Oct 2021 18:21:10 +0000
+Message-ID: <141129.patch.e33cbdc2de08@nixpkgs.nixlore.dev>
+In-Reply-To: <141129@nixpkgs.nixlore.dev>
+References: <141129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141129/commits/e33cbdc2de088a8047aaddc0867a66dd1c31044d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 The `$(</path/to/file)`-expansion appears verbatim in the cmdline of
 `nextcloud-occ` which means that an unprivileged user could find
@@ -22,26 +21,58 @@ Now, these values don't appear in a command line anymore, but will be
 passed as environment variables to `nextcloud-occ`.
 
 (cherry picked from commit 9f37d6aee028679b8a94be59d74984e708acaa85)
-
-Subset of #140775.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141129
-base-commit: e358eec7043c7f68b090a2be84f2afb4d5f47ac9
+ nixos/modules/services/web-apps/nextcloud.nix | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 4bfa564a67fe..db5127197cc4 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -522,14 +522,21 @@ in {
+             ];
+           '';
+           occInstallCmd = let
+-            dbpass = if c.dbpassFile != null
+-              then ''"$(<"${toString c.dbpassFile}")"''
+-              else if c.dbpass != null
+-              then ''"${toString c.dbpass}"''
+-              else ''""'';
+-            adminpass = if c.adminpassFile != null
+-              then ''"$(<"${toString c.adminpassFile}")"''
+-              else ''"${toString c.adminpass}"'';
++            mkExport = { arg, value }: "export ${arg}=${value}";
++            dbpass = {
++              arg = "DBPASS";
++              value = if c.dbpassFile != null
++                then ''"$(<"${toString c.dbpassFile}")"''
++                else if c.dbpass != null
++                then ''"${toString c.dbpass}"''
++                else ''""'';
++            };
++            adminpass = {
++              arg = "ADMINPASS";
++              value = if c.adminpassFile != null
++                then ''"$(<"${toString c.adminpassFile}")"''
++                else ''"${toString c.adminpass}"'';
++            };
+             installFlags = concatStringsSep " \\\n    "
+               (mapAttrsToList (k: v: "${k} ${toString v}") {
+               "--database" = ''"${c.dbtype}"'';
+@@ -540,12 +547,14 @@ in {
+               ${if c.dbhost != null then "--database-host" else null} = ''"${c.dbhost}"'';
+               ${if c.dbport != null then "--database-port" else null} = ''"${toString c.dbport}"'';
+               ${if c.dbuser != null then "--database-user" else null} = ''"${c.dbuser}"'';
+-              "--database-pass" = dbpass;
++              "--database-pass" = "\$${dbpass.arg}";
+               "--admin-user" = ''"${c.adminuser}"'';
+-              "--admin-pass" = adminpass;
++              "--admin-pass" = "\$${adminpass.arg}";
+               "--data-dir" = ''"${cfg.home}/data"'';
+             });
+           in ''
++            ${mkExport dbpass}
++            ${mkExport adminpass}
+             ${occ}/bin/nextcloud-occ maintenance:install \
+                 ${installFlags}
+           '';
