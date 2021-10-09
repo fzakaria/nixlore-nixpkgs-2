@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] cozy-drive: Add Cozy Drive package.
-Date: Sat, 09 Oct 2021 13:48:24 +0000
-Message-ID: <138730.rc725489952@nixpkgs.nixlore.dev>
-In-Reply-To: <138730.patch.f250d7808294@nixpkgs.nixlore.dev>
-References: <138730@nixpkgs.nixlore.dev> <138730.patch.f250d7808294@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 13:58:03 +0000
+Message-ID: <138730.rc725490947@nixpkgs.nixlore.dev>
+In-Reply-To: <138730.rc725489952@nixpkgs.nixlore.dev>
+References: <138730@nixpkgs.nixlore.dev> <138730.rc725489952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730#discussion_r725489952
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730#discussion_r725490947
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl3Only;
 > +    maintainers = with maintainers; [ "Simarra" ];
 
-The wrong maintainer format here is causing the nixos-search import to [fail](https://github.com/NixOS/nixos-search/runs/3846627702?check_suite_focus=true#step:8:13)
+#141106
