@@ -1,19 +1,28 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/md-to-db.sh: handle path to nixpkgs with spaces
-Date: Sat, 09 Oct 2021 17:48:59 +0000
-Message-ID: <141121.r775596996@nixpkgs.nixlore.dev>
-In-Reply-To: <141121@nixpkgs.nixlore.dev>
-References: <141121@nixpkgs.nixlore.dev>
+Subject: Quixel Bridge
+Date: Sat, 09 Oct 2021 17:50:04 +0000
+Message-ID: <141124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141121#pullrequestreview-775596996
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141124
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-LGTM
+A tool for browsing, searching, downloading, importing and exporting Megascans assets.
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://quixel.com/bridge
+* license: Custom Commercial
+* platforms: Unix, Windows
+
+**Arch Linux User Repository Package**
+
+https://aur.archlinux.org/packages/quixel-bridge/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141124
