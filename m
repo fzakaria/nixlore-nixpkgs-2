@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "koenw" <koenw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: 2021.10.0 -> 2021.10.2
-Date: Sat, 09 Oct 2021 00:49:50 +0000
-Message-ID: <141035.merged.1633740590@nixpkgs.nixlore.dev>
-In-Reply-To: <141035@nixpkgs.nixlore.dev>
-References: <141035@nixpkgs.nixlore.dev>
+Subject: Re: dockertools.buildLayeredImage fails with `jq: Argument list too long`
+Date: Sat, 09 Oct 2021 00:54:10 +0000
+Message-ID: <140908.c939194656@nixpkgs.nixlore.dev>
+In-Reply-To: <140908@nixpkgs.nixlore.dev>
+References: <140908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141035
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140908#issuecomment-939194656
+X-GitHub-Login: koenw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13af928934f9f477b25dcecd0391166ee28f6e37.
+It does not happen with  #122608.
+
+I created a patch (before I read your comment) to pass the layers via the store instead via the command line. I noticed #122608 does the same, except using the discouraged`--argfile` instead of `--slurpfile`.
+
+I submitted the patch anyway so we can fix this without waiting for #122608 to land.
