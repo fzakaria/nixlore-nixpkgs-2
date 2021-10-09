@@ -1,67 +1,37 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Scout Runtime is not building correctly
-Date: Sat, 09 Oct 2021 01:05:38 +0000
-Message-ID: <141053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actionlint: 1.6.4 -> 1.6.5
+Date: Sat, 09 Oct 2021 01:11:41 +0000
+Message-ID: <141054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141053
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141054
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Scout Runtime is described to be `woken-up` and `trying to build` over and over again. Using `sudo nixos-rebuild boot -vvvv` will generate this message as soon as it's building `scout runtime`, which is suspected to have some connection with the steam package.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Upgrade your nix-channel into the currently latest hash. The hash is noted in the additional context below.
-2. Rebuild using `sudo nixos-rebuild boot -vvvv`
+###### Motivation for this change
 
-### Expected behavior
-For the scout runtime to be built normally and so the rebuild can finish.
+https://github.com/rhysd/actionlint/releases/tag/v1.6.5
 
-### Additional context
-If it's helping, this is the latest nix configuration that I use to build my nixos.
+###### Things done
 
-https://gitlab.com/tengkuizdihar/dotfile
-
-
-This is the message that's repeated over and over again.
-
-```
-building of '/nix/store/j789s0c489fl9vp7kxa4gslw08rjsdbq-scout-runtime-0.20210906.1.tar.gz.drv': woken up
-building of '/nix/store/j789s0c489fl9vp7kxa4gslw08rjsdbq-scout-runtime-0.20210906.1.tar.gz.drv': trying to build
-locking path '/nix/store/g9kbdw2c40pxzcgd0zh29i32y0jrka3g-scout-runtime-0.20210906.1.tar.gz'
-wait for a while
-waiting for children
-sleeping 4 seconds
-waiting for children
-sleeping 1 seconds
-```
-
-This is the nixpkgs commit hash that I get from `readlink /nix/var/nix/profiles/per-user/root/channels/nixos`.
-
-```
-/nix/store/4blq9kjbj56rpdps60dcjlkk5srq9gx0-nixos-21.05.3709.781b1f8e3a2/nixos
-```
-
-### Notify maintainers
-@TredwellGit simply because they are the latest person who's commiting into https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/steam/runtime.nix.
-
-### Metadata
-This is the result of `nix-shell -p nix-info --run "nix-info -m"`.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.66, NixOS, 21.05.3294.3397f0ede9e (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3709.781b1f8e3a2"`
- - channels(notroot): `"nixos-21.05.3709.781b1f8e3a2, nixpkgs-21.11pre320922.ee084c02040"`
- - nixpkgs: `/home/notroot/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141053
+GitHub: https://github.com/NixOS/nixpkgs/pull/141054
+base-commit: 8d58e10697af58d678103c8e203cba65c76addd2
