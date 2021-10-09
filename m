@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
-Date: Sat, 09 Oct 2021 07:18:53 +0000
-Message-ID: <140970.rc725447862@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 07:19:30 +0000
+Message-ID: <140970.rc725447892@nixpkgs.nixlore.dev>
 In-Reply-To: <140970.rc725307941@nixpkgs.nixlore.dev>
 References: <140970@nixpkgs.nixlore.dev> <140970.rc725307941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#discussion_r725447862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#discussion_r725447892
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # hangs for ever (as of 2.33.0)
 > +    disable_test t9902-completion
 
-It is inside `isDarwin` already.  Note the OfBorg's label, too.
+Oops, incomplete reload of overnight tab :-/
