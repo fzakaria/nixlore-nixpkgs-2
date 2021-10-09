@@ -1,38 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyswitchbot: 0.11.0 -> 0.12.0
-Date: Sat, 09 Oct 2021 19:38:17 +0000
-Message-ID: <141135.patch.3ea6c9e48a40@nixpkgs.nixlore.dev>
-In-Reply-To: <141135@nixpkgs.nixlore.dev>
-References: <141135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.youless-api: 0.13 -> 0.14
+Date: Sat, 09 Oct 2021 19:46:44 +0000
+Message-ID: <141136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141135/commits/3ea6c9e48a40e80fb58fe33c64bc35d41bbd5a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141136
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.14
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index e850349b7a56..1f21d09d9504 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = version;
--    sha256 = "sha256-YqXR6zL8rM2p6YqK8BX82F9HZHgfpfEU4qBiVSud0hw=";
-+    sha256 = "sha256-8u5KeWVaCOksag2CYE7GBl36crB4k9YdLZ5aHD9hlwU=";
-   };
- 
-   propagatedBuildInputs = [ bluepy ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141136
+base-commit: d8db07defaf58376a52c22bcc8848429ad4fb0b5
