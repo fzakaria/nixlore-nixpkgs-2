@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: 1.34.22 -> 1.36.8
-Date: Sat, 09 Oct 2021 01:25:43 +0000
-Message-ID: <141011.merged.1633742743@nixpkgs.nixlore.dev>
-In-Reply-To: <141011@nixpkgs.nixlore.dev>
-References: <141011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_78: use LLVM 12
+Date: Sat, 09 Oct 2021 01:33:40 +0000
+Message-ID: <141043.c939200702@nixpkgs.nixlore.dev>
+In-Reply-To: <141043@nixpkgs.nixlore.dev>
+References: <141043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141011
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141043#issuecomment-939200702
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91bb6da25935ab23d86e8ae3c94312f1984c2aa7.
+@r-burns big if true. With that and the next libproxy release, we'd manage to largely get rid of spidermonkey.
+
+If you get around to that for polkit, feel free to ping me for a review.
+
+Edit, since only barely related: https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/97 is the relevant merge request for duktape support in polkit.
