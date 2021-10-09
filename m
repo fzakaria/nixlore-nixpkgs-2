@@ -1,15 +1,23 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: 1.34.22 -> 1.36.8
-Date: Sat, 09 Oct 2021 02:20:17 +0000
-Message-ID: <141011.c939207229@nixpkgs.nixlore.dev>
-In-Reply-To: <141011@nixpkgs.nixlore.dev>
-References: <141011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
+Date: Sat, 09 Oct 2021 02:48:52 +0000
+Message-ID: <140970.c939210923@nixpkgs.nixlore.dev>
+In-Reply-To: <140970@nixpkgs.nixlore.dev>
+References: <140970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141011#issuecomment-939207229
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#issuecomment-939210923
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm The one I've had my eye on for using with the pinecube is: https://github.com/scottlamb/moonfire-nvr  I can't say its unequivocally better, but definitely more modern and more focused on saving streams of pre-encoded video.  Once we get hardware accelerated encoding on the pinecube, I really want to use this to make a NixOS-based "CCTV in a box" module that could support a bunch of netbooting pinecubes streaming video back to a NixOS machine. :smile:
+Ok, I have two failures coming from 2 different tests
+```
+    #===(   18623;1208  8/?  224/?  2/? )= =fatal: Not a valid object name refs/tags/signed-empty
+    #===(   22665;1651  9/?  1/?  0/?  0/? )= =/private/tmp/nix-build-git-2.33.0.drv-2/git-2.33.0/t/../contrib/completion/git-completion.bash: line 405: compgen: command not found
+```
+
+The second error might be because the resolution of the shell is `/sh` instead of `/bash` not sure.
+
+even after disabling those tests though, I still have the build hang for no discernible reason. I have to say I'm a littlle puzzled by this one. I've added in the commit disabling the 2 failures.
