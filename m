@@ -1,42 +1,37 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchmail: 6.4.21 -> 6.4.22
-Date: Sat, 09 Oct 2021 15:36:36 +0000
-Message-ID: <141113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchmail: 6.4.21 -> 6.4.22
+Date: Sat, 09 Oct 2021 15:36:37 +0000
+Message-ID: <141113.patch.34c98d248ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <141113@nixpkgs.nixlore.dev>
+References: <141113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141113/commits/34c98d248ea162a5d7aa8e78a623e20cc3b700cf
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes [CVE-2021-39272](https://www.openwall.com/lists/oss-security/2021/08/27/3).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fetchmail
-
+Fixes CVE-2021-39272.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141113
-base-commit: 9bf75dd50b7b6d3ce6aaf6563db95f41438b9bdb
+ pkgs/applications/misc/fetchmail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
+index 4baa3a094261..db807ffe1cf3 100644
+--- a/pkgs/applications/misc/fetchmail/default.nix
++++ b/pkgs/applications/misc/fetchmail/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fetchmail";
+-  version = "6.4.21";
++  version = "6.4.22";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
+-    sha256 = "sha256-akWcHK/XodqlzRNxQNpgwYyEtWmc2OckmnnDM0LJnR0=";
++    sha256 = "sha256-zGgYvVlDVgIWn6KS1tFj1Wshx/UxEoKUcKOs6r5hLIQ=";
+   };
+ 
+   buildInputs = [ openssl ];
