@@ -1,28 +1,19 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Quixel Bridge
-Date: Sat, 09 Oct 2021 17:50:04 +0000
-Message-ID: <141124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail: 6.4.21 -> 6.4.22
+Date: Sat, 09 Oct 2021 17:53:47 +0000
+Message-ID: <141113.c939335900@nixpkgs.nixlore.dev>
+In-Reply-To: <141113@nixpkgs.nixlore.dev>
+References: <141113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141124
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141113#issuecomment-939335900
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 141113` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-A tool for browsing, searching, downloading, importing and exporting Megascans assets.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://quixel.com/bridge
-* license: Custom Commercial
-* platforms: Unix, Windows
-
-**Arch Linux User Repository Package**
-
-https://aur.archlinux.org/packages/quixel-bridge/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141124
+- fetchmail
