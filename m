@@ -1,25 +1,27 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntpd needs clock_adjtime in seccomp.patch
-Date: Sat, 09 Oct 2021 17:23:30 +0000
-Message-ID: <140996.c939331117@nixpkgs.nixlore.dev>
-In-Reply-To: <140996@nixpkgs.nixlore.dev>
-References: <140996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredirect: handle mkdir(2)
+Date: Sat, 09 Oct 2021 18:00:34 +0000
+Message-ID: <140784.rc725517670@nixpkgs.nixlore.dev>
+In-Reply-To: <140784.rc725467532@nixpkgs.nixlore.dev>
+References: <140784@nixpkgs.nixlore.dev> <140784.rc725467532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140996#issuecomment-939331117
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140784#discussion_r725517670
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did it take this long for this to percolate downstream
+> diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+> @@ -279,3 +279,10 @@ int system(const char *command)
+> [...]
+>  }
+> +
+> +int mkdir(const char *path, mode_t mode)
+> +{
+> +    int (*mkdir_real) (const char *path, mode_t mode) = dlsym(RTLD_NEXT, "mkdir");
+> +    char buf[PATH_MAX];
+> +    return mkdir_real(rewrite(path, buf), mode);
+> +}
 
-Maybe --enable-libseccomp isn't used by many. At least, CentOS, Slackware, Arch and Debian don't seem to use it. See
-https://git.centos.org/rpms/ntp/blob/c7/f/SPECS/ntp.spec
-http://ftp.tu-chemnitz.de/pub/linux/slackware/slackware64-current/source/n/ntp/ntp.SlackBuild
-https://github.com/archlinux/svntogit-packages/blob/packages/ntp/trunk/PKGBUILD
-https://salsa.debian.org/pkg-ntp-team/ntp/-/blob/master/debian/rules
-
-> My actual inclination, in light of all this, is not to add another patch to ntpd, it's to turn off seccomp support for ntpd entirely
-
-Fine for me.
+Applied. (And fixed indent + function (pointer) signature.)
