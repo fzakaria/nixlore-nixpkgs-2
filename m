@@ -1,15 +1,23 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 3.1.1 -> 3.1.8
-Date: Sat, 09 Oct 2021 17:02:23 +0000
-Message-ID: <140982.c939328162@nixpkgs.nixlore.dev>
-In-Reply-To: <140982@nixpkgs.nixlore.dev>
-References: <140982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
+Date: Sat, 09 Oct 2021 17:05:55 +0000
+Message-ID: <140970.rc725511834@nixpkgs.nixlore.dev>
+In-Reply-To: <140970.rc725307941@nixpkgs.nixlore.dev>
+References: <140970@nixpkgs.nixlore.dev> <140970.rc725307941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140982#issuecomment-939328162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#discussion_r725511834
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, happens often with `tdesktop`... :o :D
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -333,6 +333,8 @@ stdenv.mkDerivation {
+>      # XXX: Some tests added in 2.24.0 fail.
+>      # Please try to re-enable on the next release.
+>      disable_test t7816-grep-binary-pattern
+> +    # hangs for ever (as of 2.33.0)
+> +    disable_test t9902-completion
+
+Oh, my bad. Sorry about that then.
