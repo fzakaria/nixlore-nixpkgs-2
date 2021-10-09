@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Add_a_warning_comment_on_commits_that_violate_h?= =?utf-8?q?ttps://github.com/NixO=E2=80=A6?=
-Date: Sat, 09 Oct 2021 09:59:29 +0000
-Message-ID: <119859.c939269239@nixpkgs.nixlore.dev>
-In-Reply-To: <119859@nixpkgs.nixlore.dev>
-References: <119859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
+Date: Sat, 09 Oct 2021 18:33:48 +0000
+Message-ID: <119638.c939342282@nixpkgs.nixlore.dev>
+In-Reply-To: <119638@nixpkgs.nixlore.dev>
+References: <119638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119859#issuecomment-939269239
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-939342282
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, that's good to know. I think mentioning the false-positives in the warning would be helpful if we cannot reliably fix this. It might avoid some confusion.
+Rebased onto latest master. Will resolve my latest notes now and test locally, if everything's fine, I'd merge.
