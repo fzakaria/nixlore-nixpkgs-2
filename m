@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dapl: init at 0.2.0+unstable=2021-06-30
-Date: Sat, 09 Oct 2021 04:25:22 +0000
-Message-ID: <140922.merged.1633753522@nixpkgs.nixlore.dev>
-In-Reply-To: <140922@nixpkgs.nixlore.dev>
-References: <140922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
+Date: Sat, 09 Oct 2021 05:43:37 +0000
+Message-ID: <140970.c939232694@nixpkgs.nixlore.dev>
+In-Reply-To: <140970@nixpkgs.nixlore.dev>
+References: <140970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140922
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970#issuecomment-939232694
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c2867dddeb4e12fa2005bb7600b58111bcd0fb4.
+I agree it's better to merge an incremental improvement. The build still hangs after disabling those tests.
+I'm giving it one last try by enabling verbose logs, just to see if something else comes up. If nothing else comes up, I'll just merge this.
