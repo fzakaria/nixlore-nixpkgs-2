@@ -1,27 +1,17 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [21.05] grafana: 7.5.10 -> 7.5.11, fix CVE-2021-39226
-Date: Sat, 09 Oct 2021 07:29:37 +0000
-Message-ID: <140748.rc725449015@nixpkgs.nixlore.dev>
-In-Reply-To: <140748.rc723536185@nixpkgs.nixlore.dev>
-References: <140748@nixpkgs.nixlore.dev> <140748.rc723536185@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 07:32:14 +0000
+Message-ID: <140748.r775553521@nixpkgs.nixlore.dev>
+In-Reply-To: <140748@nixpkgs.nixlore.dev>
+References: <140748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140748#discussion_r725449015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140748#pullrequestreview-775553521
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-> @@ -2,23 +2,23 @@
-> [...]
-> -    sha256 = "sha256-e+Nkw9TLQoJfJUSXEGvqqWJMcwjNoN0JoB/zfIPHxYw=";
-> +    sha256 = "sha256-iwZeTzcXHbc3w7V53h14JAlGEJEW0mJqVtJ/2mj2DLo=";
->    };
->  
->    srcStatic = fetchurl {
->      url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
-> -    sha256 = "sha256-xwbd5Qu+btRSqowXCVhmceOGiXiSHeBamJi0Tx79zsc=";
-> +    sha256 = "sha256-MkTQztSNLelybJo71tXwjBtqCB1CZlQB4DP8SjHFfV0=";
+Approved.
 
-I tested again, issue appears to be solved on my end now.
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
