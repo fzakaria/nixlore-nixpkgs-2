@@ -1,25 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package request] shapez.io
-Date: Sat, 09 Oct 2021 01:30:13 +0000
-Message-ID: <141055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actionlint: 1.6.4 -> 1.6.5
+Date: Sat, 09 Oct 2021 03:01:12 +0000
+Message-ID: <141054.merged.1633748472@nixpkgs.nixlore.dev>
+In-Reply-To: <141054@nixpkgs.nixlore.dev>
+References: <141054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141055
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141054
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-shapez.io is an open source base building game inspired by factorio
-it is a yarn package
-
-**Metadata**
-
-* homepage URL: https://shapez.io/ (sound warning)
-* source URL: https://github.com/tobspr/shapez.io
-* license: gpl3, pretty sure its gpl3Only
-* platforms: probably all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141055
+Merged into master as 9d83e16522cfbcd5c586335faec8890a57c3862c.
