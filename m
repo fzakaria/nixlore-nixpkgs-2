@@ -1,27 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cozy-drive: Add Cozy Drive package.
-Date: Sat, 09 Oct 2021 13:58:03 +0000
-Message-ID: <138730.rc725490947@nixpkgs.nixlore.dev>
-In-Reply-To: <138730.rc725489952@nixpkgs.nixlore.dev>
-References: <138730@nixpkgs.nixlore.dev> <138730.rc725489952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.poetry: 1.1.8 -> 1.1.11
+Date: Sat, 09 Oct 2021 23:54:42 +0000
+Message-ID: <138601.c939378020@nixpkgs.nixlore.dev>
+In-Reply-To: <138601@nixpkgs.nixlore.dev>
+References: <138601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138730#discussion_r725490947
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138601#issuecomment-939378020
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cozy-drive/default.nix b/pkgs/applications/networking/cozy-drive/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    cp -r ${appimageContents}/usr/share/icons $out/share
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Cozy Drive is a synchronization tool for your files and folders with Cozy Cloud.";
-> +    homepage = "https://cozy.io";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ "Simarra" ];
+```
+trying https://github.com/python-poetry/poetry/archive/1.1.11.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   128  100   128    0     0    876      0 --:--:-- --:--:-- --:--:--   876
+100 2310k    0 2310k    0     0  3850k      0 --:--:-- --:--:-- --:--:-- 58.0M
+unpacking source archive /build/1.1.11.tar.gz
+hash mismatch in fixed-output derivation '/nix/store/1vq7wdisnyqy9cvm2km91q01fgfb6077-source':
+  wanted: sha256:17yi15jp32v5vc9aarxkncz3jd0s4bqw8p26yyf4swdvafig0qab
+  got:    sha256:1f3y3gav2snvcf2h9mbkinvnlcyl9kndf6bh6j0vxkxzlmb4zilx
+```
 
-#141106
+Fixed in #141037.
