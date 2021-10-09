@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: darwin: disable hanging test completion
-Date: Sat, 09 Oct 2021 11:27:26 +0000
-Message-ID: <140970.merged.1633778846@nixpkgs.nixlore.dev>
-In-Reply-To: <140970@nixpkgs.nixlore.dev>
-References: <140970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] grafana: 7.5.10 -> 7.5.11, fix CVE-2021-39226
+Date: Sat, 09 Oct 2021 11:33:45 +0000
+Message-ID: <140748.merged.1633779225@nixpkgs.nixlore.dev>
+In-Reply-To: <140748@nixpkgs.nixlore.dev>
+References: <140748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140970
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140748
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 903dc5bf924c87a466e93ed37001f9c1a6afbbd5.
+Merged into release-21.05 as 0c106b8ef3a8c7e9f2ec5b45c17ffaa8c7343bdd.
