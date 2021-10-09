@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djangorestframework-simplejwt: add setuptools-scm
-Date: Sat, 09 Oct 2021 12:21:07 +0000
-Message-ID: <141029.merged.1633782067@nixpkgs.nixlore.dev>
-In-Reply-To: <141029@nixpkgs.nixlore.dev>
-References: <141029@nixpkgs.nixlore.dev>
+Subject: Re: dockertools.buildLayeredImage fails with `jq: Argument list too long`
+Date: Sat, 09 Oct 2021 12:21:22 +0000
+Message-ID: <140908.c939288368@nixpkgs.nixlore.dev>
+In-Reply-To: <140908@nixpkgs.nixlore.dev>
+References: <140908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141029
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140908#issuecomment-939288368
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de084e5de9a4279320f902c3b92df34c47798fdd.
+Don't worry about the potential conflict.
+
+If you have that many layers, you'll probably benefit from #141050. Would you be interested in contributing to that?
