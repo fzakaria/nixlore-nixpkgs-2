@@ -1,21 +1,34 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Sun, 13 Dec 2026 17:57:33 +0000
-Message-ID: <584100.rc4905414885@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.rc4905237735@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.rc4905237735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spidermonkey_*: updates and cleanup
+Date: Sat, 09 Oct 2021 01:31:48 +0000
+Message-ID: <141056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4905414885
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141056
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/devpi-common/default.nix b/pkgs/development/python-modules/devpi-common/default.nix
-> @@ -42,19 +42,20 @@ buildPythonPackage (finalAttrs: {
->    dependencies = [
->      lazy
->      requests
+###### Motivation for this change
+You gotta do what you gotta do.
 
-Seems a bit excessive, but okay.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141056
+base-commit: b405a8b2d457b5100992aabcfe9528f81911b87b
