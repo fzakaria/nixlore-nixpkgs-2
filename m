@@ -1,81 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.pygmars: init at 0.7.0
-Date: Sat, 09 Oct 2021 10:34:37 +0000
-Message-ID: <141089.patch.291d63f8884b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.spdx-tools: 0.6.1 -> 0.7.0a3
+Date: Sat, 09 Oct 2021 10:34:38 +0000
+Message-ID: <141089.patch.6423dc7828e5@nixpkgs.nixlore.dev>
 In-Reply-To: <141089@nixpkgs.nixlore.dev>
 References: <141089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141089/commits/291d63f8884b6716525debd7d114aa39f03ad252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141089/commits/6423dc7828e57abceebcbfdd707b1463a937fc37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygmars/default.nix        | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygmars/default.nix
+ .../python-modules/spdx-tools/default.nix     | 26 +++++++------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygmars/default.nix b/pkgs/development/python-modules/pygmars/default.nix
-new file mode 100644
-index 000000000000..e0764ecb3a4b
---- /dev/null
-+++ b/pkgs/development/python-modules/pygmars/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, setuptools-scm
+diff --git a/pkgs/development/python-modules/spdx-tools/default.nix b/pkgs/development/python-modules/spdx-tools/default.nix
+index 53d6d51d2d28..d35846a11017 100644
+--- a/pkgs/development/python-modules/spdx-tools/default.nix
++++ b/pkgs/development/python-modules/spdx-tools/default.nix
+@@ -1,39 +1,31 @@
+ { lib
+ , buildPythonPackage
++, click
+ , fetchPypi
+-, fetchpatch
+-, six
+ , pyyaml
+ , rdflib
+ , ply
+ , xmltodict
+ , pytestCheckHook
+-, pythonAtLeast
 +, pythonOlder
-+}:
+ }:
 +
-+buildPythonPackage rec {
-+  pname = "pygmars";
-+  version = "0.7.0";
+ buildPythonPackage rec {
+   pname = "spdx-tools";
+-  version = "0.6.1";
++  version = "0.7.0a3";
 +
 +  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "nexB";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0wghk4nzplpl26iwrgvm0n9x88nyxlcxz4ywss4nwdr4hfccl28l";
-+  };
-+
-+  dontConfigure = true;
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pygmars"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python lexing and parsing library";
-+    homepage = "https://github.com/nexB/pygmars";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95af7eef4d72..8ba96b34e44f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6310,6 +6310,8 @@ in {
  
-   pygls = callPackage ../development/python-modules/pygls { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9a1aaae051771e865705dd2fd374c3f73d0ad595c1056548466997551cbd7a81";
++    sha256 = "sha256-afV1W1n5ubHhqfLFpPO5fxaIy5TaZdw9eDy3JYOJ1oE=";
+   };
  
-+  pygmars = callPackage ../development/python-modules/pygmars { };
-+
-   pygments-better-html = callPackage ../development/python-modules/pygments-better-html { };
+-  patches = lib.optionals (pythonAtLeast "3.9") [
+-    # https://github.com/spdx/tools-python/pull/159
+-    # fixes tests on Python 3.9
+-    (fetchpatch {
+-      name = "drop-encoding-argument.patch";
+-      url = "https://github.com/spdx/tools-python/commit/6c8b9a852f8a787122c0e2492126ee8aa52acff0.patch";
+-      sha256 = "RhvLhexsQRjqYqJg10SAM53RsOW+R93G+mns8C9g5E8=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+-    six
++    click
++    ply
+     pyyaml
+     rdflib
+-    ply
+     xmltodict
+   ];
  
-   pygments = callPackage ../development/python-modules/Pygments { };
