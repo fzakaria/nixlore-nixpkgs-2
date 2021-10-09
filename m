@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.54.2 -> 0.55.0
-Date: Sat, 09 Oct 2021 01:25:26 +0000
-Message-ID: <140971.merged.1633742726@nixpkgs.nixlore.dev>
-In-Reply-To: <140971@nixpkgs.nixlore.dev>
-References: <140971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: 1.34.22 -> 1.36.8
+Date: Sat, 09 Oct 2021 01:25:33 +0000
+Message-ID: <141011.c939199667@nixpkgs.nixlore.dev>
+In-Reply-To: <141011@nixpkgs.nixlore.dev>
+References: <141011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140971
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141011#issuecomment-939199667
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09d2e951591bf797a3ae62d1af35ec37a1a79491.
+@danielfullmer Thanks for the review! Is there something better than zoneminder these days?
