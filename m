@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wakeonlan: switch to systemd.link and to nixos/networking
-Date: Sat, 09 Oct 2021 08:34:27 +0000
-Message-ID: <140779.merged.1633768467@nixpkgs.nixlore.dev>
-In-Reply-To: <140779@nixpkgs.nixlore.dev>
-References: <140779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: update hash due to silent release
+Date: Sat, 09 Oct 2021 08:49:20 +0000
+Message-ID: <141024.c939258903@nixpkgs.nixlore.dev>
+In-Reply-To: <141024@nixpkgs.nixlore.dev>
+References: <141024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140779
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141024#issuecomment-939258903
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b2a2594a362cdeffc925e2e7bb5906f5c3e25c.
+Result of `nixpkgs-review pr 141024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- plexamp
