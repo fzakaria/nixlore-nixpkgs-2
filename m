@@ -1,29 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: add qemuOvmfPackage option
-Date: Sat, 09 Oct 2021 15:47:55 +0000
-Message-ID: <141115.rc725503094@nixpkgs.nixlore.dev>
-In-Reply-To: <141115.patch.55803f77a372@nixpkgs.nixlore.dev>
-References: <141115@nixpkgs.nixlore.dev> <141115.patch.55803f77a372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geany: 1.37.1 -> 1.38
+Date: Sat, 09 Oct 2021 15:51:44 +0000
+Message-ID: <141116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141115#discussion_r725503094
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141116
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -109,6 +109,16 @@ in {
-> [...]
-> +      type = types.package;
-> +      default = pkgs.OVMF;
-> +      defaultText = literalExpression "pkgs.OVMF";
-> +      example = literalExpression "pkgs.OVMF-secureBoot";
-> +      description = ''
-> +        OVMF package to use.
-> +      '';
-> +    };
+###### Motivation for this change
+A new upstream release was published
 
-At first I tried to modify the `qemuOvmf` to be a submodule with `qemuOvmf.enable` and `qemuOvmf.package` options. However, in this case `(mkRenamedOptionModule [ "virtualisation" "libvirt" "qemuOvmf" ] [ "virtualisation" "libvirt" "qemuOvmf" "enable" ])` resulted in a infinity recursion error (because I can't refer the same option that I am renaming it seems).
+###### Things done
 
-So I decided to create a separate option for now, however I am open for better solutions.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141116
+base-commit: 9bf75dd50b7b6d3ce6aaf6563db95f41438b9bdb
