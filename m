@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: workaround for NixOS/nix#5128
-Date: Sat, 09 Oct 2021 11:42:32 +0000
-Message-ID: <141005.c939283036@nixpkgs.nixlore.dev>
-In-Reply-To: <141005@nixpkgs.nixlore.dev>
-References: <141005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djangorestframework-simplejwt: add setuptools-scm
+Date: Sat, 09 Oct 2021 12:21:07 +0000
+Message-ID: <141029.merged.1633782067@nixpkgs.nixlore.dev>
+In-Reply-To: <141029@nixpkgs.nixlore.dev>
+References: <141029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141005#issuecomment-939283036
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141029
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to merge if you can confirm that you've tested it on one dependency with nix 2.4x
+Merged into master as de084e5de9a4279320f902c3b92df34c47798fdd.
