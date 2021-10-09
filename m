@@ -1,34 +1,41 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [21.05] fetchmail: 6.4.20 -> 6.4.22
-Date: Sat, 09 Oct 2021 18:05:27 +0000
-Message-ID: <141125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchmail: 6.4.20 -> 6.4.21
+Date: Sat, 09 Oct 2021 18:05:28 +0000
+Message-ID: <141125.patch.5c5ca64a8350@nixpkgs.nixlore.dev>
+In-Reply-To: <141125@nixpkgs.nixlore.dev>
+References: <141125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141125/commits/5c5ca64a8350c1f516fb338a57256098815863fc
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1d8b058fa08dbdd21d9e61d06996694285569175)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141125
-base-commit: e358eec7043c7f68b090a2be84f2afb4d5f47ac9
+ pkgs/applications/misc/fetchmail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
+index 18ed79c99d64..44bcbd782175 100644
+--- a/pkgs/applications/misc/fetchmail/default.nix
++++ b/pkgs/applications/misc/fetchmail/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchurl, openssl }:
+ 
+ let
+-  version = "6.4.20";
++  version = "6.4.21";
+ in
+ stdenv.mkDerivation {
+   pname = "fetchmail";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
+-    sha256 = "0xk171sbxcwjh1ibpipryw5sv4sy7jjfvhn5n373j04g5sp428f8";
++    sha256 = "sha256-akWcHK/XodqlzRNxQNpgwYyEtWmc2OckmnnDM0LJnR0=";
+   };
+ 
+   buildInputs = [ openssl ];
