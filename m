@@ -1,30 +1,25 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "posch" <posch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: fix non-x86 build
-Date: Sat, 09 Oct 2021 17:14:51 +0000
-Message-ID: <141009.rc725512837@nixpkgs.nixlore.dev>
-In-Reply-To: <141009.patch.454f2ec2f0ec@nixpkgs.nixlore.dev>
-References: <141009@nixpkgs.nixlore.dev> <141009.patch.454f2ec2f0ec@nixpkgs.nixlore.dev>
+Subject: Re: ntpd needs clock_adjtime in seccomp.patch
+Date: Sat, 09 Oct 2021 17:23:30 +0000
+Message-ID: <140996.c939331117@nixpkgs.nixlore.dev>
+In-Reply-To: <140996@nixpkgs.nixlore.dev>
+References: <140996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141009#discussion_r725512837
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140996#issuecomment-939331117
+X-GitHub-Login: posch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-> @@ -22,10 +22,10 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [
->      boost brotli capnproto cctz clang-unwrapped double-conversion
-> -    icu jemalloc libcpuid libxml2 lld llvm lz4 libmysqlclient openssl perl
-> +    icu jemalloc libxml2 lld llvm lz4 libmysqlclient openssl perl
->      poco protobuf python3 rapidjson re2 rdkafka readline sparsehash unixODBC
->      xxHash zstd
-> -  ];
-> +  ] ++ lib.optional stdenv.isx86_64 libcpuid;
+> Why did it take this long for this to percolate downstream
 
-based on libcpuid's meta.platforms, I think this should be
-```suggestion
-  ] ++ lib.optional stdenv.hostPlatform.isx86 libcpuid;
-```
+Maybe --enable-libseccomp isn't used by many. At least, CentOS, Slackware, Arch and Debian don't seem to use it. See
+https://git.centos.org/rpms/ntp/blob/c7/f/SPECS/ntp.spec
+http://ftp.tu-chemnitz.de/pub/linux/slackware/slackware64-current/source/n/ntp/ntp.SlackBuild
+https://github.com/archlinux/svntogit-packages/blob/packages/ntp/trunk/PKGBUILD
+https://salsa.debian.org/pkg-ntp-team/ntp/-/blob/master/debian/rules
+
+> My actual inclination, in light of all this, is not to add another patch to ntpd, it's to turn off seccomp support for ntpd entirely
+
+Fine for me.
