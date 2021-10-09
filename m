@@ -1,39 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux: changes for #140281
-Date: Sat, 09 Oct 2021 12:55:29 +0000
-Message-ID: <141100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux: create maintainer team
+Date: Sat, 09 Oct 2021 12:55:30 +0000
+Message-ID: <141100.patch.65930caffe78@nixpkgs.nixlore.dev>
+In-Reply-To: <141100@nixpkgs.nixlore.dev>
+References: <141100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141100/commits/65930caffe78ccd3c0e4f00bfd79123fcba9e444
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Now there are a few more folks who should get pinged on kernel changes:
 
-* Add maintainer team for the Linux kernel
-* Update the hardened patchset to also reference the source tarball it was built for.
+    $ nix-instantiate -E 'with import ./. {}; (map (x: x.github) linux.meta.maintainers)' --eval  --strict
+    [ "TredwellGit" "mweinelt" "ma27" "nequissimus" "alyssais" "thoughtpolice" ]
 
-Closes #140281
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Refs #140281
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141100
-base-commit: 557a94ae411a76af4e71d1e8707c82717c4068d9
+ maintainers/team-list.nix                       | 10 ++++++++++
+ pkgs/os-specific/linux/kernel/manual-config.nix |  2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 75a7940aa879..4a1ca99a5905 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -164,6 +164,16 @@ with lib.maintainers; {
+     scope = "Maintain Kodi and related packages.";
+   };
+ 
++  linux-kernel = {
++    members = [
++      TredwellGit
++      ma27
++      nequissimus
++      qyliss
++    ];
++    scope = "Maintain the Linux kernel.";
++  };
++
+   mate = {
+     members = [
+       j03
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 9c67df13d314..d9a959c50bc9 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -293,7 +293,7 @@ let
+         license = lib.licenses.gpl2Only;
+         homepage = "https://www.kernel.org/";
+         repositories.git = "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable.git";
+-        maintainers = [
++        maintainers = lib.teams.linux-kernel.members ++ [
+           maintainers.thoughtpolice
+         ];
+         platforms = platforms.linux;
