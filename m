@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.proxmoxer: 1.1.1 -> 1.2.0
-Date: Sat, 09 Oct 2021 07:58:57 +0000
-Message-ID: <141080.patch.4c9f6db483bc@nixpkgs.nixlore.dev>
-In-Reply-To: <141080@nixpkgs.nixlore.dev>
-References: <141080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: install manpages
+Date: Sat, 09 Oct 2021 08:17:38 +0000
+Message-ID: <141058.r775557110@nixpkgs.nixlore.dev>
+In-Reply-To: <141058@nixpkgs.nixlore.dev>
+References: <141058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141080/commits/4c9f6db483bcea854306e297b1426f07c035793f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141058#pullrequestreview-775557110
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proxmoxer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index cdbec22bc1fe..125984554a0c 100644
---- a/pkgs/development/python-modules/proxmoxer/default.nix
-+++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "proxmoxer";
--  version = "1.1.1";
-+  version = "1.2.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "09fz8zbxjaly9zqksvq6cqp66plbsyjsmndy4g25ryys45siz1ny";
-+    sha256 = "sha256-ElHocXrazwK+b5vdjYSJAYB4ajs2n+V8koj4QKkdDMQ=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: eonpatapon <eonpatapon@users.noreply.github.com>
