@@ -1,28 +1,27 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ocamlPackages.tezos-*: 8.3 -> 10.2
-Date: Sat, 09 Oct 2021 19:04:08 +0000
-Message-ID: <134424.rc725524519@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 19:26:17 +0000
+Message-ID: <134424.rc725526760@nixpkgs.nixlore.dev>
 In-Reply-To: <134424.patch.4282e2f5394f@nixpkgs.nixlore.dev>
 References: <134424@nixpkgs.nixlore.dev> <134424.patch.4282e2f5394f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424#discussion_r725524519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424#discussion_r725526760
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ff/pbt.nix b/pkgs/development/ocaml-modules/ff/pbt.nix
-> @@ -0,0 +1,19 @@
-> +{ lib, fetchFromGitLab, buildDunePackage, zarith, ff-sig, alcotest }:
-> +
-> +buildDunePackage {
-> +  pname = "ff-pbt";
-> +  inherit (ff-sig) version src doCheck useDune2;
-> +
+> diff --git a/pkgs/development/ocaml-modules/tezos/lwt-result-stdlib.nix b/pkgs/development/ocaml-modules/tezos/lwt-result-stdlib.nix
+> @@ -2,30 +2,29 @@
+> [...]
+> -, crowbar
+> +, tezos-test-helpers
+>  }:
+>  
+> -if lib.versionAtLeast ocaml.version "4.12" then
+> -  throw "tezos-lwt-result-stdlib-${tezos-stdlib.version} is not available for OCaml > 4.10"
+> -else
+> -
 
-```suggestion
-
-  minimalOCamlVersion = "4.08";
-
-```
+Removing this is wrong.
