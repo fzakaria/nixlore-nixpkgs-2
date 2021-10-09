@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: minor improvements to implement worker-support
-Date: Sat, 09 Oct 2021 13:24:41 +0000
-Message-ID: <140979.merged.1633785881@nixpkgs.nixlore.dev>
-In-Reply-To: <140979@nixpkgs.nixlore.dev>
-References: <140979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11: 2.7.1 -> 2.8.0
+Date: Sat, 09 Oct 2021 13:37:09 +0000
+Message-ID: <140831.merged.1633786629@nixpkgs.nixlore.dev>
+In-Reply-To: <140831@nixpkgs.nixlore.dev>
+References: <140831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140979
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140831
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbfe4a42f6eef54d96f491679fc0dd609efb49cb.
+Merged into staging as 976ba480d41361bb0e09bf6043feee31081a4ec3.
