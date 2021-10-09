@@ -1,31 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: add proxy and php nixos tests to passthru.tests
-Date: Sat, 09 Oct 2021 00:17:32 +0000
-Message-ID: <141047.patch.a2c053689474@nixpkgs.nixlore.dev>
-In-Reply-To: <141047@nixpkgs.nixlore.dev>
-References: <141047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: cleanup zlib conditional dependency
+Date: Sat, 09 Oct 2021 00:18:29 +0000
+Message-ID: <141048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141047/commits/a2c053689474ee80198f07b5b4f29106dd44a408
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141048
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-httpd/2.4.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 6e6eca69da3c..c10ab02e73ec 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -81,6 +81,8 @@ stdenv.mkDerivation rec {
-     inherit apr aprutil sslSupport proxySupport ldapSupport luaSupport lua5;
-     tests = {
-       acme-integration = nixosTests.acme;
-+      proxy = nixosTests.proxy;
-+      php = nixosTests.php.httpd;
-     };
-   };
- 
+#139710 added zlib to its own `optional`, when there was already one for 5.2. Very minor, but I noticed it when rebasing and decided I might as well fix it.
+
+cc @Mic92
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141048
+base-commit: 06e0a8e43a18bcbda088b54c4b931cad842ef76d
