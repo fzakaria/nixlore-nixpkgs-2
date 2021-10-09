@@ -1,23 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] Revert "python39: 3.9.6 -> 3.9.7"
-Date: Sat, 09 Oct 2021 19:29:55 +0000
-Message-ID: <141105.c939350678@nixpkgs.nixlore.dev>
-In-Reply-To: <141105@nixpkgs.nixlore.dev>
-References: <141105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.homepluscontrol: 0.0.61 -> 0.1
+Date: Sat, 09 Oct 2021 19:33:50 +0000
+Message-ID: <141134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141105#issuecomment-939350678
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied the patch. Results are as follows:
+###### Motivation for this change
+Update to latest upstream 0.1
 
-- aiohttp down from 610 test failures
+###### Things done
 
-```
-= 47 failed, 2464 passed, 29 skipped, 1 deselected, 3 xfailed in 240.14s (0:04:00) =
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Still probably best to go with the revert.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141134
+base-commit: d8db07defaf58376a52c22bcc8848429ad4fb0b5
