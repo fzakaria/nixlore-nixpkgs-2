@@ -1,34 +1,34 @@
-From: "Jim Garrison" <jim@garrison.cc>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ekam: Add line breaks to longDescription
-Date: Sat, 09 Oct 2021 02:44:53 +0000
-Message-ID: <141064.patch.be65832c3df8@nixpkgs.nixlore.dev>
-In-Reply-To: <141064@nixpkgs.nixlore.dev>
-References: <141064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.replay: init at 1.2.0
+Date: Sat, 09 Oct 2021 02:46:13 +0000
+Message-ID: <141065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064/commits/be65832c3df848cd88a12d89d8c57d06909743dd
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141065
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/garrison/nixpkgs/commit/1b76d8814058c253b8e5d5086415347735b91562#r58215208
----
- pkgs/development/tools/build-managers/ekam/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/jorgebucaran/replay.fish
 
-diff --git a/pkgs/development/tools/build-managers/ekam/default.nix b/pkgs/development/tools/build-managers/ekam/default.nix
-index a5d7b759aa22..9247a2b21302 100644
---- a/pkgs/development/tools/build-managers/ekam/default.nix
-+++ b/pkgs/development/tools/build-managers/ekam/default.nix
-@@ -55,7 +55,9 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = ''Build system ("make" in reverse)'';
-     longDescription = ''
--      Ekam ("make" spelled backwards) is a build system which automatically figures out what to build and how to build it purely based on the source code. No separate "makefile" is needed.
-+      Ekam ("make" spelled backwards) is a build system which automatically
-+      figures out what to build and how to build it purely based on the
-+      source code. No separate "makefile" is needed.
-     '';
-     homepage = "https://github.com/capnproto/ekam";
-     license = licenses.asl20;
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141065
+base-commit: bc4dfbe5918630f4cb880e13e73b8ed5ed9d54a5
