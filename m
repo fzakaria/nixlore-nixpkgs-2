@@ -1,25 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.upload: init at 2.3.0
-Date: Sat, 09 Oct 2021 10:44:37 +0000
-Message-ID: <139209.rc725470965@nixpkgs.nixlore.dev>
-In-Reply-To: <139209.patch.99805ce16739@nixpkgs.nixlore.dev>
-References: <139209@nixpkgs.nixlore.dev> <139209.patch.99805ce16739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
+Date: Sat, 09 Oct 2021 10:47:50 +0000
+Message-ID: <139472.rc725471251@nixpkgs.nixlore.dev>
+In-Reply-To: <139472.rc720813248@nixpkgs.nixlore.dev>
+References: <139472@nixpkgs.nixlore.dev> <139472.rc720813248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139209#discussion_r725470965
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#discussion_r725471251
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -452,6 +452,16 @@ in
->      };
->    };
->  
-> +  upload = {
-> +    src = fetchFromGitHub {
-> +      name = "upload";
-> +      owner = "vkholodkov";
+> diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    enable = mkEnableOption ''
+> +      start the signald service with the socket at
+> +      /run/signald/signald.sock
+> +    '';
+> +
+> +    user = mkOption {
+> +      type = types.str;
+> +      default = defaultUser;
 
-Better to use the original source - https://github.com/fdintino/nginx-upload-module
+I have `mautrix-signal.serviceConfig.StateDirectory = [ "signald" ];`, then mautrix-signal can also read the state of signald.
