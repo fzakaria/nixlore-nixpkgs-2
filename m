@@ -1,37 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwebsockets: 4.2.1 -> 4.3.0
-Date: Sat, 09 Oct 2021 10:46:26 +0000
-Message-ID: <141090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwebsockets: 4.2.1 -> 4.3.0
+Date: Sat, 09 Oct 2021 10:46:27 +0000
+Message-ID: <141090.patch.fff9b8271d42@nixpkgs.nixlore.dev>
+In-Reply-To: <141090@nixpkgs.nixlore.dev>
+References: <141090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141090/commits/fff9b8271d428eea91570272b24d4f9a3d12afc5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.3.0
-
-Change log: https://libwebsockets.org/git/libwebsockets/tree/changelog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141090
-base-commit: dd713915de0133cd8132e2117e8f13970f16ebd2
+ .../libraries/libwebsockets/default.nix            | 14 +++++++++++++-
+ pkgs/top-level/all-packages.nix                    |  5 +++--
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libwebsockets/default.nix b/pkgs/development/libraries/libwebsockets/default.nix
+index 777beb9bc14b..15bf77d2fc68 100644
+--- a/pkgs/development/libraries/libwebsockets/default.nix
++++ b/pkgs/development/libraries/libwebsockets/default.nix
+@@ -1,4 +1,11 @@
+-{ fetchFromGitHub, lib, stdenv, cmake, openssl, zlib, libuv }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, openssl
++, zlib
++, libuv
++}:
+ 
+ let
+   generic = { version, sha256 }: stdenv.mkDerivation rec {
+@@ -64,4 +71,9 @@ in {
+     version = "4.2.1";
+     sha256 = "sha256-C+WGfNF4tAgbp/7aRraBgjNOe4I5ihm+8CGelXzfxbU=";
+   };
++
++  libwebsockets_4_3 = generic {
++    version = "4.3.0";
++    sha256 = "13lxb487mqlzbsbv6fbj50r1717mfwdy87ps592lgfy3307yqpr4";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18c5484a9b18..230d7e6222b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7129,8 +7129,9 @@ with pkgs;
+   inherit (callPackages ../development/libraries/libwebsockets { })
+     libwebsockets_3_1
+     libwebsockets_3_2
+-    libwebsockets_4_2;
+-  libwebsockets = libwebsockets_4_2;
++    libwebsockets_4_2
++    libwebsockets_4_3;
++  libwebsockets = libwebsockets_4_3;
+ 
+   licensee = callPackage ../tools/package-management/licensee { };
+ 
