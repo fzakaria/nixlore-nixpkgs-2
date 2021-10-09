@@ -1,16 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Sat, 09 Oct 2021 16:12:08 +0000
-Message-ID: <140701.c939321180@nixpkgs.nixlore.dev>
-In-Reply-To: <140701@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyexcel-io: 0.6.4 -> 0.6.5
+Date: Sat, 09 Oct 2021 16:22:58 +0000
+Message-ID: <140985.c939322680@nixpkgs.nixlore.dev>
+In-Reply-To: <140985@nixpkgs.nixlore.dev>
+References: <140985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#issuecomment-939321180
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140985#issuecomment-939322680
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I will remove the "convert xyz to fetchYarnDeps" again, and we can do that in seperate PRs. For now I just want to add fetchYarnDeps with this PR.
-I think happysalada is right: Update scripts will mostly prevent these kinds of human errors.
+Changes look okay https://github.com/pyexcel/pyexcel-io/compare/v0.6.4...v0.6.5
