@@ -1,34 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.colorlog: 6.4.1 -> 6.5.0
-Date: Sat, 09 Oct 2021 07:14:45 +0000
-Message-ID: <141074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.colorlog: 6.4.1 -> 6.5.0
+Date: Sat, 09 Oct 2021 07:14:46 +0000
+Message-ID: <141074.patch.83d2927d1e1d@nixpkgs.nixlore.dev>
+In-Reply-To: <141074@nixpkgs.nixlore.dev>
+References: <141074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141074/commits/83d2927d1e1dcaee7e07e89b00a58aa63e84494f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141074
-base-commit: 43300658ccf5573a9fc0e2d91623d0e64d10111c
+ pkgs/development/python-modules/colorlog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
+index 6abb6ff023ad..d8a800f70ce0 100644
+--- a/pkgs/development/python-modules/colorlog/default.nix
++++ b/pkgs/development/python-modules/colorlog/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "colorlog";
+-  version = "6.4.1";
++  version = "6.5.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "af99440154a01f27c09256760ea3477982bf782721feaa345904e806879df4d8";
++    sha256 = "cf62a8e389d5660d0d22be17937b25b9abef9497ddc940197d1773aa1f604339";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
