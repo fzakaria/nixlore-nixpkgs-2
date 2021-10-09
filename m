@@ -1,15 +1,15 @@
-From: "tshaynik" <tshaynik@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: jitsi-meet must set host name and domain
-Date: Fri, 08 Oct 2021 20:24:01 +0000
-Message-ID: <137684.reopened.1633724641@nixpkgs.nixlore.dev>
-In-Reply-To: <137684@nixpkgs.nixlore.dev>
-References: <137684@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
+Date: Sat, 09 Oct 2021 07:40:40 +0000
+Message-ID: <137649.c939248960@nixpkgs.nixlore.dev>
+In-Reply-To: <137649@nixpkgs.nixlore.dev>
+References: <137649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137684
-X-GitHub-Login: tshaynik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-939248960
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I don't know what exactly is wrong but I am getting the random flickers on Firefox 93 as well. Has anybody found a solution?
