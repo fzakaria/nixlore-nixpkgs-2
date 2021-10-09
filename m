@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland: 1.1.7 -> 1.1.9
-Date: Fri, 08 Oct 2021 22:35:37 +0000
-Message-ID: <138180.c939151058@nixpkgs.nixlore.dev>
-In-Reply-To: <138180@nixpkgs.nixlore.dev>
-References: <138180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: 0.11.5 -> 0.11.6
+Date: Sat, 09 Oct 2021 19:03:40 +0000
+Message-ID: <138541.c939346886@nixpkgs.nixlore.dev>
+In-Reply-To: <138541@nixpkgs.nixlore.dev>
+References: <138541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138180#issuecomment-939151058
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138541#issuecomment-939346886
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nvidia-users-testers-requested-sway-on-nvidia-steam-on-wayland/15264/7
+AVX2 requires haswell right? We should definitely patch that out IMO. However I don't think it should hold up this security fix if it's nontrivial.
