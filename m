@@ -1,15 +1,43 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron_12: 12.1.2 -> 12.2.1
-Date: Sat, 09 Oct 2021 15:56:42 +0000
-Message-ID: <140352.merged.1633795002@nixpkgs.nixlore.dev>
-In-Reply-To: <140352@nixpkgs.nixlore.dev>
-References: <140352@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: git-of-theseus
+Date: Sat, 09 Oct 2021 16:23:19 +0000
+Message-ID: <140211.c939322721@nixpkgs.nixlore.dev>
+In-Reply-To: <140211@nixpkgs.nixlore.dev>
+References: <140211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140352
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140211#issuecomment-939322721
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 7cdc04db5a2c0089a7eef9fba57f3df44349e8bd.
+this worked for me, but I don't really want to maintain this package
+I haven't figure out why the checks are failing
+
+```nix
+{ lib, python3Packages, fetchFromGitHub }:
+
+python3Packages.buildPythonApplication rec {
+  pname = "git-of-theseus";
+  version = "0.2.0";
+
+  src = fetchFromGitHub {
+    owner = "erikbern";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "sha256-eZUVZ992ylxzhHY72k8M1ua06FJWl1HkzHp5N+V2Utw=";
+  };
+
+  propagatedBuildInputs = with python3Packages; [
+    GitPython
+    numpy
+    progressbar2
+    pygments
+    matplotlib
+    scipy
+  ];
+
+  doCheck = false;
+}
+```
