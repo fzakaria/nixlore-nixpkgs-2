@@ -1,98 +1,50 @@
-From: "Popa Ioan Alexandru" <alexioanpopa11@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] themechanger: init 0.10.0
-Date: Sat, 09 Oct 2021 15:59:23 +0000
-Message-ID: <141117.patch.b84cbb3e16f5@nixpkgs.nixlore.dev>
-In-Reply-To: <141117@nixpkgs.nixlore.dev>
-References: <141117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.dxflib: 3.17.0 -> 3.26.4
+Date: Sat, 09 Oct 2021 16:16:24 +0000
+Message-ID: <141118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141117/commits/b84cbb3e16f5b79819b5db957f9583121f93bd40
-X-GitHub-Login: ALEX11BR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141118
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/themechanger/default.nix             | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/applications/misc/themechanger/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/themechanger/default.nix b/pkgs/applications/misc/themechanger/default.nix
-new file mode 100644
-index 000000000000..7246d7b73498
---- /dev/null
-+++ b/pkgs/applications/misc/themechanger/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, gobject-introspection
-+, meson
-+, ninja
-+, pkg-config
-+, wrapGAppsHook
-+, desktop-file-utils
-+, glib
-+, gtk3
-+, python3
-+, gsettings-desktop-schemas
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+python3Packages.buildPythonApplication rec {
-+    pname = "themechanger";
-+    version = "0.10.0";
-+    format = "other";
-+    src = fetchFromGitHub {
-+        owner = "ALEX11BR";
-+        repo = "ThemeChanger";
-+        rev = "v${version}";
-+        sha256 = "1v08fypbkwsgb78xam3ij5vrlrf67nb58mv7c7d9d9f7lflb3kwl";
-+    };
-+    nativeBuildInputs = [
-+        gobject-introspection
-+        meson
-+        ninja
-+        pkg-config
-+        wrapGAppsHook
-+        desktop-file-utils
-+        gtk3
-+    ];
-+    buildInputs = [
-+        glib
-+        gtk3
-+        python3
-+        gsettings-desktop-schemas
-+    ];
-+    propagatedBuildInputs = with python3Packages; [
-+        pygobject3
-+    ];
-+    postPatch = ''
-+        patchShebangs postinstall.py
-+    '';
-+    meta = with lib; {
-+        homepage = "https://github.com/ALEX11BR/ThemeChanger";
-+        description = "A theme changing utility for Linux, BSDs, and whatnots";
-+        longDescription = ''
-+            This app is a theme changing utility for Linux, BSDs, and whatnots.
-+            It lets the user change GTK 2/3/4, Kvantum, icon and cursor themes, edit GTK CSS with live preview, and set some related options.
-+            It also lets the user install icon and widget theme archives.
-+        '';
-+        maintainers = with maintainers; [ ALEX11BR ];
-+        license = licenses.gpl2Plus;
-+        platforms = platforms.linux;
-+    };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e05755cea5a..7f984dce9877 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27409,6 +27409,8 @@ in
- 
-   tev = callPackage ../applications/graphics/tev { };
- 
-+  themechanger = callPackage ../applications/misc/themechanger { };
-+
-   thinkingRock = callPackage ../applications/misc/thinking-rock { };
- 
-   thonny = callPackage ../applications/editors/thonny { };
+Fixes CVE-2021-21897.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- rapcad
+
+  5 packages built:
+
+- cloudcompare
+- libsForQt5.dxflib
+- libsForQt512.dxflib
+- libsForQt514.dxflib
+- saga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141118
+base-commit: 9bf75dd50b7b6d3ce6aaf6563db95f41438b9bdb
