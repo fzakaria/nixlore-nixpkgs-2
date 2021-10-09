@@ -1,13 +1,13 @@
-From: "koenw" <koenw@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support: Fix error when building images with many layers
-Date: Sat, 09 Oct 2021 21:25:55 +0000
-Message-ID: <141050.rc725538829@nixpkgs.nixlore.dev>
+Date: Sat, 09 Oct 2021 21:33:01 +0000
+Message-ID: <141050.rc725539501@nixpkgs.nixlore.dev>
 In-Reply-To: <141050.rc725478432@nixpkgs.nixlore.dev>
 References: <141050@nixpkgs.nixlore.dev> <141050.rc725478432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#discussion_r725538829
-X-GitHub-Login: koenw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#discussion_r725539501
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            ' \
 > +              --argjson maxLayers "$availableLayers" | tee $out
 
-Ah, I though using `tee` was the convention, but I must have taken an outlier as my sample case. Thanks for educating me.
+:+1:
 
-In this particular case it doesn't matter anymore since the output will not be written to the store anymore.
+Maybe I'm old fashioned though, still being used to the scrolling logs on the command line.
