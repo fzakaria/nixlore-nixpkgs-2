@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] Revert "python39: 3.9.6 -> 3.9.7"
-Date: Sat, 09 Oct 2021 13:30:33 +0000
-Message-ID: <141105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python39: 3.9.6 -> 3.9.7"
+Date: Sat, 09 Oct 2021 13:30:34 +0000
+Message-ID: <141105.patch.ad1968a45563@nixpkgs.nixlore.dev>
+In-Reply-To: <141105@nixpkgs.nixlore.dev>
+References: <141105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141105/commits/ad1968a455635b41af0c301c5621329c1e31cf6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This reverts commit d003f75d7888cd92993107b5a1d6e3a8d340bf68.
 
@@ -22,27 +22,24 @@ in Python 3.10.
 
 The ecosystem needs more time to catch up here. Broken packages are for
 example aiohttp, argh and by extension alot of other packages.
-
-https://github.com/aio-libs/aiohttp/issues/6066
-https://github.com/neithere/argh/issues/148
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141105
-base-commit: 73444b1e908297a714998b96eaf5a6b1e81ce778
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index d497d493ef94..471320ee2c11 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -132,10 +132,10 @@ with pkgs;
+       sourceVersion = {
+         major = "3";
+         minor = "9";
+-        patch = "7";
++        patch = "6";
+         suffix = "";
+       };
+-      sha256 = "0mrwbsdrdfrj8k1ap0cm6pw8h0rrhxivg6b338fh804cwqb5c57q";
++      sha256 = "12hhw2685i68pwfx5hdkqngzhbji4ccyjmqb5rzvkigg6fpj0y9r";
+     };
+   };
+ 
