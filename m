@@ -1,27 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Jibri module
-Date: Sat, 09 Oct 2021 02:22:15 +0000
-Message-ID: <139948.rc725417239@nixpkgs.nixlore.dev>
-In-Reply-To: <139948.rc718772102@nixpkgs.nixlore.dev>
-References: <139948@nixpkgs.nixlore.dev> <139948.rc718772102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.josepy: 1.9.0 -> 1.10.0
+Date: Sat, 09 Oct 2021 07:18:11 +0000
+Message-ID: <139704.c939245824@nixpkgs.nixlore.dev>
+In-Reply-To: <139704@nixpkgs.nixlore.dev>
+References: <139704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948#discussion_r725417239
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139704#issuecomment-939245824
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
-> @@ -0,0 +1,334 @@
-> [...]
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      path = [ pkgs.chromedriver pkgs.chromium pkgs.ffmpeg-full ];
-> +
-> +      script = (concatStrings (mapAttrsToList
-> +        (name: env: ''
-> +          export ${toVarName "${name}_control"}=$(cat ${env.control.login.passwordFile})
-
-Yes, that should be space-safe. (did a quick test with bash, but please let me know if i'm mistaken)
+Certbot needed 1.20.0 bump for https://github.com/certbot/certbot/pull/9045
