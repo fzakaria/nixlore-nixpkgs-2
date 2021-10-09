@@ -1,70 +1,48 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.astroid: 2.7.3 -> 2.8.2
-Date: Sat, 09 Oct 2021 13:20:32 +0000
-Message-ID: <141104.patch.7e05f72b2019@nixpkgs.nixlore.dev>
-In-Reply-To: <141104@nixpkgs.nixlore.dev>
-References: <141104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] Revert "python39: 3.9.6 -> 3.9.7"
+Date: Sat, 09 Oct 2021 13:30:33 +0000
+Message-ID: <141105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141104/commits/7e05f72b201963ab4138aab9a9b2ee5b8fbae528
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141105
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @jnetod
----
- .../python-modules/astroid/default.nix            | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-index a4694663bb6b..27dd7ca10f05 100644
---- a/pkgs/development/python-modules/astroid/default.nix
-+++ b/pkgs/development/python-modules/astroid/default.nix
-@@ -7,13 +7,13 @@
- , wrapt
- , typed-ast
- , pytestCheckHook
--, setuptools-scm
- , pylint
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "astroid";
--  version = "2.7.3"; # Check whether the version is compatible with pylint
-+  version = "2.8.2"; # Check whether the version is compatible with pylint
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -21,25 +21,24 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "08qxw58cdyglkni6ahyil4cmnb48zz0wr4v05gzqk4r5ifs4gl2m";
-+    sha256 = "0140h4l7licwdw0scnfzsbi5b2ncxi7fxhdab7c1i3sk01r4asp6";
-   };
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION=version;
--
--  nativeBuildInputs = [
--    setuptools-scm
--  ];
-+  PBR_VERSION=version;
- 
-   # From astroid/__pkginfo__.py
-   propagatedBuildInputs = [
-     lazy-object-proxy
-     wrapt
-+    typing-extensions
-   ] ++ lib.optional (!isPyPy && pythonOlder "3.8") typed-ast;
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [ "astroid" ];
-+
-   passthru.tests = {
-     inherit pylint;
-   };
+This reverts commit d003f75d7888cd92993107b5a1d6e3a8d340bf68.
+
+Causes an unnecessary amount of breakages due to a DeprecationWarning
+regarding the loop argument in asyncio, that is going to be deprecrated
+in Python 3.10.
+
+> 'The loop argument is deprecated since Python 3.8, and scheduled for removal in Python 3.10.'
+
+The ecosystem needs more time to catch up here. Broken packages are for
+example aiohttp, argh and by extension alot of other packages.
+
+https://github.com/aio-libs/aiohttp/issues/6066
+https://github.com/neithere/argh/issues/148
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141105
+base-commit: 73444b1e908297a714998b96eaf5a6b1e81ce778
