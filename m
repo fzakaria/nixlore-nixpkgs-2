@@ -1,36 +1,73 @@
-From: "HanEmile" <HanEmile@users.noreply.github.com>
+From: "Emile" <mail@emile.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mapcidr: init at 0.0.8
-Date: Sat, 09 Oct 2021 13:04:40 +0000
-Message-ID: <141102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mapcidr: init at 0.0.8
+Date: Sat, 09 Oct 2021 13:04:41 +0000
+Message-ID: <141102.patch.48bf4aa0deec@nixpkgs.nixlore.dev>
+In-Reply-To: <141102@nixpkgs.nixlore.dev>
+References: <141102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141102/commits/48bf4aa0deecb4842cb2965e162d8e6cc0b773a3
 X-GitHub-Login: HanEmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the [projectdiscovery](https://github.com/projectdiscovery) [mapcidr](https://github.com/projectdiscovery/mapcidr) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141102
-base-commit: de084e5de9a4279320f902c3b92df34c47798fdd
+ pkgs/tools/misc/mapcidr/default.nix | 34 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/misc/mapcidr/default.nix
+
+diff --git a/pkgs/tools/misc/mapcidr/default.nix b/pkgs/tools/misc/mapcidr/default.nix
+new file mode 100644
+index 000000000000..838a5caa12b9
+--- /dev/null
++++ b/pkgs/tools/misc/mapcidr/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++    pname = "mapcidr";
++    version = "0.0.8";
++
++    src = fetchFromGitHub {
++        owner = "projectdiscovery";
++        repo = pname;
++        rev = "v${version}";
++        sha256 = "sha256-hlMIgSsSqvMx6Y7JnR7L9muTLWPfxDN5raJRezt99G0=";
++    };
++
++    vendorSha256 = "sha256-zp+XaSZgSMwJK+EEiTaJKBTPiKYaYpTtArnGBmHUGzE=";
++
++    modRoot = ".";
++    subPackages = [
++        "cmd/mapcidr"
++    ];
++
++    meta = with lib; {
++        description = "Small utility program to perform multiple operations for a given subnet/CIDR ranges.";
++        longDescription = ''
++            mapCIDR is developed to ease load distribution for mass scanning
++            operations, it can be used both as a library and as independent CLI tool.
++        '';
++        homepage = "https://github.com/projectdiscovery/mapcidr";
++        license = licenses.mit;
++        maintainers = with maintainers; [ hanemile ];
++    };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18c5484a9b18..fe8e8db6a1fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3149,6 +3149,8 @@ with pkgs;
+ 
+   lynis = callPackage ../tools/security/lynis { };
+ 
++  mapcidr = callPackage ../tools/misc/mapcidr { };
++
+   mapproxy = callPackage ../applications/misc/mapproxy { };
+ 
+   marl = callPackage ../development/libraries/marl {};
