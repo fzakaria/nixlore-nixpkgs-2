@@ -1,27 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
-Date: Sat, 09 Oct 2021 10:47:50 +0000
-Message-ID: <139472.rc725471251@nixpkgs.nixlore.dev>
-In-Reply-To: <139472.rc720813248@nixpkgs.nixlore.dev>
-References: <139472@nixpkgs.nixlore.dev> <139472.rc720813248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.upload: init at 2.3.0
+Date: Sat, 09 Oct 2021 11:00:20 +0000
+Message-ID: <139209.r775569058@nixpkgs.nixlore.dev>
+In-Reply-To: <139209@nixpkgs.nixlore.dev>
+References: <139209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#discussion_r725471251
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139209#pullrequestreview-775569058
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    enable = mkEnableOption ''
-> +      start the signald service with the socket at
-> +      /run/signald/signald.sock
-> +    '';
-> +
-> +    user = mkOption {
-> +      type = types.str;
-> +      default = defaultUser;
+Approved.
 
-I have `mautrix-signal.serviceConfig.StateDirectory = [ "signald" ];`, then mautrix-signal can also read the state of signald.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
