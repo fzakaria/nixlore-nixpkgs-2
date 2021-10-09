@@ -1,23 +1,50 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.57.1_=E2=86=92_0.58.0?=
-Date: Mon, 04 Oct 2021 23:06:55 +0000
-Message-ID: <124806.rc721775703@nixpkgs.nixlore.dev>
-In-Reply-To: <124806.patch.277d025f7c6c@nixpkgs.nixlore.dev>
-References: <124806@nixpkgs.nixlore.dev> <124806.patch.277d025f7c6c@nixpkgs.nixlore.dev>
+Subject: Re: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
+Date: Sat, 09 Oct 2021 03:00:16 +0000
+Message-ID: <124902.c939212437@nixpkgs.nixlore.dev>
+In-Reply-To: <124902@nixpkgs.nixlore.dev>
+References: <124902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124806#discussion_r721775703
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-939212437
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -157,6 +157,13 @@ stdenv.mkDerivation {
->        url = "https://github.com/systemd/systemd/commit/ab1aa6368a883bce88e3162fee2bea14aacedf23.patch";
->        sha256 = "1b280l5jrjsg8qhsang199mpqjhkpix4c8bm3blknjnq9iv43add";
->      })
-> +
-> +    # Fix build with meson ≥ 0.57.2.
+```
+nixos-option boot.initrd.luks.cryptoModules
+...
+Default:
+[
+  "aes"
+  "aes_generic"
+  "blowfish"
+  "twofish"
+  "serpent"
+  "cbc"
+  "xts"
+  "lrw"
+  "sha1"
+  "sha256"
+  "sha512"
+  "af_alg"
+  "algif_skcipher"
+]
+```
 
-The was merged into upstream. https://github.com/systemd/systemd/pull/19297
+So by default `cbc`, `sha256`, and `aes` are already included.
+
+Does adding `hmac`, `rng` and `encrypted_keys` to `boot.initrd.luks.cryptoModules` fix the issue?
+You can test this by doing:
+```
+boot.initrd.luks.cryptoModules
+    = lib.mkOptionDefault
+      [
+        "hmac"
+        "rng"
+        "encrypted_keys"
+      ];
+```
+
+If this does work, the fix should be as simple as adding those three modules to the default list in https://github.com/NixOS/nixpkgs/blob/5735b5ebaafd2ee118430f298c43ab63bacf1cfa/nixos/modules/system/boot/luksroot.nix#L497-L508
