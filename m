@@ -1,41 +1,59 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fetchmail: 6.4.20 -> 6.4.21
-Date: Sat, 09 Oct 2021 18:05:28 +0000
-Message-ID: <141125.patch.5c5ca64a8350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fetchmail: cleanup
+Date: Sat, 09 Oct 2021 18:05:29 +0000
+Message-ID: <141125.patch.7b1bdbff582a@nixpkgs.nixlore.dev>
 In-Reply-To: <141125@nixpkgs.nixlore.dev>
 References: <141125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141125/commits/5c5ca64a8350c1f516fb338a57256098815863fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141125/commits/7b1bdbff582a43c8c0d954f2f88355a4697b1646
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d8b058fa08dbdd21d9e61d06996694285569175)
+(cherry picked from commit cb2d6f5b4aa45cab7ff4c403e51b25f83234ddcb)
 ---
- pkgs/applications/misc/fetchmail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/fetchmail/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
-index 18ed79c99d64..44bcbd782175 100644
+index 44bcbd782175..4baa3a094261 100644
 --- a/pkgs/applications/misc/fetchmail/default.nix
 +++ b/pkgs/applications/misc/fetchmail/default.nix
-@@ -1,7 +1,7 @@
+@@ -1,11 +1,8 @@
  { lib, stdenv, fetchurl, openssl }:
  
- let
--  version = "6.4.20";
-+  version = "6.4.21";
- in
- stdenv.mkDerivation {
+-let
+-  version = "6.4.21";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
    pname = "fetchmail";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+-  inherit version;
++  version = "6.4.21";
  
    src = fetchurl {
      url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    sha256 = "0xk171sbxcwjh1ibpipryw5sv4sy7jjfvhn5n373j04g5sp428f8";
-+    sha256 = "sha256-akWcHK/XodqlzRNxQNpgwYyEtWmc2OckmnnDM0LJnR0=";
-   };
+@@ -16,7 +13,7 @@ stdenv.mkDerivation {
  
-   buildInputs = [ openssl ];
+   configureFlags = [ "--with-ssl=${openssl.dev}" ];
+ 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://www.fetchmail.info/";
+     description = "A full-featured remote-mail retrieval and forwarding utility";
+     longDescription = ''
+@@ -27,9 +24,8 @@ stdenv.mkDerivation {
+       all flavors of IMAP, ETRN, and ODMR. It can even support IPv6 and
+       IPSEC.
+     '';
+-
+-    platforms = lib.platforms.unix;
+-    maintainers = [ lib.maintainers.peti ];
+-    license = lib.licenses.gpl2Plus;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.peti ];
++    license = licenses.gpl2Plus;
+   };
+ }
