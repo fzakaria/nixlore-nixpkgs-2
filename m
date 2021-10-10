@@ -1,22 +1,15 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackrf: 2018.01.1 -> 2021.03.1
-Date: Sun, 10 Oct 2021 18:39:02 +0000
-Message-ID: <141141.rc725680237@nixpkgs.nixlore.dev>
-In-Reply-To: <141141.rc725672939@nixpkgs.nixlore.dev>
-References: <141141@nixpkgs.nixlore.dev> <141141.rc725672939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-frameworks: 5.86 -> 5.87
+Date: Sun, 10 Oct 2021 18:39:57 +0000
+Message-ID: <141128.c939531886@nixpkgs.nixlore.dev>
+In-Reply-To: <141128@nixpkgs.nixlore.dev>
+References: <141128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141141#discussion_r725680237
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141128#issuecomment-939531886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/hackrf/default.nix b/pkgs/applications/radio/hackrf/default.nix
-> @@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
->  
->    preConfigure = ''
->      cd host
-> +    sed -i 's/find_library (FFTW_LIBRARIES NAMES fftw3)/find_library (FFTW_LIBRARIES NAMES fftw3f)/' cmake/modules/FindFFTW.cmake
-
-Ok, changed it to substituteInPlace
+Did dependencies change in this update?
