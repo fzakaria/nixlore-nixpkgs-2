@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 2.1.8 -> 2.1.9
-Date: Sun, 10 Oct 2021 18:35:11 +0000
-Message-ID: <141131.merged.1633890911@nixpkgs.nixlore.dev>
-In-Reply-To: <141131@nixpkgs.nixlore.dev>
-References: <141131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackett: 0.18.582 -> 0.18.925
+Date: Sun, 10 Oct 2021 18:38:27 +0000
+Message-ID: <141202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141202
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46b19330675b3889e8b4086e07f6c1fb75d27b7d.
+###### Motivation for this change
+Update Jackett to the latest version
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141202
+base-commit: 46b19330675b3889e8b4086e07f6c1fb75d27b7d
