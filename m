@@ -1,28 +1,21 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
-Date: Sat, 09 Oct 2021 19:51:38 +0000
-Message-ID: <139472.rc725529556@nixpkgs.nixlore.dev>
-In-Reply-To: <139472.rc720813248@nixpkgs.nixlore.dev>
-References: <139472@nixpkgs.nixlore.dev> <139472.rc720813248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDotnetModule: init
+Date: Sun, 10 Oct 2021 00:01:33 +0000
+Message-ID: <139222.c939378715@nixpkgs.nixlore.dev>
+In-Reply-To: <139222@nixpkgs.nixlore.dev>
+References: <139222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#discussion_r725529556
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139222#issuecomment-939378715
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/signald.nix b/nixos/modules/services/misc/signald.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +    enable = mkEnableOption ''
-> +      start the signald service with the socket at
-> +      /run/signald/signald.sock
-> +    '';
-> +
-> +    user = mkOption {
-> +      type = types.str;
-> +      default = defaultUser;
+**Reminder: Please review!**
 
-But mautrix-signal won’t have write permissions then, which it uses to delete attached files after fetching them. IIRC the `avatars` folder was even generated with `drwx------` permissions for me, so it couldn’t access that.
-So, my conclusion was, mautrix-signal and signald should just run as the same user :)
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
