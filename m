@@ -1,17 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Sun, 10 Oct 2021 07:24:16 +0000
-Message-ID: <140627.c939422058@nixpkgs.nixlore.dev>
-In-Reply-To: <140627@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: workaround for NixOS/nix#5128
+Date: Sun, 10 Oct 2021 07:26:48 +0000
+Message-ID: <141005.merged.1633850808@nixpkgs.nixlore.dev>
+In-Reply-To: <141005@nixpkgs.nixlore.dev>
+References: <141005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-939422058
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141005
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is a chain of breakage. MyPy being updated breaks other python packages.
-
-Hey @superherointj , just wanted to say thanks for your effort. I fell into a similar rabbit hole last time i tried to update "a small library" . Keep it up!
+Merged into master as b7e7d35cccea936bc41d9f2602bda3effee97b0a.
