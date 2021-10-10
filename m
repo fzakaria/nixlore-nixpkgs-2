@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synth: init at 0.5.6
-Date: Sun, 10 Oct 2021 16:41:49 +0000
-Message-ID: <141190.merged.1633884109@nixpkgs.nixlore.dev>
-In-Reply-To: <141190@nixpkgs.nixlore.dev>
-References: <141190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: support cross-compilation
+Date: Sun, 10 Oct 2021 16:42:08 +0000
+Message-ID: <141185.rc725665883@nixpkgs.nixlore.dev>
+In-Reply-To: <141185.rc725665553@nixpkgs.nixlore.dev>
+References: <141185@nixpkgs.nixlore.dev> <141185.rc725665553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141185#discussion_r725665883
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3814bbc65f10dd4813f4b312a5c4221524c67b15.
+> diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+> @@ -31,18 +32,22 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      libpcap
+>      openssl
+> +    bash
+
+It has /bin/sh in the pon, poff, plog scripts. Just keeping it like that would be ok too, I guess
