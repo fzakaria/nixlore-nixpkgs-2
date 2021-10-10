@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: Update runtime dependencies
-Date: Sat, 09 Oct 2021 20:54:16 +0000
-Message-ID: <140270.c939360178@nixpkgs.nixlore.dev>
-In-Reply-To: <140270@nixpkgs.nixlore.dev>
-References: <140270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-with-fonts: fix lilypond not finding its libraries
+Date: Sun, 10 Oct 2021 06:58:06 +0000
+Message-ID: <140490.r775635552@nixpkgs.nixlore.dev>
+In-Reply-To: <140490@nixpkgs.nixlore.dev>
+References: <140490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140270#issuecomment-939360178
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140490#pullrequestreview-775635552
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy I don't think there would be many users of the "minimal" package. So I've added the variable `isFullToolchain`, which is true by default. It allows you to exclude the extra packages.
+Approved.
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
