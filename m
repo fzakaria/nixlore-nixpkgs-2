@@ -1,36 +1,31 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vlc: remove live555 dependency on 32-bit ARM
-Date: Sun, 10 Oct 2021 22:07:38 +0000
-Message-ID: <141215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vlc: remove live555 dependency on 32-bit ARM
+Date: Sun, 10 Oct 2021 22:07:39 +0000
+Message-ID: <141215.patch.fe37a8e175d7@nixpkgs.nixlore.dev>
+In-Reply-To: <141215@nixpkgs.nixlore.dev>
+References: <141215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141215/commits/fe37a8e175d752499ec22c858bcf216a8b3c0ed7
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-live555 doesn't build on 32-bit ARM, therefore VLC doesn't either. This extends the workaround used by aarch64 to aarch32.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141215
-base-commit: f358794824b4595d77fec93732485d329ed7b0e0
+ pkgs/applications/video/vlc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 3a613f26ae68..43d353910bb8 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+     xorg.xlibsWrapper xorg.libXv xorg.libXvMC xorg.libXpm xorg.xcbutilkeysyms
+     libdc1394 libraw1394 libopus libebml libmatroska libvdpau libsamplerate
+     fluidsynth wayland wayland-protocols ncurses srt
+-  ] ++ optional (!stdenv.hostPlatform.isAarch64) live555
++  ] ++ optional (!stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isAarch32) live555
+     ++ optionals withQt5    [ qtbase qtsvg qtx11extras ]
+     ++ optionals skins2Support (with xorg; [ libXpm freetype libXext libXinerama ])
+     ++ optional jackSupport libjack2
