@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-14002 -> 5.0-15260
-Date: Sun, 10 Oct 2021 21:12:37 +0000
-Message-ID: <140947.c939553799@nixpkgs.nixlore.dev>
-In-Reply-To: <140947@nixpkgs.nixlore.dev>
-References: <140947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.50 -> 2.4.51
+Date: Sun, 10 Oct 2021 21:13:05 +0000
+Message-ID: <140981.merged.1633900385@nixpkgs.nixlore.dev>
+In-Reply-To: <140981@nixpkgs.nixlore.dev>
+References: <140981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140947#issuecomment-939553799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140981
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently noticed I couldn't pair wiimotes with `dolphin` so had to revert to an older nixpkgs checkout. Have you noticed this behavior at any point?
+Merged into release-21.05 as 3f09236d1eecca85cdb724f871c0d64823ea943a.
