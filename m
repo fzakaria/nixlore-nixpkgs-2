@@ -1,33 +1,30 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "releaseTools.debBuild: remove double lib in args"
-Date: Sun, 10 Oct 2021 17:12:59 +0000
-Message-ID: <141197.patch.132a73f0dae6@nixpkgs.nixlore.dev>
-In-Reply-To: <141197@nixpkgs.nixlore.dev>
-References: <141197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialogbox: init at 1.0+unstable=2020-11-16
+Date: Sun, 10 Oct 2021 17:15:06 +0000
+Message-ID: <141153.rc725669839@nixpkgs.nixlore.dev>
+In-Reply-To: <141153.rc725664727@nixpkgs.nixlore.dev>
+References: <141153@nixpkgs.nixlore.dev> <141153.rc725664727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141197/commits/132a73f0dae64a49d0e4b3fd8e85079687b012c7
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141153#discussion_r725669839
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 56dc6a7f0870ed543f4cc19a6193072588f47818.
+> diff --git a/pkgs/tools/misc/dialogbox/default.nix b/pkgs/tools/misc/dialogbox/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -d $out/{bin,share/doc/${pname}}
+> +    install dist/dialogbox $out/bin
+> +    cp -r demos $out/share/doc/${pname}/demos
 
-Fixes https://github.com/NixOS/nixpkgs/issues/134572
----
- pkgs/build-support/release/debian-build.nix | 1 +
- 1 file changed, 1 insertion(+)
+`/usr/share/doc/${pname}` is a commonplace for general documentation.
+The only exception I can think is Slackware, that uses `/usr/doc/${pname}`.
 
-diff --git a/pkgs/build-support/release/debian-build.nix b/pkgs/build-support/release/debian-build.nix
-index bd54401e2356..2ab9ebb85f8d 100644
---- a/pkgs/build-support/release/debian-build.nix
-+++ b/pkgs/build-support/release/debian-build.nix
-@@ -2,6 +2,7 @@
- # that contains a Debian-like (i.e. dpkg-based) OS.
- 
- { name ? "debian-build"
-+, lib
- , diskImage
- , src, stdenv, vmTools, checkinstall
- , fsTranslation ? false
+I don't think it will be harmful here.
