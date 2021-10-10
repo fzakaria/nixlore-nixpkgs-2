@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycorrhiza: init at 1.5.0
-Date: Sun, 10 Oct 2021 14:58:04 +0000
-Message-ID: <141174.rc725652136@nixpkgs.nixlore.dev>
-In-Reply-To: <141174.patch.efd3f5dc2cb1@nixpkgs.nixlore.dev>
-References: <141174@nixpkgs.nixlore.dev> <141174.patch.efd3f5dc2cb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lfs: init at 1.0.0
+Date: Sun, 10 Oct 2021 15:10:26 +0000
+Message-ID: <141178.c939499151@nixpkgs.nixlore.dev>
+In-Reply-To: <141178@nixpkgs.nixlore.dev>
+References: <141178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141174#discussion_r725652136
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141178#issuecomment-939499151
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1909,6 +1909,12 @@
->      email = "me@philscotted.com";
->      name = "Phil Scott";
->    };
-> +  chekoopa = {
+Result of `nixpkgs-review pr 141178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please move this to a separate commit in this PR.
+  1 package built:
+
+- lfs
