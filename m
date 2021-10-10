@@ -1,12 +1,12 @@
 From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sun, 10 Oct 2021 16:03:56 +0000
-Message-ID: <136039.rc725660980@nixpkgs.nixlore.dev>
+Date: Sun, 10 Oct 2021 16:07:56 +0000
+Message-ID: <136039.rc725661459@nixpkgs.nixlore.dev>
 In-Reply-To: <136039.rc722317458@nixpkgs.nixlore.dev>
 References: <136039@nixpkgs.nixlore.dev> <136039.rc722317458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r725660980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#discussion_r725661459
 X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        User = cfg.user;
 > +        Group = cfg.group;
 
-Hey @mweinelt, I'll have to look into this, since I have no idea what those do :smile: I will note that I'm following the convention used by the other *arr apps in `nixpkgs`. For example, they all use `dataDir`, `tmpfiles`, etc:
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/radarr.nix#L14-L18
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/radarr.nix#L41-L43
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/sonarr.nix#L13-L17
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/sonarr.nix#L42-L44
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/lidarr.nix#L13-L17
-- https://github.com/NixOS/nixpkgs/blob/1512ec8656e77eb5931f7bb5ee0a31681f037e95/nixos/modules/services/misc/lidarr.nix#L53-L55
-
-Would it be better to update all of these together for consistency?
+Also, users of these packages often want tight control over what user and group are used (specifically what `uid`/`gid` are used) since these *arr apps often touch the same files. For example, I run a torrent application in a container, and I have a `media` user with `uid = 1001`. I make sure that the `uid` in the container matches the `uid` for user for prowlarr, radarr, sonarr, etc outside of the container so I don't get file permissions errors. Would `DynamicUser` support that?
