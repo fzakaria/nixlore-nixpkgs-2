@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheKafka: 2.8.0 -> 2.8.1
-Date: Sun, 10 Oct 2021 18:32:57 +0000
-Message-ID: <139556.merged.1633890777@nixpkgs.nixlore.dev>
-In-Reply-To: <139556@nixpkgs.nixlore.dev>
-References: <139556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 202102 -> 202108
+Date: Sun, 10 Oct 2021 18:33:55 +0000
+Message-ID: <139673.rc725679584@nixpkgs.nixlore.dev>
+In-Reply-To: <139673.patch.ccbdef3b206c@nixpkgs.nixlore.dev>
+References: <139673@nixpkgs.nixlore.dev> <139673.patch.ccbdef3b206c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139673#discussion_r725679584
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def1a430aa3cbc9e90243a0c3b812d84922227da.
+> diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+> @@ -36,13 +36,13 @@ buildType = if stdenv.isDarwin then
+> [...]
+>  edk2 = buildStdenv.mkDerivation {
+>    pname = "edk2";
+> -  version = "202102";
+> +  version = "202108";
+>  
+>    # submodules
+>    src = fetchgit {
+>      url = "https://github.com/tianocore/edk2";
+
+Why is that not using fetchFromGitHub? Also the comment above is no longer true.
