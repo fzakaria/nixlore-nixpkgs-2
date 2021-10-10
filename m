@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.youless-api: 0.13 -> 0.14
-Date: Sun, 10 Oct 2021 18:32:30 +0000
-Message-ID: <141136.merged.1633890750@nixpkgs.nixlore.dev>
-In-Reply-To: <141136@nixpkgs.nixlore.dev>
-References: <141136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.1.8 -> 2.1.9
+Date: Sun, 10 Oct 2021 18:35:11 +0000
+Message-ID: <141131.merged.1633890911@nixpkgs.nixlore.dev>
+In-Reply-To: <141131@nixpkgs.nixlore.dev>
+References: <141131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141131
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e29bed65f902c552d4d038e23cfb7b9e0125d98.
+Merged into master as 46b19330675b3889e8b4086e07f6c1fb75d27b7d.
