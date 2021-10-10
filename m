@@ -1,21 +1,25 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDotnetModule: init
-Date: Sun, 10 Oct 2021 00:01:33 +0000
-Message-ID: <139222.c939378715@nixpkgs.nixlore.dev>
-In-Reply-To: <139222@nixpkgs.nixlore.dev>
-References: <139222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signald: 0.13.1 -> 0.14.1 and add service
+Date: Sun, 10 Oct 2021 18:27:41 +0000
+Message-ID: <139472.rc725678779@nixpkgs.nixlore.dev>
+In-Reply-To: <139472.patch.cb5186feead3@nixpkgs.nixlore.dev>
+References: <139472@nixpkgs.nixlore.dev> <139472.patch.cb5186feead3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139222#issuecomment-939378715
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139472#discussion_r725678779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+> @@ -1,26 +1,23 @@
+> -{ lib, stdenv, fetchurl, fetchgit, jre_headless, coreutils, gradle_6, git, perl
+> +{ lib, stdenv, fetchurl, fetchFromGitLab, jre_headless, coreutils, gradle_6, git, perl
+>  , makeWrapper }:
+>  
+>  let
+>    pname = "signald";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+```suggestion
+```
