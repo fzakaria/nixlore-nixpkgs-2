@@ -1,66 +1,42 @@
 From: "koral" <mail@cmoreau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lfs: init at 1.0.0
-Date: Sun, 10 Oct 2021 11:37:54 +0000
-Message-ID: <141178.patch.438e0d73e2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lfs: 1.0.0 -> 1.1.0
+Date: Sun, 10 Oct 2021 11:37:55 +0000
+Message-ID: <141178.patch.49377637bc54@nixpkgs.nixlore.dev>
 In-Reply-To: <141178@nixpkgs.nixlore.dev>
 References: <141178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141178/commits/438e0d73e2ca61a3e751a768b882664b35cc84b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141178/commits/49377637bc5452783c3464c76cd88e6da56b517d
 X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/lfs/default.nix | 27 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/filesystems/lfs/default.nix
+ pkgs/tools/filesystems/lfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/lfs/default.nix b/pkgs/tools/filesystems/lfs/default.nix
-new file mode 100644
-index 000000000000..e3cf4a30829b
---- /dev/null
+index e3cf4a30829b..bd986ff58e74 100644
+--- a/pkgs/tools/filesystems/lfs/default.nix
 +++ b/pkgs/tools/filesystems/lfs/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, stdenv
-+, pkgs
-+, fetchFromGitHub
-+, rustPlatform
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "lfs";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Canop";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "Aljel9ZlxoX/kubTrcr5WQjaW3YTZL6W5Gl/hVlkuWQ=";
-+  };
-+
-+  cargoSha256 = "9LOWKBd2pKLBc+VRi87rz5X6WGqD/UcgvhrUmqy3LTQ=";
-+
-+  meta = with lib; {
-+    description = "Get information on your mounted disks";
-+    homepage = "https://github.com/Canop/lfs";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ koral ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c53485f5dea4..7d4169c652cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6614,6 +6614,8 @@ with pkgs;
-     ffmpeg = ffmpeg-full;
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lfs";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "Aljel9ZlxoX/kubTrcr5WQjaW3YTZL6W5Gl/hVlkuWQ=";
++    sha256 = "gez5q1niIhzWJpsEkbVRuQFILo3tTO8aJq7ewZArJ5M=";
    };
  
-+  lfs = callPackage ../tools/filesystems/lfs { };
-+
-   lksctp-tools = callPackage ../os-specific/linux/lksctp-tools { };
+-  cargoSha256 = "9LOWKBd2pKLBc+VRi87rz5X6WGqD/UcgvhrUmqy3LTQ=";
++  cargoSha256 = "2U1xDG4bTimtmjwZ1z9ErlaOcBNJdRcHlEWVaiGg01M=";
  
-   lldpd = callPackage ../tools/networking/lldpd { };
+   meta = with lib; {
+     description = "Get information on your mounted disks";
