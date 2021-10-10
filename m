@@ -1,36 +1,20 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] help2man: 1.48.1 -> 1.48.5
-Date: Sun, 10 Oct 2021 22:46:19 +0000
-Message-ID: <141217.patch.0166a98edc90@nixpkgs.nixlore.dev>
-In-Reply-To: <141217@nixpkgs.nixlore.dev>
-References: <141217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycc: 0.9.27 -> unstable-2021-10-09
+Date: Sun, 10 Oct 2021 23:06:44 +0000
+Message-ID: <141201.c939568638@nixpkgs.nixlore.dev>
+In-Reply-To: <141201@nixpkgs.nixlore.dev>
+References: <141201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141217/commits/0166a98edc90336a21c6715d48b40c67c59070b3
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141201#issuecomment-939568638
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/help2man/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Darwin cache is still catching up, would need to rebuild quite a bit to test out this PR.
 
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index d4d6dc41657d..24edb2c5955b 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "help2man";
--  version = "1.48.1";
-+  version = "1.48.5";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-3op0dAvQWGRlZ7kqtOzeudqfGgfMfE9gejwU3TjRB5k=";
-+    sha256 = "sha256-ZznkyqQuau0zmb5Dh8p5OZZAlnM06RcohjuOqpIlgr4=";
-   };
- 
-   nativeBuildInputs = [ gettext perlPackages.LocaleGettext ];
+you could apply the patch to a old enough nixpkgs like so
+```
+git apply - <<< $(curl https://github.com/NixOS/nixpkgs/commit/ba7f3c7d719dc3c3fd114c61ec68148bb89fca21.patch)
+```
