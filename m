@@ -1,36 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update octave to 6.3.0
-Date: Sun, 10 Oct 2021 16:59:11 +0000
-Message-ID: <141196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lfs: init at 1.0.0
+Date: Sun, 10 Oct 2021 17:04:16 +0000
+Message-ID: <141178.merged.1633885456@nixpkgs.nixlore.dev>
+In-Reply-To: <141178@nixpkgs.nixlore.dev>
+References: <141178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141196
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: nixpkgs.octave
-
-current version: 6.2.0
-desired version: 6.3.0
-
-###### Notify maintainers
-
-maintainers:
-@7c6f434c
-@doronbehar
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141196
+Merged into master as 43bbea938785d4228d87e4a443ea82f5ead9bcec.
