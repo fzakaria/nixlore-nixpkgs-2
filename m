@@ -1,15 +1,19 @@
-From: "garret" <garret@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox install from NixOS 20.03 ISO does not start X, in Virtualbox version 5.2.42
-Date: Tue, 14 Sep 2021 11:56:55 +0000
-Message-ID: <100879.c919080355@nixpkgs.nixlore.dev>
-In-Reply-To: <100879@nixpkgs.nixlore.dev>
-References: <100879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycc: fix build on darwin
+Date: Sun, 10 Oct 2021 02:40:29 +0000
+Message-ID: <100748.c939395098@nixpkgs.nixlore.dev>
+In-Reply-To: <100748@nixpkgs.nixlore.dev>
+References: <100748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100879#issuecomment-919080355
-X-GitHub-Login: garret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100748#issuecomment-939395098
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have the same issue with nixos 21.05 (both gnome and kde versions).
+@siraben still interested?
+
+We''ll need to update tinycc to get it working with the upcoming glibc 2.34 bump. Upstream is going strong with no tags in sight so I think a bump to unstable is overdue.
+
+Happy to open a new PR for this if you'd prefer to hand it off.
