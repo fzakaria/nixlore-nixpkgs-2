@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.LaTeXML: backport downgrade to medium security of File::Temp
-Date: Sun, 10 Oct 2021 14:09:59 +0000
-Message-ID: <141182.c939489148@nixpkgs.nixlore.dev>
-In-Reply-To: <141182@nixpkgs.nixlore.dev>
-References: <141182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-ghc-9.2.x.nix: overrides
+Date: Sun, 10 Oct 2021 14:16:54 +0000
+Message-ID: <141095.c939490150@nixpkgs.nixlore.dev>
+In-Reply-To: <141095@nixpkgs.nixlore.dev>
+References: <141095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141182#issuecomment-939489148
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141095#issuecomment-939490150
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perl532Packages.LaTeXML perl534Packages.LaTeXML
+I'll fix up the eval errors on `haskell-updates` and then review this PR, thank you!
