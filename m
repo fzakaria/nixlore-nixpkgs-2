@@ -1,25 +1,23 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python minor package set update
-Date: Sun, 10 Oct 2021 23:20:18 +0000
-Message-ID: <141037.rc725715488@nixpkgs.nixlore.dev>
-In-Reply-To: <141037.rc725667628@nixpkgs.nixlore.dev>
-References: <141037@nixpkgs.nixlore.dev> <141037.rc725667628@nixpkgs.nixlore.dev>
+Date: Sun, 10 Oct 2021 23:26:52 +0000
+Message-ID: <141037.rc725716287@nixpkgs.nixlore.dev>
+In-Reply-To: <141037.rc725671443@nixpkgs.nixlore.dev>
+References: <141037@nixpkgs.nixlore.dev> <141037.rc725671443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037#discussion_r725715488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141037#discussion_r725716287
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-> @@ -12,13 +12,13 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  version = "0.54.0";
-> +  version = "0.54.1";
->    pname = "numba";
->    disabled = pythonOlder "3.6" || pythonAtLeast "3.10";
+> diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
+> @@ -12,11 +12,11 @@ buildPythonPackage (rec {
+>    # there's a clear path forward. See
+>    # https://github.com/elastic/elasticsearch-py/issues/1639 for more
+>    # info.
+> -  version = "7.13.1";
+> +  version = "7.15.0";
 
-Leaving this for someone else to find out.
+Yay. Dropped the update.
