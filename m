@@ -1,15 +1,15 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Sat, 09 Oct 2021 10:55:08 +0000
-Message-ID: <100057.c939276712@nixpkgs.nixlore.dev>
+Date: Sun, 10 Oct 2021 15:45:17 +0000
+Message-ID: <100057.c939504961@nixpkgs.nixlore.dev>
 In-Reply-To: <100057@nixpkgs.nixlore.dev>
 References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-939276712
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-939504961
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg can we merge this?
+Yes please!
