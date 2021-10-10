@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: 3.1.2 -> 3.1.3
-Date: Sun, 10 Oct 2021 21:49:47 +0000
-Message-ID: <141208.merged.1633902587@nixpkgs.nixlore.dev>
-In-Reply-To: <141208@nixpkgs.nixlore.dev>
-References: <141208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pylint: 2.10.2 -> 2.11.1
+Date: Sun, 10 Oct 2021 21:53:59 +0000
+Message-ID: <141107.c939558820@nixpkgs.nixlore.dev>
+In-Reply-To: <141107@nixpkgs.nixlore.dev>
+References: <141107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141208
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141107#issuecomment-939558820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as db8bb4a8bd651a3f492a07310be54ef2c600280c.
+Pylint and astroid are already part of #141037.
