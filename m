@@ -1,29 +1,35 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: unstable-2021-08-08 -> unstable-2021-10-09
-Date: Sun, 10 Oct 2021 13:38:16 +0000
-Message-ID: <141172.c939484098@nixpkgs.nixlore.dev>
-In-Reply-To: <141172@nixpkgs.nixlore.dev>
-References: <141172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.LaTeXML: backport downgrade to medium security of File::Temp
+Date: Sun, 10 Oct 2021 13:48:02 +0000
+Message-ID: <141182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141172#issuecomment-939484098
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141182
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1/ I updated only to latest, since neovide has still no release for the OpenGL version.
-2/ It is a bit hacky, but you can do following:
+###### Motivation for this change
+Run the full LaTeXML test suite including the EPUB3 test, which didn't work for certain sandboxed builds. More details https://github.com/NixOS/nixpkgs/pull/140173#discussion_r720779081
 
-Set LD_LIBRARY_PATH in neovide's Nix derivation:
-```
-LD_LIBRARY_PATH = lib.makeLibraryPath [ libglvnd libxkbcommon wayland xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ];
-```
-Clone, compile and run neovide:
-```
-git clone https://github.com/neovide/neovide.git
-cd neovide
-nix-shell -A neovide <your-patched-nixpkgs>
-unset CC CXX
-cargo run
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141182
+base-commit: 28b259bbb4d464bd5378fc21116ecdf71b50435e
