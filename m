@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: init at 0.0.1
-Date: Sun, 10 Oct 2021 17:59:44 +0000
-Message-ID: <141167.rc725675168@nixpkgs.nixlore.dev>
-In-Reply-To: <141167.patch.eb0588f4b7cb@nixpkgs.nixlore.dev>
-References: <141167@nixpkgs.nixlore.dev> <141167.patch.eb0588f4b7cb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_python3Packages.pytest-rerunfailures:_10.1_?= =?utf-8?q?=E2=86=92_10.2?=
+Date: Sun, 10 Oct 2021 18:00:14 +0000
+Message-ID: <141166.merged.1633888814@nixpkgs.nixlore.dev>
+In-Reply-To: <141166@nixpkgs.nixlore.dev>
+References: <141166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141167#discussion_r725675168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141166
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    hash = "sha256-LTMW4356f8pvIyfYdOyZbF9yzU8MH9mryQgB4LrwZMI=";
-> +  };
-> +  buildInputs = [
-> +    boost
-> +    nixUnstable
-> +    nlohmann_json
-> +  ];
-> +  nativeBuildInputs = [
-
-You missed some whitespace.
+Merged into master as f52699bc713545e32b5aaa1290e03c4ebf0d4110.
