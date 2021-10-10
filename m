@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dsg22" <dsg22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.poetry: 1.1.8 -> 1.1.11
-Date: Sat, 09 Oct 2021 23:54:42 +0000
-Message-ID: <138601.c939378020@nixpkgs.nixlore.dev>
-In-Reply-To: <138601@nixpkgs.nixlore.dev>
-References: <138601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: 3.4.0 -> 3.4.2, add missing dependencies, add a simple test
+Date: Sun, 10 Oct 2021 19:11:30 +0000
+Message-ID: <138800.c939536640@nixpkgs.nixlore.dev>
+In-Reply-To: <138800@nixpkgs.nixlore.dev>
+References: <138800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138601#issuecomment-939378020
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138800#issuecomment-939536640
+X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-trying https://github.com/python-poetry/poetry/archive/1.1.11.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   128  100   128    0     0    876      0 --:--:-- --:--:-- --:--:--   876
-100 2310k    0 2310k    0     0  3850k      0 --:--:-- --:--:-- --:--:-- 58.0M
-unpacking source archive /build/1.1.11.tar.gz
-hash mismatch in fixed-output derivation '/nix/store/1vq7wdisnyqy9cvm2km91q01fgfb6077-source':
-  wanted: sha256:17yi15jp32v5vc9aarxkncz3jd0s4bqw8p26yyf4swdvafig0qab
-  got:    sha256:1f3y3gav2snvcf2h9mbkinvnlcyl9kndf6bh6j0vxkxzlmb4zilx
-```
+Looks good to me.
 
-Fixed in #141037.
+Can we merge this please? The sabnzbd package does not currently work due to the missing dependencies.
