@@ -1,41 +1,57 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grafana: fix systemd unit
-Date: Sun, 10 Oct 2021 15:21:04 +0000
-Message-ID: <141187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grafana: fix systemd unit
+Date: Sun, 10 Oct 2021 15:21:05 +0000
+Message-ID: <141187.patch.8d559672bedd@nixpkgs.nixlore.dev>
+In-Reply-To: <141187@nixpkgs.nixlore.dev>
+References: <141187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141187/commits/8d559672bedd54034b711dedb7f3fd19b41ce88d
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Remove MemoryDenyWriteExecute hardening as it breaks image rendering
+plugin. Add CAP_NET_BIND_SERVICE to bind to low ports when needed.
+Remove PrivateUsers and ProcSubset as upstream choose to remove it.
 
-This is an update for the hardening options I contributed here: https://github.com/NixOS/nixpkgs/pull/134174
-
-Remove `MemoryDenyWriteExecute` hardening option as it breaks image rendering plugin.
-Add `CAP_NET_BIND_SERVICE` capability to bind to low ports when needed.
-
-Upstream changes: <https://github.com/grafana/grafana/pull/40219> and <https://github.com/grafana/grafana/pull/40178>.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream changes: <https://github.com/grafana/grafana/pull/40219>,
+<https://github.com/grafana/grafana/pull/40178>,
+<https://github.com/grafana/grafana/pull/40339> and
+<https://github.com/grafana/grafana/pull/40815>.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141187
-base-commit: 27d39f7f0d36d23669b90dc7f061ba8c72705443
+ nixos/modules/services/monitoring/grafana.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 9b21dc78b19d..5067047e9690 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -677,15 +677,13 @@ in {
+         RuntimeDirectory = "grafana";
+         RuntimeDirectoryMode = "0755";
+         # Hardening
+-        CapabilityBoundingSet = [ "" ];
++        AmbientCapabilities = lib.mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
++        CapabilityBoundingSet = if (cfg.port < 1024) then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
+         DeviceAllow = [ "" ];
+         LockPersonality = true;
+-        MemoryDenyWriteExecute = true;
+         NoNewPrivileges = true;
+         PrivateDevices = true;
+         PrivateTmp = true;
+-        PrivateUsers = true;
+-        ProcSubset = "pid";
+         ProtectClock = true;
+         ProtectControlGroups = true;
+         ProtectHome = true;
+@@ -701,6 +699,8 @@ in {
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;
+         SystemCallArchitectures = "native";
++        # Upstream grafana is not setting SystemCallFilter for compatibility
++        # reasons, see https://github.com/grafana/grafana/pull/40176
+         SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
+         UMask = "0027";
+       };
