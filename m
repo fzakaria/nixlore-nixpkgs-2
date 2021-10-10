@@ -1,15 +1,36 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycc: 0.9.27 -> unstable-2021-10-09
-Date: Sun, 10 Oct 2021 22:05:10 +0000
-Message-ID: <141201.c939560354@nixpkgs.nixlore.dev>
-In-Reply-To: <141201@nixpkgs.nixlore.dev>
-References: <141201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vlc: remove live555 dependency on 32-bit ARM
+Date: Sun, 10 Oct 2021 22:07:38 +0000
+Message-ID: <141215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141201#issuecomment-939560354
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141215
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin cache is still catching up, would need to rebuild quite a bit to test out this PR.
+###### Motivation for this change
+
+live555 doesn't build on 32-bit ARM, therefore VLC doesn't either. This extends the workaround used by aarch64 to aarch32.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141215
+base-commit: f358794824b4595d77fec93732485d329ed7b0e0
