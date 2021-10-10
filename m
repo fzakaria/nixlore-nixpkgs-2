@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nzbget: add settings option
-Date: Wed, 06 Oct 2021 15:58:22 +0000
-Message-ID: <132722.c936558749@nixpkgs.nixlore.dev>
-In-Reply-To: <132722@nixpkgs.nixlore.dev>
-References: <132722@nixpkgs.nixlore.dev>
+Subject: Re: R: command not found when building R program
+Date: Sun, 10 Oct 2021 00:55:37 +0000
+Message-ID: <132877.c939384371@nixpkgs.nixlore.dev>
+In-Reply-To: <132877@nixpkgs.nixlore.dev>
+References: <132877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132722#issuecomment-936558749
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132877#issuecomment-939384371
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KyleOndy I think it would be great if this was fixed. If you are able to file an issue upstream and attempt to see it through I would appreciate it :+1: Thanks!
+Closing until I have time to look at it again
