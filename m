@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography: 3.4.8 -> 35.0.0
-Date: Sun, 10 Oct 2021 16:51:16 +0000
-Message-ID: <140024.c939514893@nixpkgs.nixlore.dev>
-In-Reply-To: <140024@nixpkgs.nixlore.dev>
-References: <140024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheKafka: 2.8.0 -> 2.8.1
+Date: Sun, 10 Oct 2021 18:32:57 +0000
+Message-ID: <139556.merged.1633890777@nixpkgs.nixlore.dev>
+In-Reply-To: <139556@nixpkgs.nixlore.dev>
+References: <139556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140024#issuecomment-939514893
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in #141037 due to breakages in fido2, mitmproxy and a whole lot of downstream packages. We're too close before a release for these kinds of breaking changes.
+Merged into master as def1a430aa3cbc9e90243a0c3b812d84922227da.
