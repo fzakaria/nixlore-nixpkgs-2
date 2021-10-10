@@ -1,36 +1,35 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "Mikhail Chekan" <chekoopa@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mycorrhiza: init at 1.5.0
-Date: Sun, 10 Oct 2021 10:05:37 +0000
-Message-ID: <141174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add chekoopa
+Date: Sun, 10 Oct 2021 10:05:38 +0000
+Message-ID: <141174.patch.efd3f5dc2cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <141174@nixpkgs.nixlore.dev>
+References: <141174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141174/commits/efd3f5dc2cb14e15700a8393936c894a2ca7aff9
 X-GitHub-Login: chekoopa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds `mycorrhiza` wiki engine to packages.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141174
-base-commit: f97d04c97f63f5bb82f245cee25a0e272ba29231
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67259dd64034..6a5c9a82bac7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1909,6 +1909,12 @@
+     email = "me@philscotted.com";
+     name = "Phil Scott";
+   };
++  chekoopa = {
++    email = "chekoopa@mail.ru";
++    github = "chekoopa";
++    githubId = 1689801;
++    name = "Mikhail Chekan";
++  };
+   ChengCat = {
+     email = "yu@cheng.cat";
+     github = "ChengCat";
