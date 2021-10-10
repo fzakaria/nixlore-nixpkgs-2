@@ -1,29 +1,19 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RFP: Video DownloadHelper Companion App (vdhcoapp)
-Date: Sun, 10 Oct 2021 06:53:07 +0000
-Message-ID: <112046.c939418353@nixpkgs.nixlore.dev>
-In-Reply-To: <112046@nixpkgs.nixlore.dev>
-References: <112046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.18 -> 1.19.2
+Date: Sun, 10 Oct 2021 22:40:35 +0000
+Message-ID: <111945.r775719269@nixpkgs.nixlore.dev>
+In-Reply-To: <111945@nixpkgs.nixlore.dev>
+References: <111945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112046#issuecomment-939418353
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111945#pullrequestreview-775719269
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[global install](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests#linux) should work with
-`/nix/store/*-vdhcoapp-*/lib/mozilla/native-messaging-hosts/net.downloadhelper.coapp.json`
-and
-`LD_LIBRARY_PATH+=:${vdhcoapp}/lib`
-or
-`MOZ_SYSTEM_DIR+=:${vdhcoapp}/lib`
+Approved.
 
-but i always get
+A cherry-pick to master builds krb5 and pkgsMusl.krb5 on x86_64-linux
 
-```
-Companion App not installed
-Checking companion app returned: No such native application net.downloadhelper.coapp
-```
-
-which is a known WONTFIX https://github.com/NixOS/nixpkgs/issues/47340#issuecomment-434052314
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
