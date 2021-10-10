@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] tix: fix build on darwin
-Date: Sun, 10 Oct 2021 21:02:31 +0000
-Message-ID: <141017.merged.1633899751@nixpkgs.nixlore.dev>
-In-Reply-To: <141017@nixpkgs.nixlore.dev>
-References: <141017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-14002 -> 5.0-15260
+Date: Sun, 10 Oct 2021 21:12:37 +0000
+Message-ID: <140947.c939553799@nixpkgs.nixlore.dev>
+In-Reply-To: <140947@nixpkgs.nixlore.dev>
+References: <140947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141017
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140947#issuecomment-939553799
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as e11386a1a63643d7663af5f49af981e214cd1eea.
+I recently noticed I couldn't pair wiimotes with `dolphin` so had to revert to an older nixpkgs checkout. Have you noticed this behavior at any point?
