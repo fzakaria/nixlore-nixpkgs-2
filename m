@@ -1,35 +1,36 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.labgrid: remove disabled tests
-Date: Sun, 10 Oct 2021 04:45:34 +0000
-Message-ID: <141156.patch.d959477134a3@nixpkgs.nixlore.dev>
-In-Reply-To: <141156@nixpkgs.nixlore.dev>
-References: <141156@nixpkgs.nixlore.dev>
+Subject: darwin is missing pgrep and pkill
+Date: Sun, 10 Oct 2021 05:01:09 +0000
+Message-ID: <141157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141156/commits/d959477134a3e765696bc197ccb678ec97ffd3de
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141157
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest release fixes the disabled tests.
----
- pkgs/development/python-modules/labgrid/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+### Describe the bug
+There are no `pgrep` and `pkill` available on darwin.
+https://github.com/NixOS/nixpkgs/blob/0c416075ae75e17db90c4c48d7394a36a8df824c/pkgs/os-specific/darwin/apple-source-releases/adv_cmds/default.nix#L21
+They were excluded in https://github.com/NixOS/nixpkgs/pull/103180, but they were probably broken by an SDK update before that.
 
-diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
-index 7aedf44d0676..238ba0571e4d 100644
---- a/pkgs/development/python-modules/labgrid/default.nix
-+++ b/pkgs/development/python-modules/labgrid/default.nix
-@@ -65,11 +65,6 @@ buildPythonPackage rec {
-     pytest-dependency
-   ];
- 
--  disabledTests = [
--    "docker"
--    "sshmanager"
--  ];
--
-   meta = with lib; {
-     description = "Embedded control & testing library";
-     homepage = "https://labgrid.org";
+### Additional context
+This is related to the Apple open source distribution being a bit broken.
+
+### Notify maintainers
+@matthewbauer, also related to the issues @toonn is hitting with the SDK upgrade.
+
+### Metadata
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"darwin, nixpkgs-21.11pre299952.7918dc5148d"`
+ - channels(uri): `"darwin"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141157
