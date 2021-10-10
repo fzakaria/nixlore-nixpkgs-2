@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Sun, 10 Oct 2021 09:15:53 +0000
-Message-ID: <138052.rc725607068@nixpkgs.nixlore.dev>
+Date: Sun, 10 Oct 2021 17:08:19 +0000
+Message-ID: <138052.rc725669001@nixpkgs.nixlore.dev>
 In-Reply-To: <138052.rc723319796@nixpkgs.nixlore.dev>
 References: <138052@nixpkgs.nixlore.dev> <138052.rc723319796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r725607068
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r725669001
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +- Any changes to `stdenv` (trigger full rebuld)
 > +- Any core language ecosystem changes like `python` or `ghc` update (usually trigger more than 1000 dependent packages rebuild)
 
-Added explicit wording around examples that are not `staging` but look like one:
+I don't think adding a sentence for this here is a good idea. We should stick to adding a rule of thumb instead of a precise list you can follow like a robot. Much more important than rules where to target is for contributors to understand what the staging workflow is about and why it is necessary (and in what situation we skip it). Also making this too complicated here just defeats the purpose I think (there are other branches like `r-updates`, temporary jobsets…).
 
-```
-Otherwise consider `staging` branch or project-specific branches where appropriate (see project-specific documentation).
-Some examples:
+Language changes don't always go to these branches: Sometimes GHC changes were in staging (especially if they relate to other changes in staging), Python changes very often are in staging, but some things are done in the `python-unstable` branch. Such changes are mostly done by core contributors and you don't need to know about them as someone reading the nixpkgs manual for the first time, I think it is sufficient to add a sentence, that sometimes special branches or temporary jobsets are used for specific subsystems of nixpkgs.
 
-- Any changes to `stdenv` like `gmp` or `bash` go to `staging`
-- Any core language ecosystem changes like `python` go to `python-unstable`
-- `ghc` or bulk haskell update goes to `haskell-updates`
-```
+My initial point was merely that the examples were not that great and not that you were missing an important point.
