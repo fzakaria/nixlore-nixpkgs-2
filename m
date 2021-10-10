@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
-Date: Sun, 10 Oct 2021 16:13:50 +0000
-Message-ID: <140627.r775687524@nixpkgs.nixlore.dev>
-In-Reply-To: <140627@nixpkgs.nixlore.dev>
-References: <140627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: Improve socket handling
+Date: Sun, 10 Oct 2021 16:22:06 +0000
+Message-ID: <140668.c939510732@nixpkgs.nixlore.dev>
+In-Reply-To: <140668@nixpkgs.nixlore.dev>
+References: <140668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#pullrequestreview-775687524
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140668#issuecomment-939510732
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Not sure if we should delay the pylint update together with asteroid.
+Replaced by #141192 since I replaced 100% of the changes and this conversation does not make any sense anymore since it all relates to a fully different implementation design.
