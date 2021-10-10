@@ -1,80 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crabz: init at 0.7.2
-Date: Sat, 09 Oct 2021 23:55:52 +0000
-Message-ID: <141146.patch.fbb2cfd0bb72@nixpkgs.nixlore.dev>
-In-Reply-To: <141146@nixpkgs.nixlore.dev>
-References: <141146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suckit: init at 0.1.2
+Date: Sun, 10 Oct 2021 00:18:39 +0000
+Message-ID: <141147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141146/commits/fbb2cfd0bb72cd18d523b2b99807c76a3f7d57c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141147
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/crabz/default.nix | 39 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  4 +++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/compression/crabz/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/crabz/default.nix b/pkgs/tools/compression/crabz/default.nix
-new file mode 100644
-index 000000000000..ab5cc94b43a1
---- /dev/null
-+++ b/pkgs/tools/compression/crabz/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, cmake
-+, stdenv
-+, libiconv
-+, CoreFoundation
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "crabz";
-+  version = "0.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "sstadick";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ch9cqarsakihg9ymbdm0ka6wz77z84n4g6cdlcskczc5g3b9gp9";
-+  };
-+
-+  cargoSha256 = "sha256-nrCYlhq/f8gk3NmltAg+xppRJ533ooEpetWvaF2vmP0=";
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    libiconv
-+    CoreFoundation
-+    Security
-+  ];
-+
-+  meta = with lib; {
-+    description = "A cross platform, fast, compression and decompression tool";
-+    homepage = "https://github.com/sstadick/crabz";
-+    changelog = "https://github.com/sstadick/crabz/blob/v${version}/CHANGELOG.md";
-+    license = with licenses; [ unlicense /* or */ mit ];
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18c5484a9b18..e1df7dc4d711 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3912,6 +3912,10 @@ with pkgs;
- 
-   cpuminer-multi = callPackage ../tools/misc/cpuminer-multi { };
- 
-+  crabz = callPackage ../tools/compression/crabz {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+  };
-+
-   cryptpad = callPackage ../servers/web-apps/cryptpad {
-     nodejs = nodejs-12_x;
-   };
+suckit allows you to recursively visit and download a website's content to your disk.
+
+https://github.com/skallwar/suckit
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141147
+base-commit: 91b8b43db0a2ed7c8dd5a5778a0f807673908d48
