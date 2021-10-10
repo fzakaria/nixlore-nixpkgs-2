@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Adds a notice that the service.wakeonlan module was moved
-Date: Sun, 10 Oct 2021 19:24:15 +0000
-Message-ID: <141194.merged.1633893855@nixpkgs.nixlore.dev>
-In-Reply-To: <141194@nixpkgs.nixlore.dev>
-References: <141194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycc: 0.9.27 -> unstable-2021-10-09
+Date: Sun, 10 Oct 2021 19:25:46 +0000
+Message-ID: <141201.c939538623@nixpkgs.nixlore.dev>
+In-Reply-To: <141201@nixpkgs.nixlore.dev>
+References: <141201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141194
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141201#issuecomment-939538623
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 727fa5a9b152c68c4d04fc9bccfe2918e5f5e734.
+I can't test darwin
+@siraben could you review
