@@ -1,16 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycc: 0.9.27 -> unstable-2021-10-09
-Date: Sun, 10 Oct 2021 19:25:46 +0000
-Message-ID: <141201.c939538623@nixpkgs.nixlore.dev>
-In-Reply-To: <141201@nixpkgs.nixlore.dev>
-References: <141201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dejagnu: 1.6.2 -> 1.6.3
+Date: Sun, 10 Oct 2021 19:25:56 +0000
+Message-ID: <141206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141201#issuecomment-939538623
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141206
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't test darwin
-@siraben could you review
+Move to out-of-tree build to avoid testsuite failure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141206
+base-commit: 727fa5a9b152c68c4d04fc9bccfe2918e5f5e734
