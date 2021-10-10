@@ -1,38 +1,34 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "rski" <rski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd: 0.22.10 -> 0.22.11
-Date: Sun, 10 Oct 2021 10:14:19 +0000
-Message-ID: <141175.patch.3ce2e89dec81@nixpkgs.nixlore.dev>
-In-Reply-To: <141175@nixpkgs.nixlore.dev>
-References: <141175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sumneko-lua-language-server: 2.4.1 -> 2.4.2
+Date: Sun, 10 Oct 2021 10:18:12 +0000
+Message-ID: <141176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141175/commits/3ce2e89dec81b09b7b927e469fd401c272ad5aa4
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141176
+X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
-index 042772c95db8..f4fa1320c944 100644
---- a/pkgs/servers/mpd/default.nix
-+++ b/pkgs/servers/mpd/default.nix
-@@ -116,13 +116,13 @@ let
- 
-     in stdenv.mkDerivation rec {
-       pname = "mpd";
--      version = "0.22.10";
-+      version = "0.22.11";
- 
-       src = fetchFromGitHub {
-         owner  = "MusicPlayerDaemon";
-         repo   = "MPD";
-         rev    = "v${version}";
--        sha256 = "sha256-h9dmi8AI8ZCjF4nlTi07uOWKs+8gly2HhSbPRB3Jl0g=";
-+        sha256 = "sha256-X+FnZ5W1p9GuOSIxTSp1Yok+kKsLjNPOKZkJSCYk8kM=";
-       };
- 
-       buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141176
+base-commit: 9429dfe26be4ab85509c52f914cf8cd76eed0245
