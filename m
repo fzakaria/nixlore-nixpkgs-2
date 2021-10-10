@@ -1,27 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.crownstone-cloud: init at 1.4.5, python3Packages.crownstone-uart: init at 2.1.0
-Date: Sun, 10 Oct 2021 20:16:03 +0000
-Message-ID: <140291.rc725692191@nixpkgs.nixlore.dev>
-In-Reply-To: <140291.rc720749172@nixpkgs.nixlore.dev>
-References: <140291@nixpkgs.nixlore.dev> <140291.rc720749172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pjsip: 2.10 -> 2.11.1
+Date: Sun, 10 Oct 2021 20:45:04 +0000
+Message-ID: <140436.c939549704@nixpkgs.nixlore.dev>
+In-Reply-To: <140436@nixpkgs.nixlore.dev>
+References: <140436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140291#discussion_r725692191
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140436#issuecomment-939549704
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crownstone-sse/default.nix b/pkgs/development/python-modules/crownstone-sse/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    sha256 = "0rrr92j8pi5annrfa22k1hggsyyacl9asi9i8yrj4jqdjvwjn2gc";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    aiohttp
-> +    asynctest
-> +    certifi
-> +    codecov
-
-I can patch it out.
+This merge broke mumsi.
+@SuperSandro2000 @dasJ
