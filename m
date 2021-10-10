@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.68.0 -> 0.69.0
-Date: Sun, 10 Oct 2021 03:23:26 +0000
-Message-ID: <141082.merged.1633836206@nixpkgs.nixlore.dev>
-In-Reply-To: <141082@nixpkgs.nixlore.dev>
-References: <141082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipes-rs: 1.4.4 -> 1.4.5
+Date: Sun, 10 Oct 2021 03:25:56 +0000
+Message-ID: <141151.merged.1633836356@nixpkgs.nixlore.dev>
+In-Reply-To: <141151@nixpkgs.nixlore.dev>
+References: <141151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141151
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964bd720fc3c7c8539be1274d98a9f659efd707c.
+Merged into master as 0c416075ae75e17db90c4c48d7394a36a8df824c.
