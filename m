@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smbus2: init at 0.4.1
-Date: Sun, 10 Oct 2021 09:03:06 +0000
-Message-ID: <141026.merged.1633856586@nixpkgs.nixlore.dev>
-In-Reply-To: <141026@nixpkgs.nixlore.dev>
-References: <141026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixUnstable: 2.4pre20211106 -> 2.5pre20211107
+Date: Sun, 10 Oct 2021 10:11:09 +0000
+Message-ID: <140896.c939448386@nixpkgs.nixlore.dev>
+In-Reply-To: <140896@nixpkgs.nixlore.dev>
+References: <140896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140896#issuecomment-939448386
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625e7d26e516cb2983f1617a7891191d51a180ad.
+Consider backporting this as well, since 21.05 currently has the supposedly bad 21.05 commit.
