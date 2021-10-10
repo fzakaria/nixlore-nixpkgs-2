@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "efim" <efim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lfs: init at 1.0.0
-Date: Sun, 10 Oct 2021 17:04:16 +0000
-Message-ID: <141178.merged.1633885456@nixpkgs.nixlore.dev>
-In-Reply-To: <141178@nixpkgs.nixlore.dev>
-References: <141178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playfair-display: initial at version 1.202
+Date: Sun, 10 Oct 2021 17:08:13 +0000
+Message-ID: <141181.rc725668993@nixpkgs.nixlore.dev>
+In-Reply-To: <141181.rc725664010@nixpkgs.nixlore.dev>
+References: <141181@nixpkgs.nixlore.dev> <141181.rc725664010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141181#discussion_r725668993
+X-GitHub-Login: efim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43bbea938785d4228d87e4a443ea82f5ead9bcec.
+> diff --git a/pkgs/data/fonts/playfair-display/default.nix b/pkgs/data/fonts/playfair-display/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, fetchFromGitHub }:
+> +
+> +fetchFromGitHub rec {
+> +  rev = "7ae68c5da1c379fec062735cd702473fe3fb11f6";
+> +  name = "playfair-display-${builtins.substring 0 6 rev}";
+
+Done!
+Thank you for this note, didn't see that instruction
