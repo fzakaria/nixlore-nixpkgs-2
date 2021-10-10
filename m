@@ -1,40 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.tornado_4: 4.5.3 -> 6.1
-Date: Sun, 10 Oct 2021 16:47:59 +0000
-Message-ID: <141193.patch.39133817c525@nixpkgs.nixlore.dev>
-In-Reply-To: <141193@nixpkgs.nixlore.dev>
-References: <141193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adds a notice that the service.wakeonlan module was moved
+Date: Sun, 10 Oct 2021 16:52:18 +0000
+Message-ID: <141194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141193/commits/39133817c525b46511f9f1c478cab65e50072fd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141194
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tornado/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Forgot/didn't know I should've done this
+As suggested by https://github.com/NixOS/nixpkgs/pull/140779#issuecomment-939306503
 
-diff --git a/pkgs/development/python-modules/tornado/4.nix b/pkgs/development/python-modules/tornado/4.nix
-index da86c7037b92..aaca330ae9b1 100644
---- a/pkgs/development/python-modules/tornado/4.nix
-+++ b/pkgs/development/python-modules/tornado/4.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "tornado";
--  version = "4.5.3";
-+  version = "6.1";
- 
-   propagatedBuildInputs = lib.optionals isPy27 [ backports_abc certifi singledispatch backports_ssl_match_hostname futures ];
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d";
-+    sha256 = "33c6e81d7bd55b468d2e793517c909b139960b6c790a60b7991b9b6b76fb9791";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Works for me:
+```
+error:
+       Failed assertions:
+       - The option definition `services.wakeonlan' in `/nix/store/hmgr1sr6qrj98wwgnzl8hcklb9z7d1ak-source/hosts/pain/configuration.nix' no longer has any effect; please remove it.
+       This module was removed in favor of enabling it with networking.interfaces.<name>.wakeOnLan
+```
+@rnhmjoj please merge this as soon as possible 😄
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141194
+base-commit: 3814bbc65f10dd4813f4b312a5c4221524c67b15
