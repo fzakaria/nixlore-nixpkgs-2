@@ -1,15 +1,17 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireplumber
-Date: Sun, 19 Sep 2021 19:22:42 +0000
-Message-ID: <106128.c922523346@nixpkgs.nixlore.dev>
-In-Reply-To: <106128@nixpkgs.nixlore.dev>
-References: <106128@nixpkgs.nixlore.dev>
+Subject: Re: Add documentation for emulators feature in cross infra
+Date: Sun, 10 Oct 2021 15:18:56 +0000
+Message-ID: <106375.c939500612@nixpkgs.nixlore.dev>
+In-Reply-To: <106375@nixpkgs.nixlore.dev>
+References: <106375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106128#issuecomment-922523346
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106375#issuecomment-939500612
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw I just migrated from pipewire-media-session to wireplumber by [writing a module](https://github.com/arcnmx/nixexprs/blob/master/modules/nixos/wireplumber.nix). It was a little complicated by the fact that the only way to configure wireplumber right now is to write lua scripts that generate the desired configuration json data (lua is used purely as a preprocessor so is kind of unnecessary, but is also the only way to pass data to it), so I had to include a nix attrs toLuaTable serializer.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/call-for-participation-nix-workshop-at-vandyhacks/15401/4
