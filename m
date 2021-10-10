@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.teslajsonpy: 0.21.0 -> 1.0.0
-Date: Sun, 10 Oct 2021 10:09:25 +0000
-Message-ID: <141168.merged.1633860565@nixpkgs.nixlore.dev>
-In-Reply-To: <141168@nixpkgs.nixlore.dev>
-References: <141168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.editdistance: 0.5.3 -> 0.6.0
+Date: Sun, 10 Oct 2021 10:11:24 +0000
+Message-ID: <141133.c939448528@nixpkgs.nixlore.dev>
+In-Reply-To: <141133@nixpkgs.nixlore.dev>
+References: <141133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141133#issuecomment-939448528
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9429dfe26be4ab85509c52f914cf8cd76eed0245.
+Result of `nixpkgs-review pr 141133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.editdistance
+- python39Packages.editdistance
