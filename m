@@ -1,34 +1,15 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackrf: 2018.01.1 -> 2021.03.1
-Date: Sun, 10 Oct 2021 11:45:45 +0000
-Message-ID: <141141.c939467583@nixpkgs.nixlore.dev>
-In-Reply-To: <141141@nixpkgs.nixlore.dev>
-References: <141141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: unstable-2021-08-08 -> unstable-2021-10-09
+Date: Sun, 10 Oct 2021 11:56:07 +0000
+Message-ID: <141172.merged.1633866967@nixpkgs.nixlore.dev>
+In-Reply-To: <141172@nixpkgs.nixlore.dev>
+References: <141172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141141#issuecomment-939467583
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141172
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141141`
-
-17 packages built:
-- cubicsdr
-- gnss-sdr
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.osmosdr
-- gqrx
-- hackrf
-- kalibrate-hackrf
-- pothos
-- python38Packages.soapysdr-with-plugins
-- python39Packages.soapysdr-with-plugins
-- qradiolink
-- rtl_433
-- sdrangel
-- soapyhackrf
-- soapysdr-with-plugins
-- urh
-- welle-io
+Merged into master as 454d9f74104b41adb871f11911dab9e8e960de1a.
