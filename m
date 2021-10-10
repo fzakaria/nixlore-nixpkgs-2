@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Sat, 09 Oct 2021 20:51:35 +0000
-Message-ID: <119638.rc725535569@nixpkgs.nixlore.dev>
+Date: Sun, 10 Oct 2021 09:49:16 +0000
+Message-ID: <119638.rc725611079@nixpkgs.nixlore.dev>
 In-Reply-To: <119638.rc720346889@nixpkgs.nixlore.dev>
 References: <119638@nixpkgs.nixlore.dev> <119638.rc720346889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r725535569
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#discussion_r725611079
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extraApps = mkOption {
 > +      type = types.attrsOf types.package;
 
-> Currently, the attribute set key is only used to define the app directory name. What about using the id value found in the appinfo/info.xml file instead?
-
-The good thing about attr-sets is that it's easier to override a single value without having to re-define the entire list.
-
-Also, while that's a nice addition, I think it's out-of-scope, I kept this PR open for way too long already :sweat_smile: 
-
-Would you mind opening an issue for this? :)
+I currently don't have time to create a detailed issue :(
