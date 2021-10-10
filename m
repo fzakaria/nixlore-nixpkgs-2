@@ -1,32 +1,36 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytest-rerunfailures: capitalize meta.description
-Date: Sun, 10 Oct 2021 08:16:24 +0000
-Message-ID: <141166.patch.8912ddcff2be@nixpkgs.nixlore.dev>
-In-Reply-To: <141166@nixpkgs.nixlore.dev>
-References: <141166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: init at 0.0.1
+Date: Sun, 10 Oct 2021 08:25:32 +0000
+Message-ID: <141167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141166/commits/8912ddcff2be59467ae2227f75f1bc85006103e4
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141167
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to conform to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes
----
- .../development/python-modules/pytest-rerunfailures/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index f58b04122b6b..9b16760b23b8 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    description = "pytest plugin to re-run tests to eliminate flaky failures";
-+    description = "Pytest plugin to re-run tests to eliminate flaky failures";
-     homepage = "https://github.com/pytest-dev/pytest-rerunfailures";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ das-g ];
+nix-eval-jobs extracts the cool part of Hydra; the evaluator.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141167
+base-commit: 07ee93716cb0d81addd68ea9344970c3cf6f7c11
