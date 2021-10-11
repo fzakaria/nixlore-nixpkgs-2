@@ -1,27 +1,42 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "lapp0" <lapp0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
-Date: Mon, 11 Oct 2021 16:29:48 +0000
-Message-ID: <141264.rc726307393@nixpkgs.nixlore.dev>
-In-Reply-To: <141264.rc726270470@nixpkgs.nixlore.dev>
-References: <141264@nixpkgs.nixlore.dev> <141264.rc726270470@nixpkgs.nixlore.dev>
+Subject: nixos/maintainers/option-usages.nix example command results in no output
+Date: Mon, 11 Oct 2021 16:29:54 +0000
+Message-ID: <141268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r726307393
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141268
+X-GitHub-Login: lapp0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +, http-parser
-> +}:
-> +
-> +rec {
-> +  ffmpeg-jami = ffmpeg.overrideAttrs (old:
-> +    with builtins; let
-> +      patch-src = src + "/daemon/contrib/src/ffmpeg/";
-> +      findArgs = regex: map head
+### Describe the bug
+`option-usages.nix` [example command](https://github.com/NixOS/nixpkgs/blob/master/nixos/maintainers/option-usages.nix#L12) results in no output.
 
-But your link says that IFD is a good practice...
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. get `nixpkgs` path from `NIX_PATH`
+2. run command linked above, for my path it's: `nix-instantiate /etc/nixos/nixpkgs/nixos/maintainers/option-usages.nix --argstr testOption service.xserver.enable -A txtContent --eval`
+3. observe that output is `""`
+
+### Expected behavior
+I expect output other than an empty string.
+
+### Notify maintainers
+N/A
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+``` 
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.10.67, NixOS, 21.05.git.fd8a7fd07da (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210922_bcd73eb`
+ - channels(andrew): `"home-manager-21.05, nixos-20.09.4404.a13824fe5e3"`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141268
