@@ -1,34 +1,30 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.azure-core: fix tests
-Date: Mon, 11 Oct 2021 06:17:22 +0000
-Message-ID: <141235.patch.b53d3aa90a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.google-cloud-storage: disable tests that requires docker
+Date: Mon, 11 Oct 2021 06:17:23 +0000
+Message-ID: <141235.patch.f9d6320135ec@nixpkgs.nixlore.dev>
 In-Reply-To: <141235@nixpkgs.nixlore.dev>
 References: <141235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141235/commits/b53d3aa90a5aef05dd5c1c7b1ddb454eaf340d0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141235/commits/f9d6320135ec341e853eb2594bcbb06cf856b141
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-core/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/google-cloud-storage/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index cd0a816815cd..773696c03958 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -44,6 +44,11 @@ buildPythonPackage rec {
-     typing-extensions
+diff --git a/pkgs/development/python-modules/google-cloud-storage/default.nix b/pkgs/development/python-modules/google-cloud-storage/default.nix
+index 5737731b0728..80023aeb5e9b 100644
+--- a/pkgs/development/python-modules/google-cloud-storage/default.nix
++++ b/pkgs/development/python-modules/google-cloud-storage/default.nix
+@@ -54,6 +54,7 @@ buildPythonPackage rec {
+     "tests/system/test_bucket.py"
+     "tests/system/test_fileio.py"
+     "tests/system/test_kms_integration.py"
++    "tests/conformance/test_conformance.py" # requires docker
    ];
  
-+  # test server needs to be available
-+  preCheck = ''
-+    export PYTHONPATH=tests/testserver_tests/coretestserver:$PYTHONPATH
-+  '';
-+
-   pytestFlagsArray = [ "tests/" ];
-   # disable tests which touch network
-   disabledTests = [ "aiohttp" "multipart_send" "response" "request" "timeout" ];
+   # prevent google directory from shadowing google imports
