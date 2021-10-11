@@ -1,38 +1,44 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] haskellPackages: update stackage and hackage
-Date: Mon, 11 Oct 2021 20:11:16 +0000
-Message-ID: <141286@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] haskellPackages.functor-combinators: unbreak
+Date: Mon, 11 Oct 2021 20:11:17 +0000
+Message-ID: <141286.patch.dea3e6b6bc59@nixpkgs.nixlore.dev>
+In-Reply-To: <141286@nixpkgs.nixlore.dev>
+References: <141286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141286/commits/dea3e6b6bc597370bd05e50ad2e8c19d181b5b58
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+The package builds without any errors.
 ---
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
+ 2 files changed, 2 deletions(-)
 
-This is the follow-up to #140962. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/141286
-base-commit: 329f38c54f59aa9fb065e8dfa40231432fb2e660
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 7471021f0a91..dc37849d3594 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1534,7 +1534,6 @@ broken-packages:
+   - funcons-values
+   - function-instances-algebra
+   - functor
+-  - functor-combinators
+   - functor-friends
+   - functor-infix
+   - functorm
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7d8e69f2b7ff..f0b7651cf08f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -98850,7 +98850,6 @@ self: {
+        description = "Tools for functor combinator-based program design";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "functor-combinators_0_4_1_0" = callPackage
