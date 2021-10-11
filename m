@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: remove darwin wrapper
-Date: Mon, 11 Oct 2021 23:37:14 +0000
-Message-ID: <141061.merged.1633995434@nixpkgs.nixlore.dev>
-In-Reply-To: <141061@nixpkgs.nixlore.dev>
-References: <141061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
+Date: Mon, 11 Oct 2021 23:41:44 +0000
+Message-ID: <141229.c940520667@nixpkgs.nixlore.dev>
+In-Reply-To: <141229@nixpkgs.nixlore.dev>
+References: <141229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141061
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-940520667
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b4cdac33ea8335d6593ff47a46305dc78ea53c4.
+I think it's good to document, but we need some policy of how to handle bumps in terms of failing builds and when we merge r-updates back into master. We will not be able to keep failing builds at zero, which is what the wording currently implies. HaskellPackages has a defined set of "core" packages that must build and we could consider doing something similar. Certainly, the packages used iby `generate-r-packages.R` absolutely must not be broken at a bare minimum.
