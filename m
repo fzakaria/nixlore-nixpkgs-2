@@ -1,43 +1,34 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tremor-rs: 0.11.5 -> 0.11.6
-Date: Mon, 11 Oct 2021 08:40:02 +0000
-Message-ID: <141243.patch.6bc516c45cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <141243@nixpkgs.nixlore.dev>
-References: <141243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bearssl: fix cross
+Date: Mon, 11 Oct 2021 08:59:02 +0000
+Message-ID: <141244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141243/commits/6bc516c45cdd089314214aba6f7a15d0a39ffe8a
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141244
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 183710009626e81af20afeb055b47c866a18c69c)
----
- pkgs/tools/misc/tremor-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
-index 5f6acfd9696f..c88fca0aebcb 100644
---- a/pkgs/tools/misc/tremor-rs/default.nix
-+++ b/pkgs/tools/misc/tremor-rs/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tremor";
--  version = "0.11.5";
-+  version = "0.11.6";
- 
-   src = fetchFromGitHub {
-     owner = "tremor-rs";
-     repo = "tremor-runtime";
-     rev = "v${version}";
--    sha256 = "sha256-fE0f0tCI2V+HqHZwn9cO+xs0o3o6w0nrJg9Et0zJMOE=";
-+    sha256 = "1ldqa4q7q9afrbjh7adinav21zsh26pqqvrd6q9542r90mxnygmx";
-   };
- 
--  cargoHash = "sha256-dky9ejzMgKXlzpg+9bmkd7th+EHBpNmZJkgYt2pjuuI=";
-+  cargoSha256 = "0ivxd5mhvcpzv9wf859vwyiq1s0bbd9vdk6fy6m81bn5ykihx7ar";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141244
+base-commit: 8da58db50b0b7cd53da7c57982a5e8bbc3ebb0e5
