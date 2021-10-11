@@ -1,56 +1,46 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: googleearth-pro fails to start due to proj linking error
-Date: Mon, 11 Oct 2021 07:43:19 +0000
-Message-ID: <141239@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
+Date: Mon, 11 Oct 2021 07:45:31 +0000
+Message-ID: <141240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141239
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`googleearth-pro` has a runtime linking error that prevents it from starting.
+###### Motivation for this change
+Changes
+- Run OpenLDAP in [foreground](https://www.openldap.net/lists/openldap-technical/201908/msg00040.html)
+- Use systemd's `StateDirectory` to create configuration dir (if it is the default config dir), and database dirs (if they are located under `/var/lib/openldap`)
+- Forbid setting declarativeContents for database whos directory is not under `/var/lib/openldap` to avoid accidentally `rm -rf` of the whole directory
+- Run both the prestart script and slapd as unprivileged user instead of root
+- Change the default config directory to `/var/lib/openldap/slapd.d`
 
-`libgisingest.so: undefined symbol: pj_set_searchpath`
+cc @kwohlfahrt
 
-NixOS/nixpkgs `master@3f405ae`
-### Steps To Reproduce
-Steps to reproduce the behavior:
-`env NIXPKGS_ALLOW_INSECURE=1 nix-build -A googleearth-pro`
+Todos
+- [x] Test on my machine
+- [x] Fix tests
 
-```$ /nix/store/a45c4w83y4a6lp794jf5qswfz8078nng-googleearth-pro-7.3.3.7786/bin/googleearth-pro
-/nix/store/a45c4w83y4a6lp794jf5qswfz8078nng-googleearth-pro-7.3.3.7786/bin/.googleearth-pro-wrapped_: symbol lookup error: /nix/store/a45c4w83y4a6lp794jf5qswfz8078nng-googleearth-pro-7.3.3.7786/opt/google/earth/pro/libgisingest.so: undefined symbol: pj_set_searchpath
-```
+###### Things done
 
-### Additional context
-Linking `gdal_2` to `proj_7` instead of `proj` seems to fix the problem and allows the program to start. After it starts, it then just shows a blank black screen where the 3d view should be. Updating to the latest googleearth-pro release didn't fix anything. 
-
-### Notify maintainers
-@friedelino @SCOTT-HAMILTON 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.151, NixOS, 21.05.3740.ce7a1190a0f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3740.ce7a1190a0f, nixpkgs-unstable-21.11pre320922.ee084c02040"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: googleearth-pro
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141239
+GitHub: https://github.com/NixOS/nixpkgs/pull/141240
+base-commit: 15847b4b4fc260fb400880aa3cbee65a65f252c5
