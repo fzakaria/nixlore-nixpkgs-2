@@ -1,31 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_submitting-changes.chapter.md:_add_rules_of_thu?= =?utf-8?q?mb_for_master/staging_=E2=80=A6?=
-Date: Sun, 10 Oct 2021 17:08:19 +0000
-Message-ID: <138052.rc725669001@nixpkgs.nixlore.dev>
-In-Reply-To: <138052.rc723319796@nixpkgs.nixlore.dev>
-References: <138052@nixpkgs.nixlore.dev> <138052.rc723319796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r-modules: cran and bioc package bump
+Date: Mon, 11 Oct 2021 04:12:28 +0000
+Message-ID: <137751.c939664562@nixpkgs.nixlore.dev>
+In-Reply-To: <137751@nixpkgs.nixlore.dev>
+References: <137751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138052#discussion_r725669001
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137751#issuecomment-939664562
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/submitting-changes.chapter.md b/doc/contributing/submitting-changes.chapter.md
-> @@ -234,6 +234,21 @@ digraph {
-> [...]
-> +- Important update with rebuild count less than 1000 dependent packages. Batch close to 1000 should not contain heavyweight packages like `chromium` or `firefox`.
-> +- Kernel updates
-> +- Urgent security fixes
-> +
-> +Otherwise consider `staging` branch. Typical changes for `staging` are:
-> +
-> +- Any changes to `stdenv` (trigger full rebuld)
-> +- Any core language ecosystem changes like `python` or `ghc` update (usually trigger more than 1000 dependent packages rebuild)
+Sorry, I've been out of internet range for a little while.
 
-I don't think adding a sentence for this here is a good idea. We should stick to adding a rule of thumb instead of a precise list you can follow like a robot. Much more important than rules where to target is for contributors to understand what the staging workflow is about and why it is necessary (and in what situation we skip it). Also making this too complicated here just defeats the purpose I think (there are other branches like `r-updates`, temporary jobsets…).
+No problem about dropping this PR in favour of a newer package set. 
 
-Language changes don't always go to these branches: Sometimes GHC changes were in staging (especially if they relate to other changes in staging), Python changes very often are in staging, but some things are done in the `python-unstable` branch. Such changes are mostly done by core contributors and you don't need to know about them as someone reading the nixpkgs manual for the first time, I think it is sufficient to add a sentence, that sometimes special branches or temporary jobsets are used for specific subsystems of nixpkgs.
+Regarding package bump frequency, monthly is fine for my purposes. I use Nix to pin the package set for projects, rather than get bleeding edge CRAN packages. When the package set was getting to around 3 months old, I was starting to notice new features in packages that I couldn't get in Nix yet, so I made overlays. The overlays were useful for Github packages too, but that's another PR : )  
 
-My initial point was merely that the examples were not that great and not that you were missing an important point.
+Updates that are more frequent than monthly won't hurt if they are automated, but I wouldn't want to spend human time fetching them or fixing broken packages. I also don't know how Nixpkgs handles automatic PRs to bump package sets, I get the impression it would be discouraged.
