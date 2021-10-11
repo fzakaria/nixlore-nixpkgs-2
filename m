@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added support for TPM to OVMF
-Date: Mon, 11 Oct 2021 19:32:57 +0000
-Message-ID: <141236.rc726522406@nixpkgs.nixlore.dev>
-In-Reply-To: <141236.patch.0b92261d6a9d@nixpkgs.nixlore.dev>
-References: <141236@nixpkgs.nixlore.dev> <141236.patch.0b92261d6a9d@nixpkgs.nixlore.dev>
+Date: Mon, 11 Oct 2021 19:35:36 +0000
+Message-ID: <141236.rc726523734@nixpkgs.nixlore.dev>
+In-Reply-To: <141236.rc726522406@nixpkgs.nixlore.dev>
+References: <141236@nixpkgs.nixlore.dev> <141236.rc726522406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236#discussion_r726522406
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236#discussion_r726523734
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    OVMF-secureBoot = OVMF.override { secureBoot = true; };
 > +  OVMF-secureBootTpm = OVMF.override { secureBoot = true; tpmSupport = true; };
 
-Do we really need all those top level entries?
+I think each of them one have a different purpose.
+
+We could maybe try to modify `OVMF-secureBoot` to also include TPM (so we don't need to add the rest), or maybe create a `OVMF-full` that includes everything.
