@@ -1,42 +1,24 @@
-From: "Eli Flanagan" <eli@typedspace.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Mon, 11 Oct 2021 20:25:44 +0000
-Message-ID: <141288.patch.ef2bcab79f2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: improve Rust language guide
+Date: Mon, 11 Oct 2021 20:26:08 +0000
+Message-ID: <141288.c940417090@nixpkgs.nixlore.dev>
 In-Reply-To: <141288@nixpkgs.nixlore.dev>
 References: <141288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288/commits/ef2bcab79f2c741856c305509c5089ec690adcc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288#issuecomment-940417090
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- doc/languages-frameworks/rust.section.md | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+This stems from a discussion [here](https://discourse.nixos.org/t/what-rust-overlay-do-you-use-and-why-advice-appreciated/15412)
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index d1136346fcb7..9962e7520bf5 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -917,8 +917,7 @@ As of writing, this prints out `rustc 1.56.0 (09c42c458 2021-10-18)`.
- You can also use an overlay's Rust toolchain with `buildRustPackage`.
- The below snippet demonstrates invoking `buildRustPackage` with an oxalica overlay selected Rust toolchain:
- ```nix
--with import <nixpkgs>
--{
-+with import <nixpkgs> {
-   overlays = [
-     (import (fetchTarball "https://github.com/oxalica/rust-overlay/archive/master.tar.gz"))
-   ];
-@@ -933,7 +932,7 @@ rustPlatform.buildRustPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
--    repo = pname;
-+    repo = "ripgrep";
-     rev = version;
-     sha256 = "1hqps7l5qrjh9f914r5i6kmcz6f1yb951nv4lby0cjnp5l253kps";
-   };
+I removed an entire section because I feel like that duplicated
+Mozilla's original instructions on how to consume the overlay.
+
+The goal here is to simply the "getting started with Rust" in a nix or
+NixOS environment.
+
+I will try to do some follow up work to update the code snippets and
+output. nightly is on `1.57.0-nightly` :)
