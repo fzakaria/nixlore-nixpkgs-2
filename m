@@ -1,37 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.asyncwhois: 0.4.0 -> 0.4.1
-Date: Mon, 11 Oct 2021 21:08:38 +0000
-Message-ID: <141292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.asyncwhois: 0.4.0 -> 0.4.1
+Date: Mon, 11 Oct 2021 21:08:39 +0000
+Message-ID: <141292.patch.9d09793cab9e@nixpkgs.nixlore.dev>
+In-Reply-To: <141292@nixpkgs.nixlore.dev>
+References: <141292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141292/commits/9d09793cab9e323575821a2b6fd1fcc19a2c8965
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.1
-
-Change log: https://github.com/pogzyb/asyncwhois/releases/tag/v0.4.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141292
-base-commit: b6ba0f59ca8ce1f809613e22b39a26dc0ea3b406
+ pkgs/development/python-modules/asyncwhois/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncwhois/default.nix b/pkgs/development/python-modules/asyncwhois/default.nix
+index c19dcda24522..4bb201b251e9 100644
+--- a/pkgs/development/python-modules/asyncwhois/default.nix
++++ b/pkgs/development/python-modules/asyncwhois/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncwhois";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "pogzyb";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-yJ+AHUyzAl8lRcKcLfMJ8InhV0LVUK+Neb5ngQOwFTM=";
++    sha256 = "sha256-mKKN2IuveOE+3mZGS5LFa15lJPA9y7KgLd0FoRuEMH0=";
+   };
+ 
+   propagatedBuildInputs = [
