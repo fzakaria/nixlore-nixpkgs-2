@@ -1,73 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] home-assistant: 2021.10.2 -> 2021.10.3
-Date: Mon, 11 Oct 2021 14:44:16 +0000
-Message-ID: <141263.patch.3096f0a6026a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.aiomusiccast: 0.9.2 -> 0.10.0
+Date: Mon, 11 Oct 2021 14:44:17 +0000
+Message-ID: <141263.patch.4a26e36f36b1@nixpkgs.nixlore.dev>
 In-Reply-To: <141263@nixpkgs.nixlore.dev>
 References: <141263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141263/commits/3096f0a6026a5086070d31fb1dba50a7b38c100c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141263/commits/4a26e36f36b1692dfac50714f335d74ca0e2a917
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- pkgs/servers/home-assistant/frontend.nix           | 4 ++--
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aiomusiccast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 13547f56a2ab..17ab580fef9c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/python-modules/aiomusiccast/default.nix b/pkgs/development/python-modules/aiomusiccast/default.nix
+index 5e8e9327c4f5..d64f936ef1d6 100644
+--- a/pkgs/development/python-modules/aiomusiccast/default.nix
++++ b/pkgs/development/python-modules/aiomusiccast/default.nix
+@@ -8,7 +8,7 @@
  
- {
--  version = "2021.10.2";
-+  version = "2021.10.3";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 95d434460ffc..d8fcf1392acf 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -114,7 +114,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
+ buildPythonPackage rec {
+   pname = "aiomusiccast";
+-  version = "0.9.2";
++  version = "0.10.0";
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.10.2";
-+  hassVersion = "2021.10.3";
+   format = "pyproject";
  
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -131,7 +131,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "vigonotion";
+     repo = "aiomusiccast";
      rev = version;
--    sha256 = "0nds4491v8wy4d8w842asjpjj7xhqghlq0h61i7z6wp8jln7m418";
-+    sha256 = "039wi74hx6jy5hqj9cpp8kdifnfyipbzl31f4s1wg3g4fxjq6167";
+-    sha256 = "sha256-xZPNEynj0kbeika15ZDEIRUe519V6Asaw+CEiBu7VL4=";
++    sha256 = "sha256-UdWZLthpCuKLjASVwi4GTkrHY+K9c1xrNYVLezC/NGM=";
    };
  
-   # leave this in, so users don't have to constantly update their downstream patch handling
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index 9b3746fb2d1e..7207a937c38d 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -4,11 +4,11 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20211007.0";
-+  version = "20211007.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-GchSCqdVPk8RVe4iNEVvrsIgrV9/CHE5bQwyaT+ErvU=";
-+    sha256 = "sha256-wsDNLwzhpwH5vwdHRWhZGlumjFM8/S+kXProbD+VpE8=";
-   };
- 
-   # there is nothing to strip in this package
+   nativeBuildInputs = [
