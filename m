@@ -1,17 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.replay: init at 1.2.0
-Date: Mon, 11 Oct 2021 20:51:36 +0000
-Message-ID: <141065.r776652407@nixpkgs.nixlore.dev>
-In-Reply-To: <141065@nixpkgs.nixlore.dev>
-References: <141065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qualysclient: init at 0.0.4.8.1
+Date: Mon, 11 Oct 2021 20:53:09 +0000
+Message-ID: <141289.c940432496@nixpkgs.nixlore.dev>
+In-Reply-To: <141289@nixpkgs.nixlore.dev>
+References: <141289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141065#pullrequestreview-776652407
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141289#issuecomment-940432496
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 141289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-upstream has some tests that can be ran with `fishtape`, see `pure.nix` for an example
+  2 packages built:
+
+- python38Packages.qualysclient
+- python39Packages.qualysclient
