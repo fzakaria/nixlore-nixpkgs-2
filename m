@@ -1,26 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/types: add attrsRec type
-Date: Mon, 11 Oct 2021 23:44:43 +0000
-Message-ID: <141274.rc726652033@nixpkgs.nixlore.dev>
-In-Reply-To: <141274.rc726508995@nixpkgs.nixlore.dev>
-References: <141274@nixpkgs.nixlore.dev> <141274.rc726508995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] htslib,samtools: 1.11 -> 1.13; pythonPackages.pysam: 0.16.0.1 -> 0.17.0
+Date: Mon, 11 Oct 2021 23:46:17 +0000
+Message-ID: <141301.c940522139@nixpkgs.nixlore.dev>
+In-Reply-To: <141301@nixpkgs.nixlore.dev>
+References: <141301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141274#discussion_r726652033
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141301#issuecomment-940522139
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -344,6 +345,14 @@ rec {
->        emptyValue = { value = {}; };
->      };
->  
-> +    attrsRec = mkOptionType {
-> +      name = "attrs";
-> +      description = "attribute set (merged recursively)";
-> +      check = isAttrs;
-> +      merge = loc: foldl' (res: def: recursiveUpdate res def.value) {};
+Some downstream expressions failing to build:
 
-Yeah I think `attrsOf anything` should be preferred over this.
+```
+10 packages failed to build:
+deeptools lumpy python38Packages.HTSeq python38Packages.cnvkit python38Packages.pysam python39Packages.HTSeq python39Packages.cnvkit python39Packages.pysam tebreak truvari
+
+8 packages built:
+bcftools delly htslib mosdepth nimPackages.hts-nim octopus-caller platypus samtools
+```
