@@ -1,31 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/window-managers/cagebreak/default.nix
-Date: Mon, 11 Oct 2021 23:10:55 +0000
-Message-ID: <141300.patch.4557dc6cea16@nixpkgs.nixlore.dev>
-In-Reply-To: <141300@nixpkgs.nixlore.dev>
-References: <141300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.functor-combinators: unbreak
+Date: Mon, 11 Oct 2021 23:12:36 +0000
+Message-ID: <141278.rc726627687@nixpkgs.nixlore.dev>
+In-Reply-To: <141278.patch.dea3e6b6bc59@nixpkgs.nixlore.dev>
+References: <141278@nixpkgs.nixlore.dev> <141278.patch.dea3e6b6bc59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141300/commits/4557dc6cea1638beae35a155c84a422407a255a5
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141278#discussion_r726627687
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
----
- pkgs/applications/window-managers/cagebreak/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -98850,7 +98850,6 @@ self: {
+>         description = "Tools for functor combinator-based program design";
+>         license = lib.licenses.bsd3;
+>         hydraPlatforms = lib.platforms.none;
 
-diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-index edb6d1334827..fe4b2be47929 100644
---- a/pkgs/applications/window-managers/cagebreak/default.nix
-+++ b/pkgs/applications/window-managers/cagebreak/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , cairo
- , fontconfig
- , libevdev
+Did you edit this file yourself?  This `hydraPlatforms` line has to be removed as well, otherwise Hydra won't build the package (and you won't be able to get it from the cache).
+
+In the future, after removing something from ` pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml` you should be able to regenerate `pkgs/development/haskell-modules/hackage-packages.nix` with a command like:
+
+```console
+$ ./maintainers/scripts/haskell/regenerate-hackage-packages.sh
+```
