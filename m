@@ -1,26 +1,34 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
-Date: Mon, 11 Oct 2021 14:42:51 +0000
-Message-ID: <141221.rc726182141@nixpkgs.nixlore.dev>
-In-Reply-To: <141221.rc726098114@nixpkgs.nixlore.dev>
-References: <141221@nixpkgs.nixlore.dev> <141221.rc726098114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] home-assistant: 2021.10.2 -> 2021.10.4
+Date: Mon, 11 Oct 2021 14:44:14 +0000
+Message-ID: <141263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r726182141
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141263
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-> @@ -16,11 +16,6 @@ let
->    };
->    getFunctorFn = fn: if builtins.typeOf fn == "set" then fn.__functor else fn;
->  
-> -  # Map SPDX identifiers to license names
-> -  spdxLicenses = lib.listToAttrs (lib.filter (pair: pair.name != null) (builtins.map (v: { name = if lib.hasAttr "spdxId" v then v.spdxId else null; value = v; }) (lib.attrValues lib.licenses)));
-> -  # Get license by id falling back to input string
-> -  getLicenseBySpdxId = spdxId: spdxLicenses.${spdxId} or spdxId;
-> -
+###### Motivation for this change
 
-Got it. Thanks a lot!
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141263
+base-commit: 24d90f415064e005f1038740eb715055ea2bbc9b
