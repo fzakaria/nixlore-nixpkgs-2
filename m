@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: 5.9.0 -> 5.10.1
-Date: Sun, 10 Oct 2021 23:57:59 +0000
-Message-ID: <134596.c939576886@nixpkgs.nixlore.dev>
-In-Reply-To: <134596@nixpkgs.nixlore.dev>
-References: <134596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 4.0.3 -> 5.1.5
+Date: Mon, 11 Oct 2021 18:41:46 +0000
+Message-ID: <134597.closed.1633977706@nixpkgs.nixlore.dev>
+In-Reply-To: <134597@nixpkgs.nixlore.dev>
+References: <134597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134596#issuecomment-939576886
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134597
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built sundials and python3.pkgs.cvxpy on x86_64-linux
+Closed without merging.
