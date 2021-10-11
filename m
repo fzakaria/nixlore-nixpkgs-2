@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F13.ocaml:_4.13.0_?= =?utf-8?q?=E2=86=92_4.13.1?=
-Date: Mon, 11 Oct 2021 07:20:14 +0000
-Message-ID: <140678.r775881164@nixpkgs.nixlore.dev>
-In-Reply-To: <140678@nixpkgs.nixlore.dev>
-References: <140678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphinEmuMaster: 5.0-14002 -> 5.0-15260
+Date: Mon, 11 Oct 2021 07:27:20 +0000
+Message-ID: <140947.c939762399@nixpkgs.nixlore.dev>
+In-Reply-To: <140947@nixpkgs.nixlore.dev>
+References: <140947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140678#pullrequestreview-775881164
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140947#issuecomment-939762399
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I recently noticed I couldn't pair wiimotes with `dolphin` so had to revert to an older nixpkgs checkout. Have you noticed this behavior at any point?
 
-Upstream diff lgtm https://github.com/ocaml/ocaml/compare/4.13.0...4.13.1
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+I don't have Wiimotes myself, so I cannot check what the issue is and how could it be fixed. That said if I understand what you have said correctly, this behavior existed even before this update, so I don't think it should block updating the package.
