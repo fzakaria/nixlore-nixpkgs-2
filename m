@@ -1,92 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mousai: 0.4.2 -> 0.6.6
-Date: Mon, 11 Oct 2021 22:37:37 +0000
-Message-ID: <141299.patch.1984b89dfeaa@nixpkgs.nixlore.dev>
-In-Reply-To: <141299@nixpkgs.nixlore.dev>
-References: <141299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: improved swtpm support
+Date: Mon, 11 Oct 2021 22:50:32 +0000
+Message-ID: <141242.c940499881@nixpkgs.nixlore.dev>
+In-Reply-To: <141242@nixpkgs.nixlore.dev>
+References: <141242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141299/commits/1984b89dfeaabefb854be94ac6309fb781b2b7f5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141242#issuecomment-940499881
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mousai/default.nix | 14 ++++++++++++--
- pkgs/applications/audio/mousai/paths.patch | 13 +++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/audio/mousai/paths.patch
+One idea:
 
-diff --git a/pkgs/applications/audio/mousai/default.nix b/pkgs/applications/audio/mousai/default.nix
-index 9044d201c457..f61b7c5b7b94 100644
---- a/pkgs/applications/audio/mousai/default.nix
-+++ b/pkgs/applications/audio/mousai/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , python3
- , fetchFromGitHub
-+, substituteAll
- , appstream-glib
- , desktop-file-utils
- , gettext
-@@ -13,12 +14,13 @@
- , meson
- , ninja
- , pkg-config
-+, pulseaudio
- , wrapGAppsHook
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "mousai";
--  version = "0.4.2";
-+  version = "0.6.6";
- 
-   format = "other";
- 
-@@ -26,9 +28,16 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "SeaDve";
-     repo = "Mousai";
-     rev = "v${version}";
--    sha256 = "sha256-zH++GGFIz3oxkKOYB4zhY6yL3vENEXxtrv8mZZ+41kU=";
-+    sha256 = "sha256-nCbFVFg+nVF8BOBfdzQVgdTRXR5UF18PJFC266yTFwg=";
-   };
- 
-+  patches = [
-+    (substituteAll {
-+      src = ./paths.patch;
-+      pactl = "${lib.getBin pulseaudio}/bin/pactl";
-+    })
-+  ];
+```patch
+diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+index daceff1486e..8afc6011d9b 100644
+--- a/pkgs/tools/security/swtpm/default.nix
++++ b/pkgs/tools/security/swtpm/default.nix
+@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
+     perl # for pod2man
+     autoreconfHook
+   ];
 +
-   postPatch = ''
-     patchShebangs build-aux/meson
-   '';
-@@ -53,6 +62,7 @@ python3.pkgs.buildPythonApplication rec {
-     gtk4
-     libadwaita
-     librsvg
-+    pulseaudio
+   buildInputs = [
+     libtpms
+     openssl libtasn1 libseccomp
+@@ -40,10 +41,19 @@ stdenv.mkDerivation rec {
+     gnutls
    ];
  
-   propagatedBuildInputs = with python3.pkgs; [
-diff --git a/pkgs/applications/audio/mousai/paths.patch b/pkgs/applications/audio/mousai/paths.patch
-new file mode 100644
-index 000000000000..35b328ad0ea3
---- /dev/null
-+++ b/pkgs/applications/audio/mousai/paths.patch
-@@ -0,0 +1,13 @@
-+diff --git a/src/backend/utils.py b/src/backend/utils.py
-+index cebc009..0087c09 100644
-+--- a/src/backend/utils.py
-++++ b/src/backend/utils.py
-+@@ -79,7 +79,7 @@ class Utils:
-+     @staticmethod
-+     def get_default_audio_sources():
-+         pactl_output = subprocess.run(
-+-            ['/usr/bin/pactl', 'info'],
-++            ['@pactl@', 'info'],
-+             stdout=subprocess.PIPE,
-+             text=True
-+         ).stdout.splitlines()
++  preBuild = ''
++    TMPDIR="$(mktemp -d)"
++  '';
++
+   configureFlags = [
+     "--with-cuse"
++    "--localstatedir=$TMPDIR"
+   ];
+ 
++  postInstall = ''
++    mv "$TMPDIR" "$out"
++  '';
++
+   enableParallelBuilding = true;
+ 
+   outputs = [ "out" "man" ];
+````
+
+This will set `--localstatedir` to a temporary directory and afterwards move the result to `$out`. It builds, however I did not tested if it actually works.
