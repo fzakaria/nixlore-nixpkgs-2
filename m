@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avizo: init at unstable-2021-07-21
-Date: Mon, 11 Oct 2021 19:45:45 +0000
-Message-ID: <141280.merged.1633981545@nixpkgs.nixlore.dev>
-In-Reply-To: <141280@nixpkgs.nixlore.dev>
-References: <141280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zesarux: init at 10.0
+Date: Mon, 11 Oct 2021 19:47:37 +0000
+Message-ID: <141281.rc726529597@nixpkgs.nixlore.dev>
+In-Reply-To: <141281.patch.36f25f27ebef@nixpkgs.nixlore.dev>
+References: <141281@nixpkgs.nixlore.dev> <141281.patch.36f25f27ebef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141281#discussion_r726529597
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64b6a31f00eea86f4ef7ee7a7cd188d4321cff58.
+> diff --git a/pkgs/misc/emulators/zesarux/default.nix b/pkgs/misc/emulators/zesarux/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    libpulseaudio
+> +    libsndfile
+> +    ncurses
+> +    ssl
+> +  ];
+> +
+> +  patches = [
+> +    ./000-patch-scripts.patch
+
+Why are you not using patchShebangs?
