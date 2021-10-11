@@ -1,27 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
-Date: Mon, 11 Oct 2021 19:16:17 +0000
-Message-ID: <141266.rc726514369@nixpkgs.nixlore.dev>
-In-Reply-To: <141266.rc726510135@nixpkgs.nixlore.dev>
-References: <141266@nixpkgs.nixlore.dev> <141266.rc726510135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yices: 2.6.1 -> 2.6.3
+Date: Mon, 11 Oct 2021 19:20:37 +0000
+Message-ID: <141241.rc726516402@nixpkgs.nixlore.dev>
+In-Reply-To: <141241.patch.aa436d181fce@nixpkgs.nixlore.dev>
+References: <141241@nixpkgs.nixlore.dev> <141241.patch.aa436d181fce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141266#discussion_r726514369
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141241#discussion_r726516402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -659,14 +659,29 @@ unset _XDG_DATA_DIRS
+> diff --git a/pkgs/applications/science/logic/yices/default.nix b/pkgs/applications/science/logic/yices/default.nix
+> @@ -1,18 +1,18 @@
 > [...]
-> +        else
-> +            expr "$n" + 2
-> +        fi
-> +    fi
-> +}
-> +
-> +# NIX_MAX_CORES is the optimal load average (when known).
-> +: ${NIX_MAX_CORES=$(guessParallelism)}
+>      rev    = "Yices-${version}";
+> -    sha256 = "04vf468spsh00jh7gj94cjnq8kjyfwy9l6r4z7l2pm0zgwkqgyhm";
+> +    sha256 = "0a7xmsk0d6fn2lff1kcpcnmbm4yy1bjfhvlawbkcbkm3zf8rk2dx";
+>    };
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+> -  buildInputs       = [ gmp-static gperf libpoly ];
+> +  buildInputs       = [ cudd gmp-static gperf libpoly ];
 
-Prevents contents of $NIX_MAX_CORES from being executed as a bash statement
+```suggestion
+  buildInputs = [ cudd gmp-static gperf libpoly ];
+```
