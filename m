@@ -1,36 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli: 2.28.0 -> 2.28.1
-Date: Mon, 11 Oct 2021 06:16:10 +0000
-Message-ID: <141234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli: 2.28.0 -> 2.28.1
+Date: Mon, 11 Oct 2021 06:16:11 +0000
+Message-ID: <141234.patch.031f005cbe26@nixpkgs.nixlore.dev>
+In-Reply-To: <141234@nixpkgs.nixlore.dev>
+References: <141234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141234/commits/031f005cbe26e5bbad27dadd8d798803e54c77fc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-routine bump
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141234
-base-commit: d5bbb6cd0eebd9de4dde88f3bc1c2d418261dffb
+ pkgs/tools/admin/azure-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index f2fec6fe6be7..4f0609d0a55a 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, python3, fetchFromGitHub, installShellFiles }:
+ 
+ let
+-  version = "2.28.0";
++  version = "2.28.1";
+   srcName = "azure-cli-${version}-src";
+ 
+   src = fetchFromGitHub {
+@@ -9,7 +9,7 @@ let
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    sha256 = "sha256-fTt6tIcc96f8t3NUaR0RG0JQ+LPgqSHuJSmVx4a6X7M=";
++    sha256 = "sha256-9EkCScEj5kuKtkfnCmFUZg/qDzvmI3rvDS+NtkZC7sk=";
+   };
+ 
+   # put packages that needs to be overriden in the py package scope
