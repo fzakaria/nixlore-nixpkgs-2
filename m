@@ -1,37 +1,41 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "Matthias Treydte" <mt@waldheinz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ssh: take care not to create broken host key files
-Date: Mon, 11 Oct 2021 13:29:26 +0000
-Message-ID: <141258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ssh: take care not to accept empty host key files
+Date: Mon, 11 Oct 2021 13:29:27 +0000
+Message-ID: <141258.patch.97e61a071d95@nixpkgs.nixlore.dev>
+In-Reply-To: <141258@nixpkgs.nixlore.dev>
+References: <141258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141258/commits/97e61a071d950a107f99dd8578ed13f874463649
 X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+In case of a power loss shortly after first boot,
+the host keys gernerated by ssh-keygen could exist
+in the file system but have zero size, preventing
+sshd from starting up.
 
-The old logic allowed to generate, depending on the
-file system, empty host key files. This could happen
-when the system is powered off shortly after first boot.
+This commit changes the behaviour to generate host
+keys if the file either does not exist or has zero
+size, fixing the problem on the next boot.
 
-Because it is only checked if the file exists but not
-if the file is actually usable, a new host key would
-never be created again, preventing sshd from startup.
-
-By initally writing the keys to a temp file, syncing
-and finally renaming to the final name, it is now
-guaranteed that the file is either there and readable
-or completely missing, causing it to be generated
-again.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Thanks to @SuperSandro2000 for figuring this out.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141258
-base-commit: 3abf4b55b7c991909fde3115827d398dd7c5a299
+ nixos/modules/services/networking/ssh/sshd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 192533e52de0..004b4f99670f 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -439,7 +439,7 @@ in
+                 mkdir -m 0755 -p /etc/ssh
+ 
+                 ${flip concatMapStrings cfg.hostKeys (k: ''
+-                  if ! [ -f "${k.path}" ]; then
++                  if ! [ -s "${k.path}" ]; then
+                       ssh-keygen \
+                         -t "${k.type}" \
+                         ${if k ? bits then "-b ${toString k.bits}" else ""} \
