@@ -1,23 +1,40 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.functor-combinators: unbreak
-Date: Mon, 11 Oct 2021 23:20:34 +0000
-Message-ID: <141278.rc726633847@nixpkgs.nixlore.dev>
-In-Reply-To: <141278.rc726627687@nixpkgs.nixlore.dev>
-References: <141278@nixpkgs.nixlore.dev> <141278.rc726627687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] htslib,samtools: 1.11 -> 1.13; pythonPackages.pysam: 0.16.0.1 -> 0.17.0
+Date: Mon, 11 Oct 2021 23:26:37 +0000
+Message-ID: <141301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141278#discussion_r726633847
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141301
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -98850,7 +98850,6 @@ self: {
->         description = "Tools for functor combinator-based program design";
->         license = lib.licenses.bsd3;
->         hydraPlatforms = lib.platforms.none;
+###### Motivation for this change
 
-I ran `regenerate-hackage-packages.sh` and pushed to `haskell-updates` in 28cfb685ee0.
+Bump htslib and samtools to latest version
 
-You should see our commits on https://github.com/NixOS/nixpkgs/pull/141286.
+- htslib: 1.11 -> 1.13
+- samtools: 1.11 -> 1.13
+- pysam: 0.16.0.1 -> 0.17.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141301
+base-commit: b6ba0f59ca8ce1f809613e22b39a26dc0ea3b406
