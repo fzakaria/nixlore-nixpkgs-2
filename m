@@ -1,26 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
-Date: Mon, 11 Oct 2021 14:49:20 +0000
-Message-ID: <141221.rc726187648@nixpkgs.nixlore.dev>
-In-Reply-To: <141221.rc726098114@nixpkgs.nixlore.dev>
-References: <141221@nixpkgs.nixlore.dev> <141221.rc726098114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added support for TPM to OVMF
+Date: Mon, 11 Oct 2021 14:49:47 +0000
+Message-ID: <141236.rc726188033@nixpkgs.nixlore.dev>
+In-Reply-To: <141236.patch.0b92261d6a9d@nixpkgs.nixlore.dev>
+References: <141236@nixpkgs.nixlore.dev> <141236.patch.0b92261d6a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r726187648
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236#discussion_r726188033
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-> @@ -16,11 +16,6 @@ let
->    };
->    getFunctorFn = fn: if builtins.typeOf fn == "set" then fn.__functor else fn;
->  
-> -  # Map SPDX identifiers to license names
-> -  spdxLicenses = lib.listToAttrs (lib.filter (pair: pair.name != null) (builtins.map (v: { name = if lib.hasAttr "spdxId" v then v.spdxId else null; value = v; }) (lib.attrValues lib.licenses)));
-> -  # Get license by id falling back to input string
-> -  getLicenseBySpdxId = spdxId: spdxLicenses.${spdxId} or spdxId;
-> -
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -32,7 +33,8 @@ edk2.mkDerivation projectDscPath {
+>    buildFlags =
+>      lib.optional secureBoot "-DSECURE_BOOT_ENABLE=TRUE"
 
-Commit dropped.
+```suggestion
+    lib.optional secureBoot "-D SECURE_BOOT_ENABLE=TRUE"
+```
