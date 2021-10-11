@@ -1,36 +1,22 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_17: 1.17.1 -> 1.17.2
-Date: Mon, 11 Oct 2021 00:55:20 +0000
-Message-ID: <141223.patch.b378066d2503@nixpkgs.nixlore.dev>
-In-Reply-To: <141223@nixpkgs.nixlore.dev>
-References: <141223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycc: 0.9.27 -> unstable-2021-10-09
+Date: Mon, 11 Oct 2021 01:03:17 +0000
+Message-ID: <141201.c939594036@nixpkgs.nixlore.dev>
+In-Reply-To: <141201@nixpkgs.nixlore.dev>
+References: <141201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141223/commits/b378066d25039048acd7fa53fa6470bed61ac98f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141201#issuecomment-939594036
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.17.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index 84bb70a4cf35..2f62c450c2e0 100644
---- a/pkgs/development/compilers/go/1.17.nix
-+++ b/pkgs/development/compilers/go/1.17.nix
-@@ -50,11 +50,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.17.1";
-+  version = "1.17.2";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "sha256-SdwIM5dwrNVhMxLbjBQer2F3mZVXe4nZO1Qe+DBn5bE=";
-+    sha256 = "sha256-IlXrPk6CTdfV/Nwuf4RTQ3HBhjEuVG+xCGo0wXdS9DE=";
-   };
- 
-   # perl is used for testing go vet
+> > Darwin cache is still catching up, would need to rebuild quite a bit to test out this PR.
+>
+> you could apply the patch to a old enough nixpkgs like so
+>
+> ```
+> git apply - <<< $(curl https://github.com/NixOS/nixpkgs/commit/ba7f3c7d719dc3c3fd114c61ec68148bb89fca21.patch)
+> ```
+Thanks. Build failure on Darwin: http://ix.io/3Bpd, this patch is applied on top of 8b9c30d55dfd3a8050ab0a321ac801236c189bd4
