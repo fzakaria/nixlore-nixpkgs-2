@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.1.2 -> 1.1.3
-Date: Mon, 11 Oct 2021 17:58:36 +0000
-Message-ID: <141279.c940240800@nixpkgs.nixlore.dev>
-In-Reply-To: <141279@nixpkgs.nixlore.dev>
-References: <141279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: add attrsRec type
+Date: Mon, 11 Oct 2021 18:00:37 +0000
+Message-ID: <141274.r776544713@nixpkgs.nixlore.dev>
+In-Reply-To: <141274@nixpkgs.nixlore.dev>
+References: <141274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141279#issuecomment-940240800
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141274#pullrequestreview-776544713
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+I don't think this is a good idea. Both `types.attrs` and the one introduced in this PR are both untyped in their values (they accept anything, without checking), and their final result depends on merging order (which is very unintuitive).
 
-- httpx
+Instead you should use `types.attrsOf <subtype>` which doesn't have these problems.
