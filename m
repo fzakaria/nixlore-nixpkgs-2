@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fontdir: always link the font directory
-Date: Mon, 11 Oct 2021 17:46:03 +0000
-Message-ID: <140723.c940227002@nixpkgs.nixlore.dev>
-In-Reply-To: <140723@nixpkgs.nixlore.dev>
-References: <140723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2021-10-06 -> 2021-10-07
+Date: Mon, 11 Oct 2021 18:04:00 +0000
+Message-ID: <140923.merged.1633975440@nixpkgs.nixlore.dev>
+In-Reply-To: <140923@nixpkgs.nixlore.dev>
+References: <140923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140723#issuecomment-940227002
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140923
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #141277 for `release-21.05`.
+Merged into master as 5f2c03e820f9c937141f214f12ba67b447a8c234.
