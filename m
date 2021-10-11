@@ -1,20 +1,31 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-pam: 1.5.1 -> 1.5.2
-Date: Mon, 11 Oct 2021 07:03:20 +0000
-Message-ID: <137847.r775867599@nixpkgs.nixlore.dev>
-In-Reply-To: <137847@nixpkgs.nixlore.dev>
-References: <137847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: 1.2.0.2 -> 1.3.0.1
+Date: Mon, 11 Oct 2021 12:51:08 +0000
+Message-ID: <137816.rc726089064@nixpkgs.nixlore.dev>
+In-Reply-To: <137816.rc717990281@nixpkgs.nixlore.dev>
+References: <137816@nixpkgs.nixlore.dev> <137816.rc717990281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137847#pullrequestreview-775867599
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137816#discussion_r726089064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
+> @@ -1,29 +1,37 @@
+> [...]
+>    pname = "mimic";
+> -  version = "1.2.0.2";
+> +  version = "1.3.0.1";
+>  
+>    src = fetchFromGitHub {
+>      rev = version;
+> -    repo = "mimic";
+> +    repo = "mimic1";
 
-Built on x86-64-linux: hikari ly lighttpd libpam-wrapper pam
-Changelog looks fairly innocuous
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+That comes if the order is off. Please list the attributes in this order:
+- owner
+- repo
+- rev
+- sha
