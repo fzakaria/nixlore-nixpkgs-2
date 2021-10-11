@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
-Date: Mon, 11 Oct 2021 17:21:24 +0000
-Message-ID: <141266.c940212885@nixpkgs.nixlore.dev>
-In-Reply-To: <141266@nixpkgs.nixlore.dev>
-References: <141266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: add attrsRec type
+Date: Mon, 11 Oct 2021 17:22:12 +0000
+Message-ID: <141274.r776511794@nixpkgs.nixlore.dev>
+In-Reply-To: <141274@nixpkgs.nixlore.dev>
+References: <141274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141266#issuecomment-940212885
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141274#pullrequestreview-776511794
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why use both `guess=$(nproc 2>/dev/null || true)` and the `guessParallelism()` function.
+Changes requested.
