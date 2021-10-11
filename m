@@ -1,40 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.tornado_4: 4.5.3 -> 6.1
-Date: Mon, 11 Oct 2021 16:37:22 +0000
-Message-ID: <141269.patch.e64e2c812ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <141269@nixpkgs.nixlore.dev>
-References: <141269@nixpkgs.nixlore.dev>
+Subject: zcat from gzip and ncompress conflict
+Date: Mon, 11 Oct 2021 16:38:04 +0000
+Message-ID: <141270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141269/commits/e64e2c812ea9d61357a2954e871587773323e639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141270
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tornado/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/tornado/4.nix b/pkgs/development/python-modules/tornado/4.nix
-index da86c7037b92..aaca330ae9b1 100644
---- a/pkgs/development/python-modules/tornado/4.nix
-+++ b/pkgs/development/python-modules/tornado/4.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "tornado";
--  version = "4.5.3";
-+  version = "6.1";
- 
-   propagatedBuildInputs = lib.optionals isPy27 [ backports_abc certifi singledispatch backports_ssl_match_hostname futures ];
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d";
-+    sha256 = "33c6e81d7bd55b468d2e793517c909b139960b6c790a60b7991b9b6b76fb9791";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+The `gzip` and `ncompress` packages both provide an implementation of `zcat` that is incompatible. This is leading to some trouble when having both packages installed and executing shell scripts that expect `zcat` to be present in the path.
+
+Since `ncompress` isn't that widely used I would recommend to either remove `zcat` from `ncompress` (it is a symbolic link anyway) or to rename it to `zcat-ncompress`.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `ncompress` and `gzip`
+2. run `zcat` on a gzip compressed file (example: some `tar.gz`)
+
+### Additional context
+There might be valid use cases where `zcat` from `ncompress` is used, for example for very old shell scripts dating back to the early 1990s or earlier. These days the default `zcat` is expected to be from `gzip` and other distributions (like Fedora) do not seem to be creating the `zcat` symlink for `ncompress`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141270
