@@ -1,46 +1,63 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Mon, 11 Oct 2021 07:45:31 +0000
-Message-ID: <141240@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nixos/openldap: run in foreground mode
+Date: Mon, 11 Oct 2021 07:45:32 +0000
+Message-ID: <141240.patch.1e3826a98bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <141240@nixpkgs.nixlore.dev>
+References: <141240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240/commits/1e3826a98bd923d78cc6dafbc96e78c0b7a398a9
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changes
-- Run OpenLDAP in [foreground](https://www.openldap.net/lists/openldap-technical/201908/msg00040.html)
-- Use systemd's `StateDirectory` to create configuration dir (if it is the default config dir), and database dirs (if they are located under `/var/lib/openldap`)
-- Forbid setting declarativeContents for database whos directory is not under `/var/lib/openldap` to avoid accidentally `rm -rf` of the whole directory
-- Run both the prestart script and slapd as unprivileged user instead of root
-- Change the default config directory to `/var/lib/openldap/slapd.d`
-
-cc @kwohlfahrt
-
-Todos
-- [x] Test on my machine
-- [x] Fix tests
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141240
-base-commit: 15847b4b4fc260fb400880aa3cbee65a65f252c5
+ nixos/modules/services/databases/openldap.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+index 2c1e25d43084..af2d5ef49562 100644
+--- a/nixos/modules/services/databases/openldap.nix
++++ b/nixos/modules/services/databases/openldap.nix
+@@ -208,8 +208,7 @@ in {
+         default = null;
+         description = ''
+           Use this config directory instead of generating one from the
+-          <literal>settings</literal> option. Overrides all NixOS settings. If
+-          you use this option,ensure `olcPidFile` is set to `/run/slapd/slapd.conf`.
++          <literal>settings</literal> option. Overrides all NixOS settings.
+         '';
+         example = "/var/db/slapd.d";
+       };
+@@ -259,7 +258,6 @@ in {
+       attrs = {
+         objectClass = "olcGlobal";
+         cn = "config";
+-        olcPidFile = "/run/slapd/slapd.pid";
+       };
+       children."cn=schema".attrs = {
+         cn = "schema";
+@@ -286,9 +284,6 @@ in {
+           chown -R "${cfg.user}:${cfg.group}" ${dataDir}
+         '';
+       in ''
+-        mkdir -p /run/slapd
+-        chown -R "${cfg.user}:${cfg.group}" /run/slapd
+-
+         mkdir -p ${lib.escapeShellArg configDir} ${lib.escapeShellArgs (lib.attrValues dataDirs)}
+         chown "${cfg.user}:${cfg.group}" ${lib.escapeShellArg configDir} ${lib.escapeShellArgs (lib.attrValues dataDirs)}
+ 
+@@ -303,11 +298,9 @@ in {
+       '';
+       serviceConfig = {
+         ExecStart = lib.escapeShellArgs ([
+-          "${openldap}/libexec/slapd" "-u" cfg.user "-g" cfg.group "-F" configDir
++          "${openldap}/libexec/slapd" "-d" "0" "-u" cfg.user "-g" cfg.group "-F" configDir
+           "-h" (lib.concatStringsSep " " cfg.urlList)
+         ]);
+-        Type = "forking";
+-        PIDFile = cfg.settings.attrs.olcPidFile;
+       };
+     };
+ 
