@@ -1,26 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "markpash" <markpash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added support for TPM to OVMF
-Date: Mon, 11 Oct 2021 19:58:59 +0000
-Message-ID: <141236.rc726535290@nixpkgs.nixlore.dev>
-In-Reply-To: <141236.rc726522406@nixpkgs.nixlore.dev>
-References: <141236@nixpkgs.nixlore.dev> <141236.rc726522406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
+Date: Mon, 11 Oct 2021 19:59:10 +0000
+Message-ID: <141284.c940400602@nixpkgs.nixlore.dev>
+In-Reply-To: <141284@nixpkgs.nixlore.dev>
+References: <141284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236#discussion_r726535290
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-940400602
+X-GitHub-Login: markpash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20914,6 +20914,7 @@ with pkgs;
->    OVMF = callPackage ../applications/virtualization/OVMF { };
->    OVMF-CSM = OVMF.override { csmSupport = true; };
->    OVMF-secureBoot = OVMF.override { secureBoot = true; };
-> +  OVMF-secureBootTpm = OVMF.override { secureBoot = true; tpmSupport = true; };
-
-I tried to test running my VM that is using `OVMF.override { secureBoot = true; }` and changing it to `OVMF.override { csmSupport = true; secureBoot = true; tpmSupport = true; httpSupport = true; }`  (that would be a `OVMFFull`), and well, it resulted in a black-screen on my VM.
-
-However, testing `OVMF-secureBootTpm` after the rebase (it worked before) also resulted in a black screen now, while before I tested and it worked. So maybe the problem here is just the bump of the OVMF, and cleaning the `vm_VARS` should be fine.
-
-WDYT @SuperSandro2000 ? I think both adding TPM to `OVMF-secureBoot` or creating a new `OVMFFull` and removing the rest are good approaches.
+BTF should be kept IMO, but there's probably some other configs that we've forgotten to set which could reduce the size, maybe we could test them out before disabling BTF? Keeping BTF by default is the way to go, it's not a "debug only" feature.
