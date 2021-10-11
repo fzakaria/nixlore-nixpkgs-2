@@ -1,36 +1,40 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] samtools: 1.11 -> 1.13
-Date: Mon, 11 Oct 2021 23:26:39 +0000
-Message-ID: <141301.patch.02a1a2b3c81a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pysam: 0.16.0.1 -> 0.17.0
+Date: Mon, 11 Oct 2021 23:26:40 +0000
+Message-ID: <141301.patch.ddf8d9a0d4f1@nixpkgs.nixlore.dev>
 In-Reply-To: <141301@nixpkgs.nixlore.dev>
 References: <141301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141301/commits/02a1a2b3c81a8a93bbc75046804cfe4e90f1bced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141301/commits/ddf8d9a0d4f19bfe5d009ac15af53aea4abfeb1d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/samtools/default.nix | 4 ++--
+ pkgs/development/python-modules/pysam/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
-index 20d9565bce44..99210092a154 100644
---- a/pkgs/applications/science/biology/samtools/default.nix
-+++ b/pkgs/applications/science/biology/samtools/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
+index 31e01e83dbf6..41cdcad20385 100644
+--- a/pkgs/development/python-modules/pysam/default.nix
++++ b/pkgs/development/python-modules/pysam/default.nix
+@@ -15,7 +15,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "samtools";
--  version = "1.11";
-+  version = "1.13";
+ buildPythonPackage rec {
+   pname   = "pysam";
+-  version = "0.16.0.1";
++  version = "0.17.0";
  
-   src = fetchurl {
-     url = "https://github.com/samtools/samtools/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "1dp5wknak4arnw5ghhif9mmljlfnw5bgm91wib7z0j8wdjywx0z2";
-+    sha256 = "sha256-YWyi4FHMgAmh6cAc/Yx8r4twkW3f9m87dpFAeUZfjGA=";
+   # Fetching from GitHub instead of PyPi cause the 0.13 src release on PyPi is
+   # missing some files which cause test failures.
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "pysam-developers";
+     repo = "pysam";
+     rev = "v${version}";
+-    sha256 = "168bwwm8c2k22m7paip8q0yajyl7xdxgnik0bgjl7rhqg0majz0f";
++    sha256 = "sha256-RDeBq6pwBGCBNIn8YOPQr96GuL6FKEYeLAPQD6XN0iE=";
    };
  
-   nativeBuildInputs = [ perl ];
+   nativeBuildInputs = [ samtools ];
