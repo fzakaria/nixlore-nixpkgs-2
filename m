@@ -1,15 +1,20 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: cran and bioc package bump
-Date: Mon, 11 Oct 2021 04:13:27 +0000
-Message-ID: <137751.c939665074@nixpkgs.nixlore.dev>
-In-Reply-To: <137751@nixpkgs.nixlore.dev>
-References: <137751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: 1.5.1 -> 1.5.2
+Date: Mon, 11 Oct 2021 07:03:20 +0000
+Message-ID: <137847.r775867599@nixpkgs.nixlore.dev>
+In-Reply-To: <137847@nixpkgs.nixlore.dev>
+References: <137847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137751#issuecomment-939665074
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137847#pullrequestreview-775867599
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mentioning @jbedo in case that makes the notification easier to see
+Approved.
+
+Built on x86-64-linux: hikari ly lighttpd libpam-wrapper pam
+Changelog looks fairly innocuous
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
