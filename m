@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pooch: 1.5.1 -> 1.5.2
-Date: Mon, 11 Oct 2021 12:25:43 +0000
-Message-ID: <141253.patch.c3d52feab242@nixpkgs.nixlore.dev>
-In-Reply-To: <141253@nixpkgs.nixlore.dev>
-References: <141253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sumneko-lua-language-server: 2.4.1 -> 2.4.2
+Date: Mon, 11 Oct 2021 12:34:40 +0000
+Message-ID: <141254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141253/commits/c3d52feab24205c7caf6b6d9b568dc37768e11b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141254
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pooch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pooch/default.nix b/pkgs/development/python-modules/pooch/default.nix
-index d9c8dda1354f..3b7ddaf28019 100644
---- a/pkgs/development/python-modules/pooch/default.nix
-+++ b/pkgs/development/python-modules/pooch/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "pooch";
--  version = "1.5.1";
-+  version = "1.5.2";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "57ab0c43e9c5bd81227b08b9931435d71c118cd53339cc5925123a740f40b312";
-+    sha256 = "5969b2f1defbdc405df932767e05e0b536e2771c27f1f95d7f260bc99bf13581";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+After a few attempts I got the package finally working again. There are two main.lua files now and the first one sets up the `package.path`. The files need to be put into the correct directory hierarchy. I ended up translating the `package()` phase from the official Arch [PKGBUILD](https://github.com/archlinux/svntogit-community/tree/packages/lua-language-server/trunk
+) which did the trick. This has the advantage that in the future we can simply diff our version against the Arch one if they happened to be faster than us.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141254
+base-commit: 80d606efb79adc59caba44dc31706efc993a1878
