@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoaudit: init at 0.1.1
-Date: Mon, 11 Oct 2021 12:00:14 +0000
-Message-ID: <141252.c939963560@nixpkgs.nixlore.dev>
-In-Reply-To: <141252@nixpkgs.nixlore.dev>
-References: <141252@nixpkgs.nixlore.dev>
+Subject: Re: darwin is missing pgrep and pkill
+Date: Mon, 11 Oct 2021 12:03:57 +0000
+Message-ID: <141157.c939966605@nixpkgs.nixlore.dev>
+In-Reply-To: <141157@nixpkgs.nixlore.dev>
+References: <141157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141252#issuecomment-939963560
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141157#issuecomment-939966605
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141252` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I agree it is better for the commands to be entirely missing than to be present but behave incorrectly.
 
-  1 package built:
-
-- mongoaudit
+I did not hit any issues with them missing as dependencies of something else, I just needed to use `pgrep` on macOS, and found out it wasn't part of `nixpkgs.procps` as it is on Linux.
