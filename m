@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.17 -> 6.18
-Date: Mon, 11 Oct 2021 13:58:01 +0000
-Message-ID: <139413.closed.1633960681@nixpkgs.nixlore.dev>
-In-Reply-To: <139413@nixpkgs.nixlore.dev>
-References: <139413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
+Date: Mon, 11 Oct 2021 20:59:02 +0000
+Message-ID: <139144.merged.1633985942@nixpkgs.nixlore.dev>
+In-Reply-To: <139144@nixpkgs.nixlore.dev>
+References: <139144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139413
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e859225ee5b91deb88479760d697cf97a3167836.
