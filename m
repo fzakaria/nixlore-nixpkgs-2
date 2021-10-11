@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.4.1 -> 2.4.2
-Date: Mon, 11 Oct 2021 13:02:02 +0000
-Message-ID: <141254.merged.1633957322@nixpkgs.nixlore.dev>
-In-Reply-To: <141254@nixpkgs.nixlore.dev>
-References: <141254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
+Date: Mon, 11 Oct 2021 13:02:59 +0000
+Message-ID: <141221.rc726098114@nixpkgs.nixlore.dev>
+In-Reply-To: <141221@nixpkgs.nixlore.dev>
+References: <141221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r726098114
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b47f25b011efee1a88b7b6b3805e7cf2e01c153d.
+> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
+> @@ -16,11 +16,6 @@ let
+>    };
+>    getFunctorFn = fn: if builtins.typeOf fn == "set" then fn.__functor else fn;
+>  
+> -  # Map SPDX identifiers to license names
+> -  spdxLicenses = lib.listToAttrs (lib.filter (pair: pair.name != null) (builtins.map (v: { name = if lib.hasAttr "spdxId" v then v.spdxId else null; value = v; }) (lib.attrValues lib.licenses)));
+> -  # Get license by id falling back to input string
+> -  getLicenseBySpdxId = spdxId: spdxLicenses.${spdxId} or spdxId;
+> -
+
+This needs to be upstreamed first.
