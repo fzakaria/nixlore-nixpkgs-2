@@ -1,15 +1,24 @@
-From: "tomcur" <tomcur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rPackages.R_cache: fix build
-Date: Mon, 11 Oct 2021 10:20:14 +0000
-Message-ID: <129746.c939893041@nixpkgs.nixlore.dev>
-In-Reply-To: <129746@nixpkgs.nixlore.dev>
-References: <129746@nixpkgs.nixlore.dev>
+Date: Mon, 11 Oct 2021 13:19:14 +0000
+Message-ID: <129746.rc726111046@nixpkgs.nixlore.dev>
+In-Reply-To: <129746.patch.6eeb710d5c8f@nixpkgs.nixlore.dev>
+References: <129746@nixpkgs.nixlore.dev> <129746.patch.6eeb710d5c8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129746#issuecomment-939893041
-X-GitHub-Login: tomcur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129746#discussion_r726111046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jbedo I had missed your requested changes; thank you for handling this!
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -640,6 +673,9 @@ let
+>      "x12GUI"
+>    ];
+>  
+> +  packagesRequiringHome = [
+> +  ];
+> +
+
+This can be removed now, right?
