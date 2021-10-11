@@ -1,27 +1,36 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/git: add lfs option to allow enabling and installing lfs easily
-Date: Mon, 11 Oct 2021 16:14:09 +0000
-Message-ID: <141255.rc726276753@nixpkgs.nixlore.dev>
-In-Reply-To: <141255.rc726118767@nixpkgs.nixlore.dev>
-References: <141255@nixpkgs.nixlore.dev> <141255.rc726118767@nixpkgs.nixlore.dev>
+Date: Mon, 11 Oct 2021 16:19:15 +0000
+Message-ID: <141255.rc726286553@nixpkgs.nixlore.dev>
+In-Reply-To: <141255.patch.c84b55bbe686@nixpkgs.nixlore.dev>
+References: <141255@nixpkgs.nixlore.dev> <141255.patch.c84b55bbe686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141255#discussion_r726276753
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141255#discussion_r726286553
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
-> @@ -31,15 +31,40 @@ in
+> @@ -31,15 +31,39 @@ in
 > [...]
-> +      environment.etc.gitconfig = mkIf (cfg.config != {}) {
-> +        text = generators.toGitINI cfg.config;
+> +
+> +        package = mkOption {
+> +          type = types.package;
+> +          default = pkgs.git-lfs;
+> +          defaultText = literalExpression "pkgs.git-lfs";
+> +          description = "The git-lfs package to use";
+> +        };
 > +      };
-> +    })
-> +    (mkIf cfg.lfs.enable {
-> +      environment.systemPackages = [ cfg.lfs.package ];
-> +      programs.git.config = {
-> +        "filter \"lfs\"" = {
 
-not sure but I think calling recursive update on a config key whose value we set causes infinite recursion error (or generally whenever the value is used and set in the same file)
+```suggestion
+      };
+
+      finalConfig = mkOption {
+        type = types.attrs;
+        visible = false;
+        readOnly = true;
+        description = "Resulting git config";
+      };
+```
