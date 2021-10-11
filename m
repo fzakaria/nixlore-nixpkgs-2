@@ -1,35 +1,34 @@
-From: "seandheath" <seandheath@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jellyfin: NVENC ffmpeg fails when called by jellyfin but works as user
-Date: Mon, 11 Oct 2021 22:27:45 +0000
-Message-ID: <141298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libadwaita: 1.0.0-alpha.2 -> 1.0.0.alpha.3
+Date: Mon, 11 Oct 2021 22:37:35 +0000
+Message-ID: <141299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141298
-X-GitHub-Login: seandheath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141299
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Enabled Nvidia NVENC on Jellyfin. The transcoding command works when run as a user but Jellyfin logs show an error `no CUDA-capable device is detected`
+###### Motivation for this change
 
-### Steps to reproduce
-1. Enable Nvidia NVENC on Jellyfin in settings > admin dashboard > playback
-2. Play movie through web client
-3. Look at ffmpeg log and see that it fails because `no CUDA-capable device is detected`
-4. Copy the ffmpeg command from near the top of the log file
-5. Run the ffmpeg command using `sudo -u jellyfin <command>`
-6. ffmpeg command appears to work correctly
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.71, NixOS, 21.05.3740.ce7a1190a0f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.15`
- - channels(root): `"nixos-21.05.3740.ce7a1190a0f"`
- - channels(user): `"home-manager-21.05, nixgl, nixos-unstable-21.11pre322215.9bf75dd50b7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141298
+GitHub: https://github.com/NixOS/nixpkgs/pull/141299
+base-commit: fd113b5833acf783b13a3f6bcd3d9f3d733abfd4
