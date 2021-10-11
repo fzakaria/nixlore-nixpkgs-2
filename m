@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.molecule{,-docker}: init
-Date: Mon, 11 Oct 2021 13:05:37 +0000
-Message-ID: <138849.rc726100106@nixpkgs.nixlore.dev>
-In-Reply-To: <138849.patch.d593b41c55f4@nixpkgs.nixlore.dev>
-References: <138849@nixpkgs.nixlore.dev> <138849.patch.d593b41c55f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: enable more features
+Date: Mon, 11 Oct 2021 15:19:18 +0000
+Message-ID: <138641.rc726212304@nixpkgs.nixlore.dev>
+In-Reply-To: <138641.patch.280e7b93bef6@nixpkgs.nixlore.dev>
+References: <138641@nixpkgs.nixlore.dev> <138641.patch.280e7b93bef6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138849#discussion_r726100106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138641#discussion_r726212304
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    pyyaml
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    pytest-mock
-> +    flaky
-> +    packaging
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10216,6 +10216,11 @@ with pkgs;
+>    unbound-full = unbound.override {
 
-Required at runtime https://github.com/ansible-community/ansible-compat/blob/edd23adcaf3b16944e93dfa55cbd3dde78bf2ece/src/ansible_compat/config.py#L11
+Why is this not unboundFull like other packages?
