@@ -1,18 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitlab: Improve support for GitLab Pages
-Date: Mon, 11 Oct 2021 00:26:49 +0000
-Message-ID: <135926.c939583750@nixpkgs.nixlore.dev>
-In-Reply-To: <135926@nixpkgs.nixlore.dev>
-References: <135926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
+Date: Mon, 11 Oct 2021 16:00:19 +0000
+Message-ID: <135966.rc726259696@nixpkgs.nixlore.dev>
+In-Reply-To: <135966@nixpkgs.nixlore.dev>
+References: <135966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135926#issuecomment-939583750
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r726259696
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this.
-I finally got around to reviewing this now and it looks mostly good, although AFAICT this doesn't allow for [pages with access control](https://docs.gitlab.com/ee/administration/pages/source.html#access-control) without putting secrets into the store, as is.
+> diff --git a/pkgs/servers/web-apps/wordpress/wordpress-core.nix b/pkgs/servers/web-apps/wordpress/wordpress-core.nix
+> @@ -0,0 +1,10 @@
+> [...]
+> +wordpress.overrideAttrs (oldAttrs: {
+> +  pname = "wordpress-core";
+> +
+> +  installPhase = oldAttrs.installPhase + ''
+> +    rm -r $out/share/wordpress/wp-content/plugins/*
+> +    rm -r $out/share/wordpress/wp-content/themes/*
+> +  '';
+> +})
 
-If you want me to, I can try to supply a patch for that.
+I think this should be an argument on the default package, that can then be toggled from the module.
