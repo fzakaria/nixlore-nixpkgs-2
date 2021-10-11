@@ -1,42 +1,77 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "Jade" <jade@witchof.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added support for TPM to OVMF
-Date: Mon, 11 Oct 2021 06:35:16 +0000
-Message-ID: <141236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] OVMF: add TPM2 support flags
+Date: Mon, 11 Oct 2021 06:35:17 +0000
+Message-ID: <141236.patch.0b92261d6a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <141236@nixpkgs.nixlore.dev>
+References: <141236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236/commits/0b92261d6a9dc256418e3dc0cde67b52b560a686
 X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Windows 11 requires TPM2 support. This patch adds TPM2 support to OVMF.
-
-Related to #141224 
-
-###### Things done
-* Added `tpmSupport` flag to `OVMF`
-* Added the corresponding build flags for TPM support
-
-Based on this gentoo patch:
-https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=7ece9892529e7690a1c763a4ab7f33046bc069ae
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141236
-base-commit: 94da5bc7adb5c0b9623f419b4a774d74a835b37d
+ pkgs/applications/virtualization/OVMF/default.nix | 6 ++++--
+ pkgs/top-level/aliases.nix                        | 2 ++
+ pkgs/top-level/all-packages.nix                   | 8 ++++++--
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index d8b6dfc2efaa..54378dbe13d3 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -2,6 +2,7 @@
+ , csmSupport ? false, seabios ? null
+ , secureBoot ? false
+ , httpSupport ? false
++, tpmSupport ? false
+ }:
+ 
+ assert csmSupport -> seabios != null;
+@@ -30,9 +31,10 @@ edk2.mkDerivation projectDscPath {
+   hardeningDisable = [ "format" "stackprotector" "pic" "fortify" ];
+ 
+   buildFlags =
+-    lib.optional secureBoot "-DSECURE_BOOT_ENABLE=TRUE"
++    lib.optional secureBoot "-D SECURE_BOOT_ENABLE=TRUE"
+     ++ lib.optionals csmSupport [ "-D CSM_ENABLE" "-D FD_SIZE_2MB" ]
+-    ++ lib.optionals httpSupport [ "-DNETWORK_HTTP_ENABLE=TRUE" "-DNETWORK_HTTP_BOOT_ENABLE=TRUE" ];
++    ++ lib.optionals httpSupport [ "-D NETWORK_HTTP_ENABLE=TRUE" "-D NETWORK_HTTP_BOOT_ENABLE=TRUE" ]
++    ++ lib.optionals tpmSupport [ "-D TPM_ENABLE" "-D TPM2_ENABLE" "-D TPM2_CONFIG_ENABLE"];
+ 
+   postPatch = lib.optionalString csmSupport ''
+     cp ${seabios}/Csm16.bin OvmfPkg/Csm/Csm16/Csm16.bin
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8e9edb67edbe..eb27fa94b62c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -615,6 +615,8 @@ mapAliases ({
+   osquery = throw "osquery has been removed."; # added 2019-11-24
+   osxfuse = macfuse-stubs; # added 2021-03-20
+   otter-browser = throw "otter-browser has been removed from nixpkgs, as it was unmaintained"; # added 2020-02-02
++  OVMF-CSM = throw "OVMF-CSM has been removed in favor of OVMFFull"; # added 2021-10-16
++  OVMF-secureBoot = throw "OVMF-secureBoot has been removed in favor of OVMFFull"; # added 2021-10-16
+   owncloudclient = owncloud-client;  # added 2016-08
+   ocz-ssd-guru = throw "ocz-ssd-guru has been removed due to there being no source available"; # added 2021-07-12
+   p11_kit = p11-kit; # added 2018-02-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6bd2c55fc7e3..83ef4fb4bea4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20912,8 +20912,12 @@ with pkgs;
+   qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
+ 
+   OVMF = callPackage ../applications/virtualization/OVMF { };
+-  OVMF-CSM = OVMF.override { csmSupport = true; };
+-  OVMF-secureBoot = OVMF.override { secureBoot = true; };
++  OVMFFull = callPackage ../applications/virtualization/OVMF {
++    secureBoot = true;
++    csmSupport = true;
++    httpSupport = true;
++    tpmSupport = true;
++  };
+ 
+   seabios = callPackage ../applications/virtualization/seabios { };
+ 
