@@ -1,15 +1,18 @@
-From: "jdreaver" <jdreaver@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowlarr: init at 0.1.1.978
-Date: Sun, 10 Oct 2021 21:38:09 +0000
-Message-ID: <136039.c939556966@nixpkgs.nixlore.dev>
-In-Reply-To: <136039@nixpkgs.nixlore.dev>
-References: <136039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitlab: Improve support for GitLab Pages
+Date: Mon, 11 Oct 2021 00:26:49 +0000
+Message-ID: <135926.c939583750@nixpkgs.nixlore.dev>
+In-Reply-To: <135926@nixpkgs.nixlore.dev>
+References: <135926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136039#issuecomment-939556966
-X-GitHub-Login: jdreaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135926#issuecomment-939583750
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks for your help (and everyone else that commented on this PR)!
+Thanks for working on this.
+I finally got around to reviewing this now and it looks mostly good, although AFAICT this doesn't allow for [pages with access control](https://docs.gitlab.com/ee/administration/pages/source.html#access-control) without putting secrets into the store, as is.
+
+If you want me to, I can try to supply a patch for that.
