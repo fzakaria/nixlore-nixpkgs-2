@@ -1,38 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging] Fix azure python packages
-Date: Mon, 11 Oct 2021 06:17:20 +0000
-Message-ID: <141235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.msal: unpin dependencies
+Date: Mon, 11 Oct 2021 06:17:21 +0000
+Message-ID: <141235.patch.63c1c9247600@nixpkgs.nixlore.dev>
+In-Reply-To: <141235@nixpkgs.nixlore.dev>
+References: <141235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141235/commits/63c1c92476002df0b5b5aede8ff457880a152810
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Made the fixes on python-unstable, rebased them onto staging
-
-cc @mweinelt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141235
-base-commit: ba27c024d340fa3f91d2803436292cc6c25d642f
+ pkgs/development/python-modules/msal/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
+index aa8daa1a2e8d..aaacce907927 100644
+--- a/pkgs/development/python-modules/msal/default.nix
++++ b/pkgs/development/python-modules/msal/default.nix
+@@ -21,6 +21,13 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
++  # we already have cryptography included, version bounds are causing issues
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "PyJWT[crypto]>=1.0.0,<3" "PyJWT" \
++      --replace "cryptography>=0.6,<38" "cryptography"
++  '';
++
+   # Tests assume Network Connectivity:
+   # https://github.com/AzureAD/microsoft-authentication-library-for-python/blob/e2958961e8ec16d0af4199f60c36c3f913497e48/tests/test_authority.py#L73
+   doCheck = false;
