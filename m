@@ -1,76 +1,34 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avizo: init at unstable-2021-07-21
-Date: Mon, 11 Oct 2021 19:02:28 +0000
-Message-ID: <141280.patch.18ad855d654f@nixpkgs.nixlore.dev>
-In-Reply-To: <141280@nixpkgs.nixlore.dev>
-References: <141280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zesarux: init at 10.0
+Date: Mon, 11 Oct 2021 19:04:53 +0000
+Message-ID: <141281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141280/commits/18ad855d654fcdf353506df4c85cbae097a67304
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141281
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/avizo/default.nix | 37 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/misc/avizo/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/avizo/default.nix b/pkgs/applications/misc/avizo/default.nix
-new file mode 100644
-index 000000000000..407dd7040637
---- /dev/null
-+++ b/pkgs/applications/misc/avizo/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchFromGitHub
-+, meson, ninja, pkg-config, vala
-+, gtk3, glib, gtk-layer-shell
-+, dbus, dbus-glib, librsvg
-+, gobject-introspection, gdk-pixbuf, wrapGAppsHook
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "avizo";
-+  version = "unstable-2021-07-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "misterdanb";
-+    repo = "avizo";
-+    rev = "7b3874e5ee25c80800b3c61c8ea30612aaa6e8d1";
-+    sha256 = "sha256-ixAdiAH22Nh19uK5GoAXtAZJeAfCGSWTcGbrvCczWYc=";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja pkg-config vala gobject-introspection wrapGAppsHook ];
-+
-+  buildInputs = [ dbus dbus-glib gdk-pixbuf glib gtk-layer-shell gtk3 librsvg ];
-+
-+  postInstall = ''
-+    substituteInPlace "$out"/bin/volumectl \
-+      --replace 'avizo-client' "$out/bin/avizo-client"
-+    substituteInPlace "$out"/bin/lightctl \
-+      --replace 'avizo-client' "$out/bin/avizo-client"
-+  '';
-+
-+  meta = with lib; {
-+    description = "A neat notification daemon for Wayland";
-+    homepage = "https://github.com/misterdanb/avizo";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.berbiche ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bd2c55fc7e3..07bc22bbad4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23598,6 +23598,8 @@ with pkgs;
- 
-   av-98 = callPackage ../applications/networking/browsers/av-98 { };
- 
-+  avizo = callPackage ../applications/misc/avizo { };
-+
-   avocode = callPackage ../applications/graphics/avocode {};
- 
-   azpainter = callPackage ../applications/graphics/azpainter { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141281
+base-commit: b6ba0f59ca8ce1f809613e22b39a26dc0ea3b406
