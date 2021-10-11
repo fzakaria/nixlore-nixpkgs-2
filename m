@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS kernel modules have ballooned in size
-Date: Mon, 11 Oct 2021 20:04:56 +0000
-Message-ID: <140851.c940403981@nixpkgs.nixlore.dev>
-In-Reply-To: <140851@nixpkgs.nixlore.dev>
-References: <140851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] haskellPackages: update stackage and hackage
+Date: Mon, 11 Oct 2021 20:07:11 +0000
+Message-ID: <140962.merged.1633982831@nixpkgs.nixlore.dev>
+In-Reply-To: <140962@nixpkgs.nixlore.dev>
+References: <140962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140851#issuecomment-940403981
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140962
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  This is a big problem for ZFS users with small /boot partitions, because assuming a zpool is the rest of the disk, it's not possible to shrink the zpool to add more space to /boot, so updates are just impossible.
+Merged into master as 2cdd608fab0af07647da29634627a42852a8c97f.
