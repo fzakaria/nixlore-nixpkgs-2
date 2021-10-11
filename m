@@ -1,46 +1,31 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib/types: add attrsRec which is attrs but with recursiveUpdate
-Date: Mon, 11 Oct 2021 16:51:07 +0000
-Message-ID: <141274.patch.6e3f350bf032@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/git: use attrsRec
+Date: Mon, 11 Oct 2021 16:51:08 +0000
+Message-ID: <141274.patch.ad511e8a2cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <141274@nixpkgs.nixlore.dev>
 References: <141274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141274/commits/6e3f350bf0320a1667ec2b09c13d661c871a5bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141274/commits/ad511e8a2cd82fba0267459aa44a0b706e0fe87d
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This type fixes trouble that occurs when nested attrsets are used
 ---
- lib/types.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/modules/programs/git.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index c2532065d7ea..645c48e4cd6a 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -41,6 +41,7 @@ let
-     mapAttrs
-     optionalAttrs
-     zipAttrsWith
-+    recursiveUpdate
-     ;
-   inherit (lib.options)
-     getFiles
-@@ -344,6 +345,14 @@ rec {
-       emptyValue = { value = {}; };
-     };
+diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
+index 6c60daf21f9f..58c05879bea8 100644
+--- a/nixos/modules/programs/git.nix
++++ b/nixos/modules/programs/git.nix
+@@ -20,7 +20,7 @@ in
+       };
  
-+    attrsRec = mkOptionType {
-+      name = "attrs";
-+      description = "attribute set (merged recursively)";
-+      check = isAttrs;
-+      merge = loc: foldl' (res: def: recursiveUpdate res def.value) {};
-+      emptyValue = { value = {}; };
-+    };
-+
-     # derivation is a reserved keyword.
-     package = mkOptionType {
-       name = "package";
+       config = mkOption {
+-        type = types.attrs;
++        type = types.attrsRec;
+         default = { };
+         example = {
+           init.defaultBranch = "main";
