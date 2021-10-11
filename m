@@ -1,31 +1,76 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] haskellPackages.git-annex: update sha256 for 8.20211011
-Date: Mon, 11 Oct 2021 20:11:25 +0000
-Message-ID: <141286.patch.05482d2a1b6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] haskellPackages.procex: only execute tests if Kernel >= 5.9
+Date: Mon, 11 Oct 2021 20:11:26 +0000
+Message-ID: <141286.patch.bde22ab96ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <141286@nixpkgs.nixlore.dev>
 References: <141286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141286/commits/05482d2a1b6d3d22cdddd1eb386b826659f1f9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141286/commits/bde22ab96ee446cb34f8f503cdea421b4208c217
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The compile time check for close_range support is broken fundamentally
+at the moment (linux-headers is always 5.14, so it'll always assume
+close_range is available, upstream is aware of this issue). As a
+workaround, we disable the test suite if the kernel on the builder is
+too old, allowing the package to still be built.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../configuration-hackage2nix/broken.yaml       |  1 -
+ .../haskell-modules/configuration-nix.nix       | 17 +++++++++++++++++
+ .../haskell-modules/hackage-packages.nix        |  2 --
+ 3 files changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 997ca59e7fb2..812029e5974d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -64,7 +64,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "1022ff2x9jvi2a0820lbgmmh54cxh1vbn0qfdwr50w7ggvjp88i6";
-+      sha256 = "1yn84q0iy81b2sczbf4gx8b56f9ghb9kgwjc0n7l5xn5lb2wqlqa";
-       # delete android and Android directories which cause issues on
-       # darwin (case insensitive directory). Since we don't need them
-       # during the build process, we can delete it to prevent a hash
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index dc37849d3594..c1c42b29a8fd 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3846,7 +3846,6 @@ broken-packages:
+   - process-leksah
+   - process-listlike
+   - processmemory
+-  - procex
+   - procrastinating-variable
+   - procstat
+   - prof2pretty
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index bdb1a8dda491..5fc968ccddeb 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -978,4 +978,21 @@ self: super: builtins.intersectAttrs super {
+     doCheck = with pkgs.stdenv; hostPlatform == buildPlatform
+       && buildPlatform.isx86;
+   };
++
++  # procex relies on close_range which has been introduced in Linux 5.9,
++  # the test suite seems to force the use of this feature (or the fallback
++  # mechanism is broken), so we can't run the test suite on machines with a
++  # Kernel < 5.9. To check for this, we use uname -r to obtain the Kernel
++  # version and sort -V to compare against our minimum version. If the
++  # Kernel turns out to be older, we disable the test suite.
++  procex = overrideCabal super.procex (drv: {
++    postConfigure = ''
++      minimumKernel=5.9
++      higherVersion=`printf "%s\n%s\n" "$minimumKernel" "$(uname -r)" | sort -rV | head -n1`
++      if [[ "$higherVersion" = "$minimumKernel" ]]; then
++        echo "Used Kernel doesn't support close_range, disabling tests"
++        unset doCheck
++      fi
++    '' + (drv.postConfigure or "");
++  });
+ }
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0159dce2623f..e6934a33925c 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -215225,8 +215225,6 @@ self: {
+        testHaskellDepends = [ async base bytestring hspec unix ];
+        description = "Ergonomic process launching with extreme flexibility and speed";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "procrastinating-structure" = callPackage
