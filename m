@@ -1,15 +1,26 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-gear: 21.08.1 -> 21.08.2
-Date: Mon, 11 Oct 2021 14:38:25 +0000
-Message-ID: <141127.c940090926@nixpkgs.nixlore.dev>
-In-Reply-To: <141127@nixpkgs.nixlore.dev>
-References: <141127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
+Date: Mon, 11 Oct 2021 14:42:51 +0000
+Message-ID: <141221.rc726182141@nixpkgs.nixlore.dev>
+In-Reply-To: <141221.rc726098114@nixpkgs.nixlore.dev>
+References: <141221@nixpkgs.nixlore.dev> <141221.rc726098114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141127#issuecomment-940090926
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r726182141
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, yes, I understand, but it seems to me that staging is currently taking quite a while to get even to unstable; these are just patch releases, which could contain security and bug fixes but should not break anything; anyway, 800 packages is definitely some work, let's hope these kind of bumps makes it on a reasonable time. I'll rebase.
+> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
+> @@ -16,11 +16,6 @@ let
+>    };
+>    getFunctorFn = fn: if builtins.typeOf fn == "set" then fn.__functor else fn;
+>  
+> -  # Map SPDX identifiers to license names
+> -  spdxLicenses = lib.listToAttrs (lib.filter (pair: pair.name != null) (builtins.map (v: { name = if lib.hasAttr "spdxId" v then v.spdxId else null; value = v; }) (lib.attrValues lib.licenses)));
+> -  # Get license by id falling back to input string
+> -  getLicenseBySpdxId = spdxId: spdxLicenses.${spdxId} or spdxId;
+> -
+
+Got it. Thanks a lot!
