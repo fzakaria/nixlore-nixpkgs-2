@@ -1,38 +1,44 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.functor-combinators: unbreak
-Date: Mon, 11 Oct 2021 17:54:07 +0000
-Message-ID: <141278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.functor-combinators: unbreak
+Date: Mon, 11 Oct 2021 17:54:08 +0000
+Message-ID: <141278.patch.dea3e6b6bc59@nixpkgs.nixlore.dev>
+In-Reply-To: <141278@nixpkgs.nixlore.dev>
+References: <141278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141278/commits/dea3e6b6bc597370bd05e50ad2e8c19d181b5b58
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `functor-combinators` package is marked as broken, however it builds without errors (now).
-
-It would be great if we could add the `hacktoberfest-accepted` label for this PR :heart:
-EDIT: seems like I can do it myself, so I added it, but feel free to remove if you have any concerns
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package builds without any errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141278
-base-commit: e0ac27c6042622e0bb880818a22d509c45f39523
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 7471021f0a91..dc37849d3594 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1534,7 +1534,6 @@ broken-packages:
+   - funcons-values
+   - function-instances-algebra
+   - functor
+-  - functor-combinators
+   - functor-friends
+   - functor-infix
+   - functorm
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7d8e69f2b7ff..f0b7651cf08f 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -98850,7 +98850,6 @@ self: {
+        description = "Tools for functor combinator-based program design";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "functor-combinators_0_4_1_0" = callPackage
