@@ -1,20 +1,15 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDL for emscripten: emscriptenPackages.SDL2
-Date: Mon, 11 Oct 2021 09:33:59 +0000
-Message-ID: <141246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.2.0 -> 3.2.1
+Date: Mon, 11 Oct 2021 10:29:57 +0000
+Message-ID: <141132.merged.1633948197@nixpkgs.nixlore.dev>
+In-Reply-To: <141132@nixpkgs.nixlore.dev>
+References: <141132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141246
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141132
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-I am building some project with Nix that requires `em++ -USE_SDL=2`. This causes Emscripten to download SDL, which breaks the sandbox rules of not using the internet.
-
-If I understand correctly, `empscriptenPackages` is the way to provide these dependencies locally so emscripten does not go online to fetch them and be hermetic. SDL2 seems to be missing there. Or am I missing something?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141246
+Merged into master as 80d606efb79adc59caba44dc31706efc993a1878.
