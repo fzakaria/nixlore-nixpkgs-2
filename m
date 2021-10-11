@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi: 19.1 -> 19.2
-Date: Mon, 11 Oct 2021 03:23:10 +0000
-Message-ID: <141049.merged.1633922590@nixpkgs.nixlore.dev>
-In-Reply-To: <141049@nixpkgs.nixlore.dev>
-References: <141049@nixpkgs.nixlore.dev>
+Subject: Re: bbr cannot be used on default kernel for `aarch64`, `CONFIG_TCP_CONG_BBR` is not set
+Date: Mon, 11 Oct 2021 03:24:03 +0000
+Message-ID: <141051.c939648264@nixpkgs.nixlore.dev>
+In-Reply-To: <141051@nixpkgs.nixlore.dev>
+References: <141051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141049
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141051#issuecomment-939648264
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc891a48b0b01e5f0ec14d7ec5b1edae09b1873.
+I also set up an `amd64` box with the same config and find that I can set bbr. It's wired. I tried to `grep` nixpkgs but didn't find out what cause the difference.
