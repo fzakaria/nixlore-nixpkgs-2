@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
-Date: Mon, 11 Oct 2021 20:02:51 +0000
-Message-ID: <141284.c940402629@nixpkgs.nixlore.dev>
+Date: Mon, 11 Oct 2021 20:04:20 +0000
+Message-ID: <141284.c940403630@nixpkgs.nixlore.dev>
 In-Reply-To: <141284@nixpkgs.nixlore.dev>
 References: <141284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-940402629
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-940403630
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should ask zfs upstream why btf blows up their module.
+I'd prefer if we disabled it for the time being though.
