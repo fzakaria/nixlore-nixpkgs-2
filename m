@@ -1,17 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin is missing pgrep and pkill
-Date: Mon, 11 Oct 2021 12:03:57 +0000
-Message-ID: <141157.c939966605@nixpkgs.nixlore.dev>
-In-Reply-To: <141157@nixpkgs.nixlore.dev>
-References: <141157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: add qemuOvmfPackage option
+Date: Mon, 11 Oct 2021 12:04:50 +0000
+Message-ID: <141115.c939967441@nixpkgs.nixlore.dev>
+In-Reply-To: <141115@nixpkgs.nixlore.dev>
+References: <141115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141157#issuecomment-939966605
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141115#issuecomment-939967441
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree it is better for the commands to be entirely missing than to be present but behave incorrectly.
+> This looks good to me! I'm also looking into making life easier for Win11 libvirt guests (#141224, #141236, #141242) and this would be very useful.
 
-I did not hit any issues with them missing as dependencies of something else, I just needed to use `pgrep` on macOS, and found out it wasn't part of `nixpkgs.procps` as it is on Linux.
+Nice. I actually had the same issue with software TPM, however since my motherboard supports TPM 2.0 I simply decided to passthrough it to the VM.
