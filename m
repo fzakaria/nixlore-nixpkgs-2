@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ocamlPackages.tezos-*: 8.3 -> 10.2
-Date: Sat, 09 Oct 2021 19:26:17 +0000
-Message-ID: <134424.rc725526760@nixpkgs.nixlore.dev>
-In-Reply-To: <134424.patch.4282e2f5394f@nixpkgs.nixlore.dev>
-References: <134424@nixpkgs.nixlore.dev> <134424.patch.4282e2f5394f@nixpkgs.nixlore.dev>
+Date: Mon, 11 Oct 2021 09:20:39 +0000
+Message-ID: <134424.rc725941160@nixpkgs.nixlore.dev>
+In-Reply-To: <134424.rc725526760@nixpkgs.nixlore.dev>
+References: <134424@nixpkgs.nixlore.dev> <134424.rc725526760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424#discussion_r725526760
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134424#discussion_r725941160
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -else
 > -
 
-Removing this is wrong.
+Why is it wrong? It now works on `4.12` right?
