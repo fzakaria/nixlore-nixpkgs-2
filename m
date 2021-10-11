@@ -1,22 +1,27 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hushboard: init at 2021-03-17
-Date: Mon, 11 Oct 2021 14:05:01 +0000
-Message-ID: <140682.rc726149762@nixpkgs.nixlore.dev>
-In-Reply-To: <140682.rc722866137@nixpkgs.nixlore.dev>
-References: <140682@nixpkgs.nixlore.dev> <140682.rc722866137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Mon, 11 Oct 2021 14:05:15 +0000
+Message-ID: <140627.rc726149971@nixpkgs.nixlore.dev>
+In-Reply-To: <140627.rc725662121@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev> <140627.rc725662121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140682#discussion_r726149762
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#discussion_r726149971
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/hushboard/default.nix b/pkgs/applications/audio/hushboard/default.nix
-> @@ -0,0 +1,69 @@
-> +{ lib
-> +, buildPythonApplication
-> +, fetchFromGitHub
-> +, wrapGAppsHook
+> diff --git a/pkgs/development/python-modules/qstylizer/default.nix b/pkgs/development/python-modules/qstylizer/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  version = "0.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "blambright";
+> +    repo = "qstylizer";
+> +    rev = version;
+> +    sha256 = "sha256-eEa7aItq6ZCcOsmEuTAh1F+a7YvOBPbGjoEVn685iWo=";
+> +    deepClone = true;
 
-is it now correct? or do you mean I should leave wrapGAppsHook at the top too?
+Removed.
