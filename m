@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonraker: unstable-2021-09-21 -> unstable-2021-10-03
-Date: Mon, 11 Oct 2021 17:41:29 +0000
-Message-ID: <140706.merged.1633974089@nixpkgs.nixlore.dev>
-In-Reply-To: <140706@nixpkgs.nixlore.dev>
-References: <140706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontdir: always link the font directory
+Date: Mon, 11 Oct 2021 17:42:20 +0000
+Message-ID: <140723.merged.1633974140@nixpkgs.nixlore.dev>
+In-Reply-To: <140723@nixpkgs.nixlore.dev>
+References: <140723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140706
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140723
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f49bcff68f69b485547296a1e5442832080e5893.
+Merged into master as 02fc8c236713b7a03e6cd1e97249d3f692b0404c.
