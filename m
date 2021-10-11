@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ausweisapp: init module with firewall option
-Date: Mon, 11 Oct 2021 15:34:49 +0000
-Message-ID: <136726.rc726225806@nixpkgs.nixlore.dev>
-In-Reply-To: <136726.patch.b20df24e2c3a@nixpkgs.nixlore.dev>
-References: <136726@nixpkgs.nixlore.dev> <136726.patch.b20df24e2c3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agi: 2.1.0-dev-20210820 -> 2.1.0-dev-20210902
+Date: Mon, 11 Oct 2021 18:39:20 +0000
+Message-ID: <136824.closed.1633977560@nixpkgs.nixlore.dev>
+In-Reply-To: <136824@nixpkgs.nixlore.dev>
+References: <136824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136726#discussion_r726225806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136824
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ausweisapp.nix b/nixos/modules/programs/ausweisapp.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    enable = mkOption {
-> +      description = ''
-> +        Whether to enable AusweisApp2.
-> +      '';
-> +      default = false;
-> +      type = lib.types.bool;
-> +    };
-> +    withSaC = mkOption {
-
-Should probably be `openFirewall` since `withSaC` somewhat shadows what it actually does.
+Closed without merging.
