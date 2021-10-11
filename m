@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ansible_2_11: 2.11.5 -> 2.11.6
-Date: Mon, 11 Oct 2021 19:06:51 +0000
-Message-ID: <141276.merged.1633979211@nixpkgs.nixlore.dev>
-In-Reply-To: <141276@nixpkgs.nixlore.dev>
-References: <141276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
+Date: Mon, 11 Oct 2021 19:07:48 +0000
+Message-ID: <141266.rc726510135@nixpkgs.nixlore.dev>
+In-Reply-To: <141266.patch.c39c2d68e6a8@nixpkgs.nixlore.dev>
+References: <141266@nixpkgs.nixlore.dev> <141266.patch.c39c2d68e6a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141266#discussion_r726510135
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20603d7dd60356500c7bead78988f96b11b8da53.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -659,14 +659,29 @@ unset _XDG_DATA_DIRS
+> [...]
+> +        else
+> +            expr "$n" + 2
+> +        fi
+> +    fi
+> +}
+> +
+> +# NIX_MAX_CORES is the optimal load average (when known).
+> +: ${NIX_MAX_CORES=$(guessParallelism)}
+
+What does the : in front?
