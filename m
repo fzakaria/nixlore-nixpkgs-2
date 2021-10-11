@@ -1,25 +1,36 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swtpm not in PATH for libvirtd
-Date: Mon, 11 Oct 2021 05:49:15 +0000
-Message-ID: <141224.c939700842@nixpkgs.nixlore.dev>
-In-Reply-To: <141224@nixpkgs.nixlore.dev>
-References: <141224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: tarball checksum changed underneath us
+Date: Mon, 11 Oct 2021 05:57:37 +0000
+Message-ID: <141231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141224#issuecomment-939700842
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141231
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with 
-```nix
-OVMF-secureBoot-TPM = pkgs.OVMF-secureBoot.overrideAttrs (oldAttrs: rec {
-    buildFlags = oldAttrs.buildFlags ++ [
-      "-D TPM_ENABLE"
-      "-D TPM2_ENABLE"
-      "-D TPM2_CONFIG_ENABLE"
-    ];
-  });
-  ```
-  and qemuOvmf's behavior manually replicated, I now have a VM that passes the windows 11 check (secureboot+TPM2)
+###### Motivation for this change
+
+Quickfix for new sha256.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141231
+base-commit: d5bbb6cd0eebd9de4dde88f3bc1c2d418261dffb
