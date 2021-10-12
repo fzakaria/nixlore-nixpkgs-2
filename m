@@ -1,36 +1,15 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.44.0 -> 1.45.0
-Date: Tue, 12 Oct 2021 17:29:05 +0000
-Message-ID: <141382.patch.cd5ff4fe245a@nixpkgs.nixlore.dev>
-In-Reply-To: <141382@nixpkgs.nixlore.dev>
-References: <141382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.mypy-boto3-s3: 1.18.58 -> 1.18.59
+Date: Tue, 12 Oct 2021 17:33:23 +0000
+Message-ID: <141375.merged.1634060003@nixpkgs.nixlore.dev>
+In-Reply-To: <141375@nixpkgs.nixlore.dev>
+References: <141375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141382/commits/cd5ff4fe245a7c1dfb574c6022185bcdcd909912
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index e87bead4b609..2cb081aea630 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -27,11 +27,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.44.0";
-+  version = "1.45.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-oH8FXHSa120/Fys21UJfAAFPehJxEbQ8Op98PYkK8dE=";
-+    sha256 = "sha256-t8+sLhpjwaehe+cUi9weUZNTJAfNq/fwBZbM4SYKfnM=";
-   };
- 
-   patches = [
+Merged into master as c13dcb504ad4618ca92a3b325b377ab9b8d4fedf.
