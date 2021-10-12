@@ -1,65 +1,93 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zz: unstable-2021-03-07 -> unstable-2021-05-04
-Date: Tue, 12 Oct 2021 10:59:19 +0000
-Message-ID: <141360.patch.a0bc1bfc5b79@nixpkgs.nixlore.dev>
-In-Reply-To: <141360@nixpkgs.nixlore.dev>
-References: <141360@nixpkgs.nixlore.dev>
+Subject: Re: mkShell: python ImportError: cannot import x, PYTHONPATH is not set
+Date: Tue, 12 Oct 2021 10:59:25 +0000
+Message-ID: <141359.c940899891@nixpkgs.nixlore.dev>
+In-Reply-To: <141359@nixpkgs.nixlore.dev>
+References: <141359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141360/commits/a0bc1bfc5b79bcbf49f34be13dcd8ae7e816bc2d
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141359#issuecomment-940899891
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by compiling hello example from upstream repository.
----
- pkgs/development/compilers/zz/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+### problem
 
-diff --git a/pkgs/development/compilers/zz/default.nix b/pkgs/development/compilers/zz/default.nix
-index a0bf9a9ad8ff..156a4c17bc2c 100644
---- a/pkgs/development/compilers/zz/default.nix
-+++ b/pkgs/development/compilers/zz/default.nix
-@@ -1,20 +1,27 @@
--{ lib, rustPlatform, fetchFromGitHub, makeWrapper, z3 }:
-+{ lib, rustPlatform, fetchFromGitHub, makeWrapper, z3, pkgsHostTarget }:
-+
-+let
-+  runtimeDeps = [
-+    z3
-+    pkgsHostTarget.targetPackages.stdenv.cc
-+  ];
-+in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zz";
--  version = "unstable-2021-03-07";
-+  version = "unstable-2021-05-04";
- 
-   # when updating, choose commit of the latest build on http://bin.zetz.it/
-   src = fetchFromGitHub {
-     owner = "zetzit";
-     repo = "zz";
--    rev = "d3fc968ba2ae6668f930e39077f9a90aecb9fdc4";
--    sha256 = "18p17lgwq6rq1n76sj0dwb32bpxflfd7knky1v0sgmaxfpaq04y3";
-+    rev = "18020b10b933cfe2fc7f2256b71e646889f9b1d2";
-+    sha256 = "01nlyyk1qxk76dq2hw3wpbjwkh27zzp6mpczjnxdpv6rxs7mc825";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  cargoSha256 = "03xdmm4993hqdb3cihjjv4n4mdk8lnlccva08fh6m1d56p807rni";
-+  cargoSha256 = "080rd8x4jsssnx4il80xcb81iw8pjcm70zckpa1hcijkw9104dgs";
- 
-   postPatch = ''
-     # remove search path entry which would reference /build
-@@ -26,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-     cp -r modules "$out/share/zz/"
- 
-     wrapProgram $out/bin/zz \
--      --prefix PATH ":" "${lib.getBin z3}/bin" \
-+      --prefix PATH ":" "${lib.makeBinPath runtimeDeps}" \
-       --suffix ZZ_MODULE_PATHS ":" "$out/share/zz/modules"
-   '';
- 
+`scipy` is installed globally in `/run/current-system/sw/lib/python3.8/site-packages`
+```nix
+# /etc/nixos/configuration.nix
+{
+  environment.systemPackages = with pkgs; [
+    python38Packages.scipy
+  ];
+}
+```
+### solution 1
+
+replace `mkShell` with `(pkgs.python39.withPackages pkgFn).env`
+
+see #132929 and https://nixos.wiki/wiki/Python#withPackages_env
+```nix
+# shell.nix
+{ pkgs ? import <nixpkgs> {} }:
+let
+  #my-python = pkgs.python38;
+  my-python = pkgs.python39;
+  my-python-packages = python-packages: with python-packages; [
+    scipy
+  ];
+  python-with-my-packages = my-python.withPackages my-python-packages;
+in
+python-with-my-packages.env # replacement for pkgs.mkShell
+```
+### solution 2
+
+in `mkShell`, set `PYTHONPATH=${python-with-my-packages}/${python-with-my-packages.sitePackages}`
+
+see #61144 and https://nixos.wiki/wiki/Python#mkShell
+```nix
+# shell.nix
+{ pkgs ? import <nixpkgs> {} }:
+let
+  #my-python = pkgs.python38;
+  my-python = pkgs.python39;
+  my-python-packages = python-packages: with python-packages; [
+    scipy
+  ];
+  python-with-my-packages = my-python.withPackages my-python-packages;
+in
+pkgs.mkShell {
+  buildInputs = [ python-with-my-packages ];
+  shellHook = ''
+    echo old PYTHONPATH = $PYTHONPATH
+    PYTHONPATH=${python-with-my-packages}/${python-with-my-packages.sitePackages}
+    echo new PYTHONPATH = $PYTHONPATH
+
+    echo testing scipy
+    python -c 'import scipy' && echo ok || echo fail
+
+    echo closing shell
+    exit
+  '';
+}
+```
+### related
+
+[pkgs/development/interpreters/python/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/default.nix)
+```nix
+{
+  buildEnv = callPackage ./wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
+  withPackages = import ./with-packages.nix { inherit buildEnv pythonPackages;};
+}
+```
+[pkgs/development/interpreters/python/with-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/with-packages.nix)
+```nix
+{ buildEnv, pythonPackages }:
+
+f: let packages = f pythonPackages; in buildEnv.override { extraLibs = packages; }
+```
+[pkgs/development/interpreters/python/wrapper.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/wrapper.nix) calls [pkgs/build-support/buildenv/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/buildenv/default.nix)
+
+edit: `${python-with-my-packages}/lib/python3.9/site-packages`
+to `${python-with-my-packages}/${python-with-my-packages.sitePackages}`
