@@ -1,17 +1,35 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
-Date: Tue, 12 Oct 2021 04:10:49 +0000
-Message-ID: <141229.c940639720@nixpkgs.nixlore.dev>
-In-Reply-To: <141229@nixpkgs.nixlore.dev>
-References: <141229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sphinxcontrib-ditaa: Init at 1.0.1
+Date: Tue, 12 Oct 2021 04:21:49 +0000
+Message-ID: <141319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-940639720
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141319
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should try to fix builds as they break, fortunately most of the time the fix is usually pretty simple. When it's not an easy fix we can at least mark it as broken so hydra doesn't waste time on it. If there's a user who needs it we should aim to fix it with a higher priority, but this shouldn't necessarially make it a core package.
+###### Motivation for this change
+WIP
 
-I haven't checked yet but we could take a look at the dependency graph and see which packages are hubs, these would be good candidates for core packages.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141319
+base-commit: 73afb8e8a1d4778e664d1280463448745aca0668
