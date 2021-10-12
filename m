@@ -1,45 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/53] xtitle: minor cleanup
-Date: Tue, 12 Oct 2021 21:55:40 +0000
-Message-ID: <141419.patch.0261dbca3038@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/53] python38Packages.azure-multiapi-storage: 0.6.2 -> 0.7.0
+Date: Tue, 12 Oct 2021 21:55:41 +0000
+Message-ID: <141419.patch.84d17de20fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/0261dbca303827cf045ebfd25efc1204a1c718e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/84d17de20fb84304cc93ce876b4b10774fcc864e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/xtitle/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/azure-multiapi-storage/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/xtitle/default.nix b/pkgs/tools/misc/xtitle/default.nix
-index 975b24103d59..e3454538bf84 100644
---- a/pkgs/tools/misc/xtitle/default.nix
-+++ b/pkgs/tools/misc/xtitle/default.nix
-@@ -11,15 +11,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-SVfM2vCCacgchXj0c0sPk3VR6DUI4R0ofFnxJSY4oDg=";
+diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+index be011a1ed002..ea6f47183abb 100644
+--- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
++++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+@@ -7,13 +7,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.6.2";
++  version = "0.7.0";
+   pname = "azure-multiapi-storage";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "74061f99730fa82c54d9b8ab3c7d6e219da3f30912740ecf0456b20cb3555ebc";
++    sha256 = "cd4f184be8c9ca8aca969f93ed50dc7fe556d28ca11520440fc182cf876abdf9";
    };
  
--  buildInputs = [ libxcb git xcbutil xcbutilwm ];
-+  postPatch = ''
-+    sed -i "s|/usr/local|$out|" Makefile
-+  '';
- 
--  prePatch = ''sed -i "s@/usr/local@$out@" Makefile'';
-+  buildInputs = [ libxcb git xcbutil xcbutilwm ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Outputs X window titles";
-     homepage = "https://github.com/baskerville/xtitle";
--    maintainers = [ lib.maintainers.meisternu ];
-+    maintainers = with maintainers; [ meisternu ];
-     license = "Custom";
--    platforms = lib.platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+   propagatedBuildInputs = [
