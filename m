@@ -1,15 +1,24 @@
-From: "hardselius" <hardselius@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] steampipe: init at 0.8.5
-Date: Tue, 12 Oct 2021 21:19:37 +0000
-Message-ID: <141351.c941579625@nixpkgs.nixlore.dev>
-In-Reply-To: <141351@nixpkgs.nixlore.dev>
-References: <141351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Tue, 12 Oct 2021 21:22:13 +0000
+Message-ID: <141296.rc727513728@nixpkgs.nixlore.dev>
+In-Reply-To: <141296.rc727441635@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev> <141296.rc727441635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141351#issuecomment-941579625
-X-GitHub-Login: hardselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r727513728
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`steampipe` supports generating completions for bash, zsh and fish. I have not put any time and effort into getting that to work. I can try to get it to work but I don't think it's a high prio.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27466,7 +27466,9 @@ with pkgs;
+>  
+>    rootlesskit = callPackage ../tools/virtualization/rootlesskit {};
+>  
+> -  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
+> +  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 {
+> +    gcc = gcc11;
+
+@IvarWithoutBones didn't you deal with something like this with `yuzu` a while back? 🤔
