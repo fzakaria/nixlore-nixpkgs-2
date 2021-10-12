@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
-Date: Tue, 12 Oct 2021 21:16:28 +0000
-Message-ID: <141296.rc727510646@nixpkgs.nixlore.dev>
-In-Reply-To: <141296.rc727441635@nixpkgs.nixlore.dev>
-References: <141296@nixpkgs.nixlore.dev> <141296.rc727441635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steampipe: init at 0.8.5
+Date: Tue, 12 Oct 2021 21:16:35 +0000
+Message-ID: <141351.rc727510715@nixpkgs.nixlore.dev>
+In-Reply-To: <141351.rc727102329@nixpkgs.nixlore.dev>
+References: <141351@nixpkgs.nixlore.dev> <141351.rc727102329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r727510646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141351#discussion_r727510715
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27466,7 +27466,9 @@ with pkgs;
->  
->    rootlesskit = callPackage ../tools/virtualization/rootlesskit {};
->  
-> -  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
-> +  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 {
-> +    gcc = gcc11;
+> diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  postInstall = ''
+> +    ln -s $out/bin/steampipe $out/bin/go-task
 
-I am not sure if mixing gcc's is a good idea.
+Realized the `postInstall` is useless. Removed it.
