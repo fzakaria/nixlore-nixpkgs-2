@@ -1,36 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pybullet: 3.1.9 -> 3.2.0
-Date: Tue, 12 Oct 2021 11:01:06 +0000
-Message-ID: <141361.patch.190956608428@nixpkgs.nixlore.dev>
-In-Reply-To: <141361@nixpkgs.nixlore.dev>
-References: <141361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.tornado_5: 5.1.1 -> 6.1
+Date: Tue, 12 Oct 2021 11:09:05 +0000
+Message-ID: <141272.c940907061@nixpkgs.nixlore.dev>
+In-Reply-To: <141272@nixpkgs.nixlore.dev>
+References: <141272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141361/commits/1909566084283ec7a032da0523382b8b4ee08c58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141272#issuecomment-940907061
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybullet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This should be kept in version 5.x.y, I have marked this as draft, please **do not close this pull request** until tornado made a new release or updateScript of this has been updated so the bot won't create exactly the same PR over and over again.
 
-diff --git a/pkgs/development/python-modules/pybullet/default.nix b/pkgs/development/python-modules/pybullet/default.nix
-index 3a5d68f37e4a..961ca5badbee 100644
---- a/pkgs/development/python-modules/pybullet/default.nix
-+++ b/pkgs/development/python-modules/pybullet/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "pybullet";
--  version = "3.1.9";
-+  version = "3.2.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6fb4d48d5ba9c09cdd1ed732e8a1d48b41bca379e072268af3831774d8391300";
-+    sha256 = "df02fb0ab74a6e7c4e1d7a3e2ffd7e4760a30cdeccb9fa6dd19f334122ec00f2";
-   };
- 
-   buildInputs = [
+- https://github.com/NixOS/nixpkgs/pull/141195
+- https://github.com/NixOS/nixpkgs/pull/139267
