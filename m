@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keyctl_read_alloc: permission denied
-Date: Tue, 12 Oct 2021 06:27:59 +0000
-Message-ID: <95928.c940704582@nixpkgs.nixlore.dev>
-In-Reply-To: <95928@nixpkgs.nixlore.dev>
-References: <95928@nixpkgs.nixlore.dev>
+Subject: Re: Breaking glibc changes cause crashes due to impurities
+Date: Tue, 12 Oct 2021 14:44:41 +0000
+Message-ID: <95808.c941080301@nixpkgs.nixlore.dev>
+In-Reply-To: <95808@nixpkgs.nixlore.dev>
+References: <95808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95928#issuecomment-940704582
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95808#issuecomment-941080301
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you figure out something @ralsei ? Just ran into this myself on unstable. Linking `@us` and `@s` re-enables reading from the user keyring. What's going on?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
