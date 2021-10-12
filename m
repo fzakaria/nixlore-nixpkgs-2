@@ -1,27 +1,17 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flitter: init at unstable-2020-10-05
-Date: Tue, 12 Oct 2021 20:02:21 +0000
-Message-ID: <122562.rc727457272@nixpkgs.nixlore.dev>
-In-Reply-To: <122562.rc727042406@nixpkgs.nixlore.dev>
-References: <122562@nixpkgs.nixlore.dev> <122562.rc727042406@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 20:03:06 +0000
+Message-ID: <122562.c941428716@nixpkgs.nixlore.dev>
+In-Reply-To: <122562@nixpkgs.nixlore.dev>
+References: <122562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122562#discussion_r727457272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122562#issuecomment-941428716
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/color/default.nix b/pkgs/development/ocaml-modules/color/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +}:
-> +
-> +buildDunePackage rec {
-> +  pname = "color";
-> +  version = "0.2.0";
-> +
-> +  useDune2 = true;
-> +
+> Please look into the ofBorg failure on darwin as well. If you cannot easily test the package on darwin you may want to restrict the platforms for now and leave a note that explains the issue.
 
-Done, but where did you find that version?
+I marked it as broken for darwin
