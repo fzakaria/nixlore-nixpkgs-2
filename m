@@ -1,40 +1,90 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-21.05] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Tue, 12 Oct 2021 23:59:48 +0000
-Message-ID: <141426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] teamviewer: fix issue #96633
+Date: Tue, 12 Oct 2021 23:59:49 +0000
+Message-ID: <141426.patch.4b8fc27cf5a8@nixpkgs.nixlore.dev>
+In-Reply-To: <141426@nixpkgs.nixlore.dev>
+References: <141426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/4b8fc27cf5a8d8e373af1228d5740f8d791c27ec
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fix teamviewer's breakage post 15.5.3 -> 15.15.5.
 
-Back-porting #140076 to stable. The package / module was broken / unusable. It is much better to have something that work and it does not touch any other packages / modules.
+Teamviewer client was no longer able to connect to its backing
+server as it now uses dbus to do so. Following changes were
+required:
 
-###### Things done
+ -  add missing dbus and polkit service/policy files to package.
+ -  add missing dbus lib to `LD_LIBRARY_PATH`.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Unsure about the needs for release notes. It fixes a package / module that was broken / unusable on 21.05.
-
-Tested an actual connection to a remote VM machine using the binaries provided by the package as provided in this PR.
-
+Changes to the nixos module as a separate changeset.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141426
-base-commit: 83070001ea2884b4507052844b41e8bef5e951ad
+ .../networking/remote/teamviewer/default.nix  | 32 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 1b564e8daf4b..f1da4c912748 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -38,6 +38,27 @@ mkDerivation rec {
+     ln -s /var/log/teamviewer $out/share/teamviewer/logfiles
+     ln -s ${xdg-utils}/bin $out/share/teamviewer/tv_bin/xdg-utils
+ 
++    declare in_script_dir="./opt/teamviewer/tv_bin/script"
++
++    install -d "$out/share/dbus-1/services"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.service" "$out/share/dbus-1/services"
++    substituteInPlace "$out/share/dbus-1/services/com.teamviewer.TeamViewer.service" \
++      --replace '/opt/teamviewer/tv_bin/TeamViewer' \
++        "$out/share/teamviewer/tv_bin/TeamViewer"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.Desktop.service" "$out/share/dbus-1/services"
++    substituteInPlace "$out/share/dbus-1/services/com.teamviewer.TeamViewer.Desktop.service" \
++      --replace '/opt/teamviewer/tv_bin/TeamViewer_Desktop' \
++        "$out/share/teamviewer/tv_bin/TeamViewer_Desktop"
++
++    install -d "$out/share/dbus-1/system.d"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.Daemon.conf" "$out/share/dbus-1/system.d"
++
++    install -d "$out/share/polkit-1/actions"
++    install -m 644 "$in_script_dir/com.teamviewer.TeamViewer.policy" "$out/share/polkit-1/actions"
++    substituteInPlace "$out/share/polkit-1/actions/com.teamviewer.TeamViewer.policy" \
++      --replace '/opt/teamviewer/tv_bin/script/execscript' \
++        "$out/share/teamviewer/tv_bin/script/execscript"
++
+     for i in 16 20 24 32 48 256; do
+       size=$i"x"$i
+ 
+@@ -52,16 +73,17 @@ mkDerivation rec {
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+       --replace '/var/run/' '/run/'
+ 
+-    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
+ 
+     wrapQtApp $out/share/teamviewer/tv_bin/script/teamviewer
+     wrapQtApp $out/bin/teamviewer
+   '';
+ 
+   dontStrip = true;
++  dontWrapQtApps = true;
+   preferLocalBuild = true;
+ 
+   meta = with lib; {
+@@ -69,6 +91,6 @@ mkDerivation rec {
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ jagajaga dasuxullebt ];
++    maintainers = with maintainers; [ jagajaga dasuxullebt jraygauthier ];
+   };
+ }
