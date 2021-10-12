@@ -1,39 +1,37 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx_rtd_theme: 0.5.2 -> 1.0.0
-Date: Tue, 12 Oct 2021 06:10:50 +0000
-Message-ID: <141331.patch.00caba5a1f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <141331@nixpkgs.nixlore.dev>
-References: <141331@nixpkgs.nixlore.dev>
+Subject: `programs.bash.undistractMe.enable = true;` doesn't do anything
+Date: Tue, 12 Oct 2021 06:28:53 +0000
+Message-ID: <141332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141331/commits/00caba5a1f5b7f3c2dba38eb379fd9835bf72b61
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141332
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest release.
+**Describe the bug**
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+I've set the above, but commands like `sleep 11` don't trigger any kind of notification. The documentation also doesn't mention what form these notifications should take.
+
+**Steps To Reproduce**
+
+1. Set `programs.bash.undistractMe.enable = true;` in /etc/nixos/configuration.nix
+2. `sudo nixos-rebuild switch`
+3. Open a terminal
+4. Run `sleep 11`
+
+**Expected behavior**
+
+Some kind of notification should show after exceeding the default 10s timeout.
+
+**`nix-env --version` output**
+
+nix-env (Nix) 2.3.15
+
+**Additional context**
+
+I'm running GNU Bash 4.4.23 in kitty 0.20.3, using a heavily customized [~/.bashrc](https://gitlab.com/victor-engmark/tilde/-/blob/c833930388b5511a9c94dd1ada83edb4edec8be5/.bashrc).
+
 ---
- pkgs/development/python-modules/sphinx_rtd_theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-index f5ec90755c1d..1d890de94f70 100644
---- a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx_rtd_theme";
--  version = "0.5.2";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "32bd3b5d13dc8186d7a42fc816a23d32e83a4827d7d9882948e7b837c232da5a";
-+    sha256 = "0p3abj91c3l72ajj5jwblscsdf1jflrnn0djx2h5y6f2wjbx9ipf";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/141332
