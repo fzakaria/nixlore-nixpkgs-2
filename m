@@ -1,26 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
-Date: Tue, 12 Oct 2021 16:09:40 +0000
-Message-ID: <141221.rc727291823@nixpkgs.nixlore.dev>
-In-Reply-To: <141221.r777590620@nixpkgs.nixlore.dev>
-References: <141221@nixpkgs.nixlore.dev> <141221.r777590620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightning-pool: 0.5.0-alpha -> 0.5.1-alpha
+Date: Tue, 12 Oct 2021 16:10:07 +0000
+Message-ID: <141369.merged.1634055007@nixpkgs.nixlore.dev>
+In-Reply-To: <141369@nixpkgs.nixlore.dev>
+References: <141369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r727291823
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141369
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/meta.nix b/lib/meta.nix
-> @@ -99,4 +99,33 @@ rec {
->    availableOn = platform: pkg:
->      lib.any (platformMatch platform) pkg.meta.platforms &&
->      lib.all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
-> +
-> +  /* Get the corresponding attribute in lib.licenses
-> +     from the SPDX License string.
-> +     For SPDX License, see
-> +     https://docs.npmjs.com/files/package.json#license
-
-SPDX isn't Javascript specific, we should probably link to https://spdx.org/licenses/ instead
+Merged into master as e490a7c19310d995aef830d46e89e1cb783c8fa0.
