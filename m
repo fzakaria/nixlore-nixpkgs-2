@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-91-unwrapped: 91.1.0esr -> 91.2.0esr
-Date: Tue, 12 Oct 2021 21:50:51 +0000
-Message-ID: <140553.closed.1634075451@nixpkgs.nixlore.dev>
-In-Reply-To: <140553@nixpkgs.nixlore.dev>
-References: <140553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: support --no-root-password
+Date: Tue, 12 Oct 2021 23:31:42 +0000
+Message-ID: <140512.c941743043@nixpkgs.nixlore.dev>
+In-Reply-To: <140512@nixpkgs.nixlore.dev>
+References: <140512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140553
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140512#issuecomment-941743043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Might be also useful to update `nixos/doc/manual/man-nixos-install.xml`.
