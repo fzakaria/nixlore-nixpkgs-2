@@ -1,77 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] sqlcipher: compile with zlib, readline and tcl support by default
-Date: Tue, 12 Oct 2021 00:18:56 +0000
-Message-ID: <141305.patch.c63692d89abf@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gnomeExtensions.easyScreenCast: unstable-2020-11-25 -> 1.4.0
+Date: Tue, 12 Oct 2021 00:18:57 +0000
+Message-ID: <141305.patch.a96c0103914e@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/c63692d89abf6090c6603812276c2158499c104f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/a96c0103914e93f23e87361a8c4b3f4b8c4d82a5
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/sqlcipher/default.nix           | 22 ++++++++++++-------
- pkgs/top-level/all-packages.nix               |  5 +----
- 2 files changed, 15 insertions(+), 12 deletions(-)
+ .../desktops/gnome/extensions/EasyScreenCast/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlcipher/default.nix b/pkgs/development/libraries/sqlcipher/default.nix
-index 1874e3d82552..e6965abf8984 100644
---- a/pkgs/development/libraries/sqlcipher/default.nix
-+++ b/pkgs/development/libraries/sqlcipher/default.nix
-@@ -1,6 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, openssl, tcl, installShellFiles, buildPackages, readline ? null, ncurses ? null }:
--
--assert readline != null -> ncurses != null;
-+{ stdenv, lib, fetchFromGitHub, openssl, tcl, installShellFiles, buildPackages, readline, ncurses, zlib }:
+diff --git a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
+index f08fc7ec0df6..29a60e5513af 100644
+--- a/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
++++ b/pkgs/desktops/gnome/extensions/EasyScreenCast/default.nix
+@@ -2,14 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "sqlcipher";
-@@ -14,16 +12,24 @@ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-EasyScreenCast";
+-  version = "unstable-2020-11-25";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+-    # To make it work with gnome 3.38, using effectively: https://github.com/EasyScreenCast/EasyScreenCast/pull/276
+-    owner = "Ian2020";
++    owner = "EasyScreenCast";
+     repo = "EasyScreenCast";
+-    rev = "b1ab4a999bc7110ecbf68b5fe42c37fa67d7cb0d";
+-    sha256 = "s9b0ITKUzgG6XOd1bK7i3mGxfc+T+UHrTZhBp0Ff8zQ=";
++    rev = version;
++    sha256 = "sha256-+lh/hqYC9+DUvLE016KuAY4Ybw8KrqEEG7WG4pUbg2k=";
    };
  
-   nativeBuildInputs = [ installShellFiles tcl ];
--  buildInputs = [ readline ncurses openssl ];
-+  buildInputs = [ readline ncurses openssl zlib ];
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  configureFlags = [ "--enable-threadsafe" "--disable-tcl" ];
-+  configureFlags = [
-+    "--enable-threadsafe"
-+    "--with-readline-inc=-I${lib.getDev readline}/include"
-+  ];
-+
-+  CFLAGS = [
-+    "-DSQLITE_ENABLE_COLUMN_METADATA=1"
-+    "-DSQLITE_SECURE_DELETE=1"
-+    "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1"
-+    "-DSQLITE_HAS_CODEC"
-+  ];
- 
--  CFLAGS = [ "-DSQLITE_ENABLE_COLUMN_METADATA=1" "-DSQLITE_SECURE_DELETE=1" "-DSQLITE_ENABLE_UNLOCK_NOTIFY=1" "-DSQLITE_HAS_CODEC" ];
--  LDFLAGS = lib.optional (readline != null) "-lncurses";
-   BUILD_CC = "$(CC_FOR_BUILD)";
- 
--  doCheck = false; # fails. requires tcl?
-+  TCLLIBDIR = "${placeholder "out"}/lib/tcl${lib.versions.majorMinor tcl.version}";
- 
-   postInstall = ''
-     installManPage sqlcipher.1
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aaa4638d7d18..546f54bbc92d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19548,10 +19548,7 @@ with pkgs;
- 
-   dqlite = callPackage ../development/libraries/dqlite { };
- 
--  sqlcipher = lowPrio (callPackage ../development/libraries/sqlcipher {
--    readline = null;
--    ncurses = null;
--  });
-+  sqlcipher = callPackage ../development/libraries/sqlcipher { };
- 
-   standardnotes = callPackage ../applications/editors/standardnotes { };
- 
+   patches = [
