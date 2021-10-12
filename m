@@ -1,35 +1,71 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sphinxcontrib-ditaa: Init at 1.0.1
-Date: Tue, 12 Oct 2021 04:21:49 +0000
-Message-ID: <141319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sphinxcontrib-ditaa: Init at 1.0.1
+Date: Tue, 12 Oct 2021 04:21:50 +0000
+Message-ID: <141319.patch.7eb46b9274fd@nixpkgs.nixlore.dev>
+In-Reply-To: <141319@nixpkgs.nixlore.dev>
+References: <141319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141319/commits/7eb46b9274fd0f3aa96a6363398a9dceb2ef0506
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-WIP
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141319
-base-commit: 73afb8e8a1d4778e664d1280463448745aca0668
+ .../sphinxcontrib-ditaa/default.nix           | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+new file mode 100644
+index 000000000000..c61a24791986
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-ditaa/default.nix
+@@ -0,0 +1,31 @@
++{ buildPythonPackage
++, fetchPypi
++, docutils
++, ditaa
++, lib
++, sphinx
++, substituteAll
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-ditaa";
++  version = "1.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0kpqqf7cn66i3zpmwb3rda847shlfdspcxngnjzhk2jwpn5k2ykm";
++  };
++
++  doCheck = false;
++
++  propagatedBuildInputs = [ ditaa docutils sphinx ];
++
++  # no tests in package
++
++  meta = with lib; {
++    description = "ditaa extension for Sphinx";
++    homepage = "https://pypi.org/project/sphinxcontrib-ditaa";
++    maintainers = with maintainers; [ felixsinger ];
++    license = licenses.bsd0;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e6d6a08447a5..47c3d6f962fe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8601,6 +8601,8 @@ in {
+ 
+   sphinxcontrib-devhelp = callPackage ../development/python-modules/sphinxcontrib-devhelp { };
+ 
++  sphinxcontrib-ditaa = callPackage ../development/python-modules/sphinxcontrib-ditaa { };
++
+   sphinxcontrib-excel-table = callPackage ../development/python-modules/sphinxcontrib-excel-table { };
+ 
+   sphinxcontrib-fulltoc = callPackage ../development/python-modules/sphinxcontrib-fulltoc { };
