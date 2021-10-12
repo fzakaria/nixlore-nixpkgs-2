@@ -1,23 +1,34 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-compose2: init at 2.0.1
-Date: Tue, 12 Oct 2021 19:50:28 +0000
-Message-ID: <141366.rc727443441@nixpkgs.nixlore.dev>
-In-Reply-To: <141366.rc727376291@nixpkgs.nixlore.dev>
-References: <141366@nixpkgs.nixlore.dev> <141366.rc727376291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-telegram-bot: relax cachetools constraint
+Date: Tue, 12 Oct 2021 19:51:10 +0000
+Message-ID: <141402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141366#discussion_r727443441
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141402
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-> @@ -117,6 +117,9 @@ rec {
->          ++ optional (lvm2 == null) "exclude_graphdriver_devicemapper"
->          ++ optional (libseccomp != null) "seccomp";
->      });
-> +
-> +    plugins = optionals (buildxSupport) [ docker-buildx ] ++ optionals (composeSupport) [ docker-compose2 ];
+###### Motivation for this change
 
-Will be better if I format the whole file in a different commit right?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141402
+base-commit: bd2a288ea5d0e7df7e6cad31fcb84c05619d02b6
