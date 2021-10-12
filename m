@@ -1,21 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soco-cli: init at 0.4.21
-Date: Tue, 12 Oct 2021 14:43:58 +0000
-Message-ID: <141370.c941079693@nixpkgs.nixlore.dev>
-In-Reply-To: <141370@nixpkgs.nixlore.dev>
-References: <141370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: add qemuOvmfPackage option
+Date: Tue, 12 Oct 2021 15:01:55 +0000
+Message-ID: <141115.rc727229477@nixpkgs.nixlore.dev>
+In-Reply-To: <141115.rc727127908@nixpkgs.nixlore.dev>
+References: <141115@nixpkgs.nixlore.dev> <141115.rc727127908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141370#issuecomment-941079693
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141115#discussion_r727229477
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -161,6 +171,10 @@ in {
+>          assertion = config.security.polkit.enable;
+>          message = "The libvirtd module currently requires Polkit to be enabled ('security.polkit.enable = true').";
+>        }
+> +      {
+> +        assertion = builtins.elem "fd" cfg.qemuOvmfPackage.outputs;
+> +        message = "The option 'virtualisation.libvirtd.qemuOvmfPackage' needs a package that have a 'fd' output.";
 
-  3 packages built:
-
-- python38Packages.rangehttpserver
-- python39Packages.rangehttpserver
-- soco-cli
+Fixed and rebased.
