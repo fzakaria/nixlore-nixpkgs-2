@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-21.05] element-{web,desktop}: 1.9.0 -> 1.9.2
-Date: Tue, 12 Oct 2021 22:00:00 +0000
-Message-ID: <141420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] element-web: 1.9.0 -> 1.9.2
+Date: Tue, 12 Oct 2021 22:00:01 +0000
+Message-ID: <141420.patch.ba0a1ce21198@nixpkgs.nixlore.dev>
+In-Reply-To: <141420@nixpkgs.nixlore.dev>
+References: <141420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141420/commits/ba0a1ce211988aabca4201ca188ea0439530d99d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #141364.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.9.2
+(cherry picked from commit b021b8bebd9c8b5e66450519d06fb500e6ac48b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141420
-base-commit: 170a9678c78ebe3dc0eaab909888abdc020c0780
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index d1f128dda159..ca10fb2131f3 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -12,11 +12,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.9.0";
++  version = "1.9.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
+-    sha256 = "sha256-QMLa1Bgz9feAAR9PKVXAzlRDztJBZnGIG+SsPgwvYRw=";
++    sha256 = "sha256-Qkn0vyZGvBAeOfTzxydWzjFQJwY39INAhwZNX4xsM7U=";
+   };
+ 
+   installPhase = ''
