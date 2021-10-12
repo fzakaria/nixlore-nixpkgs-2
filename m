@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
-Date: Tue, 12 Oct 2021 13:11:00 +0000
-Message-ID: <141284.c940998962@nixpkgs.nixlore.dev>
-In-Reply-To: <141284@nixpkgs.nixlore.dev>
-References: <141284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.33.1 -> 1.34.1; adopt
+Date: Tue, 12 Oct 2021 13:11:57 +0000
+Message-ID: <141355.merged.1634044317@nixpkgs.nixlore.dev>
+In-Reply-To: <141355@nixpkgs.nixlore.dev>
+References: <141355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-940998962
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141355
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can try it yourself, it's not an option we can set.
+Merged into master as f8d52833c31e4c93cac0f6ac8b98b662eb1584c9.
