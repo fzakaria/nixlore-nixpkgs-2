@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.extractcode: 21.7.23 -> 30.0.0
-Date: Tue, 12 Oct 2021 07:27:13 +0000
-Message-ID: <141341.patch.1ad59348273f@nixpkgs.nixlore.dev>
-In-Reply-To: <141341@nixpkgs.nixlore.dev>
-References: <141341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urlscan: 0.9.6 -> 0.9.7
+Date: Tue, 12 Oct 2021 07:37:41 +0000
+Message-ID: <141342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141341/commits/1ad59348273fc3983775b8f6a85475c0e70ca515
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/extractcode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.9.7
 
-diff --git a/pkgs/development/python-modules/extractcode/default.nix b/pkgs/development/python-modules/extractcode/default.nix
-index c4f6ecc537bc..93374bd004c9 100644
---- a/pkgs/development/python-modules/extractcode/default.nix
-+++ b/pkgs/development/python-modules/extractcode/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "extractcode";
--  version = "21.7.23";
-+  version = "30.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "58aa16d60cfcbd3695d7ea84a1e30d5ba9fa6f614b2ef4a6d0565b2ac5d4f757";
-+    sha256 = "5a660d1b9e3bae4aa87828e6947dc3b31dc2fa6705acb28a514874602b40bc90";
-   };
- 
-   dontConfigure = true;
+Change log: https://github.com/firecat53/urlscan/releases/tag/0.9.7
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141342
+base-commit: 9242369aee002201760b10cda99b2be0e691d6d1
