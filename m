@@ -1,13 +1,13 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Tue, 12 Oct 2021 14:18:15 +0000
-Message-ID: <140076.rc727184998@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 14:19:34 +0000
+Message-ID: <140076.rc727186342@nixpkgs.nixlore.dev>
 In-Reply-To: <140076.rc722657585@nixpkgs.nixlore.dev>
 References: <140076@nixpkgs.nixlore.dev> <140076.rc722657585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#discussion_r727184998
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#discussion_r727186342
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
 > +    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
 
-Done.
+https://github.com/NixOS/nixpkgs/pull/140076#issuecomment-934770391
