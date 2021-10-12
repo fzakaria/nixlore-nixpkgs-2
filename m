@@ -1,59 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lsassy: 2.1.5 -> 3.0.0
-Date: Tue, 12 Oct 2021 18:19:33 +0000
-Message-ID: <141390.patch.f3ea5dead1ca@nixpkgs.nixlore.dev>
-In-Reply-To: <141390@nixpkgs.nixlore.dev>
-References: <141390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] helmfile: 0.140.1 -> 0.141.0
+Date: Tue, 12 Oct 2021 18:22:17 +0000
+Message-ID: <141391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141390/commits/f3ea5dead1ca8694ac583a45700fa10abb86c44b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141391
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lsassy/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
-index 19d9141a0d31..7b550b2430e6 100644
---- a/pkgs/development/python-modules/lsassy/default.nix
-+++ b/pkgs/development/python-modules/lsassy/default.nix
-@@ -4,28 +4,33 @@
- , impacket
- , netaddr
- , pypykatz
-+, rich
- }:
- 
- buildPythonPackage rec {
-   pname = "lsassy";
--  version = "2.1.5";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Hackndo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "15w12asy797dxsz57avbxy6dbi7va9p5jx6i3gm9df9mbj0j3lcc";
-+    sha256 = "sha256-75gs08QGjN5iUT4HQZZTSKi3vzNNKQvZR2JTObYNb7w=";
-   };
- 
-   propagatedBuildInputs = [
-     impacket
-     netaddr
-     pypykatz
-+    rich
-   ];
- 
-   # Tests require an active domain controller
-   doCheck = false;
--  pythonImportsCheck = [ "lsassy" ];
-+
-+  pythonImportsCheck = [
-+    "lsassy"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module to extract data from Local Security Authority Subsystem Service (LSASS)";
+Update to latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141391
+base-commit: f3c8a832347046f930d1568b9c2b461eccbaf14c
