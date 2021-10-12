@@ -1,24 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
-Date: Tue, 12 Oct 2021 14:41:46 +0000
-Message-ID: <141284.c941077777@nixpkgs.nixlore.dev>
-In-Reply-To: <141284@nixpkgs.nixlore.dev>
-References: <141284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soco-cli: init at 0.4.21
+Date: Tue, 12 Oct 2021 14:43:58 +0000
+Message-ID: <141370.c941079693@nixpkgs.nixlore.dev>
+In-Reply-To: <141370@nixpkgs.nixlore.dev>
+References: <141370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-941077777
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141370#issuecomment-941079693
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can try it yourself, it's not an option we can set.
+Result of `nixpkgs-review pr 141370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I took this from my current nixos kernel:
+  3 packages built:
 
-```
-$ uname -a
-Linux turingmachine 5.14.8-zen1 #1-NixOS ZEN SMP Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
-```
-
-Is it possible that this option is only available in `_latest`?
+- python38Packages.rangehttpserver
+- python39Packages.rangehttpserver
+- soco-cli
