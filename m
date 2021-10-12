@@ -1,27 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coq_8_14: init at 8.14+rc1
-Date: Tue, 12 Oct 2021 09:31:39 +0000
-Message-ID: <138274.rc726938843@nixpkgs.nixlore.dev>
-In-Reply-To: <138274.rc726793505@nixpkgs.nixlore.dev>
-References: <138274@nixpkgs.nixlore.dev> <138274.rc726793505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal: 1.8.1 -> 1.10.0
+Date: Tue, 12 Oct 2021 11:57:42 +0000
+Message-ID: <138190.c940943998@nixpkgs.nixlore.dev>
+In-Reply-To: <138190@nixpkgs.nixlore.dev>
+References: <138190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138274#discussion_r726938843
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138190#issuecomment-940943998
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
-> @@ -6,9 +6,8 @@ mkCoqDerivation rec {
-> [...]
->    defaultVersion = with lib.versions; lib.switch coq.coq-version [
-> -    { case = isGe "8.8" ;        out = "4.3.0"; }
-> -    { case = range "8.8" "8.12"; out = "4.0.0"; }
-> -    { case = range "8.7" "8.11"; out = "3.4.2"; }
-> +    { case = range "8.8" "8.13"; out = "4.3.0"; }
-> +    { case = isEq  "8.7";        out = "3.4.2"; }
->      { case = range "8.5" "8.6";  out = "3.3.0"; }
->    ] null;
-
-Indeed, interval builds fine with Coq 8.14. I dropped the changes to this file.
+1.10.1 already in master.
