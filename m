@@ -1,32 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] contacts: remove extra lib
-Date: Tue, 12 Oct 2021 18:01:48 +0000
-Message-ID: <141387.patch.f8d3ae5d0a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] profile-sync-daemon: remove preferLocalBuild
+Date: Tue, 12 Oct 2021 18:01:49 +0000
+Message-ID: <141387.patch.45ae719fb53a@nixpkgs.nixlore.dev>
 In-Reply-To: <141387@nixpkgs.nixlore.dev>
 References: <141387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141387/commits/f8d3ae5d0a4706825fcdfe57af3ee49e9e2fe93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141387/commits/45ae719fb53aa0a41d21f0c12ea85ca1e37f5d25
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/contacts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/profile-sync-daemon/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
-index e0b1613735f8..08ba484f51ee 100644
---- a/pkgs/tools/misc/contacts/default.nix
-+++ b/pkgs/tools/misc/contacts/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-     homepage = "http://www.gnufoo.org/contacts/contacts.html";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ jwiegley ];
--    platforms = lib.platforms.darwin;
--    hydraPlatforms = lib.platforms.darwin;
-+    platforms = platforms.darwin;
-+    hydraPlatforms = platforms.darwin;
-   };
- }
+diff --git a/pkgs/tools/misc/profile-sync-daemon/default.nix b/pkgs/tools/misc/profile-sync-daemon/default.nix
+index c14d3b07a37c..4cca88a9b40a 100644
+--- a/pkgs/tools/misc/profile-sync-daemon/default.nix
++++ b/pkgs/tools/misc/profile-sync-daemon/default.nix
+@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
+       --replace "sudo " "/run/wrappers/bin/sudo "
+   '';
+ 
+-  preferLocalBuild = true;
+-
+   meta = with lib; {
+     description = "Syncs browser profile dirs to RAM";
+     longDescription = ''
