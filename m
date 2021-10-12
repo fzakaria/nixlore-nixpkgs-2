@@ -1,53 +1,35 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] writeShellApplication: get shellcheck from pkgsBuildHost
-Date: Tue, 12 Oct 2021 19:36:10 +0000
-Message-ID: <141400.patch.21c299f077d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] pkgs/top-level/stage: format trivialBuilders import
+Date: Tue, 12 Oct 2021 19:36:11 +0000
+Message-ID: <141400.patch.d13430a8da4f@nixpkgs.nixlore.dev>
 In-Reply-To: <141400@nixpkgs.nixlore.dev>
 References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400/commits/21c299f077d6614176dcb12c5899cca79549dc78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400/commits/d13430a8da4f476cb9772f45ebf307cb9e778d4d
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders.nix | 4 ++--
- pkgs/top-level/stage.nix                | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/top-level/stage.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index e0571632e760..707c5da0931f 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, makeBinPath, shellcheck }:
-+{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck }:
- 
- rec {
- 
-@@ -282,7 +282,7 @@ rec {
-         set -o nounset
-         set- o pipefail
- 
--        export PATH="${makeBinPath runtimeInputs}:$PATH"
-+        export PATH="${lib.makeBinPath runtimeInputs}:$PATH"
- 
-         ${text}
-       '';
 diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 7db79276d899..af1ae7871e57 100644
+index af1ae7871e57..9d34ddb3685f 100644
 --- a/pkgs/top-level/stage.nix
 +++ b/pkgs/top-level/stage.nix
-@@ -76,7 +76,9 @@ let
+@@ -76,10 +76,10 @@ let
  
    trivialBuilders = self: super:
      import ../build-support/trivial-builders.nix {
--      inherit lib; inherit (self) stdenv stdenvNoCC; inherit (self.pkgsBuildHost.xorg) lndir;
-+      inherit lib; inherit (self) stdenv stdenvNoCC;
-+      inherit (self.pkgsBuildHost) shellcheck;
-+      inherit (self.pkgsBuildHost.xorg) lndir;
-       inherit (self) runtimeShell;
+-      inherit lib; inherit (self) stdenv stdenvNoCC;
++      inherit lib;
++      inherit (self) runtimeShell stdenv stdenvNoCC;
+       inherit (self.pkgsBuildHost) shellcheck;
+       inherit (self.pkgsBuildHost.xorg) lndir;
+-      inherit (self) runtimeShell;
      };
  
+   stdenvBootstappingAndPlatforms = self: super: let
