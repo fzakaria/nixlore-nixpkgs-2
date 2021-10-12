@@ -1,38 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] python3Packages.systembridge: 2.1.3 -> 2.2.0
-Date: Tue, 12 Oct 2021 21:55:12 +0000
-Message-ID: <141419.patch.a90f649075b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] python3Packages.cachetools: 4.2.2 -> 4.2.3
+Date: Tue, 12 Oct 2021 21:55:13 +0000
+Message-ID: <141419.patch.eec6ea1ddf54@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/a90f649075b6079d83ec3aebea985ed816ef1b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/eec6ea1ddf540de1aebeb407cf434606f5eefd49
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/systembridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cachetools/default.nix            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/systembridge/default.nix b/pkgs/development/python-modules/systembridge/default.nix
-index 3b6869fbf9ac..8f6d86abdd9b 100644
---- a/pkgs/development/python-modules/systembridge/default.nix
-+++ b/pkgs/development/python-modules/systembridge/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index fe7ad48274ea..21529174eb2d 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
+@@ -1,24 +1,26 @@
+ { lib
+ , buildPythonPackage
+-, isPy27
+ , fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "systembridge";
--  version = "2.1.3";
-+  version = "2.2.0";
+   pname = "cachetools";
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "timmo001";
-     repo = "system-bridge-connector-py";
+     owner = "tkem";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "1p0w1phmlifkag7inx8395g8li13r4b7dvgkpj6fysdi42glvvxp";
-+    sha256 = "sha256-VR5juaZdZaEo7S0XXJkspcKmH1alitNIWmI0g/dFBbM=";
+-    sha256 = "sha256-JTm8ht2Ubn34uQLR0yjUjXSdDQggWfYUlS0T628OUoI=";
++    sha256 = "sha256-9CHXvb+Nn3N2oWHwNbqKguzDO/q+4EnMZ50+E+MWS/A=";
    };
  
-   propagatedBuildInputs = [
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "cachetools" ];
+ 
