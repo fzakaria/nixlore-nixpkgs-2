@@ -1,45 +1,59 @@
 From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] teamviewer: fix 97148 (busybox installed issue)
-Date: Tue, 12 Oct 2021 23:59:54 +0000
-Message-ID: <141426.patch.7ce6a6b95d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] teamviewer: 15.18.5 -> 15.22.3
+Date: Tue, 12 Oct 2021 23:59:55 +0000
+Message-ID: <141426.patch.13fed7c21147@nixpkgs.nixlore.dev>
 In-Reply-To: <141426@nixpkgs.nixlore.dev>
 References: <141426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/7ce6a6b95d4ee0e6d709360ad787aa1316e96023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/13fed7c2114786a084c6c6511ec4a14f1e51e7be
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simply add `coreutils` as a runtime dependency which will
-prevent teamviewer from using incomplete busybox implementation
-of expected gnu binaries.
-
-As suggested by @Artturin in PR comment:
-<https://github.com/NixOS/nixpkgs/pull/140076#issuecomment-934770391>.
+Required move from libsForQt514 -> libsForQt515.
 ---
- pkgs/applications/networking/remote/teamviewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/remote/teamviewer/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 266a80e19e59..2ba1d4fe1002 100644
+index 2ba1d4fe1002..158f2aa327e0 100644
 --- a/pkgs/applications/networking/remote/teamviewer/default.nix
 +++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -1,6 +1,6 @@
- { mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg-utils, dbus
- , qtbase, qtwebkit, qtwebengine, qtx11extras, qtquickcontrols, getconf, glibc
--, libXrandr, libX11, libXext, libXdamage, libXtst, libSM, libXfixes
-+, libXrandr, libX11, libXext, libXdamage, libXtst, libSM, libXfixes, coreutils
- , wrapQtAppsHook
- }:
+@@ -6,11 +6,11 @@
  
-@@ -75,7 +75,7 @@ mkDerivation rec {
-   '';
+ mkDerivation rec {
+   pname = "teamviewer";
+-  version = "15.18.5";
++  version = "15.22.3";
  
-   makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath [ getconf ]}"
-+    "--prefix PATH : ${lib.makeBinPath [ getconf coreutils ]}"
-     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
-   ];
+   src = fetchurl {
+     url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
+-    sha256 = "03m8k6qr3mgylik1gqi8qlm0dngb3vf4p6gdwd5hyvz7gh5mdm2r";
++    sha256 = "15fvzhdq7mnx2l2w4byvij8ww16qwdlkbadal60rm66yzv79mv9w";
+   };
+ 
+   unpackPhase = ''
+@@ -28,6 +28,7 @@ mkDerivation rec {
+     rm -R \
+       $out/share/teamviewer/logfiles \
+       $out/share/teamviewer/config \
++      $out/share/teamviewer/tv_bin/RTlib \
+       $out/share/teamviewer/tv_bin/xdg-utils \
+       $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,libdepend,tv-delayed-start.sh}
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd7b710e3b14..e9bee718f8fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8959,7 +8959,7 @@ in
+ 
+   ted = callPackage ../tools/typesetting/ted { };
+ 
+-  teamviewer = libsForQt514.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt515.callPackage ../applications/networking/remote/teamviewer { };
+ 
+   teleconsole = callPackage ../tools/misc/teleconsole { };
  
