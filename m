@@ -1,31 +1,35 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] build-support/docker: remove toplevel system attr
-Date: Tue, 12 Oct 2021 00:18:34 +0000
-Message-ID: <141305.patch.aed6bb336ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] build2.bootstrap: 0.13.0 -> 0.14.0
+Date: Tue, 12 Oct 2021 00:18:35 +0000
+Message-ID: <141305.patch.5739ba1a27b9@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/aed6bb336ecf85d85acfd79f21054eb4ec288de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/5739ba1a27b9a53bdc92ae7e769b1f052440db4b
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/docker/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/tools/build-managers/build2/bootstrap.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index a42b025bc7f2..dcfa5ec593d1 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -31,8 +31,6 @@
- , writeText
- , writeTextDir
- , writePython3
--, system
--, # Note: This is the cross system we're compiling for
+diff --git a/pkgs/development/tools/build-managers/build2/bootstrap.nix b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+index 2078055dd8e8..aff1c557d9a2 100644
+--- a/pkgs/development/tools/build-managers/build2/bootstrap.nix
++++ b/pkgs/development/tools/build-managers/build2/bootstrap.nix
+@@ -5,10 +5,10 @@
  }:
- 
- let
+ stdenv.mkDerivation rec {
+   pname = "build2-bootstrap";
+-  version = "0.13.0";
++  version = "0.14.0";
+   src = fetchurl {
+     url = "https://download.build2.org/${version}/build2-toolchain-${version}.tar.xz";
+-    sha256 = "01hmr5y8aa28qchwy9ci8x5q746flwxmlxarmy4w9zay9nmvryms";
++    sha256 = "sha256-GO/GstQUmPdRbnqKXJECP2GCyGfUI3kjmDkN0MAEz90=";
+   };
+   patches = [
+     # Pick up sysdirs from NIX_LDFLAGS
