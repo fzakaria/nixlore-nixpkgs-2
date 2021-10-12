@@ -1,22 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
-Date: Tue, 12 Oct 2021 12:36:36 +0000
-Message-ID: <141284.c940972293@nixpkgs.nixlore.dev>
-In-Reply-To: <141284@nixpkgs.nixlore.dev>
-References: <141284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.05]_alt-ergo:_2.4.0_=E2=86=92_?= =?utf-8?q?2.4.1?=
+Date: Tue, 12 Oct 2021 12:46:06 +0000
+Message-ID: <141363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-940972293
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141363
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CONFIG_DEBUG_INFO_BTF_MODULES
+Bot-based backport to `release-21.05`, triggered by a label in #140713.
 
-You need to drop the `CONFIG_` prefix. We have this option enabled:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-```
-$ zgrep CONFIG_DEBUG_INFO_BTF_MODULES /proc/config.gz
-CONFIG_DEBUG_INFO_BTF_MODULES=y
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141363
+base-commit: 79c970a7bbc686467e49f707db803703b4d61ecb
