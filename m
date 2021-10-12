@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.intensity-normalization: 2.0.2 -> 2.0.3
-Date: Tue, 12 Oct 2021 10:24:28 +0000
-Message-ID: <141358.patch.7b6ebef68e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <141358@nixpkgs.nixlore.dev>
-References: <141358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: take care not to create broken host key files
+Date: Tue, 12 Oct 2021 10:29:08 +0000
+Message-ID: <141258.rc726982754@nixpkgs.nixlore.dev>
+In-Reply-To: <141258.rc726165026@nixpkgs.nixlore.dev>
+References: <141258@nixpkgs.nixlore.dev> <141258.rc726165026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141358/commits/7b6ebef68e4afc472ef97eed47bfb4b56ffb4002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141258#discussion_r726982754
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/intensity-normalization/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -440,14 +440,19 @@ in
+>  
+>                  ${flip concatMapStrings cfg.hostKeys (k: ''
+>                    if ! [ -f "${k.path}" ]; then
 
-diff --git a/pkgs/development/python-modules/intensity-normalization/default.nix b/pkgs/development/python-modules/intensity-normalization/default.nix
-index d884e7ff45cc..e3f09860e89e 100644
---- a/pkgs/development/python-modules/intensity-normalization/default.nix
-+++ b/pkgs/development/python-modules/intensity-normalization/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage rec {
-   pname = "intensity-normalization";
--  version = "2.0.2";
-+  version = "2.0.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f963e90671fec51d1b248862a9bcc4639c1d6d3b1dbc1ee34d042cb765d8730a";
-+    sha256 = "d6f2ac360f51f5314e690272cb26c454e6deab69ef48a7c650ea760247d1d4db";
-   };
- 
-   postPatch = ''
+I just verified that `ssh-keygen` does in fact not create the file until the key has been generated, so my first bullet is not really an issue at this point. I simplified the PR to your proposed solution as it also solves our problem at hand.
+
+Thanks!
