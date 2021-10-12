@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulseaudio-dlna: build failure: needs python >=3.6
-Date: Tue, 12 Oct 2021 14:44:30 +0000
-Message-ID: <108394.c941080150@nixpkgs.nixlore.dev>
-In-Reply-To: <108394@nixpkgs.nixlore.dev>
-References: <108394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib-purple: init at 0.7.6
+Date: Tue, 12 Oct 2021 21:54:04 +0000
+Message-ID: <108181.c941626621@nixpkgs.nixlore.dev>
+In-Reply-To: <108181@nixpkgs.nixlore.dev>
+References: <108181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108394#issuecomment-941080150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108181#issuecomment-941626621
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
