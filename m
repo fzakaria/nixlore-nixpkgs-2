@@ -1,64 +1,36 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] makeRustPlatform: allow to easily override stdenv
-Date: Tue, 12 Oct 2021 00:19:22 +0000
-Message-ID: <141305.patch.f17c3516fb29@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] gallery-dl: 1.19.0 -> 1.19.1
+Date: Tue, 12 Oct 2021 00:19:23 +0000
+Message-ID: <141305.patch.8516190dca71@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/f17c3516fb298dc11890a358d25d0b652e7ac300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/8516190dca71f70213fe0eed2fb16c8bbc0eb314
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/rust/make-rust-platform.nix          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index b7379ac67720..baa29064e20c 100644
---- a/pkgs/development/compilers/rust/make-rust-platform.nix
-+++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -1,6 +1,6 @@
--{ buildPackages, callPackage }:
-+{ buildPackages, callPackage, stdenv }@prev:
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index 461d27a32c31..656a5f3bea48 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,11 +2,11 @@
  
--{ rustc, cargo, ... }:
-+{ rustc, cargo, stdenv ? prev.stdenv, ... }:
+ buildPythonApplication rec {
+   pname = "gallery_dl";
+-  version = "1.19.0";
++  version = "1.19.1";
  
- rec {
-   rust = {
-@@ -9,27 +9,27 @@ rec {
- 
-   fetchCargoTarball = buildPackages.callPackage ../../../build-support/rust/fetchCargoTarball.nix {
-     git = buildPackages.gitMinimal;
--    inherit cargo;
-+    inherit stdenv cargo;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "ceffaa5022d76132165ca9004c1e57d7400b56c9ab3866e3bd139e2ffe38cb72";
++    sha256 = "ea1a7bf908507a87edffde6d6be93b8859ab0832ca788b61690a13aa5dd52216";
    };
  
-   buildRustPackage = callPackage ../../../build-support/rust {
-     git = buildPackages.gitMinimal;
--    inherit cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook
-+    inherit stdenv cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook
-       fetchCargoTarball importCargoLock rustc;
-   };
- 
-   importCargoLock = buildPackages.callPackage ../../../build-support/rust/import-cargo-lock.nix {};
- 
-   rustcSrc = callPackage ./rust-src.nix {
--    inherit rustc;
-+    inherit stdenv rustc;
-   };
- 
-   rustLibSrc = callPackage ./rust-lib-src.nix {
--    inherit rustc;
-+    inherit stdenv rustc;
-   };
- 
-   # Hooks
-   inherit (callPackage ../../../build-support/rust/hooks {
--    inherit cargo rustc;
-+    inherit stdenv cargo rustc;
-   }) cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook maturinBuildHook;
- }
+   propagatedBuildInputs = [ requests ];
