@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koules: init at 1.4
-Date: Tue, 12 Oct 2021 14:43:37 +0000
-Message-ID: <108990.c941079371@nixpkgs.nixlore.dev>
-In-Reply-To: <108990@nixpkgs.nixlore.dev>
-References: <108990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: add option `--use-remote-sudo-activate`
+Date: Tue, 12 Oct 2021 21:54:08 +0000
+Message-ID: <109046.c941626662@nixpkgs.nixlore.dev>
+In-Reply-To: <109046@nixpkgs.nixlore.dev>
+References: <109046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108990#issuecomment-941079371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109046#issuecomment-941626662
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
