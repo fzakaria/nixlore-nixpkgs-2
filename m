@@ -1,40 +1,35 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanopb: Use protoc from buildPackages
-Date: Tue, 12 Oct 2021 16:24:24 +0000
-Message-ID: <141379.patch.d8b35aa96bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <141379@nixpkgs.nixlore.dev>
-References: <141379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: Don't pass cc from buildPackages as nativeBuildInputs
+Date: Tue, 12 Oct 2021 16:29:25 +0000
+Message-ID: <141380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141379/commits/d8b35aa96bd0947f9a924fdde09bd43e3fa91053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141380
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes cross compilation.
----
- pkgs/development/libraries/nanopb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+This unbreaks cross compilation for some platforms (notably QNX).
 
-diff --git a/pkgs/development/libraries/nanopb/default.nix b/pkgs/development/libraries/nanopb/default.nix
-index ca078a3f9d2a..c70298c4ff82 100644
---- a/pkgs/development/libraries/nanopb/default.nix
-+++ b/pkgs/development/libraries/nanopb/default.nix
-@@ -5,6 +5,7 @@
- , protobuf
- , python3
- , stdenv
-+, buildPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.so{.0,}
-     "-DBUILD_STATIC_LIBS=ON" # generate $out/lib/libprotobuf-nanopb.a
--    "-Dnanopb_PROTOC_PATH=${protobuf}/bin/protoc"
-+    "-Dnanopb_PROTOC_PATH=${buildPackages.protobuf}/bin/protoc"
-   ];
- 
-   postInstall = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141380
+base-commit: e69f5a133fb4dc6dab03549db2f3c020602b854a
