@@ -1,35 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] damon: init at unstable-2021-10-12
-Date: Tue, 12 Oct 2021 17:46:41 +0000
-Message-ID: <141384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: fix manveru's name
+Date: Tue, 12 Oct 2021 17:46:42 +0000
+Message-ID: <141384.patch.2323dec4d174@nixpkgs.nixlore.dev>
+In-Reply-To: <141384@nixpkgs.nixlore.dev>
+References: <141384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141384/commits/2323dec4d174bf3e993ba40637c1aa1cf8538a39
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-TUI for interacting with nomad.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141384
-base-commit: 88c12f692c39c04710c7ddf76e1d819223c12b0a
+ maintainers/team-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 9171c10da460..75a7940aa879 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -137,7 +137,7 @@ with lib.maintainers; {
+       cleverca22
+       disassembler
+       jonringer
+-      maveru
++      manveru
+       nrdxp
+     ];
+     scope = "Input-Output Global employees, which maintain critical software";
