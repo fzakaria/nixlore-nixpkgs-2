@@ -1,36 +1,76 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] gallery-dl: 1.19.0 -> 1.19.1
-Date: Tue, 12 Oct 2021 00:19:23 +0000
-Message-ID: <141305.patch.8516190dca71@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixos/tests: add google-cloud-sdk
+Date: Tue, 12 Oct 2021 00:19:24 +0000
+Message-ID: <141305.patch.6bc1c211491a@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/8516190dca71f70213fe0eed2fb16c8bbc0eb314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/6bc1c211491ad8e1c970c3118b8ea65375757bea
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/google-cloud-sdk.nix              | 13 +++++++++++++
+ pkgs/tools/admin/google-cloud-sdk/default.nix |  6 +++++-
+ 3 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/google-cloud-sdk.nix
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 461d27a32c31..656a5f3bea48 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9e5dbf1052bb..63c307c09833 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -157,6 +157,7 @@ in
+   gobgpd = handleTest ./gobgpd.nix {};
+   gocd-agent = handleTest ./gocd-agent.nix {};
+   gocd-server = handleTest ./gocd-server.nix {};
++  google-cloud-sdk = handleTest ./google-cloud-sdk.nix {};
+   google-oslogin = handleTest ./google-oslogin {};
+   gotify-server = handleTest ./gotify-server.nix {};
+   grafana = handleTest ./grafana.nix {};
+diff --git a/nixos/tests/google-cloud-sdk.nix b/nixos/tests/google-cloud-sdk.nix
+new file mode 100644
+index 000000000000..3150b2d53c2c
+--- /dev/null
++++ b/nixos/tests/google-cloud-sdk.nix
+@@ -0,0 +1,13 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "google-cloud-sdk";
++  meta = with pkgs.lib.maintainers; { maintainers = [ iammrinal0 ]; };
++
++  machine = { pkgs, ... }: {
++    environment.systemPackages = [ pkgs.google-cloud-sdk ];
++  };
++
++  testScript = ''
++    import json
++    assert "${pkgs.google-cloud-sdk.version}" in json.loads(machine.succeed("gcloud version --format json"))["Google Cloud SDK"]
++  '';
++})
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index 4949d68de7c7..af33f1b91191 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -7,7 +7,7 @@
+ #   3) used by `google-cloud-sdk` only on GCE guests
+ #
  
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.19.0";
-+  version = "1.19.1";
+-{ stdenv, lib, fetchurl, makeWrapper, python, openssl, jq, with-gce ? false }:
++{ stdenv, lib, fetchurl, makeWrapper, nixosTests, python, openssl, jq, with-gce ? false }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ceffaa5022d76132165ca9004c1e57d7400b56c9ab3866e3bd139e2ffe38cb72";
-+    sha256 = "ea1a7bf908507a87edffde6d6be93b8859ab0832ca788b61690a13aa5dd52216";
-   };
+ let
+   pythonEnv = python.withPackages (p: with p; [
+@@ -117,6 +117,10 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   propagatedBuildInputs = [ requests ];
++  passthru = {
++    tests = { inherit (nixosTests) google-cloud-sdk; };
++  };
++
+   meta = with lib; {
+     description = "Tools for the google cloud platform";
+     longDescription = "The Google Cloud SDK. This package has the programs: gcloud, gsutil, and bq";
