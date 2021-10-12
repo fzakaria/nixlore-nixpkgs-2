@@ -1,47 +1,59 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/53]_lagrange:_1.7.1_=E2=86=92_1.7.2?=
-Date: Tue, 12 Oct 2021 21:55:26 +0000
-Message-ID: <141419.patch.279090886cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/53] python3Packages.lsassy: 2.1.5 -> 3.0.0
+Date: Tue, 12 Oct 2021 21:55:27 +0000
+Message-ID: <141419.patch.0aeb070a2a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/279090886cfb9463ce600f9253e3fd23e4bc79c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/0aeb070a2a2c632e94bdbe17a4d3870ed673519a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/lagrange/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/lsassy/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index 6928496ae69f..c0542014b7e5 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
+index 19d9141a0d31..7b550b2430e6 100644
+--- a/pkgs/development/python-modules/lsassy/default.nix
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -4,28 +4,33 @@
+ , impacket
+ , netaddr
+ , pypykatz
++, rich
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "lagrange";
--  version = "1.7.1";
-+  version = "1.7.2";
+ buildPythonPackage rec {
+   pname = "lsassy";
+-  version = "2.1.5";
++  version = "3.0.0";
  
    src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
+     owner = "Hackndo";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-I3U2Jh+PSF+j8Kuv5RejYwiMC1JYBpkYQGsgIFi7LL0=";
-+    sha256 = "sha256-iJ6+tc5nls8E/9/Jp5OS9gfJo8SJ5bN+Im/JzEYEAfI=";
-     fetchSubmodules = true;
+-    sha256 = "15w12asy797dxsz57avbxy6dbi7va9p5jx6i3gm9df9mbj0j3lcc";
++    sha256 = "sha256-75gs08QGjN5iUT4HQZZTSKi3vzNNKQvZR2JTObYNb7w=";
    };
  
-@@ -61,8 +61,5 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ sikmir ];
-     platforms = platforms.unix;
--    # macOS SDK 10.13 or later required
--    # See https://github.com/NixOS/nixpkgs/issues/101229
--    broken = stdenv.isDarwin && stdenv.isx86_64;
-   };
- }
+   propagatedBuildInputs = [
+     impacket
+     netaddr
+     pypykatz
++    rich
+   ];
+ 
+   # Tests require an active domain controller
+   doCheck = false;
+-  pythonImportsCheck = [ "lsassy" ];
++
++  pythonImportsCheck = [
++    "lsassy"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to extract data from Local Security Authority Subsystem Service (LSASS)";
