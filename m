@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytradfri: 7.0.6 -> 7.0.7
-Date: Tue, 12 Oct 2021 14:40:27 +0000
-Message-ID: <141372.patch.b37a1af16f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <141372@nixpkgs.nixlore.dev>
-References: <141372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
+Date: Tue, 12 Oct 2021 14:41:46 +0000
+Message-ID: <141284.c941077777@nixpkgs.nixlore.dev>
+In-Reply-To: <141284@nixpkgs.nixlore.dev>
+References: <141284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141372/commits/b37a1af16f8c025ab3421abf83b9aca2246459b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-941077777
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytradfri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You can try it yourself, it's not an option we can set.
 
-diff --git a/pkgs/development/python-modules/pytradfri/default.nix b/pkgs/development/python-modules/pytradfri/default.nix
-index e06a7e681351..5854c45a25ff 100644
---- a/pkgs/development/python-modules/pytradfri/default.nix
-+++ b/pkgs/development/python-modules/pytradfri/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytradfri";
--  version = "7.0.6";
-+  version = "7.0.7";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "pytradfri";
-     rev = version;
--    sha256 = "0ckh2waz3xpz51pmigg1q336igqvvkl2pzncszvblkwv38a0rj3a";
-+    sha256 = "sha256-gUaDPm1hq4SZm9beSbfdX0qGEGWGiq13UjchdN1+Kfc=";
-   };
- 
-   propagatedBuildInputs = [
+I took this from my current nixos kernel:
+
+```
+$ uname -a
+Linux turingmachine 5.14.8-zen1 #1-NixOS ZEN SMP Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
+```
+
+Is it possible that this option is only available in `_latest`?
