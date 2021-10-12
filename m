@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-datacatalog: 3.4.2 -> 3.4.3
-Date: Tue, 12 Oct 2021 09:38:59 +0000
-Message-ID: <140940.merged.1634031539@nixpkgs.nixlore.dev>
-In-Reply-To: <140940@nixpkgs.nixlore.dev>
-References: <140940@nixpkgs.nixlore.dev>
+Subject: Re: `home-manager` NixOS module's `sharedModules` stopped supplying `pkgs` argument
+Date: Tue, 12 Oct 2021 09:50:47 +0000
+Message-ID: <140879.c940850522@nixpkgs.nixlore.dev>
+In-Reply-To: <140879@nixpkgs.nixlore.dev>
+References: <140879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140940
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140879#issuecomment-940850522
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c25dcda5eaf5705a6a09b03329a0e681a2aa3f26.
+@Infinisil any idea on how to fix this one?
