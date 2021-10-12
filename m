@@ -1,73 +1,54 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] gtkwave: 3.3.110 -> 3.3.111
-Date: Tue, 12 Oct 2021 21:55:57 +0000
-Message-ID: <141419.patch.b2746a3ce785@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] linuxPackages.perf: fix objdump lookup
+Date: Tue, 12 Oct 2021 21:55:58 +0000
+Message-ID: <141419.patch.fc55799fb134@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/b2746a3ce7855973049b9dca366f8e86e1aa6026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/fc55799fb1347ac1ceb29d1265fb6fa1ac432338
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update GTKWave to latest release. Also, reformat default.nix.
+By default 'perf annotate' runs "objdump" from PATH.
+Unfortunately ${binutils}/bin/ dos not provide it as
+it's a minimal wrapper for gcc.
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
+${binutils-unwrapped}/bin/ does have full set of tools.
+Let's use that instead.
 ---
- .../science/electronics/gtkwave/default.nix   | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/kernel/perf.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/gtkwave/default.nix b/pkgs/applications/science/electronics/gtkwave/default.nix
-index b539df7592a5..bb6af8a20fd1 100644
---- a/pkgs/applications/science/electronics/gtkwave/default.nix
-+++ b/pkgs/applications/science/electronics/gtkwave/default.nix
-@@ -1,16 +1,29 @@
--{ lib, stdenv, fetchurl, glib, gtk3, gperf, pkg-config, bzip2, tcl, tk, wrapGAppsHook, judy, xz }:
-+{ bzip2
-+, fetchurl
-+, glib
-+, gperf
-+, gtk3
-+, judy
-+, lib
-+, pkg-config
-+, stdenv
-+, tcl
-+, tk
-+, wrapGAppsHook
-+, xz
-+}:
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index b58bca352e63..045f80ce9ac2 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, kernel, elfutils, python2, python3, perl, newt, slang, asciidoc, xmlto, makeWrapper
+-, docbook_xsl, docbook_xml_dtd_45, libxslt, flex, bison, pkg-config, libunwind, binutils
++, docbook_xsl, docbook_xml_dtd_45, libxslt, flex, bison, pkg-config, libunwind, binutils-unwrapped
+ , libiberty, audit, libbfd, libopcodes, openssl, systemtap, numactl
+ , zlib
+ , withGtk ? false, gtk2
+@@ -54,7 +54,6 @@ stdenv.mkDerivation {
+     "-Wno-error=cpp"
+     "-Wno-error=bool-compare"
+     "-Wno-error=deprecated-declarations"
+-    "-DOBJDUMP_PATH=\"${binutils}/bin/objdump\""
+     "-Wno-error=stringop-truncation"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "gtkwave";
--  version = "3.3.110";
-+  version = "3.3.111";
+@@ -69,8 +68,9 @@ stdenv.mkDerivation {
+   installFlags = [ "install" "install-man" "ASCIIDOC8=1" "prefix=$(out)" ];
  
-   src = fetchurl {
--    url    = "mirror://sourceforge/gtkwave/${pname}-gtk3-${version}.tar.gz";
--    sha256 = "sha256-Ku25IVa8ot3SWxODeMrOaxBY5X022TnvD3l2kAa3Wao=";
-+    url = "mirror://sourceforge/gtkwave/${pname}-gtk3-${version}.tar.gz";
-+    sha256 = "0cv222qhgldfniz6zys52zhrynfsp5v0h8ia857lng7v33vw5qdl";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
--  buildInputs = [ glib gtk3 gperf bzip2 tcl tk judy xz ];
-+  buildInputs = [ bzip2 glib gperf gtk3 judy tcl tk xz ];
- 
-   configureFlags = [
-     "--with-tcl=${tcl}/lib"
-@@ -21,9 +34,9 @@ stdenv.mkDerivation rec {
+   preFixup = ''
++    # pull in 'objdump' into PATH to make annotations work
+     wrapProgram $out/bin/perf \
+-      --prefix PATH : "${binutils}/bin"
++      --prefix PATH : "${binutils-unwrapped}/bin"
+   '';
  
    meta = {
-     description = "VCD/Waveform viewer for Unix and Win32";
--    homepage    = "http://gtkwave.sourceforge.net";
--    license     = lib.licenses.gpl2Plus;
-+    homepage = "http://gtkwave.sourceforge.net";
-+    license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ thoughtpolice ];
--    platforms   = lib.platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- }
