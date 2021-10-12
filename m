@@ -1,39 +1,38 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "storvik" <petterstorvik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/mastodon: fix send e-mail notifications
-Date: Tue, 12 Oct 2021 00:18:54 +0000
-Message-ID: <141305.patch.1d948428c893@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] sbcl: compile with linkable runtime
+Date: Tue, 12 Oct 2021 00:18:55 +0000
+Message-ID: <141305.patch.219130a2f03c@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/1d948428c893ded64e92502a394abc59be130a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/219130a2f03c0f18a3f9976c319cc260eaf126c0
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/mastodon.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/sbcl/common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index d3790d8b1760..2458cb3b5942 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -344,7 +344,7 @@ in {
-         authenticate = lib.mkOption {
-           description = "Authenticate with the SMTP server using username and password.";
-           type = lib.types.bool;
--          default = true;
-+          default = false;
-         };
+diff --git a/pkgs/development/compilers/sbcl/common.nix b/pkgs/development/compilers/sbcl/common.nix
+index d81d1bf8f630..d2450315eb59 100644
+--- a/pkgs/development/compilers/sbcl/common.nix
++++ b/pkgs/development/compilers/sbcl/common.nix
+@@ -3,6 +3,7 @@
+ { lib, stdenv, fetchurl, fetchpatch, writeText, sbclBootstrap
+ , sbclBootstrapHost ? "${sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit"
+ , threadSupport ? (stdenv.isi686 || stdenv.isx86_64 || "aarch64-linux" == stdenv.hostPlatform.system || "aarch64-darwin" == stdenv.hostPlatform.system)
++, linkableRuntime ? (stdenv.isi686 || stdenv.isx86_64)
+ , disableImmobileSpace ? false
+   # Meant for sbcl used for creating binaries portable to non-NixOS via save-lisp-and-die.
+   # Note that the created binaries still need `patchelf --set-interpreter ...`
+@@ -74,6 +75,7 @@ stdenv.mkDerivation rec {
  
-         host = lib.mkOption {
-@@ -596,6 +596,7 @@ in {
+   enableFeatures = with lib;
+     optional threadSupport "sb-thread" ++
++    optional linkableRuntime "sb-linkable-runtime" ++
+     optional stdenv.isAarch32 "arm";
  
-     services.postfix = lib.mkIf (cfg.smtp.createLocally && cfg.smtp.host == "127.0.0.1") {
-       enable = true;
-+      hostname = lib.mkDefault "${cfg.localDomain}";
-     };
-     services.redis = lib.mkIf (cfg.redis.createLocally && cfg.redis.host == "127.0.0.1") {
-       enable = true;
+   disableFeatures = with lib;
