@@ -1,31 +1,66 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] erlang: 24.1.2 -> 24.1.3
-Date: Tue, 12 Oct 2021 00:19:33 +0000
-Message-ID: <141305.patch.0da514bc820f@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] opencv: 4.5.2 -> 4.5.4
+Date: Tue, 12 Oct 2021 00:19:34 +0000
+Message-ID: <141305.patch.3b225fa342e6@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/0da514bc820f01846d938eec8225b435a5c15315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/3b225fa342e6bccbb21060cdd186eab5f68e99ee
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/erlang/R24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/opencv/4.x.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
-index 566e2f60afa8..12f7464f064e 100644
---- a/pkgs/development/interpreters/erlang/R24.nix
-+++ b/pkgs/development/interpreters/erlang/R24.nix
-@@ -3,6 +3,6 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "24.1.2";
--  sha256 = "sha256-P0XU+gqDyhW0QQf1UzO+CV9Yc6YP70MRf3MLgdKzeU4=";
-+  version = "24.1.3";
-+  sha256 = "sha256-l0+eZh4F/erY0ZKikUilRPiwkIhEL1Fb5BauR7gh+Ew=";
- }
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 0263ef3096dd..548b0df096bc 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
+@@ -74,20 +73,20 @@
+ }:
+ 
+ let
+-  version = "4.5.2";
++  version = "4.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "opencv";
+     repo = "opencv";
+     rev = version;
+-    sha256 = "sha256-pxi1VBF4txvRqspdqvCsAQ3XKzl633/o3wyOgD9wid4=";
++    sha256 = "sha256-eIESkc/yYiZZ5iY4t/rAPd+jfjuMYR3srCBC4fO3g70=";
+   };
+ 
+   contribSrc = fetchFromGitHub {
+     owner = "opencv";
+     repo = "opencv_contrib";
+     rev = version;
+-    sha256 = "sha256-iMenRTY+qeL7WRgnRuQbsHflYDakE7pWWSHeIjrg0Iw=";
++    sha256 = "sha256-RkCIGukZ8KJkmVZQAZTWdVcVKD2I3NcfGShcqzKhQD0=";
+   };
+ 
+   # Contrib must be built in order to enable Tesseract support:
+@@ -219,11 +218,6 @@ stdenv.mkDerivation {
+   # Ensures that we use the system OpenEXR rather than the vendored copy of the source included with OpenCV.
+   patches = [
+     ./cmake-don-t-use-OpenCVFindOpenEXR.patch
+-    # Fix usage of deprecated version of protobuf' SetTotalBytesLimit. Remove with the next release.
+-    (fetchpatch {
+-      url = "https://github.com/opencv/opencv/commit/384875f4fcf1782b10699a379aa245a03cb27a04.patch";
+-      sha256 = "1agwd0pm07m2dy8a62vmfl4n73dsmsdll2a73q6kara9wm3jlp41";
+-    })
+   ] ++ lib.optional enableCuda ./cuda_opt_flow.patch;
+ 
+   # This prevents cmake from using libraries in impure paths (which
