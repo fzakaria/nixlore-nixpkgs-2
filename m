@@ -1,13 +1,13 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] aws-sdk-cpp: 1.8.130 -> 1.9.119, init new dependency packages
-Date: Tue, 12 Oct 2021 18:42:51 +0000
-Message-ID: <141014.rc727400463@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 19:05:57 +0000
+Message-ID: <141014.rc727415346@nixpkgs.nixlore.dev>
 In-Reply-To: <141014.rc727398181@nixpkgs.nixlore.dev>
 References: <141014@nixpkgs.nixlore.dev> <141014.rc727398181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014#discussion_r727400463
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014#discussion_r727415346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.asl20;
 > +    platforms = platforms.unix;
 
-Since these are all fetched from github, I can just do `inherit (src.meta) homepage`, sound good?
+I would prefer if you would add a clickable URL that you can open straight from a PR.
