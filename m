@@ -1,22 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --use-remote-sudo fails with sudo error
-Date: Sat, 09 Oct 2021 15:31:34 +0000
-Message-ID: <118655.c939315099@nixpkgs.nixlore.dev>
-In-Reply-To: <118655@nixpkgs.nixlore.dev>
-References: <118655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyobjc: repackage 7.1
+Date: Tue, 12 Oct 2021 14:43:36 +0000
+Message-ID: <118854.c941079356@nixpkgs.nixlore.dev>
+In-Reply-To: <118854@nixpkgs.nixlore.dev>
+References: <118854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118655#issuecomment-939315099
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118854#issuecomment-941079356
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am also trying `--use-remote-sudo` but it fails with another; also cryptic error:
-> 
-> ```
-> $ nixos-rebuild switch --flake .#ryzen --use-remote-sudo --target-host ryzen
-> sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helpe
-> ```
-
-This can be solved by setting `NIX_SSHOPTS` to `-t`
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
