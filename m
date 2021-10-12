@@ -1,31 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-desktop: init at 3.5.7
-Date: Tue, 12 Oct 2021 13:08:17 +0000
-Message-ID: <141362.rc727119836@nixpkgs.nixlore.dev>
-In-Reply-To: <141362.patch.54294332aaa7@nixpkgs.nixlore.dev>
-References: <141362@nixpkgs.nixlore.dev> <141362.patch.54294332aaa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] element-{web,desktop}: 1.9.0 -> 1.9.2
+Date: Tue, 12 Oct 2021 13:08:18 +0000
+Message-ID: <141364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141362#discussion_r727119836
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141364
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +       mv opt $out
-> +       mv usr/share $out
-> +       mkdir $out/bin
-> +       ln -s $out/opt/Rocket.Chat/rocketchat-desktop $out/bin/rocketchat-desktop
-> +       runHook postInstall
-> +     '';
-> +
-> +     postFixup = let libpath = libPathNative {packages = buildInputs; }; in ''
+###### Motivation for this change
 
-```suggestion
-     postFixup = let
-       libpath = libPathNative { packages = buildInputs; };
-     in ''
-```
+https://github.com/vector-im/element-desktop/releases/tag/v1.9.2
+https://github.com/vector-im/element-web/releases/tag/v1.9.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141364
+base-commit: 5bd8120c9f71d7dfae44ac34269c6866772710f5
