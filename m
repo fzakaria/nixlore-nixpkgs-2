@@ -1,88 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nzbr" <nzbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-privacy: init at 2.1.0
-Date: Tue, 12 Oct 2021 21:40:15 +0000
-Message-ID: <141415.patch.d3ce8e4c6ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <141415@nixpkgs.nixlore.dev>
-References: <141415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xstow: init on 1.0.2
+Date: Tue, 12 Oct 2021 21:41:26 +0000
+Message-ID: <141416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141415/commits/d3ce8e4c6ce3de3d52ff9b16dcb29d04ceb2aa2e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141416
+X-GitHub-Login: nzbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/git-privacy/default.nix | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/git-privacy/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/git-privacy/default.nix b/pkgs/development/tools/git-privacy/default.nix
-new file mode 100644
-index 000000000000..c17654174382
---- /dev/null
-+++ b/pkgs/development/tools/git-privacy/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, fetchFromGitHub
-+, git
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "git-privacy";
-+  version = "2.1.0";
-+  format = "setuptools";
-+
-+  disabled = python3.pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "EMPRI-DEVOPS";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0hfy43fip1l81672xfwqrz1jryzkjy7h9f2lyikxgibibil0p444";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    click
-+    git-filter-repo
-+    GitPython
-+    pynacl
-+    setuptools
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    git
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Tests want to interact with a git repo
-+    "TestGitPrivacy"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gitprivacy"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool to redact Git author and committer dates";
-+    homepage = "https://github.com/EMPRI-DEVOPS/git-privacy";
-+    license = with licenses; [ bsd2 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2387a9747b2e..6a501b45f1d7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1658,6 +1658,8 @@ with pkgs;
- 
-   git-fire = callPackage ../tools/misc/git-fire { };
- 
-+  git-privacy = callPackage ../development/tools/git-privacy { };
-+
-   git-repo-updater = python3Packages.callPackage ../development/tools/git-repo-updater { };
- 
-   git-revise = with python3Packages; toPythonApplication git-revise;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141416
+base-commit: f1220d72a3a06b0fbac1999b5c8a097d1d10cc0f
