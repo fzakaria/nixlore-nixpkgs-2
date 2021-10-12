@@ -1,24 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "kazcw" <kazcw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashrom: Add support for Segger J-Link devices
-Date: Tue, 12 Oct 2021 20:16:00 +0000
-Message-ID: <140902.rc727465678@nixpkgs.nixlore.dev>
-In-Reply-To: <140902.patch.20785d5f4dad@nixpkgs.nixlore.dev>
-References: <140902@nixpkgs.nixlore.dev> <140902.patch.20785d5f4dad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lesspipe: fix cross-compile
+Date: Tue, 12 Oct 2021 20:29:49 +0000
+Message-ID: <141028.rc727480159@nixpkgs.nixlore.dev>
+In-Reply-To: <141028.rc727390044@nixpkgs.nixlore.dev>
+References: <141028@nixpkgs.nixlore.dev> <141028.rc727390044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902#discussion_r727465678
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141028#discussion_r727480159
+X-GitHub-Login: kazcw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-> @@ -19,29 +19,29 @@ stdenv.mkDerivation rec {
->      sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
->    };
->  
-> +  nativeBuildInputs = [ pkg-config installShellFiles ];
-> +  buildInputs = [ libftdi1 libusb1 ]
-> +    ++ lib.optional (!gcc9Stdenv.isAarch64) pciutils
+> diff --git a/pkgs/tools/misc/lesspipe/override-shell-detection.patch b/pkgs/tools/misc/lesspipe/override-shell-detection.patch
+> @@ -0,0 +1,12 @@
+> [...]
+> ++++ b/configure
+> +@@ -101,7 +101,8 @@
+> + open OUT, ">lesspipe.sh.tmp";
+> + my $in = 1;
+> + my $anyin;
+> +-my $shell = check_shell_vers();
+> ++my $shell = $opt_shell;
+> ++print OUT "#!$shell\n";
 
-maybe leave a comment why it is left out on aarch64
+The script cannot be executed without the shebang
