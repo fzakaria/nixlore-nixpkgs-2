@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lady-heather: init at 5.0
-Date: Tue, 12 Oct 2021 14:43:35 +0000
-Message-ID: <119199.c941079341@nixpkgs.nixlore.dev>
-In-Reply-To: <119199@nixpkgs.nixlore.dev>
-References: <119199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egg2nix: update to latest chicken-5 commit
+Date: Tue, 12 Oct 2021 14:43:39 +0000
+Message-ID: <119085.c941079412@nixpkgs.nixlore.dev>
+In-Reply-To: <119085@nixpkgs.nixlore.dev>
+References: <119085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119199#issuecomment-941079341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119085#issuecomment-941079412
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
