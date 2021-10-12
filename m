@@ -1,38 +1,15 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] rPackages.proj4: mark as broken
-Date: Tue, 12 Oct 2021 03:24:08 +0000
-Message-ID: <141317.patch.7af21117921c@nixpkgs.nixlore.dev>
-In-Reply-To: <141317@nixpkgs.nixlore.dev>
-References: <141317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.styler: fix build
+Date: Tue, 12 Oct 2021 03:24:46 +0000
+Message-ID: <141315.c940622178@nixpkgs.nixlore.dev>
+In-Reply-To: <141315@nixpkgs.nixlore.dev>
+References: <141315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141317/commits/7af21117921c5d7ce77f122ba8975782022fd3c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141315#issuecomment-940622178
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f75928372044..1669162c5295 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -737,6 +737,7 @@ let
-     "av"
-     "rgl"
-     "NetLogoR"
-+    "proj4"
-     "x13binary"
-   ];
- 
-@@ -1064,6 +1065,7 @@ let
-         sha256 = "sha256-3UI60n49xuX6LniHpTLOUSsHCEAQ7f1FMBVH0jNlW60=";
-       }) ];
-     });
-+
-   };
- in
-   self
+I actually have fixed it here https://github.com/jbedo/nixpkgs/commit/83ada1edeef94564acafab0cd4a5ea0569ceb1a4 but haven't merged it into r-updates yet. All packages that use R.cache have to be overridden. I've just created a PR to merge these in at https://github.com/NixOS/nixpkgs/pull/141317. OK with merging that instead since it fixes a bunch of other things too?
