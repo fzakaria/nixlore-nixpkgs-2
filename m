@@ -1,35 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.types-pytz: 2021.1.2 -> 2021.3.0, python3Packages.types-requests: 2.25.9 -> 2.25.10, python3Packages.types-decorator: 0.1.7 -> 5.1.0
-Date: Tue, 12 Oct 2021 16:12:22 +0000
-Message-ID: <141376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.types-pytz: 2021.1.2 -> 2021.3.0
+Date: Tue, 12 Oct 2021 16:12:23 +0000
+Message-ID: <141376.patch.00d05bdcc611@nixpkgs.nixlore.dev>
+In-Reply-To: <141376@nixpkgs.nixlore.dev>
+References: <141376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141376/commits/00d05bdcc611eead029398ac9f0e55b2f861bcdb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141376
-base-commit: e490a7c19310d995aef830d46e89e1cb783c8fa0
+ pkgs/development/python-modules/types-pytz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/types-pytz/default.nix b/pkgs/development/python-modules/types-pytz/default.nix
+index 4b3f9c1726c8..a6139eb9c9b2 100644
+--- a/pkgs/development/python-modules/types-pytz/default.nix
++++ b/pkgs/development/python-modules/types-pytz/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "types-pytz";
+-  version = "2021.1.2";
++  version = "2021.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "448828a06f2aaa840e57364d866c661645a045e532f817e4f10c8c3ab2b66651";
++    sha256 = "sha256-hqYZZ4NNzuqvmLaQLtg1fv3SYruK/K9LyMzs90hZJ3g=";
+   };
+ 
+   # Modules doesn't have tests
