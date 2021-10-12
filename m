@@ -1,15 +1,17 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [DRAFT] Add librewolf
-Date: Mon, 11 Oct 2021 09:34:25 +0000
-Message-ID: <136343.c939858187@nixpkgs.nixlore.dev>
-In-Reply-To: <136343@nixpkgs.nixlore.dev>
-References: <136343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] SDL2: 2.0.14 -> 2.0.20
+Date: Tue, 12 Oct 2021 13:33:21 +0000
+Message-ID: <136166.r777390955@nixpkgs.nixlore.dev>
+In-Reply-To: <136166@nixpkgs.nixlore.dev>
+References: <136166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136343#issuecomment-939858187
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136166#pullrequestreview-777390955
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! It's been a while since I've had time to push this ahead, so that's not entirely unexpected. I'll try to get it rebased, and fix that remaining issue.
+Works on macOS and fixes a bug in scrcpy.
+
+Please put the formatting changes into a separate commit.
