@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.scikit-optimize: 0.8.1 -> 0.9.0
-Date: Tue, 12 Oct 2021 17:56:32 +0000
-Message-ID: <141383.merged.1634061392@nixpkgs.nixlore.dev>
-In-Reply-To: <141383@nixpkgs.nixlore.dev>
-References: <141383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: build with libraw
+Date: Tue, 12 Oct 2021 17:57:42 +0000
+Message-ID: <141304.c941241770@nixpkgs.nixlore.dev>
+In-Reply-To: <141304@nixpkgs.nixlore.dev>
+References: <141304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141304#issuecomment-941241770
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 344844948c5042fbd824ce00b5058261a91e3343.
+Thanks, LGTM. Let's wait until ofborg finished building for aarch64-linux and x86_64-darwin.
