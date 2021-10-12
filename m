@@ -1,27 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] writeShellApplication: init
-Date: Tue, 12 Oct 2021 23:27:37 +0000
-Message-ID: <141400.rc727580866@nixpkgs.nixlore.dev>
-In-Reply-To: <141400.rc727489591@nixpkgs.nixlore.dev>
-References: <141400@nixpkgs.nixlore.dev> <141400.rc727489591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.slugid: init 2.0.0
+Date: Tue, 12 Oct 2021 23:28:41 +0000
+Message-ID: <141409.rc727581327@nixpkgs.nixlore.dev>
+In-Reply-To: <141409.patch.4a8cc41e28b7@nixpkgs.nixlore.dev>
+References: <141409@nixpkgs.nixlore.dev> <141409.patch.4a8cc41e28b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#discussion_r727580866
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141409#discussion_r727581327
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -249,6 +249,51 @@ rec {
+> diff --git a/pkgs/development/python-modules/slugid/default.nix b/pkgs/development/python-modules/slugid/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +      inherit name;
-> +      executable = true;
-> +      destination = "/bin/${name}";
-> +      text = ''
-> +        #!${runtimeShell}
-> +        set -o errexit
-> +        set -o nounset
-> +        set -o pipefail
+> +    rev = "v${version}";
+> +    sha256 = "McBxGRi8KqVhe2Xez5k4G67R5wBCCoh41dRsTKW4xMA=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ tox twine ];
+> +
+> +  meta = with lib; {
+> +    description = "Compress UUIDs. a URL-safe base64 UUID encoder for generating 22 character slugs";
 
-I prefer the long format for clarity, at least this way it's more obvious what each option does.
+```suggestion
+    description = "URL-safe base64 UUID encoder for generating 22 character slugs";
+```
