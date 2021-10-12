@@ -1,37 +1,17 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mingw_w64_pthreads: enable 'static' lib output
-Date: Tue, 12 Oct 2021 21:29:25 +0000
-Message-ID: <141414.patch.6ea34850ff78@nixpkgs.nixlore.dev>
-In-Reply-To: <141414@nixpkgs.nixlore.dev>
-References: <141414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx: 4.0.2 -> 4.2.0
+Date: Tue, 12 Oct 2021 21:29:28 +0000
+Message-ID: <141329.c941595754@nixpkgs.nixlore.dev>
+In-Reply-To: <141329@nixpkgs.nixlore.dev>
+References: <141329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141414/commits/6ea34850ff78d513d173392404694a557397e054
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141329#issuecomment-941595754
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This make this 'mingw_w64_pthreads' package suitable for
-use when cross compiling rust code from linux to windows.
----
- pkgs/os-specific/windows/mingw-w64/pthreads.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> Also please target staging
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/pthreads.nix b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
-index bbcb028d3cbb..3b143efed1d7 100644
---- a/pkgs/os-specific/windows/mingw-w64/pthreads.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
-@@ -4,6 +4,12 @@ stdenv.mkDerivation {
-   name = "${mingw_w64.name}-pthreads";
-   inherit (mingw_w64) src meta;
- 
-+  configureFlags = [
-+    # Rustc require 'libpthread.a' when targeting 'x86_64-pc-windows-gnu'.
-+    # Enabling this makes it work out of the box instead of failing.
-+    "--enable-static"
-+  ];
-+
-   preConfigure = ''
-     cd mingw-w64-libraries/winpthreads
-   '';
+Can I do that with the Github UI or do I need to rebase with the terminal?
