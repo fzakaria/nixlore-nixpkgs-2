@@ -1,68 +1,38 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/53] mdbook-graphviz: init at 0.1.2 (#141395)
-Date: Tue, 12 Oct 2021 21:55:55 +0000
-Message-ID: <141419.patch.e84c7ca8c11d@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/53] anytype: 0.19.0 -> 0.20.2
+Date: Tue, 12 Oct 2021 21:55:56 +0000
+Message-ID: <141419.patch.5604e9fcd69b@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/e84c7ca8c11dd597b2375312be952cd966234f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/5604e9fcd69b228b5d0c690029a822438d8c59cc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/text/mdbook-graphviz/default.nix | 26 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  4 ++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/text/mdbook-graphviz/default.nix
+ pkgs/applications/misc/anytype/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook-graphviz/default.nix b/pkgs/tools/text/mdbook-graphviz/default.nix
-new file mode 100644
-index 000000000000..d8412605dcbe
---- /dev/null
-+++ b/pkgs/tools/text/mdbook-graphviz/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, graphviz }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "mdbook-graphviz";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "dylanowen";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-wIgWaCjJrrajvUZbJjpx9P4urN2/eVo3+Za2NjTKWvM=";
-+  };
-+
-+  cargoSha256 = "sha256-F8JuEk0ztB7jfcPNjU9vGsr3HLEJ2DmWGWxvdbLuyvQ=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
-+
-+  checkInputs = [ graphviz ];
-+
-+  meta = with lib; {
-+    description = "A preprocessor for mdbook, rendering Graphviz graphs to HTML at build time.";
-+    homepage = "https://github.com/dylanowen/mdbook-graphviz";
-+    license = [ licenses.mpl20 ];
-+    maintainers = with maintainers; [ lovesegfault ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a61d69c222ca..0b8fed048e61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6827,6 +6827,10 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index dcd0aa498c5b..1acc5655d83a 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -2,13 +2,13 @@
  
-+  mdbook-graphviz = callPackage ../tools/text/mdbook-graphviz {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
-+
-   mdbook-katex = callPackage ../tools/text/mdbook-katex {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+ let
+   pname = "anytype";
+-  version = "0.19.0";
++  version = "0.20.2";
+   name = "Anytype-${version}";
+   nameExecutable = pname;
+   src = fetchurl {
+     url = "https://at9412003.fra1.digitaloceanspaces.com/Anytype-${version}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-sqCq9/QFygFcOUNCCBReD+eEk/8gvhMsuVD3g/ZPAFg=";
++    sha256 = "sha256-jqRxNd6lx1hnOa4F3m3YOr8ZBnSKQBz0XVC5absf9mM=";
    };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in
