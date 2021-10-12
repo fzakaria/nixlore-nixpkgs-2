@@ -1,50 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: 7.7.0 -> 7.8.0
-Date: Tue, 12 Oct 2021 20:50:19 +0000
-Message-ID: <141407.c941528897@nixpkgs.nixlore.dev>
-In-Reply-To: <141407@nixpkgs.nixlore.dev>
-References: <141407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.slugid: init 2.0.0
+Date: Tue, 12 Oct 2021 20:51:22 +0000
+Message-ID: <141409.rc727494622@nixpkgs.nixlore.dev>
+In-Reply-To: <141409.patch.4a8cc41e28b7@nixpkgs.nixlore.dev>
+References: <141409@nixpkgs.nixlore.dev> <141409.patch.4a8cc41e28b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141407#issuecomment-941528897
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141409#discussion_r727494622
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/slugid/default.nix b/pkgs/development/python-modules/slugid/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [ tox twine ];
+> +
+> +  meta = with lib; {
+> +    description = "Compress UUIDs. a URL-safe base64 UUID encoder for generating 22 character slugs";
+> +    homepage = "https://github.com/taskcluster/slugid.py";
+> +    license = licenses.mpl20;
+> +    #maintainers = [];
 
-  32 packages built:
-
-- collectd
-- collectd-data
-- diffoscope
-- docker-machine-kvm
-- docker-machine-kvm2
-- gnome.gnome-boxes
-- libguestfs
-- libguestfs-with-appliance
-- libvirt
-- libvirt-glib
-- libvmi
-- minikube
-- minishift
-- nixopsUnstable
-- ocamlPackages.ocaml_libvirt
-- perl532Packages.SysVirt
-- perl534Packages.SysVirt
-- python38Packages.guestfs
-- python38Packages.libvirt
-- python39Packages.guestfs
-- python39Packages.libvirt
-- rubyPackages.ruby-libvirt
-- rubyPackages_2_6.ruby-libvirt
-- rubyPackages_3_0.ruby-libvirt
-- terraform-full
-- terraform-provider-libvirt (terraform-providers.libvirt)
-- vagrant
-- virtmanager (virt-manager)
-- virtmanager-qt (virt-manager-qt)
-- virt-top
-- virtviewer (virt-viewer)
-- virtlyst
+That needs to be set.
