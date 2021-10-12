@@ -1,36 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python38Packages.google-cloud-translate: 3.4.0 -> 3.4.1
-Date: Tue, 12 Oct 2021 17:59:30 +0000
-Message-ID: <141385.patch.0600447249d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] python38Packages.google-cloud-vision: 2.4.3 -> 2.4.4
+Date: Tue, 12 Oct 2021 17:59:31 +0000
+Message-ID: <141385.patch.fc883eb400c5@nixpkgs.nixlore.dev>
 In-Reply-To: <141385@nixpkgs.nixlore.dev>
 References: <141385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141385/commits/0600447249d6af046fdebdbdf326436fd61a343f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141385/commits/fc883eb400c521c665ad7d64bb3c5a085935da6b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
+ .../python-modules/google-cloud-vision/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index 697489602daf..ced64648602b 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
+index b3952f222fe8..23698885aba2 100644
+--- a/pkgs/development/python-modules/google-cloud-vision/default.nix
++++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.4.0";
-+  version = "3.4.1";
+   pname = "google-cloud-vision";
+-  version = "2.4.3";
++  version = "2.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7da158734db646867deb125c144a7a1692a48a134692c4dc54ba420f89db64ae";
-+    sha256 = "sha256-cxuLaZ4cBdsWsyfRqb4NJ1+RWZSJhvTTclYF9uy6QM4=";
+-    sha256 = "4a7b1c025baedae220abef612dc01b822665e5db83d680d9a31be4e0a8490e3a";
++    sha256 = "sha256-RqFvdF4sYDTgz0uZfqOn1trcSQX6qrbUH89957zbUoU=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ libcst google-api-core proto-plus];
