@@ -1,40 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/53] python3Packages.pytradfri: 7.0.6 -> 7.0.7
-Date: Tue, 12 Oct 2021 21:56:01 +0000
-Message-ID: <141419.patch.716bde046ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/53] pythonPackages.faker: 8.8.2 -> 9.3.1
+Date: Tue, 12 Oct 2021 21:56:02 +0000
+Message-ID: <141419.patch.9a139521ec68@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/716bde046ca733edfc265671a8a9083be0e96044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/9a139521ec68f608336944015b0a883513a62dd4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytradfri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/faker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytradfri/default.nix b/pkgs/development/python-modules/pytradfri/default.nix
-index e06a7e681351..5854c45a25ff 100644
---- a/pkgs/development/python-modules/pytradfri/default.nix
-+++ b/pkgs/development/python-modules/pytradfri/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index ae47989141e9..f363b6bb6f66 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -1,23 +1,23 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, python-dateutil
+-, text-unidecode
+ , freezegun
++, pillow
+ , pytestCheckHook
++, python-dateutil
++, text-unidecode
+ , ukpostcodeparser
+-, pillow
+ , validators
+ }:
  
  buildPythonPackage rec {
-   pname = "pytradfri";
--  version = "7.0.6";
-+  version = "7.0.7";
+   pname = "faker";
+-  version = "8.8.2";
++  version = "9.3.1";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "pytradfri";
-     rev = version;
--    sha256 = "0ckh2waz3xpz51pmigg1q336igqvvkl2pzncszvblkwv38a0rj3a";
-+    sha256 = "sha256-gUaDPm1hq4SZm9beSbfdX0qGEGWGiq13UjchdN1+Kfc=";
+   src = fetchPypi {
+     pname = "Faker";
+     inherit version;
+-    sha256 = "sha256-IlNMOqbS7584QDojTcm3G1y4ePt2XHKZS+Xce06vCGU=";
++    hash = "sha256-zdnpry+6XJbuLsSshBm7pFjia1iiuYwfZGfuZglr7lI=";
    };
  
    propagatedBuildInputs = [
