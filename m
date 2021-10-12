@@ -1,15 +1,15 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-telegram-bot: relax cachetools constraint
-Date: Tue, 12 Oct 2021 20:39:40 +0000
-Message-ID: <141402.c941510896@nixpkgs.nixlore.dev>
-In-Reply-To: <141402@nixpkgs.nixlore.dev>
-References: <141402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: build with libraw
+Date: Tue, 12 Oct 2021 20:40:12 +0000
+Message-ID: <141304.c941511765@nixpkgs.nixlore.dev>
+In-Reply-To: <141304@nixpkgs.nixlore.dev>
+References: <141304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141402#issuecomment-941510896
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141304#issuecomment-941511765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea this makes sense, LGTM
+If ofborg would finish in a reasonable amount of time we could do that
