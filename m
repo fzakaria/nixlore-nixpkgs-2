@@ -1,24 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/antennas: add service
-Date: Tue, 12 Oct 2021 13:36:38 +0000
-Message-ID: <139286.rc727145073@nixpkgs.nixlore.dev>
-In-Reply-To: <139286.rc722724831@nixpkgs.nixlore.dev>
-References: <139286@nixpkgs.nixlore.dev> <139286.rc722724831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ujson: 4.1.0 -> 4.2.0
+Date: Tue, 12 Oct 2021 15:22:01 +0000
+Message-ID: <139519.c941115020@nixpkgs.nixlore.dev>
+In-Reply-To: <139519@nixpkgs.nixlore.dev>
+References: <139519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139286#discussion_r727145073
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139519#issuecomment-941115020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/antennas/default.nix b/pkgs/servers/antennas/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, mkYarnPackage, fetchFromGitHub, nodejs }:
-> +
-> +mkYarnPackage rec {
-> +  pname = "antennas";
-> +
-> +  version = "3.1+5e1f7375";
-
-changed to `+git...`
+Was part of #141037
