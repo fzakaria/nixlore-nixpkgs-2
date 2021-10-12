@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpop: 1.4.14 -> 1.4.15
-Date: Tue, 12 Oct 2021 08:42:07 +0000
-Message-ID: <141340.c940796506@nixpkgs.nixlore.dev>
-In-Reply-To: <141340@nixpkgs.nixlore.dev>
-References: <141340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] htslib,samtools: 1.11 -> 1.13; pythonPackages.pysam: 0.16.0.1 -> 0.17.0
+Date: Tue, 12 Oct 2021 08:42:27 +0000
+Message-ID: <141301.r777060905@nixpkgs.nixlore.dev>
+In-Reply-To: <141301@nixpkgs.nixlore.dev>
+References: <141301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141340#issuecomment-940796506
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141301#pullrequestreview-777060905
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- mpop
+Reviewed-by: unode <unode@users.noreply.github.com>
