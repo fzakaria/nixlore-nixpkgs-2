@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] damon: init at unstable-2021-10-12
-Date: Tue, 12 Oct 2021 18:16:52 +0000
-Message-ID: <141384.rc727383715@nixpkgs.nixlore.dev>
-In-Reply-To: <141384.rc727377273@nixpkgs.nixlore.dev>
-References: <141384@nixpkgs.nixlore.dev> <141384.rc727377273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: build with libraw
+Date: Tue, 12 Oct 2021 18:16:53 +0000
+Message-ID: <141304.c941258181@nixpkgs.nixlore.dev>
+In-Reply-To: <141304@nixpkgs.nixlore.dev>
+References: <141304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141384#discussion_r727383715
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141304#issuecomment-941258181
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/damon/default.nix b/pkgs/tools/admin/damon/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "damon";
-> +  version = "unstable-2021-10-12";
+> Thanks, LGTM. Let's wait until ofborg finished building for aarch64-linux and x86_64-darwin.
 
-thanks
+This will happen if at all in hours or more likely days.
