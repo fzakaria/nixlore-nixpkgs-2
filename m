@@ -1,39 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/53] ccze: move autoconf to nativeBuildInputs
-Date: Tue, 12 Oct 2021 21:55:35 +0000
-Message-ID: <141419.patch.d2fa9338908d@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/53] contacts: remove extra lib
+Date: Tue, 12 Oct 2021 21:55:36 +0000
+Message-ID: <141419.patch.5b30ea3e3008@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/d2fa9338908d54ac3d33b798f285c8c2b43c5d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/5b30ea3e3008056232476b2ec9e45679a27501bc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ccze/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/contacts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ccze/default.nix b/pkgs/tools/misc/ccze/default.nix
-index 874653c7f6c3..4946fd64d89d 100644
---- a/pkgs/tools/misc/ccze/default.nix
-+++ b/pkgs/tools/misc/ccze/default.nix
-@@ -11,9 +11,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-LVwmbrq78mZcAEuAqjXTqLE5we83H9mcMPtxQx2Tn/c=";
+diff --git a/pkgs/tools/misc/contacts/default.nix b/pkgs/tools/misc/contacts/default.nix
+index e0b1613735f8..08ba484f51ee 100644
+--- a/pkgs/tools/misc/contacts/default.nix
++++ b/pkgs/tools/misc/contacts/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+     homepage = "http://www.gnufoo.org/contacts/contacts.html";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ jwiegley ];
+-    platforms = lib.platforms.darwin;
+-    hydraPlatforms = lib.platforms.darwin;
++    platforms = platforms.darwin;
++    hydraPlatforms = platforms.darwin;
    };
- 
--  buildInputs = [ autoconf ncurses pcre ];
-+  nativeBuildInputs = [ autoconf ];
- 
--  preConfigure = "autoheader && autoconf ";
-+  buildInputs = [ ncurses pcre ];
-+
-+  preConfigure = ''
-+    autoheader
-+    autoconf
-+  '';
- 
-   meta = with lib; {
-     description = "Fast, modular log colorizer";
+ }
