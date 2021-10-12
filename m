@@ -1,34 +1,39 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] bookstack: remove toplevel system attr
-Date: Tue, 12 Oct 2021 00:18:32 +0000
-Message-ID: <141305.patch.2bbc2eaed341@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] crun: remove toplevel system attr
+Date: Tue, 12 Oct 2021 00:18:33 +0000
+Message-ID: <141305.patch.4423c7ecbcf0@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/2bbc2eaed34175505f8c864bd7b10579a156bce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/4423c7ecbcf0cdb3810c09df8a962ea7197edff9
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/bookstack/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/crun/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
-index f7a02b5c13dd..724ff4c95c65 100644
---- a/pkgs/servers/web-apps/bookstack/default.nix
-+++ b/pkgs/servers/web-apps/bookstack/default.nix
-@@ -1,8 +1,9 @@
--{ pkgs, system, lib, fetchFromGitHub, dataDir ? "/var/lib/bookstack" }:
-+{ pkgs, stdenv, lib, fetchFromGitHub, dataDir ? "/var/lib/bookstack" }:
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index 1788c970f298..c91bf3d142ab 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -11,7 +11,6 @@
+ , yajl
+ , nixosTests
+ , criu
+-, system
+ }:
  
  let
-   package = (import ./composition.nix {
--    inherit pkgs system;
-+    inherit pkgs;
-+    inherit (stdenv.hostPlatform) system;
-     noDev = true; # Disable development dependencies
-   }).overrideAttrs (attrs : {
-     installPhase = attrs.installPhase + ''
+@@ -52,7 +51,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ libcap libseccomp systemd yajl ]
+     # Criu currently only builds on x86_64-linux
+-    ++ lib.optional (lib.elem system criu.meta.platforms) criu;
++    ++ lib.optional (lib.elem stdenv.hostPlatform.system criu.meta.platforms) criu;
+ 
+   enableParallelBuilding = true;
+ 
