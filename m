@@ -1,43 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] xboxdrv: minor cleanup
-Date: Tue, 12 Oct 2021 18:01:46 +0000
-Message-ID: <141387.patch.501884ff7da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ccze: move autoconf to nativeBuildInputs
+Date: Tue, 12 Oct 2021 18:01:47 +0000
+Message-ID: <141387.patch.f1ed3ba54c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <141387@nixpkgs.nixlore.dev>
 References: <141387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141387/commits/501884ff7da8caaebc718638da0b66d157613fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141387/commits/f1ed3ba54c6e3630776d041ccd84c5b1bb444ceb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/drivers/xboxdrv/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/ccze/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
-index 7031f7941305..72c342e7b6a9 100644
---- a/pkgs/misc/drivers/xboxdrv/default.nix
-+++ b/pkgs/misc/drivers/xboxdrv/default.nix
-@@ -10,12 +10,9 @@
- , dbus-glib
- }:
- 
--let
--  version = "0.8.8";
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "xboxdrv";
--  inherit version;
-+  version = "0.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "xboxdrv";
-@@ -36,5 +33,4 @@ stdenv.mkDerivation {
-     maintainers = [ ];
-     platforms = platforms.linux;
+diff --git a/pkgs/tools/misc/ccze/default.nix b/pkgs/tools/misc/ccze/default.nix
+index 874653c7f6c3..4946fd64d89d 100644
+--- a/pkgs/tools/misc/ccze/default.nix
++++ b/pkgs/tools/misc/ccze/default.nix
+@@ -11,9 +11,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-LVwmbrq78mZcAEuAqjXTqLE5we83H9mcMPtxQx2Tn/c=";
    };
--
- }
+ 
+-  buildInputs = [ autoconf ncurses pcre ];
++  nativeBuildInputs = [ autoconf ];
+ 
+-  preConfigure = "autoheader && autoconf ";
++  buildInputs = [ ncurses pcre ];
++
++  preConfigure = ''
++    autoheader
++    autoconf
++  '';
+ 
+   meta = with lib; {
+     description = "Fast, modular log colorizer";
