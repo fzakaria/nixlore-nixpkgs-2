@@ -1,39 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] soco-cli: init at 0.4.21
-Date: Tue, 12 Oct 2021 14:30:29 +0000
-Message-ID: <141370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rangehttpserver: init at 1.2.0
+Date: Tue, 12 Oct 2021 14:30:30 +0000
+Message-ID: <141370.patch.e82eea55a9ea@nixpkgs.nixlore.dev>
+In-Reply-To: <141370@nixpkgs.nixlore.dev>
+References: <141370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141370/commits/e82eea55a9ea715cd18080f097a7b06df8d1e0e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Command-line interface to control Sonos sound systems
-
-https://github.com/avantrec/soco-cli
-
-Successor of #139649
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141370
-base-commit: 15847b4b4fc260fb400880aa3cbee65a65f252c5
+ .../rangehttpserver/default.nix               | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rangehttpserver/default.nix
+
+diff --git a/pkgs/development/python-modules/rangehttpserver/default.nix b/pkgs/development/python-modules/rangehttpserver/default.nix
+new file mode 100644
+index 000000000000..217bffb174b8
+--- /dev/null
++++ b/pkgs/development/python-modules/rangehttpserver/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, nose
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "rangehttpserver";
++  version = "1.2.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "danvk";
++    repo = "RangeHTTPServer";
++    rev = version;
++    sha256 = "1sy9j6y8kp5jiwv2vd652v94kspp1yd4dwxrfqfn6zwnfyv2mzv5";
++  };
++
++  checkInputs = [
++    nose
++    requests
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    nosetests
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    "RangeHTTPServer"
++  ];
++
++  meta = with lib; {
++    description = "SimpleHTTPServer with support for Range requests";
++    homepage = "https://github.com/danvk/RangeHTTPServer";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e6d6a08447a5..f68ee5611388 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7821,6 +7821,8 @@ in {
+ 
+   random2 = callPackage ../development/python-modules/random2 { };
+ 
++  rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
++
+   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
+ 
+   rarfile = callPackage ../development/python-modules/rarfile {
