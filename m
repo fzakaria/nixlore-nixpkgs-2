@@ -1,33 +1,48 @@
 From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/teamviewer: fix issue #96633
-Date: Tue, 12 Oct 2021 23:59:50 +0000
-Message-ID: <141426.patch.0a3f88cb6e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/teamviewer: fix issue #44307
+Date: Tue, 12 Oct 2021 23:59:51 +0000
+Message-ID: <141426.patch.9c8c0ea2319f@nixpkgs.nixlore.dev>
 In-Reply-To: <141426@nixpkgs.nixlore.dev>
 References: <141426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/0a3f88cb6e4a86810e27c3014dd4b606c7e18292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/9c8c0ea2319fcea80d521fb5c32ca690776f89c7
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add teamviewer package as a dbus package now that the
-client / server communication depends on dbus.
+Move to a forefront launch of the daemon. Doing so allowed us
+to move the service from forking to simple to avoid the
+missing pid  error log.
+
+Also:
+
+ -  Make the dbus dependency explicit.
 ---
- nixos/modules/services/monitoring/teamviewer.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/monitoring/teamviewer.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/teamviewer.nix b/nixos/modules/services/monitoring/teamviewer.nix
-index ce9e57a187cd..4e2ef3cbc0b7 100644
+index 4e2ef3cbc0b7..e2271e571c40 100644
 --- a/nixos/modules/services/monitoring/teamviewer.nix
 +++ b/nixos/modules/services/monitoring/teamviewer.nix
-@@ -24,6 +24,8 @@ in
- 
-     environment.systemPackages = [ pkgs.teamviewer ];
- 
-+    services.dbus.packages = [ pkgs.teamviewer ];
-+
-     systemd.services.teamviewerd = {
+@@ -30,14 +30,15 @@ in
        description = "TeamViewer remote control daemon";
  
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "NetworkManager-wait-online.service" "network.target" ];
++      after = [ "NetworkManager-wait-online.service" "network.target" "dbus.service" ];
++      requires = [ "dbus.service" ];
+       preStart = "mkdir -pv /var/lib/teamviewer /var/log/teamviewer";
+ 
+       startLimitIntervalSec = 60;
+       startLimitBurst = 10;
+       serviceConfig = {
+-        Type = "forking";
+-        ExecStart = "${pkgs.teamviewer}/bin/teamviewerd -d";
++        Type = "simple";
++        ExecStart = "${pkgs.teamviewer}/bin/teamviewerd -f";
+         PIDFile = "/run/teamviewerd.pid";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         Restart = "on-abort";
