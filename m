@@ -1,46 +1,114 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] writeShellApplication: init
-Date: Tue, 12 Oct 2021 19:36:07 +0000
-Message-ID: <141400@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] writeShellApplication: init
+Date: Tue, 12 Oct 2021 19:36:08 +0000
+Message-ID: <141400.patch.89979c9c5bef@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400/commits/89979c9c5bef4cfc89e66662b1238a0bf7617702
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds a new trivial builder, `writeShellApplication`, which is roughtly
-equivalent to `writeShellScript` except that it:
-
-1. Sets some default sanity shellopts (`errexit`, `nounset`, `pipefail`)
-2. Handles setting `PATH` based on `buildInputs`
-3. Uses [`shellcheck`](https://github.com/koalaman/shellcheck) for the `checkPhase`
-
-I've been using something [very similar to this](https://github.com/lovesegfault/nix-config/blob/292700c2c31d8398f87ca28331cf624901a24242/nix/overlays/write-sane-shell-script-bin.nix) in my personal overlay for a long time now, and it provides a _far_ better experience for packaging and maintaining personal apps written in bash.
-
-I've decided to upstream as there's been interest in having something similar in
-other projects, and I figured it's best to unify in `nixpkgs` than to end up
-with many copy-pasta'd versions.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141400
-base-commit: cbcbbcc7bc0c3c38d5102562eb723147c5a9be2d
+ doc/builders/trivial-builders.chapter.md | 22 +++++++++++
+ pkgs/build-support/trivial-builders.nix  | 47 +++++++++++++++++++++++-
+ 2 files changed, 68 insertions(+), 1 deletion(-)
+
+diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+index 46620e1b459c..4c0318a2541a 100644
+--- a/doc/builders/trivial-builders.chapter.md
++++ b/doc/builders/trivial-builders.chapter.md
+@@ -47,6 +47,28 @@ These functions write `text` to the Nix store. This is useful for creating scrip
+ 
+ Many more commands wrap `writeTextFile` including `writeText`, `writeTextDir`, `writeScript`, and `writeScriptBin`. These are convenience functions over `writeTextFile`.
+ 
++## `writeShellApplication` {#trivial-builder-writeShellApplication}
++
++This can be used to easily produce a shell script that has some dependencies (`buildInputs`). It automatically sets the `PATH` of the script to contain all of the listed inputs, sets some sanity shellopts (`errexit`, `nounset`, `pipefail`), and checks the resulting script with [`shellcheck`](https://github.com/koalaman/shellcheck).
++
++For example, look at the following code:
++
++```nix
++writeShellApplication {
++  name = "show-nixos-org";
++
++  buildInputs = [ curl w3m ];
++
++  text = ''
++    curl -s 'https://nixos.org' | w3m -dump -T text/html
++  '';
++}
++```
++
++Unlike with normal `writeShellScriptBin`, there is no need to manually write out `${curl}/bin/curl`, setting the PATH
++was handled by `writeShellApplication`. Moreover, the script is being checked with `shellcheck` for more strict
++validation.
++
+ ## `symlinkJoin` {#trivial-builder-symlinkJoin}
+ 
+ This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index 58cdeb269d58..506f84310160 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, stdenvNoCC, lndir, runtimeShell }:
++{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, makeBinPath, shellcheck }:
+ 
+ rec {
+ 
+@@ -249,6 +249,51 @@ rec {
+       '';
+     };
+ 
++  /*
++   * Similar to writeShellScriptBin and writeScriptBin.
++   * Writes an executable Shell script to /nix/store/<store path>/bin/<name> and
++   * checks its syntax with shellcheck and the shell's -n option.
++   * Automatically includes sane set of shellopts (errexit, nounset, pipefail)
++   * and handles creation of PATH based on buildInputs
++   *
++   * Example:
++   * # Writes my-file to /nix/store/<store path>/bin/my-file and makes executable.
++   * writeShellApplication {
++   *   name = "my-file";
++   *   buildInputs = [ curl w3m ];
++   *   text = ''
++   *     curl -s 'https://nixos.org' | w3m -dump -T text/html
++   *    '';
++   * }
++  */
++  writeShellApplication =
++    { name
++    , text
++    , buildInputs ? [ ]
++    , checkPhase ? null
++    }:
++    writeTextFile {
++      inherit name;
++      executable = true;
++      destination = "/bin/${name}";
++      text = ''
++        #!${runtimeShell}
++        set -o errexit
++        set -o nounset
++        set- o pipefail
++
++        export PATH="${makeBinPath buildInputs}:$PATH"
++
++        ${text}
++      '';
++
++      checkPhase = if checkPhase == null then ''
++        ${stdenv.shell} -n $out/bin/${name}
++        ${shellcheck}/bin/shellcheck $out/bin/${name}
++      ''
++      else checkPhase;
++    };
++
+   # Create a C binary
+   writeCBin = name: code:
+     runCommandCC name
