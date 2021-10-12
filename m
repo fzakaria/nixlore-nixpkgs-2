@@ -1,27 +1,28 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] aws-sdk-cpp: 1.8.130 -> 1.9.119, init new dependency packages
-Date: Tue, 12 Oct 2021 19:12:08 +0000
-Message-ID: <141014.rc727419256@nixpkgs.nixlore.dev>
-In-Reply-To: <141014.rc727398181@nixpkgs.nixlore.dev>
-References: <141014@nixpkgs.nixlore.dev> <141014.rc727398181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
+Date: Tue, 12 Oct 2021 19:16:32 +0000
+Message-ID: <140564.rc727421873@nixpkgs.nixlore.dev>
+In-Reply-To: <140564@nixpkgs.nixlore.dev>
+References: <140564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141014#discussion_r727419256
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#discussion_r727421873
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aws-c-mqtt/default.nix b/pkgs/development/libraries/aws-c-mqtt/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-> +    "-DBUILD_SHARED_LIBS=ON"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "C99 implementation of the MQTT 3.1.1 specification";
-> +    license = licenses.asl20;
-> +    platforms = platforms.unix;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17904,6 +17914,13 @@ with pkgs;
+>    libunique3 = callPackage ../development/libraries/libunique/3.x.nix { };
+>  
+>    liburcu = callPackage ../development/libraries/liburcu { };
+> +  liburcu-0-12 = liburcu.overrideAttrs (oldAttrs: rec {
+> +    version = "0.12.2";
+> +    src = fetchurl {
+> +      url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
+> +      sha256 = "sha256:0yx69kbx9zd6ayjzvwvglilhdnirq4f1x1sdv33jy8bc9wgc3vsf";
 
-Ah hadn't considered that, sounds good
+```suggestion
+      sha256 = "0yx69kbx9zd6ayjzvwvglilhdnirq4f1x1sdv33jy8bc9wgc3vsf";
+```
