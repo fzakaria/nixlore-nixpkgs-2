@@ -1,38 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.aioguardian: 1.0.8 -> 2021.10.0
-Date: Tue, 12 Oct 2021 00:19:40 +0000
-Message-ID: <141305.patch.0b418cb6902d@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.aioflo: 0.4.3 -> 2021.10.0
+Date: Tue, 12 Oct 2021 00:19:41 +0000
+Message-ID: <141305.patch.ae3a5e785579@nixpkgs.nixlore.dev>
 In-Reply-To: <141305@nixpkgs.nixlore.dev>
 References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/0b418cb6902dd536efbc5b943d914925b457ed61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305/commits/ae3a5e785579a5f29eb613d8df59d08759319791
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioguardian/default.nix | 4 ++--
+ pkgs/development/python-modules/aioflo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
-index 71e1fb43dd5d..08b1a1402dd9 100644
---- a/pkgs/development/python-modules/aioguardian/default.nix
-+++ b/pkgs/development/python-modules/aioguardian/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/aioflo/default.nix b/pkgs/development/python-modules/aioflo/default.nix
+index 8fe61282ab86..d780f4963595 100644
+--- a/pkgs/development/python-modules/aioflo/default.nix
++++ b/pkgs/development/python-modules/aioflo/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "aioguardian";
--  version = "1.0.8";
+   pname = "aioflo";
+-  version = "0.4.3";
 +  version = "2021.10.0";
+   format = "pyproject";
  
    src = fetchFromGitHub {
      owner = "bachya";
      repo = pname;
      rev = version;
--    sha256 = "0nqsacg0yrsqr6qax4486ffk8r88ra5yixxd6r88jwscm2bmjg3p";
-+    sha256 = "sha256-LKtuBMbpaVnp/eQ5hW1RQiArEBw4Lw+29y/q6Dq/tyI=";
+-    sha256 = "sha256-Dap3yjFIS+k/LLNg+vmYmiFQCOEPNp27p0GCMpn/edA=";
++    sha256 = "sha256-BunTgK8IS9uE8y/LMk7624kunouNAWNqe3Xm2DjQ1pY=";
    };
  
-   format = "pyproject";
+   nativeBuildInputs = [ poetry-core ];
