@@ -1,37 +1,50 @@
 From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/cloudflared: ensure docbook is consistent with markdown
-Date: Tue, 12 Oct 2021 05:36:48 +0000
-Message-ID: <141330.patch.fba13ca5b815@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/cloudflared: remove unnecessary lib.*
+Date: Tue, 12 Oct 2021 05:36:49 +0000
+Message-ID: <141330.patch.c93cb35be166@nixpkgs.nixlore.dev>
 In-Reply-To: <141330@nixpkgs.nixlore.dev>
 References: <141330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141330/commits/fba13ca5b8151a90eae9776521b81141b8d79ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141330/commits/c93cb35be1663e2d2c3a5993db83d08c788aba6a
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/networking/cloudflared.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index c8eb83eb5de5..8845e5e32c75 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -344,6 +344,14 @@
-           controller support.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://github.com/cloudflare/cloudflared">cloudflared</link>,
-+          the Cloudflare Argo Tunnel client, which allows exposing local
-+          services over the Cloudflare network. Available as
-+          <link linkend="opt-services.cloudflared.enable">services.cloudflared</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
+index 2ba2b6140c2a..8fe253b82234 100644
+--- a/nixos/modules/services/networking/cloudflared.nix
++++ b/nixos/modules/services/networking/cloudflared.nix
+@@ -11,14 +11,14 @@ in
+ 
+   options = {
+     services.cloudflared = {
+-      enable = lib.mkEnableOption "cloudflared";
+-      package = lib.mkOption {
+-        type = lib.types.package;
++      enable = mkEnableOption "cloudflared";
++      package = mkOption {
++        type = types.package;
+         default = pkgs.cloudflared;
+         description = "The cloudflared package to use";
+         example = literalExpression ''pkgs.cloudflared'';
+       };
+-      config = lib.mkOption {
++      config = mkOption {
+         type = settingsFormat.type;
+         description = "Contents of the config.yaml as an attrset; see https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/configuration/configuration-file for documentation on the contents";
+         example = literalExpression ''
+@@ -38,7 +38,7 @@ in
+     };
+   };
+ 
+-  config = lib.mkIf cfg.enable ({
++  config = mkIf cfg.enable ({
+     # Prefer the config file over settings if both are set.
+     services.cloudflared.configFile = mkDefault (settingsFormat.generate "cloudflared.yaml" cfg.config);
+ 
