@@ -1,17 +1,26 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Tue, 12 Oct 2021 13:53:25 +0000
-Message-ID: <140076.c941034949@nixpkgs.nixlore.dev>
-In-Reply-To: <140076@nixpkgs.nixlore.dev>
-References: <140076@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 14:17:56 +0000
+Message-ID: <140076.rc727184655@nixpkgs.nixlore.dev>
+In-Reply-To: <140076.rc722657248@nixpkgs.nixlore.dev>
+References: <140076@nixpkgs.nixlore.dev> <140076.rc722657248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#issuecomment-941034949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140076#discussion_r727184655
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the contributing guide when naming your commits/PRs.
+> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+> @@ -52,23 +73,26 @@ mkDerivation rec {
+>      substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+>        --replace '/var/run/' '/run/'
+>  
+> -    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+> -    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+> -    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
+> -    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes ]}"
+> +    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
 
-Done (PR name). Not sure what's wrong with changesets however.
+Done.
