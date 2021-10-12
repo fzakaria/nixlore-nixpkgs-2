@@ -1,35 +1,30 @@
 From: "milahu" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] maintainers: add milahu
-Date: Tue, 12 Oct 2021 20:34:16 +0000
-Message-ID: <141409.patch.d63d02f4c275@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] slugid: set maintainers
+Date: Tue, 12 Oct 2021 20:34:17 +0000
+Message-ID: <141409.patch.b481def4ade9@nixpkgs.nixlore.dev>
 In-Reply-To: <141409@nixpkgs.nixlore.dev>
 References: <141409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141409/commits/d63d02f4c27522259498de0a9467b130808ea065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141409/commits/b481def4ade94653e299678a8bf969694e6d70ff
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/slugid/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0ad951e1d16b..16981a9913e3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7377,6 +7377,12 @@
-       fingerprint = "DB43 2895 CF68 F0CE D4B7  EF60 DA01 5B05 B5A1 1B22";
-     }];
+diff --git a/pkgs/development/python-modules/slugid/default.nix b/pkgs/development/python-modules/slugid/default.nix
+index 15c9756c3ec1..f04151031fab 100644
+--- a/pkgs/development/python-modules/slugid/default.nix
++++ b/pkgs/development/python-modules/slugid/default.nix
+@@ -20,6 +20,6 @@ buildPythonPackage rec {
+     description = "Compress UUIDs. a URL-safe base64 UUID encoder for generating 22 character slugs";
+     homepage = "https://github.com/taskcluster/slugid.py";
+     license = licenses.mpl20;
+-    #maintainers = [];
++    maintainers = with maintainers; [ milahu ];
    };
-+  milahu = {
-+    email = "milahu@gmail.com";
-+    github = "milahu";
-+    githubId = 12958815;
-+    name = "Milan Hauth";
-+  };
-   milesbreslin = {
-     email = "milesbreslin@gmail.com";
-     github = "milesbreslin";
+ } 
