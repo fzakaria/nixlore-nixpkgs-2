@@ -1,42 +1,17 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightning-pool: 0.5.0-alpha -> 0.5.1-alpha
-Date: Tue, 12 Oct 2021 14:16:38 +0000
-Message-ID: <141369.patch.6e104e251792@nixpkgs.nixlore.dev>
-In-Reply-To: <141369@nixpkgs.nixlore.dev>
-References: <141369@nixpkgs.nixlore.dev>
+Subject: Re: Vendored crates with known vulnerabilities in Rust packages
+Date: Tue, 12 Oct 2021 14:28:47 +0000
+Message-ID: <141368.c941066316@nixpkgs.nixlore.dev>
+In-Reply-To: <141368@nixpkgs.nixlore.dev>
+References: <141368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141369/commits/6e104e2517928fd537327ba97eea7a6d8bd02270
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141368#issuecomment-941066316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/lightning-pool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/blockchains/lightning-pool/default.nix b/pkgs/applications/blockchains/lightning-pool/default.nix
-index 978509cc2379..f33ede49398a 100644
---- a/pkgs/applications/blockchains/lightning-pool/default.nix
-+++ b/pkgs/applications/blockchains/lightning-pool/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "lightning-pool";
--  version = "0.5.0-alpha";
-+  version = "0.5.1-alpha";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "pool";
-     rev = "v${version}";
--    sha256 = "0i8qkxnrx3a89aw3v0mx7przlldl8kc0ng6g1m435366y6nzdarb";
-+    sha256 = "147s0p4arfxl2akzm267p8zfy6hgssym5rwxv78kp8i39mfinpkn";
-   };
- 
--  vendorSha256 = "04v2788w8l734n5xz6fwjbwkqlbk8q77nwncjpn7890mw75yd3rn";
-+  vendorSha256 = "0zd3bwqi0hnk0562x9hd62cwjw1xj386m83jagg41kzz0cpcr7zl";
- 
-   subPackages = [ "cmd/pool" "cmd/poold" ];
- 
+https://discourse.nixos.org/t/vulnerability-report-for-vendored-rust-crates/15462/1
