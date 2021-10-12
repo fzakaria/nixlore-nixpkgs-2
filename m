@@ -1,27 +1,27 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: add enableAllTerminfo option
-Date: Tue, 12 Oct 2021 14:33:18 +0000
-Message-ID: <140607.rc727200444@nixpkgs.nixlore.dev>
-In-Reply-To: <140607.rc722344768@nixpkgs.nixlore.dev>
-References: <140607@nixpkgs.nixlore.dev> <140607.rc722344768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: install from release tarball
+Date: Tue, 12 Oct 2021 14:34:12 +0000
+Message-ID: <140921.rc727201398@nixpkgs.nixlore.dev>
+In-Reply-To: <140921.rc727049521@nixpkgs.nixlore.dev>
+References: <140921@nixpkgs.nixlore.dev> <140921.rc727049521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140607#discussion_r727200444
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140921#discussion_r727201398
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-> @@ -1,9 +1,31 @@
+> diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+> @@ -1,28 +1,54 @@
 > [...]
+> +
+> +    cp -r ./ $out/opt/tutanota-desktop
+> +    cp -r $out/opt/tutanota-desktop/{locales,resources} $out/share/tutanota-desktop
 >  
-> +    environment.systemPackages = mkIf config.environment.enableAllTerminfo (map (x: x.terminfo) (with pkgs; [
-> +      alacritty
-> +      foot
-> +      kitty
-> +      rxvt_unicode
-> +      termite
-> +      wezterm
+> -  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libsecret ];
+> +    for icon_size in 64 512; do
+> +      icon=resources/icons/icon/$icon_size.png
+> +      path=$out/share/icons/hicolor/$icon_size'x'$icon_size/apps/tutanota-desktop.png
 
-Added a testcase, will probably use some time to clean it up, but if you think that approach is not good, you can tell me. At least I learned a bit test writing.
+With this recommendation I'm getting a `error: undefined variable 'icon_size'`
