@@ -1,50 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] python38Packages.google-cloud-dataproc: 2.5.0 -> 3.0.0
-Date: Tue, 12 Oct 2021 17:59:24 +0000
-Message-ID: <141385.patch.bd2fcb1da4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] python38Packages.google-cloud-dlp: 3.2.2 -> 3.2.4
+Date: Tue, 12 Oct 2021 17:59:25 +0000
+Message-ID: <141385.patch.494c60168f57@nixpkgs.nixlore.dev>
 In-Reply-To: <141385@nixpkgs.nixlore.dev>
 References: <141385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141385/commits/bd2fcb1da4cb5ab60aaf3a85a380f9c3c719f735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141385/commits/494c60168f576d2a23f37368e05f8c5818a7df77
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-dataproc/default.nix       | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/google-cloud-dlp/default.nix            | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dataproc/default.nix b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-index 718c5998a34e..1ea514ef9ecd 100644
---- a/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dataproc/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+index a433ccdc69c9..f4b6301f218a 100644
+--- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
++++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+@@ -7,19 +7,20 @@
+ , proto-plus
+ , pytestCheckHook
+ , pytest-asyncio
++, pytz
+ , mock
+ }:
  
  buildPythonPackage rec {
-   pname = "google-cloud-dataproc";
--  version = "2.5.0";
-+  version = "3.0.0";
+   pname = "google-cloud-dlp";
+-  version = "3.2.2";
++  version = "3.2.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-wRGIuut2mJ6RJh8fRUAT0JDmnUreQYXhgVgsfRxvyxo=";
-+    sha256 = "sha256-a81HBeNoLXSpJJJ0BBqJz24ls0TFMwiHJgkkNyHZGvo=";
+-    sha256 = "sha256-ZxGWTsqCIvpTSN+aThVgjPuMJE7hHMVn4zsidpXk7xk=";
++    sha256 = "sha256-5Z4/jUXyBlC1vpuwS7dPrTRFw1lqf+GGjm2fqFfIOjQ=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
-@@ -30,12 +30,11 @@ buildPythonPackage rec {
-   pythonImportsCheck = [
-     "google.cloud.dataproc"
-     "google.cloud.dataproc_v1"
--    "google.cloud.dataproc_v1beta2"
-   ];
+-  propagatedBuildInputs = [ google-api-core libcst proto-plus ];
++  propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
  
-   meta = with lib; {
-     description = "Google Cloud Dataproc API client library";
--    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-dataproc";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ SuperSandro2000 ];
-   };
+   checkInputs = [ google-cloud-testutils mock pytestCheckHook pytest-asyncio ];
+ 
