@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simple-rest-client: 1.0.8 -> 1.1.0
-Date: Tue, 12 Oct 2021 16:41:45 +0000
-Message-ID: <141381.c941184073@nixpkgs.nixlore.dev>
-In-Reply-To: <141381@nixpkgs.nixlore.dev>
-References: <141381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirula: unstable-2021-07-11 -> unstable-2021-10-12
+Date: Tue, 12 Oct 2021 17:24:53 +0000
+Message-ID: <141356.r777665821@nixpkgs.nixlore.dev>
+In-Reply-To: <141356@nixpkgs.nixlore.dev>
+References: <141356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141381#issuecomment-941184073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141356#pullrequestreview-777665821
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- faraday-cli
-- python38Packages.simple-rest-client
-- python39Packages.simple-rest-client
+Reviewed-by: twitchyliquid64 <twitchyliquid64@users.noreply.github.com>
