@@ -1,47 +1,30 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rPackages.EMCluster: fix build
-Date: Tue, 12 Oct 2021 20:02:58 +0000
-Message-ID: <141405.patch.db5b03ba895a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rPackages.CNEr: fix build
+Date: Tue, 12 Oct 2021 20:02:59 +0000
+Message-ID: <141405.patch.4c96ee566de5@nixpkgs.nixlore.dev>
 In-Reply-To: <141405@nixpkgs.nixlore.dev>
 References: <141405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141405/commits/db5b03ba895afc3230c9e6b4c2459b984372bbf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141405/commits/4c96ee566de5655f7b9dde5386c41182c90254bd
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix             | 4 ----
- pkgs/development/r-modules/patches/EMCluster.patch | 6 ------
- 2 files changed, 10 deletions(-)
- delete mode 100644 pkgs/development/r-modules/patches/EMCluster.patch
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 5053d9517676..09d18dcb6b9c 100644
+index 09d18dcb6b9c..d1309024613e 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -884,10 +884,6 @@ let
-       PKG_LIBS = "-L${pkgs.blas}/lib -lblas -L${pkgs.lapack}/lib -llapack";
-     });
+@@ -515,6 +515,7 @@ let
+     csaw = with pkgs; [ zlib.dev curl ];
+     DirichletMultinomial = with pkgs; [ gsl ];
+     DiffBind = with pkgs; [ zlib.dev ];
++    CNEr = with pkgs; [ zlib ];
+   };
  
--    EMCluster = old.EMCluster.overrideDerivation (attrs: {
--      patches = [ ./patches/EMCluster.patch ];
--    });
--
-     spMC = old.spMC.overrideDerivation (attrs: {
-       patches = [ ./patches/spMC.patch ];
-     });
-diff --git a/pkgs/development/r-modules/patches/EMCluster.patch b/pkgs/development/r-modules/patches/EMCluster.patch
-deleted file mode 100644
-index afc9de3a95a9..000000000000
---- a/pkgs/development/r-modules/patches/EMCluster.patch
-+++ /dev/null
-@@ -1,6 +0,0 @@
--diff -ru -x '*~' EMCluster_orig/src/Makevars EMCluster/src/Makevars
----- EMCluster_orig/src/Makevars	2013-07-05 02:43:25.000000000 +0900
--+++ EMCluster/src/Makevars	2014-10-25 18:10:19.190992120 +0900
--@@ -1 +1 @@
---PKG_LIBS = $(FLIBS) $(BLAS_LIBS) $(LAPACK_LIBS)
--+PKG_LIBS = $(FLIBS) $(LAPACK_LIBS) $(BLAS_LIBS)
+   packagesRequiringX = [
