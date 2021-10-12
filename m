@@ -1,24 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
-Date: Tue, 12 Oct 2021 21:22:13 +0000
-Message-ID: <141296.rc727513728@nixpkgs.nixlore.dev>
-In-Reply-To: <141296.rc727441635@nixpkgs.nixlore.dev>
-References: <141296@nixpkgs.nixlore.dev> <141296.rc727441635@nixpkgs.nixlore.dev>
+Subject: Re: Notion Repackaged
+Date: Tue, 12 Oct 2021 21:23:53 +0000
+Message-ID: <141238.c941586665@nixpkgs.nixlore.dev>
+In-Reply-To: <141238@nixpkgs.nixlore.dev>
+References: <141238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r727513728
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141238#issuecomment-941586665
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27466,7 +27466,9 @@ with pkgs;
->  
->    rootlesskit = callPackage ../tools/virtualization/rootlesskit {};
->  
-> -  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
-> +  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 {
-> +    gcc = gcc11;
-
-@IvarWithoutBones didn't you deal with something like this with `yuzu` a while back? 🤔
+@mys31f I was working on packaging the official notion app. It is still [WiP](https://github.com/arkivm/nixpkgs/tree/darwin-notion-app). It refuses to open in on aarch64-darwin stating that the app is not installed properly (It has to be moved to `Applications` folder and pointing to this [page](https://www.notion.so/How-to-fix-Notion-Mac-app-installation-b2be23041a0b4b948aa675184abc9165)). I tried doing it manually, no luck. I haven't gotten around to fixing it. I can give a try integrating `notion-repackaged` sometime in the next few weeks. Hopefully, I will fix the official app as well. Meanwhile, you can give the WiP a try.
