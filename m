@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
-Date: Tue, 12 Oct 2021 03:41:59 +0000
-Message-ID: <140564.c940627958@nixpkgs.nixlore.dev>
-In-Reply-To: <140564@nixpkgs.nixlore.dev>
-References: <140564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pantheon.evince: init
+Date: Tue, 12 Oct 2021 04:35:43 +0000
+Message-ID: <140828.c940650849@nixpkgs.nixlore.dev>
+In-Reply-To: <140828@nixpkgs.nixlore.dev>
+References: <140828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#issuecomment-940627958
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140828#issuecomment-940650849
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can we have this merged?
+Rebased and I guess this is ready for review? (just noticed that evince isn't updated in the GNOME 41 PR)
