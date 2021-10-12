@@ -1,15 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmscout-server: 1.17.1 -> 2.0.1
-Date: Mon, 04 Oct 2021 09:42:28 +0000
-Message-ID: <118339.c933317961@nixpkgs.nixlore.dev>
-In-Reply-To: <118339@nixpkgs.nixlore.dev>
-References: <118339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Apache HTTPD module - structrured configuration
+Date: Tue, 12 Oct 2021 14:43:30 +0000
+Message-ID: <118437.c941079266@nixpkgs.nixlore.dev>
+In-Reply-To: <118437@nixpkgs.nixlore.dev>
+References: <118437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118339#issuecomment-933317961
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118437#issuecomment-941079266
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still needed
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
