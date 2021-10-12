@@ -1,31 +1,35 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.8.4 -> 0.9.0
-Date: Tue, 12 Oct 2021 18:32:09 +0000
-Message-ID: <141326.rc727393639@nixpkgs.nixlore.dev>
-In-Reply-To: <141326.rc727391545@nixpkgs.nixlore.dev>
-References: <141326@nixpkgs.nixlore.dev> <141326.rc727391545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python3Packages.angr: 9.0.10072 -> 9.0.10159
+Date: Tue, 12 Oct 2021 18:33:53 +0000
+Message-ID: <141394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141326#discussion_r727393639
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -428,3 +428,5 @@ In addition to numerous new and upgraded packages, this release has the followin
->    directories, thus increasing the purity of the build.
->  
->  - Three new options, [xdg.mime.addedAssociations](#opt-xdg.mime.addedAssociations), [xdg.mime.defaultApplications](#opt-xdg.mime.defaultApplications), and [xdg.mime.removedAssociations](#opt-xdg.mime.removedAssociations) have been added to the [xdg.mime](#opt-xdg.mime.enable) module to allow the configuration of `/etc/xdg/mimeapps.list`.
-> +
-> +- Kopia was upgraded from 0.8.x to 0.9.x. Please read the [upstream release notes](https://github.com/kopia/kopia/releases/tag/v0.9.0) for changes and upgrade instructions.
+###### Motivation for this change
+Update `angr` stack to 9.0.10159
 
->> See https://kopia.io/docs/upgrade/ for upgrade instructions.
->
-> If your repository was created in a version older than v0.9, please follow the steps below to upgrade.
+###### Things done
 
-So people need to upgrade their repo. I thought that it needed a note, but I might be wrong. You must know more than me about this.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'm guessing Kopia users are a bit tech-savy since kopia is still pretty new.
-
-What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141394
+base-commit: c0336f227205cbb192921fef460cdb972c0b0a14
