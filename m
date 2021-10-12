@@ -1,24 +1,17 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
-Date: Tue, 12 Oct 2021 21:31:34 +0000
-Message-ID: <141296.rc727519097@nixpkgs.nixlore.dev>
-In-Reply-To: <141296.rc727441635@nixpkgs.nixlore.dev>
-References: <141296@nixpkgs.nixlore.dev> <141296.rc727441635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steampipe: init at 0.8.5
+Date: Tue, 12 Oct 2021 21:33:09 +0000
+Message-ID: <141351.c941601519@nixpkgs.nixlore.dev>
+In-Reply-To: <141351@nixpkgs.nixlore.dev>
+References: <141351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r727519097
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141351#issuecomment-941601519
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27466,7 +27466,9 @@ with pkgs;
->  
->    rootlesskit = callPackage ../tools/virtualization/rootlesskit {};
->  
-> -  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
-> +  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 {
-> +    gcc = gcc11;
+> `steampipe` supports generating completions for bash, zsh and fish. I have not put any time and effort into getting that to work. I can try to get it to work but I don't think it's a high prio.
 
-Yes! My solution was just using `wrapGAppsHook` manually, instead of `libsForQt5.callPackage`. This seems to have the same end result. Afterwards you can just overwrite the stdenv like you usually would.
+https://github.com/NixOS/nixpkgs/blob/5b5d681a0724cc351e84950e6ec92b22134c0e1a/pkgs/applications/misc/hugo/default.nix#L29
