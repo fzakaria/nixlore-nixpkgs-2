@@ -1,35 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cleeyv" <cleeyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
-Date: Tue, 12 Oct 2021 19:16:33 +0000
-Message-ID: <139887.c941328539@nixpkgs.nixlore.dev>
-In-Reply-To: <139887@nixpkgs.nixlore.dev>
-References: <139887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Jibri module
+Date: Tue, 12 Oct 2021 20:04:53 +0000
+Message-ID: <139948.rc727458834@nixpkgs.nixlore.dev>
+In-Reply-To: <139948.rc718767648@nixpkgs.nixlore.dev>
+References: <139948@nixpkgs.nixlore.dev> <139948.rc718767648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#issuecomment-941328539
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948#discussion_r727458834
+X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/vvrn1bd8lr16m1ixllbvlxyxbsmkbgbn-release-0.3.0.tar.gz
-source root is yaml-cpp-release-0.3.0
-setting SOURCE_DATE_EPOCH to timestamp 1327135916 of file yaml-cpp-release-0.3.0/yaml-cpp.pc.cmake
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-applying patch /nix/store/k30pc3chcgqd3zpmf4khif3w1jb4narm-4f48727b365962e31451cd91027bd797bc7d2ee7.patch
-can't find file to patch at input line 3
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|--- a/yaml-cpp-config.cmake.in
-|+++ b/yaml-cpp-config.cmake.in
---------------------------
-File to patch: 
-Skip this patch? [y] 
-Skipping patch.
-1 out of 1 hunk ignored
-```
+> diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
+> @@ -0,0 +1,334 @@
+> [...]
+> +        usage-timeout = env.usageTimeout;
+> +        trust-all-xmpp-certs = env.disableCertificateVerification;
+> +      });
+> +    };
+> +
+> +    recording = {
+> +      recordings-directory = "/tmp/recordings";
+> +      finalize-script = "/path/to/finalize"; # TODO(puck): replace with actual noop default
+
+I made a new version of this commit https://github.com/NixOS/nixpkgs/pull/139948/commits/8a863960938a83e0533c964dd2b6af3364622561 with an example for the finalizeScript option that uses rclone to copy the recording videos to a remote cloud storage, which can be anything on the long list of remotes [supported by rclone](https://rclone.org/docs/). I tested it with WebDAV to NextCloud, but any other remote can be setup by running `rclone config` as the jibri user.
