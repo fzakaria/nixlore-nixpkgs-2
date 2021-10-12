@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyobjc: repackage 7.1
-Date: Tue, 12 Oct 2021 14:43:36 +0000
-Message-ID: <118854.c941079356@nixpkgs.nixlore.dev>
-In-Reply-To: <118854@nixpkgs.nixlore.dev>
-References: <118854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2/OVMF: add hooks for building for IA32 on 64bit stdenv
+Date: Tue, 12 Oct 2021 14:43:39 +0000
+Message-ID: <118991.c941079413@nixpkgs.nixlore.dev>
+In-Reply-To: <118991@nixpkgs.nixlore.dev>
+References: <118991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118854#issuecomment-941079356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118991#issuecomment-941079413
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
