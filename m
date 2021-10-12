@@ -1,17 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `home-manager` NixOS module's `sharedModules` stopped supplying `pkgs` argument
-Date: Tue, 12 Oct 2021 10:27:59 +0000
-Message-ID: <140879.c940878954@nixpkgs.nixlore.dev>
-In-Reply-To: <140879@nixpkgs.nixlore.dev>
-References: <140879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: install from release tarball
+Date: Tue, 12 Oct 2021 11:38:11 +0000
+Message-ID: <140921.rc727048676@nixpkgs.nixlore.dev>
+In-Reply-To: <140921.patch.d148a3c59c8f@nixpkgs.nixlore.dev>
+References: <140921@nixpkgs.nixlore.dev> <140921.patch.d148a3c59c8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140879#issuecomment-940878954
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140921#discussion_r727048676
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah, the problem is this: https://github.com/nix-community/home-manager/blob/0b47ded208a6ed24f40b9d62379d04fe8dc4f63e/nixos/default.nix#L84
+> diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
+> @@ -1,28 +1,54 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/opt/tutanota-desktop $out/share/tutanota-desktop
+> +
+> +    cp -r ./ $out/opt/tutanota-desktop
+> +    cp -r $out/opt/tutanota-desktop/{locales,resources} $out/share/tutanota-desktop
 
-The type should probably be `listOf hmModule` instead. `types.anything` was never intended as a type for arbitrary modules.
+Does this need to be duplicated, or could the directories be moved instead?
