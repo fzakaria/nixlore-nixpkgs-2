@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.millheater: 0.6.1 -> 0.6.2
-Date: Tue, 12 Oct 2021 18:55:45 +0000
-Message-ID: <141371.merged.1634064945@nixpkgs.nixlore.dev>
-In-Reply-To: <141371@nixpkgs.nixlore.dev>
-References: <141371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 2021.10.2 -> 2021.10.4
+Date: Tue, 12 Oct 2021 18:58:16 +0000
+Message-ID: <141263.merged.1634065096@nixpkgs.nixlore.dev>
+In-Reply-To: <141263@nixpkgs.nixlore.dev>
+References: <141263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141371
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141263
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97a9ceefd0ff66ae4066b9d3984008d8ed31d953.
+Merged into master as 361cffe6b46320100309f2e7e253141956adad5d.
