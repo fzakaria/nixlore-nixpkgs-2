@@ -1,80 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] element-desktop: regenerate yarn deps with yarn2nix from 21.05
-Date: Tue, 12 Oct 2021 22:00:03 +0000
-Message-ID: <141420.patch.44ef22423ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <141420@nixpkgs.nixlore.dev>
-References: <141420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irrlicht: fix build on aarch64
+Date: Tue, 12 Oct 2021 22:03:55 +0000
+Message-ID: <141219.c941633444@nixpkgs.nixlore.dev>
+In-Reply-To: <141219@nixpkgs.nixlore.dev>
+References: <141219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141420/commits/44ef22423ff38693142f22769dd20efcbcd89942
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141219#issuecomment-941633444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../element/element-desktop-yarndeps.nix      | 44 ++++++-------------
- 1 file changed, 14 insertions(+), 30 deletions(-)
+minetest failed with
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-index 07416b8d0e85..0d7047377c08 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-@@ -2162,21 +2162,13 @@
-       };
-     }
-     {
--    name = "2306b3d4da4eba908b256014b979f1d3d43d2945";
--    path =
--      let
--        repo = fetchgit {
--          url = "https://github.com/matrix-org/eslint-plugin-matrix-org.git";
--          rev = "2306b3d4da4eba908b256014b979f1d3d43d2945";
--          sha256 = "0ywgrls2phviz47kzsjrxijkdbs1ky77471fbq9cnpj0fs3si81c";
--        };
--      in
--        runCommand "2306b3d4da4eba908b256014b979f1d3d43d2945" { buildInputs = [gnutar]; } ''
--          # Set u+w because tar-fs can't unpack archives with read-only dirs
--          # https://github.com/mafintosh/tar-fs/issues/79
--          tar cf $out --mode u+w -C ${repo} .
--        '';
--  }
-+      name = "2306b3d4da4eba908b256014b979f1d3d43d2945";
-+      path = fetchurl {
-+        name = "2306b3d4da4eba908b256014b979f1d3d43d2945";
-+        url  = "https://codeload.github.com/matrix-org/eslint-plugin-matrix-org/tar.gz/2306b3d4da4eba908b256014b979f1d3d43d2945";
-+        sha1 = "e82e07e6163d15ee5243d8df073947540bf0efc9";
-+      };
-+    }
-     {
-       name = "eslint_scope___eslint_scope_5.1.1.tgz";
-       path = fetchurl {
-@@ -3522,21 +3514,13 @@
-       };
-     }
-     {
--    name = "e5c7071e0cdf715de87ef39dc8260e11d7add2f8";
--    path =
--      let
--        repo = fetchgit {
--          url = "https://github.com/matrix-org/matrix-web-i18n.git";
--          rev = "e5c7071e0cdf715de87ef39dc8260e11d7add2f8";
--          sha256 = "0whjmf23m3204ifgx3spfnlg9pwm956fc16gjxgp9ia0d93xrpn6";
--        };
--      in
--        runCommand "e5c7071e0cdf715de87ef39dc8260e11d7add2f8" { buildInputs = [gnutar]; } ''
--          # Set u+w because tar-fs can't unpack archives with read-only dirs
--          # https://github.com/mafintosh/tar-fs/issues/79
--          tar cf $out --mode u+w -C ${repo} .
--        '';
--  }
-+      name = "e5c7071e0cdf715de87ef39dc8260e11d7add2f8";
-+      path = fetchurl {
-+        name = "e5c7071e0cdf715de87ef39dc8260e11d7add2f8";
-+        url  = "https://codeload.github.com/matrix-org/matrix-web-i18n/tar.gz/e5c7071e0cdf715de87ef39dc8260e11d7add2f8";
-+        sha1 = "efbc392e3523669d20b812a6dae2f6efb49b888d";
-+      };
-+    }
-     {
-       name = "memoizee___memoizee_0.4.15.tgz";
-       path = fetchurl {
+```
+[ 97%] Building CXX object src/CMakeFiles/minetest.dir/settings.cpp.o
+[ 97%] Building CXX object src/CMakeFiles/minetest.dir/staticobject.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/minetest.dir/terminal_chat_console.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/minetest.dir/texture_override.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/minetest.dir/tileanimation.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/minetest.dir/tool.cpp.o
+[ 99%] Building CXX object src/CMakeFiles/minetest.dir/translation.cpp.o
+[ 99%] Building CXX object src/CMakeFiles/minetest.dir/version.cpp.o
+[ 99%] Building CXX object src/CMakeFiles/minetest.dir/voxel.cpp.o
+[100%] Building CXX object src/CMakeFiles/minetest.dir/voxelalgorithms.cpp.o
+[100%] Linking CXX executable ../../bin/minetest
+/nix/store/10avvfvwvzj4y0z6zxij2qnz5pgqprg5-binutils-2.35.1/bin/ld: /nix/store/81ib6ifs0dg21g7sljdgwahx4qxr4bkq-irrlicht-1.8.4/lib/libIrrlicht.so: undefined reference to `png_init_filter_functions_neon'
+collect2: error: ld returned 1 exit status
+make[2]: *** [src/CMakeFiles/minetest.dir/build.make:4717: ../bin/minetest] Error 1
+make[1]: *** [CMakeFiles/Makefile2:394: src/CMakeFiles/minetest.dir/all] Error 2
+make: *** [Makefile:156: all] Error 2
+builder for '/nix/store/xmsih3q6f7hqdl41a1r9n8akxl46amz5-minetest-5.4.1.drv' failed with exit code 2
+```
