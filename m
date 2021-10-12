@@ -1,39 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/53] python3Packages.millheater: 0.6.1 -> 0.6.2
-Date: Tue, 12 Oct 2021 21:55:28 +0000
-Message-ID: <141419.patch.9cd5db8dce0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/53] python3Packages.zeroconf: 0.36.7 -> 0.36.8
+Date: Tue, 12 Oct 2021 21:55:29 +0000
+Message-ID: <141419.patch.c4f2ffa78b9c@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/9cd5db8dce0d42f18fcaefa67a0703bcf76e27c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/c4f2ffa78b9ce0550155e51235706cfe0358297b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/millheater/default.nix | 4 ++--
+ pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
-index 4ede1e9ecaa9..7926b157118c 100644
---- a/pkgs/development/python-modules/millheater/default.nix
-+++ b/pkgs/development/python-modules/millheater/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
+index 46377a238bfe..650f09558cbc 100644
+--- a/pkgs/development/python-modules/zeroconf/default.nix
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "millheater";
--  version = "0.6.1";
-+  version = "0.6.2";
+   pname = "zeroconf";
+-  version = "0.36.7";
++  version = "0.36.8";
+   format = "setuptools";
    disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pymill";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jstasiak";
+     repo = "python-zeroconf";
      rev = version;
--    sha256 = "sha256-cDj6lrGPeSWwuvVd00z12+EWaqDZOHpoRZSloalhni8=";
-+    sha256 = "sha256-CG0hQN4m8EE+j5yUqODJX8/DLTVWS9tSPADSDHl6K9o=";
+-    sha256 = "sha256-jGbYd56JCXYUE4N2He5Ds8vVcgfny1kUYbd1rL7upcM=";
++    sha256 = "sha256-lsvrttfyUtQneUkQlWFpmQ99BSJp/YiVYUKY7AWh0rs=";
    };
  
    propagatedBuildInputs = [
