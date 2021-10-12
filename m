@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytradfri: 7.0.6 -> 7.0.7
-Date: Tue, 12 Oct 2021 20:37:29 +0000
-Message-ID: <141372.merged.1634071049@nixpkgs.nixlore.dev>
-In-Reply-To: <141372@nixpkgs.nixlore.dev>
-References: <141372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-telegram-bot: relax cachetools constraint
+Date: Tue, 12 Oct 2021 20:39:40 +0000
+Message-ID: <141402.c941510896@nixpkgs.nixlore.dev>
+In-Reply-To: <141402@nixpkgs.nixlore.dev>
+References: <141402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141402#issuecomment-941510896
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 931a98820be2beaa384b4fcac9ccef146384b470.
+yea this makes sense, LGTM
