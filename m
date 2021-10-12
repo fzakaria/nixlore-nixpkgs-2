@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed nixos-rebuild on WSL
-Date: Tue, 12 Oct 2021 14:44:35 +0000
-Message-ID: <119399.c941080219@nixpkgs.nixlore.dev>
-In-Reply-To: <119399@nixpkgs.nixlore.dev>
-References: <119399@nixpkgs.nixlore.dev>
+Subject: Re: passthru.tests is wrong after overrides
+Date: Tue, 12 Oct 2021 14:44:36 +0000
+Message-ID: <119407.c941080233@nixpkgs.nixlore.dev>
+In-Reply-To: <119407@nixpkgs.nixlore.dev>
+References: <119407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119399#issuecomment-941080219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119407#issuecomment-941080233
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
