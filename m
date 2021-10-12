@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlscan: 0.9.6 -> 0.9.7
-Date: Tue, 12 Oct 2021 09:34:40 +0000
-Message-ID: <141342.merged.1634031280@nixpkgs.nixlore.dev>
-In-Reply-To: <141342@nixpkgs.nixlore.dev>
-References: <141342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskwarrior-tui: 0.13.33 -> 0.13.34
+Date: Tue, 12 Oct 2021 09:35:14 +0000
+Message-ID: <141353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141353
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06cd2d0a106dda0d4ebe3f559b426b36cba706d9.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141353
+base-commit: 06cd2d0a106dda0d4ebe3f559b426b36cba706d9
