@@ -1,22 +1,29 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
-Date: Tue, 12 Oct 2021 21:09:17 +0000
-Message-ID: <140564.rc727506283@nixpkgs.nixlore.dev>
-In-Reply-To: <140564.rc727422600@nixpkgs.nixlore.dev>
-References: <140564@nixpkgs.nixlore.dev> <140564.rc727422600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpn-slice: 0.14 -> 0.15, add update-script
+Date: Tue, 12 Oct 2021 21:20:25 +0000
+Message-ID: <140702.rc727512790@nixpkgs.nixlore.dev>
+In-Reply-To: <140702.patch.3ff3ec989cd9@nixpkgs.nixlore.dev>
+References: <140702@nixpkgs.nixlore.dev> <140702.patch.3ff3ec989cd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#discussion_r727506283
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702#discussion_r727512790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14507,6 +14507,16 @@ with pkgs;
+> diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+> @@ -1,20 +1,26 @@
+> [...]
+>    doCheck = false;
 >  
->    lttng-ust = callPackage ../development/tools/misc/lttng-ust { };
->  
-> +  lttng-ust-2-10 = (lttng-ust.override {
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = pname;
+> +    };
+> +  };
+> +
 
-Done in c56da8988f3ad09f2185ed13d5d7f7f902c510e8. Moved to the python extension file.
+```suggestion
+```
+just use nix-update instead.
