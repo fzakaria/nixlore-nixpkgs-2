@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.vertica-python: 1.0.1 -> 1.0.2
-Date: Tue, 12 Oct 2021 21:17:28 +0000
-Message-ID: <141411.merged.1634073448@nixpkgs.nixlore.dev>
-In-Reply-To: <141411@nixpkgs.nixlore.dev>
-References: <141411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steampipe: init at 0.8.5
+Date: Tue, 12 Oct 2021 21:19:37 +0000
+Message-ID: <141351.c941579625@nixpkgs.nixlore.dev>
+In-Reply-To: <141351@nixpkgs.nixlore.dev>
+References: <141351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141351#issuecomment-941579625
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5d681a0724cc351e84950e6ec92b22134c0e1a.
+`steampipe` supports generating completions for bash, zsh and fish. I have not put any time and effort into getting that to work. I can try to get it to work but I don't think it's a high prio.
