@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
-Date: Tue, 12 Oct 2021 18:12:21 +0000
-Message-ID: <126990.rc727380842@nixpkgs.nixlore.dev>
-In-Reply-To: <126990@nixpkgs.nixlore.dev>
-References: <126990@nixpkgs.nixlore.dev>
+Date: Tue, 12 Oct 2021 20:19:23 +0000
+Message-ID: <126990.rc727467942@nixpkgs.nixlore.dev>
+In-Reply-To: <126990.patch.27ea8a9b82e1@nixpkgs.nixlore.dev>
+References: <126990@nixpkgs.nixlore.dev> <126990.patch.27ea8a9b82e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r727380842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#discussion_r727467942
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sgxsdk/ipp-crypto.nix b/pkgs/os-specific/linux/sgxsdk/ipp-crypto.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/os-specific/linux/sgx-sdk/default.nix b/pkgs/os-specific/linux/sgx-sdk/default.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +    repo = "ipp-crypto";
-> +    rev = "ipp-crypto_2020_update3";
-> +    sha256 = "02vlda6mlhbd12ljzdf65klpx4kmx1ylch9w3yllsiya4hwqzy4b";
-> +  };
+> +      url = "https://github.com/intel/linux-sgx/commit/e5929083f8161a8e7404afc0577936003fbb9d0b.patch";
+> +      sha256 = "12bgs9rxlq82hn5prl9qz2r4mwypink8hzdz4cki4k4cmkw961f5";
+> +    })
+> +  ];
 > +
-> +  cmakeFlags = [ "-DARCH=intel64" ] ++ extraCmakeFlags;
+> +  dontConfigure = true;
 > +
-> +  nativeBuildInputs = [ cmake python3 nasm ];
+> +  # SDK built with stackprotector produces broken encalves which crash at runtime
 
-Missing meta.
+s/encalves/enclaves
