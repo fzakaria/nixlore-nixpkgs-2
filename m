@@ -1,128 +1,68 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/53] zesarux: init at 10.0
-Date: Tue, 12 Oct 2021 21:55:54 +0000
-Message-ID: <141419.patch.d3e8c004606e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/53] mdbook-graphviz: init at 0.1.2 (#141395)
+Date: Tue, 12 Oct 2021 21:55:55 +0000
+Message-ID: <141419.patch.e84c7ca8c11d@nixpkgs.nixlore.dev>
 In-Reply-To: <141419@nixpkgs.nixlore.dev>
 References: <141419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/d3e8c004606e9e894656f76101b1a139a7cc9387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141419/commits/e84c7ca8c11dd597b2375312be952cd966234f6b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/misc/emulators/zesarux/default.nix | 89 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/misc/emulators/zesarux/default.nix
+ pkgs/tools/text/mdbook-graphviz/default.nix | 26 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/text/mdbook-graphviz/default.nix
 
-diff --git a/pkgs/misc/emulators/zesarux/default.nix b/pkgs/misc/emulators/zesarux/default.nix
+diff --git a/pkgs/tools/text/mdbook-graphviz/default.nix b/pkgs/tools/text/mdbook-graphviz/default.nix
 new file mode 100644
-index 000000000000..4df6cfafbc01
+index 000000000000..d8412605dcbe
 --- /dev/null
-+++ b/pkgs/misc/emulators/zesarux/default.nix
-@@ -0,0 +1,89 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, SDL2
-+, aalib
-+, alsa-lib
-+, libXext
-+, libXxf86vm
-+, libcaca
-+, libpulseaudio
-+, libsndfile
-+, ncurses
-+, openssl
-+, which
-+}:
++++ b/pkgs/tools/text/mdbook-graphviz/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, graphviz }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "zesarux";
-+  version = "10.0";
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-graphviz";
++  version = "0.1.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "chernandezba";
++    owner = "dylanowen";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-cxV2dAzGnIzJiCRdq8vN/Cl4AQeJqjmiCAahijIJQ9k=";
++    rev = "v${version}";
++    sha256 = "sha256-wIgWaCjJrrajvUZbJjpx9P4urN2/eVo3+Za2NjTKWvM=";
 +  };
 +
-+  nativeBuildInputs = [
-+    which
-+  ];
++  cargoSha256 = "sha256-F8JuEk0ztB7jfcPNjU9vGsr3HLEJ2DmWGWxvdbLuyvQ=";
 +
-+  buildInputs = [
-+    SDL2
-+    aalib
-+    alsa-lib
-+    libXxf86vm
-+    libXext
-+    libcaca
-+    libpulseaudio
-+    libsndfile
-+    ncurses
-+    openssl
-+  ];
++  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
 +
-+  patches = [
-+    # Patch the shell scripts; remove it when the next version arrives
-+    (fetchpatch {
-+      name = "000-fix-shebangs.patch";
-+      url = "https://github.com/chernandezba/zesarux/commit/4493439b38f565c5be7c36239ecaf0cf80045627.diff";
-+      sha256 = "sha256-f+21naPcPXdcVvqU8ymlGfl1WkYGOeOBe9B/WFUauTI=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    cd src
-+    patchShebangs ./configure *.sh
-+  '';
-+
-+  configureFlags = [
-+    "--prefix=${placeholder "out"}"
-+    "--c-compiler ${stdenv.cc.targetPrefix}cc"
-+    "--enable-cpustats"
-+    "--enable-memptr"
-+    "--enable-sdl2"
-+    "--enable-ssl"
-+    "--enable-undoc-scfccf"
-+    "--enable-visualmem"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ./generate_install_sh.sh
-+    patchShebangs ./install.sh
-+    ./install.sh
-+
-+    runHook postInstall
-+  '';
++  checkInputs = [ graphviz ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/chernandezba/zesarux";
-+    description = " ZX Second-Emulator And Released for UniX";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
++    description = "A preprocessor for mdbook, rendering Graphviz graphs to HTML at build time.";
++    homepage = "https://github.com/dylanowen/mdbook-graphviz";
++    license = [ licenses.mpl20 ];
++    maintainers = with maintainers; [ lovesegfault ];
 +  };
 +}
-+# TODO: Darwin support
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73e17246e025..a61d69c222ca 100644
+index a61d69c222ca..0b8fed048e61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33237,6 +33237,8 @@ with pkgs;
+@@ -6827,6 +6827,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
  
-   xcfun = callPackage ../development/libraries/science/chemistry/xcfun { };
- 
-+  zesarux = callPackage ../misc/emulators/zesarux { };
++  mdbook-graphviz = callPackage ../tools/text/mdbook-graphviz {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
 +
-   zthrottle = callPackage ../tools/misc/zthrottle { };
- 
-   zktree = callPackage ../applications/misc/zktree {};
+   mdbook-katex = callPackage ../tools/text/mdbook-katex {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
