@@ -1,15 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pybind11: 2.7.1 -> 2.8.0
-Date: Tue, 12 Oct 2021 19:52:40 +0000
-Message-ID: <140831.c941393736@nixpkgs.nixlore.dev>
-In-Reply-To: <140831@nixpkgs.nixlore.dev>
-References: <140831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashrom: Add support for Segger J-Link devices
+Date: Tue, 12 Oct 2021 19:53:01 +0000
+Message-ID: <140902.rc727446498@nixpkgs.nixlore.dev>
+In-Reply-To: <140902.patch.20785d5f4dad@nixpkgs.nixlore.dev>
+References: <140902@nixpkgs.nixlore.dev> <140902.patch.20785d5f4dad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140831#issuecomment-941393736
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902#discussion_r727446498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get that for normal python packages, but pybind11 is a buildtime-only dep (and not really a package anyway, it's just headers). We could do `pybind11' = pybind11.overrideAtrrs (_: { src = ... })` inside of pikepdf and the rest of the python packages would be none the wiser.
+> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
+> @@ -19,23 +20,23 @@ stdenv.mkDerivation rec {
+>      sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
+>    };
+>  
+> +  nativeBuildInputs = [ gcc9 pkg-config installShellFiles ];
+
+I think we want to use gcc9Stdenv instead.
