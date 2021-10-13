@@ -1,39 +1,36 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xstow: init on 1.0.2
-Date: Wed, 13 Oct 2021 00:56:55 +0000
-Message-ID: <141416.rc727618701@nixpkgs.nixlore.dev>
-In-Reply-To: <141416.patch.bc21b6e58bde@nixpkgs.nixlore.dev>
-References: <141416@nixpkgs.nixlore.dev> <141416.patch.bc21b6e58bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/all-hardware: move sunxi modules to aarch32
+Date: Wed, 13 Oct 2021 00:57:26 +0000
+Message-ID: <141432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141416#discussion_r727618701
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141432
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xstow/default.nix b/pkgs/tools/misc/xstow/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "1.0.2";
-> +
-> +  src = fetchurl {
-> +    url = "http://downloads.sourceforge.net/sourceforge/${pname}/${pname}-${version}.tar.bz2";
-> +    sha256 = "6f041f19a5d71667f6a9436d56f5a50646b6b8c055ef5ae0813dcecb35a3c6ef";
-> +  };
-> +
-> +  confiureFlags = [ "--with-ncurses=${ncurses}" ];
+###### Motivation for this change
 
-```suggestion
-  buildInputs = 
-    ncurses
-  ];
-```
-Actually, I think the configuration works better with this as a build input. Otherwise we get:
+The sunxi modules are only compatible with ARMv5-ARMv7, which are aarch32. This prevents NixOS with all-hardware (e.g. sd-image-aarch64) from building on aarch64, since it's trying to require those non-existent modules.
 
-```
-checking for curses support... enabled
-checking curses.h usability... no
-checking curses.h presence... no
-checking for curses.h... no
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141432
+base-commit: 615989e078ae8b21a948d3d1c05b40da730ffb4d
