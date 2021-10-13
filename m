@@ -1,38 +1,85 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
-Date: Wed, 13 Oct 2021 04:01:04 +0000
-Message-ID: <141451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] stdenv: start working on adding more bootstrap tools
+Date: Wed, 13 Oct 2021 04:01:05 +0000
+Message-ID: <141451.patch.5bf36e562887@nixpkgs.nixlore.dev>
+In-Reply-To: <141451@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451/commits/5bf36e562887e2215bfd8a64ff31c2daec6fd541
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These are the trivial changes from https://github.com/NixOS/nixpkgs/pull/141448.
-```sh
-nix build 'github:piperswe/nixpkgs/piper/add-sparc64#pkgsCross.sparc64-linux.hello'
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141451
-base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
+ flake.nix                                        | 2 +-
+ lib/systems/doubles.nix                          | 1 +
+ lib/systems/examples.nix                         | 4 ++++
+ pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 +
+ pkgs/stdenv/linux/make-bootstrap-tools.nix       | 2 +-
+ 5 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/flake.nix b/flake.nix
+index 1e20fcd40ebe..a049de51b660 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -11,7 +11,7 @@
+ 
+       lib = import ./lib;
+ 
+-      systems = lib.systems.supported.hydra;
++      systems = lib.platforms.all;
+ 
+       forAllSystems = f: lib.genAttrs systems (system: f system);
+ 
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 8af3377fb5bf..9e4181625fb9 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -29,6 +29,7 @@ let
+     "armv7l-linux" "i686-linux" "m68k-linux" "mipsel-linux"
+     "powerpc64-linux" "powerpc64le-linux" "riscv32-linux"
+     "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux"
++    "sparc64-linux"
+ 
+     # MMIXware
+     "mmix-mmixware"
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index 8dfa22ac787e..01e2a8efc418 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -156,6 +156,10 @@ rec {
+     config = "s390x-unknown-linux-gnu";
+   };
+ 
++  sparc64 = {
++    config = "sparc64-unknown-linux-gnu";
++  };
++
+   arm-embedded = {
+     config = "arm-none-eabi";
+     libc = "newlib";
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+index d8ab96952b7f..fb9926eb36b3 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+@@ -21,4 +21,5 @@ in lib.mapAttrs (n: make) (with lib.systems.examples; {
+   powerpc64-musl = ppc64-musl;
+   powerpc64le = powernv;
+   powerpc64le-musl = musl-power;
++  sparc64 = sparc64;
+ })
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 0eee6e692fd3..c2bfea368ab0 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -19,7 +19,7 @@ in with pkgs; rec {
+   tarMinimal = gnutar.override { acl = null; };
+ 
+   busyboxMinimal = busybox.override {
+-    useMusl = !stdenv.targetPlatform.isRiscV;
++    useMusl = (!stdenv.targetPlatform.isRiscV && !stdenv.targetPlatform.isSparc);
+     enableStatic = true;
+     enableMinimal = true;
+     extraConfig = ''
