@@ -1,69 +1,56 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onetimepass: init at 1.0.1
-Date: Wed, 13 Oct 2021 15:14:27 +0000
-Message-ID: <141522.patch.8c9badab169d@nixpkgs.nixlore.dev>
-In-Reply-To: <141522@nixpkgs.nixlore.dev>
-References: <141522@nixpkgs.nixlore.dev>
+Subject: Expose SDL2 as sdl2 in pkgconfig to maintian consistency with other distros
+Date: Wed, 13 Oct 2021 15:14:47 +0000
+Message-ID: <141523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141522/commits/8c9badab169d198dd08db1ef7d1558f68fb732e0
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141523
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/onetimepass/default.nix    | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/onetimepass/default.nix
+### Describe the bug
+I was attempting to use [this zig wrapper for SDL](https://github.com/MasterQ32/SDL.zig), and compilation failed because ld couldn't find `sdl2`. At first, I thought this was because of #24744, however, after changing the build script to use `SDL2` instead of `sdl2`, it worked. I assume the library used `sdl2` because it is how every other distro exposes the library, and I don't see a reason why Nix needs to change this.
 
-diff --git a/pkgs/development/python-modules/onetimepass/default.nix b/pkgs/development/python-modules/onetimepass/default.nix
-new file mode 100644
-index 000000000000..220265fbc01d
---- /dev/null
-+++ b/pkgs/development/python-modules/onetimepass/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, six, timecop }:
-+
-+buildPythonPackage rec {
-+  pname = "onetimepass";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "tadeck";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0wmv62l3r8r4428gdzyj80lhgadfqvj220khz1wnm9alyzg60wkh";
-+  };
-+
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  checkInputs = [
-+    timecop
-+  ];
-+
-+  pythonImportsCheck = [ "onetimepass" ];
-+
-+  meta = with lib; {
-+    description = "One-time password library for HMAC-based (HOTP) and time-based (TOTP) passwords";
-+    homepage = "https://github.com/tadeck/onetimepass";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ zakame ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 573d73ba7cf6..5d8014dbdaa8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5170,6 +5170,8 @@ in {
- 
-   ondilo = callPackage ../development/python-modules/ondilo { };
- 
-+  onetimepass = callPackage ../development/python-modules/onetimepass { };
-+
-   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
- 
-   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use this shell.nix
+```nix
+{ pkgs ? import <nixpkgs> { } }:
+pkgs.mkShell {
+  nativeBuildInputs = with pkgs; [ SDL2 pkgconf ];
+  }
+```
+2. Clone and build https://github.com/MasterQ32/SDL.zig
+
+### Expected behavior
+The line `exe.linkSystemLibrary("sdl2");` is able to find SDL2.
+
+### Notify maintainers
+
+@cpages
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.70, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210922_bcd73eb`
+ - channels(root): `"nixos-21.11pre293730.1ca6b0a0cc3"`
+ - nixpkgs: `/nix/store/51b74bw26ldmlj9yi3h7v3scsjl8fdg8-z7qikyiq6zfhxc7k7721z3zcrlpxy9s6-source`
+
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141523
