@@ -1,31 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ppx_deriving_yaml: init at 0.1.0
-Date: Wed, 13 Oct 2021 06:57:43 +0000
-Message-ID: <139635.rc727754218@nixpkgs.nixlore.dev>
-In-Reply-To: <139635.patch.566fe6994ff1@nixpkgs.nixlore.dev>
-References: <139635@nixpkgs.nixlore.dev> <139635.patch.566fe6994ff1@nixpkgs.nixlore.dev>
+Subject: Re: [PACKAGE REQUEST] Sharenix
+Date: Wed, 13 Oct 2021 07:26:09 +0000
+Message-ID: <139894.c942004024@nixpkgs.nixlore.dev>
+In-Reply-To: <139894@nixpkgs.nixlore.dev>
+References: <139894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635#discussion_r727754218
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-942004024
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yaml/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  doCheck = true;
-> +  checkInputs = [ alcotest ];
-> +
-> +  meta = {
-> +    description = "A YAML codec generator for OCaml";
-> +    inherit (src.meta) homepage;
-> +    license = lib.licenses.isc;
-> +    maintainers = [ ];
-
-```suggestion
-    maintainers = [ lib.maintainers.tg-x ];
-```
-
-Would you like to add yourself as maintainer?
+I already tried to but it does not build (take a look at my gist above), i didn't keep trying because the developer isn't really maintaining it and the program isn't polished in general. Flameshot is just the better alternative.
