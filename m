@@ -1,15 +1,19 @@
-From: "rgnns" <rgnns@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add rgnns
-Date: Wed, 13 Oct 2021 15:16:24 +0000
-Message-ID: <141455.closed.1634138184@nixpkgs.nixlore.dev>
-In-Reply-To: <141455@nixpkgs.nixlore.dev>
-References: <141455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.15.0 -> 1.15.1
+Date: Wed, 13 Oct 2021 15:19:29 +0000
+Message-ID: <141478.c942412339@nixpkgs.nixlore.dev>
+In-Reply-To: <141478@nixpkgs.nixlore.dev>
+References: <141478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141455
-X-GitHub-Login: rgnns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141478#issuecomment-942412339
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 141478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
