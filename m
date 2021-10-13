@@ -1,19 +1,25 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] writeShellApplication: init
-Date: Wed, 13 Oct 2021 20:38:31 +0000
-Message-ID: <141400.c942702321@nixpkgs.nixlore.dev>
-In-Reply-To: <141400@nixpkgs.nixlore.dev>
-References: <141400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Wed, 13 Oct 2021 20:41:04 +0000
+Message-ID: <141451.r779068467@nixpkgs.nixlore.dev>
+In-Reply-To: <141451@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-942702321
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#pullrequestreview-779068467
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't comment at length atm but I may have been mentioned because the [`resholveScript` and `resholveScriptBin` functions](https://github.com/abathur/nixpkgs/blob/b5113a1508062c2718bc554dab7f6907ca68faed/pkgs/development/misc/resholve/default.nix#L20-L52), introduced in #139253 and #140099, have significant overlap with the goals here?
+Changes requested.
 
-My only real "concerns" are about long-term clarity in this ~domain.
+Hi!  It's always nice to see new platforms being added.  I've reviewed the changes in lib (I'm not an expert on the other parts of Nixpkgs being changed here), and I have some changes to request.
 
-I'm not sure I have any prescriptions, but the overlap is probably worth discussing. IIRC @grahamc has been pining for something along these lines that combines resholve and shellcheck, and may have thoughts...
+- Please maintain the alphabetical sorting in doubles.nix.
+
+- When adding new architectures, we should add them to doubles.nix for all operating systems that support that architecture.  FreeBSD, OpenBSD, and NetBSD all appear to support sparc64.
+
+- Please add a `filterDoubles` line in doubles.nix for sparc64.
+
+- Going forward, I think platform examples contain the operating system name, because we support multiple operating systems (and hopefully increasingly so in future).  So I think "sparc64-linux" would be a better name than "sparc64".
