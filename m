@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rgnns" <rgnns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RFC: Move Apache modules to `lib/httpd/modules`
-Date: Wed, 13 Oct 2021 19:02:30 +0000
-Message-ID: <141554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift-format: init at 0.50400.0
+Date: Wed, 13 Oct 2021 19:02:51 +0000
+Message-ID: <141422.c942626699@nixpkgs.nixlore.dev>
+In-Reply-To: <141422@nixpkgs.nixlore.dev>
+References: <141422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141554
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141422#issuecomment-942626699
+X-GitHub-Login: rgnns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that `mod_dnssd` pulls `apacheHttpd.dev` into closure because its `.debug_line` section is not stripped. Turns out it is because strip hook only strips files in [well-known FHS directories](https://github.com/NixOS/nixpkgs/blob/a6bff35d96b893f3b4ba378c7af086901493ae3a/pkgs/build-support/setup-hooks/strip.sh#L26).
-
-Because of this and also making us more similar to other distros, I propose moving the modules to `lib/httpd/modules`
-
-cc @lovek323 @peti @aanderse
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141554
+@r-burns this package is different from `swiftformat`. This one is a completely different one and is maintained by apple while the other one is maintained by nicklockwood. One is not a fork of the other one and work very differently. A valid improvement later would be to adapt `swift` package to build for darwin architectures too, that does does include `swift-format` but is only currently available for linux.
