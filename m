@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift-format: init at 0.50400.0
-Date: Wed, 13 Oct 2021 19:10:11 +0000
-Message-ID: <141422.c942633217@nixpkgs.nixlore.dev>
-In-Reply-To: <141422@nixpkgs.nixlore.dev>
-References: <141422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 4.5.0 -> 4.7.0; build with fluidsynth 2
+Date: Wed, 13 Oct 2021 19:14:27 +0000
+Message-ID: <141517.merged.1634152467@nixpkgs.nixlore.dev>
+In-Reply-To: <141517@nixpkgs.nixlore.dev>
+References: <141517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141422#issuecomment-942633217
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141517
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I didn't realize that at first. I wasn't able to get this to build on x86_64-darwin, does it work for you?
+Merged into master as 60c02e9795eba55df8bd613059a9f4bc5c778153.
