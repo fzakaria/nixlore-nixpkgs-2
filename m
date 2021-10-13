@@ -1,40 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocrmypdf: 12.6.0 -> 12.7.0
-Date: Wed, 13 Oct 2021 18:42:27 +0000
-Message-ID: <141553.patch.a955e43a8219@nixpkgs.nixlore.dev>
-In-Reply-To: <141553@nixpkgs.nixlore.dev>
-References: <141553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Start dropping Python 2
+Date: Wed, 13 Oct 2021 18:42:43 +0000
+Message-ID: <141293.rc728351358@nixpkgs.nixlore.dev>
+In-Reply-To: <141293.rc727488604@nixpkgs.nixlore.dev>
+References: <141293@nixpkgs.nixlore.dev> <141293.rc727488604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141553/commits/a955e43a8219e4414f5557fa09c0295a3a6377cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141293#discussion_r728351358
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -308,7 +305,7 @@ let
+>  
+>        # This is to ensure expansion of $out.
+>        libExecPath="${libExecPath}"
+> -      ${python2}/bin/python2 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
+> +      ${python3}/bin/python3 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 5c6b87b38fed..a4749351e77e 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "ocrmypdf";
--  version = "12.6.0";
-+  version = "12.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "jbarlow83";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     extraPostFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    sha256 = "0zw7c6l9fkf128gxsbd7v4abazlxiygqys6627jpsjbmxg5jgp5w";
-+    sha256 = "sha256-lpTuaZRrmFoKV1SAFoGpsYfPBkLB2+iB63fg3t9RC5o=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Yes, that should be enough. I might change it in the next PR.
