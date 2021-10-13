@@ -1,17 +1,28 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] writeShellApplication: init
-Date: Wed, 13 Oct 2021 21:15:07 +0000
-Message-ID: <141400.c942726673@nixpkgs.nixlore.dev>
-In-Reply-To: <141400@nixpkgs.nixlore.dev>
-References: <141400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
+Date: Wed, 13 Oct 2021 21:16:47 +0000
+Message-ID: <141549.rc728453887@nixpkgs.nixlore.dev>
+In-Reply-To: <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
+References: <141549@nixpkgs.nixlore.dev> <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-942726673
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728453887
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, very interesting, I did not know about resholve. I can try modifying the approach here so that it uses resholve instead of meddling with the PATH?
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -219,6 +229,19 @@ in
+>          { assertion = cfg.enableNvidia -> config.hardware.opengl.driSupport32Bit or false;
+>            message = "Option enableNvidia requires 32bit support libraries";
+>          }];
+> +
+> +      virtualisation.docker.daemon.settings = {
+> +        group = mkDefault "docker";
+> +        hosts = mkDefault [ "fd://" ];
 
- I wouldn't mind that either, but at that point it'd be very similar if not nearly identical to @abathur's aforementioned aditions, in which case you may as well just add a shellcheck phase to those instead of making an entirely separate function :thinking:
+IIRC this is quite specific to our systemd service, with socket activation. I don't think this should be set lightly either.
+```suggestion
+        hosts = [ "fd://" ];
+```
