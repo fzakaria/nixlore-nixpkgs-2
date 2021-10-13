@@ -1,21 +1,23 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Wed, 13 Oct 2021 07:48:27 +0000
-Message-ID: <135789.c942023697@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
+Date: Wed, 13 Oct 2021 11:53:32 +0000
+Message-ID: <135966.rc727981127@nixpkgs.nixlore.dev>
+In-Reply-To: <135966.patch.1b4df9de1b74@nixpkgs.nixlore.dev>
+References: <135966@nixpkgs.nixlore.dev> <135966.patch.1b4df9de1b74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-942023697
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r727981127
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -105,7 +106,7 @@ let
+>            default = [];
+>            description = ''
+>              List of path(s) to respective plugin(s) which are copied from the 'plugins' directory.
+> -            <note><para>These plugins need to be packaged before use, see example.</para></note>
+> +            <note><para>These plugins need to be packaged before use, see example. Using something like https://git.helsinki.tools/helsinki-systems/wp4nix may be a better option.</para></note>
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+:eyes:
