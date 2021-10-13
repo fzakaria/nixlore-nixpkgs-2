@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubstaff: 1.6.1-20f4dbb0 -> 1.6.2-b5029032
-Date: Wed, 13 Oct 2021 23:37:01 +0000
-Message-ID: <141310.merged.1634168221@nixpkgs.nixlore.dev>
-In-Reply-To: <141310@nixpkgs.nixlore.dev>
-References: <141310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-appengine-logging: 0.1.5 -> 1.0.0
+Date: Wed, 13 Oct 2021 23:39:03 +0000
+Message-ID: <141473.merged.1634168343@nixpkgs.nixlore.dev>
+In-Reply-To: <141473@nixpkgs.nixlore.dev>
+References: <141473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141473
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1612f548f279053df61c5ca384e90685d67faf8a.
+Merged into master as 3712aee173a4ea97543a04aeb3d34517682674d7.
