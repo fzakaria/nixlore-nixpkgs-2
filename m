@@ -1,32 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgsStatic.llvmPackages=5F{5,6,7}.compiler-rt:_?= =?utf-8?q?fix_musl_patches_after_c=E2=80=A6?=
-Date: Wed, 13 Oct 2021 20:48:38 +0000
-Message-ID: <141397.rc728435910@nixpkgs.nixlore.dev>
-In-Reply-To: <141397.rc727752683@nixpkgs.nixlore.dev>
-References: <141397@nixpkgs.nixlore.dev> <141397.rc727752683@nixpkgs.nixlore.dev>
+Subject: Re: nixos rebuild fails with "No space left on device"
+Date: Wed, 13 Oct 2021 20:49:46 +0000
+Message-ID: <141417.c942709605@nixpkgs.nixlore.dev>
+In-Reply-To: <141417@nixpkgs.nixlore.dev>
+References: <141417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141397#discussion_r728435910
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141417#issuecomment-942709605
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/5/compiler-rt/default.nix b/pkgs/development/compilers/llvm/5/compiler-rt/default.nix
-> @@ -55,10 +55,10 @@ stdenv.mkDerivation {
->      # https://github.com/llvm/llvm-project/commit/947f9692440836dcb8d88b74b69dd379d85974ce
->      ../../common/compiler-rt/glibc.patch
->      ./gnu-install-dirs.patch
-> -  ] ++ lib.optional stdenv.hostPlatform.isMusl ./sanitizers-nongnu.patch
+Glad you got it working.  Regarding `/build`, if you let `nixos-rebuild` handle it, it will mount it under `/`.  If `/` is on disk or tmpfs, so will `/build` be.
 
-> Yes, that should be simple. The only caveat is the extra rebuilds for non-musl targets. My suggestion is to do it in staging as a follow up.
+In my case, the problem was `nixos-rebuild` was mounting `/build` to a 2GB tmpfs `/`, which didn't have enough memory for both root and /build.  Mounting it manually to larger tmpfs partition fixed that.  Should work the same regardless whether it's in tmpfs or on disk.
 
-I have to take it back. `./sanitizers-nongnu.patch` does break glibc build probably due to `#define _LINUX_SYSINFO_H` hack:
-
-```
-$ nix build -f . llvmPackages_5.compiler-rt -L
-...
-compiler-rt> /build/compiler-rt-5.0.2.src/lib/sanitizer_common/sanitizer_platform_limits_posix.cc:241:32: error: invalid application of 'sizeof' to incomplete type 'sysinfo'
-compiler-rt>   241 |   unsigned struct_sysinfo_sz = sizeof(struct sysinfo);
-compiler-rt>       |                                ^~~~~~~~~~~~~~~~~~~~~~
-```
+If you manually create `/build` first, `nixos-rebuild` will use that one, so you can specify where it is mounted and what size is allocated.
