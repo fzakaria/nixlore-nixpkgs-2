@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake/setup-hook.sh: don't change timestamp of unmodified files
-Date: Wed, 13 Oct 2021 08:37:18 +0000
-Message-ID: <141465.closed.1634114238@nixpkgs.nixlore.dev>
-In-Reply-To: <141465@nixpkgs.nixlore.dev>
-References: <141465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.accuweather: 0.2.0 -> 0.3.0
+Date: Wed, 13 Oct 2021 08:42:30 +0000
+Message-ID: <141290.merged.1634114550@nixpkgs.nixlore.dev>
+In-Reply-To: <141290@nixpkgs.nixlore.dev>
+References: <141290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141465
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141290
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 38a15e7b2a95a1ca805a59ab56e872543db9819b.
