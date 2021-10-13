@@ -1,24 +1,21 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Wed, 13 Oct 2021 09:13:48 +0000
-Message-ID: <140701.rc727862297@nixpkgs.nixlore.dev>
-In-Reply-To: <140701.patch.d46005e99d0f@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev> <140701.patch.d46005e99d0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boehmgc: 8.0.4 -> 8.0.6
+Date: Wed, 13 Oct 2021 10:07:56 +0000
+Message-ID: <140800.c942139312@nixpkgs.nixlore.dev>
+In-Reply-To: <140800@nixpkgs.nixlore.dev>
+References: <140800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r727862297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140800#issuecomment-942139312
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -13,27 +14,28 @@
-> 
->  , useWayland ? false
->  }:
-> -# Notes for maintainers:
-> -# * versions of `element-web` and `element-desktop` should be kept in sync.
-> -# * the Yarn dependency expression must be updated with `./update-element-desktop.sh <git release tag>`
+> Some checks haven't completed.
 
-Is this all taken care of in the scripts now?
+Seems like x86_64-darwin is lagging behind, needing to build a whole toolchain. It built fine when rebased on `nixpkgs-unstable`, which waits for a number of darwin packages. aarch64-linux builds fine as is.
+
+> Do I need to fix anything?
+
+No, lgtm.
