@@ -1,32 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-12_x: 12.22.6 -> 12.22.7
-Date: Wed, 13 Oct 2021 03:35:45 +0000
-Message-ID: <141447.patch.611da87f3fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <141447@nixpkgs.nixlore.dev>
-References: <141447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.faker: 8.8.2 -> 9.3.1
+Date: Wed, 13 Oct 2021 03:37:36 +0000
+Message-ID: <141436.c941887480@nixpkgs.nixlore.dev>
+In-Reply-To: <141436@nixpkgs.nixlore.dev>
+References: <141436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141447/commits/611da87f3fc5cc26d42aede17aca8b10b6d7f327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141436#issuecomment-941887480
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v12.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+These extra commits are from master, looks like you based your PR on the very tip of master. Since these commits haven't been auto-merged into staging yet they show up here when you change the base branch.
 
-diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
-index 7717dfa6c9cf..54f077e71821 100644
---- a/pkgs/development/web/nodejs/v12.nix
-+++ b/pkgs/development/web/nodejs/v12.nix
-@@ -8,7 +8,7 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "12.22.6";
--    sha256 = "0yhgkcp7lx5nglxsrybbjymx1fys3wkbbhkj6h6652gnp0b2y0n2";
-+    version = "12.22.7";
-+    sha256 = "0sszg3k5jd26hymqhs5328kvnxsb3x78sg4gpna9lrvh92s26snc";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+The solution is to rebase /just your/ commits onto `$(git merge-base upstream/master upstream/staging)` and then force push before changing the base branch
