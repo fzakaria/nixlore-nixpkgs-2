@@ -1,47 +1,19 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ranger: Add clipboard managers as runtime deps
-Date: Wed, 13 Oct 2021 08:03:09 +0000
-Message-ID: <141466.patch.0c839866a09b@nixpkgs.nixlore.dev>
-In-Reply-To: <141466@nixpkgs.nixlore.dev>
-References: <141466@nixpkgs.nixlore.dev>
+Subject: Re: SDL for emscripten: emscriptenPackages.SDL2
+Date: Wed, 13 Oct 2021 08:03:40 +0000
+Message-ID: <141246.c942036245@nixpkgs.nixlore.dev>
+In-Reply-To: <141246@nixpkgs.nixlore.dev>
+References: <141246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141466/commits/0c839866a09bbc309648d026f9bf58b113fbfe1a
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141246#issuecomment-942036245
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ranger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+SDL2 is one of the main libraries supported by Emscripten. It is the go-to way to draw to the screen and make sounds when using Emscripten.
 
-diff --git a/pkgs/applications/misc/ranger/default.nix b/pkgs/applications/misc/ranger/default.nix
-index 4bd8a182d6f1..d03cce2e97bc 100644
---- a/pkgs/applications/misc/ranger/default.nix
-+++ b/pkgs/applications/misc/ranger/default.nix
-@@ -1,5 +1,5 @@
- { lib, fetchFromGitHub, python3Packages, file, less, highlight
--, imagePreviewSupport ? true, w3m }:
-+, imagePreviewSupport ? true, w3m, wl-clipboard, xclip }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ranger";
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication rec {
-   LC_ALL = "en_US.UTF-8";
- 
-   checkInputs = with python3Packages; [ pytestCheckHook ];
--  propagatedBuildInputs = [ file ]
-+  propagatedBuildInputs = [ file xclip wl-clipboard ]
-     ++ lib.optionals (imagePreviewSupport) [ python3Packages.pillow ];
- 
-   preConfigure = ''
-@@ -40,7 +40,7 @@ python3Packages.buildPythonApplication rec {
-       --replace "set preview_images false" "set preview_images true"
-   '';
- 
--  meta =  with lib; {
-+  meta = with lib; {
-     description = "File manager with minimalistic curses interface";
-     homepage = "https://ranger.github.io/";
-     license = licenses.gpl3Only;
+Emscripten is strange, compared to usual C++ compilers, in that when it does not have a library installed locally in it's cache, it just goes ahead and downloads it from the internet and build it. This can be convenient at times, but goes against the Nix model of hermeticity. Instead, in Nixpkgs you have the `emscriptenPackages` group of derivations that allow you to provide these libraries as `buildInputs` directly so that `emscripten` does not try to download them from the internet.
+
+However, SDL2 is missing there.
