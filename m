@@ -1,37 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-enter: Add IN_NIXOS_ENTER variable
-Date: Wed, 13 Oct 2021 11:07:17 +0000
-Message-ID: <141487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-enter: Add IN_NIXOS_ENTER variable
+Date: Wed, 13 Oct 2021 11:07:18 +0000
+Message-ID: <141487.patch.b071aea8d0f2@nixpkgs.nixlore.dev>
+In-Reply-To: <141487@nixpkgs.nixlore.dev>
+References: <141487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141487/commits/b071aea8d0f28f2306e12f13041228925be6a27b
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to differentiate between running in nixos-enter and regular boots to skip tasks that don't work in chroots.
-Works in a similar way to `IN_NIX_SHELL` for nix shells.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141487
-base-commit: be5d1c3ca2cd5adc38a63b0c874e04d3ae943c17
+ nixos/modules/installer/tools/nixos-enter.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-enter.sh b/nixos/modules/installer/tools/nixos-enter.sh
+index 450d77618148..e57296b38e47 100644
+--- a/nixos/modules/installer/tools/nixos-enter.sh
++++ b/nixos/modules/installer/tools/nixos-enter.sh
+@@ -68,7 +68,7 @@ mount --rbind /sys "$mountPoint/sys"
+     fi
+ 
+     # Run the activation script. Set $LOCALE_ARCHIVE to supress some Perl locale warnings.
+-    LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" chroot "$mountPoint" "$system/activate" 1>&2 || true
++    LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" IN_NIXOS_ENTER=1 chroot "$mountPoint" "$system/activate" 1>&2 || true
+ 
+     # Create /tmp
+     chroot "$mountPoint" systemd-tmpfiles --create --remove --exclude-prefix=/dev 1>&2 || true
