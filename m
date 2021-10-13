@@ -1,22 +1,17 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pulumi-bin: make ld_library_path editing optional
-Date: Wed, 13 Oct 2021 07:52:24 +0000
-Message-ID: <136304.c942026628@nixpkgs.nixlore.dev>
+Date: Wed, 13 Oct 2021 07:59:17 +0000
+Message-ID: <136304.r778221157@nixpkgs.nixlore.dev>
 In-Reply-To: <136304@nixpkgs.nixlore.dev>
 References: <136304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136304#issuecomment-942026628
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136304#pullrequestreview-778221157
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice to see this feature merged
+Approved.
 
-@ghuntley
-@peterromfeldhk
-@jlesquembre
-@cpcloud
-
-Please can you review and merge the pull request?
+Reviewed-by: ghuntley <ghuntley@users.noreply.github.com>
