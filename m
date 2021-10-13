@@ -1,35 +1,58 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-runner: Print exceptions that happen
-Date: Wed, 13 Oct 2021 22:16:44 +0000
-Message-ID: <141582.patch.540dc908cacb@nixpkgs.nixlore.dev>
-In-Reply-To: <141582@nixpkgs.nixlore.dev>
-References: <141582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioridwell: init at 0.2.0
+Date: Wed, 13 Oct 2021 22:16:58 +0000
+Message-ID: <141573.c942761860@nixpkgs.nixlore.dev>
+In-Reply-To: <141573@nixpkgs.nixlore.dev>
+References: <141573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141582/commits/540dc908cacb551be8ced7291dc8ca75a57b2f96
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141573#issuecomment-942761860
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/test-driver.py | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 141573` at a1156ceb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 56c510c4e692..e659b0c04f50 100755
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -1126,9 +1126,9 @@ class Driver:
-             try:
-                 yield
-                 return True
--            except:
--                rootlog.error(f'Test "{name}" failed with error:')
--                raise
-+            except Exception as e:
-+                rootlog.error(f'Test "{name}" failed with error: "{e}"')
-+                raise e
- 
-     def test_symbols(self) -> Dict[str, Any]:
-         @contextmanager
+  4 packages built successfully:
+
+- python38Packages.aioridwell
+- python38Packages.titlecase
+- python39Packages.aioridwell
+- python39Packages.titlecase
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/titlecase/default.nix:43:5:
+```
+   |
+43 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 141573` at a1156ceb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python38Packages.aioridwell
+- python38Packages.titlecase
+- python39Packages.aioridwell
+- python39Packages.titlecase
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/titlecase/default.nix:43:5:
+```
+   |
+43 |     maintainers = with maintainers; [ ];
+   |     ^
+```
