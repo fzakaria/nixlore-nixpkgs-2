@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytcc: 2.4.2 -> 2.5.0
-Date: Wed, 13 Oct 2021 02:00:17 +0000
-Message-ID: <141392.merged.1634090417@nixpkgs.nixlore.dev>
-In-Reply-To: <141392@nixpkgs.nixlore.dev>
-References: <141392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.tornado_5: 5.1.1 -> 6.1
+Date: Wed, 13 Oct 2021 02:08:15 +0000
+Message-ID: <141272.c941845263@nixpkgs.nixlore.dev>
+In-Reply-To: <141272@nixpkgs.nixlore.dev>
+References: <141272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141392
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141272#issuecomment-941845263
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9ddb803ce95c0ec2ab4d57ba29f136b8ce9fe71.
+Oops. Is it possible to prevent auto-updates for packages like this so we don't have to keep these dummy PRs open? E.g. setting updateScript to just call "exit 1" or something?
