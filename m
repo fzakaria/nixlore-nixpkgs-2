@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sphinx: 4.0.2 -> 4.2.0
-Date: Wed, 13 Oct 2021 08:56:49 +0000
-Message-ID: <141329.r778286056@nixpkgs.nixlore.dev>
-In-Reply-To: <141329@nixpkgs.nixlore.dev>
-References: <141329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] graphviz: 2.47.3 -> 2.49.3
+Date: Wed, 13 Oct 2021 08:57:04 +0000
+Message-ID: <141305.r778286388@nixpkgs.nixlore.dev>
+In-Reply-To: <141305@nixpkgs.nixlore.dev>
+References: <141305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141329#pullrequestreview-778286056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305#pullrequestreview-778286388
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
