@@ -1,15 +1,37 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: Add clipboard managers as runtime deps
-Date: Wed, 13 Oct 2021 11:05:59 +0000
-Message-ID: <141466.c942185842@nixpkgs.nixlore.dev>
-In-Reply-To: <141466@nixpkgs.nixlore.dev>
-References: <141466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nixos-enter: Add IN_NIXOS_ENTER variable
+Date: Wed, 13 Oct 2021 11:07:17 +0000
+Message-ID: <141487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141466#issuecomment-942185842
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141487
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fwiw, the ranger modus operandi is to use things when available and not crash when they're not. So these aren't hard dependencies. Ranger has tons of soft-dependencies like this and I'm not sure including them as buildInputs is a great idea. Let's at least put them behind flags or something like vim_configurable. Ranger will be switching to OSC 52 for clipboard handling in the next release probably so these clipboard utilities will soon be less important.
+###### Motivation for this change
+
+I want to differentiate between running in nixos-enter and regular boots to skip tasks that don't work in chroots.
+Works in a similar way to `IN_NIX_SHELL` for nix shells.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141487
+base-commit: be5d1c3ca2cd5adc38a63b0c874e04d3ae943c17
