@@ -1,34 +1,15 @@
-From: "Kanashimia" <chad@redpilled.dev>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lowdown-0-9: 0.9.0 -> 0.9.2
-Date: Wed, 13 Oct 2021 19:51:50 +0000
-Message-ID: <141560.patch.6aa64a11372c@nixpkgs.nixlore.dev>
-In-Reply-To: <141560@nixpkgs.nixlore.dev>
-References: <141560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add command to switch to root to the installation guide
+Date: Wed, 13 Oct 2021 19:57:42 +0000
+Message-ID: <141557.c942671087@nixpkgs.nixlore.dev>
+In-Reply-To: <141557@nixpkgs.nixlore.dev>
+References: <141557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141560/commits/6aa64a11372c6ad9ae3ed559baa1aecbb73038cb
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141557#issuecomment-942671087
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/lowdown/0.9.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/lowdown/0.9.x.nix b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-index 1e1b4aad1819..41c35b9528f0 100644
---- a/pkgs/tools/typesetting/lowdown/0.9.x.nix
-+++ b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-@@ -4,9 +4,9 @@
- }:
- 
- lowdown.overrideAttrs (_: rec {
--  version = "0.9.0";
-+  version = "0.9.2";
-   src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
-+    sha512 = "2dnjyx3q46n7v1wl46vfgs9rhb3kvhijsd3ydq6amdf6vlf4mf1zsiakd5iycdh0i799zq61yspsibc87mcrs8l289lnwl955avs068";
-   };
- })
+I'm sorry, I don't know what the manual CI check is complaining about.
