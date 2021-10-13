@@ -1,38 +1,62 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.timecop: init at 0.5.0dev
-Date: Wed, 13 Oct 2021 15:27:50 +0000
-Message-ID: <141524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.timecop: init at 0.5.0dev
+Date: Wed, 13 Oct 2021 15:27:51 +0000
+Message-ID: <141524.patch.bc17a53990e9@nixpkgs.nixlore.dev>
+In-Reply-To: <141524@nixpkgs.nixlore.dev>
+References: <141524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141524/commits/bc17a53990e9b98ba31b1dd1fbd36426674ce962
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/bluekelp/pytimecop is a Python port of Ruby's https://github.com/travisjeffery/timecop, allowing to test time-dependent code.
-
-Dependency of #141518 through #141522
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141524
-base-commit: c88983cef41819c6c35f2baa3e748223add33402
+ .../python-modules/timecop/default.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/timecop/default.nix
+
+diff --git a/pkgs/development/python-modules/timecop/default.nix b/pkgs/development/python-modules/timecop/default.nix
+new file mode 100644
+index 000000000000..272657dfaafd
+--- /dev/null
++++ b/pkgs/development/python-modules/timecop/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "timecop";
++  version = "0.5.0dev";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zbi58sw2yp1qchzfhyi7bsrwxajiypphg65fir98kvj03g011wd";
++  };
++
++  # test_epoch fails, see https://github.com/bluekelp/pytimecop/issues/4
++  preCheck = ''
++    sed -i 's/test_epoch/_test_epoch/' timecop/tests/test_freeze.py
++  '';
++
++  meta = with lib; {
++    description = "A port of the most excellent TimeCop Ruby Gem for Python";
++    homepage = "https://github.com/bluekelp/pytimecop";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ zakame ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 10f2bbca0928..aca66777eea8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9104,6 +9104,8 @@ in {
+ 
+   timeago = callPackage ../development/python-modules/timeago { };
+ 
++  timecop = callPackage ../development/python-modules/timecop { };
++
+   timelib = callPackage ../development/python-modules/timelib { };
+ 
+   time-machine = callPackage ../development/python-modules/time-machine { };
