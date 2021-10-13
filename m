@@ -1,37 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] gnome: Try to reduce output closure
-Date: Wed, 13 Oct 2021 15:50:29 +0000
-Message-ID: <141533@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] gnome.nautilus: add dev output
+Date: Wed, 13 Oct 2021 15:50:30 +0000
+Message-ID: <141533.patch.871e855cb78c@nixpkgs.nixlore.dev>
+In-Reply-To: <141533@nixpkgs.nixlore.dev>
+References: <141533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533/commits/871e855cb78c43651b993264a539d28aa03c810e
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Try to do something about https://github.com/NixOS/nixpkgs/issues/141521
-
-Closes: https://github.com/NixOS/nixpkgs/pull/114486
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So that propagatedBuildInputs do not pull gnome-autoar.dev into the out closure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141533
-base-commit: f1220d72a3a06b0fbac1999b5c8a097d1d10cc0f
+ pkgs/desktops/gnome/core/nautilus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index a65eb44eed01..2a964964a09e 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
+   pname = "nautilus";
+   version = "41.0";
+ 
++  outputs = [ "out" "dev" ];
++
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+     sha256 = "+blBrcEEcAxn6kB2YiMV8fa3fc7BVMN/PUwLKDlQoeU=";
