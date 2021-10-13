@@ -1,24 +1,17 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Wed, 13 Oct 2021 19:58:55 +0000
-Message-ID: <141549.rc728402783@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
+Date: Wed, 13 Oct 2021 20:00:17 +0000
+Message-ID: <141549.r779027815@nixpkgs.nixlore.dev>
+In-Reply-To: <141549@nixpkgs.nixlore.dev>
+References: <141549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728402783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#pullrequestreview-779027815
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -173,6 +188,7 @@ in
->                ${cfg.package}/bin/dockerd \
->                  --group=docker \
->                  --host=fd:// \
-> +                --config-file=${daemonConfigFile} \
->                  --log-driver=${cfg.logDriver} \
->                  ${optionalString (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"} \
+Changes requested.
 
-Can options like these all be represented in the config file?
+Good change, but can reuse more (and potentially clean up the module).
