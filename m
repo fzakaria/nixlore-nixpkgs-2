@@ -1,26 +1,19 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Wed, 13 Oct 2021 20:21:51 +0000
-Message-ID: <141549.rc728418199@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.rc728402783@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.rc728402783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-bigquery-logging: 0.2.2 -> 1.0.0
+Date: Wed, 13 Oct 2021 20:22:51 +0000
+Message-ID: <141475.r779052583@nixpkgs.nixlore.dev>
+In-Reply-To: <141475@nixpkgs.nixlore.dev>
+References: <141475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728418199
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141475#pullrequestreview-779052583
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -173,6 +188,7 @@ in
->                ${cfg.package}/bin/dockerd \
->                  --group=docker \
->                  --host=fd:// \
-> +                --config-file=${daemonConfigFile} \
->                  --log-driver=${cfg.logDriver} \
->                  ${optionalString (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"} \
+Approved.
 
-Yes! Though I thought I'd first introduce this before refactoring it all away. I'd also like to add `enableIPv6` option.
+Change looks good to me.
 
-Do you think the refactoring should all go in this PR?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
