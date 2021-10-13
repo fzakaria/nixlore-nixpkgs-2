@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gnome: Try to reduce output closure
-Date: Wed, 13 Oct 2021 20:36:31 +0000
-Message-ID: <141533.c942701001@nixpkgs.nixlore.dev>
-In-Reply-To: <141533@nixpkgs.nixlore.dev>
-References: <141533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] stdenv: add pure Linux stdenv support for powerpc64le and sparc64
+Date: Wed, 13 Oct 2021 20:36:44 +0000
+Message-ID: <141448.rc728428248@nixpkgs.nixlore.dev>
+In-Reply-To: <141448.patch.3e84ebc84586@nixpkgs.nixlore.dev>
+References: <141448@nixpkgs.nixlore.dev> <141448.patch.3e84ebc84586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533#issuecomment-942701001
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448#discussion_r728428248
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix build -f nixos/release.nix iso_gnome.x86_64-linux && nix path-info -s result/
-HEAD is now at ab9bbad9ea4 orca: move python dependencies to pythonPath
-/nix/store/3y0gbchlnrhfr4hpb9r3q68c06q2w32k-nixos-gnome-21.11pre130979.gfedcba-x86_64-linux.iso  2145387736
-```
-This number seems actually 2M below the limit.
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -288,7 +290,14 @@ in
+> [...]
+>  
+> -    overrides = self: super: rec {
+> +    overrides = self: super: let
+> +      wrapStage3 = pkg: (pkg.override {
+> +        stdenv = self.makeStaticLibraries self.stdenv;
+> +      }).overrideAttrs (oa: {
+> +        # Work around faulty stackprotector support in cross bootstrap tools
+> +        hardeningDisable = (oa.hardeningDisable or []) ++ [ "stackprotector" ];
+
+See https://github.com/NixOS/nixpkgs/issues/113977 / https://github.com/NixOS/nixpkgs/issues/113977#issuecomment-942048383
