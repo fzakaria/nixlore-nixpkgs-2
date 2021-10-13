@@ -1,35 +1,34 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "Kanashimia" <chad@redpilled.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] lowdown-0-9: 0.9.0 -> 0.9.2
-Date: Wed, 13 Oct 2021 19:51:49 +0000
-Message-ID: <141560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lowdown-0-9: 0.9.0 -> 0.9.2
+Date: Wed, 13 Oct 2021 19:51:50 +0000
+Message-ID: <141560.patch.6aa64a11372c@nixpkgs.nixlore.dev>
+In-Reply-To: <141560@nixpkgs.nixlore.dev>
+References: <141560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141560/commits/6aa64a11372c6ad9ae3ed559baa1aecbb73038cb
 X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #141542
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141560
-base-commit: 564cb4d81d4f734dd068684adec5a60077397fe9
+ pkgs/tools/typesetting/lowdown/0.9.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/lowdown/0.9.x.nix b/pkgs/tools/typesetting/lowdown/0.9.x.nix
+index 1e1b4aad1819..41c35b9528f0 100644
+--- a/pkgs/tools/typesetting/lowdown/0.9.x.nix
++++ b/pkgs/tools/typesetting/lowdown/0.9.x.nix
+@@ -4,9 +4,9 @@
+ }:
+ 
+ lowdown.overrideAttrs (_: rec {
+-  version = "0.9.0";
++  version = "0.9.2";
+   src = fetchurl {
+     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
+-    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
++    sha512 = "2dnjyx3q46n7v1wl46vfgs9rhb3kvhijsd3ydq6amdf6vlf4mf1zsiakd5iycdh0i799zq61yspsibc87mcrs8l289lnwl955avs068";
+   };
+ })
