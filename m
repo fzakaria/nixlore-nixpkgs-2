@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-language: 2.2.2 -> 2.3.0
-Date: Wed, 13 Oct 2021 04:10:00 +0000
-Message-ID: <141453.patch.bda9adade5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <141453@nixpkgs.nixlore.dev>
-References: <141453@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth Headset Microphone not Recognised
+Date: Wed, 13 Oct 2021 04:18:21 +0000
+Message-ID: <141428.c941905970@nixpkgs.nixlore.dev>
+In-Reply-To: <141428@nixpkgs.nixlore.dev>
+References: <141428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141453/commits/bda9adade5ed29abd8b43604d370019c80db2ebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141428#issuecomment-941905970
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-language/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The "Monitor of" is actually just what is playing on headphone *output*.
 
-diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
-index 140f5be3cf77..ec3125926def 100644
---- a/pkgs/development/python-modules/google-cloud-language/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-language/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-language";
--  version = "2.2.2";
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-X8lh+90HyyktxgJiRaiJF9ExKHmgiVcQiYDotg3AqaQ=";
-+    sha256 = "feb7e04fc1e70ca6faf1b0b517ff1be644125283c54b24dd698f985afde6a2bf";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+The reason you don't see a real microphone input is that the bluetooth headphone profile is set to 'A2DP Sink'  which only provides a sink (output). 
+
+If you switch the profile (under the configuration tab) to HSP/HFP then you will have both a output and an input but this is a very outdated and low quality way to get bidirectional bluetooth audio.  At least for a long time the high quality bidirectional audio codecs were proprietary and currently none are implemented on Linux.
+
+I think there's some ways to improve the HSP/HFP quality somewhat and there's been some work on implementing better codecs but nothing has materialized enough. I'll try to track down the current discussions and most promising projects.
