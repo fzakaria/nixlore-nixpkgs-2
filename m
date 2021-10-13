@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nettigo-air-monitor: 1.1.0 -> 1.1.1
-Date: Wed, 13 Oct 2021 08:50:21 +0000
-Message-ID: <141291.merged.1634115021@nixpkgs.nixlore.dev>
-In-Reply-To: <141291@nixpkgs.nixlore.dev>
-References: <141291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_alt-ergo:_2.4.0_?= =?utf-8?q?=E2=86=92_2.4.1?=
+Date: Wed, 13 Oct 2021 08:50:23 +0000
+Message-ID: <141363.merged.1634115023@nixpkgs.nixlore.dev>
+In-Reply-To: <141363@nixpkgs.nixlore.dev>
+References: <141363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141363
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d3513b8bf1fe14606966d59da07d3370d9b093f.
+Merged into release-21.05 as 564cb4d81d4f734dd068684adec5a60077397fe9.
