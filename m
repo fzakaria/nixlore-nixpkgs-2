@@ -1,22 +1,38 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
-Date: Wed, 13 Oct 2021 03:59:02 +0000
-Message-ID: <141229.c941895178@nixpkgs.nixlore.dev>
-In-Reply-To: <141229@nixpkgs.nixlore.dev>
-References: <141229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Wed, 13 Oct 2021 04:01:04 +0000
+Message-ID: <141451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-941895178
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So there are three tiers of packages: 
-1. Core packages: we shouldn't merge into master if these are not building
-2. Easy fix packages: packages that just require a few lines in `default.nix`, we should be aiming to fix these before merging into master, but in a pinch they can be marked broken, unlike core packages.
-3. Hard fix packages: R_cache, and packages depending on it, needed a bit of thought and investigation to get them working. These packages can be marked as broken, and fixed later.
+###### Motivation for this change
 
-Deciding what counts as a core package is another question. Certainly, packages we use from Nix to maintain R are candidates. Hub Packages could be too. We could look at CRAN downloads to find popular packages, and support the top X. 
+These are the trivial changes from https://github.com/NixOS/nixpkgs/pull/141448.
+```sh
+nix build 'github:piperswe/nixpkgs/piper/add-sparc64#pkgsCross.sparc64-linux.hello'
+```
+###### Things done
 
-I'm not sure exactly what we are trying to achieve with "core" packages though. The average R user should have all their packages working? We can update the package set with the current state in master? Personally, I would just fix any packages I use, and any packages that people asked for in a PR or issue, but just once. That will cover the most popular packages without fixing everything.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141451
+base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
