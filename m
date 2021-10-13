@@ -1,19 +1,23 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: 4.2.1 -> 4.3.0
-Date: Wed, 13 Oct 2021 17:49:56 +0000
-Message-ID: <141090.c942568194@nixpkgs.nixlore.dev>
-In-Reply-To: <141090@nixpkgs.nixlore.dev>
-References: <141090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netplan: 0.101 -> 0.103, fix package
+Date: Wed, 13 Oct 2021 17:51:03 +0000
+Message-ID: <141538.rc728314455@nixpkgs.nixlore.dev>
+In-Reply-To: <141538.rc728311412@nixpkgs.nixlore.dev>
+References: <141538@nixpkgs.nixlore.dev> <141538.rc728311412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141090#issuecomment-942568194
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141538#discussion_r728314455
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running the example client + server pair together and that seemed to be working fine. I also tried ttyd (never used it, but it looks like fun!), which didn't seem to have any hiccups with the connection (runs in a browser with websockets).
+> diff --git a/pkgs/tools/admin/netplan/default.nix b/pkgs/tools/admin/netplan/default.nix
+> @@ -55,6 +55,9 @@ stdenv.mkDerivation rec {
+>      "BASH_COMPLETIONS_DIR=share/bash-completion/completions"
+>    ];
+>  
+> +  # remove once fixed
+> +  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
 
-Note @fabaff : I rebased on master and didn't see the driftnet issue. Not sure if the master revision this is based on might be broken?
-
-It cross-compiles (to aarch64-multiplatform) too, which is nice.
+bruh. fixed.
