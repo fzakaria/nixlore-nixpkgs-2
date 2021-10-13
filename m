@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkgmap: 4807 -> 4808
-Date: Wed, 13 Oct 2021 05:51:59 +0000
-Message-ID: <141440.r778115210@nixpkgs.nixlore.dev>
-In-Reply-To: <141440@nixpkgs.nixlore.dev>
-References: <141440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Wed, 13 Oct 2021 06:09:05 +0000
+Message-ID: <141451.c941953742@nixpkgs.nixlore.dev>
+In-Reply-To: <141451@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141440#pullrequestreview-778115210
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#issuecomment-941953742
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This looks great to me, I was able to build the cross bootstrap tools and cross-compile some basic packages. Once this is merged the cross-trunk job will start building cross bootstrap tools for this platform so we'll have the cross stdenv in the cache.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+cc @NixOS/exotic-platform-maintainers
