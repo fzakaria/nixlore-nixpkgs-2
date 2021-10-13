@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome ISO: limit exceeded
-Date: Wed, 13 Oct 2021 15:54:05 +0000
-Message-ID: <141521.c942444878@nixpkgs.nixlore.dev>
-In-Reply-To: <141521@nixpkgs.nixlore.dev>
-References: <141521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexchat: 2.14.3 -> 2.16.0
+Date: Wed, 13 Oct 2021 15:55:09 +0000
+Message-ID: <141530.c942445923@nixpkgs.nixlore.dev>
+In-Reply-To: <141530@nixpkgs.nixlore.dev>
+References: <141530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141521#issuecomment-942444878
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141530#issuecomment-942445923
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed some low-hanging fruit of `propagatedBuildInputs` in `out` but https://github.com/NixOS/nixpkgs/pull/141533 only reduces the closure size of nautilus from 1.4G to 1.3G.
+This new version of `hexchat` uses python cffi.
+Currently the application runs, but I am getting the following output in the terminal:
+``` console
+$ result/bin/hexchat
+Failed to initialize the Python-CFFI embedding logic:
+
+Traceback (most recent call last):
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 984, in _find_and_load_unlocked
+ModuleNotFoundError: No module named '_cffi_backend'
+
+From: _hexchat_embedded
+compiled with cffi version: 1.14.6
+_cffi_backend module: not loaded
+sys.path: ['/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/lib/python39.zip', '/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/lib/python3.9', '/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/lib/python3.9/lib-dynload', '/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/lib/python3.9/site-packages']
+
+function _hexchat_embedded._on_plugin_init() called, but initialization code failed.  Returning 0.
+```
+Is this an issue? If so, any clues on how to fix it?
