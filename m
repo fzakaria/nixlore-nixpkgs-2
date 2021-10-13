@@ -1,42 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexRaw: 1.24.3.5033-757abe6b4 -> 1.24.4.5081-e362dc1ee
-Date: Wed, 13 Oct 2021 04:44:47 +0000
-Message-ID: <141456.patch.e24366f46d60@nixpkgs.nixlore.dev>
-In-Reply-To: <141456@nixpkgs.nixlore.dev>
-References: <141456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] stdenv: add pure Linux stdenv support for powerpc64le and sparc64
+Date: Wed, 13 Oct 2021 04:44:55 +0000
+Message-ID: <141448.c941916618@nixpkgs.nixlore.dev>
+In-Reply-To: <141448@nixpkgs.nixlore.dev>
+References: <141448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141456/commits/e24366f46d60f613286a825e30ef2b38d6b5a919
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448#issuecomment-941916618
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> W.r.t. bootstrap tools, see also #115406. These always get held up because it's hard to verify that the bootstrap tools are reproducible - how do you do that for native bootstrap tools on a platform we don't support yet? But on the other hand, cross-compiled bootstrap tools won't build stdenv because of #113977, so I'm not really sure how to proceed here.
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 802e53820796..47198243cbce 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -12,16 +12,16 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.24.3.5033-757abe6b4";
-+  version = "1.24.4.5081-e362dc1ee";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
--    sha256 = "063llf34h6dbzrysm98xwwmv8fwyk8vsc3sj7dniy9j29wwygwdz";
-+    sha256 = "0q3s1qcr65rx2jbf9k0i38w5xvnzw1wcy13gvm0150ad2hqw358b";
-   } else fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
--    sha256 = "0cnv1i00xv7ls5yb9xlim4haal7bvn41p3zskbab85vwhffr9irx";
-+    sha256 = "17igy0lq7mjmrw5xq92b57np422x8hj6m8qzjri493yc6fw1cl1m";
-   };
- 
-   outputs = [ "out" "basedb" ];
+Very true... it seems like there are three stages to building bootstrap tools:
+
+ 1. Cross-compile
+ 2. Native using cross tools
+ 3. Native using native tools
+
+Maybe there should be more automation around building these - like, on a system with qemu-binfmt, you have a derivation that runs through all three stages, though that requires having a way to inject the newly built bootstrap tools into nixpkgs.
+
+The first approach that comes to mind would be adding an argument to nixpkgsFun for the seeds, which probably wouldn't be a bad idea in general. I'd love to hear other people's thoughts on that though.
