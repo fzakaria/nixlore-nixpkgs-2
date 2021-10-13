@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-os-config: 1.5.1 -> 1.6.0
-Date: Wed, 13 Oct 2021 05:23:22 +0000
-Message-ID: <141459.patch.903c9d2edbb6@nixpkgs.nixlore.dev>
-In-Reply-To: <141459@nixpkgs.nixlore.dev>
-References: <141459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior-tui: 0.13.33 -> 0.13.34
+Date: Wed, 13 Oct 2021 05:23:45 +0000
+Message-ID: <141353.c941933762@nixpkgs.nixlore.dev>
+In-Reply-To: <141353@nixpkgs.nixlore.dev>
+References: <141353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141459/commits/903c9d2edbb63fe88dabaf8ef7313c41ebda4c82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141353#issuecomment-941933762
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 5dc2f5eeadf9..8b9f98a1b3f6 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-os-config";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4dc498d6fede223049c415f301ba1129ecaf628f31a77ae87d2678e6d71556f6";
-+    sha256 = "204ecbe480e5e5abc17752ac2ac17877e0325f31ed7e57f019724c3041ecc1fa";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+:laughing: whoop. But nixos is not participating and my PRs were not approved AFAICS... either way, I'm reaching the four PRs with my rust contributions maybe :smile:
