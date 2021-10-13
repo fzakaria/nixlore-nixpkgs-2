@@ -1,17 +1,20 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-21.05] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
-Date: Wed, 13 Oct 2021 01:11:24 +0000
-Message-ID: <141426.c941815713@nixpkgs.nixlore.dev>
-In-Reply-To: <141426@nixpkgs.nixlore.dev>
-References: <141426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison: 2.51.3 -> 2.51.4
+Date: Wed, 13 Oct 2021 01:14:39 +0000
+Message-ID: <141069.c941817456@nixpkgs.nixlore.dev>
+In-Reply-To: <141069@nixpkgs.nixlore.dev>
+References: <141069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426#issuecomment-941815713
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141069#issuecomment-941817456
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> btw adding the backport label to the previous pr would have automatically created a backport pr
+Result of `nixpkgs-review pr 141069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is nice to know, I wasn't aware of this.
+  2 packages built:
+
+- unison
+- usync
