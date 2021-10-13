@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gnome: Try to reduce output closure
-Date: Wed, 13 Oct 2021 20:31:18 +0000
-Message-ID: <141533.c942697340@nixpkgs.nixlore.dev>
-In-Reply-To: <141533@nixpkgs.nixlore.dev>
-References: <141533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexchat: 2.14.3 -> 2.16.0
+Date: Wed, 13 Oct 2021 20:31:26 +0000
+Message-ID: <141530.c942697427@nixpkgs.nixlore.dev>
+In-Reply-To: <141530@nixpkgs.nixlore.dev>
+References: <141530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533#issuecomment-942697340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141530#issuecomment-942697427
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I look right at that number, it's only 6 MiB to get under the limit again.
+> Built locally, but failed due to missing `makeWrapper`. However, adding that, it built and worked fine +1
+
+Fixed.
