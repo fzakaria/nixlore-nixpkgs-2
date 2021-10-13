@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgsStatic.llvmPackages=5F{5,6,7}.compiler-rt:_?= =?utf-8?q?fix_musl_patches_after_c=E2=80=A6?=
-Date: Wed, 13 Oct 2021 21:56:45 +0000
-Message-ID: <141397.r779125840@nixpkgs.nixlore.dev>
-In-Reply-To: <141397@nixpkgs.nixlore.dev>
-References: <141397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] gnome: Try to reduce output closure
+Date: Wed, 13 Oct 2021 22:09:42 +0000
+Message-ID: <141533.merged.1634162982@nixpkgs.nixlore.dev>
+In-Reply-To: <141533@nixpkgs.nixlore.dev>
+References: <141533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141397#pullrequestreview-779125840
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built pkgsMusl.llvmPackages_5.compiler-rt, and verified that patches now apply against 6 and 7.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Merged into master as 09236e7b61ca63453ea7c75d54dc6f8d518271c7.
