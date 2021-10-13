@@ -1,34 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nodejs-16_x: 16.10.0 -> 16.11.0
-Date: Wed, 13 Oct 2021 05:30:16 +0000
-Message-ID: <141460.patch.cae668bd0647@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nodejs-12_x: 12.22.6 -> 12.22.7
+Date: Wed, 13 Oct 2021 05:30:17 +0000
+Message-ID: <141460.patch.9a317d95134c@nixpkgs.nixlore.dev>
 In-Reply-To: <141460@nixpkgs.nixlore.dev>
 References: <141460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141460/commits/cae668bd0647e891b9474ec755cfad2f4bc1db31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141460/commits/9a317d95134c5bb34d47112bb92ddd2fabad2917
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.11.0
-(cherry picked from commit 545fca99f20d7109e6ffe50f985de50e7392ad52)
+(cherry picked from commit 611da87f3fc5cc26d42aede17aca8b10b6d7f327)
 ---
- pkgs/development/web/nodejs/v16.nix | 4 ++--
+ pkgs/development/web/nodejs/v12.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index f89f98f63200..89a35565064d 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
+diff --git a/pkgs/development/web/nodejs/v12.nix b/pkgs/development/web/nodejs/v12.nix
+index 7717dfa6c9cf..54f077e71821 100644
+--- a/pkgs/development/web/nodejs/v12.nix
++++ b/pkgs/development/web/nodejs/v12.nix
 @@ -8,7 +8,7 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "16.10.0";
--    sha256 = "04krpy0r8msv64rcf0vy2l2yzf0a401km8p5p7h12j9b4g51mp4p";
-+    version = "16.11.0";
-+    sha256 = "1bk5f47hm409129w437h8qdvmqjdr11awblvnhkfsp911nyk3xnk";
-     patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
+-    version = "12.22.6";
+-    sha256 = "0yhgkcp7lx5nglxsrybbjymx1fys3wkbbhkj6h6652gnp0b2y0n2";
++    version = "12.22.7";
++    sha256 = "0sszg3k5jd26hymqhs5328kvnxsb3x78sg4gpna9lrvh92s26snc";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
    }
