@@ -1,34 +1,127 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.matrix-nio: 0.18.3 -> 0.18.7
-Date: Wed, 13 Oct 2021 03:28:23 +0000
-Message-ID: <141445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.matrix-nio: 0.18.3 -> 0.18.7
+Date: Wed, 13 Oct 2021 03:28:24 +0000
+Message-ID: <141445.patch.0c88bd8e4731@nixpkgs.nixlore.dev>
+In-Reply-To: <141445@nixpkgs.nixlore.dev>
+References: <141445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141445/commits/0c88bd8e4731f9d4105e7539609e9d65c114a221
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141445
-base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
+ .../python-modules/matrix-nio/default.nix     | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index d16260dd57eb..96f333fcf8a6 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -1,41 +1,41 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, git
+-, poetry-core
+-, attrs
+-, future
++, Logbook
++, aiofiles
+ , aiohttp
+ , aiohttp-socks
+-, aiofiles
++, aioresponses
++, atomicwrites
++, attrs
++, cachetools
++, faker
++, future
++, git
+ , h11
+ , h2
+-, Logbook
++, hypothesis
+ , jsonschema
+-, unpaddedbase64
+-, pycryptodome
+-, python-olm
+ , peewee
+-, cachetools
+-, atomicwrites
+-, pytestCheckHook
+-, faker
+-, aioresponses
+-, hypothesis
++, poetry-core
++, pycryptodome
+ , pytest-aiohttp
+ , pytest-benchmark
++, pytestCheckHook
++, python-olm
++, unpaddedbase64
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "matrix-nio";
+-  version = "0.18.3";
++  version = "0.18.7";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    sha256 = "1sjdqzlk8vgv0748ayhnadw1bip3i4bfga4knb94cfkd3s4rgb39";
++    hash = "sha256-eti9kvfv3y7m+mJzcxftyn8OyVSd2Ehqd3eU2ezMV5Q=";
+   };
+ 
+   postPatch = ''
+@@ -50,26 +50,26 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    attrs
+-    future
++    Logbook
++    aiofiles
+     aiohttp
+     aiohttp-socks
+-    aiofiles
++    atomicwrites
++    attrs
++    cachetools
++    future
+     h11
+     h2
+-    Logbook
+     jsonschema
+-    unpaddedbase64
++    peewee
+     pycryptodome
+     python-olm
+-    peewee
+-    cachetools
+-    atomicwrites
++    unpaddedbase64
+   ];
+ 
+   checkInputs = [
+-    faker
+     aioresponses
++    faker
+     hypothesis
+     pytest-aiohttp
+     pytest-benchmark
+@@ -83,8 +83,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "A Python Matrix client library, designed according to sans I/O principles";
+     homepage = "https://github.com/poljar/matrix-nio";
++    description = "A Python Matrix client library, designed according to sans I/O principles";
+     license = licenses.isc;
+     maintainers = with maintainers; [ tilpner emily symphorien ];
+   };
