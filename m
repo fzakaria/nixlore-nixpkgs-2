@@ -1,23 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] preload: init at 0.6.4
-Date: Wed, 13 Oct 2021 22:45:33 +0000
-Message-ID: <141583.c942774512@nixpkgs.nixlore.dev>
-In-Reply-To: <141583@nixpkgs.nixlore.dev>
-References: <141583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.versioneer: 0.20 -> 0.21
+Date: Wed, 13 Oct 2021 22:50:20 +0000
+Message-ID: <141584.c942776411@nixpkgs.nixlore.dev>
+In-Reply-To: <141584@nixpkgs.nixlore.dev>
+References: <141584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#issuecomment-942774512
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141584#issuecomment-942776411
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Result of `nixpkgs-review pr 141584` at 49430336 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  2 packages built successfully:
 
+- python38Packages.versioneer
+- python39Packages.versioneer
 
-the exeprefix and mapprefix will most likely need some changing in the module 
-```
-ls /var/run/current-system/sw
-bin  etc  lib  sbin  share
-```
+--------
+
+Result of `nixpkgs-review pr 141584` at 49430336 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.versioneer
+- python39Packages.versioneer
