@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpnpass: init at 0.1
-Date: Wed, 13 Oct 2021 08:46:06 +0000
-Message-ID: <141468.rc727838403@nixpkgs.nixlore.dev>
-In-Reply-To: <141468.patch.e0968c03d709@nixpkgs.nixlore.dev>
-References: <141468@nixpkgs.nixlore.dev> <141468.patch.e0968c03d709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-os-config: 1.5.1 -> 1.6.0
+Date: Wed, 13 Oct 2021 08:46:50 +0000
+Message-ID: <141459.merged.1634114810@nixpkgs.nixlore.dev>
+In-Reply-To: <141459@nixpkgs.nixlore.dev>
+References: <141459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141468#discussion_r727838403
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141459
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/alpnpass/default.nix b/pkgs/applications/networking/alpnpass/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +      Unlike most SSL stripping solutions this tool will negotiate ALPN and
-> +      preserve the negotiated protocol all the way to the target.
-> +    '';
-> +    homepage = "https://github.com/VerSprite/alpnpass";
-> +    license = licenses.unlicense;
-> +    maintainers = [ maintainers.raboof ];
-> +
-> +  };
-
-```suggestion
-    maintainers = [ maintainers.raboof ];
-  };
-```
+Merged into master as fe6c7334611b07f972514b5d1e710e7b441d0c40.
