@@ -1,31 +1,35 @@
-From: "Timothy DeHerrera" <tim.deh@pm.me>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: fix typo in PM assert
-Date: Wed, 13 Oct 2021 15:41:11 +0000
-Message-ID: <141528.patch.305ea3e9ede5@nixpkgs.nixlore.dev>
-In-Reply-To: <141528@nixpkgs.nixlore.dev>
-References: <141528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] directx-shader-compiler: 1.5.2010 -> 1.6.2106
+Date: Wed, 13 Oct 2021 15:42:06 +0000
+Message-ID: <141529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141528/commits/305ea3e9ede5429f2902c1543397cfb60db03e28
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141529
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update dxc to the latest version: https://github.com/microsoft/DirectXShaderCompiler/releases/tag/v1.6.2106
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index b9eb7f69ef43..8f6b5c22ea4f 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -213,7 +213,7 @@ in
-       }
- 
-       {
--        assertion = cfg.powerManagement.enable -> offloadCfg.enable;
-+        assertion = cfg.powerManagement.finegrained -> offloadCfg.enable;
-         message = "Fine-grained power management requires offload to be enabled.";
-       }
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141529
+base-commit: f1220d72a3a06b0fbac1999b5c8a097d1d10cc0f
