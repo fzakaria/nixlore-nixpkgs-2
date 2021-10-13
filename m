@@ -1,39 +1,35 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cleanup kernel options
-Date: Wed, 13 Oct 2021 13:42:32 +0000
-Message-ID: <141505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-kernel: clean up XEN related options in newer kernels
+Date: Wed, 13 Oct 2021 13:42:33 +0000
+Message-ID: <141505.patch.d4d709c2e56d@nixpkgs.nixlore.dev>
+In-Reply-To: <141505@nixpkgs.nixlore.dev>
+References: <141505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505/commits/d4d709c2e56d8e9a525c3f2979f9f653b4d11b65
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I hope I did the right thing with the old options, please check. Not quite sure what `CIFS_WEAK_PW_HASH` is about anyway..
-
-
-###### Things done
-
-* ~~I built the testing kernel.~~
-* ~~My system is busy recompiling~~ recompiled all kernels in `nixpkgs`, to see if they still build.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream commit 197ecb3802c04499d8ff4f8cb28f6efa008067db renamed XEN_SCRUB_PAGES into XEN_SCRUB_PAGES_DEFAULT.
+Also since 01325044dbe47a7dc66b786445727a6de304f328 XEN_STUB is gone and
+in 814bbf49dcd0ad642e7ceb8991e57555c5472cce the XEN_TMEM and related XEN_SELFBALLOONING option were dropped.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141505
-base-commit: 7eb6a143268a7af8c7e5145b04a45222929a3d9d
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2fee060932ed..a2ff60a34800 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -632,6 +632,9 @@ let
+       XEN_SAVE_RESTORE            = option yes;
+       XEN_SCRUB_PAGES             = whenOlder "4.19" yes;
+       XEN_SELFBALLOONING          = whenOlder "5.3" yes;
++      XEN_SCRUB_PAGES_DEFAULT     = whenAtLeast "4.19" (option yes);
++      XEN_STUB                    = whenOlder "5.13" (option yes);
++      XEN_TMEM                    = whenOlder "5.3" (option yes);
+     };
+ 
+     media = {
