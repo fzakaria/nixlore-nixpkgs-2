@@ -1,15 +1,15 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Wed, 13 Oct 2021 12:24:26 +0000
-Message-ID: <119638.c942249617@nixpkgs.nixlore.dev>
+Date: Wed, 13 Oct 2021 12:26:41 +0000
+Message-ID: <119638.merged.1634128001@nixpkgs.nixlore.dev>
 In-Reply-To: <119638@nixpkgs.nixlore.dev>
 References: <119638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-942249617
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome @Ma27  (I cannot approve my own PR, but I approve your changes)
+Merged into master as eb3a3725e43f7d9b3408555e18a7ecacf07148f0.
