@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hey-mail: init at 1.1.0
-Date: Wed, 13 Oct 2021 15:50:50 +0000
-Message-ID: <117878.closed.1634140250@nixpkgs.nixlore.dev>
-In-Reply-To: <117878@nixpkgs.nixlore.dev>
-References: <117878@nixpkgs.nixlore.dev>
+Subject: Re: onboard: No status icon in GNOME3
+Date: Wed, 13 Oct 2021 22:29:45 +0000
+Message-ID: <117942.closed.1634164185@nixpkgs.nixlore.dev>
+In-Reply-To: <117942@nixpkgs.nixlore.dev>
+References: <117942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117878
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117942
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
