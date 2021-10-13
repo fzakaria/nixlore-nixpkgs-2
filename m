@@ -1,36 +1,38 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockle: 0.4.2 -> 0.4.3
-Date: Wed, 13 Oct 2021 15:31:08 +0000
-Message-ID: <141525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockle: 0.4.2 -> 0.4.3
+Date: Wed, 13 Oct 2021 15:31:09 +0000
+Message-ID: <141525.patch.be9b2e545d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <141525@nixpkgs.nixlore.dev>
+References: <141525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141525/commits/be9b2e545d1be7dd7578ce65ffc3a484d00d0dd5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump dockle to `0.4.3`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141525
-base-commit: f1220d72a3a06b0fbac1999b5c8a097d1d10cc0f
+ pkgs/development/tools/dockle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/dockle/default.nix b/pkgs/development/tools/dockle/default.nix
+index 9d6510c89d8d..b647505fe4bf 100644
+--- a/pkgs/development/tools/dockle/default.nix
++++ b/pkgs/development/tools/dockle/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "dockle";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "goodwithtech";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-H+qJBwKh+jh5ECMPbPgGtXzF+mm73ut0+URqpNBc3SM=";
++    sha256 = "sha256-0yeHxQW6zX8Mh9JBmp915czEZCmbIom/KYHWLc/O6NY=";
+   };
+ 
+   vendorSha256 = "sha256-klTIGmMKA6gp1strgvKnVBtYGQu2407UwxZ8brdGEkQ=";
