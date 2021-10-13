@@ -1,24 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
-Date: Mon, 11 Oct 2021 22:25:19 +0000
-Message-ID: <135966.rc726608295@nixpkgs.nixlore.dev>
-In-Reply-To: <135966.rc726457361@nixpkgs.nixlore.dev>
-References: <135966@nixpkgs.nixlore.dev> <135966.rc726457361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Wed, 13 Oct 2021 07:48:27 +0000
+Message-ID: <135789.c942023697@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r726608295
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-942023697
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-> @@ -1,4 +1,9 @@
-> -{ lib, stdenv, fetchurl, nixosTests }:
-> +{ lib
-> +, stdenv
-> +, fetchurl
-> +, nixosTests
-> +, withDefaultPluginsAndThemes ? true
+**Reminder: Please review!**
 
-Not a user, so I'd want to defer to someone else.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
