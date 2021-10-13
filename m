@@ -1,20 +1,34 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Quiark" <Quiark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 14.18.0 -> 14.18.1
-Date: Wed, 13 Oct 2021 03:24:26 +0000
-Message-ID: <141442.c941881650@nixpkgs.nixlore.dev>
-In-Reply-To: <141442@nixpkgs.nixlore.dev>
-References: <141442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vifm: 0.11 -> 0.12
+Date: Wed, 13 Oct 2021 03:27:15 +0000
+Message-ID: <141444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141442#issuecomment-941881650
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141444
+X-GitHub-Login: Quiark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/blob/v14.18.1/doc/changelogs/CHANGELOG_V14.md#14.18.1
+###### Motivation for this change
+Simple upgrade
 
-* **CVE-2021-22959**: HTTP Request Smuggling due to spaced in headers (Medium)
-  * The http parser accepts requests with a space (SP) right after the header name before the colon. This can lead to HTTP Request Smuggling (HRS). More details will be available at [CVE-2021-22959](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-22959) after publication.
-* **CVE-2021-22960**: HTTP Request Smuggling when parsing the body (Medium)
-  * The parse ignores chunk extensions when parsing the body of chunked requests. This leads to HTTP Request Smuggling (HRS) under certain conditions. More details will be available at [CVE-2021-22960](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2021-22960) after publication.
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141444
+base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
