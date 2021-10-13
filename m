@@ -1,29 +1,42 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.versioneer: 0.20 -> 0.21
-Date: Wed, 13 Oct 2021 22:50:20 +0000
-Message-ID: <141584.c942776411@nixpkgs.nixlore.dev>
-In-Reply-To: <141584@nixpkgs.nixlore.dev>
-References: <141584@nixpkgs.nixlore.dev>
+Subject: dendrite 0.4.1 is outdated
+Date: Wed, 13 Oct 2021 22:51:12 +0000
+Message-ID: <141585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141584#issuecomment-942776411
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141585
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141584` at 49430336 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  2 packages built successfully:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- python38Packages.versioneer
-- python39Packages.versioneer
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
---------
+###### Project name
+`nix search` name: dendrite
 
-Result of `nixpkgs-review pr 141584` at 49430336 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+current version: 0.4.1
+desired version: 0.5.0
 
-  2 packages built successfully:
+###### Notify maintainers
 
-- python38Packages.versioneer
-- python39Packages.versioneer
+maintainers:
+@ma27
+@fadenb
+@mguentner
+@ekleog
+@ralith
+@mjlbach
+@dandellion
+@sumnerevans
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141585
