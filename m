@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Wed, 13 Oct 2021 21:14:11 +0000
-Message-ID: <141549.rc728452340@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Wed, 13 Oct 2021 21:15:07 +0000
+Message-ID: <141400.c942726673@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728452340
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-942726673
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -219,6 +229,19 @@ in
-> [...]
-> +        group = mkDefault "docker";
-> +        hosts = mkDefault [ "fd://" ];
-> +        log-driver = mkDefault cfg.logDriver;
-> +        storage-driver = mkIf (cfg.storageDriver != null) (mkDefault cfg.storageDriver);
-> +        live-restore = mkDefault cfg.liveRestore;
-> +        runtimes = mkIf cfg.enableNvidia {
-> +          nvidia = {
-> +            path = mkDefault "${pkgs.nvidia-docker}/bin/nvidia-container-runtime";
+> Oh, very interesting, I did not know about resholve. I can try modifying the approach here so that it uses resholve instead of meddling with the PATH?
 
-I don't know if this should be `default`. Interfering with `enableNvidia` should require a `mkForce`.
+ I wouldn't mind that either, but at that point it'd be very similar if not nearly identical to @abathur's aforementioned aditions, in which case you may as well just add a shellcheck phase to those instead of making an entirely separate function :thinking:
