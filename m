@@ -1,26 +1,17 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "phirsch" <phirsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocketchat-desktop: init at 3.5.7
-Date: Wed, 13 Oct 2021 12:11:29 +0000
-Message-ID: <141362.rc727994938@nixpkgs.nixlore.dev>
-In-Reply-To: <141362.rc727118690@nixpkgs.nixlore.dev>
-References: <141362@nixpkgs.nixlore.dev> <141362.rc727118690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
+Date: Wed, 13 Oct 2021 12:17:30 +0000
+Message-ID: <141229.c942243716@nixpkgs.nixlore.dev>
+In-Reply-To: <141229@nixpkgs.nixlore.dev>
+References: <141229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141362#discussion_r727994938
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-942243716
+X-GitHub-Login: phirsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-> @@ -0,0 +1,58 @@
-> +{ lib, stdenv, pkgs, fetchurl }:
-> + let
-> +     libPathNative  = {packages}: lib.makeLibraryPath packages;
-> + in
-> + stdenv.mkDerivation rec {
-> +     name = "rocketchat-desktop";
-> +     pname = "rocketchat-desktop";
-> +     version = "3.5.7";
+> If noone is asking for it, then only fix it if it is easy, otherwise mark it as broken.
 
-Haven't found anything about nixpkgs-fmt in nixpkgs manual or CONTRIBUTING.md. Probably info about codestyle and linter should be added there.
+How would we collect those requests (and make sure they are not missed)?
