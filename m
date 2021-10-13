@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mavproxy: 1.8.44 -> 1.8.45
-Date: Wed, 13 Oct 2021 00:41:20 +0000
-Message-ID: <141430.patch.f9da99e40dba@nixpkgs.nixlore.dev>
-In-Reply-To: <141430@nixpkgs.nixlore.dev>
-References: <141430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-flash: remove unused buildInputs
+Date: Wed, 13 Oct 2021 00:42:19 +0000
+Message-ID: <141431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141430/commits/f9da99e40dba0ada984540af75243d811bf5d6a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141431
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mavproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-index 4d231aa6e425..12d8ef7c0bb2 100644
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ b/pkgs/applications/science/robotics/mavproxy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonApplication rec {
-   pname = "MAVProxy";
--  version = "1.8.44";
-+  version = "1.8.45";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "104000a0e57ef4591bdf28addf8057339b22cbff9501ba92b9b1720d0b2b7325";
-+    sha256 = "f1010cefb5b97a5d392d32aa1425bdb7df995161125f8686f2c7383c2a86e9e5";
-   };
- 
-   postPatch = ''
+This removes unused `buildInputs` from `cargo-flash`.  These were previously required when `cargo-flash` reported crash data over the network.  That feature has since been removed from `cargo-flash` and these are no longer required.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141431
+base-commit: 615989e078ae8b21a948d3d1c05b40da730ffb4d
