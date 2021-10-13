@@ -1,33 +1,47 @@
 From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] lib: make qemuSerialDevice compatible with SPARC
-Date: Wed, 13 Oct 2021 03:38:56 +0000
-Message-ID: <141448.patch.dbe1471094de@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] release: attempt to fix eval
+Date: Wed, 13 Oct 2021 03:38:57 +0000
+Message-ID: <141448.patch.b5d08be0e004@nixpkgs.nixlore.dev>
 In-Reply-To: <141448@nixpkgs.nixlore.dev>
 References: <141448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448/commits/dbe1471094de3904eb3cdd3df3656ce9377d8665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448/commits/b5d08be0e00452b314ad32bacbf5e571063cf39b
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no clue if this is the right value, but it seems like it probably
-is
 ---
- nixos/lib/qemu-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/release.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
-index 84f9060acd63..cb9efcbfdf13 100644
---- a/nixos/lib/qemu-common.nix
-+++ b/nixos/lib/qemu-common.nix
-@@ -18,7 +18,7 @@ rec {
-     ];
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 0381695400ec..94e55fce22aa 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -164,15 +164,15 @@ let
+         };
  
-   qemuSerialDevice = if pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64 then "ttyS0"
--        else if (with pkgs.stdenv.hostPlatform; isAarch32 || isAarch64 || isPower) then "ttyAMA0"
-+        else if (with pkgs.stdenv.hostPlatform; isAarch32 || isAarch64 || isPower || isSparc) then "ttyAMA0"
-         else throw "Unknown QEMU serial device for system '${pkgs.stdenv.hostPlatform.system}'";
- 
-   qemuBinary = qemuPkg: {
+       stdenvBootstrapTools = with lib;
+-        genAttrs systemsWithAnySupport
+-          (system: {
+-            inherit
+-              (import ../stdenv/linux/scratch {
+-                from = "x86_64-linux";
+-                to = system;
+-              })
+-              dist test;
+-          })
++        genAttrs supportedSystems
++          (from: genAttrs systemsWithAnySupport
++            (to: {
++              inherit
++                (import ../stdenv/linux/scratch {
++                  inherit from to;
++                })
++                dist test;
++            }))
+         # darwin is special in this
+         // optionalAttrs supportDarwin {
+           x86_64-darwin =
