@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-bin: make ld_library_path editing optional
-Date: Wed, 13 Oct 2021 08:30:26 +0000
-Message-ID: <136304.rc727824865@nixpkgs.nixlore.dev>
-In-Reply-To: <136304.patch.f33fee8d4750@nixpkgs.nixlore.dev>
-References: <136304@nixpkgs.nixlore.dev> <136304.patch.f33fee8d4750@nixpkgs.nixlore.dev>
+Subject: Re: awscli2 build fails on nixpkgs-unstable on Darwin
+Date: Wed, 13 Oct 2021 18:38:46 +0000
+Message-ID: <136214.c942606428@nixpkgs.nixlore.dev>
+In-Reply-To: <136214@nixpkgs.nixlore.dev>
+References: <136214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136304#discussion_r727824865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136214#issuecomment-942606428
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-> @@ -1,9 +1,11 @@
-> -{ lib, stdenv, fetchurl, autoPatchelfHook, makeWrapper }:
-> +{ lib, stdenv, fetchurl, autoPatchelfHook, makeWrapper, preserveLdLibraryPath ? false }:
-
-```suggestion
-
-assert preserveLdLibraryPath -> stdenv.isLinux;
-
-```
+For me on `a9fc1d6ebf7659291a33bb0b75881894aa802f3b` (`master` yesterday) it still fails to build.
