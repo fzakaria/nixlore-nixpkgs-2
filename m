@@ -1,24 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flashrom: Add support for Segger J-Link devices
-Date: Wed, 13 Oct 2021 17:57:18 +0000
-Message-ID: <140902.rc728319352@nixpkgs.nixlore.dev>
-In-Reply-To: <140902.rc727465678@nixpkgs.nixlore.dev>
-References: <140902@nixpkgs.nixlore.dev> <140902.rc727465678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixopsUnstable: add nixops-hercules-ci plugin
+Date: Wed, 13 Oct 2021 18:51:03 +0000
+Message-ID: <140749.c942616221@nixpkgs.nixlore.dev>
+In-Reply-To: <140749@nixpkgs.nixlore.dev>
+References: <140749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902#discussion_r728319352
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140749#issuecomment-942616221
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-> @@ -19,29 +19,29 @@ stdenv.mkDerivation rec {
->      sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
->    };
->  
-> +  nativeBuildInputs = [ pkg-config installShellFiles ];
-> +  buildInputs = [ libftdi1 libusb1 ]
-> +    ++ lib.optional (!gcc9Stdenv.isAarch64) pciutils
-
-thanks
+Not sure what's wrong with ofborg, but this builds on aarch64-linux and it builds on x86_64-darwin when trivially rebased onto `nixpkgs-unstable`.
