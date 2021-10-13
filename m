@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake/setup-hook.sh: don't change timestamp of unmodified files
-Date: Wed, 13 Oct 2021 07:50:44 +0000
-Message-ID: <141465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake/setup-hook.sh: don't change timestamp of unmodified files
+Date: Wed, 13 Oct 2021 07:50:45 +0000
+Message-ID: <141465.patch.7d096cbeb7b1@nixpkgs.nixlore.dev>
+In-Reply-To: <141465@nixpkgs.nixlore.dev>
+References: <141465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141465/commits/7d096cbeb7b15e724cb0040fe52a8eddff7370a4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,7 +32,29 @@ leaf package let's avoid changing any attributes on original
 CMakeLists.txt if it was not modified by a sed statement.
 
 While at it log file names that are actually changed by sed statement.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141465
-base-commit: ae1e984513f65c034c877ce007ae134df73aa5c4
+ .../tools/build-managers/cmake/setup-hook.sh          | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+index 89e8e0e197a0..a6960346db74 100755
+--- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
++++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
+@@ -8,7 +8,16 @@ fixCmakeFiles() {
+     find "$1" \( -type f -name "*.cmake" -o -name "*.cmake.in" -o -name CMakeLists.txt \) -print |
+         while read fn; do
+             sed -e 's^/usr\([ /]\|$\)^/var/empty\1^g' -e 's^/opt\([ /]\|$\)^/var/empty\1^g' < "$fn" > "$fn.tmp"
+-            mv "$fn.tmp" "$fn"
++            if cmp -s "$fn.tmp" "$fn"; then
++                # Don't touch original file it it was unchanged.
++                # This way we preserve original timestamps that
++                # sometimes leak out to tarballs like in
++                # plasma5Packages.kirigami2 case.
++                rm "$fn.tmp"
++            else
++                echo "fixed '${fn}'"
++                mv "$fn.tmp" "$fn"
++            fi
+         done
+ }
+ 
