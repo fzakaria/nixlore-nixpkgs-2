@@ -1,27 +1,27 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wordpress: allow updating builtin themes and plugins
-Date: Wed, 13 Oct 2021 17:04:35 +0000
-Message-ID: <135966.rc728277689@nixpkgs.nixlore.dev>
-In-Reply-To: <135966@nixpkgs.nixlore.dev>
-References: <135966@nixpkgs.nixlore.dev>
+Date: Wed, 13 Oct 2021 17:04:53 +0000
+Message-ID: <135966.rc728278169@nixpkgs.nixlore.dev>
+In-Reply-To: <135966.patch.78cdbf1ec89a@nixpkgs.nixlore.dev>
+References: <135966@nixpkgs.nixlore.dev> <135966.patch.78cdbf1ec89a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r728277689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135966#discussion_r728278169
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wp4nix/default.nix b/pkgs/development/tools/wp4nix/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+> @@ -1,4 +1,23 @@
 > [...]
-> +  };
-> +
-> +  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-> +
-> +  meta = with lib; {
-> +    description = "like wp2nix, but in go and using svn";
-> +    homepage = "https://git.helsinki.tools/helsinki-systems/wp4nix";
-> +    license = licenses.eupl12;
+> +/*
+> +nix shell .#wp4nix
+> +cd /tmp
+> +curl https://wordpress.org/latest.tar.gz | tar xzf -
+> +ls wordpress/wp-content/themes/
+> +ls wordpress/wp-content/plugins/
+> +cd /etc/nixos/nixpkgs/pkgs/servers/web-apps/wordpress/themes-and-plugins
+> +WP_VERSION=5.8 WORKERS=1 wp4nix -t twentynineteen,twentytwenty,twentytwentyone -p akismet,hello-dolly
 
-I need to fix that
+this line needs to be in an update script
