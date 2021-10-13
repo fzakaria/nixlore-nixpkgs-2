@@ -1,61 +1,47 @@
 From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] teamviewer: refactor executable wrapping
-Date: Wed, 13 Oct 2021 01:58:40 +0000
-Message-ID: <141439.patch.6fde7beae26e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] teamviewer: fix 97148 (busybox installed issue)
+Date: Wed, 13 Oct 2021 01:58:41 +0000
+Message-ID: <141439.patch.ca32fa456971@nixpkgs.nixlore.dev>
 In-Reply-To: <141439@nixpkgs.nixlore.dev>
 References: <141439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141439/commits/6fde7beae26e3ac66722182026d1a2e549a8f6d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141439/commits/ca32fa4569717f42055b91222109eedc89ba8401
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This centralizes `PATH` and `LD_LIBRARY_PATH`, avoid multiple
-layers of wrappers.
+Simply add `coreutils` as a runtime dependency which will
+prevent teamviewer from using incomplete busybox implementation
+of expected gnu binaries.
 
-Refactor as suggested by @Artturin in PR provided patch:
+As suggested by @Artturin in PR comment:
 <https://github.com/NixOS/nixpkgs/pull/140076#issuecomment-934770391>.
 
-(cherry picked from commit c55bc5bfd3377d54f5b6153d09c033cceadfcc05)
+(cherry picked from commit 4fb188e1d190f2e08053dba3e2e95fff1e29183a)
 ---
- .../networking/remote/teamviewer/default.nix  | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/remote/teamviewer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 17e7bdaf1a91..266a80e19e59 100644
+index 266a80e19e59..2ba1d4fe1002 100644
 --- a/pkgs/applications/networking/remote/teamviewer/default.nix
 +++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -72,19 +72,19 @@ mkDerivation rec {
-       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
-     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
-       --replace '/var/run/' '/run/'
-+  '';
+@@ -1,6 +1,6 @@
+ { mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg-utils, dbus
+ , qtbase, qtwebkit, qtwebengine, qtx11extras, qtquickcontrols, getconf, glibc
+-, libXrandr, libX11, libXext, libXdamage, libXtst, libSM, libXfixes
++, libXrandr, libX11, libXext, libXdamage, libXtst, libSM, libXfixes, coreutils
+ , wrapQtAppsHook
+ }:
  
--    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
--    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd \
--      --prefix PATH : "${lib.makeBinPath [ getconf ]}" \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
--    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 dbus ]}"
--    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
--
--    wrapQtApp $out/share/teamviewer/tv_bin/script/teamviewer
--    wrapQtApp $out/bin/teamviewer
-+  makeWrapperArgs = [
-+    "--prefix PATH : ${lib.makeBinPath [ getconf ]}"
-+    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
-+  ];
-+
-+  postFixup = ''
-+    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd ''${makeWrapperArgs[@]}
-+    # tv_bin/script/teamviewer runs tvw_main which runs tv_bin/TeamViewer
-+    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
-+    wrapProgram $out/share/teamviewer/tv_bin/teamviewer-config ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
-+    wrapProgram $out/share/teamviewer/tv_bin/TeamViewer_Desktop ''${makeWrapperArgs[@]} ''${qtWrapperArgs[@]}
+@@ -75,7 +75,7 @@ mkDerivation rec {
    '';
  
-   dontStrip = true;
+   makeWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [ getconf ]}"
++    "--prefix PATH : ${lib.makeBinPath [ getconf coreutils ]}"
+     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libXrandr libX11 libXext libXdamage libXtst libSM libXfixes dbus ]}"
+   ];
+ 
