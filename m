@@ -1,19 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.15.0 -> 1.15.1
-Date: Wed, 13 Oct 2021 15:19:29 +0000
-Message-ID: <141478.c942412339@nixpkgs.nixlore.dev>
-In-Reply-To: <141478@nixpkgs.nixlore.dev>
-References: <141478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.typical: init at 2.7.9
+Date: Wed, 13 Oct 2021 15:23:14 +0000
+Message-ID: <141515.rc728184946@nixpkgs.nixlore.dev>
+In-Reply-To: <141515.patch.4e2839f091ec@nixpkgs.nixlore.dev>
+References: <141515@nixpkgs.nixlore.dev> <141515.patch.4e2839f091ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141478#issuecomment-942412339
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515#discussion_r728184946
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/future-typing/default.nix b/pkgs/development/python-modules/future-typing/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, buildPythonPackage, fetchFromGitHub, python3 }:
 
-  1 package built:
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, pytestCheckHook
+, typing-extensions
+}:
+```
 
-- deno
+We import python3 packages in the argument list, usually not `python3` itself.
