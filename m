@@ -1,20 +1,15 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reduce size of cudnn closure incurred by `propagatedBuildInputs`?
-Date: Wed, 13 Oct 2021 12:58:34 +0000
-Message-ID: <141496@nixpkgs.nixlore.dev>
+Subject: Re: postman: 8.10.0 -> 9.0.4
+Date: Wed, 13 Oct 2021 13:00:00 +0000
+Message-ID: <141492.c942279863@nixpkgs.nixlore.dev>
+In-Reply-To: <141492@nixpkgs.nixlore.dev>
+References: <141492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141496
-X-GitHub-Login: considerate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141492#issuecomment-942279863
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The `cudnn` library uses about `1.5GB` disk space and it has `cudatoolkit` [in](https://github.com/NixOS/nixpkgs/blob/eb3a3725e43f7d9b3408555e18a7ecacf07148f0/pkgs/development/libraries/science/math/cudnn/generic.nix#L68) `propagatedBuildInputs` which is another `3 GB` or so. However, the `cudatoolkit` package has a `lib` output which only requires a couple of megabytes of storage.
-
-Would it be possible to reduce the size of the closure of `cudnn` by using `lib.getLib cudatoolkit` as the propagated build input or does this break something else?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141496
+~~Haha, deal. I'll swap your name with mine.~~ Swapped in d624bd148b5 (`git commit --amend && git push -f`)
