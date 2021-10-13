@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpnpass: init at 0.1
-Date: Wed, 13 Oct 2021 08:44:31 +0000
-Message-ID: <141468.r778271039@nixpkgs.nixlore.dev>
-In-Reply-To: <141468@nixpkgs.nixlore.dev>
-References: <141468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.14.3 -> 1.15.0
+Date: Wed, 13 Oct 2021 08:45:04 +0000
+Message-ID: <141433.merged.1634114704@nixpkgs.nixlore.dev>
+In-Reply-To: <141433@nixpkgs.nixlore.dev>
+References: <141433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141468#pullrequestreview-778271039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141433
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 410e5e7c57a64fd7c572ff479e1d1bf099de3e3f.
