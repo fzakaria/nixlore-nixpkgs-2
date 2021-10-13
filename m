@@ -1,42 +1,37 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.dash-to-dock: unstable-2021-07-07 -> unstable-2021-10-03
-Date: Wed, 13 Oct 2021 14:39:10 +0000
-Message-ID: <141511.patch.e2341edc1ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <141511@nixpkgs.nixlore.dev>
-References: <141511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmms: build using fluidsynth 2.x
+Date: Wed, 13 Oct 2021 14:41:22 +0000
+Message-ID: <141512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141511/commits/e2341edc1ea405f93acd74ab6c091cb107bd07f8
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141512
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/dash-to-dock/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+LMMS supports building against FluidSynth 2, so there's no need to keep
+using the legacy version.
 
-diff --git a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-index 6efefd1fb032..5b1d110d46a5 100644
---- a/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-+++ b/pkgs/desktops/gnome/extensions/dash-to-dock/default.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-dash-to-dock";
--  version = "unstable-2021-07-07";
-+  version = "unstable-2021-10-03";
- 
--  # temporarily switched to https://github.com/micheleg/dash-to-dock/pull/1402 because upstream doesn't work with GNOME 40 yet.
-+  # temporarily switched to commit hash because GNOME 40 version is not released yet.
-   src = fetchFromGitHub {
--    owner = "ewlsh";
-+    owner = "micheleg";
-     repo = "dash-to-dock";
--    rev = "e4beec847181e4163b0a99ceaef4c4582cc8ae4c";
--    hash = "sha256-7UVnLXH7COnIbqxbt3CCscuu1YyPH6ax5DlKdaHCT/0=";
-+    rev = "9605dd69fe86d4f92416299c3f62605e75827dd3";
-+    sha256 = "0vrkiq5z2f11gqlfyis2rsnp6j25hwsp24s21vr55qkzkfszsigg";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141512
+base-commit: 222c332c19761c91aabe119681584c7982c27e04
