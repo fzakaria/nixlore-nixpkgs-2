@@ -1,32 +1,35 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: fix failing autoPatchelfHook
-Date: Wed, 13 Oct 2021 21:40:16 +0000
-Message-ID: <141577.patch.8c625efd9c03@nixpkgs.nixlore.dev>
-In-Reply-To: <141577@nixpkgs.nixlore.dev>
-References: <141577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvicare: 2.9.1 -> 2.13.0
+Date: Wed, 13 Oct 2021 21:41:03 +0000
+Message-ID: <141578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141577/commits/8c625efd9c03227be057acc820fdb49498123380
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/python/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 2.13.0
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index 89950a51598c..b473059704f0 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -82,6 +82,9 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-     cp -R --no-preserve=ownership ${languageServer}/* "$out/$installPrefix/languageServer.${languageServer.version}"
-     chmod -R +wx "$out/$installPrefix/languageServer.${languageServer.version}"
- 
-+    patchelf "$out/$installPrefix/languageServer.${languageServer.version}/libcoreclrtraceptprovider.so" \
-+      --replace-needed liblttng-ust.so.0 liblttng-ust.so
-+
-     patchPythonScript "$out/$installPrefix/pythonFiles/lib/python/isort/main.py"
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141578
+base-commit: 06ebbe53ec39923a358c7abe9d9d764480276712
