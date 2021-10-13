@@ -1,35 +1,35 @@
-From: "rgnns" <rgnns@users.noreply.github.com>
+From: "Gabriel Lievano" <one@gabriellievano.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add rgnns
-Date: Wed, 13 Oct 2021 04:37:06 +0000
-Message-ID: <141455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add rgnns to maintainers-list
+Date: Wed, 13 Oct 2021 04:37:07 +0000
+Message-ID: <141455.patch.b8a48a3c9ced@nixpkgs.nixlore.dev>
+In-Reply-To: <141455@nixpkgs.nixlore.dev>
+References: <141455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141455/commits/b8a48a3c9ced70ffa729a1bfa41ac33d80185462
 X-GitHub-Login: rgnns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-First step to submit changes to nixpkgs
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141455
-base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 892f671d3b0d..415450413fb2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9252,6 +9252,12 @@
+     githubId = 165283;
+     name = "Alexey Kutepov";
+   };
++  rgnns = {
++    email = "gl@gabriellievano.com";
++    github = "rgnns";
++    githubId = 811827;
++    name = "Gabriel Lievano";
++  };
+   rgrunbla = {
+     email = "remy@grunblatt.org";
+     github = "rgrunbla";
