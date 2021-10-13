@@ -1,59 +1,17 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] teamviewer: 15.18.5 -> 15.22.3
-Date: Tue, 12 Oct 2021 23:59:55 +0000
-Message-ID: <141426.patch.13fed7c21147@nixpkgs.nixlore.dev>
-In-Reply-To: <141426@nixpkgs.nixlore.dev>
-References: <141426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_16: 1.16.8 -> 1.16.9, go_1_17: 1.17.1 -> 1.17.2
+Date: Wed, 13 Oct 2021 00:03:33 +0000
+Message-ID: <141223.c941769606@nixpkgs.nixlore.dev>
+In-Reply-To: <141223@nixpkgs.nixlore.dev>
+References: <141223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141426/commits/13fed7c2114786a084c6c6511ec4a14f1e51e7be
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141223#issuecomment-941769606
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required move from libsForQt514 -> libsForQt515.
----
- pkgs/applications/networking/remote/teamviewer/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix                            | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+> Can we merge this?
 
-diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-index 2ba1d4fe1002..158f2aa327e0 100644
---- a/pkgs/applications/networking/remote/teamviewer/default.nix
-+++ b/pkgs/applications/networking/remote/teamviewer/default.nix
-@@ -6,11 +6,11 @@
- 
- mkDerivation rec {
-   pname = "teamviewer";
--  version = "15.18.5";
-+  version = "15.22.3";
- 
-   src = fetchurl {
-     url = "https://dl.tvcdn.de/download/linux/version_15x/teamviewer_${version}_amd64.deb";
--    sha256 = "03m8k6qr3mgylik1gqi8qlm0dngb3vf4p6gdwd5hyvz7gh5mdm2r";
-+    sha256 = "15fvzhdq7mnx2l2w4byvij8ww16qwdlkbadal60rm66yzv79mv9w";
-   };
- 
-   unpackPhase = ''
-@@ -28,6 +28,7 @@ mkDerivation rec {
-     rm -R \
-       $out/share/teamviewer/logfiles \
-       $out/share/teamviewer/config \
-+      $out/share/teamviewer/tv_bin/RTlib \
-       $out/share/teamviewer/tv_bin/xdg-utils \
-       $out/share/teamviewer/tv_bin/script/{teamviewer_setup,teamviewerd.sysv,teamviewerd.service,teamviewerd.*.conf,libdepend,tv-delayed-start.sh}
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd7b710e3b14..e9bee718f8fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8959,7 +8959,7 @@ in
- 
-   ted = callPackage ../tools/typesetting/ted { };
- 
--  teamviewer = libsForQt514.callPackage ../applications/networking/remote/teamviewer { };
-+  teamviewer = libsForQt515.callPackage ../applications/networking/remote/teamviewer { };
- 
-   teleconsole = callPackage ../tools/misc/teleconsole { };
- 
+Yes, I was waiting for aarch64-linux and darwin to build and forgot about it. Looks like both are stuck with a massive queue.
