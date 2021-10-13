@@ -1,36 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pulsectl: 2021.9.1 -> 2021.10.3
-Date: Wed, 13 Oct 2021 14:42:18 +0000
-Message-ID: <141514.patch.23a362ea8c19@nixpkgs.nixlore.dev>
-In-Reply-To: <141514@nixpkgs.nixlore.dev>
-References: <141514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.typical: init at 2.7.9
+Date: Wed, 13 Oct 2021 14:43:51 +0000
+Message-ID: <141515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141514/commits/23a362ea8c19c4814429b016f2402a62f1248449
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulsectl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add python package [typical](https://python-typical.org/) to nixpkgs.
 
-diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
-index 19fa273c0466..46bbe126cf78 100644
---- a/pkgs/development/python-modules/pulsectl/default.nix
-+++ b/pkgs/development/python-modules/pulsectl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pulsectl";
--  version = "21.9.1";
-+  version = "21.10.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8eef4dbfc97d984e63fd609a3f690d005173ec5342be88d10f67dd507affdf32";
-+    sha256 = "sha256-Hs0xRtaucVqnmDGVMYJorRqq1eEl/pZNPqwrHFMHXQQ=";
-   };
- 
-   patches = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141515
+base-commit: 36a614fe6631f18468c1f588be9ff9f29729c65a
