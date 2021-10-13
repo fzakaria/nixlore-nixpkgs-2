@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gnome: Try to reduce output closure
-Date: Wed, 13 Oct 2021 22:09:42 +0000
-Message-ID: <141533.merged.1634162982@nixpkgs.nixlore.dev>
-In-Reply-To: <141533@nixpkgs.nixlore.dev>
-References: <141533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mousai: 0.4.2 -> 0.6.6
+Date: Wed, 13 Oct 2021 22:27:57 +0000
+Message-ID: <141441.c942766994@nixpkgs.nixlore.dev>
+In-Reply-To: <141441@nixpkgs.nixlore.dev>
+References: <141441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141441#issuecomment-942766994
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09236e7b61ca63453ea7c75d54dc6f8d518271c7.
+> Will be nice to keep this in the draft state before #141299 is merged so the bot won't create similar PRs.
+
+It would be nice to fix the bot.
