@@ -1,39 +1,62 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioambient: 1.3.0 -> 2.0.0
-Date: Wed, 13 Oct 2021 16:08:33 +0000
-Message-ID: <141535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioambient: 1.3.0 -> 2.0.0
+Date: Wed, 13 Oct 2021 16:08:34 +0000
+Message-ID: <141535.patch.0f9e0fb50355@nixpkgs.nixlore.dev>
+In-Reply-To: <141535@nixpkgs.nixlore.dev>
+References: <141535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141535/commits/0f9e0fb503551f1e75043a04a0b3ef8092dc0b93
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.0.0
-
-Change log: https://github.com/bachya/aioambient/releases/tag/2.0.0
-
-`websockets` is only available in `staging`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141535
-base-commit: 0a36c658b0ebc93e3ca63e70383ae7a8a10340db
+ .../python-modules/aioambient/default.nix        | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+index d60a62496cd9..81490a423d86 100644
+--- a/pkgs/development/python-modules/aioambient/default.nix
++++ b/pkgs/development/python-modules/aioambient/default.nix
+@@ -16,18 +16,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioambient";
+-  version = "1.3.0";
++  version = "2.0.0";
+   format = "pyproject";
+-  disabled = pythonOlder "3.6";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-blejTXyLe3B2kNytBh+zJz0Q0xDP+Vo2SV9gc7OX6S0=";
++    sha256 = "sha256-1Agai5o4L1zGdXgDUSPG31puu32mc11HZxD6srl+j1c=";
+   };
+ 
+   postPatch = ''
++    # https://github.com/bachya/aioambient/pull/97
+     substituteInPlace pyproject.toml \
+       --replace 'websockets = ">=8.1,<10.0"' 'websockets = ">=8.1,<11.0"'
+   '';
+@@ -52,9 +54,13 @@ buildPythonPackage rec {
+   ];
+ 
+   # Ignore the examples directory as the files are prefixed with test_
+-  disabledTestPaths = [ "examples/" ];
++  disabledTestPaths = [
++    "examples/"
++  ];
+ 
+-  pythonImportsCheck = [ "aioambient" ];
++  pythonImportsCheck = [
++    "aioambient"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for the Ambient Weather API";
