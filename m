@@ -1,15 +1,19 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "kvark" <kvark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
-Date: Tue, 12 Oct 2021 21:54:03 +0000
-Message-ID: <99233.c941626606@nixpkgs.nixlore.dev>
-In-Reply-To: <99233@nixpkgs.nixlore.dev>
-References: <99233@nixpkgs.nixlore.dev>
+Subject: Re: GDM start failed, possibly related to wpa_supplicant
+Date: Wed, 13 Oct 2021 22:30:39 +0000
+Message-ID: <99184.c942768128@nixpkgs.nixlore.dev>
+In-Reply-To: <99184@nixpkgs.nixlore.dev>
+References: <99184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#issuecomment-941626606
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99184#issuecomment-942768128
+X-GitHub-Login: kvark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I think I'm seeing this on Framework laptop. NixOS freshly installed from 21.05.3774.
+"WiFi: Intel® Wi-Fi 6E AX210 vPro®" if that's relevant. System boots, there is a bunch of console messages with "OK", last of them being:
+> Started Session c1 of user gdm.
+
+And that's it, it hangs without switching to the login prompt, doesn't react to any buttons :/
