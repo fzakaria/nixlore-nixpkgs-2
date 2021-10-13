@@ -1,17 +1,36 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swift-format: init at 0.50400.0
-Date: Wed, 13 Oct 2021 04:45:38 +0000
-Message-ID: <141422.c941916867@nixpkgs.nixlore.dev>
-In-Reply-To: <141422@nixpkgs.nixlore.dev>
-References: <141422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.sawja:_1.5.8_=E2=86=92_1.5.10?=
+Date: Wed, 13 Oct 2021 04:51:28 +0000
+Message-ID: <141457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141422#issuecomment-941916867
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141457
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, no need to open a separate PR https://github.com/NixOS/nixpkgs/pull/141455 for the maintainers update. You can do both commits here. Please title them exactly as I showed though.
+###### Motivation for this change
 
-When making changes to your PR, please amend your commits and force push to this PR branch. (I know that's not very typical, but nixpkgs sees a huge number of changes so we have to keep the history as minimal as possible.)
+Fixes & improvements: https://github.com/javalib-team/sawja/blob/1.5.10/CHANGELOG
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141457
+base-commit: f2dde7b3ebe6d0c0989f382acf9eb0f46af16e85
