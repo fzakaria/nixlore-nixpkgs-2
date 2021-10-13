@@ -1,67 +1,143 @@
-From: =?utf-8?b?S3Jpc3RvZmZlciBLLiBGw7hsbGVzZGFs?= <kristoffer.follesdal@bkk.no>
+From: =?utf-8?q?Kristoffer_F=C3=B8llesdal?= <kfollesdal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.future-typing: init at 0.4.1
-Date: Wed, 13 Oct 2021 14:43:52 +0000
-Message-ID: <141515.patch.af148b967c33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackges.typical: init at 2.7.9
+Date: Wed, 13 Oct 2021 14:43:53 +0000
+Message-ID: <141515.patch.4e2839f091ec@nixpkgs.nixlore.dev>
 In-Reply-To: <141515@nixpkgs.nixlore.dev>
 References: <141515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515/commits/af148b967c33a2c301b52dfb44f5110a25aa9433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515/commits/4e2839f091ecc729fb38d61f26199a6c0aced4ce
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/future-typing/default.nix  | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/future-typing/default.nix
+ .../python-modules/future-typing/default.nix  |  2 +-
+ .../python-modules/typical/default.nix        | 69 +++++++++++++++++++
+ .../typical/use-poetry-core.patch             | 13 ++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 85 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/typical/default.nix
+ create mode 100644 pkgs/development/python-modules/typical/use-poetry-core.patch
 
 diff --git a/pkgs/development/python-modules/future-typing/default.nix b/pkgs/development/python-modules/future-typing/default.nix
-new file mode 100644
-index 000000000000..22036e4572a9
---- /dev/null
+index 22036e4572a9..61a87e02253d 100644
+--- a/pkgs/development/python-modules/future-typing/default.nix
 +++ b/pkgs/development/python-modules/future-typing/default.nix
-@@ -0,0 +1,28 @@
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     sha256 = "65fdc5034a95db212790fee5e977fb0a2df8deb60dccf3bac17d6d2b1a9bbacd";
+   };
+ 
+-  doCheck = false; # No tests in pypi source
++  doCheck = false; # No tests in pypi source. Did not get tests from GitHub source to work.
+ 
+   pythonImportsCheck = [ "future_typing" ];
+ 
+diff --git a/pkgs/development/python-modules/typical/default.nix b/pkgs/development/python-modules/typical/default.nix
+new file mode 100644
+index 000000000000..ec9cd4d17331
+--- /dev/null
++++ b/pkgs/development/python-modules/typical/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pytestCheckHook
++, inflection
++, pendulum
++, fastjsonschema
 +, typing-extensions
++, orjson
++, future-typing
++, poetry-core
++, pydantic
++, sqlalchemy
++, pandas
++, mypy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "future-typing";
-+  version = "0.4.1";
++  pname = "typical";
++  version = "2.7.9";
++  format = "pyproject";
 +
-+  src = fetchPypi {
-+    pname = "future_typing";
-+    inherit version;
-+    sha256 = "65fdc5034a95db212790fee5e977fb0a2df8deb60dccf3bac17d6d2b1a9bbacd";
++  src = fetchFromGitHub {
++    owner = "seandstewart";
++    repo = "typical";
++    rev = "v${version}";
++    sha256 = "sha256-ITIsSM92zftnvqLiVGFl//IbBb8N3ffkkqohzOx2JO4=";
 +  };
 +
-+  doCheck = false; # No tests in pypi source
++  patches = [
++    ./use-poetry-core.patch
++  ];
 +
-+  pythonImportsCheck = [ "future_typing" ];
++  nativeBuildInputs = [ poetry-core ];
++
++  propagatedBuildInputs = [
++    inflection
++    pendulum
++    fastjsonschema
++    orjson
++    typing-extensions
++    future-typing
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    mypy
++    pydantic
++    sqlalchemy
++    pandas
++  ];
++
++  disabledTests = [
++    "test_ujson" # We use orjson
++  ];
++
++  disabledTestPaths = [
++    "benchmark/"
++  ];
++
++  pythonImportsCheck = [ "typic" ];
 +
 +  meta = with lib; {
-+    description = "Use generic type hints and new union syntax `|` with python 3.6+";
-+    homepage = "https://github.com/PrettyWood/future-typing";
++    homepage = "https://python-typical.org/";
++    description = "Typical: Python's Typing Toolkit.";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ kfollesdal ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/typical/use-poetry-core.patch b/pkgs/development/python-modules/typical/use-poetry-core.patch
+new file mode 100644
+index 000000000000..f3c32e621aea
+--- /dev/null
++++ b/pkgs/development/python-modules/typical/use-poetry-core.patch
+@@ -0,0 +1,13 @@
++diff --git a/pyproject.toml b/pyproject.toml
++index a588a0d..43da394 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -154,7 +154,7 @@ exclude = '''
++ 
++ [build-system]
++ requires = ["poetry>=0.12"]
++-build-backend = "poetry.masonry.api"
+++build-backend = "poetry.core.masonry.api"
++ 
++ [bumpver]
++ current_version = "v2.7.5"
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0607ea92e185..9695a2372ad0 100644
+index 9695a2372ad0..04329b091030 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2963,6 +2963,8 @@ in {
+@@ -9523,6 +9523,8 @@ in {
  
-   future-fstrings = callPackage ../development/python-modules/future-fstrings { };
+   typesystem = callPackage ../development/python-modules/typesystem { };
  
-+  future-typing = callPackage ../development/python-modules/future-typing { };
++  typical = callPackage ../development/python-modules/typical { };
 +
-   fuzzyfinder = callPackage ../development/python-modules/fuzzyfinder { };
+   typing = null;
  
-   fuzzywuzzy = callPackage ../development/python-modules/fuzzywuzzy { };
+   typing-extensions = callPackage ../development/python-modules/typing-extensions { };
