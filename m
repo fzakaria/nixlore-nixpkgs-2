@@ -1,36 +1,52 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.terminology: 1.9.0 -> 1.10.0
-Date: Wed, 13 Oct 2021 13:40:51 +0000
-Message-ID: <141503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.terminology: 1.9.0 -> 1.10.0
+Date: Wed, 13 Oct 2021 13:40:52 +0000
+Message-ID: <141503.patch.e6c0a46aa8e2@nixpkgs.nixlore.dev>
+In-Reply-To: <141503@nixpkgs.nixlore.dev>
+References: <141503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141503/commits/e6c0a46aa8e2ee306d8f5bbd5bbc0e19a1232ee4
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.10.0](https://www.enlightenment.org/news/2021-10-03-terminology-1.10.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141503
-base-commit: a8010e647f4d2740350ebb8dd1f08da73d05c0ce
+ pkgs/desktops/enlightenment/terminology/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
+index 36c449ee9de7..611263dbbbcf 100644
+--- a/pkgs/desktops/enlightenment/terminology/default.nix
++++ b/pkgs/desktops/enlightenment/terminology/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "terminology";
+-  version = "1.9.0";
++  version = "1.10.0";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0v74858yvrrfy0l2pq7yn6izvqhpkb9gw2jpd3a3khjwv8kw6frz";
++    sha256 = "0imk7cjkcjss3zf4hjwmy54pbizm6l6pq553jcx7bpsnhs56bbsz";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,11 +30,11 @@ stdenv.mkDerivation rec {
+     patchShebangs data/colorschemes/*.py
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Powerful terminal emulator based on EFL";
+     homepage = "https://www.enlightenment.org/about-terminology";
+-    license = lib.licenses.bsd2;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ matejc tstrobel ftrvxmtrx romildo ];
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ matejc tstrobel ftrvxmtrx romildo ];
+   };
+ }
