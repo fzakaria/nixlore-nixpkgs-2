@@ -1,15 +1,25 @@
-From: "MarcWeber" <MarcWeber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into submit/mod_fastcgi_drop_patch
-Date: Wed, 13 Oct 2021 13:32:46 +0000
-Message-ID: <141501.patch.1dbc6769c24e@nixpkgs.nixlore.dev>
-In-Reply-To: <141501@nixpkgs.nixlore.dev>
-References: <141501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nsxiv: init at 27.1
+Date: Wed, 13 Oct 2021 13:32:49 +0000
+Message-ID: <141497.rc728067554@nixpkgs.nixlore.dev>
+In-Reply-To: <141497.patch.68d15c2c7383@nixpkgs.nixlore.dev>
+References: <141497@nixpkgs.nixlore.dev> <141497.patch.68d15c2c7383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141501/commits/1dbc6769c24eb43e4b8d3f7c4bd27bfa090eca2c
-X-GitHub-Login: MarcWeber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141497#discussion_r728067554
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dbc6769c24eb43e4b8d3f7c4bd27bfa090eca2c is a merge and has no patch of its own.]
+> diff --git a/pkgs/applications/graphics/nsxiv/default.nix b/pkgs/applications/graphics/nsxiv/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchFromGitHub, libXft, imlib2, giflib, libexif, conf ? null }:
+> +
+> +with lib;
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation rec {
+```
