@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.versioneer: 0.20 -> 0.21
-Date: Wed, 13 Oct 2021 22:26:29 +0000
-Message-ID: <141584.patch.49430336270f@nixpkgs.nixlore.dev>
-In-Reply-To: <141584@nixpkgs.nixlore.dev>
-References: <141584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] preload: init at 0.6.4
+Date: Wed, 13 Oct 2021 22:35:27 +0000
+Message-ID: <141583.rc728495008@nixpkgs.nixlore.dev>
+In-Reply-To: <141583.patch.ed2b4b3cd715@nixpkgs.nixlore.dev>
+References: <141583@nixpkgs.nixlore.dev> <141583.patch.ed2b4b3cd715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141584/commits/49430336270fe0c5487165152632ac226092187e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#discussion_r728495008
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/versioneer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/preload/default.nix b/pkgs/misc/preload/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    substituteInPlace src/preload.conf.in --replace "default_memcached" "${memcached}"
+> +    substituteInPlace src/preload.conf.in --replace "default_doscan" "${doscan}"
+> +    substituteInPlace src/preload.conf.in --replace "default_dopredict" "${dopredict}"
+> +    substituteInPlace src/preload.conf.in --replace "default_autosave" "${autosave}"
+> +    substituteInPlace src/preload.conf.in --replace "/usr/;/lib;/var/cache/;!/" "${mapprefix}"
+> +    substituteInPlace src/preload.conf.in --replace "!/usr/sbin/;!/usr/local/sbin/;/usr/;!/" "${exeprefix}"
+> +    substituteInPlace src/preload.conf.in --replace "default_maxprocs" "${processes}"
+> +    substituteInPlace src/preload.conf.in --replace "default_sortstrategy" "${sortstrategy}"
 
-diff --git a/pkgs/development/python-modules/versioneer/default.nix b/pkgs/development/python-modules/versioneer/default.nix
-index 5336420c79af..868ad5fed966 100644
---- a/pkgs/development/python-modules/versioneer/default.nix
-+++ b/pkgs/development/python-modules/versioneer/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "versioneer";
--  version = "0.20";
-+  version = "0.21";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Ljk2AOwnF7efWcmE942TX3bkbEyu+HWoe4tO1gLy/2U=";
-+    sha256 = "64f2dbcbbed15f9a6da2b85f643997db729cf496cafdb97670fb2fa73a7d8e20";
-   };
- 
-   # Couldn't get tests to work because, for instance, they used virtualenv and
+```nix
+    substituteInPlace src/preload.conf.in \
+      --replace "default_cycle" "${cycle}" \
+      --replace "default_usecorrelation" "${usecorrelation}"
+```
+do this for all 
+
+
+but instead of this you should make a module and use [rfc42 style options](https://github.com/NixOS/rfcs/pull/42)
+
+examples : https://github.com/NixOS/nixpkgs/pull/140096/files https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/gamemode.nix
