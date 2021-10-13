@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accuweather: 0.2.0 -> 0.3.0
-Date: Wed, 13 Oct 2021 04:23:51 +0000
-Message-ID: <141290.r778076308@nixpkgs.nixlore.dev>
-In-Reply-To: <141290@nixpkgs.nixlore.dev>
-References: <141290@nixpkgs.nixlore.dev>
+Subject: Re: Vendored crates with known vulnerabilities in Rust packages
+Date: Wed, 13 Oct 2021 04:24:04 +0000
+Message-ID: <141368.c941908756@nixpkgs.nixlore.dev>
+In-Reply-To: <141368@nixpkgs.nixlore.dev>
+References: <141368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141290#pullrequestreview-778076308
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141368#issuecomment-941908756
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+cargo-deadlinks is updated in #141454
