@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Wed, 13 Oct 2021 13:33:57 +0000
-Message-ID: <133431.rc728068662@nixpkgs.nixlore.dev>
-In-Reply-To: <133431.patch.7c5781615feb@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev> <133431.patch.7c5781615feb@nixpkgs.nixlore.dev>
+Date: Wed, 13 Oct 2021 16:59:21 +0000
+Message-ID: <133431.rc728269428@nixpkgs.nixlore.dev>
+In-Reply-To: <133431.rc728068662@nixpkgs.nixlore.dev>
+References: <133431@nixpkgs.nixlore.dev> <133431.rc728068662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#discussion_r728068662
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#discussion_r728269428
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    cp ${catch2}/include/catch2/catch.hpp tests/include/catch.hpp
 
-ln?
+https://github.com/NixOS/nixpkgs/pull/133431#discussion_r725994762
