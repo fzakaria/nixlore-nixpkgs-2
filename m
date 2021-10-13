@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sevanspowell" <sevanspowell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.faker: 8.8.2 -> 9.3.1
-Date: Wed, 13 Oct 2021 03:03:27 +0000
-Message-ID: <141436.c941871362@nixpkgs.nixlore.dev>
-In-Reply-To: <141436@nixpkgs.nixlore.dev>
-References: <141436@nixpkgs.nixlore.dev>
+Subject: Re: Using "ncurses" in LD_LIBRARY_PATH fails
+Date: Wed, 13 Oct 2021 03:07:10 +0000
+Message-ID: <141323.c941873238@nixpkgs.nixlore.dev>
+In-Reply-To: <141323@nixpkgs.nixlore.dev>
+References: <141323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141436#issuecomment-941871362
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141323#issuecomment-941873238
+X-GitHub-Login: sevanspowell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs to be redirected to other branch?
+Hmm so my nixos channel is somehow affecting the nix-shell?
+
+How might I get my channels in sync?
