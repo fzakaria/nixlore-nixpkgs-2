@@ -1,25 +1,22 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Wed, 13 Oct 2021 21:18:38 +0000
-Message-ID: <141549.rc728454930@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.rc728453887@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.rc728453887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Wed, 13 Oct 2021 21:18:40 +0000
+Message-ID: <141400.rc728454943@nixpkgs.nixlore.dev>
+In-Reply-To: <141400.rc728448572@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev> <141400.rc728448572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728454930
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#discussion_r728454943
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -219,6 +229,19 @@ in
->          { assertion = cfg.enableNvidia -> config.hardware.opengl.driSupport32Bit or false;
->            message = "Option enableNvidia requires 32bit support libraries";
->          }];
-> +
-> +      virtualisation.docker.daemon.settings = {
-> +        group = mkDefault "docker";
-> +        hosts = mkDefault [ "fd://" ];
+> diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+> @@ -47,6 +47,28 @@ These functions write `text` to the Nix store. This is useful for creating scrip
+>  
+>  Many more commands wrap `writeTextFile` including `writeText`, `writeTextDir`, `writeScript`, and `writeScriptBin`. These are convenience functions over `writeTextFile`.
+>  
+> +## `writeShellApplication` {#trivial-builder-writeShellApplication}
 
-Following that logic I'd also say that group should not be default. I've changed it to what you initially suggested.
+I just didn't know what else to call it. Open to any other names, in my overlay this is called `writeSaneShellScriptBin`.
