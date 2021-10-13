@@ -1,33 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] gst_all_1.gst-plugins-good: disable asserts
-Date: Wed, 13 Oct 2021 15:50:44 +0000
-Message-ID: <141533.patch.800ceaf1bdba@nixpkgs.nixlore.dev>
-In-Reply-To: <141533@nixpkgs.nixlore.dev>
-References: <141533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postman: 9.0.4 -> 9.0.5
+Date: Wed, 13 Oct 2021 15:51:06 +0000
+Message-ID: <141534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141533/commits/800ceaf1bdba85525015c967eb9921977a35090a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141534
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib/gstreamer-1.0/libgstrtpmanager.so` includes `${gstreamer.dev}/include/gstreamer-1.0/gst/base/gstbitwriter.h` in their .rodata section, increasing the runtime closure unnecessarily. This happens because `gstbitwriter.h` header uses GLib’s `g_assert` macro, which wants to print `__FILE__` on assertion failure.
+###### Motivation for this change
 
-The assertions can and should be disabled on stable releases (https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/ce64f0e0e0d4e692c8d99f9744d38b9676b3d720) so let’s do that.
+Follow-up to https://github.com/NixOS/nixpkgs/pull/141490
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md). <-- I think so.....
+
+Follow-up to https://github.com/NixOS/nixpkgs/pull/141490 to bump from `9.0.4` to `9.0.5` (requested by @SuperSandro2000).
+
 ---
- pkgs/development/libraries/gstreamer/good/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 86684893efd3..bc1656c191a4 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -120,6 +120,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dexamples=disabled" # requires many dependencies and probably not useful for our users
-     "-Ddoc=disabled" # `hotdoc` not packaged in nixpkgs as of writing
-+    "-Dglib-asserts=disabled" # asserts should be disabled on stable releases
-   ] ++ lib.optionals (!qt5Support) [
-     "-Dqt5=disabled"
-   ] ++ lib.optionals (!gtkSupport) [
+GitHub: https://github.com/NixOS/nixpkgs/pull/141534
+base-commit: f1220d72a3a06b0fbac1999b5c8a097d1d10cc0f
