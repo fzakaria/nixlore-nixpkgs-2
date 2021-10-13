@@ -1,34 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nodejs-16_x: 16.8.0 -> 16.9.0
-Date: Wed, 13 Oct 2021 05:30:12 +0000
-Message-ID: <141460.patch.404f0f62c50c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nodejs-16_x: 16.9.0 -> 16.9.1
+Date: Wed, 13 Oct 2021 05:30:13 +0000
+Message-ID: <141460.patch.24201b184857@nixpkgs.nixlore.dev>
 In-Reply-To: <141460@nixpkgs.nixlore.dev>
 References: <141460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141460/commits/404f0f62c50c3ac0ac403dc42aaf08c47ebcfdc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141460/commits/24201b18485787f3a5eabd6549e44b68eab62888
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.9.0
-(cherry picked from commit f60eca11eff3966f2b39a1c6e8acd1a17cd48da7)
+https://github.com/nodejs/node/releases/tag/v16.9.1
+(cherry picked from commit 35f805cf9fcc5788aab8f59cfd963d62ffee8203)
 ---
  pkgs/development/web/nodejs/v16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 805e62be8d62..c2f1f02ee378 100644
+index c2f1f02ee378..2b2b042ac680 100644
 --- a/pkgs/development/web/nodejs/v16.nix
 +++ b/pkgs/development/web/nodejs/v16.nix
 @@ -8,7 +8,7 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "16.8.0";
--    sha256 = "14k3njj382im3q4k6dhsxdk07gs81hw2k0nrixfvlw1964k04ydq";
-+    version = "16.9.0";
-+    sha256 = "0vv6igmnz4fkr4i8gczxxw2qgcvydkpy71w3lskah8zw1lh69rqs";
+-    version = "16.9.0";
+-    sha256 = "0vv6igmnz4fkr4i8gczxxw2qgcvydkpy71w3lskah8zw1lh69rqs";
++    version = "16.9.1";
++    sha256 = "070k8i9a65r03xdchr200qixv053mim5irfvgg4pl3h57k2hxxcp";
      patches = [ ./disable-darwin-v8-system-instrumentation.patch ];
    }
