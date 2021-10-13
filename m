@@ -1,35 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Wed, 13 Oct 2021 21:04:50 +0000
-Message-ID: <141549.rc728446488@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.patch.f085d82ce059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Wed, 13 Oct 2021 21:05:05 +0000
+Message-ID: <141400.c942719783@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r728446488
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-942719783
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -219,6 +229,19 @@ in
-> [...]
->          }];
-> +
-> +      virtualisation.docker.daemon.settings = {
-> +        group = "docker";
-> +        hosts = [ "fd://" ];
-> +        "log-driver" = cfg.logDriver;
-> +        "storage-driver" = mkIf (cfg.storageDriver != null) cfg.storageDriver;
-> +        "live-restore" = cfg.liveRestore;
+> Can't comment at length atm but I may have been mentioned because the [`resholveScript` and `resholveScriptBin` functions](https://github.com/abathur/nixpkgs/blob/b5113a1508062c2718bc554dab7f6907ca68faed/pkgs/development/misc/resholve/default.nix#L20-L52), introduced in #139253 and #140099, have significant overlap with the goals here?
+> 
+> My only real "concerns" are about long-term clarity in this ~domain.
+> 
+> I'm not sure I have any prescriptions, but the overlap is probably worth discussing. IIRC @grahamc has been pining for something along these lines that combines resholve and shellcheck, and may have thoughts...
 
-No need to quote for the `-`s.
-
-I think eventually these should be moved, as in `mkRenamedOptionModule`. I just don't know what's the best way to do it. Last time I suggested immediate deprecation, that wasn't optimal. So perhaps a better idea is to make these default values before going for a proper deprecation.
-Maybe deprecate with `mkRenamedOptionModule` after the release branch-off?
-```suggestion
-        "log-driver" = mkDefault cfg.logDriver;
-        "storage-driver" = mkIf (cfg.storageDriver != null) (mkDefault cfg.storageDriver);
-        "live-restore" = mkDefault cfg.liveRestore;
-```
+Oh, very interesting, I did not know about resholve. I can try modifying the approach here so that it uses resholve instead of meddling with the PATH?
