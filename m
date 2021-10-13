@@ -1,42 +1,39 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apycula: 0.0.1a9 -> 0.0.1a11
-Date: Wed, 13 Oct 2021 01:03:48 +0000
-Message-ID: <141435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apycula: 0.0.1a9 -> 0.0.1a11
+Date: Wed, 13 Oct 2021 01:03:49 +0000
+Message-ID: <141435.patch.e8b84e802c23@nixpkgs.nixlore.dev>
+In-Reply-To: <141435@nixpkgs.nixlore.dev>
+References: <141435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141435/commits/e8b84e802c23efc0606badc72e4bd4e903096ed7
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update apycula, bitstream documentation for the gowin FPGAs.
-
-Changelogs:
-* 0.0.1a11: https://github.com/YosysHQ/apicula/releases/tag/0.0.1a11
-* 0.0.1a10: https://github.com/YosysHQ/apicula/releases/tag/0.0.1a10
-
-Tested with `nextpnr-gowin` (see #139370) and a sispeed tang nano development board.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141435
-base-commit: 2df18741253e0202a0ae71dcef4e084b0fd94a26
+ pkgs/development/python-modules/apycula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
+index c2e581832fe4..0f86c103c27d 100644
+--- a/pkgs/development/python-modules/apycula/default.nix
++++ b/pkgs/development/python-modules/apycula/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "apycula";
+-  version = "0.0.1a9";
++  version = "0.0.1a11";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "Apycula";
+-    sha256 = "01shkaxakisgg253jdwjkd81vnjgfws3gi2wyrdxmkcg95wphk5y";
++    sha256 = "0fwk1pgphpgj0lazjy40ii08xq2qi6bvrfc30rwfj52yff1s9akn";
+   };
+ 
+   nativeBuildInputs = [ setuptools-scm ];
