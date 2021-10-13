@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer never connects to its servers
-Date: Tue, 12 Oct 2021 17:58:58 +0000
-Message-ID: <96633.closed.1634061538@nixpkgs.nixlore.dev>
-In-Reply-To: <96633@nixpkgs.nixlore.dev>
-References: <96633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wordpress improvements
+Date: Wed, 13 Oct 2021 21:26:47 +0000
+Message-ID: <96910.c942734028@nixpkgs.nixlore.dev>
+In-Reply-To: <96910@nixpkgs.nixlore.dev>
+References: <96910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96633
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910#issuecomment-942734028
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/135966. Thank your to everyone who participated.
