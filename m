@@ -1,24 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
-Date: Wed, 13 Oct 2021 01:55:55 +0000
-Message-ID: <141296.rc727638589@nixpkgs.nixlore.dev>
-In-Reply-To: <141296.rc727441635@nixpkgs.nixlore.dev>
-References: <141296@nixpkgs.nixlore.dev> <141296.rc727441635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-21.05] teamviewer: fix #96633, #44307 and #97148 + 15.15.5 -> 15.18.5 -> 15.22.3
+Date: Wed, 13 Oct 2021 01:58:35 +0000
+Message-ID: <141439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r727638589
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141439
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27466,7 +27466,9 @@ with pkgs;
->  
->    rootlesskit = callPackage ../tools/virtualization/rootlesskit {};
->  
-> -  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 { };
-> +  rpcs3 = libsForQt5.callPackage ../misc/emulators/rpcs3 {
-> +    gcc = gcc11;
+Bot-based backport to `release-21.05`, triggered by a label in #140076.
 
-Thank you @IvarWithoutBones :heart:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141439
+base-commit: 83070001ea2884b4507052844b41e8bef5e951ad
