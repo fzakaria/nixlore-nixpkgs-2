@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "phirsch" <phirsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PACKAGE REQUEST] Sharenix
-Date: Wed, 13 Oct 2021 07:26:09 +0000
-Message-ID: <139894.c942004024@nixpkgs.nixlore.dev>
-In-Reply-To: <139894@nixpkgs.nixlore.dev>
-References: <139894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
+Date: Wed, 13 Oct 2021 12:06:33 +0000
+Message-ID: <139887.c942233589@nixpkgs.nixlore.dev>
+In-Reply-To: <139887@nixpkgs.nixlore.dev>
+References: <139887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139894#issuecomment-942004024
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#issuecomment-942233589
+X-GitHub-Login: phirsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already tried to but it does not build (take a look at my gist above), i didn't keep trying because the developer isn't really maintaining it and the program isn't polished in general. Flameshot is just the better alternative.
+> 2021-10-12T20:24:11.343878Z [rdesktop] ERROR system error 2 (No such file or directory) [path: /nix/store/nyv8aap6qwbbjyszxbly5mlvzyqlvyik-RStudio-2021.09.0+351/lib/rstudio/bin/resources/html/loading.html]; OCCURRED AT rstudio::core::Error rstudio::core::FilePath::openForRead(std::shared_ptr<std::basic_istream<char> >&) const src/cpp/shared_core/FilePath.cpp:1453; LOGGED FROM: void rstudio::desktop::MainWindow::onLoadFinished(bool) src/cpp/desktop/DesktopMainWindow.cpp:714
+
+FWIW: There is a `resources/html/loading.html` file under `/lib/rstudio` (i.e. one level up from `/lib/rstudio/bin`).
