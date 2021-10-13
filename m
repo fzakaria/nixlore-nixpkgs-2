@@ -1,67 +1,89 @@
 From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/27] musl: remove supportsMusl
-Date: Wed, 13 Oct 2021 03:39:04 +0000
-Message-ID: <141448.patch.50a957ad4e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/27] stdenv: add new stage building hardened gcc
+Date: Wed, 13 Oct 2021 03:39:05 +0000
+Message-ID: <141448.patch.1e268db0d2d1@nixpkgs.nixlore.dev>
 In-Reply-To: <141448@nixpkgs.nixlore.dev>
 References: <141448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448/commits/50a957ad4e0924bcb1ee31b894ceab297d918a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141448/commits/1e268db0d2d1b97a3f1e84c9d3cc3b05f7d1a02f
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/doubles.nix                 | 16 ----------------
- pkgs/os-specific/linux/musl/default.nix | 11 ++++++++++-
- 2 files changed, 10 insertions(+), 17 deletions(-)
+ pkgs/stdenv/linux/default.nix | 42 +++++++++++++++++++++++++++++++----
+ 1 file changed, 38 insertions(+), 4 deletions(-)
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 7d9686988193..debfbad7dde6 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -107,21 +107,5 @@ in {
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index a95610e831d4..9e980590f040 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -292,6 +292,9 @@ in
  
-   embedded      = filterDoubles predicates.isNone;
+     overrides = self: super: let
+       wrapStage3 = pkg: (pkg.override {
++        # Link GCC statically against GMP etc.  This makes sense because
++        # these builds of the libraries are only used by GCC, so it
++        # reduces the size of the stdenv closure.
+         stdenv = self.makeStaticLibraries self.stdenv;
+       }).overrideAttrs (oa: {
+         # Work around faulty stackprotector support in cross bootstrap tools
+@@ -303,9 +306,6 @@ in
+         binutils coreutils gnugrep
+         perl patchelf linuxHeaders gnum4 bison libidn2 libunistring;
+       ${localSystem.libc} = getLibc prevStage;
+-      # Link GCC statically against GMP etc.  This makes sense because
+-      # these builds of the libraries are only used by GCC, so it
+-      # reduces the size of the stdenv closure.
+       gmp = wrapStage3 super.gmp;
+       mpfr = wrapStage3 super.mpfr;
+       libmpc = wrapStage3 super.libmpc;
+@@ -324,11 +324,45 @@ in
+                    prevStage.updateAutotoolsGnuConfigScriptsHook;
+   })
  
--  # See https://wiki.musl-libc.org/supported-platforms.html
--  supportsMusl  = filterDoubles (
--    double: (
--      (predicates.isLinux double)
--      && (
--        (predicates.isx86 double)
--        || (predicates.isAarch32 double)
--        || (predicates.isAarch64 double)
--        || (predicates.isMips double)
--        || (predicates.isPower double)
--        || (predicates.isOr1k double)
--        || (predicates.isS390 double)
--        || ((predicates.isRiscV double) && (predicates.is64bit double))
--      )
--    )
--  );
-   mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64-linux" "powerpc64le-linux" "aarch64-darwin" "riscv64-linux"];
- }
-diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-index acaa8f45927d..555e81d44396 100644
---- a/pkgs/os-specific/linux/musl/default.nix
-+++ b/pkgs/os-specific/linux/musl/default.nix
-@@ -147,7 +147,16 @@ stdenv.mkDerivation rec {
-     homepage    = "https://musl.libc.org/";
-     changelog   = "https://git.musl-libc.org/cgit/musl/tree/WHATSNEW?h=v${version}";
-     license     = licenses.mit;
--    platforms   = platforms.supportsMusl;
-+    # See https://wiki.musl-libc.org/supported-platforms.html
-+    platforms   = [
-+      "i386-linux" "x86_64-linux"
-+      "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux"
-+      "mipsel-linux"
-+      "powerpc64-linux" "powerpc64le-linux"
-+      "or1k-linux"
-+      "s390x-linux"
-+      "riscv64-linux"
-+    ];
-     maintainers = with maintainers; [ thoughtpolice dtzWill ];
-   };
- }
++  # Construct a fourth stdenv with a new GCC with stackprotector hardening
++  (prevStage: stageFun prevStage {
++    name = "bootstrap-stage4";
++
++    overrides = self: super: let
++      wrapStage4 = pkg: pkg.override {
++        # Link GCC statically against GMP etc.  This makes sense because
++        # these builds of the libraries are only used by GCC, so it
++        # reduces the size of the stdenv closure.
++        stdenv = self.makeStaticLibraries self.stdenv;
++      };
++    in rec {
++      inherit (prevStage)
++        ccWrapperStdenv
++        binutils coreutils gnugrep
++        perl patchelf linuxHeaders gnum4 bison libidn2 libunistring;
++      ${localSystem.libc} = getLibc prevStage;
++      gmp = wrapStage4 super.gmp;
++      mpfr = wrapStage4 super.mpfr;
++      libmpc = wrapStage4 super.libmpc;
++      isl_0_20 = wrapStage4 super.isl_0_20;
++      gcc-unwrapped = super.gcc-unwrapped.override {
++        isl = isl_0_20;
++        # Use a deterministically built compiler
++        # see https://github.com/NixOS/nixpkgs/issues/108475 for context
++        reproducibleBuild = true;
++        profiledCompiler = false;
++      };
++    };
++    extraNativeBuildInputs = [ prevStage.patchelf ] ++
++      # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
++      lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
++                   prevStage.updateAutotoolsGnuConfigScriptsHook;
++  })
+ 
+   # Construct a fourth stdenv that uses the new GCC.  But coreutils is
+   # still from the bootstrap tools.
+   (prevStage: stageFun prevStage {
+-    name = "bootstrap-stage4";
++    name = "bootstrap-stage5";
+ 
+     overrides = self: super: {
+       # Zlib has to be inherited and not rebuilt in this stage,
