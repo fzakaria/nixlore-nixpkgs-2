@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpnpass: init at 0.1
-Date: Wed, 13 Oct 2021 08:48:51 +0000
-Message-ID: <141468.r778271329@nixpkgs.nixlore.dev>
-In-Reply-To: <141468@nixpkgs.nixlore.dev>
-References: <141468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python38Packages.google-*: updates
+Date: Wed, 13 Oct 2021 08:48:58 +0000
+Message-ID: <141385.c942075260@nixpkgs.nixlore.dev>
+In-Reply-To: <141385@nixpkgs.nixlore.dev>
+References: <141385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141468#pullrequestreview-778271329
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141385#issuecomment-942075260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opinionated change: Separate the different "block" with a blank line to improve the readability for humans.
+> See #141037
+
+I am not going to dedupe updates on master which might be already on staging or not when half of the google updates are missing. Either git dedupes the commits or someone needs to fix the merge conflict.
