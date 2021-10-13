@@ -1,40 +1,15 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: add libappindicator-gtk3 to rpath
-Date: Wed, 13 Oct 2021 08:51:22 +0000
-Message-ID: <141469.patch.6dcbb7373038@nixpkgs.nixlore.dev>
-In-Reply-To: <141469@nixpkgs.nixlore.dev>
-References: <141469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-hdinsight: 8.0.0 -> 9.0.0
+Date: Wed, 13 Oct 2021 08:51:48 +0000
+Message-ID: <141462.merged.1634115108@nixpkgs.nixlore.dev>
+In-Reply-To: <141462@nixpkgs.nixlore.dev>
+References: <141462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141469/commits/6dcbb73730385367297a1b910b819f41e5e842b5
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141462
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix/workaround for https://github.com/mattermost/desktop/issues/765
----
- .../instant-messengers/mattermost-desktop/default.nix          | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 5b14fba5b420..874fbd6375d0 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -2,7 +2,7 @@
- freetype, fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage,
- libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst,
- libXScrnSaver, nss, nspr, alsa-lib, cups, expat, udev, wrapGAppsHook,
--hicolor-icon-theme, libuuid, at-spi2-core, at-spi2-atk }:
-+hicolor-icon-theme, libuuid, at-spi2-core, at-spi2-atk, libappindicator-gtk3 }:
- 
- let
-   rpath = lib.makeLibraryPath [
-@@ -21,6 +21,7 @@ let
-     gnome2.GConf
-     gtk3
-     pango
-+    libappindicator-gtk3
-     libuuid
-     libX11
-     libXScrnSaver
+Merged into master as a6f8b5710bd2d3145be030dfe5fd610d17b58b2f.
