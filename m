@@ -1,45 +1,38 @@
-From: "Jakobu5" <32122722+Jakobu5@users.noreply.github.com>
+From: "Jakob Hagl" <jakob.hagl@hellothere.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] nzyme: apply suggestions from code review
-Date: Wed, 13 Oct 2021 10:01:39 +0000
-Message-ID: <141480.patch.f62f2dce9a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] nzyme: add builder
+Date: Wed, 13 Oct 2021 10:01:40 +0000
+Message-ID: <141480.patch.b28dd9396015@nixpkgs.nixlore.dev>
 In-Reply-To: <141480@nixpkgs.nixlore.dev>
 References: <141480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480/commits/f62f2dce9a0e6cf8703a969a33014a8417af045f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480/commits/b28dd93960151cf4435b9284c4ebba5db6f935f2
 X-GitHub-Login: Jakobu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: applePrincess <appleprincess@appleprincess.io>
 ---
- pkgs/servers/web-apps/nzyme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/nzyme/builder.sh | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/nzyme/builder.sh
 
-diff --git a/pkgs/servers/web-apps/nzyme/default.nix b/pkgs/servers/web-apps/nzyme/default.nix
-index ee7b2bbe0e19..8c1319c0f4a8 100644
---- a/pkgs/servers/web-apps/nzyme/default.nix
-+++ b/pkgs/servers/web-apps/nzyme/default.nix
-@@ -3,18 +3,18 @@
- 
- { stdenv, lib, fetchurl, jre }:
- stdenv.mkDerivation rec {
--    name = "nzyme-${version}";
-+    pname = "nzyme";
-     version = "1.1.1";
- 
-     builder = ./builder.sh;
- 
-     src = fetchurl {
--        url = "https://assets.nzyme.org/releases/nzyme-1.1.1.jar";
-+        url = "https://assets.nzyme.org/releases/${pname}-${version}.jar";
-         sha256 = "1ygbblgqqwad389g2szabdacc218b4bvm240fk4l73x7w8halr9b";
-     };
- 
-     buildInputs = [ ];
--    unpackPhase = "";
-+    dontUnpack = true;
-     inherit jre;
- 
-     meta = {
+diff --git a/pkgs/servers/web-apps/nzyme/builder.sh b/pkgs/servers/web-apps/nzyme/builder.sh
+new file mode 100644
+index 000000000000..6445a45951dc
+--- /dev/null
++++ b/pkgs/servers/web-apps/nzyme/builder.sh
+@@ -0,0 +1,13 @@
++source $stdenv/setup
++
++jar=$src
++
++mkdir -p $out/share/java
++cp $jar $out/share/java/nzyme.jar
++
++mkdir -p $out/bin
++cat > $out/bin/nzyme <<EOF
++#! $SHELL -e
++exec $jre/bin/java -jar $out/share/java/nzyme.jar --config-file \$1
++EOF
++chmod +x $out/bin/nzyme
