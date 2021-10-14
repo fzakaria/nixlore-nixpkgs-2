@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: fix unifi ExecStop= being incompatible with systemd
-Date: Thu, 14 Oct 2021 13:58:28 +0000
-Message-ID: <141547.c943384744@nixpkgs.nixlore.dev>
-In-Reply-To: <141547@nixpkgs.nixlore.dev>
-References: <141547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certifi: 2021.05.30 -> 2021.10.08
+Date: Thu, 14 Oct 2021 13:58:36 +0000
+Message-ID: <141352.merged.1634219916@nixpkgs.nixlore.dev>
+In-Reply-To: <141352@nixpkgs.nixlore.dev>
+References: <141352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141547#issuecomment-943384744
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141352
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can do, but honestly we're a little scared of the commitment
+Merged into staging as 5f88c1864a98c27d95fc667dbf1a26bbff27e914.
