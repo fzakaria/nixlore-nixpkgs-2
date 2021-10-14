@@ -1,91 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.flake8: relax pyflakes constraint
-Date: Thu, 14 Oct 2021 23:39:20 +0000
-Message-ID: <141684.patch.c634cfdbe992@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.filelock: migrate to pyproject and setuptools-scm
+Date: Thu, 14 Oct 2021 23:39:21 +0000
+Message-ID: <141684.patch.877cca04d1f8@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/c634cfdbe992fcda054d959f3db269a844f4bbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/877cca04d1f8fb6081808fff16b2d50352a4f6fe
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also refactor, update meta and migrate to pytestCheckHook.
 ---
- .../python-modules/flake8/default.nix         | 54 +++++++++++++------
- 1 file changed, 39 insertions(+), 15 deletions(-)
+ .../python-modules/filelock/default.nix        | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index 0110db18c4c3..78c1a74b85c1 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -1,6 +1,17 @@
--{ lib, buildPythonPackage, fetchPypi, pythonOlder
--, mock, pytest, pytest-runner
--, configparser, enum34, mccabe, pycodestyle, pyflakes, functools32, typing ? null, importlib-metadata
+diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+index fe6448b0a9e5..d5ccc117beff 100644
+--- a/pkgs/development/python-modules/filelock/default.nix
++++ b/pkgs/development/python-modules/filelock/default.nix
+@@ -1,14 +1,30 @@
+-{ lib, buildPythonPackage, fetchPypi }:
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
 +, pythonOlder
-+, configparser
-+, enum34
-+, mccabe
-+, pycodestyle
-+, pyflakes
-+, functools32
-+, typing
-+, importlib-metadata
-+, mock
++, fetchPypi
++, setuptools-scm
 +, pytestCheckHook
- }:
++}:
  
  buildPythonPackage rec {
-@@ -12,21 +23,34 @@ buildPythonPackage rec {
-     sha256 = "07528381786f2a6237b061f6e96610a4167b226cb926e2aa2b6b1d78057c576b";
+   pname = "filelock";
+   version = "3.3.0";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "8c7eab13dc442dc249e95158bcc12dec724465919bdc9831fdbf0660f03d1785";
    };
  
--  checkInputs = [ pytest mock pytest-runner ];
--  propagatedBuildInputs = [ pyflakes pycodestyle mccabe ]
--    ++ lib.optionals (pythonOlder "3.2") [ configparser functools32 ]
--    ++ lib.optionals (pythonOlder "3.4") [ enum34 ]
--    ++ lib.optionals (pythonOlder "3.5") [ typing ]
--    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
--
--  # fixtures fail to initialize correctly
--  checkPhase = ''
--    py.test tests --ignore=tests/integration/test_checker.py
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pyflakes >= 2.3.0, < 2.4.0" "pyflakes >= 2.3.0, < 2.5.0"
-   '';
- 
-+  propagatedBuildInputs = [
-+    pyflakes
-+    pycodestyle
-+    mccabe
-+  ] ++ lib.optionals (pythonOlder "3.2") [
-+    configparser
-+    functools32
-+  ] ++ lib.optionals (pythonOlder "3.4") [
-+    enum34
-+  ] ++ lib.optionals (pythonOlder "3.5") [
-+    typing
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
++  nativeBuildInputs = [
++    setuptools-scm
 +  ];
 +
 +  checkInputs = [
-+    mock
 +    pytestCheckHook
 +  ];
 +
    meta = with lib; {
--    description = "Code checking using pep8 and pyflakes";
--    homepage = "https://pypi.python.org/pypi/flake8";
-+    description = "Flake8 is a wrapper around pyflakes, pycodestyle and mccabe.";
-+    homepage = "https://github.com/pycqa/flake8";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-   };
+     homepage = "https://github.com/benediktschmitt/py-filelock";
+     description = "A platform independent file lock for Python";
