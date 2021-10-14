@@ -1,59 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Package.patsy: migrate to pytest
-Date: Thu, 14 Oct 2021 23:39:56 +0000
-Message-ID: <141684.patch.44ff862bbdf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Package.pyvcd: migrate to pytestCheckHook
+Date: Thu, 14 Oct 2021 23:39:57 +0000
+Message-ID: <141684.patch.ea2360d3a6e3@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/44ff862bbdf8640ab3e8d7121277b9f15a3c71b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/ea2360d3a6e3ed37faac5ab9e172fecb1eec3557
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/patsy/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyvcd/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
-index 4ef6918cd3b5..71bf10bb3c00 100644
---- a/pkgs/development/python-modules/patsy/default.nix
-+++ b/pkgs/development/python-modules/patsy/default.nix
-@@ -1,11 +1,10 @@
- { lib
- , fetchPypi
- , buildPythonPackage
--, nose
+diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
+index 67460d44b816..464e10c33179 100644
+--- a/pkgs/development/python-modules/pyvcd/default.nix
++++ b/pkgs/development/python-modules/pyvcd/default.nix
+@@ -4,7 +4,7 @@
+ , pythonOlder
+ , setuptools-scm
  , six
- , numpy
- , scipy # optional, allows spline-related features (see patsy's docs)
--, parameterized
+-, pytest
 +, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-@@ -17,15 +16,20 @@ buildPythonPackage rec {
-     sha256 = "5053de7804676aba62783dbb0f23a2b3d74e35e5bfa238b88b7cbf148a38b69d";
+@@ -18,19 +18,16 @@ buildPythonPackage rec {
    };
  
--  checkInputs = [ nose parameterized ];
--  checkPhase = "nosetests -v";
--
-   propagatedBuildInputs = [
-     six
-     numpy
-     scipy
-   ];
+   buildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [ six ];
  
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "patsy"
-+  ];
-+
-   meta = {
-     description = "A Python package for describing statistical models";
-     homepage = "https://github.com/pydata/patsy";
+-  checkPhase = ''
+-    py.test
+-  '';
++  propagatedBuildInputs = [ six ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+     description = "Python package for writing Value Change Dump (VCD) files";
+     homepage = "https://github.com/SanDisk-Open-Source/pyvcd";
+     changelog = "https://github.com/SanDisk-Open-Source/pyvcd/blob/${version}/CHANGELOG.rst";
+     license = licenses.mit;
+-    maintainers = [ maintainers.sb0 maintainers.emily ];
++    maintainers = with maintainers; [ sb0 emily ];
+   };
+ }
