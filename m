@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome ISO: limit exceeded
-Date: Thu, 14 Oct 2021 20:36:03 +0000
-Message-ID: <141521.c943711006@nixpkgs.nixlore.dev>
-In-Reply-To: <141521@nixpkgs.nixlore.dev>
-References: <141521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] R updates
+Date: Thu, 14 Oct 2021 20:38:19 +0000
+Message-ID: <141405.merged.1634243899@nixpkgs.nixlore.dev>
+In-Reply-To: <141405@nixpkgs.nixlore.dev>
+References: <141405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141521#issuecomment-943711006
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141405
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, mbrola is text to speech engine and its data files are quite big.
+Merged into r-updates as 63e7fa39cc7496bce8cd00fe27ffc01c70489fca.
