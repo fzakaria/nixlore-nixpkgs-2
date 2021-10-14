@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.sqlparse: 0.4.1 -> 0.4.2
-Date: Thu, 14 Oct 2021 23:38:49 +0000
-Message-ID: <141684.patch.b8cf4702a5c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.statsmodels: 0.12.2 -> 0.13.0
+Date: Thu, 14 Oct 2021 23:38:50 +0000
+Message-ID: <141684.patch.b9606fec8d27@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b8cf4702a5c06c350c31b353900655735d6d37f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b9606fec8d27ebd5d8deb3d062daa058da59c053
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlparse/default.nix | 4 ++--
+ pkgs/development/python-modules/statsmodels/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlparse/default.nix b/pkgs/development/python-modules/sqlparse/default.nix
-index 3ee59c391f88..29e92cdecb93 100644
---- a/pkgs/development/python-modules/sqlparse/default.nix
-+++ b/pkgs/development/python-modules/sqlparse/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
+index 9aebe88b7923..2be02376360f 100644
+--- a/pkgs/development/python-modules/statsmodels/default.nix
++++ b/pkgs/development/python-modules/statsmodels/default.nix
+@@ -13,12 +13,12 @@
  
  buildPythonPackage rec {
-   pname = "sqlparse";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   disabled = !isPy3k;
+   pname = "statsmodels";
+-  version = "0.12.2";
++  version = "0.13.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0f91fd2e829c44362cbcfab3e9ae12e22badaa8a29ad5ff599f9ec109f0454e8";
-+    sha256 = "0c00730c74263a94e5a9919ade150dfc3b19c574389985446148402998287dae";
+-    sha256 = "8ad7a7ae7cdd929095684118e3b05836c0ccb08b6a01fe984159475d174a1b10";
++    sha256 = "f2efc02011b7240a9e851acd76ab81150a07d35c97021cb0517887539a328f8a";
    };
  
-   nativeBuildInputs = [ installShellFiles ];
+   nativeBuildInputs = [ cython ];
