@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxysql: init at 2.3.2
-Date: Thu, 14 Oct 2021 18:30:05 +0000
-Message-ID: <141656.rc729239585@nixpkgs.nixlore.dev>
-In-Reply-To: <141656.rc729239047@nixpkgs.nixlore.dev>
-References: <141656@nixpkgs.nixlore.dev> <141656.rc729239047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update script fix #3 for fluxcd, k3s, linode-cli, linkerd
+Date: Thu, 14 Oct 2021 18:36:36 +0000
+Message-ID: <141658.r780119148@nixpkgs.nixlore.dev>
+In-Reply-To: <141658@nixpkgs.nixlore.dev>
+References: <141658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141656#discussion_r729239585
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141658#pullrequestreview-780119148
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +    libgcrypt
-> +    openssl
-> +    zlib
-> +  ];
-> +
-> +  GIT_VERSION = version;
-> +
-> +  dontConfigure = true;
+Approved.
 
-To give my AMD Epyc something to work with.
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
