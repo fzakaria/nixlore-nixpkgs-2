@@ -1,21 +1,21 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "phirsch" <phirsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Check module system example syntax
-Date: Thu, 14 Oct 2021 11:43:42 +0000
-Message-ID: <141103.c943277640@nixpkgs.nixlore.dev>
-In-Reply-To: <141103@nixpkgs.nixlore.dev>
-References: <141103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
+Date: Thu, 14 Oct 2021 11:52:19 +0000
+Message-ID: <141229.c943283040@nixpkgs.nixlore.dev>
+In-Reply-To: <141229@nixpkgs.nixlore.dev>
+References: <141229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141103#issuecomment-943277640
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-943283040
+X-GitHub-Login: phirsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a good idea, it could also go hand-in-hand with what I was suggesting [here](https://github.com/NixOS/nixpkgs/pull/136909#issuecomment-932835075):
+> [...] In nixpkgs, they are very easy to miss.
 
-- for normal values, typecheck them against the option's type
-- for `literalExpression`s, check that they're valid Nix expressions (how do we deal with [multiple example values](https://github.com/NixOS/nixpkgs/blob/300226261fe5bcabb070a68c1a837e6938566370/nixos/modules/services/development/jupyter/kernel-options.nix#L12-L15)?)
-- for `literalDocBook`, maybe check they're valid DocBook?
+Yes, totally agree; this is what prompted my question. Three more options I have been thinking about:
 
-The first check could apply to `default`, `defaultText`(?) and `example` while the last two apply to `defaultText` and `example` only.
+1) a 'permanent' GitHub issue the maintainers and interested users could subscribe to
+2) currently, the 'Nix Data Science' Matrix channel (https://app.element.io/#/room/#datascience:nixos.org) is low-volume enough for things not to get lost. That could change in the future, of course (and that would even be great). BTW: Said channel might also be a good place to have discussions like this.
+3) establish a specific GitHub issue-label for such requests and make sure everyone knows about it, including newbies
