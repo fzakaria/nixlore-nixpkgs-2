@@ -1,61 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pikepdf: use fetchFromGitHub
-Date: Thu, 14 Oct 2021 01:31:16 +0000
-Message-ID: <141590.patch.cf9992bc53e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pluggy: only require importlib-metadata for Python < 3.8
+Date: Thu, 14 Oct 2021 01:31:17 +0000
+Message-ID: <141590.patch.e4e7ba179c44@nixpkgs.nixlore.dev>
 In-Reply-To: <141590@nixpkgs.nixlore.dev>
 References: <141590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590/commits/cf9992bc53e32e1ddeb65b34622e3f6f4ab45c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590/commits/e4e7ba179c447708120b4295007568296c6c23a4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pikepdf/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pluggy/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 2b0b9bc4999a..ab78f2262445 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -2,7 +2,7 @@
- , attrs
- , buildPythonPackage
- , defusedxml
--, fetchPypi
-+, fetchFromGitHub
- , hypothesis
- , isPy3k
- , jbig2dec
-@@ -27,9 +27,17 @@ buildPythonPackage rec {
-   version = "3.2.0";
-   disabled = ! isPy3k;
+diff --git a/pkgs/development/python-modules/pluggy/default.nix b/pkgs/development/python-modules/pluggy/default.nix
+index 1a1c23f22d0a..8d1fcbed3a7f 100644
+--- a/pkgs/development/python-modules/pluggy/default.nix
++++ b/pkgs/development/python-modules/pluggy/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , fetchPypi
+ , setuptools-scm
++, pythonOlder
+ , importlib-metadata
+ }:
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a0582f00440668c07edb8403e82724961c7812c8e6c30655e34825b2645f15cd";
-+  src = fetchFromGitHub {
-+    owner = "pikepdf";
-+    repo = "pikepdf";
-+    rev = "v${version}";
-+    # The content of .git_archival.txt is substituted upon tarball creation,
-+    # which creates indeterminism if master no longer points to the tag.
-+    # See https://github.com/jbarlow83/OCRmyPDF/issues/841
-+    extraPostFetch = ''
-+      rm "$out/.git_archival.txt"
-+    '';
-+    sha256 = "03c7ihd6rf6kdfc3cpgxy5pi6cj4zwscz8nyxmmp15fmdk3hkw4g";
+@@ -23,12 +24,14 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [ importlib-metadata ];
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
+ 
+   meta = {
+     description = "Plugin and hook calling mechanisms for Python";
+     homepage = "https://github.com/pytest-dev/pluggy";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ dotlambda ];
    };
- 
-   patches = [
-@@ -40,6 +48,8 @@ buildPythonPackage rec {
-     })
-   ];
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   buildInputs = [
-     pybind11
-     qpdf
+ }
