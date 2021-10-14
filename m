@@ -1,39 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.flufl_i18n: 3.1.5 -> 3.2
-Date: Thu, 14 Oct 2021 23:39:23 +0000
-Message-ID: <141684.patch.40996a7fd693@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.flufl_bounce: 3.0.2 -> 4.0
+Date: Thu, 14 Oct 2021 23:39:24 +0000
+Message-ID: <141684.patch.82677950ee24@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/40996a7fd693b4f311e6d88315d7371921ff8cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/82677950ee247c6b8eff6b911e2e33d311fd2d9d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flufl/i18n.nix | 4 ++--
+ pkgs/development/python-modules/flufl/bounce.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flufl/i18n.nix b/pkgs/development/python-modules/flufl/i18n.nix
-index b757585e40d7..70b97a083d8f 100644
---- a/pkgs/development/python-modules/flufl/i18n.nix
-+++ b/pkgs/development/python-modules/flufl/i18n.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/flufl/bounce.nix b/pkgs/development/python-modules/flufl/bounce.nix
+index 301b16035396..7687c0980c70 100644
+--- a/pkgs/development/python-modules/flufl/bounce.nix
++++ b/pkgs/development/python-modules/flufl/bounce.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "flufl.i18n";
--  version = "3.1.5";
-+  version = "3.2";
+   pname = "flufl.bounce";
+-  version = "3.0.2";
++  version = "4.0";
  
-   propagatedBuildInputs = [ atpublic ];
- 
-@@ -12,6 +12,6 @@ buildPythonPackage rec {
+   buildInputs = [ nose2 ];
+   propagatedBuildInputs = [ atpublic zope_interface ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b7016000a4d9d366866e776947b777dbe2b1532c990efeef58922b3e7bcab36e";
-+    sha256 = "sha256-w1yPjqtmrbf9ZKFCCGAQUGbSs2y2VbM/+xSv6OIj7WI=";
+-    sha256 = "5014b23248fce72b13143c32da30073e6abc655b963e7739575608280c52c9a7";
++    sha256 = "sha256-JVBK65duwP5aGc1sQTo0EMtRT9zb3Kn5tdjTQ6hgODE=";
    };
  }
