@@ -1,54 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Package.pyvcd: migrate to pytestCheckHook
-Date: Thu, 14 Oct 2021 23:39:57 +0000
-Message-ID: <141684.patch.ea2360d3a6e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.nmigen: relax pyvcd constraint
+Date: Thu, 14 Oct 2021 23:39:58 +0000
+Message-ID: <141684.patch.97a6cecf2ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/ea2360d3a6e3ed37faac5ab9e172fecb1eec3557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/97a6cecf2ec9720bd972bc08dbff7a6364d7875e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvcd/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/nmigen/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyvcd/default.nix b/pkgs/development/python-modules/pyvcd/default.nix
-index 67460d44b816..464e10c33179 100644
---- a/pkgs/development/python-modules/pyvcd/default.nix
-+++ b/pkgs/development/python-modules/pyvcd/default.nix
-@@ -4,7 +4,7 @@
- , pythonOlder
- , setuptools-scm
- , six
--, pytest
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
+index 8bd198713a3f..0228e7b3185c 100644
+--- a/pkgs/development/python-modules/nmigen/default.nix
++++ b/pkgs/development/python-modules/nmigen/default.nix
+@@ -55,7 +55,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-@@ -18,19 +18,16 @@ buildPythonPackage rec {
-   };
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "Jinja2~=2.11" "Jinja2>=2.11"
++      --replace "Jinja2~=2.11" "Jinja2>=2.11" \
++      --replace "pyvcd~=0.2.2" "pyvcd"
+   '';
  
-   buildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ six ];
- 
--  checkPhase = ''
--    py.test
--  '';
-+  propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "Python package for writing Value Change Dump (VCD) files";
-     homepage = "https://github.com/SanDisk-Open-Source/pyvcd";
-     changelog = "https://github.com/SanDisk-Open-Source/pyvcd/blob/${version}/CHANGELOG.rst";
-     license = licenses.mit;
--    maintainers = [ maintainers.sb0 maintainers.emily ];
-+    maintainers = with maintainers; [ sb0 emily ];
-   };
- }
+   pythonImportsCheck = [ "nmigen" ];
