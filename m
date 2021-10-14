@@ -1,15 +1,29 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postman: 9.0.4 -> 9.0.5
-Date: Thu, 14 Oct 2021 00:34:19 +0000
-Message-ID: <141534.merged.1634171659@nixpkgs.nixlore.dev>
-In-Reply-To: <141534@nixpkgs.nixlore.dev>
-References: <141534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.replay: init at 1.2.0
+Date: Thu, 14 Oct 2021 00:36:36 +0000
+Message-ID: <141065.rc728542432@nixpkgs.nixlore.dev>
+In-Reply-To: <141065.rc728364882@nixpkgs.nixlore.dev>
+References: <141065@nixpkgs.nixlore.dev> <141065.rc728364882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141534
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141065#discussion_r728542432
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc4dfbe5918630f4cb880e13e73b8ed5ed9d54a5.
+> diff --git a/pkgs/shells/fish/plugins/replay.nix b/pkgs/shells/fish/plugins/replay.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jorgebucaran";
+> +    repo = "replay.fish";
+> +    rev = version;
+> +    sha256 = "sha256-Q/9YVdiRSJw1SdcfQv2h7Lj6EyFustRk+kmh1eRRQ6k=";
+> +  };
+> +
+> +  checkPlugins = [ fishtape ];
+
+> This should fix the issue
+
+Thanks for helping! Changes performed.
