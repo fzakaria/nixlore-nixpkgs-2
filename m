@@ -1,47 +1,56 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "afwlehmann" <afwlehmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't run JetBrains products.
-Date: Thu, 14 Oct 2021 12:12:24 +0000
-Message-ID: <141625@nixpkgs.nixlore.dev>
+Subject: spacevim does not read global config when started from any directory other than $HOME
+Date: Thu, 14 Oct 2021 12:13:30 +0000
+Message-ID: <141626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141625
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141626
+X-GitHub-Login: afwlehmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Running any of the JetBrains products fails silently (visually).
+When starting `spacevim` from any directory other than `$HOME`, it will not read the global configuration under `~/.SpaceVim.d/init.toml` but instead fall back to the default config. Custom configuration will only be read as long as it is placed directly in the directory from where `spacevim` is started (such as should be the case for `spacevim` per-project configuration).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have your custom configuration stored under `~/.SpaceVim.d/init.toml`.
+2. Change to any directory other than your home directory.
+3. Start `spacevim` on a blank file or open any other file, e.g. `spacevim ~/.zshrc`.
+
+### Expected behavior
+`spacevim` reads and uses the global custom configuration unless overridden per-project.
+
+### Screenshots
+N/A
 
 ### Additional context
-I am running the unstable version of all of them.
+N/A
 
 ### Notify maintainers
-
-@edwtjo @mic92
+@lourkeur (hope I got that right with `git blame`, sorry if I'm mistaken)
 
 ### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.10.71, NixOS, 21.05.3740.ce7a1190a0f (Okapi)`
+ - host os: `Linux 5.10.70, NixOS, 21.05.3532.aff647e2704 (Okapi)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210922_bcd73eb`
- - channels(me): `"nixos-21.05.3740.ce7a1190a0f, nixos-unstable-21.11pre322215.9bf75dd50b7"`
- - channels(root): `"nixos-21.05.3740.ce7a1190a0f, nixos-unstable-21.11pre322215.9bf75dd50b7"`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.3532.aff647e2704, nixos-unstable-21.11pre319271.31ffc50c571"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-Log output of `pycharm`:
-https://hastebin.com/igibafiqan.sql
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
 attribute:
 # a list of nixos modules affected by the problem
-module: jetbrains.clion, jetbrains.idea-ultimate, jetbrains.pycharm-professional, jetbrains.webstorm
+module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141625
+GitHub: https://github.com/NixOS/nixpkgs/issues/141626
