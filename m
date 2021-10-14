@@ -1,64 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.accupy: fix tests
-Date: Thu, 14 Oct 2021 23:39:51 +0000
-Message-ID: <141684.patch.53733b032fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python38Packages.jedi: disable test_init_extension_module on aarch64
+Date: Thu, 14 Oct 2021 23:39:52 +0000
+Message-ID: <141684.patch.c465ea96b91a@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/53733b032fe8f1a009d99be425774b93f97f4ea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/c465ea96b91a49f11dcb9f2c08ce2701269c0335
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test directory was removed from PyPi tarball.
 ---
- .../development/python-modules/accupy/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/jedi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
-index 24ba30c04ee8..fff517c84fbe 100644
---- a/pkgs/development/python-modules/accupy/default.nix
-+++ b/pkgs/development/python-modules/accupy/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
+index c818d9d9ddcd..4e4aa0a94f18 100644
+--- a/pkgs/development/python-modules/jedi/default.nix
++++ b/pkgs/development/python-modules/jedi/default.nix
+@@ -1,4 +1,5 @@
  { lib
++, stdenv
  , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
  , pythonOlder
- , mpmath
- , numpy
-@@ -11,17 +11,19 @@
- , pytestCheckHook
- , matplotlib
- , dufte
--, isPy27
-+, perfplot
- }:
+ , fetchFromGitHub
+@@ -39,6 +40,9 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Assertions mismatches with pytest>=6.0
+     "test_completion"
++  ] ++ lib.optionals (stdenv.isAarch64 && pythonOlder "3.9") [
++    # AssertionError: assert 'foo' in ['setup']
++    "test_init_extension_module"
+   ];
  
- buildPythonPackage rec {
-   pname = "accupy";
-   version = "0.3.6";
--  disabled = isPy27;
-+  disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "ad408f2937c22a0628fa8a73856e813c825064a14240cbfd64337d2a45a756c3";
-+  src = fetchFromGitHub {
-+    owner = "nschloe";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0sxkwpp2xy2jgakhdxr4nh1cspqv8l89kz6s832h05pbpyc0n767";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,6 +41,7 @@ buildPythonPackage rec {
-   ] ++ lib.optional (pythonOlder "3.8") importlib-metadata;
- 
-   checkInputs = [
-+    perfplot
-     pytestCheckHook
-     matplotlib
-     dufte
+   meta = with lib; {
