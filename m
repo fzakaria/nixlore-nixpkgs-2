@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.unrardll: 0.1.4 -> 0.1.5
-Date: Thu, 14 Oct 2021 23:39:06 +0000
-Message-ID: <141684.patch.a872078ef478@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.virtualenv: 20.7.2 -> 20.8.1
+Date: Thu, 14 Oct 2021 23:39:07 +0000
+Message-ID: <141684.patch.03de8807ecb1@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/a872078ef478d5b915212351ab239bbb004a0590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/03de8807ecb18276c3017f283d6ffcb6b6ae5dd5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/unrardll/default.nix | 4 ++--
+ pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unrardll/default.nix b/pkgs/development/python-modules/unrardll/default.nix
-index 49e070b84631..4feb29a09016 100644
---- a/pkgs/development/python-modules/unrardll/default.nix
-+++ b/pkgs/development/python-modules/unrardll/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 10e1ebbc87bc..c035258ee044 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -23,11 +23,11 @@
  
  buildPythonPackage rec {
-   pname = "unrardll";
--  version = "0.1.4";
-+  version = "0.1.5";
+   pname = "virtualenv";
+-  version = "20.7.2";
++  version = "20.8.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4149c0729cf96a0bae80360e7d94dc40af1088c8da7f6eb8d10e09b8632e92ad";
-+    sha256 = "8bebb480b96cd49d4290d814914f39cff75cf0fa0514c4790bb32b1757227c78";
+-    sha256 = "9ef4e8ee4710826e98ff3075c9a4739e2cb1040de6a2a8d35db0055840dc96a0";
++    sha256 = "bcc17f0b3a29670dd777d6f0755a4c04f28815395bca279cdcb213b97199a6b8";
    };
  
-   buildInputs = [ unrar ];
+   nativeBuildInputs = [
