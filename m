@@ -1,38 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.ufonormalizer: 0.6.0 -> 0.6.1
-Date: Thu, 14 Oct 2021 23:39:04 +0000
-Message-ID: <141684.patch.3cb48a9e4f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.ujson: 4.1.0 -> 4.2.0
+Date: Thu, 14 Oct 2021 23:39:05 +0000
+Message-ID: <141684.patch.e130d0aef767@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/3cb48a9e4f42aa911b4d4f3e02d6b7e03688b855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/e130d0aef76711efa28f5eb30e6a6c7f37354936
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ufonormalizer/default.nix | 4 ++--
+ pkgs/development/python-modules/ujson/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ufonormalizer/default.nix b/pkgs/development/python-modules/ufonormalizer/default.nix
-index 5d0af719a39b..dbc02750de9a 100644
---- a/pkgs/development/python-modules/ufonormalizer/default.nix
-+++ b/pkgs/development/python-modules/ufonormalizer/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
+index 7b0a1f37deae..70e676f6b2cc 100644
+--- a/pkgs/development/python-modules/ujson/default.nix
++++ b/pkgs/development/python-modules/ujson/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "ufonormalizer";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   disabled = pythonOlder "3.5";
+   pname = "ujson";
+-  version = "4.1.0";
++  version = "4.2.0";
+   disabled = isPyPy || pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0w44qlvg4xks7jb0lf3lhsbylagq956x0wkcal9ix34bz3p7vdxd";
-+    sha256 = "e61110e75a500083f265385b1354b578610f9542e3bbbeedb98a2a6155e4aa6c";
-     extension = "zip";
+-    sha256 = "sha256-IrY+xECfDS8sTJ1aozGZfgJHC3oVoyM/PMMvL5uS1Yw=";
++    sha256 = "fffe509f556861c7343c6cba57ed05fe7bcf4b48a934a5b946ccb45428cf8883";
    };
  
+   nativeBuildInputs = [
