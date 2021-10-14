@@ -1,15 +1,34 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualized hosts failing to start guest VM after qemu update 6.0.0 -> 6.1.0
-Date: Thu, 14 Oct 2021 20:11:08 +0000
-Message-ID: <141596.c943692206@nixpkgs.nixlore.dev>
-In-Reply-To: <141596@nixpkgs.nixlore.dev>
-References: <141596@nixpkgs.nixlore.dev>
+Subject: whitesur-gtk-theme is out-of-date
+Date: Thu, 14 Oct 2021 20:19:36 +0000
+Message-ID: <141667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141596#issuecomment-943692206
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141667
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PhDyellow Maybe it's more explicit if you'd change the title to something which makes it clear that this issue _apparently_ happens for all virtualized VM hosts.
+###### Checklist
+
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: whitesur-gtk-theme
+
+current version: "2021-07-27"
+desired version: 2021-09-24
+
+###### Notify maintainers
+
+maintainers: @romildo
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141667
