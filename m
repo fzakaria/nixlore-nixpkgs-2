@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] hyperkitty: unstable-2021-10-08 -> 1.3.5
-Date: Thu, 14 Oct 2021 12:07:05 +0000
-Message-ID: <141550.merged.1634213225@nixpkgs.nixlore.dev>
-In-Reply-To: <141550@nixpkgs.nixlore.dev>
-References: <141550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Thu, 14 Oct 2021 13:33:47 +0000
+Message-ID: <141400.c943363301@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141550
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-943363301
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 361dd2232bf6937ef88f3e11440d778dadb5b053.
+I would love to see this merged in with the resholve functions since they are both important steps to effectively using shell scripts for nix/nixpkgs.
