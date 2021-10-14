@@ -1,15 +1,33 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualized hosts failing to start guest VM after qemu update 6.0.0 -> 6.1.0
-Date: Thu, 14 Oct 2021 09:46:37 +0000
-Message-ID: <141596.c943194367@nixpkgs.nixlore.dev>
-In-Reply-To: <141596@nixpkgs.nixlore.dev>
-References: <141596@nixpkgs.nixlore.dev>
+Subject: Update tlp to 1.4
+Date: Thu, 14 Oct 2021 09:50:07 +0000
+Message-ID: <141617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141596#issuecomment-943194367
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141617
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have the same issue when running a [basic nixos-test](https://github.com/yaxitech/ragenix/blob/882cc1cfd54bc060578d218fdd724d3bf890f99d/flake.nix#L213-L243) from a virtualized host, e.g., a GitHub Actions runner (example for timed out run [here](https://github.com/yaxitech/ragenix/runs/3781108823?check_suite_focus=true#step:5:1753)). It works fine for revisions before merging #135877.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: nixpkgs.tlp
+
+current version: 1.3.1
+desired version: 1.4.0
+
+###### Notify maintainers
+
+maintainers: @abbradar @lovesegfault
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141617
