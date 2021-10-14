@@ -1,15 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: fix failing autoPatchelfHook
-Date: Thu, 14 Oct 2021 08:10:50 +0000
-Message-ID: <141577.closed.1634199050@nixpkgs.nixlore.dev>
-In-Reply-To: <141577@nixpkgs.nixlore.dev>
-References: <141577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.emoji: 1.6.0 -> 1.6.1
+Date: Thu, 14 Oct 2021 08:14:32 +0000
+Message-ID: <141595.r779446134@nixpkgs.nixlore.dev>
+In-Reply-To: <141595@nixpkgs.nixlore.dev>
+References: <141595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141577
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141595#pullrequestreview-779446134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
