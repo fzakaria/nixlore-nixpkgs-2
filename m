@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: preload sqlcipher library from nixpkgs
-Date: Sun, 10 Oct 2021 21:18:33 +0000
-Message-ID: <131843.c939554599@nixpkgs.nixlore.dev>
-In-Reply-To: <131843@nixpkgs.nixlore.dev>
-References: <131843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc: dont add libX11.so on darwin
+Date: Thu, 14 Oct 2021 22:17:42 +0000
+Message-ID: <131592.r780299867@nixpkgs.nixlore.dev>
+In-Reply-To: <131592@nixpkgs.nixlore.dev>
+References: <131592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131843#issuecomment-939554599
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131592#pullrequestreview-780299867
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR to fix conflicts. FWIW I have subscribed to notifications on the upstream https://github.com/signalapp/better-sqlite3 repo and will keep an eye for changes there.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
