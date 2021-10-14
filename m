@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockle: 0.4.2 -> 0.4.3
-Date: Thu, 14 Oct 2021 06:46:35 +0000
-Message-ID: <141525.merged.1634193995@nixpkgs.nixlore.dev>
-In-Reply-To: <141525@nixpkgs.nixlore.dev>
-References: <141525@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgsStatic.llvmPackages=5F{5,6,7}.compiler-rt:_?= =?utf-8?q?fix_musl_patches_after_c=E2=80=A6?=
+Date: Thu, 14 Oct 2021 07:10:32 +0000
+Message-ID: <141397.c943076349@nixpkgs.nixlore.dev>
+In-Reply-To: <141397@nixpkgs.nixlore.dev>
+References: <141397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141397#issuecomment-943076349
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54a986add277938e318446cc2a5cf8f6c3ddf420.
+Sounds good. Dropped `sanitizers-nongnu.patch` from all `compiler-rt` versions.
