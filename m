@@ -1,36 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.falcon: 2.0.0 -> 3.0.1
-Date: Thu, 14 Oct 2021 23:39:26 +0000
-Message-ID: <141684.patch.c9159fb22b8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.falcon: enable tests
+Date: Thu, 14 Oct 2021 23:39:27 +0000
+Message-ID: <141684.patch.605e82f4a8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/c9159fb22b8f814b6c332bdec2a6e1fb5048ac76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/605e82f4a8e91388cd2d6882544d05572e3bf6f4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/falcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/falcon/default.nix         | 39 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
-index eb6cbfa242e1..3e9c7d38cc12 100644
+index 3e9c7d38cc12..a42da353fc68 100644
 --- a/pkgs/development/python-modules/falcon/default.nix
 +++ b/pkgs/development/python-modules/falcon/default.nix
-@@ -11,11 +11,11 @@
+@@ -1,28 +1,53 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, coverage
+-, ddt
+-, nose
++, pythonOlder
++, aiofiles
++, cbor2
++, httpx
++, msgpack
++, pecan
++, pytest-asyncio
++, pytestCheckHook
+ , pyyaml
+ , requests
+ , testtools
++, websockets
+ }:
  
  buildPythonPackage rec {
    pname = "falcon";
--  version = "2.0.0";
-+  version = "3.0.1";
+   version = "3.0.1";
++  format = "pyproject";
++  disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eea593cf466b9c126ce667f6d30503624ef24459f118c75594a69353b6c3d5fc";
-+    sha256 = "sha256-xB2E2zJYgahw6LcSnV7P2XL6QyPPd7cRmh0qIZZu5oE=";
+     sha256 = "sha256-xB2E2zJYgahw6LcSnV7P2XL6QyPPd7cRmh0qIZZu5oE=";
    };
  
-   checkInputs = [coverage ddt nose pyyaml requests testtools];
+-  checkInputs = [coverage ddt nose pyyaml requests testtools];
++  checkInputs = [
++    aiofiles
++    cbor2
++    httpx
++    msgpack
++    pecan
++    pytest-asyncio
++    pytestCheckHook
++    pyyaml
++    requests
++    testtools
++    websockets
++  ];
+ 
+-  # The travis build fails since the migration from multiprocessing to threading for hosting the API under test.
+-  # OSError: [Errno 98] Address already in use
+-  doCheck = false;
++  disabledTestPaths = [
++    # missing optional nuts package
++    "falcon/bench/nuts/nuts/tests/test_functional.py"
++    # missing optional mujson package
++    "tests/test_media_handlers.py"
++    # tries to run uvicorn binary and doesn't find it
++    "tests/asgi/test_asgi_servers.py"
++  ];
+ 
+   meta = with lib; {
+     description = "An unladen web framework for building APIs and app backends";
