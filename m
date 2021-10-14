@@ -1,22 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ligo: init at 0.26
-Date: Thu, 14 Oct 2021 20:15:19 +0000
-Message-ID: <141471.rc729309120@nixpkgs.nixlore.dev>
-In-Reply-To: <141471.patch.bd11124241c1@nixpkgs.nixlore.dev>
-References: <141471@nixpkgs.nixlore.dev> <141471.patch.bd11124241c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Thu, 14 Oct 2021 20:15:40 +0000
+Message-ID: <141451.rc729309340@nixpkgs.nixlore.dev>
+In-Reply-To: <141451.rc728719153@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev> <141451.rc728719153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141471#discussion_r729309120
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#discussion_r729309340
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-> @@ -0,0 +1,62 @@
-> +{ lib
-> +, fetchFromGitLab
-> +, coq
-> +, ocamlPackages
+> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+> @@ -54,7 +59,7 @@ let
+>      "wasm64-wasi" "wasm32-wasi"
+>  
+>      # Windows
+> -    "x86_64-windows" "i686-windows"
+> +    "x86_64-windows" "i686-windows" "aarch64-windows"
 
-If you need the version of OCaml to match the one that is used for compiling Coq, then you might use `coq.ocamlPackages` rather than taking `ocamlPackages` as an argument.
+It's fine with me
