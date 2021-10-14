@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-compose2: init at 2.0.1
-Date: Thu, 14 Oct 2021 21:54:49 +0000
-Message-ID: <141366.c943765408@nixpkgs.nixlore.dev>
-In-Reply-To: <141366@nixpkgs.nixlore.dev>
-References: <141366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: Add clipboard managers as runtime deps
+Date: Thu, 14 Oct 2021 21:58:40 +0000
+Message-ID: <141466.c943767698@nixpkgs.nixlore.dev>
+In-Reply-To: <141466@nixpkgs.nixlore.dev>
+References: <141466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141366#issuecomment-943765408
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141466#issuecomment-943767698
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance this looks good to me, but I don't have time to really check it out. IMO it would be good to replace the existing `docker-compose` package with https://github.com/docker/compose-switch, but that should be probably done as a separate PR.
+there was an attempt in the past to create a nixos ranger module. It was closed since home-manager seemed to be a better home but the author never ported it https://github.com/NixOS/nixpkgs/pull/70432
