@@ -1,17 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.5.2010 -> 1.6.2106
-Date: Thu, 14 Oct 2021 06:40:19 +0000
-Message-ID: <141529.r779361727@nixpkgs.nixlore.dev>
-In-Reply-To: <141529@nixpkgs.nixlore.dev>
-References: <141529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockle: 0.4.2 -> 0.4.3
+Date: Thu, 14 Oct 2021 06:44:53 +0000
+Message-ID: <141525.c943043201@nixpkgs.nixlore.dev>
+In-Reply-To: <141525@nixpkgs.nixlore.dev>
+References: <141525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141529#pullrequestreview-779361727
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141525#issuecomment-943043201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 141525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: expipiplus1 <expipiplus1@users.noreply.github.com>
+  1 package built:
+
+- dockle
