@@ -1,34 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: disable MemoryDenyWriteExecute for pkgs.openresty
-Date: Thu, 14 Oct 2021 11:07:01 +0000
-Message-ID: <141408.c943252603@nixpkgs.nixlore.dev>
-In-Reply-To: <141408@nixpkgs.nixlore.dev>
-References: <141408@nixpkgs.nixlore.dev>
+Subject: Re: xscreensaver-text command missing
+Date: Thu, 14 Oct 2021 11:19:29 +0000
+Message-ID: <141183.c943261764@nixpkgs.nixlore.dev>
+In-Reply-To: <141183@nixpkgs.nixlore.dev>
+References: <141183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141408#issuecomment-943252603
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141183#issuecomment-943261764
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add the test to openresty as `passthru.tests`.
-
-Done.
-
-I wanted to do the following in pkgs/servers/http/nginx/generic.nix but then only the openresty test would run instead of all of them (like it is before this PR).
-
-```nix
-{
-  passthru = {
-    modules = modules;
-    tests = {
-      inherit (nixosTests) nginx nginx-auth nginx-etag nginx-pubhtml nginx-sandbox nginx-sso;
-      variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
-      acme-integration = nixosTests.acme;
-    };
-  } // passthru;
-}
-```
-
-cc nginx maintainers @thoughtpolice @raskin @fpletz @globin @ajs124
+Hm, `xscreensaver-text` is not in my path, but hacks launched via XScreenSaver proper find text just fine. And the daemon source code implies that `libexec/xscreensaver` is indeed added to PATH in a normal situation.
