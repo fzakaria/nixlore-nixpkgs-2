@@ -1,119 +1,145 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ciano: init at 0.2.4
-Date: Thu, 14 Oct 2021 23:14:38 +0000
-Message-ID: <141680.patch.33bbcacaf4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <141680@nixpkgs.nixlore.dev>
-References: <141680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_1_0: 1.0.8 -> 1.0.9
+Date: Thu, 14 Oct 2021 23:15:28 +0000
+Message-ID: <141676.c943831331@nixpkgs.nixlore.dev>
+In-Reply-To: <141676@nixpkgs.nixlore.dev>
+References: <141676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141680/commits/33bbcacaf4e3d26d94cf2f306630c91aafca10b0
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141676#issuecomment-943831331
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ciano/default.nix | 76 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  6 ++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/applications/graphics/ciano/default.nix
+Result of `nixpkgs-review pr 141676` at e9cd6926 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/graphics/ciano/default.nix b/pkgs/applications/graphics/ciano/default.nix
-new file mode 100644
-index 000000000000..dcaabed6b19c
---- /dev/null
-+++ b/pkgs/applications/graphics/ciano/default.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, desktop-file-utils
-+, ffmpeg
-+, gobject-introspection
-+, granite
-+, gtk
-+, imagemagick
-+, libgee
-+, libhandy
-+, libsecret
-+, libsoup
-+, meson
-+, ninja
-+, pkg-config
-+, python
-+, vala
-+, wrapGAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ciano";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "robertsanseries";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-nubm6vBWwsHrrmvFAL/cIzYPxg9B1EhnpC79IJMNuFY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    python
-+    vala
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg
-+    imagemagick
-+    granite
-+    gtk
-+  ];
-+
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
-+  dontWrapGApps = true;
-+
-+  postFixup = let
-+    binPath = lib.makeBinPath [
-+      ffmpeg
-+      imagemagick
-+    ];
-+  in
-+    ''
-+      wrapProgram $out/bin/com.github.robertsanseries.ciano \
-+         --prefix PATH : ${binPath} "''${gappsWrapperArgs[@]}"
-+      ln -s $out/bin/com.github.robertsanseries.ciano $out/bin/ciano
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/robertsanseries/ciano";
-+    description = "A multimedia file converter focused on simplicity";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fb2cc738db6..3d2bfe035391 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2150,6 +2150,12 @@ with pkgs;
- 
-   bs-platform = callPackage ../development/compilers/bs-platform {};
- 
-+  ciano = callPackage ../applications/graphics/ciano {
-+    inherit (pantheon) granite;
-+    python = python3;
-+    gtk = gtk3;
-+  };
-+
-   c3d = callPackage ../applications/graphics/c3d {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
+  3 packages built successfully:
+
+- infracost
+- terraform (terraform_1_0)
+- terraform-full
+
+  6 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:201:17:
+```
+    |
+201 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:193:17:
+```
+    |
+193 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:177:17:
+```
+    |
+177 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:164:7:
+```
+    |
+164 |       ./provider-path.patch
+    |       ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:165:7:
+```
+    |
+165 |       (fetchpatch {
+    |       ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:185:17:
+```
+    |
+185 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+--------
+
+Result of `nixpkgs-review pr 141676` at e9cd6926 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- infracost
+- terraform (terraform_1_0)
+- terraform-full
+- terraform_plugins_test
+
+  6 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:201:17:
+```
+    |
+201 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:164:7:
+```
+    |
+164 |       ./provider-path.patch
+    |       ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:193:17:
+```
+    |
+193 |     patches = [ ./provider-path-0_15.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:185:17:
+```
+    |
+185 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:177:17:
+```
+    |
+177 |     patches = [ ./provider-path.patch ];
+    |                 ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/terraform/default.nix:165:7:
+```
+    |
+165 |       (fetchpatch {
+    |       ^
+```
