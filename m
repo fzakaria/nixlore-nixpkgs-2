@@ -1,21 +1,22 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoclue: fix getting a location if the computer has no wifi
-Date: Thu, 14 Oct 2021 01:48:45 +0000
-Message-ID: <141211.c942869659@nixpkgs.nixlore.dev>
-In-Reply-To: <141211@nixpkgs.nixlore.dev>
-References: <141211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Thu, 14 Oct 2021 02:18:21 +0000
+Message-ID: <141451.rc728579330@nixpkgs.nixlore.dev>
+In-Reply-To: <141451.patch.0c5419923c0a@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev> <141451.patch.0c5419923c0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141211#issuecomment-942869659
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#discussion_r728579330
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+> @@ -19,7 +19,6 @@ in with pkgs; rec {
+>    tarMinimal = gnutar.override { acl = null; };
+>  
+>    busyboxMinimal = busybox.override {
+> -    useMusl = !stdenv.targetPlatform.isRiscV;
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Might we not need `useMusl` at all anymore if we use `pkgsMusl.busybox` below?
