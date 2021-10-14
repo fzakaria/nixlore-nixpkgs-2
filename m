@@ -1,93 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.ocrmypdf: 12.6.0 -> 12.7.0
-Date: Thu, 14 Oct 2021 01:31:15 +0000
-Message-ID: <141590.patch.dde1b5f2e005@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pikepdf: use fetchFromGitHub
+Date: Thu, 14 Oct 2021 01:31:16 +0000
+Message-ID: <141590.patch.cf9992bc53e3@nixpkgs.nixlore.dev>
 In-Reply-To: <141590@nixpkgs.nixlore.dev>
 References: <141590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590/commits/dde1b5f2e00585904c7ed29dfef51ed3c018eadc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590/commits/cf9992bc53e32e1ddeb65b34622e3f6f4ab45c34
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ocrmypdf/default.nix       | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ .../python-modules/pikepdf/default.nix         | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 7f2bcf27db08..b6aef62dd74d 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -3,9 +3,9 @@
- , cffi
- , coloredlogs
- , fetchFromGitHub
--, fetchpatch
- , ghostscript
- , img2pdf
-+, importlib-metadata
- , importlib-resources
- , jbig2enc
- , leptonica
-@@ -16,6 +16,7 @@
- , pngquant
- , pytest-xdist
- , pytestCheckHook
-+, pythonOlder
- , reportlab
- , setuptools
- , setuptools-scm
-@@ -29,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 2b0b9bc4999a..ab78f2262445 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -2,7 +2,7 @@
+ , attrs
+ , buildPythonPackage
+ , defusedxml
+-, fetchPypi
++, fetchFromGitHub
+ , hypothesis
+ , isPy3k
+ , jbig2dec
+@@ -27,9 +27,17 @@ buildPythonPackage rec {
+   version = "3.2.0";
+   disabled = ! isPy3k;
  
- buildPythonPackage rec {
-   pname = "ocrmypdf";
--  version = "12.6.0";
-+  version = "12.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "jbarlow83";
-@@ -41,7 +42,7 @@ buildPythonPackage rec {
-     extraPostFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    sha256 = "0zw7c6l9fkf128gxsbd7v4abazlxiygqys6627jpsjbmxg5jgp5w";
-+    sha256 = "sha256-lpTuaZRrmFoKV1SAFoGpsYfPBkLB2+iB63fg3t9RC5o=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "a0582f00440668c07edb8403e82724961c7812c8e6c30655e34825b2645f15cd";
++  src = fetchFromGitHub {
++    owner = "pikepdf";
++    repo = "pikepdf";
++    rev = "v${version}";
++    # The content of .git_archival.txt is substituted upon tarball creation,
++    # which creates indeterminism if master no longer points to the tag.
++    # See https://github.com/jbarlow83/OCRmyPDF/issues/841
++    extraPostFetch = ''
++      rm "$out/.git_archival.txt"
++    '';
++    sha256 = "03c7ihd6rf6kdfc3cpgxy5pi6cj4zwscz8nyxmmp15fmdk3hkw4g";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -56,12 +57,6 @@ buildPythonPackage rec {
-       tesseract = "${lib.getBin tesseract4}/bin/tesseract";
-       unpaper = "${lib.getBin unpaper}/bin/unpaper";
+   patches = [
+@@ -40,6 +48,8 @@ buildPythonPackage rec {
      })
--    # Fix support with pybind11 2.8.0
--    # https://github.com/jbarlow83/OCRmyPDF/issues/843
--    (fetchpatch {
--      url = "https://github.com/jbarlow83/OCRmyPDF/commit/690f88119d3ec24b17ddd14bb44832954a452e48.patch";
--      sha256 = "02z3jz85nmv1iilcp62hm5pyfgp6936ds67p1fhw49i8955q8pby";
--    })
    ];
  
-   nativeBuildInputs = [
-@@ -73,7 +68,6 @@ buildPythonPackage rec {
-     cffi
-     coloredlogs
-     img2pdf
--    importlib-resources
-     pdfminer
-     pikepdf
-     pillow
-@@ -81,7 +75,11 @@ buildPythonPackage rec {
-     reportlab
-     setuptools
-     tqdm
--  ];
-+  ] ++ (lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
-+  ]) ++ (lib.optionals (pythonOlder "3.9") [
-+    importlib-resources
-+  ]);
- 
-   checkInputs = [
-     pytest-xdist
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   buildInputs = [
+     pybind11
+     qpdf
