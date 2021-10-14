@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: 2021.05.30 -> 2021.10.08
-Date: Thu, 14 Oct 2021 13:58:36 +0000
-Message-ID: <141352.merged.1634219916@nixpkgs.nixlore.dev>
-In-Reply-To: <141352@nixpkgs.nixlore.dev>
-References: <141352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.typical: init at 2.7.9
+Date: Thu, 14 Oct 2021 14:32:28 +0000
+Message-ID: <141515.c943417399@nixpkgs.nixlore.dev>
+In-Reply-To: <141515@nixpkgs.nixlore.dev>
+References: <141515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141352
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515#issuecomment-943417399
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5f88c1864a98c27d95fc667dbf1a26bbff27e914.
+Thanks @mweinelt for good feedback. I did not get the test for `future-typing` to work. But have added pythonImportsCheck.
