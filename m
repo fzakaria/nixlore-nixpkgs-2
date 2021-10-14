@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.wrapt: 1.12.1 -> 1.13.1
-Date: Thu, 14 Oct 2021 23:39:09 +0000
-Message-ID: <141684.patch.17fa112d6caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.zarr: 2.10.0 -> 2.10.1
+Date: Thu, 14 Oct 2021 23:39:10 +0000
+Message-ID: <141684.patch.b63e8b0c3387@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/17fa112d6caa6deeb0fb14d58a57921013fcbbcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b63e8b0c33875e8bdf8b22e07940374838d99ee2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wrapt/default.nix | 4 ++--
+ pkgs/development/python-modules/zarr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index 0d5376e10047..d4bdac9e6f5d 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/python-modules/zarr/default.nix b/pkgs/development/python-modules/zarr/default.nix
+index cc47fe9e5ac1..0a8f13705eb5 100644
+--- a/pkgs/development/python-modules/zarr/default.nix
++++ b/pkgs/development/python-modules/zarr/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "wrapt";
--  version = "1.12.1";
-+  version = "1.13.1";
- 
-   # No tests in archive
-   doCheck = false;
+   pname = "zarr";
+-  version = "2.10.0";
++  version = "2.10.1";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b62ffa81fb85f4332a4f609cab4ac40709470da05643a082ec1eb88e6d9b97d7";
-+    sha256 = "909a80ce028821c7ad01bdcaa588126825931d177cdccd00b3545818d4a195ce";
+-    sha256 = "8ca8e505cadb4f7f97aab4e4193bb302b6338bf54593c98fe7581bf574ed864c";
++    sha256 = "29e90114f037d433752b3cf951e4a3cb6c6f67b6501a273439b4be4a824e4caf";
    };
  
-   meta = {
+   nativeBuildInputs = [
