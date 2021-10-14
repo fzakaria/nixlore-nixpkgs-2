@@ -1,56 +1,34 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] netlify-cli: Fix by using explicit esbuild fork package
-Date: Thu, 14 Oct 2021 23:32:19 +0000
-Message-ID: <141682.patch.5c339ff41eda@nixpkgs.nixlore.dev>
-In-Reply-To: <141682@nixpkgs.nixlore.dev>
-References: <141682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update android studio (canary and beta)
+Date: Thu, 14 Oct 2021 23:36:50 +0000
+Message-ID: <141683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141682/commits/5c339ff41eda06cfdf0d21e692b033a2973d8a61
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141683
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/default.nix | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index bbc9a804aa74..ccd0b19e1ad3 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -1,6 +1,7 @@
- { pkgs, nodejs, stdenv, applyPatches, fetchFromGitHub, fetchpatch, fetchurl }:
- 
- let
-+  inherit (pkgs) lib;
-   since = (version: pkgs.lib.versionAtLeast nodejs.version version);
-   before = (version: pkgs.lib.versionOlder nodejs.version version);
-   super = import ./composition.nix {
-@@ -319,23 +320,11 @@ let
-     };
- 
-     netlify-cli =
--      let
--        esbuild = pkgs.esbuild.overrideAttrs (old: rec {
--          version = "0.13.6";
--
--          src = fetchFromGitHub {
--            owner = "netlify";
--            repo = "esbuild";
--            rev = "v${version}";
--            sha256 = "0asjmqfzdrpfx2hd5hkac1swp52qknyqavsm59j8xr4c1ixhc6n9";
--          };
--
--        });
--      in
-       super.netlify-cli.override {
-         preRebuild = ''
--          export ESBUILD_BINARY_PATH="${esbuild}/bin/esbuild"
-+          export ESBUILD_BINARY_PATH="${pkgs.esbuild_netlify}/bin/esbuild"
-         '';
-+        meta.maintainers = with lib.maintainers; [ roberth ];
-       };
- 
-     ssb-server = super.ssb-server.override {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141683
+base-commit: ee174a27c78d17ebdec215ab7b16a8356382fa10
