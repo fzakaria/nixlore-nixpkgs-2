@@ -1,19 +1,23 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trellis: Revert removal of CMAKE_INSTALL_DATADIR
-Date: Thu, 14 Oct 2021 18:12:19 +0000
-Message-ID: <141602.c943600932@nixpkgs.nixlore.dev>
-In-Reply-To: <141602@nixpkgs.nixlore.dev>
-References: <141602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] update script fix #3 for fluxcd, k3s, linode-cli, linkerd
+Date: Thu, 14 Oct 2021 18:13:51 +0000
+Message-ID: <141658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141602#issuecomment-943600932
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141658
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For a regression test, maybe something like trying to ecppack a basecfg?
+All update scripts I have added so far are flawed. I don't have the means of testing it locally. I have to have the PR merged to gather feedback, which is quite unfortunate. I am always expecting this time it will work. But I can't guarantee. Any suggestion is appreciated. I did try things locally. But it doesn't error.
 
-`${trellis}/bin/ecppack ${trellis}/share/trellis/misc/basecfgs/empty_lfe5u-85f.config /tmp/test.bin`
+Logs at:
+https://r.ryantm.com/log/updatescript/fluxcd/
+https://r.ryantm.com/log/updatescript/linode-cli/
+https://r.ryantm.com/log/updatescript/k3s/
+https://r.ryantm.com/log/updatescript/linkerd/
 
-That fails on current master, but works otherwise.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141658
+base-commit: 486c7c2d727da822886e328ed548f184a990230f
