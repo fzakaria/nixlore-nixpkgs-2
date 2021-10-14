@@ -1,37 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
-Date: Thu, 14 Oct 2021 23:38:39 +0000
-Message-ID: <141685@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.regex: 2021.9.24 -> 2021.9.30
+Date: Thu, 14 Oct 2021 23:38:40 +0000
+Message-ID: <141684.patch.caec0cf74248@nixpkgs.nixlore.dev>
+In-Reply-To: <141684@nixpkgs.nixlore.dev>
+References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/caec0cf74248580c604353b797daab47d5a16596
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new nvidia beta driver
-
-Fixes for 5.10-hardened are here: https://github.com/NixOS/nixpkgs/pull/141681
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141685
-base-commit: ee174a27c78d17ebdec215ab7b16a8356382fa10
+ pkgs/development/python-modules/regex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
+index e0ef89acee03..c3023ab54d3e 100644
+--- a/pkgs/development/python-modules/regex/default.nix
++++ b/pkgs/development/python-modules/regex/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "regex";
+-  version = "2021.9.24";
++  version = "2021.9.30";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Ymb95XbhI1eyUJY1GqwrS4gLAGYmPnvHqaG0MHmRuw4=";
++    sha256 = "81e125d9ba54c34579e4539a967e976a3c56150796674aec318b1b2f49251be7";
+   };
+ 
+   # Sources for different Python releases are located in same folder
