@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
-Date: Thu, 14 Oct 2021 09:21:36 +0000
-Message-ID: <140281.c943175406@nixpkgs.nixlore.dev>
-In-Reply-To: <140281@nixpkgs.nixlore.dev>
-References: <140281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 3.0.6.1266 -> 3.0.6.1342
+Date: Thu, 14 Oct 2021 17:53:13 +0000
+Message-ID: <140329.c943586408@nixpkgs.nixlore.dev>
+In-Reply-To: <140329@nixpkgs.nixlore.dev>
+References: <140329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-943175406
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140329#issuecomment-943586408
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's already #141100  doing exactly that :)
+Could this one be backported to 21.05?
