@@ -1,15 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update crystal (init 1.1.1, 1.2.0)
-Date: Thu, 14 Oct 2021 15:43:43 +0000
-Message-ID: <141572.c943482267@nixpkgs.nixlore.dev>
-In-Reply-To: <141572@nixpkgs.nixlore.dev>
-References: <141572@nixpkgs.nixlore.dev>
+Subject: lutris-unwrapped 0.5.8.3 is outdated
+Date: Thu, 14 Oct 2021 16:00:46 +0000
+Message-ID: <141645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141572#issuecomment-943482267
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141645
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #141644 for `release-21.05`.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: lutris-unwrapped
+
+current version: 0.5.8.4
+desired version: 0.5.9
+
+###### Notify maintainers
+
+maintainers: @Chiiruno
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141645
