@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.regex: 2021.9.30 -> 2021.10.8
-Date: Thu, 14 Oct 2021 23:39:15 +0000
-Message-ID: <141684.patch.c986f599885f@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.sagemaker: 2.59.8 -> 2.60.0
+Date: Thu, 14 Oct 2021 23:39:16 +0000
+Message-ID: <141684.patch.6071f490798b@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/c986f599885f80b798b0142e3798fdcc7ee83657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/6071f490798b7ba51de6cf8e3109c749f2e8e990
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/regex/default.nix | 4 ++--
+ pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index c3023ab54d3e..b62355bb2c10 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
+index 95a649bf9afb..32c6cc4f9f11 100644
+--- a/pkgs/development/python-modules/sagemaker/default.nix
++++ b/pkgs/development/python-modules/sagemaker/default.nix
+@@ -16,11 +16,11 @@
  
  buildPythonPackage rec {
-   pname = "regex";
--  version = "2021.9.30";
-+  version = "2021.10.8";
+   pname = "sagemaker";
+-  version = "2.59.8";
++  version = "2.60.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "81e125d9ba54c34579e4539a967e976a3c56150796674aec318b1b2f49251be7";
-+    sha256 = "26895d7c9bbda5c52b3635ce5991caa90fbb1ddfac9c9ff1c7ce505e2282fb2a";
+-    sha256 = "655cf9b86fdba71f505e809b97a63c5cd5973158578a141748db83c469e87d87";
++    sha256 = "0fbd43343918137460eb1b563a81fe6de9b51c2ae4be0b844cf198c5567cd82e";
    };
  
-   # Sources for different Python releases are located in same folder
+   pythonImportsCheck = [
