@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: 0.8.13 -> 0.8.14
-Date: Thu, 14 Oct 2021 01:45:40 +0000
-Message-ID: <141510.merged.1634175940@nixpkgs.nixlore.dev>
-In-Reply-To: <141510@nixpkgs.nixlore.dev>
-References: <141510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
+Date: Thu, 14 Oct 2021 01:48:40 +0000
+Message-ID: <141229.c942869493@nixpkgs.nixlore.dev>
+In-Reply-To: <141229@nixpkgs.nixlore.dev>
+References: <141229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141510
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-942869493
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74c63a11cd4b0b67cf6645fde52d5d6fd8ba47a5.
+The other option is to add some kind of email contact to the Nix R language documentation. I can't imagine any inexperienced nix user getting R packages to work without referring to it, or finding it if they really want R to work.
