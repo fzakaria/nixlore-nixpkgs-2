@@ -1,67 +1,36 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma-vault is broken
-Date: Thu, 14 Oct 2021 20:33:15 +0000
-Message-ID: <141668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gh: 2.0.0 -> 2.1.0
+Date: Thu, 14 Oct 2021 20:48:12 +0000
+Message-ID: <141669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141668
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141669
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Can't build plasma-vault because of the broken patch file
+https://github.com/cli/cli/releases/tag/v2.1.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```console
-[user@system:~]$ nix-shell -p libsForQt5.plasma-vault
-```
+###### Motivation for this change
 
-### Expected behavior
-plasma-vault has been build successfully.
+###### Things done
 
-### Additional context
-```console
-[user@system:~]$ nix-shell -p libsForQt5.plasma-vault
-these derivations will be built:
-  /nix/store/4p5hzhlsd8znvw1lx17cr89yvbcyw5s7-plasma-vault-5.22.5.drv
-building '/nix/store/4p5hzhlsd8znvw1lx17cr89yvbcyw5s7-plasma-vault-5.22.5.drv'...
-qtPreHook
-unpacking sources
-unpacking source archive /nix/store/mdywfcj2xx0psc00wav4kcd8sr4pvy6n-plasma-vault-5.22.5.tar.xz
-source root is plasma-vault-5.22.5
-setting SOURCE_DATE_EPOCH to timestamp 1630410731 of file plasma-vault-5.22.5/po/zh_TW/plasmavault-kde.po
-patching sources
-applying patch /nix/store/ggj3m5jsji5k4gf2ly13i9b01cy6sxm1-encfs-path.patch
-patching file kded/engine/backends/encfs/encfsbackend.cpp
-applying patch /nix/store/zaa0z27j088f6xlxsh87a86fv5lfjrb0-cryfs-path.patch
-patching file kded/engine/backends/cryfs/cryfsbackend.cpp
-Hunk #1 FAILED at 241.
-1 out of 1 hunk FAILED -- saving rejects to file kded/engine/backends/cryfs/cryfsbackend.cpp.rej
-builder for '/nix/store/4p5hzhlsd8znvw1lx17cr89yvbcyw5s7-plasma-vault-5.22.5.drv' failed with exit code 1
-error: build of '/nix/store/4p5hzhlsd8znvw1lx17cr89yvbcyw5s7-plasma-vault-5.22.5.drv' failed
-```
-
-### Notify maintainers
-@ttuegel
-@nyanloutre
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.9, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11pre322478.e4ef597edfd, home-manager-21.05"`
- - channels(zatm8): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141668
+GitHub: https://github.com/NixOS/nixpkgs/pull/141669
+base-commit: cb6276e917fb62c3fdb542cee648596642257cbe
