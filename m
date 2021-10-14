@@ -1,18 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
-Date: Thu, 14 Oct 2021 22:42:26 +0000
-Message-ID: <141654.c943793835@nixpkgs.nixlore.dev>
-In-Reply-To: <141654@nixpkgs.nixlore.dev>
-References: <141654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mint:_crystal=5F1=5F0_=E2=86=92_crystal?=
+Date: Thu, 14 Oct 2021 22:43:21 +0000
+Message-ID: <141666.merged.1634251401@nixpkgs.nixlore.dev>
+In-Reply-To: <141666@nixpkgs.nixlore.dev>
+References: <141666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-943793835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141666
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-./results/sickgear/bin/sickgear
-Data directory: /nix/store/pwrixh17xf3rgmjdb9bi10dybcaz0f60-sickgear-0.25.11 must be writable (write permissions). Exiting.
-```
+Merged into master as 7e953dab6eb1268192f93dfa50d886e4ed332db9.
