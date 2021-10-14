@@ -1,51 +1,51 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_crystal:_1.0.0_=E2=86=92_1.1.1?=
-Date: Thu, 14 Oct 2021 15:43:41 +0000
-Message-ID: <141644.patch.2797da452caa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_crystal:_1.1.1_=E2=86=92_1.2.0?=
+Date: Thu, 14 Oct 2021 15:43:42 +0000
+Message-ID: <141644.patch.dcbd70776433@nixpkgs.nixlore.dev>
 In-Reply-To: <141644@nixpkgs.nixlore.dev>
 References: <141644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141644/commits/2797da452caad33871cbd52bc800e306777eb0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141644/commits/dcbd707764337e5c5fb6487ad9e7ea54f45d3d9e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8a9d300a102f65e42c22a55d22650c1ce9cde6ac)
+(cherry picked from commit 75d7a40d2e3d03582e329bc11627b6ba271fed35)
 ---
  pkgs/development/compilers/crystal/default.nix | 8 +++++++-
  pkgs/top-level/all-packages.nix                | 1 +
  2 files changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 8fc4a15efced..c717c5ecf953 100644
+index c717c5ecf953..6cfd3001ca33 100644
 --- a/pkgs/development/compilers/crystal/default.nix
 +++ b/pkgs/development/compilers/crystal/default.nix
-@@ -276,7 +276,13 @@ rec {
-     binary = crystal_0_36;
+@@ -282,7 +282,13 @@ rec {
+     binary = crystal_1_0;
    };
  
--  crystal = crystal_1_0;
-+  crystal_1_1 = generic {
-+    version = "1.1.1";
-+    sha256 = "sha256-hhhT3reia8acZiPsflwfuD638Ll2JiXwMfES1TyGyNQ=";
-+    binary = crystal_1_0;
+-  crystal = crystal_1_1;
++  crystal_1_2 = generic {
++    version = "1.2.0";
++    sha256 = "sha256-38mmsolzmCnv+MFUMc+AEiklDLBHIr/jqXMLzc0nVq4=";
++    binary = crystal_1_1;
 +  };
 +
-+  crystal = crystal_1_1;
++  crystal = crystal_1_2;
  
    crystal2nix = callPackage ./crystal2nix.nix { };
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a382bf668687..a7b700b2a47d 100644
+index a7b700b2a47d..bb59cef5c4b4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10451,6 +10451,7 @@ in
-     crystal_0_35
+@@ -10452,6 +10452,7 @@ in
      crystal_0_36
      crystal_1_0
-+    crystal_1_1
+     crystal_1_1
++    crystal_1_2
      crystal;
  
    crystal2nix = callPackage ../development/compilers/crystal2nix { };
