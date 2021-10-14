@@ -1,12 +1,12 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vault: 1.8.3 -> 1.8.4
-Date: Thu, 14 Oct 2021 22:05:25 +0000
-Message-ID: <141675.patch.e703a8e5d737@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vault-bin: 1.8.3 -> 1.8.4
+Date: Thu, 14 Oct 2021 22:05:26 +0000
+Message-ID: <141675.patch.d8a98827b886@nixpkgs.nixlore.dev>
 In-Reply-To: <141675@nixpkgs.nixlore.dev>
 References: <141675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141675/commits/e703a8e5d737006061e26aa676f503cc5c320c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141675/commits/d8a98827b886680302e255aa18ce528eb4d6fd94
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 - https://github.com/hashicorp/vault/releases/tag/v1.8.4
 ---
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index c269da48273e..1c8682e93bc0 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 9758b6fbda8e..b67d63938c95 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -1,26 +1,26 @@
+ { lib, stdenv, fetchurl, unzip, makeWrapper, gawk, glibc }:
  
- buildGoModule rec {
-   pname = "vault";
+ let
 -  version = "1.8.3";
 +  version = "1.8.4";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "sha256-7jJMF8pNCKkiOAY9sZEK0lOqP2/yBVqS3FaKOOz74XI=";
-+    sha256 = "sha256-t/BQu6nq0FcmqTc/vo3bTUbVNDqzePqlOMFkl4pD598=";
+   sources = let
+     base = "https://releases.hashicorp.com/vault/${version}";
+   in {
+     x86_64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_amd64.zip";
+-      sha256 = "sha256-x1ZHemRyblfMgmG2zx3AnZmhn2Q952v3nzi3HEvlmE8=";
++      sha256 = "sha256-zrCRnIScIWJ8ocrgYPNhtvuX3PBLF9HX0dyZU/zY4yk=";
+     };
+     i686-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_386.zip";
+-      sha256 = "1141zjf56fz76ka7bim9qkdk46pa3kk39swxza17g3qxpj21w0jp";
++      sha256 = "0sh9q29b0bi5ap6nvll0ykxd5vf4wliksj31cmm4gw5vp90irvl3";
+     };
+     x86_64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_amd64.zip";
+-      sha256 = "06bkka2k09alhps5h2dk0dgczgnnd6g4npjp9j103lvzi935zjsy";
++      sha256 = "09nhfdw20g46fnrn82my7a59pfa81dxncxhiswmha3cdy8n0p6wb";
+     };
+     aarch64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_arm64.zip";
+-      sha256 = "1z9pv46pgqnn34mc624x9z41kvr4hrjjdp6y9zv033h0cpxbd0y7";
++      sha256 = "01ra0xrgivf01ff87p0gqmi1flnac9y02x7jpv5j6a9czr1sqw1j";
+     };
    };
- 
--  vendorSha256 = "sha256-j+07Q5dpt8I0sf5B3AVw4343EMWyJDqrzFrdDrBp0DY=";
-+  vendorSha256 = "sha256-9eXDcuVm+N4nenotUtCvyp2qB5uPDwzGHk43Y4uTT14=";
- 
-   subPackages = [ "." ];
  
