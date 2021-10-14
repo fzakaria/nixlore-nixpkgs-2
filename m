@@ -1,33 +1,44 @@
 From: "rowanG077" <goemansrowan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trellis: Revert removal of CMAKE_INSTALL_DATADIR
-Date: Thu, 14 Oct 2021 06:02:59 +0000
-Message-ID: <141602.patch.71ec7f4ad20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trellis: Added installCheckPhase that ensures database is available and updated maintainers
+Date: Thu, 14 Oct 2021 06:03:00 +0000
+Message-ID: <141602.patch.c432e876f5d4@nixpkgs.nixlore.dev>
 In-Reply-To: <141602@nixpkgs.nixlore.dev>
 References: <141602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141602/commits/71ec7f4ad20b5c4c4a14d2a09f6040ade87c257d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141602/commits/c432e876f5d48cb65ad5b22e3f944b259bffbac5
 X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is used to refer to the database file. Without it
-many tools can't be used.
 ---
- pkgs/development/embedded/fpga/trellis/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/embedded/fpga/trellis/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/embedded/fpga/trellis/default.nix b/pkgs/development/embedded/fpga/trellis/default.nix
-index 4d3859a77df8..169703ea228a 100644
+index 169703ea228a..8c44e34e3ed1 100644
 --- a/pkgs/development/embedded/fpga/trellis/default.nix
 +++ b/pkgs/development/embedded/fpga/trellis/default.nix
-@@ -31,6 +31,8 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake python3 ];
-   cmakeFlags = [
-     "-DCURRENT_GIT_VERSION=${realVersion}"
-+    # TODO: should this be in stdenv instead?
-+    "-DCMAKE_INSTALL_DATADIR=${placeholder "out"}/share"
-   ];
+@@ -41,6 +41,12 @@ in stdenv.mkDerivation rec {
+     cd libtrellis
+   '';
  
-   preConfigure = ''
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    $out/bin/ecppack $out/share/trellis/misc/basecfgs/empty_lfe5u-85f.config /tmp/test.bin
++  '';
++
+   meta = with lib; {
+     description     = "Documentation and bitstream tools for Lattice ECP5 FPGAs";
+     longDescription = ''
+@@ -51,7 +57,7 @@ in stdenv.mkDerivation rec {
+     '';
+     homepage    = "https://github.com/YosysHQ/prjtrellis";
+     license     = licenses.isc;
+-    maintainers = with maintainers; [ q3k thoughtpolice emily ];
++    maintainers = with maintainers; [ q3k thoughtpolice emily rowanG077 ];
+     platforms   = platforms.all;
+   };
+ }
