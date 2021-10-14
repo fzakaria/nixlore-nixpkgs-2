@@ -1,29 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/switch-to-configuration: Improve socket and timer handling, clean up, minor fixes, add test
-Date: Thu, 14 Oct 2021 20:32:09 +0000
-Message-ID: <141192.rc729319626@nixpkgs.nixlore.dev>
-In-Reply-To: <141192.patch.4cdbb2d89169@nixpkgs.nixlore.dev>
-References: <141192@nixpkgs.nixlore.dev> <141192.patch.4cdbb2d89169@nixpkgs.nixlore.dev>
+Subject: Re: gnome ISO: limit exceeded
+Date: Thu, 14 Oct 2021 20:35:23 +0000
+Message-ID: <141521.c943710499@nixpkgs.nixlore.dev>
+In-Reply-To: <141521@nixpkgs.nixlore.dev>
+References: <141521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141192#discussion_r729319626
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141521#issuecomment-943710499
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
-> @@ -460,14 +537,40 @@ sub filterUnits {
-> [...]
-> +
-> +        my $ret = system("@systemd@/bin/systemctl", "restart", "--", @unitsWithoutErrorHandling);
-> +
-> +        # Print stderr again
-> +        open(STDERR, ">&OLDERR");
-> +
-> +        if ($ret ne 0) {
-> +            print STDERR "warning: some sockets failed to restart. please check your journal and act accordingly.\n";
-
-```suggestion
-            print STDERR "warning: Some sockets failed to restart. Please check your journal and act accordingly.\n";
-```
+I see around 10 MB reserve now: https://hydra.nixos.org/build/155928824
+... but that pronounced jump was by around half a gigabyte (in ISO size); that still sounds worth looking into.
