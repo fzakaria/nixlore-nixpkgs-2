@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_40_=E2=86=92_41?=
-Date: Thu, 14 Oct 2021 04:52:36 +0000
-Message-ID: <139144.c942945303@nixpkgs.nixlore.dev>
-In-Reply-To: <139144@nixpkgs.nixlore.dev>
-References: <139144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceres-solver: 2.0.0 split outputs, build dynamic, default with blas
+Date: Thu, 14 Oct 2021 13:16:34 +0000
+Message-ID: <139268.c943346389@nixpkgs.nixlore.dev>
+In-Reply-To: <139268@nixpkgs.nixlore.dev>
+References: <139268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-942945303
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139268#issuecomment-943346389
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsi686Linux.tracker` fails same as https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-937302301.
+@lopsided98 @giogadi This should be safe to go in whenever. Please look when you have a chance.
