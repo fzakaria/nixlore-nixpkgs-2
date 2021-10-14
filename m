@@ -1,22 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
-Date: Thu, 14 Oct 2021 02:18:21 +0000
-Message-ID: <141451.rc728579330@nixpkgs.nixlore.dev>
-In-Reply-To: <141451.patch.0c5419923c0a@nixpkgs.nixlore.dev>
-References: <141451@nixpkgs.nixlore.dev> <141451.patch.0c5419923c0a@nixpkgs.nixlore.dev>
+Subject: Re: Expose SDL2 as sdl2 in pkgconfig to maintian consistency with other distros
+Date: Thu, 14 Oct 2021 03:09:21 +0000
+Message-ID: <141523.c942905379@nixpkgs.nixlore.dev>
+In-Reply-To: <141523@nixpkgs.nixlore.dev>
+References: <141523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#discussion_r728579330
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141523#issuecomment-942905379
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-> @@ -19,7 +19,6 @@ in with pkgs; rec {
->    tarMinimal = gnutar.override { acl = null; };
->  
->    busyboxMinimal = busybox.override {
-> -    useMusl = !stdenv.targetPlatform.isRiscV;
-
-Might we not need `useMusl` at all anymore if we use `pkgsMusl.busybox` below?
+Yes, you're right! Changing `pkgconf` to `pkg-config` does fix this issue
