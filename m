@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-redis: 2.2.3 -> 2.2.4
-Date: Wed, 13 Oct 2021 09:55:14 +0000
-Message-ID: <140128.closed.1634118914@nixpkgs.nixlore.dev>
-In-Reply-To: <140128@nixpkgs.nixlore.dev>
-References: <140128@nixpkgs.nixlore.dev>
+Subject: Re: Thoughts on how to improve Linux kernel maintenance a bit
+Date: Thu, 14 Oct 2021 09:09:42 +0000
+Message-ID: <140281.c943165432@nixpkgs.nixlore.dev>
+In-Reply-To: <140281@nixpkgs.nixlore.dev>
+References: <140281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140281#issuecomment-943165432
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I (evidently 😉) use the hardened kernel so would prefer the second approach. Do you believe this will be a significant maintenance burden?
