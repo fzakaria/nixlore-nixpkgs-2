@@ -1,30 +1,19 @@
-From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cadical: include C++ headers
-Date: Thu, 14 Oct 2021 20:58:03 +0000
-Message-ID: <141671.patch.9d02ea53de3a@nixpkgs.nixlore.dev>
-In-Reply-To: <141671@nixpkgs.nixlore.dev>
-References: <141671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.0.0 -> 2.1.0
+Date: Thu, 14 Oct 2021 21:06:51 +0000
+Message-ID: <141669.c943733105@nixpkgs.nixlore.dev>
+In-Reply-To: <141669@nixpkgs.nixlore.dev>
+References: <141669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141671/commits/9d02ea53de3ad67e47456162cc906db2bbbb2b70
-X-GitHub-Login: shadaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141669#issuecomment-943733105
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/cadical/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 141669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
-index f0cb1efb3050..c6b1f6652451 100644
---- a/pkgs/applications/science/logic/cadical/default.nix
-+++ b/pkgs/applications/science/logic/cadical/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-     install -Dm0755 build/cadical "$out/bin/cadical"
-     install -Dm0755 build/mobical "$out/bin/mobical"
-     install -Dm0644 src/ccadical.h "$dev/include/ccadical.h"
-+    install -Dm0644 src/cadical.hpp "$dev/include/cadical.hpp"
-     install -Dm0644 build/libcadical.a "$lib/lib/libcadical.a"
-     mkdir -p "$out/share/doc/${pname}/"
-     install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}/"
+  1 package built:
+
+- gh
