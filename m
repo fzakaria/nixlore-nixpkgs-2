@@ -1,15 +1,24 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "chxp82q" <chxp82q@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-runner: Print exceptions that happen
-Date: Thu, 14 Oct 2021 07:13:03 +0000
-Message-ID: <141582.c943078092@nixpkgs.nixlore.dev>
-In-Reply-To: <141582@nixpkgs.nixlore.dev>
-References: <141582@nixpkgs.nixlore.dev>
+Subject: Packaging request: dk
+Date: Thu, 14 Oct 2021 07:21:30 +0000
+Message-ID: <141609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141582#issuecomment-943078092
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141609
+X-GitHub-Login: chxp82q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ sorry for this regression and thx for the fix :)
+**Project description**
+A list based tiling window manager in the vein of dwm, bspwm, and xmonad.
+
+**Metadata**
+
+* homepage URL: https://bitbucket.org/natemaia/dk
+* source URL: https://bitbucket.org/natemaia/dk
+* license: MIT
+* platforms: linux, bsd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141609
