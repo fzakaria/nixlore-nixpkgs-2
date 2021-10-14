@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xscreensaver-text command missing
-Date: Thu, 14 Oct 2021 11:19:29 +0000
-Message-ID: <141183.c943261764@nixpkgs.nixlore.dev>
-In-Reply-To: <141183@nixpkgs.nixlore.dev>
-References: <141183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: fix unifi ExecStop= being incompatible with systemd
+Date: Thu, 14 Oct 2021 11:25:48 +0000
+Message-ID: <141547.r779636436@nixpkgs.nixlore.dev>
+In-Reply-To: <141547@nixpkgs.nixlore.dev>
+References: <141547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141183#issuecomment-943261764
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141547#pullrequestreview-779636436
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, `xscreensaver-text` is not in my path, but hacks launched via XScreenSaver proper find text just fine. And the daemon source code implies that `libexec/xscreensaver` is indeed added to PATH in a normal situation.
+Approved.
+
+Thank you!
+
+Also would you be interested in adding yourself as a maintainer to the package/module?
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
