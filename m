@@ -1,29 +1,17 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: init
-Date: Thu, 14 Oct 2021 17:31:01 +0000
-Message-ID: <141649.rc729198973@nixpkgs.nixlore.dev>
-In-Reply-To: <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
-References: <141649@nixpkgs.nixlore.dev> <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/unifi, unifi: add pennae to maintainers
+Date: Thu, 14 Oct 2021 17:39:35 +0000
+Message-ID: <141647.r780065699@nixpkgs.nixlore.dev>
+In-Reply-To: <141647@nixpkgs.nixlore.dev>
+References: <141647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141649#discussion_r729198973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141647#pullrequestreview-780065699
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.xmrig = {
-> +      wantedBy = [ "multi-target.target" ];
-> +      after = [ "network.target" ];
-> +      description = "start the xmrig service";
+Approved.
 
-Description should be what the service do, not what this command do
-
-Like: `Monero miner service`
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
