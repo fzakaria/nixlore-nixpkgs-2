@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.5.1549 -> 1.5.1556-2
-Date: Thu, 14 Oct 2021 22:52:01 +0000
-Message-ID: <141665.merged.1634251921@nixpkgs.nixlore.dev>
-In-Reply-To: <141665@nixpkgs.nixlore.dev>
-References: <141665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscode: 1.61.0 -> 1.61.1
+Date: Thu, 14 Oct 2021 22:54:49 +0000
+Message-ID: <141679.merged.1634252089@nixpkgs.nixlore.dev>
+In-Reply-To: <141679@nixpkgs.nixlore.dev>
+References: <141679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141665
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141679
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3708f33517029d8653d3d03f9619f219679d5027.
+Merged into release-21.05 as bcf61418b6aead48a9ab56c04a79067aa9b57338.
