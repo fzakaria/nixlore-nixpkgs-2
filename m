@@ -1,35 +1,106 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Lara" <lara@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 14.3.2 -> 14.3.3
-Date: Thu, 14 Oct 2021 10:35:39 +0000
-Message-ID: <141619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: 14.3.2 -> 14.3.3
+Date: Thu, 14 Oct 2021 10:35:40 +0000
+Message-ID: <141619.patch.e7331d2e8551@nixpkgs.nixlore.dev>
+In-Reply-To: <141619@nixpkgs.nixlore.dev>
+References: <141619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141619/commits/e7331d2e855145c651f9c2370e6732e5e443a27b
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://about.gitlab.com/releases/2021/10/12/gitlab-14-3-3-released/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141619
-base-commit: 300226261fe5bcabb070a68c1a837e6938566370
+ pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
+ .../applications/version-management/gitlab/default.nix |  5 -----
+ .../version-management/gitlab/gitaly/default.nix       |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix                |  2 +-
+ .../version-management/gitlab/rubyEnv/Gemfile.lock     |  2 +-
+ 5 files changed, 9 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 6578d5e2a0fc..ff1689f28f8f 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "14.3.2",
+-  "repo_hash": "1vsppz5akx5l54riacqbzkgdy47j9r71550mg2ay5ihy6iqxa2xr",
++  "version": "14.3.3",
++  "repo_hash": "1sh8lf6arqljzc0hmajl2r2j38ahk9hl6kikg9inw72xycrll7dk",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v14.3.2-ee",
++  "rev": "v14.3.3-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "14.3.2",
++    "GITALY_SERVER_VERSION": "14.3.3",
+     "GITLAB_PAGES_VERSION": "1.44.0",
+     "GITLAB_SHELL_VERSION": "13.21.1",
+-    "GITLAB_WORKHORSE_VERSION": "14.3.2"
++    "GITLAB_WORKHORSE_VERSION": "14.3.3"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 26d8cb1732fd..88c92df71e34 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -80,11 +80,6 @@ let
+       # Fixup "resolved"-entries in yarn.lock to match our offline cache
+       ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
+ 
+-      # fixup_yarn_lock currently doesn't correctly fix the dagre-d3
+-      # url, so we have to do it manually
+-      ${replace}/bin/replace-literal -f -e '"https://codeload.github.com/dagrejs/dagre-d3/tar.gz/e1a00e5cb518f5d2304a35647e024f31d178e55b"' \
+-                                           '"https___codeload.github.com_dagrejs_dagre_d3_tar.gz_e1a00e5cb518f5d2304a35647e024f31d178e55b"' yarn.lock
+-
+       yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
+ 
+       patchShebangs node_modules/
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index b8d8c4dfb890..26deabcc230d 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -20,7 +20,7 @@ let
+         };
+       };
+   };
+-  version = "14.3.2";
++  version = "14.3.3";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/v${lib.versions.major version}";
+ in
+ 
+@@ -32,7 +32,7 @@ buildGoModule {
+     owner = "gitlab-org";
+     repo = "gitaly";
+     rev = "v${version}";
+-    sha256 = "sha256-00Sgv1b3dwbN7ic//7NtrdiliunOnXRJ0GTQHYFjuqo=";
++    sha256 = "sha256-WC361E+p3i02n2YCOwUzRxCWFt5UMEfJi6tHZPj1dgo=";
+   };
+ 
+   vendorSha256 = "sha256-9RhPQosen70E9t1iAoc2SeKs9pYMMpMqgXLekWfKNf8=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index 84b0b2580e62..3e3bc25162b2 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "14.3.2";
++  version = "14.3.3";
+ 
+   src = fetchFromGitLab {
+     owner = data.owner;
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+index dd2970c3ed28..51ccc8a03cc2 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
+@@ -1650,4 +1650,4 @@ DEPENDENCIES
+   yajl-ruby (~> 1.4.1)
+ 
+ BUNDLED WITH
+-   2.2.24
++   2.2.20
