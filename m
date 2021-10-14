@@ -1,13 +1,13 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fishPlugins.replay: init at 1.2.0
-Date: Thu, 14 Oct 2021 00:36:36 +0000
-Message-ID: <141065.rc728542432@nixpkgs.nixlore.dev>
+Date: Thu, 14 Oct 2021 01:01:08 +0000
+Message-ID: <141065.rc728551109@nixpkgs.nixlore.dev>
 In-Reply-To: <141065.rc728364882@nixpkgs.nixlore.dev>
 References: <141065@nixpkgs.nixlore.dev> <141065.rc728364882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141065#discussion_r728542432
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141065#discussion_r728551109
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkPlugins = [ fishtape ];
 
-> This should fix the issue
-
-Thanks for helping! Changes performed.
+Build passed but a lot of tests seemed to have failed because of missing dependencies and some variable scope problems
