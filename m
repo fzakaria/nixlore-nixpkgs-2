@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.sonnet: make the build deterministic
-Date: Thu, 14 Oct 2021 08:12:47 +0000
-Message-ID: <141463.c943120068@nixpkgs.nixlore.dev>
-In-Reply-To: <141463@nixpkgs.nixlore.dev>
-References: <141463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound: build with fluidsynth 2.x
+Date: Thu, 14 Oct 2021 09:02:56 +0000
+Message-ID: <141506.c943159722@nixpkgs.nixlore.dev>
+In-Reply-To: <141506@nixpkgs.nixlore.dev>
+References: <141506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141463#issuecomment-943120068
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141506#issuecomment-943159722
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed alternative fix upstream as https://invent.kde.org/frameworks/sonnet/-/merge_requests/31
+I have tested csound in this PR and it seems to be running fine.
