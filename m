@@ -1,15 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] R updates
-Date: Thu, 14 Oct 2021 20:38:19 +0000
-Message-ID: <141405.merged.1634243899@nixpkgs.nixlore.dev>
-In-Reply-To: <141405@nixpkgs.nixlore.dev>
-References: <141405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/switch-to-configuration: Improve socket and timer handling, clean up, minor fixes, add test
+Date: Thu, 14 Oct 2021 20:51:34 +0000
+Message-ID: <141192.r780236747@nixpkgs.nixlore.dev>
+In-Reply-To: <141192@nixpkgs.nixlore.dev>
+References: <141192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141405
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141192#pullrequestreview-780236747
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 63e7fa39cc7496bce8cd00fe27ffc01c70489fca.
+Approved.
+
+Successfully tested. I will merge this in a few days.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
