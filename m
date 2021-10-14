@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.pg8000: 1.21.3 -> 1.22.0
-Date: Thu, 14 Oct 2021 21:16:59 +0000
-Message-ID: <141631.merged.1634246219@nixpkgs.nixlore.dev>
-In-Reply-To: <141631@nixpkgs.nixlore.dev>
-References: <141631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: drop 0.36.1
+Date: Thu, 14 Oct 2021 21:17:19 +0000
+Message-ID: <141646.merged.1634246239@nixpkgs.nixlore.dev>
+In-Reply-To: <141646@nixpkgs.nixlore.dev>
+References: <141646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141631
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141646
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c61c8a8e870ad39306ad0201c7b9cccb4b02da35.
+Merged into master as 6897cb1b623c80989753d7a668de46fa0714c345.
