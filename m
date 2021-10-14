@@ -1,38 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita: 11.1 -> 11.2
-Date: Thu, 14 Oct 2021 11:21:12 +0000
-Message-ID: <141621.patch.1864b56013a9@nixpkgs.nixlore.dev>
-In-Reply-To: <141621@nixpkgs.nixlore.dev>
-References: <141621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.3.2 -> 14.3.3
+Date: Thu, 14 Oct 2021 11:27:13 +0000
+Message-ID: <141619.c943267343@nixpkgs.nixlore.dev>
+In-Reply-To: <141619@nixpkgs.nixlore.dev>
+References: <141619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141621/commits/1864b56013a9ccd11229b8f619a854981153671c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141619#issuecomment-943267343
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks good! The tests pass and it works in my manual testing.
 
-diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-index 809b45a0fda0..1eb6a5f39e6d 100644
---- a/pkgs/data/themes/marwaita/default.nix
-+++ b/pkgs/data/themes/marwaita/default.nix
-@@ -9,13 +9,13 @@
+Could you possibly add the following patch, too? The `dagre-d3` fix isn't needed anymore, and probably hasn't been for quite some time. Seems like too small a thing to do in a separate PR, though.
+
+```patch
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 26d8cb1732f..88c92df71e3 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -80,11 +80,6 @@ let
+       # Fixup "resolved"-entries in yarn.lock to match our offline cache
+       ${fixup_yarn_lock}/bin/fixup_yarn_lock yarn.lock
  
- stdenv.mkDerivation rec {
-   pname = "marwaita";
--  version = "11.1";
-+  version = "11.2";
+-      # fixup_yarn_lock currently doesn't correctly fix the dagre-d3
+-      # url, so we have to do it manually
+-      ${replace}/bin/replace-literal -f -e '"https://codeload.github.com/dagrejs/dagre-d3/tar.gz/e1a00e5cb518f5d2304a35647e024f31d178e55b"' \
+-                                           '"https___codeload.github.com_dagrejs_dagre_d3_tar.gz_e1a00e5cb518f5d2304a35647e024f31d178e55b"' yarn.lock
+-
+       yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
  
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "0jzjrx21i9bny4117nlwkrvjc4cg2w6r42ra66hxzaazcs9hvny2";
-+    sha256 = "1krfjk76yjyzsxkhymc1dpy3y7ykawdxzwb282wgbb480dpg8s05";
-   };
- 
-   buildInputs = [
+       patchShebangs node_modules/
+```
