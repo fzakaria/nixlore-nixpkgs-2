@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.spyder: 5.1.1 -> 5.1.5
-Date: Thu, 14 Oct 2021 23:38:47 +0000
-Message-ID: <141684.patch.16303fb6976d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.spyder-kernels: 2.1.0 -> 2.1.3
+Date: Thu, 14 Oct 2021 23:38:48 +0000
+Message-ID: <141684.patch.1758ea065127@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/16303fb6976d707ef1dabf0dab7816594d7515fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/1758ea06512772fe7665c03ab36e0c38ec86b964
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spyder/default.nix | 4 ++--
+ pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index dbe54d52e3a9..85a1293ab95f 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index 5ce41d8d7575..d19a52804b79 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "spyder";
--  version = "5.1.1";
-+  version = "5.1.5";
- 
-   disabled = isPy27;
+   pname = "spyder-kernels";
+-  version = "2.1.0";
++  version = "2.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6551acfd6fedfebd1f938ef67d3db415b33540f8377e7de3f4d4a2a11dd1b915";
-+    sha256 = "f9ce23187f5de18f489fb03c38d884e4484b9c7292f9831faaa029fb7752fc93";
+-    sha256 = "6c287207c7855bb581eae66ef8d990407382d5f9caccb1e0cabf909aaaf10c9b";
++    sha256 = "ab5c2a90d44f0a26e7a6862e3cb73bb2d7084bc72f9336d8c2d2a78c145c4645";
    };
  
-   nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
+   propagatedBuildInputs = [
