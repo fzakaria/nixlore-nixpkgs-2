@@ -1,15 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bareos: 17.2.7 -> 20.0.3
-Date: Thu, 14 Oct 2021 02:08:32 +0000
-Message-ID: <140834.closed.1634177312@nixpkgs.nixlore.dev>
-In-Reply-To: <140834@nixpkgs.nixlore.dev>
-References: <140834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flashrom: Add support for Segger J-Link devices
+Date: Thu, 14 Oct 2021 06:58:18 +0000
+Message-ID: <140902.c943068367@nixpkgs.nixlore.dev>
+In-Reply-To: <140902@nixpkgs.nixlore.dev>
+References: <140902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140834
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140902#issuecomment-943068367
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is left here? I would like to get this merged.
