@@ -1,55 +1,36 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vault-bin: 1.8.3 -> 1.8.4
-Date: Thu, 14 Oct 2021 22:05:26 +0000
-Message-ID: <141675.patch.d8a98827b886@nixpkgs.nixlore.dev>
-In-Reply-To: <141675@nixpkgs.nixlore.dev>
-References: <141675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_1_0: 1.0.8 -> 1.0.9
+Date: Thu, 14 Oct 2021 22:07:39 +0000
+Message-ID: <141676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141675/commits/d8a98827b886680302e255aa18ce528eb4d6fd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141676
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/hashicorp/vault/releases/tag/v1.8.4
----
- pkgs/tools/security/vault/vault-bin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- https://github.com/hashicorp/terraform/releases/tag/v1.0.9
 
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index 9758b6fbda8e..b67d63938c95 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -1,26 +1,26 @@
- { lib, stdenv, fetchurl, unzip, makeWrapper, gawk, glibc }:
- 
- let
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   sources = let
-     base = "https://releases.hashicorp.com/vault/${version}";
-   in {
-     x86_64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_amd64.zip";
--      sha256 = "sha256-x1ZHemRyblfMgmG2zx3AnZmhn2Q952v3nzi3HEvlmE8=";
-+      sha256 = "sha256-zrCRnIScIWJ8ocrgYPNhtvuX3PBLF9HX0dyZU/zY4yk=";
-     };
-     i686-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_386.zip";
--      sha256 = "1141zjf56fz76ka7bim9qkdk46pa3kk39swxza17g3qxpj21w0jp";
-+      sha256 = "0sh9q29b0bi5ap6nvll0ykxd5vf4wliksj31cmm4gw5vp90irvl3";
-     };
-     x86_64-darwin = fetchurl {
-       url = "${base}/vault_${version}_darwin_amd64.zip";
--      sha256 = "06bkka2k09alhps5h2dk0dgczgnnd6g4npjp9j103lvzi935zjsy";
-+      sha256 = "09nhfdw20g46fnrn82my7a59pfa81dxncxhiswmha3cdy8n0p6wb";
-     };
-     aarch64-linux = fetchurl {
-       url = "${base}/vault_${version}_linux_arm64.zip";
--      sha256 = "1z9pv46pgqnn34mc624x9z41kvr4hrjjdp6y9zv033h0cpxbd0y7";
-+      sha256 = "01ra0xrgivf01ff87p0gqmi1flnac9y02x7jpv5j6a9czr1sqw1j";
-     };
-   };
- 
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141676
+base-commit: 6897cb1b623c80989753d7a668de46fa0714c345
