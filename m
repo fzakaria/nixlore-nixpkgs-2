@@ -1,37 +1,40 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
-Date: Thu, 14 Oct 2021 23:38:40 +0000
-Message-ID: <141685.patch.ee4fedca0bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <141685@nixpkgs.nixlore.dev>
-References: <141685@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.rich: 10.9.0 -> 10.12.0
+Date: Thu, 14 Oct 2021 23:38:41 +0000
+Message-ID: <141684.patch.b5dd5d6deb46@nixpkgs.nixlore.dev>
+In-Reply-To: <141684@nixpkgs.nixlore.dev>
+References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685/commits/ee4fedca0bdd3a8e443dfb8682519fc65d8429db
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b5dd5d6deb464964ec49337dedcebb54292c10ae
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/rich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 6d21a4fca61b..a8655596c513 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -27,10 +27,10 @@ rec {
-     else legacy_390;
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 6c953a4579ea..ff330289734d 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -13,7 +13,7 @@
  
-   beta = generic {
--    version = "470.42.01";
--    sha256_64bit = "04w9nmi3vyww07pmgbd2r1x37s5p6xiy4qg9s06a1kjwzpm59xfd";
--    settingsSha256 = "Ohbkm7j0/V0kzcxfsHujBkrdnaefneoLutf2Rju2hIQ=";
--    persistencedSha256 = "1gfj4ffkidbhgjzdi6sv2sngdcb27w7b0rvfnj129rs36mcxy02j";
-+    version = "495.29.05";
-+    sha256_64bit = "sha256-9yVLl9QAxpJQR5ZJb059j2TpOx4xxCeGCk8hmhhvEl4=";
-+    settingsSha256 = "sha256-dcEI+3bxSTwVbHcR6IgvIUFt4vWtK5T4NMGVhmmeVJ0=";
-+    persistencedSha256 = "sha256-OT/hOXEPatc6pAKrxDe0jsmaDFCtVXAbdW4elKe6xE8=";
+ buildPythonPackage rec {
+   pname = "rich";
+-  version = "10.9.0";
++  version = "10.12.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "willmcgugan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0lf2s7n9b31aavwl5xjl3x1pjc756s8pbk0whh5kag80z5v6qc32";
++    sha256 = "1qq4k0pxq3r0463z4h65i9rb8cvilpnqmparklj5y5qk6svz0y2n";
    };
  
-   # Vulkan developer beta driver
+   nativeBuildInputs = [ poetry-core ];
