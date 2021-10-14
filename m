@@ -1,24 +1,19 @@
-From: "chxp82q" <chxp82q@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: dk
-Date: Thu, 14 Oct 2021 07:21:30 +0000
-Message-ID: <141609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.versioneer: 0.20 -> 0.21
+Date: Thu, 14 Oct 2021 07:24:08 +0000
+Message-ID: <141584.r779397019@nixpkgs.nixlore.dev>
+In-Reply-To: <141584@nixpkgs.nixlore.dev>
+References: <141584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141609
-X-GitHub-Login: chxp82q
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141584#pullrequestreview-779397019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A list based tiling window manager in the vein of dwm, bspwm, and xmonad.
+Approved.
 
-**Metadata**
+Change looks good to me.
 
-* homepage URL: https://bitbucket.org/natemaia/dk
-* source URL: https://bitbucket.org/natemaia/dk
-* license: MIT
-* platforms: linux, bsd
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141609
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
