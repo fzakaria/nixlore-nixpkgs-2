@@ -1,34 +1,33 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update android studio (canary and beta)
-Date: Thu, 14 Oct 2021 23:36:50 +0000
-Message-ID: <141683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_android-studio-beta:_2020.3.1.21_=E2=86=92_2021.1.1?= =?utf-8?q?.14?=
+Date: Thu, 14 Oct 2021 23:36:51 +0000
+Message-ID: <141683.patch.f75ead8a51df@nixpkgs.nixlore.dev>
+In-Reply-To: <141683@nixpkgs.nixlore.dev>
+References: <141683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141683/commits/f75ead8a51dfde1d1ec9656bf20078fdc460987b
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141683
-base-commit: ee174a27c78d17ebdec215ab7b16a8356382fa10
+ pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index 5a3cd7b13f65..5172f5abe7b3 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -13,8 +13,8 @@ let
+     sha256Hash = "0k8jcq8vpjayvwm9wqcrjhnp7dly0h4bb8nxspck5zmi8q2ar67l";
+   };
+   betaVersion = {
+-    version = "2020.3.1.21"; # "Android Studio Arctic Fox (2020.3.1) RC 1"
+-    sha256Hash = "04k7c328bl8ixi8bvp2mm33q2hmv40yc9p5dff5cghyycarwpd3f";
++    version = "2021.1.1.14"; # "Android Studio Bumblebee (2021.1.1) Beta 1"
++    sha256Hash = "1j1fxl4vzq3bln2z9ycxn9imjgy55yd1nbl7ycmsi90bdp96pzj0";
+   };
+   latestVersion = { # canary & dev
+     version = "2021.1.1.13"; # "Android Studio Bumblebee (2021.1.1) Canary 13"
