@@ -1,24 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioambient: 1.3.0 -> 2.0.0
-Date: Thu, 14 Oct 2021 14:36:45 +0000
-Message-ID: <141535.c943421211@nixpkgs.nixlore.dev>
-In-Reply-To: <141535@nixpkgs.nixlore.dev>
-References: <141535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.typical: init at 2.7.9
+Date: Thu, 14 Oct 2021 14:39:18 +0000
+Message-ID: <141515.c943423546@nixpkgs.nixlore.dev>
+In-Reply-To: <141515@nixpkgs.nixlore.dev>
+References: <141515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141535#issuecomment-943421211
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141515#issuecomment-943423546
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 141515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  4 packages built:
 
-- home-assistant
-
-  2 packages built:
-
-- python38Packages.aioambient
-- python39Packages.aioambient
+- python38Packages.future-typing
+- python38Packages.typical
+- python39Packages.future-typing
+- python39Packages.typical
