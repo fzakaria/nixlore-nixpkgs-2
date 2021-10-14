@@ -1,32 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.nmigen: relax pyvcd constraint
-Date: Thu, 14 Oct 2021 23:39:58 +0000
-Message-ID: <141684.patch.97a6cecf2ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.pdoc3: apply patch to fix test_Class_params
+Date: Thu, 14 Oct 2021 23:39:59 +0000
+Message-ID: <141684.patch.b4781ea8cd9b@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/97a6cecf2ec9720bd972bc08dbff7a6364d7875e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b4781ea8cd9b74b2116f37174e87a0fdfe4baf26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nmigen/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/pdoc3/default.nix          | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nmigen/default.nix b/pkgs/development/python-modules/nmigen/default.nix
-index 8bd198713a3f..0228e7b3185c 100644
---- a/pkgs/development/python-modules/nmigen/default.nix
-+++ b/pkgs/development/python-modules/nmigen/default.nix
-@@ -55,7 +55,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pdoc3/default.nix b/pkgs/development/python-modules/pdoc3/default.nix
+index 1a3996311570..9edd16289918 100644
+--- a/pkgs/development/python-modules/pdoc3/default.nix
++++ b/pkgs/development/python-modules/pdoc3/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, buildPythonPackage, fetchPypi
++{ lib
++, buildPythonPackage
++, fetchPypi
++, fetchpatch
+ , pythonOlder
+ , Mako
+ , markdown
+@@ -16,8 +19,24 @@ buildPythonPackage rec {
+     sha256 = "5f22e7bcb969006738e1aa4219c75a32f34c2d62d46dc9d2fb2d3e0b0287e4b7";
+   };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "Jinja2~=2.11" "Jinja2>=2.11"
-+      --replace "Jinja2~=2.11" "Jinja2>=2.11" \
-+      --replace "pyvcd~=0.2.2" "pyvcd"
-   '';
+-  nativeBuildInputs = [ setuptools-git setuptools-scm ];
+-  propagatedBuildInputs = [ Mako markdown ];
++  patches = [
++    (fetchpatch {
++      # test_Class_params fails in 0.10.0
++      # https://github.com/pdoc3/pdoc/issues/355
++      url = "https://github.com/pdoc3/pdoc/commit/4aa70de2221a34a3003a7e5f52a9b91965f0e359.patch";
++      sha256 = "07sbf7bh09vgd5z1lbay604rz7rhg88414whs6iy60wwbvkz5c2v";
++    })
++  ];
++
++  nativeBuildInputs = [
++    setuptools-git
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    Mako
++    markdown
++  ];
  
-   pythonImportsCheck = [ "nmigen" ];
+   meta = with lib; {
+     description = "Auto-generate API documentation for Python projects.";
