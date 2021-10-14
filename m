@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: 1.5.1549 -> 1.5.1556-2
-Date: Thu, 14 Oct 2021 22:56:26 +0000
-Message-ID: <141665.c943817012@nixpkgs.nixlore.dev>
-In-Reply-To: <141665@nixpkgs.nixlore.dev>
-References: <141665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
+Date: Thu, 14 Oct 2021 22:56:29 +0000
+Message-ID: <141654.c943817049@nixpkgs.nixlore.dev>
+In-Reply-To: <141654@nixpkgs.nixlore.dev>
+References: <141654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141665#issuecomment-943817012
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-943817049
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+@Artturin, encountered the same issue but as far as I can tell it is expected behaviour when not configured. (Also happens with the current version on the main branch)
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-141665-to-release-21.05 origin/release-21.05
-cd .worktree/backport-141665-to-release-21.05
-git checkout -b backport-141665-to-release-21.05
-ancref=$(git merge-base c254c77513d68256f22014c733d937a5d7554f7d a0b8a902ff240c666f1fe103ba3e38cbce76872a)
-git cherry-pick -x $ancref..a0b8a902ff240c666f1fe103ba3e38cbce76872a
-```
+Best seek or wait for a user or maintainer to test this.
