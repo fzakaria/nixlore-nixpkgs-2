@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: 2.4.2 -> 2.4.3
-Date: Thu, 14 Oct 2021 16:51:46 +0000
-Message-ID: <141603.merged.1634230306@nixpkgs.nixlore.dev>
-In-Reply-To: <141603@nixpkgs.nixlore.dev>
-References: <141603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: init
+Date: Thu, 14 Oct 2021 16:56:59 +0000
+Message-ID: <141649.rc729173726@nixpkgs.nixlore.dev>
+In-Reply-To: <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
+References: <141649@nixpkgs.nixlore.dev> <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141603
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141649#discussion_r729173726
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f292fe2109ce4cd26e85a585d658f7bc575ff40.
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +  configFile = builtins.toFile "config.json" json;
+> +in
+> +
+> +with lib;
+> +
+> +{
+> +  options = {
+> +    services.xmrig = {
+
+Please use  `mkEnableOption`, it's specific for these cases
