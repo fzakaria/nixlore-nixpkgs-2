@@ -1,21 +1,24 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: fix unifi ExecStop= being incompatible with systemd
-Date: Thu, 14 Oct 2021 00:08:21 +0000
-Message-ID: <141547.c942811411@nixpkgs.nixlore.dev>
-In-Reply-To: <141547@nixpkgs.nixlore.dev>
-References: <141547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Thu, 14 Oct 2021 00:18:16 +0000
+Message-ID: <141400.c942815852@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141547#issuecomment-942811411
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-942815852
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the upstream service file sets `TimeoutSec = 5min`, should we add that too?
+> > > Oh, very interesting, I did not know about resholve. I can try modifying the approach here so that it uses resholve instead of meddling with the PATH?
+> > 
+> > 
+> > I wouldn't mind that either, but at that point it'd be very similar if not nearly identical to @abathur's aforementioned aditions, in which case you may as well just add a shellcheck phase to those instead of making an entirely separate function thinking
+> 
+> There's also the `set -o`'s at the beginning. If @abathur is comfortable with it, I _would_ prefer to just modify his functions to use shellcheck and have the `set`s by default.
 
-I just rerun it and this time it exited successfully (not considering the Java exception you are also seeing). I guess it makes sense to add the upstream recommendation for `TimeoutSec`. Could you add that?
- 
-> edit: we didn't add sigterm as a success exit status because while that would squelch the error, it would also continue not "properly" shut down unifi (ie, until the main process actually exits). we haven't notice any problems stemming from this improper shutdown though, so if you like that solution more that's probably an option too
+While I've been actively putting `resholvePackage` through its paces, I don't have any personal uses of the `resholveScript` and `resholveScriptBin` functions, so I don't have _strong_ opinions about how they should behave and generally prefer deferring to what people with real use-cases think. @kevincox may also have thoughts here?
 
-I guess it makes sense as you currently propose it, thanks.
+In the abstract, I'm more-👍 on these the more optional/configurable they are (and the harder it is to make nonsense combinations). For example, resholve most-directly supports valid syntax for OSH/Bash/sh, but the interpreter is configurable (and, indeed, must be configured at present), so things like option portability and maybe ergonomics will matter a bit?
