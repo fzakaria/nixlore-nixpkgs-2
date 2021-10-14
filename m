@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xknx: 0.18.9 -> 0.18.11
-Date: Thu, 14 Oct 2021 14:39:18 +0000
-Message-ID: <141640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xknx: 0.18.9 -> 0.18.10
+Date: Thu, 14 Oct 2021 14:39:19 +0000
+Message-ID: <141640.patch.02d565148473@nixpkgs.nixlore.dev>
+In-Reply-To: <141640@nixpkgs.nixlore.dev>
+References: <141640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141640/commits/02d565148473b25cc80f5ea2c10069a8c1f7353d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.18.10
-
-Change log: https://github.com/XKNX/xknx/releases/tag/0.18.10
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141640
-base-commit: 23f71e9427c7cd2a6f87a167b4f6dc170b4431df
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 336d39e3c956..5d3f306126ba 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xknx";
+-  version = "0.18.9";
++  version = "0.18.10";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "XKNX";
+     repo = pname;
+     rev = version;
+-    sha256 = "1dw1dqhd790wsa6v7bpcv921zf1y544ry7drwcfdcmprsm7hs42j";
++    sha256 = "sha256-G3ZxKGvupRezhvTYJH8QoGeO3RUeaIhUXTjcPEh3s/0=";
+   };
+ 
+   propagatedBuildInputs = [
