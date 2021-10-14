@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [DRAFT] onlyoffice-documentserver-bin: init at 7.0.1
-Date: Thu, 14 Oct 2021 11:51:05 +0000
-Message-ID: <138818.c943282259@nixpkgs.nixlore.dev>
-In-Reply-To: <138818@nixpkgs.nixlore.dev>
-References: <138818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa (+stdenv / meson): fix cross-compilation support w/ llvm
+Date: Thu, 14 Oct 2021 14:36:28 +0000
+Message-ID: <138569.merged.1634222188@nixpkgs.nixlore.dev>
+In-Reply-To: <138569@nixpkgs.nixlore.dev>
+References: <138569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138818#issuecomment-943282259
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138569
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tesq0 Could you help out with patching the `docservice` binary which is also packaged with zeit/pkg? I haven't success yet with the patch-function unity3d is using :(
+Merged into staging as c3c77ae81271cce85e0117a1dd316fdcf94be74b.
