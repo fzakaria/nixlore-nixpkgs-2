@@ -1,58 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.traits: 6.2.0 -> 6.3.0
-Date: Thu, 14 Oct 2021 23:39:00 +0000
-Message-ID: <141684.patch.5c437db2d473@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.trimesh: 3.9.31 -> 3.9.32
+Date: Thu, 14 Oct 2021 23:39:01 +0000
+Message-ID: <141684.patch.94f645ee292b@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/5c437db2d473ec4d82e61b2807b38aae9695487a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/94f645ee292b86519391a7c0dc98e0c7800d62a1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/traits/default.nix            | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/trimesh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/traits/default.nix b/pkgs/development/python-modules/traits/default.nix
-index e4e82db9e446..2d88fb3221aa 100644
---- a/pkgs/development/python-modules/traits/default.nix
-+++ b/pkgs/development/python-modules/traits/default.nix
-@@ -9,22 +9,16 @@
+diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
+index 1da8a14e43bf..79d25ccc3c50 100644
+--- a/pkgs/development/python-modules/trimesh/default.nix
++++ b/pkgs/development/python-modules/trimesh/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "traits";
--  version = "6.2.0";
--  disabled = isPy27; # setup.py no longer py3 compat
-+  version = "6.3.0";
-+  disabled = isPy27;
+   pname = "trimesh";
+-  version = "3.9.31";
++  version = "3.9.32";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "16fa1518b0778fd53bf0547e6a562b1787bf68c8f6b7995a13bd1902529fdb0c";
-+    sha256 = "770241df047feb9e3ed4c26a36c2468a5b754e6082a78eeb737f058bd45344f5";
+-    sha256 = "cdb7e5b996a2ea180a53b283ac8fac4a8978ae31c860b55c14a205fc772144c2";
++    sha256 = "4e60f5230a4fd0cda5731f236c370d8e1950894b7dbe7a3222cd4051d3d4bb88";
    };
  
--  # Use pytest because its easier to discover tests
--  buildInputs = [ pytest ];
    propagatedBuildInputs = [ numpy ];
- 
--  checkPhase = ''
--    py.test $out/${python.sitePackages}
--  '';
--
-   # Test suite is broken for 3.x on latest release
-   # https://github.com/enthought/traits/issues/187
-   # https://github.com/enthought/traits/pull/188
-@@ -34,7 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Explicitly typed attributes for Python";
-     homepage = "https://pypi.python.org/pypi/traits";
--    license = "BSD";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
