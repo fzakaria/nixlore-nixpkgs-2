@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.readme_renderer: 29.0 -> 30.0
-Date: Thu, 14 Oct 2021 23:39:31 +0000
-Message-ID: <141684.patch.85307133be59@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.djangorestframework: 3.12.2 -> 3.12.4
+Date: Thu, 14 Oct 2021 23:39:32 +0000
+Message-ID: <141684.patch.61f3313bb017@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/85307133be5975d80e24e14a438447e7b38c8acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/61f3313bb0179c13060f06709648f3c09b1b5ed3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/readme_renderer/default.nix | 4 ++--
+ .../python-modules/djangorestframework/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/readme_renderer/default.nix b/pkgs/development/python-modules/readme_renderer/default.nix
-index 0d22a0c56c9f..43d1494a58b0 100644
---- a/pkgs/development/python-modules/readme_renderer/default.nix
-+++ b/pkgs/development/python-modules/readme_renderer/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index 66a57625b4a9..131be8781b36 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, django, isPy27 }:
  
  buildPythonPackage rec {
-   pname = "readme_renderer";
--  version = "29.0";
-+  version = "30.0";
-   disabled = pythonOlder "3.6";
+-  version = "3.12.2";
++  version = "3.12.4";
+   pname = "djangorestframework";
+   disabled = isPy27;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-kv1awr+Gd/MQ8zA6pLzludX58glKuYwp8TeR17gFo9s=";
-+    sha256 = "sha256-gplwDXqRDDBAcqdgHq+tpnEqWwEaIBOUF+Gx6fBGRdg=";
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = "django-rest-framework";
+     rev = version;
+-    sha256 = "y/dw6qIOc6NaNpBWJXDwHX9aFodgKv9rGKWQKS6STlk=";
++    sha256 = "sha256-FjMRfVyLmm5J9uOUTLZpO3Pvge3RoYnqIRvzMng7wZo=";
    };
  
-   propagatedBuildInputs = [
+   # Test settings are missing
