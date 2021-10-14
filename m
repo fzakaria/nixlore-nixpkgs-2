@@ -1,48 +1,36 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "lrewega" <lrewega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jetbrains.clion: `$LD_LIBRARY_PATH` leaks into projects as path to search libraries to link
-Date: Thu, 14 Oct 2021 03:26:16 +0000
-Message-ID: <141593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buf: 0.54.1 -> 1.0.0-rc7
+Date: Thu, 14 Oct 2021 03:39:02 +0000
+Message-ID: <141594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141593
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141594
+X-GitHub-Login: lrewega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+###### Motivation for this change
 
-JetBrains editors run with `$LD_LIBRARY_PATH=${stdenv.cc.cc.lib}:...` which result in project built under the editors (i.e. `make` in `clion`'s terminal) always picks up `libstdc++.so.6` from `stdenv.cc.cc.lib`.
-Even if the project is using for example `gcc11Stdenv`.
-This result in ABI conflict when the build executable runs, because other components - which built using `nix-build`, outside clion - use `libstdc++.so.6` from `gcc11Stdenv.cc.cc.lib`
+Bump version to latest 1.0.0 release candidate: https://github.com/bufbuild/buf/releases/tag/v1.0.0-rc7
 
-```
-/nix/store/7zrjn2j9z86s2ba6gw9dcj1g96crg1xz-gcc-9.2.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.29' not found (required by /nix/store/7rf5ciclwwzig5fjiv6bxnprbk9xb1ag-gtest-1.11.0/lib/libgtest.so.1.11.0)
-```
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/5724f5205cce3470f877ae3b807ea459c820ecd9/pkgs/applications/editors/jetbrains/common.nix#L79-L82
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-well, this might be tricky to prepare a small project
-
-### Expected behavior
-`stdenv.cc.cc.lib` needed to support `clion` itself, should not leak into projects it edits
-
-### Screenshots
-![](https://imgur.com/QAIHCe9.png)
-
-### Additional context
-I suspect `libsecret` and `libnotify` in `$LD_LIBRARY_PATH` are problematic too
-
-introduced in https://github.com/NixOS/nixpkgs/pull/24526 https://github.com/NixOS/nixpkgs/pull/36246 https://github.com/NixOS/nixpkgs/pull/47656 https://github.com/NixOS/nixpkgs/pull/134616
-
-### Notify maintainers
-@miltador @edwtjo 
-
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141593
+GitHub: https://github.com/NixOS/nixpkgs/pull/141594
+base-commit: 2fddb8bd5cfa9ffdeaf5648bbe1d197963c5ae15
