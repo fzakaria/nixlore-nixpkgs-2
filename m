@@ -1,34 +1,40 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.9 -> 5.14.12
-Date: Thu, 14 Oct 2021 07:51:55 +0000
-Message-ID: <141611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_xanmod: 5.14.9 -> 5.14.12
+Date: Thu, 14 Oct 2021 07:51:56 +0000
+Message-ID: <141611.patch.51f32e34abea@nixpkgs.nixlore.dev>
+In-Reply-To: <141611@nixpkgs.nixlore.dev>
+References: <141611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141611/commits/51f32e34abeaaafe72d4afcc4b23b0544a4bf828
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141611
-base-commit: b580b1fcdba7cf2c15ce559c8f3eb4825d6fd52d
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index 793579fd2c45..08ed46bb0d43 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.14.9";
++  version = "5.14.12";
+   release = "1";
+   suffix = "xanmod${release}-cacule";
+ in
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+     owner = "xanmod";
+     repo = "linux";
+     rev = modDirVersion;
+-    sha256 = "sha256-CMCZjuK9ofRup05l7HNg87jHTg4jOGrkmtvoxuNGwXE=";
++    sha256 = "sha256-JVTi319BLHM4CgF7KaN3C/92N4uwh59po1AcOinNpww=";
+   };
+ 
+   structuredExtraConfig = with lib.kernel; {
