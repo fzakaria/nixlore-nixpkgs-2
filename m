@@ -1,36 +1,35 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/unifi, unifi: add pennae to maintainers
-Date: Thu, 14 Oct 2021 16:13:07 +0000
-Message-ID: <141647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pennae
+Date: Thu, 14 Oct 2021 16:13:08 +0000
+Message-ID: <141647.patch.37a84c851155@nixpkgs.nixlore.dev>
+In-Reply-To: <141647@nixpkgs.nixlore.dev>
+References: <141647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141647/commits/37a84c851155ef711c19f2b624c15489fd60fe8f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@erictapen asked if we wanted to, and sounds like it might be a good idea
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141647
-base-commit: f3c66eae62e7a449582fff540a16df06ac7dd520
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 15de9bc00b44..6093288ec03d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8709,6 +8709,12 @@
+     githubId = 13225611;
+     name = "Nicolas Martin";
+   };
++  pennae = {
++    name = "pennae";
++    email = "github@quasiparticle.net";
++    github = "pennae";
++    githubId = 82953136;
++  };
+   p3psi = {
+     name = "Elliot Boo";
+     email = "p3psi.boo@gmail.com";
