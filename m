@@ -1,35 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 95.0.4638.40 -> 95.0.4638.49
-Date: Thu, 14 Oct 2021 18:00:40 +0000
-Message-ID: <141657.patch.d7e522e8032c@nixpkgs.nixlore.dev>
-In-Reply-To: <141657@nixpkgs.nixlore.dev>
-References: <141657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] preload: init at 0.6.4
+Date: Thu, 14 Oct 2021 18:02:54 +0000
+Message-ID: <141583.c943593721@nixpkgs.nixlore.dev>
+In-Reply-To: <141583@nixpkgs.nixlore.dev>
+References: <141583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141657/commits/d7e522e8032c1774cf65f0cb07ab935340971d7f
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#issuecomment-943593721
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+BTW there is a guideline about naming PRs and commits
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a7ef9e495b1b..d7fcd453b6d8 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "95.0.4638.40",
--    "sha256": "1v1n113rh5nzfbk5xaq4kp7fdg5n9rca978a9700nmrd0gqpd2hn",
--    "sha256bin64": "0xadlal8fb7hqjcq6d931if555spw72wa4d23m0fqcan31sky3i0",
-+    "version": "95.0.4638.49",
-+    "sha256": "11fiq6p2d99hl166pf39g83pk7m7ibi1zz19wj7qmcc7ql7006jz",
-+    "sha256bin64": "04s81fnr01jq74fpl5n6jg8iw5iw6sdwyz40zja68h1crxh5d6d6",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
+You can rename a commit using `git commit --amend` or `git rebase --interactive`. There are lots of tutorials and stuff about this.
+
+If you are unsure about if the PR should be reviewed now or its work in progress you can mark it as draft.
+
+Things can take a lot of time until merge, I already sent PRs that took over a month until merge.
