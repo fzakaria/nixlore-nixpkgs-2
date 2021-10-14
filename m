@@ -1,36 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.sympy: 1.8 -> 1.9
-Date: Thu, 14 Oct 2021 23:39:17 +0000
-Message-ID: <141684.patch.b9886b777d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.astroid: relax wrapt constraint, add typing-extensions
+Date: Thu, 14 Oct 2021 23:39:18 +0000
+Message-ID: <141684.patch.b26556aedf53@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b9886b777d4749933f79e844b059b9ab50c9c24c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/b26556aedf536efe09e20199f30e7c3b75727da8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sympy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/astroid/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
-index 0d9cf098e662..fcaa0bc27711 100644
---- a/pkgs/development/python-modules/sympy/default.nix
-+++ b/pkgs/development/python-modules/sympy/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index c79928e58e47..b6ba53055d36 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -1,10 +1,12 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pythonOlder
+ , isPyPy
+ , lazy-object-proxy
+ , wrapt
++, typing-extensions
+ , typed-ast
+ , pytestCheckHook
+ , setuptools-scm
+@@ -26,6 +28,14 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "sympy";
--  version = "1.8";
-+  version = "1.9";
+   SETUPTOOLS_SCM_PRETEND_VERSION=version;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ca588a9f6ce6a323c5592f9635159c2093572826668a1022c75c75bdf0297cb";
-+    sha256 = "c7a880e229df96759f955d4f3970d4cabce79f60f5b18830c08b90ce77cd5fdc";
-   };
++  patches = [
++    (fetchpatch {
++      # Allow wrapt 1.13 (https://github.com/PyCQA/astroid/pull/1203)
++      url = "https://github.com/PyCQA/astroid/commit/fd510e08c2ee862cd284861e02b9bcc9a7fd9809.patch";
++      sha256 = "1s10whslcqnyz251fb76qkc9p41gagxljpljsmw89id1wywmjib4";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+@@ -34,6 +44,8 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     lazy-object-proxy
+     wrapt
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    typing-extensions
+   ] ++ lib.optional (!isPyPy && pythonOlder "3.8") typed-ast;
  
-   checkInputs = [ glibcLocales ];
+   checkInputs = [
