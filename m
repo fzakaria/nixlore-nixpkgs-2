@@ -1,34 +1,93 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.ocrmypdf: 12.6.0 -> 12.7.0
-Date: Thu, 14 Oct 2021 01:31:14 +0000
-Message-ID: <141590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.ocrmypdf: 12.6.0 -> 12.7.0
+Date: Thu, 14 Oct 2021 01:31:15 +0000
+Message-ID: <141590.patch.dde1b5f2e005@nixpkgs.nixlore.dev>
+In-Reply-To: <141590@nixpkgs.nixlore.dev>
+References: <141590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141590/commits/dde1b5f2e00585904c7ed29dfef51ed3c018eadc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141590
-base-commit: d23016687118305980e5feacac9a8626687c6360
+ .../python-modules/ocrmypdf/default.nix       | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 7f2bcf27db08..b6aef62dd74d 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -3,9 +3,9 @@
+ , cffi
+ , coloredlogs
+ , fetchFromGitHub
+-, fetchpatch
+ , ghostscript
+ , img2pdf
++, importlib-metadata
+ , importlib-resources
+ , jbig2enc
+ , leptonica
+@@ -16,6 +16,7 @@
+ , pngquant
+ , pytest-xdist
+ , pytestCheckHook
++, pythonOlder
+ , reportlab
+ , setuptools
+ , setuptools-scm
+@@ -29,7 +30,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ocrmypdf";
+-  version = "12.6.0";
++  version = "12.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jbarlow83";
+@@ -41,7 +42,7 @@ buildPythonPackage rec {
+     extraPostFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    sha256 = "0zw7c6l9fkf128gxsbd7v4abazlxiygqys6627jpsjbmxg5jgp5w";
++    sha256 = "sha256-lpTuaZRrmFoKV1SAFoGpsYfPBkLB2+iB63fg3t9RC5o=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -56,12 +57,6 @@ buildPythonPackage rec {
+       tesseract = "${lib.getBin tesseract4}/bin/tesseract";
+       unpaper = "${lib.getBin unpaper}/bin/unpaper";
+     })
+-    # Fix support with pybind11 2.8.0
+-    # https://github.com/jbarlow83/OCRmyPDF/issues/843
+-    (fetchpatch {
+-      url = "https://github.com/jbarlow83/OCRmyPDF/commit/690f88119d3ec24b17ddd14bb44832954a452e48.patch";
+-      sha256 = "02z3jz85nmv1iilcp62hm5pyfgp6936ds67p1fhw49i8955q8pby";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -73,7 +68,6 @@ buildPythonPackage rec {
+     cffi
+     coloredlogs
+     img2pdf
+-    importlib-resources
+     pdfminer
+     pikepdf
+     pillow
+@@ -81,7 +75,11 @@ buildPythonPackage rec {
+     reportlab
+     setuptools
+     tqdm
+-  ];
++  ] ++ (lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ]) ++ (lib.optionals (pythonOlder "3.9") [
++    importlib-resources
++  ]);
+ 
+   checkInputs = [
+     pytest-xdist
