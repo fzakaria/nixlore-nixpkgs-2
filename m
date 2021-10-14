@@ -1,35 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.libarchive-c: reenable test_custom-writer_and_stream_reader
-Date: Thu, 14 Oct 2021 23:39:50 +0000
-Message-ID: <141684.patch.bd601e689b47@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.accupy: fix tests
+Date: Thu, 14 Oct 2021 23:39:51 +0000
+Message-ID: <141684.patch.53733b032fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/bd601e689b470f44820e7eec6e07af12cdf81b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684/commits/53733b032fe8f1a009d99be425774b93f97f4ea4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests now segfault when the test is missing.
+Test directory was removed from PyPi tarball.
 ---
- pkgs/development/python-modules/libarchive-c/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ .../development/python-modules/accupy/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libarchive-c/default.nix b/pkgs/development/python-modules/libarchive-c/default.nix
-index 48262398fcbf..7c33652c0ea5 100644
---- a/pkgs/development/python-modules/libarchive-c/default.nix
-+++ b/pkgs/development/python-modules/libarchive-c/default.nix
-@@ -38,11 +38,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/accupy/default.nix b/pkgs/development/python-modules/accupy/default.nix
+index 24ba30c04ee8..fff517c84fbe 100644
+--- a/pkgs/development/python-modules/accupy/default.nix
++++ b/pkgs/development/python-modules/accupy/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pythonOlder
+ , mpmath
+ , numpy
+@@ -11,17 +11,19 @@
+ , pytestCheckHook
+ , matplotlib
+ , dufte
+-, isPy27
++, perfplot
+ }:
  
--  disabledTests = lib.optionals (pythonAtLeast "3.9") [
--    # causes python3.9 to segfault
--    "test_custom_writer_and_stream_reader"
--  ];
--
-   meta = with lib; {
-     homepage = "https://github.com/Changaco/python-libarchive-c";
-     description = "Python interface to libarchive";
+ buildPythonPackage rec {
+   pname = "accupy";
+   version = "0.3.6";
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ad408f2937c22a0628fa8a73856e813c825064a14240cbfd64337d2a45a756c3";
++  src = fetchFromGitHub {
++    owner = "nschloe";
++    repo = pname;
++    rev = version;
++    sha256 = "0sxkwpp2xy2jgakhdxr4nh1cspqv8l89kz6s832h05pbpyc0n767";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,6 +41,7 @@ buildPythonPackage rec {
+   ] ++ lib.optional (pythonOlder "3.8") importlib-metadata;
+ 
+   checkInputs = [
++    perfplot
+     pytestCheckHook
+     matplotlib
+     dufte
