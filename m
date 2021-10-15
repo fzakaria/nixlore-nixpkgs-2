@@ -1,38 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] mesa: include /run/opengl-driver/lib in gbm path
-Date: Fri, 15 Oct 2021 13:36:13 +0000
-Message-ID: <141768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: add support for locating gdm's through /run/opengl-driver/lib
+Date: Fri, 15 Oct 2021 13:36:14 +0000
+Message-ID: <141768.patch.5dbd3048b386@nixpkgs.nixlore.dev>
+In-Reply-To: <141768@nixpkgs.nixlore.dev>
+References: <141768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768/commits/5dbd3048b386cdffcc085ba153336a65be755f50
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Follow up to: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-944078514
-
 This should allow for non-mesa dri gdm backends to be discovered.
 E.g. nvidia's new gdm backend
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141768
-base-commit: ca9fb66e8a02bfe62815ba20103aa044ca5d71e6
+ pkgs/development/libraries/mesa/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 035ff3b6e9c3..6ab4320ff417 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -123,6 +123,11 @@ self = stdenv.mkDerivation {
+     "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+     "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+     "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
++
++    # To enable non-mesa gdm backends to be found (e.g. Nvidia)
++    # The default path is ${placeholder "out"}/lib/gbm, however
++    # libgbm.so gets installed under $out/lib
++    "-Dgbm-backends-path=/run/opengl-driver/lib:${placeholder "out"}/lib/gbm:${placeholder "out"}/lib"
+   ] ++ optionals stdenv.isLinux [
+     "-Dglvnd=true"
+   ] ++ optionals enableOpenCL [
