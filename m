@@ -1,17 +1,27 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] connect-tunnel: init at 12.41.01005
-Date: Fri, 15 Oct 2021 22:11:03 +0000
-Message-ID: <141373.c944758503@nixpkgs.nixlore.dev>
-In-Reply-To: <141373@nixpkgs.nixlore.dev>
-References: <141373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] lib/meta: add getLicenseFromSpdxId function
+Date: Fri, 15 Oct 2021 23:47:38 +0000
+Message-ID: <141221.rc730174965@nixpkgs.nixlore.dev>
+In-Reply-To: <141221.rc729930253@nixpkgs.nixlore.dev>
+References: <141221@nixpkgs.nixlore.dev> <141221.rc729930253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141373#issuecomment-944758503
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141221#discussion_r730174965
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I found out that (with the dirty symlinks) the VPN part of this program doesn't work. I have no idea why. It seems it's going to connect, but at the final step at doesn't, it's "disconnected" and there is no prompt explaining why.
-Here are the logs from the program:
-[ConnectTunnel-20211015_at_235346.txt](https://github.com/NixOS/nixpkgs/files/7356212/ConnectTunnel-20211015_at_235346.txt)
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -99,4 +99,33 @@ rec {
+> [...]
+> +    in licstr:
+> +      spdxLicenses.${licstr}
+> +      or (let
+> +        matchPlus = builtins.match "(.*[^+])\\+" licstr;
+> +        licstrNoPlus = builtins.head matchPlus;
+> +      in
+> +        if matchPlus != null && builtins.hasAttr licstrNoPlus spdxLicenses
+> +        then spdxLicenses.${licstrNoPlus}
+
+Taking a closer look, I'm not sure if we should do anything like this. Because this code is just meant to be at translation from a string to a license attribute set in Nix, it shouldn't do any interpreting of what the string means. And this seems to be very hairy, e.g. what if someone specifies `"AFL-2.0+"`, but our license list just specifies the individual versions `"AFL-2.0"`, `"AFL-2.1"` and `"AFL-3.0"`. Now with this current code it would choose `"AFL-2.0"`, even though the others are also AFL-2.0+. But also, this changes the meaning of the license, because `"AFL-2.0"` really means `"AFL-2.0-only"` if I read the spec correctly, which is different than `"AFL-2.0+"` which really means `"AFL-2.0-or-later"`.
