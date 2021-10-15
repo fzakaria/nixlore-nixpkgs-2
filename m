@@ -1,22 +1,38 @@
-From: "GustavoPeredo" <GustavoPeredo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] preload: init at 0.6.4
-Date: Fri, 15 Oct 2021 13:35:29 +0000
-Message-ID: <141583.rc729824578@nixpkgs.nixlore.dev>
-In-Reply-To: <141583.rc729818321@nixpkgs.nixlore.dev>
-References: <141583@nixpkgs.nixlore.dev> <141583.rc729818321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] mesa: include /run/opengl-driver/lib in gbm path
+Date: Fri, 15 Oct 2021 13:36:13 +0000
+Message-ID: <141768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#discussion_r729824578
-X-GitHub-Login: GustavoPeredo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/preload/default.nix b/pkgs/misc/preload/default.nix
-> @@ -94,6 +100,23 @@ stdenv.mkDerivation rec {
->      "sysconfdir=${placeholder "out"}/etc/conf.d"
->      "localstatedir=."
->    ];
-> +=======
+###### Motivation for this change
+Follow up to: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-944078514
 
-Yes :( :(, I'm fixing it right now
+This should allow for non-mesa dri gdm backends to be discovered.
+E.g. nvidia's new gdm backend
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141768
+base-commit: ca9fb66e8a02bfe62815ba20103aa044ca5d71e6
