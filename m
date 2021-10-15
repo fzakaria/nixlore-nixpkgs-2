@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: clean up fedorahosted.org URLs
-Date: Fri, 15 Oct 2021 16:19:23 +0000
-Message-ID: <139977.c944428865@nixpkgs.nixlore.dev>
-In-Reply-To: <139977@nixpkgs.nixlore.dev>
-References: <139977@nixpkgs.nixlore.dev>
+Subject: Re: prometheus: 2.30.x
+Date: Fri, 15 Oct 2021 19:09:41 +0000
+Message-ID: <139619.c944573853@nixpkgs.nixlore.dev>
+In-Reply-To: <139619@nixpkgs.nixlore.dev>
+References: <139619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139977#issuecomment-944428865
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139619#issuecomment-944573853
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-suds should be updated to use https://github.com/suds-community/suds
-
-they're in the process of claiming the suds pypi page https://github.com/pypa/pypi-support/issues/1338
+Related: #141477
