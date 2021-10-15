@@ -1,22 +1,19 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
-Date: Fri, 15 Oct 2021 03:35:43 +0000
-Message-ID: <139354.rc729501016@nixpkgs.nixlore.dev>
-In-Reply-To: <139354.rc729498911@nixpkgs.nixlore.dev>
-References: <139354@nixpkgs.nixlore.dev> <139354.rc729498911@nixpkgs.nixlore.dev>
+Date: Fri, 15 Oct 2021 03:45:20 +0000
+Message-ID: <139354.c943961731@nixpkgs.nixlore.dev>
+In-Reply-To: <139354@nixpkgs.nixlore.dev>
+References: <139354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#discussion_r729501016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-943961731
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -284,6 +284,10 @@ in
->        source = "${nvidia_x11.bin}/share/nvidia/nvidia-application-profiles-rc";
->      };
->  
-> +    # 'nvidia_x11' installs it's files to /run/opengl-driver/...
+@tfmoraes sounds about right. I think we should consider having another module option somewhere to enable "installing" a different `egl-wayland` to that dir with a higher priority than the nvidia driver.
 
-okay, actually fixed now
+That way the nvidia driver can do what it is supposed to do, but NixOS users have an option for overriding that by getting their own egl-wayland loaded first.
+
+But, that can definitely be separate, presumably making your JSON lexi-sort before "10_nvidia_wayland.json" would enable your exact setup to continue, even with this PR.
