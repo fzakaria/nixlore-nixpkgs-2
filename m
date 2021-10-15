@@ -1,48 +1,63 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] nixos/acme: add an option for reloading systemd services after renewal
-Date: Fri, 15 Oct 2021 05:20:49 +0000
-Message-ID: <141711.patch.46322757400f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] nixos/openldap: run in foreground mode
+Date: Fri, 15 Oct 2021 05:20:50 +0000
+Message-ID: <141711.patch.658477a4ab85@nixpkgs.nixlore.dev>
 In-Reply-To: <141711@nixpkgs.nixlore.dev>
 References: <141711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141711/commits/46322757400f8c0702661a0b0c55fc3ee4c19cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141711/commits/658477a4ab8524482974a611018a7325f3867978
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/acme.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ nixos/modules/services/databases/openldap.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index f522b7c4128b..20f45042c43f 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -304,6 +304,9 @@ let
-           if [ -e renewed ]; then
-             rm renewed
-             ${data.postRun}
-+            ${optionalString (data.reloadServices != [])
-+                "systemctl --no-block try-reload-or-restart ${escapeShellArgs data.reloadServices}"
-+            }
-           fi
-         '');
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+index 2c1e25d43084..af2d5ef49562 100644
+--- a/nixos/modules/services/databases/openldap.nix
++++ b/nixos/modules/services/databases/openldap.nix
+@@ -208,8 +208,7 @@ in {
+         default = null;
+         description = ''
+           Use this config directory instead of generating one from the
+-          <literal>settings</literal> option. Overrides all NixOS settings. If
+-          you use this option,ensure `olcPidFile` is set to `/run/slapd/slapd.conf`.
++          <literal>settings</literal> option. Overrides all NixOS settings.
+         '';
+         example = "/var/db/slapd.d";
        };
-@@ -464,6 +467,15 @@ let
-         description = "Group running the ACME client.";
+@@ -259,7 +258,6 @@ in {
+       attrs = {
+         objectClass = "olcGlobal";
+         cn = "config";
+-        olcPidFile = "/run/slapd/slapd.pid";
        };
+       children."cn=schema".attrs = {
+         cn = "schema";
+@@ -286,9 +284,6 @@ in {
+           chown -R "${cfg.user}:${cfg.group}" ${dataDir}
+         '';
+       in ''
+-        mkdir -p /run/slapd
+-        chown -R "${cfg.user}:${cfg.group}" /run/slapd
+-
+         mkdir -p ${lib.escapeShellArg configDir} ${lib.escapeShellArgs (lib.attrValues dataDirs)}
+         chown "${cfg.user}:${cfg.group}" ${lib.escapeShellArg configDir} ${lib.escapeShellArgs (lib.attrValues dataDirs)}
  
-+      reloadServices = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          The list of systemd services to call <code>systemctl try-reload-or-restart</code>
-+          on.
-+        '';
-+      };
-+
-       postRun = mkOption {
-         type = types.lines;
-         default = "";
+@@ -303,11 +298,9 @@ in {
+       '';
+       serviceConfig = {
+         ExecStart = lib.escapeShellArgs ([
+-          "${openldap}/libexec/slapd" "-u" cfg.user "-g" cfg.group "-F" configDir
++          "${openldap}/libexec/slapd" "-d" "0" "-u" cfg.user "-g" cfg.group "-F" configDir
+           "-h" (lib.concatStringsSep " " cfg.urlList)
+         ]);
+-        Type = "forking";
+-        PIDFile = cfg.settings.attrs.olcPidFile;
+       };
+     };
+ 
