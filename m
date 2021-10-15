@@ -1,31 +1,42 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmi@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove useless `owner` attribute.
-Date: Fri, 15 Oct 2021 09:45:23 +0000
-Message-ID: <141740.patch.536c98518720@nixpkgs.nixlore.dev>
-In-Reply-To: <141740@nixpkgs.nixlore.dev>
-References: <141740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agebox: 0.6.0 -> 0.6.1
+Date: Fri, 15 Oct 2021 09:47:35 +0000
+Message-ID: <141741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740/commits/536c9851872081e2dac4c0477cfbe851b72379c4
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141741
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/python-modules/alectryon/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
-index d4c05f52ad1a..08fcd9f9651f 100644
---- a/pkgs/development/python-modules/alectryon/default.nix
-+++ b/pkgs/development/python-modules/alectryon/default.nix
-@@ -3,7 +3,6 @@
- 
- buildPythonPackage rec {
-   pname = "alectryon";
--  owner = "cpitclaudel";
-   version = "1.4.0";
- 
-   src = fetchPypi {
+https://github.com/slok/agebox/releases/tag/v0.6.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- agebox
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141741
+base-commit: 329f38c54f59aa9fb065e8dfa40231432fb2e660
