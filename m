@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] perlPackages.SpreadsheetCSV: init at 0.20
-Date: Fri, 15 Oct 2021 04:18:37 +0000
-Message-ID: <141704.patch.603506fb174c@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] perlPackages.FilechmodRecursive: init at 1.0.3
+Date: Fri, 15 Oct 2021 04:18:38 +0000
+Message-ID: <141704.patch.f5667e48dd31@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/603506fb174c05f48c4e940103c002649aad00d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/f5667e48dd31bad85b7aa5052a153886f4687ed8
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index df4c826a044f..b3609954d038 100644
+index b3609954d038..bc9ccba8c315 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -19238,6 +19238,21 @@ let
+@@ -8099,6 +8099,21 @@ let
      };
    };
  
-+  SpreadsheetCSV = buildPerlPackage {
-+    pname = "Spreadsheet-CSV";
-+    version = "0.20";
++  FilechmodRecursive = buildPerlPackage {
++    pname = "File-chmod-Recursive";
++    version = "1.0.3";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DD/DDICK/Spreadsheet-CSV-0.20.tar.gz";
-+      sha256 = "070bb252a8fe8b938a1ce4fc90525f833d4e619b6d4673b0ae0a23408d514ab6";
++      url = "mirror://cpan/authors/id/M/MI/MITHUN/File-chmod-Recursive-v1.0.3.tar.gz";
++      sha256 = "9348ca5c5b88deadcc483b9399ef7c2e0fc2504f9058db65f3c3c53c41139aa7";
 +    };
-+    nativeBuildInputs = [ CGI ];
-+    propagatedBuildInputs = [ ArchiveZip SpreadsheetParseExcel TextCSV_XS XMLParser ];
++    propagatedBuildInputs = [ Filechmod ];
 +    meta = {
-+      description = "Drop-in replacement for Text::CSV_XS with spreadsheet support";
++      homepage = "https://github.com/mithun/perl-file-chmod-recursive";
++      description = "Run chmod recursively against directories";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   SpreadsheetParseExcel = buildPerlPackage {
-     pname = "Spreadsheet-ParseExcel";
-     version = "0.65";
+   FileCopyRecursive = buildPerlPackage {
+     pname = "File-Copy-Recursive";
+     version = "0.45";
