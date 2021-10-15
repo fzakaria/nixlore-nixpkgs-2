@@ -1,117 +1,113 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] curaByDagoma: broken removed
-Date: Fri, 15 Oct 2021 19:20:43 +0000
-Message-ID: <141794.patch.ce4b5e012b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] cura_stable: removed broken
+Date: Fri, 15 Oct 2021 19:20:44 +0000
+Message-ID: <141794.patch.d5e6a9cbb070@nixpkgs.nixlore.dev>
 In-Reply-To: <141794@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/ce4b5e012b535412f678c07599c8a60f62943fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/d5e6a9cbb070ee7ebb3ed9cedebc77bff421c3d9
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/curabydagoma/default.nix             | 78 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 80 deletions(-)
- delete mode 100644 pkgs/applications/misc/curabydagoma/default.nix
+ pkgs/applications/misc/cura/stable.nix | 73 --------------------------
+ pkgs/top-level/all-packages.nix        |  3 --
+ 2 files changed, 76 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cura/stable.nix
 
-diff --git a/pkgs/applications/misc/curabydagoma/default.nix b/pkgs/applications/misc/curabydagoma/default.nix
+diff --git a/pkgs/applications/misc/cura/stable.nix b/pkgs/applications/misc/cura/stable.nix
 deleted file mode 100644
-index a8d041de1079..000000000000
---- a/pkgs/applications/misc/curabydagoma/default.nix
+index 5383cbe9a23a..000000000000
+--- a/pkgs/applications/misc/cura/stable.nix
 +++ /dev/null
-@@ -1,78 +0,0 @@
--{ stdenv, runtimeShell, lib, fetchurl, python2Packages, unzip }:
--
--# This package uses a precompiled "binary" distribution of CuraByDagoma,
--# distributed by the editor.
--#
--# To update the package, follow the links on https://dist.dagoma.fr/:
--# * Cura By Dagoma
--# * Linux
--# * 64 bits
--# * Genric archive
--#
--# I made the arbitrary choice to compile this package only for x86_64.
--# I guess people owning a 3D printer generally don't use i686.
--# If, however, someone needs it, we certainly can find a solution.
--
+@@ -1,73 +0,0 @@
+-{ lib, stdenv, python27Packages, curaengine, makeDesktopItem, fetchurl }:
 -let
--  pythonPackages = python2Packages;
--in stdenv.mkDerivation rec {
--  pname = "curabydagoma";
--  # Version is the date, UNIX format
--  version = "1520506579";
--  # Hash of the user's choice: os, arch, package type...
--  hash = "58228cce5bbdcf764b7116850956f1e5";
+-  py = python27Packages;
+-  version = "15.04";
+-in
+-stdenv.mkDerivation rec {
+-  pname = "cura";
+-  inherit version;
 -
 -  src = fetchurl {
--    url = "https://dist.dagoma.fr/get/zip/CuraByDagoma/${version}/${hash}";
--    sha256 = "16wfipdyjkf6dq8awjzs4zgkmqk6230277mf3iz8swday9hns8pq";
+-    url = "https://github.com/daid/Cura/archive/${version}.tar.gz";
+-    sha256 = "0xbjvzhp8wzq9lnpmcg1fjf7j5h39bj5463sd5c8jzdjl96izizl";
 -  };
--  unpackCmd = "unzip $curSrc && tar zxf CuraByDagoma_amd64.tar.gz";
--  nativeBuildInputs = [ unzip ];
--  buildInputs = [ pythonPackages.python pythonPackages.pyopengl pythonPackages.wxPython pythonPackages.pyserial pythonPackages.numpy ];
 -
--  # Compile all pyc files because the included pyc files may be older than the
--  # py files. However, Python doesn't realize that because the packages
--  # have all dates set to epoch.
--  buildPhase = ''
--    python -m compileall -f curabydago
--  '';
+-  desktopItem = makeDesktopItem {
+-    name = "Cura";
+-    exec = "cura";
+-    icon = "cura";
+-    comment = "Cura";
+-    desktopName = "Cura";
+-    genericName = "3D printing host software";
+-    categories = "GNOME;GTK;Utility;";
+-  };
 -
--  # * Simply copy the stuff there
--  # * Create an executable with the correct path etc
--  # * Create a .desktop file to have a launcher in the desktop environments
+-  python_deps = with py; [ pyopengl pyserial numpy wxPython30 power setuptools ];
+-
+-  pythonPath = python_deps;
+-
+-  propagatedBuildInputs = python_deps;
+-
+-  buildInputs = [ curaengine py.wrapPython ];
+-
+-  configurePhase = "";
+-  buildPhase = "";
+-
+-  patches = [ ./numpy-cast.patch ];
+-
 -  installPhase = ''
--    mkdir $out
--    cp -r * $out/
+-    # Install Python code.
+-    site_packages=$out/lib/python2.7/site-packages
+-    mkdir -p $site_packages
+-    cp -r Cura $site_packages/
 -
--    mkdir $out/bin
--    cat > $out/bin/curabydago <<EOF
--    #!${runtimeShell}
--    export PYTHONPATH=$PYTHONPATH
--    ${pythonPackages.python.interpreter} $out/curabydago/cura.py
--    EOF
--    chmod a+x $out/bin/curabydago
+-    # Install resources.
+-    resources=$out/share/cura
+-    mkdir -p $resources
+-    cp -r resources/* $resources/
+-    sed -i 's|os.path.join(os.path.dirname(__file__), "../../resources")|"'$resources'"|g' $site_packages/Cura/util/resources.py
 -
--    mkdir -p $out/share/applications
--    cat > $out/share/applications/curabydago.desktop <<EOF
--    [Desktop Entry]
--    Type=Application
--    Name=Cura-by-dagoma
--    Comment=CuraByDagoma is a fork of Legacy Cura made by Dagoma for its own printers.
--    Icon=$out/curabydago/resources/images/cura.ico
--    Exec=$out/bin/curabydago
--    Path=$out/
--    StartupNotify=true
--    Terminal=false
--    Categories=GNOME;GTK;Utility;
--    EOF
+-    # Install executable.
+-    mkdir -p $out/bin
+-    cp Cura/cura.py $out/bin/cura
+-    chmod +x $out/bin/cura
+-    sed -i 's|#!/usr/bin/python|#!/usr/bin/env python|' $out/bin/cura
+-    wrapPythonPrograms
 -
+-    # Make it find CuraEngine.
+-    echo "def getEngineFilename(): return '${curaengine}/bin/CuraEngine'" >> $site_packages/Cura/util/sliceEngine.py
+-
+-    # Install desktop item.
+-    mkdir -p "$out"/share/applications
+-    cp "$desktopItem"/share/applications/* "$out"/share/applications/
+-    mkdir -p "$out"/share/icons
+-    ln -s "$resources/images/c.png" "$out"/share/icons/cura.png
 -  '';
 -
 -  meta = with lib; {
--    description = "Slicer for 3D printers built by Dagoma";
--    homepage = "https://dagoma.fr/cura-by-dagoma.html";
+-    description = "3D printing host software";
+-    homepage = "https://github.com/daid/Cura";
 -    license = licenses.agpl3;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ tiramiseb ];
+-    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e334da32b4f4..93f3952eda59 100644
+index 93f3952eda59..ca1c840b3ad2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27771,8 +27771,6 @@ with pkgs;
+@@ -27759,9 +27759,6 @@ with pkgs;
+   slic3r = callPackage ../applications/misc/slic3r { };
  
-   curaLulzbot = libsForQt5.callPackage ../applications/misc/cura/lulzbot/default.nix { };
+   curaengine_stable = callPackage ../applications/misc/curaengine/stable.nix { };
+-  cura_stable = callPackage ../applications/misc/cura/stable.nix {
+-    curaengine = curaengine_stable;
+-  };
  
--  curaByDagoma = callPackage ../applications/misc/curabydagoma { };
--
-   peru = callPackage ../applications/version-management/peru {};
+   curaengine = callPackage ../applications/misc/curaengine { inherit (python3.pkgs) libarcus; };
  
-   petrinizer = haskellPackages.callPackage ../applications/science/logic/petrinizer {};
