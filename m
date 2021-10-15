@@ -1,40 +1,33 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gdm: remove obsolete pulseaudio module
-Date: Fri, 15 Oct 2021 13:51:18 +0000
-Message-ID: <141770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gdm: remove obsolete pulseaudio module
+Date: Fri, 15 Oct 2021 13:51:19 +0000
+Message-ID: <141770.patch.a3d711f4e1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <141770@nixpkgs.nixlore.dev>
+References: <141770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141770/commits/a3d711f4e1d99a5b11428c868b4701eeb18b6102
 X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 PulseAudio 14.0 has deprecated that module and moved its functionality into
-the core, it does nothing other than printing an error at every start.
-
-
-###### Things done
-
-Just removed the module as per PulseAudio's [14.0 release documentation](https://www.freedesktop.org/wiki/Software/PulseAudio/Notes/14.0/#module-rescue-streamsisdeprecatedfunctionalitymovedtothecore).
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the core, it does nothing other than
+printing an error at every start.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141770
-base-commit: dcfa5952754e5cc6cbbf7df40b62aabb3792bdc9
+ nixos/modules/services/x11/display-managers/gdm.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+index 4f57f9abd06e..e036c684c886 100644
+--- a/nixos/modules/services/x11/display-managers/gdm.nix
++++ b/nixos/modules/services/x11/display-managers/gdm.nix
+@@ -26,7 +26,6 @@ let
+     load-module module-udev-detect
+     load-module module-native-protocol-unix
+     load-module module-default-device-restore
+-    load-module module-rescue-streams
+     load-module module-always-sink
+     load-module module-intended-roles
+     load-module module-suspend-on-idle
