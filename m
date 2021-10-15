@@ -1,17 +1,15 @@
-From: "inkpot-monkey" <inkpot-monkey@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Netfilter packages/updates
-Date: Fri, 15 Oct 2021 14:45:06 +0000
-Message-ID: <140994.c944359506@nixpkgs.nixlore.dev>
-In-Reply-To: <140994@nixpkgs.nixlore.dev>
-References: <140994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
+Date: Fri, 15 Oct 2021 15:02:00 +0000
+Message-ID: <140564.c944372679@nixpkgs.nixlore.dev>
+In-Reply-To: <140564@nixpkgs.nixlore.dev>
+References: <140564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994#issuecomment-944359506
-X-GitHub-Login: inkpot-monkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#issuecomment-944372679
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm these checks seem to still be going. Any idea why @fpletz @Izorkin ? 
-
-Havnt been able to check anything other than x86_64 but they are all building on my machine
+See also #141772 fixing the jupyter extension load. This prevents the nagging but non fatal jupyter extension load failure message.
