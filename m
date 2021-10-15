@@ -1,37 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovide: "Wayland-1.19.0 is marked as broken, refusing to evaluate." failing to build/install on nixpkgs-unstable
-Date: Fri, 15 Oct 2021 18:18:57 +0000
-Message-ID: <141788.c944503946@nixpkgs.nixlore.dev>
-In-Reply-To: <141788@nixpkgs.nixlore.dev>
-References: <141788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.73.0
+Date: Fri, 15 Oct 2021 18:21:18 +0000
+Message-ID: <141763.c944505575@nixpkgs.nixlore.dev>
+In-Reply-To: <141763@nixpkgs.nixlore.dev>
+References: <141763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141788#issuecomment-944503946
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141763#issuecomment-944505575
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try this?
-```patch
---- a/pkgs/applications/editors/neovim/neovide/default.nix
-+++ b/pkgs/applications/editors/neovim/neovide/default.nix
-@@ -17,6 +17,8 @@
- , makeFontsConf
- , libglvnd
- , libxkbcommon
-+, stdenv
-+, enableWayland ? !stdenv.isDarwin
- , wayland
- , xorg
- }:
-@@ -98,7 +100,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postFixup = ''
-       wrapProgram $out/bin/neovide \
--        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd libxkbcommon wayland xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ]}
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath ([ libglvnd libxkbcommon xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ] ++ lib.optional enableWayland wayland)}
-     '';
- 
-   postInstall = ''
-```
+Out of curiosity: what's still missing in the 'from source' build?
