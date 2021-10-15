@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Fri, 15 Oct 2021 10:24:50 +0000
-Message-ID: <140792.rc729704343@nixpkgs.nixlore.dev>
-In-Reply-To: <140792.rc729681840@nixpkgs.nixlore.dev>
-References: <140792@nixpkgs.nixlore.dev> <140792.rc729681840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.multidict: improve expression
+Date: Fri, 15 Oct 2021 12:17:30 +0000
+Message-ID: <140724.c944250639@nixpkgs.nixlore.dev>
+In-Reply-To: <140724@nixpkgs.nixlore.dev>
+References: <140724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r729704343
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140724#issuecomment-944250639
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-> @@ -209,11 +209,67 @@ rec {
-> [...]
-> +                # straightforward - the attrset returned by getContext
-> +                # contains only references to derivations' .drv-paths,
-> +                # not their output paths. In order to "convert" them,
-> +                # we try to extract the corresponding paths from the
-> +                # original string using regex.
-> +                virtualisation.additionalPaths =
-> +                  let
-> +                    context = builtins.getContext testScript';
-
-Fyi, I'm moving some test files to avoid clutter. As mentioned, you probably want to avoid those files anyway. #141746
+Sorry, I had too many things to keep track of and missed this.
