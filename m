@@ -1,15 +1,32 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ms-python.python: fix #139813 and #137314 (lttng-ust and libstdc++ errors)
-Date: Fri, 15 Oct 2021 15:02:00 +0000
-Message-ID: <140564.c944372679@nixpkgs.nixlore.dev>
-In-Reply-To: <140564@nixpkgs.nixlore.dev>
-References: <140564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Netfilter packages/updates
+Date: Fri, 15 Oct 2021 15:06:24 +0000
+Message-ID: <140994.rc729904466@nixpkgs.nixlore.dev>
+In-Reply-To: <140994.patch.5fab3c9f720b@nixpkgs.nixlore.dev>
+References: <140994@nixpkgs.nixlore.dev> <140994.patch.5fab3c9f720b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140564#issuecomment-944372679
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994#discussion_r729904466
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #141772 fixing the jupyter extension load. This prevents the nagging but non fatal jupyter extension load failure message.
+> diff --git a/pkgs/os-specific/linux/arptables/default.nix b/pkgs/os-specific/linux/arptables/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchzip }:
+> +let
+> +  pname = "arptables";
+> +  version = "0.0.5";
+> +in
+> +stdenv.mkDerivation  {
+> +  inherit pname;
+> +  inherit version;
+
+Same for other packages.
+
+```suggestion
+stdenv.mkDerivation rec {
+  pname = "arptables";
+  version = "0.0.5";
+```
