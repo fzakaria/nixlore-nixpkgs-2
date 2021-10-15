@@ -1,31 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skawarePackages man page updates
-Date: Fri, 15 Oct 2021 23:15:37 +0000
-Message-ID: <141791.c944800956@nixpkgs.nixlore.dev>
-In-Reply-To: <141791@nixpkgs.nixlore.dev>
-References: <141791@nixpkgs.nixlore.dev>
+Subject: `isl` tarball hosting on isl.gforge.inria.fr was shut down
+Date: Fri, 15 Oct 2021 23:21:14 +0000
+Message-ID: <141819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141791#issuecomment-944800956
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141819
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141791` at 0a7d12bf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`isl` tarball hosting on isl.gforge.inria.fr was shut down.
+See also: https://groups.google.com/g/isl-development/c/JGaMo2VUu_8
 
-  3 packages built successfully:
+### Steps To Reproduce
+There may not yet be any consequences.
 
-- execline-man-pages (skawarePackages.execline-man-pages)
-- s6-man-pages (skawarePackages.s6-man-pages)
-- s6-networking-man-pages (skawarePackages.s6-networking-man-pages)
+### Expected behavior
+The source urls in
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/isl/
+need to be replaced by some working mirror.
 
---------
+### Notify maintainers
+@veehaitch 
+@raboof
 
-Result of `nixpkgs-review pr 141791` at 0a7d12bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I hope that I pinged relevant people :wink:
 
-  3 packages built successfully:
-
-- execline-man-pages (skawarePackages.execline-man-pages)
-- s6-man-pages (skawarePackages.s6-man-pages)
-- s6-networking-man-pages (skawarePackages.s6-networking-man-pages)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141819
