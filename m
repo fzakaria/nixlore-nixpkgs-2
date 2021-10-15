@@ -1,12 +1,12 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] crater: init at 4.2.0
-Date: Fri, 15 Oct 2021 23:59:34 +0000
-Message-ID: <141822.patch.0a413003e75b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/crater: init module
+Date: Fri, 15 Oct 2021 23:59:35 +0000
+Message-ID: <141822.patch.e04fe1426161@nixpkgs.nixlore.dev>
 In-Reply-To: <141822@nixpkgs.nixlore.dev>
 References: <141822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141822/commits/0a413003e75b9bc4cc65ec5b390bf0f6641e9d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141822/commits/e04fe14261610bb29eec4be9bd6fd58a9311e036
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,109 +14,172 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Techjar <tecknojar@gmail.com>
 Co-authored-by: Aaron Andersen <aaron@fosslib.net>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/servers/web-apps/crater/default.nix      | 56 +++++++++++++++++++
- .../web-apps/crater/remove-getpath.patch      | 17 ++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 75 insertions(+)
- create mode 100644 pkgs/servers/web-apps/crater/default.nix
- create mode 100644 pkgs/servers/web-apps/crater/remove-getpath.patch
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/web-apps/crater.nix | 119 +++++++++++++++++++++
+ pkgs/servers/web-apps/crater/default.nix   |   6 +-
+ 3 files changed, 124 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/crater.nix
 
-diff --git a/pkgs/servers/web-apps/crater/default.nix b/pkgs/servers/web-apps/crater/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index df35a57d047f..8edd1731d0dc 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -967,6 +967,7 @@
+   ./services/web-apps/bookstack.nix
+   ./services/web-apps/calibre-web.nix
+   ./services/web-apps/convos.nix
++  ./services/web-apps/crater.nix
+   ./services/web-apps/cryptpad.nix
+   ./services/web-apps/dex.nix
+   ./services/web-apps/discourse.nix
+diff --git a/nixos/modules/services/web-apps/crater.nix b/nixos/modules/services/web-apps/crater.nix
 new file mode 100644
-index 000000000000..638cfdfe034f
+index 000000000000..b2bca40fb4cc
 --- /dev/null
-+++ b/pkgs/servers/web-apps/crater/default.nix
-@@ -0,0 +1,56 @@
-+{ pkgs, lib, stdenv, fetchzip, nixosTests, dataDir ? "/var/lib/crater" }:
++++ b/nixos/modules/services/web-apps/crater.nix
+@@ -0,0 +1,119 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "crater";
-+  version = "4.2.0";
++let
++  inherit (lib) mkDefault mkEnableOption mkIf mkOption types;
 +
-+  src = fetchzip {
-+    url = "https://craterapp.com/downloads/file/${version}";
-+    sha256 = "sha256-7nqr4GtvW5m3qu6LJhulBbe+X7k1Thifa/X2aXFHz3Y=";
-+    # postFetch is necessary because the downloaded file does not match the
-+    # filename in the URL since it is a redirect. fetchzip attempts to wrongly use
-+    # this name.
-+    postFetch = ''unzip $downloadedFile -d $out '';
++  cfg = config.services.crater;
++  fpm = config.services.phpfpm.pools.crater;
++  package = pkgs.crater.override { dataDir = cfg.dataDir; };
++in
++{
++  options.services.crater = {
++
++    enable = mkEnableOption "Crater";
++
++    user = mkOption {
++      default = "crater";
++      description = "User crater runs as.";
++      type = types.str;
++    };
++
++    group = mkOption {
++      default = "crater";
++      description = "Group crater runs as.";
++      type = types.str;
++    };
++
++    dataDir = mkOption {
++      default = "/var/lib/crater";
++      description = "Directory to store Crater state/data files.";
++      type = types.str;
++    };
++
++    poolConfig = mkOption {
++      type = with types; attrsOf (oneOf [ str int bool ]);
++      default = {
++        "pm" = "dynamic";
++        "pm.max_children" = 32;
++        "pm.start_servers" = 2;
++        "pm.min_spare_servers" = 2;
++        "pm.max_spare_servers" = 4;
++        "pm.max_requests" = 500;
++      };
++      description = ''
++        Options for the crater PHP pool. See the documentation on <literal>php-fpm.conf</literal>
++        for details on configuration directives.
++      '';
++    };
++
 +  };
 +
-+  dontBuild = true;
++  config = mkIf cfg.enable {
 +
-+  installPhase = ''
-+    runHook preInstall
++    services.phpfpm.pools.crater = {
++      inherit (cfg) user group;
 +
-+    cp -ra crater $out
++      # copy/paste from ${crater}/docker-compose/php/uploads.ini
++      phpOptions = ''
++        file_uploads = On
++        upload_max_filesize = 64M
++        post_max_size = 64M
++      '';
 +
-+    # symlink mutable data into the nix store due to crater path requirements
-+    rm -R $out/storage $out/.env
-+    ln -s ${dataDir}/.env $out/.env
-+    ln -s ${dataDir}/storage $out/storage
-+    ln -s ${dataDir}/public/storage $out/public/storage
++      settings = {
++        "listen.mode" = "0660";
++        "listen.owner" = cfg.user;
++        "listen.group" = cfg.group;
++      } // cfg.poolConfig;
++    };
 +
-+    runHook postInstall
-+  '';
++    services.httpd = {
++      enable = true;
++      extraModules = [ "proxy_fcgi" ];
++      virtualHosts.crater = {
++        documentRoot = "${package}/public";
 +
-+  # getPath() returns a nix store path, which may not be valid, requiring this
-+  # patch. Upstream issue can be found here:
-+  # https://github.com/bytefury/crater/issues/578
-+  patches = [ ./remove-getpath.patch ];
++        extraConfig = ''
++          <Directory ${package}/public>
++            <FilesMatch "\.php$">
++              <If "-f %{REQUEST_FILENAME}">
++                SetHandler "proxy:unix:${fpm.socket}|fcgi://localhost/"
++              </If>
++            </FilesMatch>
 +
-+  patchFlags = [ "-p1" "-d crater" ];
++            AllowOverride all
++            Require all granted
++            Options -Indexes
++            DirectoryIndex index.php
++          </Directory>
++        '';
++      };
++    };
 +
-+  postPatch = ''
-+    substituteInPlace crater/app/Http/Controllers/V1/Onboarding/DatabaseConfigurationController.php \
-+      --replace "database_path('database.sqlite')" "'${dataDir}/database.sqlite'"
++    systemd.tmpfiles.rules = [
++      "d ${cfg.dataDir}                            0711 ${cfg.user} ${cfg.group} - -"
++      "f ${cfg.dataDir}/database.sqlite            0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/public                     0755 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage                    0711 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/app                0711 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/fonts              0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework          0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/cache    0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/sessions 0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/framework/views    0700 ${cfg.user} ${cfg.group} - -"
++      "d ${cfg.dataDir}/storage/logs               0700 ${cfg.user} ${cfg.group} - -"
++      "C ${cfg.dataDir}/.env                       0700 ${cfg.user} ${cfg.group} - ${package}/.env.example"
++    ];
 +
-+    substituteInPlace crater/config/mail.php \
-+      --replace "'sendmail' => '/usr/sbin/sendmail -bs'" "'sendmail' => '${pkgs.system-sendmail}/bin/sendmail -bs'"
-+  '';
++    users.users.crater = mkIf (cfg.user == "crater") {
++      isSystemUser = true;
++      group = cfg.group;
++    };
 +
-+  passthru.tests = nixosTests.crater;
++    users.groups.crater = mkIf (cfg.group == "crater") {};
 +
-+  meta = with lib; {
-+    description = "Free & Open Source Invoice App for Freelancers & Small Businesses";
-+    license = licenses.aal ;
-+    homepage = "https://craterapp.com/";
-+    maintainers = with maintainers; [ matthewcroughan ];
-+    platforms = platforms.all;
++    # grant the web server user access required to present this site
++    users.users.wwwrun.extraGroups = [ cfg.user ];
++
 +  };
 +}
-diff --git a/pkgs/servers/web-apps/crater/remove-getpath.patch b/pkgs/servers/web-apps/crater/remove-getpath.patch
-new file mode 100644
-index 000000000000..57660381b8bb
---- /dev/null
-+++ b/pkgs/servers/web-apps/crater/remove-getpath.patch
-@@ -0,0 +1,17 @@
-+diff --git a/app/Models/Company.php b/app/Models/Company.php
-+index c02706d..0b2325c 100644
-+--- a/app/Models/Company.php
-++++ b/app/Models/Company.php
-+@@ -24,11 +24,7 @@ class Company extends Model implements HasMedia
-+         $isSystem = FileDisk::whereSetAsDefault(true)->first()->isSystem();
-+ 
-+         if ($logo) {
-+-            if ($isSystem) {
-+-                return $logo->getPath();
-+-            } else {
-+-                return $logo->getFullUrl();
-+-            }
-++            return $logo->getFullUrl();
-+         }
-+ 
-+         return null;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b733f9de9f7c..3f0a349913e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20342,6 +20342,8 @@ with pkgs;
+diff --git a/pkgs/servers/web-apps/crater/default.nix b/pkgs/servers/web-apps/crater/default.nix
+index 638cfdfe034f..a6cf8b7ec97e 100644
+--- a/pkgs/servers/web-apps/crater/default.nix
++++ b/pkgs/servers/web-apps/crater/default.nix
+@@ -10,7 +10,9 @@ stdenv.mkDerivation rec {
+     # postFetch is necessary because the downloaded file does not match the
+     # filename in the URL since it is a redirect. fetchzip attempts to wrongly use
+     # this name.
+-    postFetch = ''unzip $downloadedFile -d $out '';
++    postFetch = ''
++      unzip $downloadedFile -d $out
++    '';
+   };
  
-   couchpotato = callPackage ../servers/couchpotato {};
+   dontBuild = true;
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+     cp -ra crater $out
  
-+  crater = callPackage ../servers/web-apps/crater { };
-+
-   dendrite = callPackage ../servers/dendrite { };
- 
-   dex-oidc = callPackage ../servers/dex { };
+     # symlink mutable data into the nix store due to crater path requirements
+-    rm -R $out/storage $out/.env
++    rm -r $out/storage $out/.env
+     ln -s ${dataDir}/.env $out/.env
+     ln -s ${dataDir}/storage $out/storage
+     ln -s ${dataDir}/public/storage $out/public/storage
