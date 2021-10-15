@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2021.9 -> 1.2021.12
-Date: Fri, 15 Oct 2021 07:20:21 +0000
-Message-ID: <141615.merged.1634282421@nixpkgs.nixlore.dev>
-In-Reply-To: <141615@nixpkgs.nixlore.dev>
-References: <141615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fheroes2: 0.9.7 -> 0.9.8
+Date: Fri, 15 Oct 2021 07:30:36 +0000
+Message-ID: <141723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141615
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141723
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a68ef410b40f49de76aecb5c8b5cc5111bac91d.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141723
+base-commit: 0a68ef410b40f49de76aecb5c8b5cc5111bac91d
