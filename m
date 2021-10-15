@@ -1,15 +1,26 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
-Date: Fri, 15 Oct 2021 23:39:12 +0000
-Message-ID: <141820.c944809423@nixpkgs.nixlore.dev>
-In-Reply-To: <141820@nixpkgs.nixlore.dev>
-References: <141820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] mesa: include /run/opengl-driver/lib in gbm path
+Date: Fri, 15 Oct 2021 23:39:42 +0000
+Message-ID: <141768.rc730173345@nixpkgs.nixlore.dev>
+In-Reply-To: <141768.rc730146537@nixpkgs.nixlore.dev>
+References: <141768@nixpkgs.nixlore.dev> <141768.rc730146537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#issuecomment-944809423
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768#discussion_r730173345
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g #100057
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -123,6 +123,9 @@ self = stdenv.mkDerivation {
+>      "-Dgallium-nine=${boolToString enableGalliumNine}" # Direct3D in Wine
+>      "-Dosmesa=${boolToString enableOSMesa}" # used by wine
+>      "-Dmicrosoft-clc=disabled" # Only relevant on Windows (OpenCL 1.2 API on top of D3D12)
+> +
+> +    # To enable non-mesa gdm backends to be found (e.g. Nvidia)
+> +    "-Dgbm-backends-path=/run/opengl-driver/lib:${placeholder "drivers"}/lib"
+
+I can confirm that the current nvidia libraries are dropped there.
+
+I thought I moved it back to out... looks like I accidently reverted that change
