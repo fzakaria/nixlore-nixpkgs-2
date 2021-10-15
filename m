@@ -1,17 +1,28 @@
-From: "GustavoPeredo" <GustavoPeredo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] preload: init at 0.6.4
-Date: Fri, 15 Oct 2021 14:48:54 +0000
-Message-ID: <141583.c944362337@nixpkgs.nixlore.dev>
-In-Reply-To: <141583@nixpkgs.nixlore.dev>
-References: <141583@nixpkgs.nixlore.dev>
+Subject: Re: Gdm: Child process -1447 was already dead
+Date: Fri, 15 Oct 2021 14:49:23 +0000
+Message-ID: <141731.c944362736@nixpkgs.nixlore.dev>
+In-Reply-To: <141731@nixpkgs.nixlore.dev>
+References: <141731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#issuecomment-944362337
-X-GitHub-Login: GustavoPeredo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141731#issuecomment-944362736
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> all-packages.nix shouldn't be formatted with nixpkgs-fmt
+Unfortunately, that does not say anything useful. You can try
 
-Yes, already reverted.
+```nix
+services = {
+  xserver = {
+    displayManager.gdm.debug = true;
+    desktopManager.gnome.debug = true;
+  };
+};
+```
+
+and maybe also look at other units than display-manager.
+
+Are you able to reproduce the issue again or was it a one time thing? Are there any core dumps?
