@@ -1,32 +1,44 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/39] gstreamermm.updateScript: correct attribute path
-Date: Fri, 15 Oct 2021 00:52:01 +0000
-Message-ID: <141693.patch.6e9846392332@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/39] goocanvas2: add updateScript
+Date: Fri, 15 Oct 2021 00:52:02 +0000
+Message-ID: <141693.patch.9dda958c3a94@nixpkgs.nixlore.dev>
 In-Reply-To: <141693@nixpkgs.nixlore.dev>
 References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/6e98463923326a48725a65c621d01fc280aedfcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/9dda958c3a949bf6447355fc56c8aaaf7d7e6bf6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/gstreamermm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/goocanvas/2.x.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
-index 7123aa0d3ac1..76adcc1fae33 100644
---- a/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
-+++ b/pkgs/development/libraries/gstreamer/gstreamermm/default.nix
-@@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/goocanvas/2.x.nix b/pkgs/development/libraries/goocanvas/2.x.nix
+index 4194064a5a29..1f2966695d86 100644
+--- a/pkgs/development/libraries/goocanvas/2.x.nix
++++ b/pkgs/development/libraries/goocanvas/2.x.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, gettext, gtk-doc, gobject-introspection, python2, gtk3, cairo, glib }:
++{ lib, stdenv, fetchurl, pkg-config, gettext, gtk-doc, gobject-introspection, python2, gtk3, cairo, glib, gnome }:
  
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = "gst_all_1.gstreamermm";
-+      attrPath = "gst_all_1.gstreamermm";
-+      packageName = "gstreamermm";
-       versionPolicy = "odd-unstable";
-     };
-   };
+ stdenv.mkDerivation rec {
+   pname = "goocanvas";
+@@ -20,6 +20,15 @@ stdenv.mkDerivation rec {
+   PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_GIRDIR = "$(dev)/share/gir-1.0";
+   PKG_CONFIG_GOBJECT_INTROSPECTION_1_0_TYPELIBDIR = "$(out)/lib/girepository-1.0";
+ 
++  passthru = {
++    updateScript = gnome.updateScript {
++      attrPath = "${pname}${lib.versions.major version}";
++      packageName = pname;
++      versionPolicy = "odd-unstable";
++      freeze = true;
++    };
++  };
++
+   meta = with lib; {
+     description = "Canvas widget for GTK based on the the Cairo 2D library";
+     homepage = "https://wiki.gnome.org/Projects/GooCanvas";
