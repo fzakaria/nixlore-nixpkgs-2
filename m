@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gensio: 2.2.9 -> 2.3.0
-Date: Fri, 15 Oct 2021 01:34:48 +0000
-Message-ID: <141695.patch.cdb466320a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <141695@nixpkgs.nixlore.dev>
-References: <141695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-jade1: 1.13 -> 1.14
+Date: Fri, 15 Oct 2021 01:35:56 +0000
+Message-ID: <141696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141695/commits/cdb466320a6e9e61eb1a131fbee4cd70377b4bb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141696
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gensio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gensio/default.nix b/pkgs/development/libraries/gensio/default.nix
-index c4d961f4b76f..4b1f7d377475 100644
---- a/pkgs/development/libraries/gensio/default.nix
-+++ b/pkgs/development/libraries/gensio/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gensio";
--  version = "2.2.9";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cminyard";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-SN8zMMBX02kIS9q1/7DO+t826DpmbZBO37TDZtvRT1A=";
-+    sha256 = "sha256-eE+FZNgXievh1AKv2CLnF3Zo35CuwK0cm/Pfs1YdKO4=";
-   };
- 
-   passthru = {
+Update to version [1.14](https://github.com/madmaxms/theme-jade-1/releases/tag/v1.14)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141696
+base-commit: 0878b4691772e3045de6f58f42143bd9f61b7330
