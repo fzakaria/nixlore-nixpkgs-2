@@ -1,81 +1,19 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pydal: init at 20210626.3
-Date: Fri, 15 Oct 2021 21:16:43 +0000
-Message-ID: <141808.patch.ecebb0d75fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <141808@nixpkgs.nixlore.dev>
-References: <141808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
+Date: Fri, 15 Oct 2021 21:22:44 +0000
+Message-ID: <141685.c944671395@nixpkgs.nixlore.dev>
+In-Reply-To: <141685@nixpkgs.nixlore.dev>
+References: <141685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141808/commits/ecebb0d75fd2e74b498a1fcf2e55054c3c57b847
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-944671395
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydal/default.nix          | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydal/default.nix
+Aggh, Sorry, I forget GitHub doesn't post email replies as comments anymore.
 
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-new file mode 100644
-index 000000000000..6f2f887967e4
---- /dev/null
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -0,0 +1,42 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, python
-+, lib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pydal";
-+  version = "20210626.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "043s52b7srqwwmj7rh783arqryilmv3m8dmmg9bn5sjgfi004jn4";
-+  };
-+
-+  postPatch = ''
-+    # this test has issues with an import statement
-+    # rm tests/tags.py
-+    sed -i '/from .tags import/d' tests/__init__.py
-+
-+    # this assertion errors without obvious reason
-+    sed -i '/self.assertEqual(csv0, str(r4))/d' tests/caching.py
-+
-+    # some sql tests fail against sqlite engine
-+    sed -i '/from .sql import/d' tests/__init__.py
-+  '';
-+
-+  pythonImportsCheck = [ "pydal" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest tests
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    description = "A pure Python Database Abstraction Layer";
-+    homepage = "https://github.com/web2py/pydal";
-+    license = with lib.licenses; [ bsd3 ] ;
-+    maintainers = with lib.maintainers; [ wamserma ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 573d73ba7cf6..511678516c7e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6172,6 +6172,8 @@ in {
- 
-   pydaikin = callPackage ../development/python-modules/pydaikin { };
- 
-+  pydal = callPackage ../development/python-modules/pydal { };
-+
-   pydanfossair = callPackage ../development/python-modules/pydanfossair { };
- 
-   pydantic = callPackage ../development/python-modules/pydantic { };
+I totally agree, I didn't mean to hold up merging this. I'd love to see this merged, and then my other nvidia PR, and then it looks like you already tackled mesa, I'll grab that and try it soon too. 
+
+Again to be clear, very in favor of merging this. Thanks!
