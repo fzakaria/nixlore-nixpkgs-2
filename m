@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: fix cross compilation
-Date: Tue, 21 Sep 2021 23:51:22 +0000
-Message-ID: <109636.merged.1632268282@nixpkgs.nixlore.dev>
-In-Reply-To: <109636@nixpkgs.nixlore.dev>
-References: <109636@nixpkgs.nixlore.dev>
+Subject: Re: GTK apps in GNOME Shell under Wayland use primary keyboard layout for shortcuts instead of the active one
+Date: Fri, 15 Oct 2021 18:31:36 +0000
+Message-ID: <109826.c944511355@nixpkgs.nixlore.dev>
+In-Reply-To: <109826@nixpkgs.nixlore.dev>
+References: <109826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109636
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109826#issuecomment-944511355
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57e69a608a673bd46a863590494549dcefc812ea.
+This has been fixed in GTK 3.24.28.
