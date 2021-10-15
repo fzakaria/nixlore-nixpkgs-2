@@ -1,19 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "GustavoPeredo" <GustavoPeredo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.intensity-normalization: 2.0.3 -> 2.1.0
-Date: Fri, 15 Oct 2021 14:48:49 +0000
-Message-ID: <141752.r780929793@nixpkgs.nixlore.dev>
-In-Reply-To: <141752@nixpkgs.nixlore.dev>
-References: <141752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] preload: init at 0.6.4
+Date: Fri, 15 Oct 2021 14:48:54 +0000
+Message-ID: <141583.c944362337@nixpkgs.nixlore.dev>
+In-Reply-To: <141583@nixpkgs.nixlore.dev>
+References: <141583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141752#pullrequestreview-780929793
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141583#issuecomment-944362337
+X-GitHub-Login: GustavoPeredo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> all-packages.nix shouldn't be formatted with nixpkgs-fmt
 
-Works for me on x86.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Yes, already reverted.
