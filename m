@@ -1,34 +1,62 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimic: reorder attributes
-Date: Fri, 15 Oct 2021 20:14:33 +0000
-Message-ID: <141800.patch.4c168e467976@nixpkgs.nixlore.dev>
-In-Reply-To: <141800@nixpkgs.nixlore.dev>
-References: <141800@nixpkgs.nixlore.dev>
+Subject: emergency.service is broken & plymouth
+Date: Fri, 15 Oct 2021 20:14:35 +0000
+Message-ID: <141801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141800/commits/4c168e46797696afa8a732a13834f62e412348e1
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141801
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mimic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
-index cd24bec3035e..870584d357eb 100644
---- a/pkgs/applications/audio/mimic/default.nix
-+++ b/pkgs/applications/audio/mimic/default.nix
-@@ -7,9 +7,9 @@ stdenv.mkDerivation rec {
-   version = "1.3.0.1";
- 
-   src = fetchFromGitHub {
--    rev = version;
--    repo = "mimic1";
-     owner = "MycroftAI";
-+    repo = "mimic1";
-+    rev = version;
-     sha256 = "1agwgby9ql8r3x5rd1rgx3xp9y4cdg4pi3kqlz3vanv9na8nf3id";
-   };
- 
+I believe the emergency.service is broken. See the following. Maybe files are in initrd, if so, just close the entry.
+
+```
+# cat /etc/systemd/system/emergency.service 
+[Unit]
+Description=Emergency Shell
+Documentation=man:sulogin(8)
+DefaultDependencies=no
+Conflicts=shutdown.target
+Conflicts=rescue.service
+Before=shutdown.target
+Before=rescue.service
+
+[Service]
+Environment=HOME=/root
+WorkingDirectory=-/root
+ExecStartPre=-/nix/store/awhbi51dcc75syznkg5lwamjxw60rr85-systemd-249.4/bin/plymouth --wait quit
+ExecStart=-/nix/store/awhbi51dcc75syznkg5lwamjxw60rr85-systemd-249.4/lib/systemd/systemd-sulogin-shell emergency
+Type=idle
+StandardInput=tty-force
+StandardOutput=inherit
+StandardError=inherit
+KillMode=process
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+```
+
+```
+# find /nix/store/awhbi51dcc75syznkg5lwamjxw60rr85-systemd-249.4/bin/plymouth
+find: ‘/nix/store/awhbi51dcc75syznkg5lwamjxw60rr85-systemd-249.4/bin/plymouth’: No such file or directory
+```
+
+
+nix-info -m
+```
+# nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.10, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11pre322478.e4ef597edfd"`
+ - channels(void): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141801
