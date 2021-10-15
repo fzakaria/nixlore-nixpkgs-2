@@ -1,20 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request to Remove GraalVM8
-Date: Fri, 15 Oct 2021 20:56:50 +0000
-Message-ID: <141805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 96.0.4662.6 -> 96.0.4664.9
+Date: Fri, 15 Oct 2021 21:05:54 +0000
+Message-ID: <141795.merged.1634331954@nixpkgs.nixlore.dev>
+In-Reply-To: <141795@nixpkgs.nixlore.dev>
+References: <141795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141805
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141795
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GraalVM8 requires `mercurial_4` which requires `hg-git` which is broken in Python2.
-As I'm attempting to clean-up Python 2 packages at #141794 .
-Would be nice having it removed as it seems to be no longer used. And it would unblock removing `mercurial_4` and `hg-git`.
-
-@hlolli @thiagokokada
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141805
+Merged into master as bd72b8e07f414a972847c1fcd739cefef12bb187.
