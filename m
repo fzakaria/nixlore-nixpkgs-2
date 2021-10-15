@@ -1,44 +1,45 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] perlPackages.ColorLibrary: init at 0.021
-Date: Fri, 15 Oct 2021 04:18:47 +0000
-Message-ID: <141704.patch.34f69bc1cc56@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] perlPackages.MooseXStorage: init at 0.53
+Date: Fri, 15 Oct 2021 04:18:48 +0000
+Message-ID: <141704.patch.addb165034b2@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/34f69bc1cc563da00c2fec6f1dcc0e195119fcd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/addb165034b2be98a7ad0a30437ec76490389ffd
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a9a64930b0f3..ddef39efbcb2 100644
+index ddef39efbcb2..21f1b26db422 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3371,6 +3371,21 @@ let
-      };
+@@ -15277,6 +15277,22 @@ let
+     propagatedBuildInputs = [ Moose ];
    };
  
-+  ColorLibrary = buildPerlPackage {
-+    pname = "Color-Library";
-+    version = "0.021";
++  MooseXStorage = buildPerlPackage {
++    pname = "MooseX-Storage";
++    version = "0.53";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/R/RO/ROKR/Color-Library-0.021.tar.gz";
-+      sha256 = "58cbf7e333d3a4a40297abc43412b321da449c6816020e4fa6625ab079fc90a5";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Storage-0.53.tar.gz";
++      sha256 = "8704bfe505f66b340f62e85c9ff319c19e9670b26d4b012c91f4e103b1daace0";
 +    };
-+    buildInputs = [ TestMost TestWarn TestException TestDeep TestDifferences ModulePluggable ];
-+    propagatedBuildInputs = [ ClassAccessor ClassDataInheritable ];
++    buildInputs = [ TestDeep TestDeepType TestFatal TestNeeds TestDeepJSON TestWithoutModule DigestHMAC MooseXTypes ];
++    propagatedBuildInputs = [ ModuleRuntime Moose MooseXRoleParameterized PodCoverage StringRewritePrefix namespaceautoclean IOStringy JSON JSONXS JSONMaybeXS CpanelJSONXS YAML YAMLOld YAMLTiny YAMLLibYAML YAMLSyck ];
 +    meta = {
-+      description = "An easy-to-use and comprehensive named-color library";
++      homepage = "https://github.com/moose/MooseX-Storage";
++      description = "A serialization framework for Moose classes";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   CommandRunner = buildPerlModule {
-     pname = "Command-Runner";
-     version = "0.103";
+   MooseXStrictConstructor = buildPerlPackage {
+     pname = "MooseX-StrictConstructor";
+     version = "0.21";
