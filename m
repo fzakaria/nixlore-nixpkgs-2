@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanup kernel options
-Date: Fri, 15 Oct 2021 07:51:50 +0000
-Message-ID: <141505.c944077720@nixpkgs.nixlore.dev>
-In-Reply-To: <141505@nixpkgs.nixlore.dev>
-References: <141505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
+Date: Fri, 15 Oct 2021 08:20:36 +0000
+Message-ID: <141549.c944098793@nixpkgs.nixlore.dev>
+In-Reply-To: <141549@nixpkgs.nixlore.dev>
+References: <141549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505#issuecomment-944077720
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#issuecomment-944098793
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @TredwellGit @alyssais
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/603
