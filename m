@@ -1,37 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/39] GNOME: more updates
-Date: Fri, 15 Oct 2021 00:51:44 +0000
-Message-ID: <141693@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/39] libgdamm.updateScript: remove version policy
+Date: Fri, 15 Oct 2021 00:51:45 +0000
+Message-ID: <141693.patch.98a7fc82a9f9@nixpkgs.nixlore.dev>
+In-Reply-To: <141693@nixpkgs.nixlore.dev>
+References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/98a7fc82a9f9a0ee2fbb3c9b5a0f88fe12c2a2cf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The non-staging changes. Also finally fix the update scripts.
-
-cc @NixOS/GNOME @maxeaubrey @dasj19
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Stable version for the ABI we need has not been released yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141693
-base-commit: 9e439118044dfc17e15f4363d0114b1b6800e5c7
+ pkgs/development/libraries/libgdamm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libgdamm/default.nix b/pkgs/development/libraries/libgdamm/default.nix
+index ad5e0cbecd6e..34735e644e43 100644
+--- a/pkgs/development/libraries/libgdamm/default.nix
++++ b/pkgs/development/libraries/libgdamm/default.nix
+@@ -26,7 +26,7 @@ in stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
+-      versionPolicy = "odd-unstable";
++      versionPolicy = "none"; # Should be odd-unstable but stable version has not been released yet.
+     };
+   };
+ 
