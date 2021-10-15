@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python38Packages.google-cloud-translate: 3.4.1 -> 3.5.0
-Date: Fri, 15 Oct 2021 04:18:23 +0000
-Message-ID: <141704.patch.49775ff88206@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] mattermost-desktop: add libappindicator-gtk3 to rpath
+Date: Fri, 15 Oct 2021 04:18:24 +0000
+Message-ID: <141704.patch.2fc2550bf1c7@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/49775ff88206df984efd124e37cbaa30f7212665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/2fc2550bf1c787f3107cb896528a1de2a6d8e6cf
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix/workaround for https://github.com/mattermost/desktop/issues/765
 ---
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../instant-messengers/mattermost-desktop/default.nix          | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index ced64648602b..43b35ca1988d 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 5b14fba5b420..874fbd6375d0 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -2,7 +2,7 @@
+ freetype, fontconfig, dbus, libX11, xorg, libXi, libXcursor, libXdamage,
+ libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst,
+ libXScrnSaver, nss, nspr, alsa-lib, cups, expat, udev, wrapGAppsHook,
+-hicolor-icon-theme, libuuid, at-spi2-core, at-spi2-atk }:
++hicolor-icon-theme, libuuid, at-spi2-core, at-spi2-atk, libappindicator-gtk3 }:
  
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-cxuLaZ4cBdsWsyfRqb4NJ1+RWZSJhvTTclYF9uy6QM4=";
-+    sha256 = "49c91574e04d52fc7c0fade95dd5e6ccb51190ab8b419352d008a617c7799879";
-   };
- 
-   propagatedBuildInputs = [
+ let
+   rpath = lib.makeLibraryPath [
+@@ -21,6 +21,7 @@ let
+     gnome2.GConf
+     gtk3
+     pango
++    libappindicator-gtk3
+     libuuid
+     libX11
+     libXScrnSaver
