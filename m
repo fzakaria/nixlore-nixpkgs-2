@@ -1,36 +1,49 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.alectryon: 1.3.1 -> 1.4.0
-Date: Fri, 15 Oct 2021 09:45:21 +0000
-Message-ID: <141740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.alectryon: 1.3.1 -> 1.4.0
+Date: Fri, 15 Oct 2021 09:45:22 +0000
+Message-ID: <141740.patch.b7217ad268e3@nixpkgs.nixlore.dev>
+In-Reply-To: <141740@nixpkgs.nixlore.dev>
+References: <141740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740/commits/b7217ad268e37814557ef19f6c0ee503ad962078
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/cpitclaudel/alectryon/releases/tag/v1.4.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141740
-base-commit: bed8ee21f734a28b8fd6077a5d28cd82fd0995bd
+ .../python-modules/alectryon/default.nix            | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
+index f10a0f03e07d..d4c05f52ad1a 100644
+--- a/pkgs/development/python-modules/alectryon/default.nix
++++ b/pkgs/development/python-modules/alectryon/default.nix
+@@ -1,23 +1,16 @@
+-{ lib, buildPythonPackage, fetchPypi, fetchpatch
++{ lib, buildPythonPackage, fetchPypi
+ , pygments, dominate, beautifulsoup4, docutils, sphinx }:
+ 
+ buildPythonPackage rec {
+   pname = "alectryon";
+   owner = "cpitclaudel";
+-  version = "1.3.1";
++  version = "1.4.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256:0mca25jv917myb4n91ccpl5fz058aiqsn8cniflwfw5pp6lqnfg7";
++    sha256 = "00cxzfifvgcf3d3s8lsj1yxcwyf3a1964p86fj7b42q8pa0b4r3i";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/cpitclaudel/alectryon/commit/c779def3fa268e703d4e0ff8ae0b2981e194b269.patch";
+-      sha256 = "0xsz56ibq8xj7gg530pfm1jmxbxw4r6v8xvzj5k1wdry83srqi65";
+-     })
+-   ];
+-
+   propagatedBuildInputs = [
+     pygments
+     dominate
