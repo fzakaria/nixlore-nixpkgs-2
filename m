@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/unifi, unifi: add pennae to maintainers
-Date: Fri, 15 Oct 2021 15:14:34 +0000
-Message-ID: <141647.merged.1634310874@nixpkgs.nixlore.dev>
-In-Reply-To: <141647@nixpkgs.nixlore.dev>
-References: <141647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update android studio (canary and beta)
+Date: Fri, 15 Oct 2021 15:16:06 +0000
+Message-ID: <141683.merged.1634310966@nixpkgs.nixlore.dev>
+In-Reply-To: <141683@nixpkgs.nixlore.dev>
+References: <141683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141647
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141683
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62813808ff0d9feb202a458766de23ea897a60e6.
+Merged into master as cb10e4ddf6d58987e2b2eb41b827984af27ee98e.
