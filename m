@@ -1,120 +1,101 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] plover: removed old python2 version
-Date: Fri, 15 Oct 2021 19:20:31 +0000
-Message-ID: <141794.patch.71954f4bb0d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] fedpkg: broken removed
+Date: Fri, 15 Oct 2021 19:20:32 +0000
+Message-ID: <141794.patch.8d5b1b217b29@nixpkgs.nixlore.dev>
 In-Reply-To: <141794@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/71954f4bb0d40edf23e6566ce24f7055d8e449e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/8d5b1b217b291b0e67a976aaa23d85fc167970d3
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/plover/default.nix | 64 +++++++++++------------
- pkgs/top-level/all-packages.nix           |  2 +-
- 2 files changed, 31 insertions(+), 35 deletions(-)
+ pkgs/development/tools/fedpkg/default.nix     | 38 -------------------
+ pkgs/development/tools/fedpkg/fix-paths.patch | 16 --------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 56 deletions(-)
+ delete mode 100644 pkgs/development/tools/fedpkg/default.nix
+ delete mode 100644 pkgs/development/tools/fedpkg/fix-paths.patch
 
-diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-index 68721c846f74..1ee924c5a558 100644
---- a/pkgs/applications/misc/plover/default.nix
-+++ b/pkgs/applications/misc/plover/default.nix
-@@ -1,39 +1,15 @@
--{ lib, fetchurl, python27Packages, python3Packages, wmctrl,
--  qtbase, mkDerivationWith }:
-+{ fetchurl
-+, lib
-+, mkDerivationWith
-+, python3Packages
-+}:
- 
--{
--  stable = with python27Packages; buildPythonPackage rec {
--    pname = "plover";
--    version = "3.1.1";
+diff --git a/pkgs/development/tools/fedpkg/default.nix b/pkgs/development/tools/fedpkg/default.nix
+deleted file mode 100644
+index 2ba0f494c216..000000000000
+--- a/pkgs/development/tools/fedpkg/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, python2Packages, fetchurl }:
 -
--    meta = with lib; {
--      description = "OpenSteno Plover stenography software";
--      maintainers = with maintainers; [ twey kovirobi ];
--      license     = licenses.gpl2;
--    };
+-with python2Packages;
+-
+-let
+-  fedora_cert = buildPythonPackage rec {
+-    name = "fedora-cert";
+-    version = "0.6.0.2";
+-    format = "other";
 -
 -    src = fetchurl {
--      url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
--      sha256 = "1hdg5491phx6svrxxsxp8v6n4b25y7y4wxw7x3bxlbyhaskgj53r";
+-      url = "https://releases.pagure.org/fedora-packager/fedora-packager-${version}.tar.bz2";
+-      sha256 = "02f22072wx1zg3rhyfw6gbxryzcbh66s92nb98mb9kdhxixv6p0z";
 -    };
--
--    nativeBuildInputs     = [ setuptools-scm ];
--    buildInputs           = [ pytest mock ];
--    propagatedBuildInputs = [
--      six setuptools pyserial appdirs hidapi wxPython xlib wmctrl dbus-python
--    ];
+-    propagatedBuildInputs = [ python_fedora pyopenssl ];
+-    doCheck = false;
 -  };
-+with { inherit (python3Packages) buildPythonPackage pytestCheckHook mock Babel pyqt5 xlib pyserial appdirs wcwidth setuptools; };
- 
--  dev = with python3Packages; mkDerivationWith buildPythonPackage rec {
-+mkDerivationWith buildPythonPackage rec {
-     pname = "plover";
-     version = "4.0.0.dev10";
- 
--    meta = with lib; {
--      description = "OpenSteno Plover stenography software";
--      maintainers = with maintainers; [ twey kovirobi ];
--      license     = licenses.gpl2;
--    };
+-in buildPythonApplication rec {
+-  pname = "fedpkg";
+-  version = "1.29";
 -
-     src = fetchurl {
-       url    = "https://github.com/openstenoproject/plover/archive/v${version}.tar.gz";
-       sha256 = "sha256-Eun+ZgmOIjYw6FS/2OGoBvYh52U/Ue0+NtIqrvV2Tqc=";
-@@ -43,13 +19,33 @@
-     # sed on many of the platforms Plover builds for
-     postPatch = "sed -i /PyQt5/d setup.cfg";
- 
--    checkInputs           = [ pytest mock ];
--    propagatedBuildInputs = [ Babel pyqt5 xlib pyserial appdirs wcwidth setuptools ];
-+    propagatedBuildInputs = [
-+      Babel
-+      pyqt5
-+      xlib
-+      pyserial
-+      appdirs
-+      wcwidth
-+      setuptools
-+    ];
- 
-     dontWrapQtApps = true;
- 
-+    checkInputs = [
-+      pytestCheckHook
-+      mock
-+    ];
-+
-     preFixup = ''
-       makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-     '';
+-  disabled = isPy3k;
+-
+-  src = fetchurl {
+-    url = "https://releases.pagure.org/fedpkg/${pname}-${version}.tar.bz2";
+-    sha256 = "1cpy5p1rp7w52ighz3ynvhyw04z86y8phq3n8563lj6ayr8pw631";
 -  };
-+
-+    pythonImportsCheck = [ "plover" ];
-+
-+    meta = with lib; {
-+      description = "OpenSteno Plover stenography software";
-+      homepage = "https://github.com/openstenoproject/plover/";
-+      license     = licenses.gpl2;
-+      maintainers = with maintainers; [ twey kovirobi ];
-+    };
- }
+-  patches = [ ./fix-paths.patch ];
+-  propagatedBuildInputs = [ rpkg offtrac urlgrabber fedora_cert ];
+-
+-  meta = with lib; {
+-    description = "Subclass of the rpkg project for dealing with rpm packaging";
+-    homepage = "https://pagure.io/fedpkg";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ ];
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/development/tools/fedpkg/fix-paths.patch b/pkgs/development/tools/fedpkg/fix-paths.patch
+deleted file mode 100644
+index 1831337a5851..000000000000
+--- a/pkgs/development/tools/fedpkg/fix-paths.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+---- orig/setup.py
+-+++ new/setup.py
+-@@ -27,10 +27,10 @@
+-         'bin/fedpkg',
+-         'bin/fedpkg-stage',
+-     ],
+--    data_files=[(bash_completion_dir(), ['conf/bash-completion/fedpkg.bash']),
+--                ('/etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
+-+    data_files=[('share/bash-completion/completions', ['conf/bash-completion/fedpkg.bash']),
+-+                ('etc/rpkg', ['conf/etc/rpkg/fedpkg.conf',
+-                                'conf/etc/rpkg/fedpkg-stage.conf']),
+--                ('/usr/share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
+-+                ('share/zsh/site-functions', ['conf/zsh-completion/_fedpkg']),
+-                 ],
+- 
+-     tests_require=['nose', 'mock'],
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84fde7a05597..1a97a5644809 100644
+index 1a97a5644809..026dac38a7de 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27238,7 +27238,7 @@ with pkgs;
+@@ -14374,8 +14374,6 @@ with pkgs;
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+   };
  
-   plex-mpv-shim = python3Packages.callPackage ../applications/video/plex-mpv-shim { };
- 
--  plover = recurseIntoAttrs (libsForQt5.callPackage ../applications/misc/plover { });
-+  plover = libsForQt5.callPackage ../applications/misc/plover { };
- 
-   plugin-torture = callPackage ../applications/audio/plugin-torture { };
+-  fedpkg = callPackage ../development/tools/fedpkg { };
+-
+   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
+   flex = callPackage ../development/tools/parsing/flex { };
  
