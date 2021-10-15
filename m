@@ -1,27 +1,23 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
-Date: Fri, 15 Oct 2021 20:03:10 +0000
-Message-ID: <141064.rc730085920@nixpkgs.nixlore.dev>
-In-Reply-To: <141064.rc729479135@nixpkgs.nixlore.dev>
-References: <141064@nixpkgs.nixlore.dev> <141064.rc729479135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Fri, 15 Oct 2021 20:04:41 +0000
+Message-ID: <141451.rc730086604@nixpkgs.nixlore.dev>
+In-Reply-To: <141451.rc727719432@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev> <141451.rc727719432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#discussion_r730085920
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#discussion_r730086604
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/ekam/builder.sh b/pkgs/development/tools/build-managers/ekam/builder.sh
-> @@ -0,0 +1,33 @@
-> [...]
-> +make
-> +mkdir $out
-> +cp -r bin $out
-> +
-> +# Remove capnproto tools; there's a separate nix package for that.
-> +rm $out/bin/capnp*
-> +# Don't distribute ekam-bootstrap, which is not needed outside this build.
-> +rm $out/bin/ekam-bootstrap
+> diff --git a/flake.nix b/flake.nix
+> @@ -11,7 +11,7 @@
+>  
+>        lib = import ./lib;
+>  
+> -      systems = lib.systems.supported.hydra;
+> +      systems = lib.platforms.all;
 
-This has been updated as requested.
+I'm testing this through my personal [github:piperswe/nixfiles](https://github.com/piperswe/nixfiles) flake on my personal [Hydra instance](https://hydra.piperswe.me/jobset/nixfiles/main), so I need flake support for this arch for those Hydra jobs to evaluate. I suppose I could add a non-flake jobset for these arches, but that is an added level of complexity that seems unnecessary if we can just export all platforms.
