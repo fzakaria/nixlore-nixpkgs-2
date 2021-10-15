@@ -1,28 +1,30 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "r-k-b" <r-k-b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init: libbde at 20210605
-Date: Fri, 15 Oct 2021 07:46:07 +0000
-Message-ID: <140684.rc729593086@nixpkgs.nixlore.dev>
-In-Reply-To: <140684.rc725676321@nixpkgs.nixlore.dev>
-References: <140684@nixpkgs.nixlore.dev> <140684.rc725676321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpn-slice: 0.14 -> 0.15, add update-script
+Date: Fri, 15 Oct 2021 08:04:14 +0000
+Message-ID: <140702.rc729607889@nixpkgs.nixlore.dev>
+In-Reply-To: <140702.rc727512790@nixpkgs.nixlore.dev>
+References: <140702@nixpkgs.nixlore.dev> <140702.rc727512790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140684#discussion_r729593086
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140702#discussion_r729607889
+X-GitHub-Login: r-k-b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbde/default.nix b/pkgs/development/libraries/libbde/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+> @@ -1,20 +1,26 @@
 > [...]
-> +, python3
-> +}:
-> +let
-> +  datestamp = "2021-06-05";
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "libbde";
-> +  version = "0.pre+unstable=${datestamp}";
+>    doCheck = false;
+>  
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      attrPath = pname;
+> +    };
+> +  };
+> +
 
-You're right - I assumed those would be just date-based snapshots used for alpha releases, but upstream actually declares those to be versions…
-Fixed!
+I'm not sure what you mean when you write "**just** use nix-update" ― I don't see any other packages using `nix-update` in `passthru.updateScript`. 
+
+Are you suggesting that this package should not be automatically updated by bots like r-ryantm?
+I do not want to be manually raising PRs for each new version.
