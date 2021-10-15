@@ -1,55 +1,36 @@
-From: "averms" <averms@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lua 5.4 doesn't build with readline
-Date: Fri, 15 Oct 2021 03:53:07 +0000
-Message-ID: <141701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss-mdns: patch unconditionally
+Date: Fri, 15 Oct 2021 03:56:48 +0000
+Message-ID: <141702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141701
-X-GitHub-Login: averms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141702
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+the musl patch guards its functionality appropriately, so we can apply it unconditionally
 
-Lua 5.3 builds against readline so there is history editing support in the editor. Lua 5.4 doesn't
+###### Motivation for this change
 
-### Steps To Reproduce
+###### Things done
 
-1. `nix-shell -p lua5_4`
-2. `ldd /nix/store/plwdc8jv8izqw59b0ji8ccb4nm40xq6c-lua-5.4.3/bin/lua`
-3. readline is not in the output
-
-### Why
-
-In Lua 5.4 the Makefile target `linux` doesn't build with readline. The Makefile target `linux-readline` does. I don't know the Nix language yet, if I did I imagine this would be a pretty easy thing to submit a patch for.
-
-### Notify maintainers
-
-@teto 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.72-1-lts, Arch Linux, noversion`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(aman): `"nixpkgs-21.11pre320922.ee084c02040"`
- - nixpkgs: `/home/aman/.nix-defexpr/channels/nixpkgs`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141701
+GitHub: https://github.com/NixOS/nixpkgs/pull/141702
+base-commit: f2a619bcca01b90fdc898808af84db541fc38fb1
