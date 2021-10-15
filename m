@@ -1,63 +1,39 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argtable: 3.1.5 -> 3.2.1
-Date: Fri, 15 Oct 2021 17:32:17 +0000
-Message-ID: <141784.patch.ddef2011adbc@nixpkgs.nixlore.dev>
-In-Reply-To: <141784@nixpkgs.nixlore.dev>
-References: <141784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua: add conditional to use linux-readline as the plat on 5.4+
+Date: Fri, 15 Oct 2021 17:40:40 +0000
+Message-ID: <141785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141784/commits/ddef2011adbc55b6d0e9c9b6ec3751899a466e0e
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141785
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/argtable/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+since 5.4 linux plat no longer builds with readline support
 
-diff --git a/pkgs/development/libraries/argtable/default.nix b/pkgs/development/libraries/argtable/default.nix
-index a16885ab2549..f22f81c87709 100644
---- a/pkgs/development/libraries/argtable/default.nix
-+++ b/pkgs/development/libraries/argtable/default.nix
-@@ -1,22 +1,27 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchFromGitHub
- , cmake
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "argtable";
--  version = "3.1.5";
--  srcVersion = "v${version}.1c1bb23";
-+  version = "3.2.1";
-+  srcVersion = "v${version}.52f24e5";
- 
-   src = fetchFromGitHub {
-     owner = "argtable";
-     repo = "argtable3";
-     rev = srcVersion;
--    sha256 = "sha256-sL6mnxsuL1K0DY26jLF/2Czo0RxHYJ3xU3VyavISiMM=";
-+    hash = "sha256-HFsk91uJXQ0wpvAQxP4/yZwRQx9kLH7KgB3Y/+zcZC0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+  ];
-+
-   postPatch = ''
-     patchShebangs tools/build
-   '';
-@@ -37,4 +42,7 @@ stdenv.mkDerivation rec {
-     platforms = with platforms; all;
-   };
- }
--# TODO [ AndersonTorres ]: a NixOS test suite
-+# TODO: a NixOS test suite
-+# TODO: multiple outputs
-+# TODO: documentation
-+# TODO: build both shared and static libs
+Closes https://github.com/NixOS/nixpkgs/issues/141701
+
+###### Motivation for this change
+
+###### Things done
+tested by adding a `echo ${plat}` to postPatch and seeing that it outputs `linux-readline` for 5.4 and `linux` for <5.4
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141785
+base-commit: e242eef8a45f7e149f7af64ae07e0c45ab51c044
