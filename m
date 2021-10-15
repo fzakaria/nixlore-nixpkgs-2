@@ -1,39 +1,19 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agebox: 0.6.0 -> 0.6.1
-Date: Fri, 15 Oct 2021 09:47:36 +0000
-Message-ID: <141741.patch.d88cc970ce7d@nixpkgs.nixlore.dev>
-In-Reply-To: <141741@nixpkgs.nixlore.dev>
-References: <141741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
+Date: Fri, 15 Oct 2021 09:49:06 +0000
+Message-ID: <141654.c944157222@nixpkgs.nixlore.dev>
+In-Reply-To: <141654@nixpkgs.nixlore.dev>
+References: <141654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141741/commits/d88cc970ce7d316993bb1d59f717adecb08f6ab9
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-944157222
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/slok/agebox/releases/tag/v0.6.1
----
- pkgs/tools/security/agebox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/agebox/default.nix b/pkgs/tools/security/agebox/default.nix
-index 060961f3a367..fcc63e6f772f 100644
---- a/pkgs/tools/security/agebox/default.nix
-+++ b/pkgs/tools/security/agebox/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "agebox";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "slok";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1mg16xxvsbm5jxlkdjyi3nsvzj37858d9ksh1wsa9ycxj2qipgw2";
-+    sha256 = "1gi6lj3dpckhsx6hdpdnr8rclqgfkbdmkzx966nlxyi52bjfzbsv";
-   };
-   vendorSha256 = "1gw83bd14ig18y8si3f94iivx2ir1vw4b5b95fp6r7qhfp0rgbih";
- 
+It might actually be a little outside my wheelhouse. I'm just not familiar enough with building python packages to be confident that I'm doing it right. I'm happy to keep trying though, it would be good to learn.
+But I just want to make sure I'm not heading off in the wrong direction.
+The new packaging they use uses a setup.py and requirements.txt.
+The dependencies are pinned to specific versions in requirements.txt. (all dependencies are == "some.ver")
+Is it better to override their version, or override the available nixpkgs versions, or somehow just pip install the requirements? I just don't know!
