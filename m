@@ -1,17 +1,27 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "garrison" <garrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Fri, 15 Oct 2021 19:41:29 +0000
-Message-ID: <141477.c944615375@nixpkgs.nixlore.dev>
-In-Reply-To: <141477@nixpkgs.nixlore.dev>
-References: <141477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
+Date: Fri, 15 Oct 2021 20:03:10 +0000
+Message-ID: <141064.rc730085920@nixpkgs.nixlore.dev>
+In-Reply-To: <141064.rc729479135@nixpkgs.nixlore.dev>
+References: <141064@nixpkgs.nixlore.dev> <141064.rc729479135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#issuecomment-944615375
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#discussion_r730085920
+X-GitHub-Login: garrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works great for me.
+> diff --git a/pkgs/development/tools/build-managers/ekam/builder.sh b/pkgs/development/tools/build-managers/ekam/builder.sh
+> @@ -0,0 +1,33 @@
+> [...]
+> +make
+> +mkdir $out
+> +cp -r bin $out
+> +
+> +# Remove capnproto tools; there's a separate nix package for that.
+> +rm $out/bin/capnp*
+> +# Don't distribute ekam-bootstrap, which is not needed outside this build.
+> +rm $out/bin/ekam-bootstrap
 
-One thing missing that I know is the option `services.prometheus.scrapeConfigs.http_sd_configs` it's been added since.
+This has been updated as requested.
