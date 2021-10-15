@@ -1,64 +1,80 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] netlify-cli: Switch to shrinkwrap-based package set
-Date: Fri, 15 Oct 2021 19:56:50 +0000
-Message-ID: <141799.patch.f65b1451a0c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] netlify-cli: Add test
+Date: Fri, 15 Oct 2021 19:56:51 +0000
+Message-ID: <141799.patch.d4da59708c00@nixpkgs.nixlore.dev>
 In-Reply-To: <141799@nixpkgs.nixlore.dev>
 References: <141799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141799/commits/f65b1451a0c3281205cacd4b0ec06e995f04de6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141799/commits/d4da59708c003ae40cc50d619952b3d58a267f20
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/default.nix        | 8 --------
- pkgs/development/node-packages/node-packages.json | 1 -
- pkgs/top-level/all-packages.nix                   | 2 +-
- 3 files changed, 1 insertion(+), 10 deletions(-)
+ pkgs/development/web/netlify-cli/default.nix |  3 +-
+ pkgs/development/web/netlify-cli/test.nix    | 37 ++++++++++++++++++++
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/web/netlify-cli/test.nix
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index ccd0b19e1ad3..149ba1c74a47 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -319,14 +319,6 @@ let
-       '';
-     };
- 
--    netlify-cli =
--      super.netlify-cli.override {
--        preRebuild = ''
--          export ESBUILD_BINARY_PATH="${pkgs.esbuild_netlify}/bin/esbuild"
--        '';
--        meta.maintainers = with lib.maintainers; [ roberth ];
--      };
--
-     ssb-server = super.ssb-server.override {
-       buildInputs = [ pkgs.automake pkgs.autoconf self.node-gyp-build ];
-       meta.broken = since "10";
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 2c9654d1b870..0a32b367ae7d 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -184,7 +184,6 @@
- , "multi-file-swagger"
- , "musescore-downloader"
- , "neovim"
--, "netlify-cli"
- , "nijs"
- , "node-gyp"
- , "node-gyp-build"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9351733ff439..962ecff1c5fb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7646,7 +7646,7 @@ with pkgs;
- 
-   netkittftp = callPackage ../tools/networking/netkit/tftp { };
- 
--  netlify-cli = nodePackages.netlify-cli;
-+  netlify-cli = callPackage ../development/web/netlify-cli { };
- 
-   netpbm = callPackage ../tools/graphics/netpbm { };
- 
+diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+index 8b991faf07d4..f16cce4c1511 100644
+--- a/pkgs/development/web/netlify-cli/default.nix
++++ b/pkgs/development/web/netlify-cli/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib, fetchFromGitHub }:
++{ callPackage, fetchFromGitHub, lib, pkgs }:
+ let
+   nodePackages = import ./composition.nix { inherit pkgs; };
+ in
+@@ -9,5 +9,6 @@ in
+     src = fetchFromGitHub (builtins.fromJSON (builtins.readFile ./netlify-cli.json));
+     bypassCache = true;
+     reconstructLock = true;
++    passthru.tests.test = callPackage ./test.nix { };
+     meta.maintainers = with lib.maintainers; [ roberth ];
+   }
+diff --git a/pkgs/development/web/netlify-cli/test.nix b/pkgs/development/web/netlify-cli/test.nix
+new file mode 100644
+index 000000000000..22e97e332189
+--- /dev/null
++++ b/pkgs/development/web/netlify-cli/test.nix
+@@ -0,0 +1,37 @@
++{
++  curl,
++  netlify-cli,
++  runCommand,
++}:
++
++runCommand "netlify-cli-test" {
++  nativeBuildInputs = [
++    netlify-cli
++    curl
++  ];
++  meta.timeout = 600;
++} ''
++  mkdir home
++  export HOME=$PWD/home
++
++  # Create a simple site
++  echo '<h1>hi</h1>' >index.html
++  echo '/with-redirect /' >_redirects
++
++  # Start a local server and wait for it to respond
++  netlify dev --offline --port 8888 2>&1 | tee log &
++  sleep 0.1 || true
++  for (( i=0; i<300; i++ )); do
++    if grep --ignore-case 'Server now ready' <log; then
++      break
++    else
++      sleep 1
++    fi
++  done
++
++  # Test the local server
++  curl -L http://localhost:8888/with-redirect | grep '<h1>hi</h1>'
++
++  # Success
++  touch $out
++''
