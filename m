@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] perlPackages.MongoDB: init at 2.2.2
-Date: Fri, 15 Oct 2021 04:18:29 +0000
-Message-ID: <141704.patch.8a9ed4b59d2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] perlPackages.EncodePunycode: init at 1.002
+Date: Fri, 15 Oct 2021 04:18:30 +0000
+Message-ID: <141704.patch.3a6e74e20828@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/8a9ed4b59d2ebda90bdbf5533f91722df240cfa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/3a6e74e20828218c969e9158e961d3469d20983d
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 645b5d2fd503..45f3e98db170 100644
+index 45f3e98db170..a7b842310baf 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14290,6 +14290,22 @@ let
-     };
+@@ -7441,6 +7441,22 @@ let
+      };
    };
  
-+  MongoDB = buildPerlPackage {
-+    pname = "MongoDB";
-+    version = "2.2.2";
++  EncodePunycode = buildPerlPackage {
++    pname = "Encode-Punycode";
++    version = "1.002";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MO/MONGODB/MongoDB-v2.2.2.tar.gz";
-+      sha256 = "201935f92dac94f39c35de73661e8b252439e496f228657db85ff93257c3268f";
++      url = "mirror://cpan/authors/id/C/CF/CFAERBER/Encode-Punycode-1.002.tar.gz";
++      sha256 = "ca3aceecdb80b5d45aa10e1cde8fec4e90b4f8c9189c7504dd8658f071f77194";
 +    };
-+    buildInputs = [ JSONMaybeXS PathTiny TestDeep TestFatal TimeMoment ];
-+    propagatedBuildInputs = [ AuthenSASLSASLprep AuthenSCRAM BSON IOSocketSSL NetSSLeay ClassXSAccessor BSONXS TypeTinyXS MozillaCA Moo NetDNS SafeIsa SubQuote TieIxHash TypeTiny UUIDURandom boolean namespaceclean ];
++    buildInputs = [ TestNoWarnings ];
++    propagatedBuildInputs = [ NetIDNEncode ];
 +    meta = {
-+      homepage = "https://github.com/mongodb-labs/mongo-perl-driver";
-+      description = "Official MongoDB Driver for Perl (EOL)";
-+      license = lib.licenses.asl20;
++      homepage = "http://search.cpan.org/dist/Encode-Punycode";
++      description = "Encode plugin for Punycode (RFC 3492)";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   MonitoringPlugin = buildPerlPackage {
-     pname = "Monitoring-Plugin";
-     version = "0.40";
+   enum = buildPerlPackage {
+     pname = "enum";
+     version = "1.11";
