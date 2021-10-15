@@ -1,101 +1,31 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ligo: init at 0.26
-Date: Fri, 15 Oct 2021 04:19:22 +0000
-Message-ID: <141704.patch.93d95e3c39c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] coq_8_14: 8.14+rc1 -> 8.14.0
+Date: Fri, 15 Oct 2021 04:19:23 +0000
+Message-ID: <141704.patch.deb17f749433@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/93d95e3c39c1840800bcf3559f817be823f36fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/deb17f74943310125132b630b6e6aef252fb5340
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ligo/default.nix | 62 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/compilers/ligo/default.nix
+ pkgs/applications/science/logic/coq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-new file mode 100644
-index 000000000000..f9b8020c924c
---- /dev/null
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, fetchFromGitLab
-+, coq
-+, cacert
-+}:
-+
-+coq.ocamlPackages.buildDunePackage rec {
-+  pname = "ligo";
-+  version = "0.26.0";
-+  src = fetchFromGitLab {
-+    owner = "ligolang";
-+    repo = "ligo";
-+    rev = "d48098c6724bc0a62170c2f9ff73c792c71c8452";
-+    sha256 = "sha256-uu5985llYsi/9ExKZetk48FqU0sJQB1EirdT/pUw0DA=";
-+  };
-+
-+  # The build picks this up for ligo --version
-+  LIGO_VERSION=version;
-+
-+  useDune2 = true;
-+
-+  buildInputs = with coq.ocamlPackages; [
-+    coq
-+    menhir
-+    menhirLib
-+    qcheck
-+    ocamlgraph
-+    ppx_deriving
-+    ppx_deriving_yojson
-+    ppx_expect
-+    tezos-base
-+    tezos-shell-services
-+    tezos-010-PtGRANAD-test-helpers
-+    tezos-protocol-010-PtGRANAD-parameters
-+    tezos-protocol-010-PtGRANAD
-+    tezos-protocol-environment
-+    yojson
-+    getopt
-+    terminal_size
-+    pprint
-+    linenoise
-+    data-encoding
-+    bisect_ppx
-+    cmdliner
-+  ];
-+
-+  checkInputs = [
-+    cacert
-+    coq.ocamlPackages.ca-certs
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    homepage = "https://ligolang.org/";
-+    downloadPage = "https://ligolang.org/docs/intro/installation";
-+    description = "A friendly Smart Contract Language for Tezos";
-+    license = licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b19c0e62ca19..84f1979bbb2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6657,6 +6657,8 @@ with pkgs;
- 
-   ldc = callPackage ../development/compilers/ldc { };
- 
-+  ligo = callPackage ../development/compilers/ligo { };
-+
-   ldgallery = callPackage ../tools/graphics/ldgallery {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 723b67872c23..16db7384df17 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -44,7 +44,7 @@ let
+    "8.13.0".sha256     = "0sjbqmz6qcvnz0hv87xha80qbhvmmyd675wyc5z4rgr34j2l1ymd";
+    "8.13.1".sha256     = "0xx2ns84mlip9bg2mkahy3pmc5zfcgrjxsviq9yijbzy1r95wf0n";
+    "8.13.2".sha256     = "1884vbmwmqwn9ngibax6dhnqh4cc02l0s2ajc6jb1xgr0i60whjk";
+-   "8.14+rc1".sha256   = "0jrkgj7c2959dsinw4x7q4ril1x24qq08snl25hgx33ls4sym5zb";
++   "8.14.0".sha256     = "04y2z0qyvag66zanfyc3f9agvmzbn4lsr0p1l7ck6yjhqx7vbm17";
    };
+   releaseRev = v: "V${v}";
+   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
