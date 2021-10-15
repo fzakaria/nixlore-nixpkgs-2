@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Fri, 15 Oct 2021 10:02:38 +0000
-Message-ID: <140792.rc729689222@nixpkgs.nixlore.dev>
+Date: Fri, 15 Oct 2021 10:24:50 +0000
+Message-ID: <140792.rc729704343@nixpkgs.nixlore.dev>
 In-Reply-To: <140792.rc729681840@nixpkgs.nixlore.dev>
 References: <140792@nixpkgs.nixlore.dev> <140792.rc729681840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r729689222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r729704343
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  let
 > +                    context = builtins.getContext testScript';
 
-Btw, it doesn't have to be `writeDirectStringReferencesToFile` because directness is actually implied by "references"; it's just that `writeReferencesToFile` is legacy, but it should be renamed.
+Fyi, I'm moving some test files to avoid clutter. As mentioned, you probably want to avoid those files anyway. #141746
