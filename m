@@ -1,17 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [staging regression] python3Packages.afdko: build failure:
-Date: Fri, 15 Oct 2021 09:06:57 +0000
-Message-ID: <141423.c944129662@nixpkgs.nixlore.dev>
-In-Reply-To: <141423@nixpkgs.nixlore.dev>
-References: <141423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apycula: 0.0.1a9 -> 0.0.1a11
+Date: Fri, 15 Oct 2021 09:17:34 +0000
+Message-ID: <141435.r780634457@nixpkgs.nixlore.dev>
+In-Reply-To: <141435@nixpkgs.nixlore.dev>
+References: <141435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141423#issuecomment-944129662
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141435#pullrequestreview-780634457
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The upstream change looks very minor: [unified-font-object/ufoNormalizer@0.6.0...0.6.1](https://github.com/unified-font-object/ufoNormalizer/compare/0.6.0...0.6.1)
+Approved.
 
-Yeah, disabling the offending test is most likely fine, but I'd like to do it separately (later), since the afdko PR is already big enough.
+Result of `nixpkgs-review pr 141435` [1](https://github.com/Mic92/nixpkgs-review) on x86_64-linux:
+
+  2 packages built:
+
+- python38Packages.apycula
+- python39Packages.apycula
+
+Reviewed-by: zakame <zakame@users.noreply.github.com>
