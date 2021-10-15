@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] perlPackages.MooseXStorage: init at 0.53
-Date: Fri, 15 Oct 2021 04:18:48 +0000
-Message-ID: <141704.patch.addb165034b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] perlPackages.TestDeepType: init at 0.008
+Date: Fri, 15 Oct 2021 04:18:49 +0000
+Message-ID: <141704.patch.08975227bb0c@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/addb165034b2be98a7ad0a30437ec76490389ffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/08975227bb0c36c5cdd753e0c57487b7d8a85995
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ddef39efbcb2..21f1b26db422 100644
+index 21f1b26db422..14057a612379 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15277,6 +15277,22 @@ let
-     propagatedBuildInputs = [ Moose ];
+@@ -21224,6 +21224,22 @@ let
+     };
    };
  
-+  MooseXStorage = buildPerlPackage {
-+    pname = "MooseX-Storage";
-+    version = "0.53";
++  TestDeepType = buildPerlPackage {
++    pname = "Test-Deep-Type";
++    version = "0.008";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Storage-0.53.tar.gz";
-+      sha256 = "8704bfe505f66b340f62e85c9ff319c19e9670b26d4b012c91f4e103b1daace0";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Test-Deep-Type-0.008.tar.gz";
++      sha256 = "6e7bea1a2f1e75319a22d1c51996ebac50ca5e3663d1bc223130887e62e959f1";
 +    };
-+    buildInputs = [ TestDeep TestDeepType TestFatal TestNeeds TestDeepJSON TestWithoutModule DigestHMAC MooseXTypes ];
-+    propagatedBuildInputs = [ ModuleRuntime Moose MooseXRoleParameterized PodCoverage StringRewritePrefix namespaceautoclean IOStringy JSON JSONXS JSONMaybeXS CpanelJSONXS YAML YAMLOld YAMLTiny YAMLLibYAML YAMLSyck ];
++    buildInputs = [ TestFatal TestNeeds ];
++    propagatedBuildInputs = [ TestDeep TryTiny ];
 +    meta = {
-+      homepage = "https://github.com/moose/MooseX-Storage";
-+      description = "A serialization framework for Moose classes";
++      homepage = "https://github.com/karenetheridge/Test-Deep-Type";
++      description = "A Test::Deep plugin for validating type constraints";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   MooseXStrictConstructor = buildPerlPackage {
-     pname = "MooseX-StrictConstructor";
-     version = "0.21";
+   TestDir = buildPerlPackage {
+     pname = "Test-Dir";
+     version = "1.16";
