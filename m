@@ -1,113 +1,216 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] cura_stable: removed broken
-Date: Fri, 15 Oct 2021 19:20:44 +0000
-Message-ID: <141794.patch.d5e6a9cbb070@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] python3Packages.wxPython: rename wxPython_4_1 to default
+Date: Fri, 15 Oct 2021 19:20:45 +0000
+Message-ID: <141794.patch.545ee3ef9682@nixpkgs.nixlore.dev>
 In-Reply-To: <141794@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/d5e6a9cbb070ee7ebb3ed9cedebc77bff421c3d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/545ee3ef96825a46680c04471a88c8c8111ecd43
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cura/stable.nix | 73 --------------------------
- pkgs/top-level/all-packages.nix        |  3 --
- 2 files changed, 76 deletions(-)
- delete mode 100644 pkgs/applications/misc/cura/stable.nix
+ .../python-modules/wxPython/4.1.nix           | 78 -------------------
+ .../python-modules/wxPython/default.nix       | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 10 +--
+ 3 files changed, 83 insertions(+), 83 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/wxPython/4.1.nix
+ create mode 100644 pkgs/development/python-modules/wxPython/default.nix
 
-diff --git a/pkgs/applications/misc/cura/stable.nix b/pkgs/applications/misc/cura/stable.nix
+diff --git a/pkgs/development/python-modules/wxPython/4.1.nix b/pkgs/development/python-modules/wxPython/4.1.nix
 deleted file mode 100644
-index 5383cbe9a23a..000000000000
---- a/pkgs/applications/misc/cura/stable.nix
+index 89796500e04e..000000000000
+--- a/pkgs/development/python-modules/wxPython/4.1.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
--{ lib, stdenv, python27Packages, curaengine, makeDesktopItem, fetchurl }:
+@@ -1,78 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchPypi
+-, buildPythonPackage
+-, which
+-, pkg-config
+-, python
+-, isPy27
+-, doxygen
+-, cairo
+-, ncurses
+-, pango
+-, wxGTK
+-, pillow
+-, numpy
+-}:
 -let
--  py = python27Packages;
--  version = "15.04";
+-  dynamic-linker = stdenv.cc.bintools.dynamicLinker;
 -in
--stdenv.mkDerivation rec {
--  pname = "cura";
--  inherit version;
+-buildPythonPackage rec {
+-  pname = "wxPython";
+-  version = "4.1.0";
+-  disabled = isPy27;
 -
--  src = fetchurl {
--    url = "https://github.com/daid/Cura/archive/${version}.tar.gz";
--    sha256 = "0xbjvzhp8wzq9lnpmcg1fjf7j5h39bj5463sd5c8jzdjl96izizl";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "12x4ci5q7qni4rkfiq6lnpn1fk8b0sfc6dck5wyxkj2sfp5pa91f";
 -  };
 -
--  desktopItem = makeDesktopItem {
--    name = "Cura";
--    exec = "cura";
--    icon = "cura";
--    comment = "Cura";
--    desktopName = "Cura";
--    genericName = "3D printing host software";
--    categories = "GNOME;GTK;Utility;";
--  };
+-  # https://github.com/NixOS/nixpkgs/issues/75759
+-  # https://github.com/wxWidgets/Phoenix/issues/1316
+-  doCheck = false;
 -
--  python_deps = with py; [ pyopengl pyserial numpy wxPython30 power setuptools ];
+-  nativeBuildInputs = [ which doxygen wxGTK pkg-config ];
 -
--  pythonPath = python_deps;
+-  buildInputs = [
+-    wxGTK.gtk
+-    ncurses
+-  ];
 -
--  propagatedBuildInputs = python_deps;
+-  propagatedBuildInputs = [ pillow numpy ];
 -
--  buildInputs = [ curaengine py.wrapPython ];
+-  DOXYGEN = "${doxygen}/bin/doxygen";
 -
--  configurePhase = "";
--  buildPhase = "";
+-  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
+-    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
+-      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
+-    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
+-      --replace '_dlls = dict()' '_dlls = {k: ctypes.CDLL(v) for k, v in [
+-        ("gdk",        "${wxGTK.gtk}/lib/libgtk-x11-3.0.so"),
+-        ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
+-        ("appsvc",     None)
+-      ]}'
 -
--  patches = [ ./numpy-cast.patch ];
--
--  installPhase = ''
--    # Install Python code.
--    site_packages=$out/lib/python2.7/site-packages
--    mkdir -p $site_packages
--    cp -r Cura $site_packages/
--
--    # Install resources.
--    resources=$out/share/cura
--    mkdir -p $resources
--    cp -r resources/* $resources/
--    sed -i 's|os.path.join(os.path.dirname(__file__), "../../resources")|"'$resources'"|g' $site_packages/Cura/util/resources.py
--
--    # Install executable.
--    mkdir -p $out/bin
--    cp Cura/cura.py $out/bin/cura
--    chmod +x $out/bin/cura
--    sed -i 's|#!/usr/bin/python|#!/usr/bin/env python|' $out/bin/cura
--    wrapPythonPrograms
--
--    # Make it find CuraEngine.
--    echo "def getEngineFilename(): return '${curaengine}/bin/CuraEngine'" >> $site_packages/Cura/util/sliceEngine.py
--
--    # Install desktop item.
--    mkdir -p "$out"/share/applications
--    cp "$desktopItem"/share/applications/* "$out"/share/applications/
--    mkdir -p "$out"/share/icons
--    ln -s "$resources/images/c.png" "$out"/share/icons/cura.png
+-    # https://github.com/wxWidgets/Phoenix/pull/1584
+-    # It'll be not needed in next version because https://github.com/wxWidgets/Phoenix/pull/1699
+-    substituteInPlace build.py --replace "os.environ['PYTHONPATH'] = phoenixDir()" \
+-      "os.environ['PYTHONPATH'] = os.environ['PYTHONPATH'] + os.pathsep + phoenixDir()"
 -  '';
 -
+-  buildPhase = ''
+-    ${python.interpreter} build.py -v --use_syswx dox etg --nodoc build_py
+-  '';
+-
+-  installPhase = ''
+-    ${python.interpreter} setup.py install --skip-build --prefix=$out
+-    wrapPythonPrograms
+-  '';
+-
+-  passthru = { inherit wxGTK; };
+-
 -  meta = with lib; {
--    description = "3D printing host software";
--    homepage = "https://github.com/daid/Cura";
--    license = licenses.agpl3;
--    platforms = platforms.linux;
+-    description = "Cross platform GUI toolkit for Python, Phoenix version";
+-    homepage = "http://wxpython.org/";
+-    license = licenses.wxWindows;
+-    maintainers = with maintainers; [ tfmoraes ];
 -  };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93f3952eda59..ca1c840b3ad2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27759,9 +27759,6 @@ with pkgs;
-   slic3r = callPackage ../applications/misc/slic3r { };
+diff --git a/pkgs/development/python-modules/wxPython/default.nix b/pkgs/development/python-modules/wxPython/default.nix
+new file mode 100644
+index 000000000000..89796500e04e
+--- /dev/null
++++ b/pkgs/development/python-modules/wxPython/default.nix
+@@ -0,0 +1,78 @@
++{ lib
++, stdenv
++, fetchPypi
++, buildPythonPackage
++, which
++, pkg-config
++, python
++, isPy27
++, doxygen
++, cairo
++, ncurses
++, pango
++, wxGTK
++, pillow
++, numpy
++}:
++let
++  dynamic-linker = stdenv.cc.bintools.dynamicLinker;
++in
++buildPythonPackage rec {
++  pname = "wxPython";
++  version = "4.1.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "12x4ci5q7qni4rkfiq6lnpn1fk8b0sfc6dck5wyxkj2sfp5pa91f";
++  };
++
++  # https://github.com/NixOS/nixpkgs/issues/75759
++  # https://github.com/wxWidgets/Phoenix/issues/1316
++  doCheck = false;
++
++  nativeBuildInputs = [ which doxygen wxGTK pkg-config ];
++
++  buildInputs = [
++    wxGTK.gtk
++    ncurses
++  ];
++
++  propagatedBuildInputs = [ pillow numpy ];
++
++  DOXYGEN = "${doxygen}/bin/doxygen";
++
++  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
++    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
++      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
++    substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
++      --replace '_dlls = dict()' '_dlls = {k: ctypes.CDLL(v) for k, v in [
++        ("gdk",        "${wxGTK.gtk}/lib/libgtk-x11-3.0.so"),
++        ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
++        ("appsvc",     None)
++      ]}'
++
++    # https://github.com/wxWidgets/Phoenix/pull/1584
++    # It'll be not needed in next version because https://github.com/wxWidgets/Phoenix/pull/1699
++    substituteInPlace build.py --replace "os.environ['PYTHONPATH'] = phoenixDir()" \
++      "os.environ['PYTHONPATH'] = os.environ['PYTHONPATH'] + os.pathsep + phoenixDir()"
++  '';
++
++  buildPhase = ''
++    ${python.interpreter} build.py -v --use_syswx dox etg --nodoc build_py
++  '';
++
++  installPhase = ''
++    ${python.interpreter} setup.py install --skip-build --prefix=$out
++    wrapPythonPrograms
++  '';
++
++  passthru = { inherit wxGTK; };
++
++  meta = with lib; {
++    description = "Cross platform GUI toolkit for Python, Phoenix version";
++    homepage = "http://wxpython.org/";
++    license = licenses.wxWindows;
++    maintainers = with maintainers; [ tfmoraes ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61cadea5f264..63b181197bcf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9811,16 +9811,16 @@ in {
  
-   curaengine_stable = callPackage ../applications/misc/curaengine/stable.nix { };
--  cura_stable = callPackage ../applications/misc/cura/stable.nix {
--    curaengine = curaengine_stable;
--  };
+   wurlitzer = callPackage ../development/python-modules/wurlitzer { };
  
-   curaengine = callPackage ../applications/misc/curaengine { inherit (python3.pkgs) libarcus; };
+-  wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
+-    inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL;
+-    wxGTK = pkgs.wxGTK30.override {
++  wxPython = callPackage ../development/python-modules/wxPython {
++    wxGTK = pkgs.wxGTK31.override {
+       withGtk2 = false;
+       withWebKit = true;
+     };
+   };
  
+-  wxPython_4_1 = callPackage ../development/python-modules/wxPython/4.1.nix {
+-    wxGTK = pkgs.wxGTK31.override {
++  wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
++    inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL;
++    wxGTK = pkgs.wxGTK30.override {
+       withGtk2 = false;
+       withWebKit = true;
+     };
