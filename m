@@ -1,39 +1,55 @@
-From: "polykernel" <81340136+polykernel@users.noreply.github.com>
+From: "averms" <averms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fnott: 1.1.0 -> 1.1.2
-Date: Fri, 15 Oct 2021 03:28:06 +0000
-Message-ID: <141700.patch.4ad48d2517ce@nixpkgs.nixlore.dev>
-In-Reply-To: <141700@nixpkgs.nixlore.dev>
-References: <141700@nixpkgs.nixlore.dev>
+Subject: Lua 5.4 doesn't build with readline
+Date: Fri, 15 Oct 2021 03:53:07 +0000
+Message-ID: <141701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141700/commits/4ad48d2517ce96fa8d93fdf76e5190eda6972b0e
-X-GitHub-Login: polykernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141701
+X-GitHub-Login: averms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fnott/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/fnott/default.nix b/pkgs/applications/misc/fnott/default.nix
-index 4c2e262c9ae1..93886b3a2c21 100644
---- a/pkgs/applications/misc/fnott/default.nix
-+++ b/pkgs/applications/misc/fnott/default.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fnott";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "dnkl";
-     repo = "fnott";
-     rev = version;
--    sha256 = "sha256-gzU5AqjCIZlhLbnj/xuSGJ69ZhLv9zQxlM0Nn+MIX/U=";
-+    sha256 = "sha256-+x3uN7Uj0fqO0kpHlOVnsshgEJA1z/6ZElKSTyLzfG4=";
-   };
- 
-   nativeBuildInputs = [
+Lua 5.3 builds against readline so there is history editing support in the editor. Lua 5.4 doesn't
+
+### Steps To Reproduce
+
+1. `nix-shell -p lua5_4`
+2. `ldd /nix/store/plwdc8jv8izqw59b0ji8ccb4nm40xq6c-lua-5.4.3/bin/lua`
+3. readline is not in the output
+
+### Why
+
+In Lua 5.4 the Makefile target `linux` doesn't build with readline. The Makefile target `linux-readline` does. I don't know the Nix language yet, if I did I imagine this would be a pretty easy thing to submit a patch for.
+
+### Notify maintainers
+
+@teto 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.72-1-lts, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(aman): `"nixpkgs-21.11pre320922.ee084c02040"`
+ - nixpkgs: `/home/aman/.nix-defexpr/channels/nixpkgs`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141701
