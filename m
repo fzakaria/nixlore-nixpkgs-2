@@ -1,31 +1,42 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "Mifom" <requestdg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] coq_8_14: 8.14+rc1 -> 8.14.0
-Date: Fri, 15 Oct 2021 04:19:23 +0000
-Message-ID: <141704.patch.deb17f749433@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] gitui: 0.17.1 -> 0.18.0
+Date: Fri, 15 Oct 2021 04:19:24 +0000
+Message-ID: <141704.patch.a718acdebee1@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/deb17f74943310125132b630b6e6aef252fb5340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/a718acdebee1c7ac49cad4a3df3c894364b21000
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/coq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../version-management/git-and-tools/gitui/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 723b67872c23..16db7384df17 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -44,7 +44,7 @@ let
-    "8.13.0".sha256     = "0sjbqmz6qcvnz0hv87xha80qbhvmmyd675wyc5z4rgr34j2l1ymd";
-    "8.13.1".sha256     = "0xx2ns84mlip9bg2mkahy3pmc5zfcgrjxsviq9yijbzy1r95wf0n";
-    "8.13.2".sha256     = "1884vbmwmqwn9ngibax6dhnqh4cc02l0s2ajc6jb1xgr0i60whjk";
--   "8.14+rc1".sha256   = "0jrkgj7c2959dsinw4x7q4ril1x24qq08snl25hgx33ls4sym5zb";
-+   "8.14.0".sha256     = "04y2z0qyvag66zanfyc3f9agvmzbn4lsr0p1l7ck6yjhqx7vbm17";
+diff --git a/pkgs/applications/version-management/git-and-tools/gitui/default.nix b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+index 20219be776a5..b46cfb8ee8df 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitui/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitui/default.nix
+@@ -1,16 +1,16 @@
+ { lib, stdenv, rustPlatform, fetchFromGitHub, libiconv, perl, python3, Security, AppKit, openssl, xclip, pkg-config }:
+ rustPlatform.buildRustPackage rec {
+   pname = "gitui";
+-  version = "0.17.1";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "extrawurst";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-dRHlbxNV4nS50WbJP5lD1zB7NkZmv7nlPUm3RlQIBtc=";
++    sha256 = "sha256-NzE2eT3QxnbDW63Cnv6M7IlYgb2XuymphwaL1PTfcyQ=";
    };
-   releaseRev = v: "V${v}";
-   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+ 
+-  cargoSha256 = "sha256-9uRvxax0SrvRkD89mbZPxsfRItde11joA/ZgnXK9XBE=";
++  cargoSha256 = "sha256-9SWovdjYfeneqOVl+I+tuJTIC/htC7h1tXi2KUbdYb8=";
+ 
+   nativeBuildInputs = [ python3 perl pkg-config ];
+   buildInputs = [ openssl ]
