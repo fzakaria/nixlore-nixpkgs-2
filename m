@@ -1,39 +1,26 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvacious: 0.14 -> 0.15
-Date: Fri, 15 Oct 2021 09:33:49 +0000
-Message-ID: <139795.rc729670342@nixpkgs.nixlore.dev>
-In-Reply-To: <139795.patch.14d0e5ad9f12@nixpkgs.nixlore.dev>
-References: <139795@nixpkgs.nixlore.dev> <139795.patch.14d0e5ad9f12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foo2zjs: add hbpl1 printers support
+Date: Fri, 15 Oct 2021 11:32:30 +0000
+Message-ID: <139763.rc729741098@nixpkgs.nixlore.dev>
+In-Reply-To: <139763.patch.8afdfa9896e2@nixpkgs.nixlore.dev>
+References: <139763@nixpkgs.nixlore.dev> <139763.patch.8afdfa9896e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139795#discussion_r729670342
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139763#discussion_r729741098
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-> @@ -1,32 +1,42 @@
-> -{ lib, stdenvNoCC, fetchFromGitHub, curl, xclip }:
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +, curl
-> +, wl-clipboard
-> +, xclip
+> diff --git a/pkgs/misc/drivers/foo2zjs/default.nix b/pkgs/misc/drivers/foo2zjs/default.nix
+> @@ -11,7 +11,14 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [ foomatic-filters bc ghostscript systemd vim ];
+>  
+> -  patches = [ ./no-hardcode-fw.diff ];
+> +  patches = [
+> +    ./no-hardcode-fw.diff
+> +    # Support HBPL1 printers https://www.dechifro.org/hbpl/
+> +    ./hbpl1.patch
 
-I suspect we can test for X11 or Wayland features here:
-```suggestion
-, wl-clipboard
-, xclip
-, waylandSupport ? true
-, x11Support ? true
-```
-
-Maybe we'd want `buildInputs` for `wl-clipboard` and `xclip` as well, as this script wouldn't be too useful otherwise:
-
-```nix
-  buildInputs = [ curl ]
-    ++ lib.optionals waylandSupport [ wl-clipboard ]
-    ++ lib.optionals x11Support [ xclip ];
-```
+Maybe we should `fetchpatch` this from its homepage instead?
