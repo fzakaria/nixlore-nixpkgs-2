@@ -1,19 +1,19 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: 0.3.2 -> 0.3.6
-Date: Fri, 15 Oct 2021 18:12:48 +0000
-Message-ID: <141787.c944500027@nixpkgs.nixlore.dev>
-In-Reply-To: <141787@nixpkgs.nixlore.dev>
-References: <141787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] GNOME: more updates
+Date: Fri, 15 Oct 2021 18:13:34 +0000
+Message-ID: <141693.c944500552@nixpkgs.nixlore.dev>
+In-Reply-To: <141693@nixpkgs.nixlore.dev>
+References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141787#issuecomment-944500027
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693#issuecomment-944500552
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for debuging the issue some people have been expriencing with GNOME Tracker. Would it be possible to include a patch of the suggestion you made upstream?
 
-  1 package built:
+I can build by disabling the checks on tracker but since `webkitgtk` depends on tracker I end up rebuilding that a lot. UnU
 
-- git-branchless
+https://gitlab.gnome.org/GNOME/tracker/-/issues/332
