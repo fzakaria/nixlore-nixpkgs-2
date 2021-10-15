@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-wayland: attribute 'gtk3' missing
-Date: Fri, 15 Oct 2021 07:42:35 +0000
-Message-ID: <141088.c944072590@nixpkgs.nixlore.dev>
-In-Reply-To: <141088@nixpkgs.nixlore.dev>
-References: <141088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cleanup kernel options
+Date: Fri, 15 Oct 2021 07:51:50 +0000
+Message-ID: <141505.c944077720@nixpkgs.nixlore.dev>
+In-Reply-To: <141505@nixpkgs.nixlore.dev>
+References: <141505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141088#issuecomment-944072590
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505#issuecomment-944077720
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, you are doing an unsupported thing. The only issue is that home-manager does not provide a more sensible error message.
+cc @TredwellGit @alyssais
