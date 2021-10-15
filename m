@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "notusknot" <notusknot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-redis: 2.2.4 -> 2.3.0
-Date: Fri, 15 Oct 2021 09:00:57 +0000
-Message-ID: <141735.patch.91a115abfa84@nixpkgs.nixlore.dev>
-In-Reply-To: <141735@nixpkgs.nixlore.dev>
-References: <141735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Exodus version
+Date: Fri, 15 Oct 2021 09:03:48 +0000
+Message-ID: <141736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141735/commits/91a115abfa847b043ba81a841323ac2f804fd108
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141736
+X-GitHub-Login: notusknot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I've updated the Exodus crypto wallet to the latest version, 21.10.11
 
-diff --git a/pkgs/development/python-modules/google-cloud-redis/default.nix b/pkgs/development/python-modules/google-cloud-redis/default.nix
-index 94a1a5e342de..d7c389bb8640 100644
---- a/pkgs/development/python-modules/google-cloud-redis/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-redis/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-redis";
--  version = "2.2.4";
-+  version = "2.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-3gbCBb+jnz4hE2T02JsSGxoFSIVg2UDTOaRMKCXh1vg=";
-+    sha256 = "3b53fde67a97718642d29ac26b1b7608e7581b37d1e468f3c2ae38ea6cf7308f";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141736
+base-commit: 0a68ef410b40f49de76aecb5c8b5cc5111bac91d
