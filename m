@@ -1,21 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: ensure tests run
-Date: Fri, 15 Oct 2021 16:52:26 +0000
-Message-ID: <138034.c944449684@nixpkgs.nixlore.dev>
-In-Reply-To: <138034@nixpkgs.nixlore.dev>
-References: <138034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: 1.2.0.2 -> 1.3.0.1
+Date: Fri, 15 Oct 2021 20:15:04 +0000
+Message-ID: <137816.rc730091890@nixpkgs.nixlore.dev>
+In-Reply-To: <137816.rc717990281@nixpkgs.nixlore.dev>
+References: <137816@nixpkgs.nixlore.dev> <137816.rc717990281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#issuecomment-944449684
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137816#discussion_r730091890
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there really no way to run the tests without adding runtime dependencies? That seems like a terrible design of the swtpm test suite to me.
+> diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
+> @@ -1,29 +1,37 @@
+> [...]
+>    pname = "mimic";
+> -  version = "1.2.0.2";
+> +  version = "1.3.0.1";
+>  
+>    src = fetchFromGitHub {
+>      rev = version;
+> -    repo = "mimic";
+> +    repo = "mimic1";
 
-I think adding it to `checkInputs` doesn't add them to the final derivation.
-
-So the dependencies are necessary to build the package, not to run it.
-
-But I may be wrong here.
+see https://github.com/NixOS/nixpkgs/pull/141800
