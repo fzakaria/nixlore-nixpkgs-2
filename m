@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: clean up fedorahosted.org URLs
-Date: Fri, 15 Oct 2021 03:11:43 +0000
-Message-ID: <139977.merged.1634267503@nixpkgs.nixlore.dev>
-In-Reply-To: <139977@nixpkgs.nixlore.dev>
-References: <139977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rstudio: 1.2.5042 -> 1.4.1717
+Date: Fri, 15 Oct 2021 04:51:51 +0000
+Message-ID: <139887.rc729521403@nixpkgs.nixlore.dev>
+In-Reply-To: <139887.patch.a2fa0691038f@nixpkgs.nixlore.dev>
+References: <139887@nixpkgs.nixlore.dev> <139887.patch.a2fa0691038f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139977
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139887#discussion_r729521403
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e42c3008c787cacbf110b5ccb0aaf84935b020f.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27473,9 +27473,7 @@ with pkgs;
+>    rsclock = callPackage ../applications/misc/rsclock { };
+>  
+>    rstudio = libsForQt5.callPackage ../applications/editors/rstudio {
+> -    boost = boost166;
+> -    llvmPackages = llvmPackages_7;
+> -    jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+> +    jdk = jdk8;
+
+Did you check whether a newer java version is supported?
