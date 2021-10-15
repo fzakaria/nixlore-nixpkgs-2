@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Fri, 15 Oct 2021 08:20:36 +0000
-Message-ID: <141549.c944098793@nixpkgs.nixlore.dev>
-In-Reply-To: <141549@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev>
+Subject: Re: xscreensaver-text command missing
+Date: Fri, 15 Oct 2021 08:41:46 +0000
+Message-ID: <141183.c944113237@nixpkgs.nixlore.dev>
+In-Reply-To: <141183@nixpkgs.nixlore.dev>
+References: <141183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#issuecomment-944098793
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141183#issuecomment-944113237
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/603
+Not sure if it's related, but it is also missing commands like `uname` and `uptime` (output is shown in some of the screensavers). I have enabled xsceensaver with the home-manager option `services.xscreensaver.enable`
