@@ -1,29 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
-Date: Fri, 15 Oct 2021 17:13:36 +0000
-Message-ID: <141064.rc729992658@nixpkgs.nixlore.dev>
-In-Reply-To: <141064.rc729479135@nixpkgs.nixlore.dev>
-References: <141064@nixpkgs.nixlore.dev> <141064.rc729479135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Kernels 2021-10-13
+Date: Fri, 15 Oct 2021 18:19:09 +0000
+Message-ID: <141499.r781121291@nixpkgs.nixlore.dev>
+In-Reply-To: <141499@nixpkgs.nixlore.dev>
+References: <141499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#discussion_r729992658
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141499#pullrequestreview-781121291
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/ekam/builder.sh b/pkgs/development/tools/build-managers/ekam/builder.sh
-> @@ -0,0 +1,33 @@
-> [...]
-> +make
-> +mkdir $out
-> +cp -r bin $out
-> +
-> +# Remove capnproto tools; there's a separate nix package for that.
-> +rm $out/bin/capnp*
-> +# Don't distribute ekam-bootstrap, which is not needed outside this build.
-> +rm $out/bin/ekam-bootstrap
+Approved.
 
-> Or did you mean that I should move the entire `builder.sh` file to be inline in default.nix?
+```Linux version 5.14.12 (nixbld@localhost) (gcc (GCC) 10.3.0, GNU ld (GNU Binutils) 2.35.1) #1-NixOS SMP Wed Oct 13 07:42:04 UTC 2021```
 
-yes and put the commands in their proper phases
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
