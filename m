@@ -1,22 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foo2zjs: add hbpl1 printers support
-Date: Fri, 15 Oct 2021 11:32:53 +0000
-Message-ID: <139763.rc729741305@nixpkgs.nixlore.dev>
-In-Reply-To: <139763.patch.8afdfa9896e2@nixpkgs.nixlore.dev>
-References: <139763@nixpkgs.nixlore.dev> <139763.patch.8afdfa9896e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: clean up fedorahosted.org URLs
+Date: Fri, 15 Oct 2021 16:08:23 +0000
+Message-ID: <139977.c944421292@nixpkgs.nixlore.dev>
+In-Reply-To: <139977@nixpkgs.nixlore.dev>
+References: <139977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139763#discussion_r729741305
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139977#issuecomment-944421292
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/foo2zjs/default.nix b/pkgs/misc/drivers/foo2zjs/default.nix
-> @@ -38,6 +45,7 @@ stdenv.mkDerivation rec {
->      sed -e "s@/etc/hotplug/usb@$out&@" -i *rules*
->      sed -e "s@/usr@$out@g" -i hplj1020.desktop
->      sed -e "/PRINTERID=/s@=.*@=$out/bin/usb_printerid@" -i hplj1000
-> +    echo test
+Thanks for the merge.
 
-That looks like a temporary debugging command
+There are two packages that reference fedorahosted URLs that are used by `python27Packages.nixpart0` (`pkgs/tools/filesystems/nixpart/0.4/`). I can't build nixpart either way, so I didn't touch them.
+
+Besides that:
+
+* `pythonPackages.suds` has a fedorahosted `meta.homepage` (and is also marked broken). Upstream's last release was in 2010 and they haven't updated their homepage links. Source is fetched from PyPI
+* `pythonPackages.offtrac` also has a fedorahosted `meta.homepage`. Upstream last released in 2013, and also hasn't updated their homepage links, and is also fetched from PyPI.
