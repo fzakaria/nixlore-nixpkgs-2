@@ -1,12 +1,12 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] perlPackages.UUIDURandom: init at 0.001
-Date: Fri, 15 Oct 2021 04:18:54 +0000
-Message-ID: <141704.patch.8fb1090546b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] perlPackages.LogAnyAdapterTAP: init at 0.003003
+Date: Fri, 15 Oct 2021 04:18:55 +0000
+Message-ID: <141704.patch.52e1042df3a9@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/8fb1090546b0e68c844022c3b7801b48de957122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/52e1042df3a993eb189e2c9d723a03188a7b2d9c
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 845019402ba8..ed2b21c9424a 100644
+index ed2b21c9424a..3973420df095 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -24045,6 +24045,21 @@ let
+@@ -12354,6 +12354,21 @@ let
      };
    };
  
-+  UUIDURandom = buildPerlPackage {
-+    pname = "UUID-URandom";
-+    version = "0.001";
++  LogAnyAdapterTAP = buildPerlPackage {
++    pname = "Log-Any-Adapter-TAP";
++    version = "0.003003";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/UUID-URandom-0.001.tar.gz";
-+      sha256 = "3f13631b13b9604fb489e2989490c99f103743a837239bdafae9d6baf55f8f46";
++      url = "mirror://cpan/authors/id/N/NE/NERDVANA/Log-Any-Adapter-TAP-0.003003.tar.gz";
++      sha256 = "131f0689b2b42b1b31449714c6eda8f811dd96a7c86748f1e03b239cfd0121c0";
 +    };
-+    propagatedBuildInputs = [ CryptURandom ];
++    propagatedBuildInputs = [ LogAny TryTiny ];
 +    meta = {
-+      homepage = "https://github.com/dagolden/UUID-URandom";
-+      description = "UUIDs based on /dev/urandom or the Windows Crypto API";
-+      license = lib.licenses.asl20;
++      homepage = "https://github.com/silverdirk/perl-Log-Any-Adapter-TAP";
++      description = "Logger suitable for use with TAP test files";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   VariableMagic = buildPerlPackage {
-     pname = "Variable-Magic";
-     version = "0.62";
+   LogContextual = buildPerlPackage {
+     pname = "Log-Contextual";
+     version = "0.008001";
