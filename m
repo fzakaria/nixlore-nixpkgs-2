@@ -1,15 +1,19 @@
-From: "afwlehmann" <afwlehmann@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spacevim does not read global config when started from any directory other than $HOME
-Date: Fri, 15 Oct 2021 07:04:41 +0000
-Message-ID: <141626.c944051709@nixpkgs.nixlore.dev>
-In-Reply-To: <141626@nixpkgs.nixlore.dev>
-References: <141626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
+Date: Fri, 15 Oct 2021 07:09:35 +0000
+Message-ID: <141685.c944054330@nixpkgs.nixlore.dev>
+In-Reply-To: <141685@nixpkgs.nixlore.dev>
+References: <141685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141626#issuecomment-944051709
-X-GitHub-Login: afwlehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-944054330
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fzakaria Thanks for the heads-up. So indeed the behaviour is as expected (only not so easy to spot ;-)). If I understand correctly, then opposite to what I thought before, `spacevim` interprets my config as _project-specific_ configuration which overrides the global configuration, which explains the directory-specific behaviour. I guess we can safely close this issue then and I need to come up with a custom derivation for my use-case. Thanks again for explaining.
+While this initially works, I think there's additional work for us to do, from the release notes:
+
+> Added support for the GBM API. This adds the new symlink nvidia-drm_gbm.so pointing to the file libnvidia-allocator.so.VERSION to implement a GBM backend driver usable with the GBM loader from the Mesa project version 21.2 and above, as well as the files libnvidia-egl-gbm.so.1.1.0 and 15_nvidia_gbm.json, which implement EGL support for the GBM platform (EGL_KHR_platform_gbm).
+
+I think this the so and json both probably require fixing-up so they actually install.
