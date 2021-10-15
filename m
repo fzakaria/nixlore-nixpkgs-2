@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.9 -> 6.1.10
-Date: Fri, 15 Oct 2021 10:32:03 +0000
-Message-ID: <141743.c944191948@nixpkgs.nixlore.dev>
-In-Reply-To: <141743@nixpkgs.nixlore.dev>
-References: <141743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plasma5: 5.22.5 -> 5.23.0
+Date: Fri, 15 Oct 2021 10:39:21 +0000
+Message-ID: <141670.c944196186@nixpkgs.nixlore.dev>
+In-Reply-To: <141670@nixpkgs.nixlore.dev>
+References: <141670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141743#issuecomment-944191948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141670#issuecomment-944196186
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This apparently fix this bug : https://bugs.kde.org/show_bug.cgi?id=441904
 
-  1 package built:
-
-- msf (metasploit)
+I will test it
