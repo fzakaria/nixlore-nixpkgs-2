@@ -1,57 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/39] gnome.gucharmap: use nix-update updater
-Date: Fri, 15 Oct 2021 00:52:06 +0000
-Message-ID: <141693.patch.fcce6ede95d6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_23/39]_orca:_40.0_=E2=86=92_41.0?=
+Date: Fri, 15 Oct 2021 00:52:07 +0000
+Message-ID: <141693.patch.747e50e5da50@nixpkgs.nixlore.dev>
 In-Reply-To: <141693@nixpkgs.nixlore.dev>
 References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/fcce6ede95d6f5e820a069227a9ec7b0e482ed5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/747e50e5da50df24810f8abd7c3101b12608bd7f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer does not bother pushing it to GNOME mirrors so gnome.updateScript does not work.
----
- pkgs/desktops/gnome/core/gucharmap/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+https://gitlab.gnome.org/GNOME/orca/-/blob/ORCA_41_0/NEWS
 
-diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
-index 3d2f19b02e8b..7d15e6b41ef6 100644
---- a/pkgs/desktops/gnome/core/gucharmap/default.nix
-+++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , intltool
- , fetchFromGitLab
- , meson
-@@ -11,7 +12,6 @@
- , desktop-file-utils
- , gtk-doc
- , wrapGAppsHook
--, gnome
- , itstool
- , libxml2
+Also remove unused dependency.
+---
+ pkgs/applications/misc/orca/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+index fe739cb581a3..688d5acdd127 100644
+--- a/pkgs/applications/misc/orca/default.nix
++++ b/pkgs/applications/misc/orca/default.nix
+@@ -8,7 +8,6 @@
+ , gettext
  , yelp-tools
-@@ -25,6 +25,7 @@
- , runCommand
- , symlinkJoin
- , gobject-introspection
-+, nix-update-script
- }:
+ , itstool
+-, libxmlxx3
+ , python
+ , pygobject3
+ , gtk3
+@@ -35,13 +34,13 @@
  
- let
-@@ -93,8 +94,8 @@ in stdenv.mkDerivation rec {
-   '';
+ buildPythonApplication rec {
+   pname = "orca";
+-  version = "40.0";
++  version = "41.0";
  
-   passthru = {
--    updateScript = gnome.updateScript {
--      packageName = pname;
-+    updateScript = nix-update-script {
-+      attrPath = "gnome.gucharmap";
-     };
+   format = "other";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "0hq0zdcn80ficpcffbk667907v6m7dih3dhyc7ss01mrj3iyw000";
++    sha256 = "dpflFEXhn9d05osWCtr2aHuAgXLeBBdgLhaXZra21L0=";
    };
  
+   patches = [
+@@ -58,7 +57,6 @@ buildPythonApplication rec {
+     autoreconfHook
+     wrapGAppsHook
+     pkg-config
+-    libxmlxx3
+     gettext
+     yelp-tools
+     itstool
