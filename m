@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] GNOME: more updates
-Date: Fri, 15 Oct 2021 18:28:40 +0000
-Message-ID: <141693.merged.1634322520@nixpkgs.nixlore.dev>
-In-Reply-To: <141693@nixpkgs.nixlore.dev>
-References: <141693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.73.0
+Date: Fri, 15 Oct 2021 18:30:06 +0000
+Message-ID: <141763.c944510516@nixpkgs.nixlore.dev>
+In-Reply-To: <141763@nixpkgs.nixlore.dev>
+References: <141763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141763#issuecomment-944510516
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 690d9ab908772a52dffd89092dbae9ac6b0eb8fd.
+@Mindavi at the moment I need to package their `tree-sitter` bindings.
