@@ -1,15 +1,39 @@
-From: "tgharib" <tgharib@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracker fails to build on some systems (test failure)
-Date: Fri, 15 Oct 2021 16:17:12 +0000
-Message-ID: <141728.c944427270@nixpkgs.nixlore.dev>
-In-Reply-To: <141728@nixpkgs.nixlore.dev>
-References: <141728@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gnome.pomodoro:_0.19.1_=E2=86=92_0.20.0?=
+Date: Fri, 15 Oct 2021 16:27:19 +0000
+Message-ID: <141780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141728#issuecomment-944427270
-X-GitHub-Login: tgharib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141780
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should still keep this issue open. Not only was that comment in a merged merge request (rather than an issue) but Steam affects all desktop environments including non-gnome ones such as i3 (which I am running).
+###### Motivation for this change
+https://github.com/gnome-pomodoro/gnome-pomodoro/blob/0.20.0/NEWS
+
+Fixes: https://github.com/NixOS/nixpkgs/issues/132303
+
+cc @osslate @blablablerg
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141780
+base-commit: cb10e4ddf6d58987e2b2eb41b827984af27ee98e
