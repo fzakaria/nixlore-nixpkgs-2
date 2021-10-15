@@ -1,42 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oha: 0.4.6 -> 0.4.7
-Date: Fri, 15 Oct 2021 12:00:19 +0000
-Message-ID: <141756.patch.0b14dd0686c7@nixpkgs.nixlore.dev>
-In-Reply-To: <141756@nixpkgs.nixlore.dev>
-References: <141756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] emacs-sv-kalender: 1.9 -> 1.11
+Date: Fri, 15 Oct 2021 12:06:52 +0000
+Message-ID: <141757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141756/commits/0b14dd0686c7111b6dbb8aebe9af9b0907f63bc7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141757
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/oha/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-21.05`, triggered by a label in #141719.
 
-diff --git a/pkgs/tools/networking/oha/default.nix b/pkgs/tools/networking/oha/default.nix
-index 185176440c1b..4f59810a7623 100644
---- a/pkgs/tools/networking/oha/default.nix
-+++ b/pkgs/tools/networking/oha/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oha";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "hatoo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vx8ki0wi9xil2iksvxzh8mhx4c5ikkhdcnc8mcwqn14cvjkggja";
-+    sha256 = "sha256-/gcNVTfLJKA5qzRgAqFSlSI618QBsJTxFE1doOKR7e8=";
-   };
- 
--  cargoSha256 = "1nx2lvbjflsjma5q9ck6vq499hf75w91i4h8wlzr83wqk37i7rhc";
-+  cargoSha256 = "sha256-o5VKj69Wp7zLR3TS+wNA0D8nP6Cynlr4KtW4JSUm0VE=";
- 
-   nativeBuildInputs = lib.optional stdenv.isLinux pkg-config;
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141757
+base-commit: bcf61418b6aead48a9ab56c04a79067aa9b57338
