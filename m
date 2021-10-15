@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fightingdreamer" <fightingdreamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-5.10.17 nvidia modules build failed
-Date: Thu, 14 Oct 2021 06:36:29 +0000
-Message-ID: <114075.closed.1634193389@nixpkgs.nixlore.dev>
-In-Reply-To: <114075@nixpkgs.nixlore.dev>
-References: <114075@nixpkgs.nixlore.dev>
+Subject: Re: Set a proper default value for `services.resolved.fallbackDns`
+Date: Fri, 15 Oct 2021 16:16:47 +0000
+Message-ID: <114114.c944426967@nixpkgs.nixlore.dev>
+In-Reply-To: <114114@nixpkgs.nixlore.dev>
+References: <114114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114075
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114114#issuecomment-944426967
+X-GitHub-Login: fightingdreamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`services.resolved.fallbackDns` set to empty value is not empty, it affects `21.05`.
+
+For me it's security issue, I don't want my server to contact public DNS without being explicitly allowed to do so.
