@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.3.1 -> 1.4.0
-Date: Fri, 15 Oct 2021 21:27:28 +0000
-Message-ID: <141782.merged.1634333248@nixpkgs.nixlore.dev>
-In-Reply-To: <141782@nixpkgs.nixlore.dev>
-References: <141782@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate usage of OpenGL utilties and NixOS options.
+Date: Fri, 15 Oct 2021 21:30:24 +0000
+Message-ID: <141803.c944691988@nixpkgs.nixlore.dev>
+In-Reply-To: <141803@nixpkgs.nixlore.dev>
+References: <141803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141782
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141803#issuecomment-944691988
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f2a75402e1c32026241a6df6652f2eb7239f74.
+I agree. Also, on a related note, having to specify your graphics driver at the xserver level in the module system feels wrong to me. I'm still not exactly sure how it maps given names to driver packages either.
