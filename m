@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging] mesa: include /run/opengl-driver/lib in gbm path
-Date: Fri, 15 Oct 2021 23:39:42 +0000
-Message-ID: <141768.rc730173345@nixpkgs.nixlore.dev>
+Date: Fri, 15 Oct 2021 23:46:32 +0000
+Message-ID: <141768.rc730174750@nixpkgs.nixlore.dev>
 In-Reply-To: <141768.rc730146537@nixpkgs.nixlore.dev>
 References: <141768@nixpkgs.nixlore.dev> <141768.rc730146537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768#discussion_r730173345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141768#discussion_r730174750
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # To enable non-mesa gdm backends to be found (e.g. Nvidia)
 > +    "-Dgbm-backends-path=/run/opengl-driver/lib:${placeholder "drivers"}/lib"
 
-I can confirm that the current nvidia libraries are dropped there.
-
-I thought I moved it back to out... looks like I accidently reverted that change
+looks like I amended it to the update commit which was removed.
