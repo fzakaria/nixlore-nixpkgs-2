@@ -1,44 +1,38 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix `netlify-cli` build
-Date: Fri, 15 Oct 2021 00:09:02 +0000
-Message-ID: <141682.c943854454@nixpkgs.nixlore.dev>
-In-Reply-To: <141682@nixpkgs.nixlore.dev>
-References: <141682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whitesur-gtk-theme: 2021-07-27 -> 2021-09-24
+Date: Fri, 15 Oct 2021 00:13:37 +0000
+Message-ID: <141689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141682#issuecomment-943854454
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141689
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, but at runtime I get
+###### Motivation for this change
 
-a stack trace
-```
+Update to version [2021-09-24](https://github.com/vinceliuice/WhiteSur-gtk-theme/releases/tag/2021-09-24)
 
-   ╭───────────────────────────────────────╮
-   │                                       │
-   │   Update available 6.9.30 → 6.13.2    │
-   │    Run npm i netlify-cli to update    │
-   │                                       │
-   ╰───────────────────────────────────────╯
+Fixes https://github.com/NixOS/nixpkgs/issues/141667
 
-/nix/store/qciy3rlg0x6jzaczmfsi9z7vakmx1yfi-netlify-cli-6.9.30/lib/node_modules/netlify-cli/node_modules/cli-ux/lib/styled/table.js:285
-        columns: command_1.flags.string({ exclusive: ['extended'], description: 'only show provided columns (comma-separated)' }),
-                                 ^
+###### Things done
 
-TypeError: Cannot read property 'string' of undefined
-    at /nix/store/qciy3rlg0x6jzaczmfsi9z7vakmx1yfi-netlify-cli-6.9.30/lib/node_modules/netlify-cli/node_modules/cli-ux/lib/styled/table.js:285:34
-    at Object.<anonymous> (/nix/store/qciy3rlg0x6jzaczmfsi9z7vakmx1yfi-netlify-cli-6.9.30/lib/node_modules/netlify-cli/node_modules/cli-ux/lib/styled/table.js:314:3)
-    at Module._compile (internal/modules/cjs/loader.js:1085:14)
-    at Object.Module._extensions..js (internal/modules/cjs/loader.js:1114:10)
-    at Module.load (internal/modules/cjs/loader.js:950:32)
-    at Function.Module._load (internal/modules/cjs/loader.js:790:12)
-    at Module.require (internal/modules/cjs/loader.js:974:19)
-    at require (internal/modules/cjs/helpers.js:93:18)
-    at Object.<anonymous> (/nix/store/qciy3rlg0x6jzaczmfsi9z7vakmx1yfi-netlify-cli-6.9.30/lib/node_modules/netlify-cli/node_modules/cli-ux/lib/index.js:14:36)
-    at Module._compile (internal/modules/cjs/loader.js:1085:14)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-and a suggestion to update from 6.9 to 6.13. I hope that will fix it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141689
+base-commit: fe4a08c3d3a48755374d37fcf93d09ee6ad1aaa7
