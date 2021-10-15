@@ -1,38 +1,44 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tracker: patch failing test due to float comparison
-Date: Fri, 15 Oct 2021 19:33:27 +0000
-Message-ID: <141796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tracker: patch failing test due to float comparison
+Date: Fri, 15 Oct 2021 19:33:28 +0000
+Message-ID: <141796.patch.b0ed9c837268@nixpkgs.nixlore.dev>
+In-Reply-To: <141796@nixpkgs.nixlore.dev>
+References: <141796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141796/commits/b0ed9c8372686a513c947c204956e7a28e7e7147
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #141728, https://github.com/NixOS/nixpkgs/pull/140828#issuecomment-940979595, https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-942945303, https://github.com/NixOS/nixpkgs/pull/139144#issuecomment-944068254
-
-Tested building `tracker` locally successfully.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141796
-base-commit: 9e61ebaf54e529cd28833ac865c5ef471bdb82f5
+ pkgs/development/libraries/tracker/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 39ac21b7ad6c..fc0ba54cbe7e 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , gettext
+ , meson
+ , ninja
+@@ -44,6 +45,13 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit asciidoc;
+     })
++  ] ++ lib.optionals (stdenv.hostPlatform.isi686) [
++    # Upstream: https://gitlab.gnome.org/GNOME/tracker/-/issues/332
++    (fetchpatch {
++      name = "i686-test.patch";
++      url = "https://gitlab.gnome.org/GNOME/tracker/-/commit/af707181a2c492a794daec7ce3f3062d67ffd9dc.patch";
++      sha256 = "sha256-KOdkTy79w3oiQILrPG00UVrv+VBjAk4Y868I8jtifqk=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
