@@ -1,17 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvirt: 7.7.0 -> 7.8.0
-Date: Fri, 15 Oct 2021 04:28:25 +0000
-Message-ID: <141407.c943976654@nixpkgs.nixlore.dev>
-In-Reply-To: <141407@nixpkgs.nixlore.dev>
-References: <141407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncompress: modernize build and switch to a github source
+Date: Fri, 15 Oct 2021 04:57:38 +0000
+Message-ID: <141509.c944003047@nixpkgs.nixlore.dev>
+In-Reply-To: <141509@nixpkgs.nixlore.dev>
+References: <141509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141407#issuecomment-943976654
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141509#issuecomment-944003047
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> perhaps create a update script?
-
-I am not sure how i should do that
+(rechecked that the homepage links to the new download)
