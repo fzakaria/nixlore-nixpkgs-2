@@ -1,46 +1,15 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscodium: 1.61.0 -> 1.61.1
-Date: Fri, 15 Oct 2021 12:10:18 +0000
-Message-ID: <141759.patch.50b636fd0efe@nixpkgs.nixlore.dev>
-In-Reply-To: <141759@nixpkgs.nixlore.dev>
-References: <141759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_8_14: 8.14+rc1 -> 8.14.0
+Date: Fri, 15 Oct 2021 12:14:16 +0000
+Message-ID: <141739.c944248639@nixpkgs.nixlore.dev>
+In-Reply-To: <141739@nixpkgs.nixlore.dev>
+References: <141739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141759/commits/50b636fd0efeccc6b60f60e61d85ce1140bfaa40
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141739#issuecomment-944248639
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 8ca19d95a7a5..7f8a0aba0ab8 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "072wdzl8gp4ygprgza4cfg46fvrd13zx9za5fa8s6vsd9w1l95l7";
--    x86_64-darwin = "083sipxp9r7g6p6la15jjlib52l8xjbfxn2cb05scigq3zsyffy7";
--    aarch64-linux = "1s82f6ba57r7bnjhbanmih5g7wa001sf6php1402w06cxxy7dz00";
--    armv7l-linux = "113nk1rqw07giqq8pnc11dymzxdhj3nn3q2p0fppnm3lpccaq9hs";
-+    x86_64-linux = "0ic7h5aq1lyplk01bydqwrvz40h59sf0n0q4gxj844k4qidy14md";
-+    x86_64-darwin = "15s3vj7740ksb82gdjqpxw6cyd45ymdpacamkqk800929cv715qs";
-+    aarch64-linux = "0n3bxggfzlr1cqarq861yfqka3qfgpwvk8j22l7dv4vki06f8jzy";
-+    armv7l-linux = "0jksfdals8xf3vh5hqrd40pj5qn8byjrakjnrv926qznxjj152bn";
-   }.${system};
- 
-   sourceRoot = {
-@@ -31,7 +31,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.61.0";
-+    version = "1.61.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+PR https://github.com/coq-community/hydra-battles/pull/97 tests the combination of this PR, #141740, #141742, #141744 and #141745.
