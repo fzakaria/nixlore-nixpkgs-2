@@ -1,17 +1,32 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
-Date: Fri, 15 Oct 2021 05:19:14 +0000
-Message-ID: <141654.c944011211@nixpkgs.nixlore.dev>
-In-Reply-To: <141654@nixpkgs.nixlore.dev>
-References: <141654@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] dcc: init at 2.3.168
+Date: Fri, 15 Oct 2021 05:20:47 +0000
+Message-ID: <141711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-944011211
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141711
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  So I need to include all of those packages from nix in the build (I only ask because there are a lot of them sweat_smile
+###### Things done
 
-If it is overwheliming you could leave the current version (which still had dependencies in `/lib`) and leave the version bump for a future person to do the refactoring.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141711
+base-commit: 2138b27b1809616dd81290a81e6d7a5bf3571e71
