@@ -1,43 +1,52 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.27.2 -> 0.27.3
-Date: Fri, 15 Oct 2021 20:51:09 +0000
-Message-ID: <141804.patch.d4bb31d91418@nixpkgs.nixlore.dev>
-In-Reply-To: <141804@nixpkgs.nixlore.dev>
-References: <141804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracker: patch failing test due to float comparison
+Date: Fri, 15 Oct 2021 20:54:14 +0000
+Message-ID: <141796.rc730111246@nixpkgs.nixlore.dev>
+In-Reply-To: <141796.rc730088801@nixpkgs.nixlore.dev>
+References: <141796@nixpkgs.nixlore.dev> <141796.rc730088801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141804/commits/d4bb31d91418cc744bb7dedb65f17b3f6c931d3f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141796#discussion_r730111246
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/releases/tag/0.27.3
----
- pkgs/tools/misc/fzf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/tracker/test.patch b/pkgs/development/libraries/tracker/test.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/tests/libtracker-sparql/tracker-resource-test.c
+> ++++ b/tests/libtracker-sparql/tracker-resource-test.c
+> +@@ -58,7 +58,7 @@ test_resource_get_set_simple (void)
+> + 	tracker_resource_set_uri (resource, "http://example.com/5", "http://example.com/");
+> + 	tracker_resource_set_datetime (resource, "http://example.com/6", date_time);
+> + 
+> +-	g_assert_true (tracker_resource_get_first_double (resource, "http://example.com/1") == 0.6);
+> ++	g_assert_cmpfloat_with_epsilon (tracker_resource_get_first_double (resource, "http://example.com/1"), 0.6, FLT_EPSILON);
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index d38a0ad71377..e56a61338aaa 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.27.2";
-+  version = "0.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-JWTyZRZrW1mFy91D+eZL6iYV0CcNxJUT4JA0hrBKZZU=";
-+    sha256 = "sha256-uVGU8tOHHJYBoWTwx9ilnOKo49R0QHdCABKfGoL7Dkk=";
-   };
- 
--  vendorSha256 = "sha256-FKDCIotyra/TZ48wbpzudJZ2aI2pn+ZR4EoZ+9+19Mw=";
-+  vendorSha256 = "sha256-omvCzM5kH3nAE57S33NV0OFRJmU+Ty7hhriaG/Dc0o0=";
- 
-   outputs = [ "out" "man" ];
- 
+Carlos mentions DBL_EPSILON, which is likely better 2.22045e-16 compared to 1.19209e-07 in my tests.
+
+Test repro
+```nix
+let
+  nixpkgs = import ./. { };
+  # nixpkgs = import <nixpkgs> { };
+  test = nixpkgs.writeText "test.c" ''
+    #include <float.h>
+    #include <stdio.h>
+
+    int main() {
+        printf("%g\n", FLT_EPSILON);
+        printf("%g\n", DBL_EPSILON);
+
+        return 0;
+    }
+  '';
+in
+nixpkgs.
+pkgsi686Linux.
+runCommandCC "test" {} ''
+  $CC -Wall -ggdb -std=c99 ${test} -o $out
+  $out
+''
+```
