@@ -1,34 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maddy: fix binary path substitution in upstream systemd unit
-Date: Fri, 15 Oct 2021 09:00:35 +0000
-Message-ID: <141734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maddy: fix binary path substitution in upstream systemd unit
+Date: Fri, 15 Oct 2021 09:00:36 +0000
+Message-ID: <141734.patch.31c9a8cf7b46@nixpkgs.nixlore.dev>
+In-Reply-To: <141734@nixpkgs.nixlore.dev>
+References: <141734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141734/commits/31c9a8cf7b460067d66cea70b4ea4f2253cdf00c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141734
-base-commit: 0a68ef410b40f49de76aecb5c8b5cc5111bac91d
+ pkgs/servers/maddy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/maddy/default.nix b/pkgs/servers/maddy/default.nix
+index 3f495add9f18..3381b7858beb 100644
+--- a/pkgs/servers/maddy/default.nix
++++ b/pkgs/servers/maddy/default.nix
+@@ -29,11 +29,11 @@ buildGoModule rec {
+     mkdir -p $out/lib/systemd/system
+ 
+     substitute dist/systemd/maddy.service $out/lib/systemd/system/maddy.service \
+-      --replace "/usr/bin/maddy" "$out/bin/maddy" \
++      --replace "/usr/local/bin/maddy" "$out/bin/maddy" \
+       --replace "/bin/kill" "${coreutils}/bin/kill"
+ 
+     substitute dist/systemd/maddy@.service $out/lib/systemd/system/maddy@.service \
+-      --replace "/usr/bin/maddy" "$out/bin/maddy" \
++      --replace "/usr/local/bin/maddy" "$out/bin/maddy" \
+       --replace "/bin/kill" "${coreutils}/bin/kill"
+   '';
+ 
