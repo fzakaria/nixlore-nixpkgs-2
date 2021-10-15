@@ -1,36 +1,35 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/CODEOWNERS: add zakame to perl maintainers
-Date: Fri, 15 Oct 2021 13:30:47 +0000
-Message-ID: <141765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/CODEOWNERS: add zakame to perl maintainers
+Date: Fri, 15 Oct 2021 13:30:48 +0000
+Message-ID: <141765.patch.7fa82abed7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <141765@nixpkgs.nixlore.dev>
+References: <141765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141765/commits/7fa82abed7a0971bebbd4c45570359fbddd8cb8e
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding myself to the Perl section of nixpkgs to help @stigtsp and @volth 💪
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141765
-base-commit: dcfa5952754e5cc6cbbf7df40b62aabb3792bdc9
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 3018ebf68746..7dc14a61cbae 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -97,9 +97,9 @@
+ /pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn @expipiplus1
+ 
+ # Perl
+-/pkgs/development/interpreters/perl @volth @stigtsp
+-/pkgs/top-level/perl-packages.nix   @volth @stigtsp
+-/pkgs/development/perl-modules      @volth @stigtsp
++/pkgs/development/interpreters/perl @volth @stigtsp @zakame
++/pkgs/top-level/perl-packages.nix   @volth @stigtsp @zakame
++/pkgs/development/perl-modules      @volth @stigtsp @zakame
+ 
+ # R
+ /pkgs/applications/science/math/R   @jbedo @bcdarwin
