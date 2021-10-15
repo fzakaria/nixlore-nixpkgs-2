@@ -1,44 +1,41 @@
 From: "Thomas Sean Dominic Kelly" <thomassdk@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] perlPackages.FilechmodRecursive: init at 1.0.3
-Date: Fri, 15 Oct 2021 04:18:38 +0000
-Message-ID: <141704.patch.f5667e48dd31@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] perlPackages.DevelSize: init at 0.83
+Date: Fri, 15 Oct 2021 04:18:39 +0000
+Message-ID: <141704.patch.c77ec3ab782f@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/f5667e48dd31bad85b7aa5052a153886f4687ed8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/c77ec3ab782f060a7e3da758d4f17a37fa3fc115
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b3609954d038..bc9ccba8c315 100644
+index bc9ccba8c315..0135435940ad 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8099,6 +8099,21 @@ let
+@@ -6516,6 +6516,18 @@ let
      };
    };
  
-+  FilechmodRecursive = buildPerlPackage {
-+    pname = "File-chmod-Recursive";
-+    version = "1.0.3";
++  DevelSize = buildPerlPackage {
++    pname = "Devel-Size";
++    version = "0.83";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MI/MITHUN/File-chmod-Recursive-v1.0.3.tar.gz";
-+      sha256 = "9348ca5c5b88deadcc483b9399ef7c2e0fc2504f9058db65f3c3c53c41139aa7";
++      url = "mirror://cpan/authors/id/N/NW/NWCLARK/Devel-Size-0.83.tar.gz";
++      sha256 = "757a67e0aa59ae103ea5ca092cbecc025644ebdc326731688ffab6f8823ef4b3";
 +    };
-+    propagatedBuildInputs = [ Filechmod ];
 +    meta = {
-+      homepage = "https://github.com/mithun/perl-file-chmod-recursive";
-+      description = "Run chmod recursively against directories";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   FileCopyRecursive = buildPerlPackage {
-     pname = "File-Copy-Recursive";
-     version = "0.45";
+   DevelStackTraceAsHTML = buildPerlPackage {
+     pname = "Devel-StackTrace-AsHTML";
+     version = "0.15";
