@@ -1,22 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qcoro: init at 0.3.0
-Date: Fri, 15 Oct 2021 15:34:58 +0000
-Message-ID: <141581.rc729925925@nixpkgs.nixlore.dev>
-In-Reply-To: <141581@nixpkgs.nixlore.dev>
-References: <141581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: init at 0.73.0
+Date: Fri, 15 Oct 2021 15:35:54 +0000
+Message-ID: <141763.rc729926570@nixpkgs.nixlore.dev>
+In-Reply-To: <141763.patch.7786defb2f1b@nixpkgs.nixlore.dev>
+References: <141763@nixpkgs.nixlore.dev> <141763.patch.7786defb2f1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141581#discussion_r729925925
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141763#discussion_r729926570
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18861,6 +18861,8 @@ with pkgs;
->  
->    qca2 = callPackage ../development/libraries/qca2 { qt = qt4; };
->  
-> +  qcoro = libsForQt5.callPackage ../development/libraries/qcoro {};
+> diff --git a/pkgs/development/tools/semgrep/default.nix b/pkgs/development/tools/semgrep/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, fetchzip, stdenv }:
+> +stdenv.mkDerivation rec {
 
-I'm not too familiar with packaging Qt libraries in Nix, but I think it should not be added to `all-packages.nix` if it is already in `qt5-packages.nix`
+You can probably use `stdenvNoCC.mkDerivation` since you're just grabbing the release binary
