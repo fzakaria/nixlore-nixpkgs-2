@@ -1,15 +1,29 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-ls: init at 0.67.0
-Date: Tue, 12 Oct 2021 14:43:32 +0000
-Message-ID: <107424.c941079290@nixpkgs.nixlore.dev>
-In-Reply-To: <107424@nixpkgs.nixlore.dev>
-References: <107424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnudatalanguage: Init at 1.0.0
+Date: Fri, 15 Oct 2021 18:59:08 +0000
+Message-ID: <107056.rc730053462@nixpkgs.nixlore.dev>
+In-Reply-To: <107056.rc724475147@nixpkgs.nixlore.dev>
+References: <107056@nixpkgs.nixlore.dev> <107056.rc724475147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107424#issuecomment-941079290
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107056#discussion_r730053462
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/pkgs/development/interpreters/gnudatalanguage/default.nix b/pkgs/development/interpreters/gnudatalanguage/default.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +    szipSupport = enableSzip;
+> +    inherit szip;
+> +  };
+> +  netcdf-custom = if netcdf-forced != null
+> +  then netcdf-forced
+> +  else netcdf.override {
+> +    hdf5 = hdf5-custom;
+> +  };
+
+Moving the overriding to `all-packages.nix` gives users the full power to override the dependencies, but all the `enable*` specifications will be lost.
+
+To keep the `enable*` switches and the full override-ability, we can write another function to do the overriding according to the switches, or use some fix-point-related technologies such as overlays. I'm not sure if such methods would be over-engineering.
