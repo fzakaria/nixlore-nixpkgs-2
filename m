@@ -1,32 +1,24 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `isl` tarball hosting on isl.gforge.inria.fr was shut down
-Date: Fri, 15 Oct 2021 23:21:14 +0000
-Message-ID: <141819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/manual/release_notes: add kernelParams notes
+Date: Fri, 15 Oct 2021 23:25:52 +0000
+Message-ID: <141818.rc730170116@nixpkgs.nixlore.dev>
+In-Reply-To: <141818.patch.aac4c4255170@nixpkgs.nixlore.dev>
+References: <141818@nixpkgs.nixlore.dev> <141818.patch.aac4c4255170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141819
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141818#discussion_r730170116
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`isl` tarball hosting on isl.gforge.inria.fr was shut down.
-See also: https://groups.google.com/g/isl-development/c/JGaMo2VUu_8
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -55,6 +55,11 @@
+>            actions.
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          KDE Plasma now finally works on Wayland.
 
-### Steps To Reproduce
-There may not yet be any consequences.
-
-### Expected behavior
-The source urls in
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/isl/
-need to be replaced by some working mirror.
-
-### Notify maintainers
-@veehaitch 
-@raboof
-
-I hope that I pinged relevant people :wink:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141819
+What's this doing here :sweat_smile:
