@@ -1,38 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_glibmm=5F2=5F68:_2.68.1_=E2=86=92_2.70.0?=
-Date: Fri, 15 Oct 2021 04:19:53 +0000
-Message-ID: <141704.patch.f16e4901d5a4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_gnome.totem:_3.38.1_=E2=86=92_3.38.2?=
+Date: Fri, 15 Oct 2021 04:19:54 +0000
+Message-ID: <141704.patch.bdf5b19440a7@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/f16e4901d5a4e9812d792bd60615888ac6072e5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/bdf5b19440a705b13571b7ad40529be9d0a269ff
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibmm/2.68.nix | 4 ++--
+ pkgs/desktops/gnome/core/totem/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/2.68.nix b/pkgs/development/libraries/glibmm/2.68.nix
-index db713cf9ea5f..1ba18898ad89 100644
---- a/pkgs/development/libraries/glibmm/2.68.nix
-+++ b/pkgs/development/libraries/glibmm/2.68.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/desktops/gnome/core/totem/default.nix b/pkgs/desktops/gnome/core/totem/default.nix
+index 7d1d4e90abf0..0178c04b53ca 100644
+--- a/pkgs/desktops/gnome/core/totem/default.nix
++++ b/pkgs/desktops/gnome/core/totem/default.nix
+@@ -30,11 +30,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "glibmm";
--  version = "2.68.1";
-+  version = "2.70.0";
- 
-   outputs = [ "out" "dev" ];
+   pname = "totem";
+-  version = "3.38.1";
++  version = "3.38.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-ZmTifJqcyoHCnjVof0ny4NFzovyemMNCgxH3B9tTL4w=";
-+    sha256 = "sha256-gAj9iu3cyGej+X8RPeYl9ulu+Yz3hgN5gTqcD+/9tSA=";
+     url = "mirror://gnome/sources/totem/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "j/rPfA6inO3qBndzCGHUh2qPesTaTGI0u3X3/TcFoQg=";
++    sha256 = "/OVi4rJsvPwMZ4U43MgfncFc5g1aie5DWJB79jQwTEA=";
    };
  
    nativeBuildInputs = [
