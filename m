@@ -1,30 +1,21 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unbound: add stateDir type
-Date: Fri, 15 Oct 2021 08:38:11 +0000
-Message-ID: <141730.patch.fc4e1f5f6baf@nixpkgs.nixlore.dev>
-In-Reply-To: <141730@nixpkgs.nixlore.dev>
-References: <141730@nixpkgs.nixlore.dev>
+Subject: Re: Virtualized hosts failing to start guest VM after qemu update 6.0.0 -> 6.1.0
+Date: Fri, 15 Oct 2021 08:38:17 +0000
+Message-ID: <141596.c944110890@nixpkgs.nixlore.dev>
+In-Reply-To: <141596@nixpkgs.nixlore.dev>
+References: <141596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141730/commits/fc4e1f5f6baf516af8597970e634001423ce17aa
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141596#issuecomment-944110890
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/unbound.nix | 1 +
- 1 file changed, 1 insertion(+)
+> I'd guess max now includes vmx so `max,-vmx` might fix it?
 
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index f6e963490924..34ed4e6fa031 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -62,6 +62,7 @@ in {
-       };
- 
-       stateDir = mkOption {
-+        type = types.str;
-         default = "/var/lib/unbound";
-         description = "Directory holding all state for unbound to run.";
-       };
+This doesn't fix it for me (QEMU hypervisor).
+
+> -cpu kvm64 was working for me prior to the change to -cpu host or cpu max.
+
+Using `kvm64` works.
