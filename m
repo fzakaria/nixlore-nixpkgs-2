@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.5.2010 -> 1.6.2106
-Date: Fri, 15 Oct 2021 03:05:31 +0000
-Message-ID: <141529.merged.1634267131@nixpkgs.nixlore.dev>
-In-Reply-To: <141529@nixpkgs.nixlore.dev>
-References: <141529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvirt: 7.7.0 -> 7.8.0
+Date: Fri, 15 Oct 2021 04:28:25 +0000
+Message-ID: <141407.c943976654@nixpkgs.nixlore.dev>
+In-Reply-To: <141407@nixpkgs.nixlore.dev>
+References: <141407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141529
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141407#issuecomment-943976654
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7282a2bf55c2061de78e0ca2fa27fbd36d74578d.
+> perhaps create a update script?
+
+I am not sure how i should do that
