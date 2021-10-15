@@ -1,19 +1,25 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "lxwntr" <lxwntr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
-Date: Fri, 15 Oct 2021 09:49:06 +0000
-Message-ID: <141654.c944157222@nixpkgs.nixlore.dev>
-In-Reply-To: <141654@nixpkgs.nixlore.dev>
-References: <141654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ventoy-bin: 1.0.51 -> 1.0.56
+Date: Fri, 15 Oct 2021 09:49:39 +0000
+Message-ID: <141616.rc729680566@nixpkgs.nixlore.dev>
+In-Reply-To: <141616.rc729413533@nixpkgs.nixlore.dev>
+References: <141616@nixpkgs.nixlore.dev> <141616.rc729413533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-944157222
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141616#discussion_r729680566
+X-GitHub-Login: lxwntr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might actually be a little outside my wheelhouse. I'm just not familiar enough with building python packages to be confident that I'm doing it right. I'm happy to keep trying though, it would be good to learn.
-But I just want to make sure I'm not heading off in the wrong direction.
-The new packaging they use uses a setup.py and requirements.txt.
-The dependencies are pinned to specific versions in requirements.txt. (all dependencies are == "some.ver")
-Is it better to override their version, or override the available nixpkgs versions, or somehow just pip install the requirements? I just don't know!
+> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
+> @@ -1,24 +1,41 @@
+>  { lib, stdenv, fetchurl, fetchpatch
+>  , autoPatchelfHook, makeWrapper
+>  , hexdump, exfat, dosfstools, e2fsprogs, xz, util-linux, bash, parted
+> +, withGtk2 ? true, gtk2 ? null, gnome2 ? null
+> +, withGtk3 ? true, gtk3 ? null
+> +, withQt5 ? true, qt5 ? null
+
+Gtk2 removed, Qt5 defaults to false.
+Tested on Fedora+Nix and NixOS.
