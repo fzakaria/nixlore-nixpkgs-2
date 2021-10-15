@@ -1,17 +1,15 @@
-From: "halturin" <halturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome files "trash:///" Operation not supported
-Date: Thu, 14 Oct 2021 21:19:56 +0000
-Message-ID: <140860.c943742543@nixpkgs.nixlore.dev>
-In-Reply-To: <140860@nixpkgs.nixlore.dev>
-References: <140860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.multidict: improve expression
+Date: Fri, 15 Oct 2021 04:56:36 +0000
+Message-ID: <140724.c944002785@nixpkgs.nixlore.dev>
+In-Reply-To: <140724@nixpkgs.nixlore.dev>
+References: <140724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140860#issuecomment-943742543
-X-GitHub-Login: halturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140724#issuecomment-944002785
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have this line in my /etc/nixos/configuration.nix 
-
-it seems the problem is somewhere else
+@mweinelt It would have been nicer to include this in python-unstable.
