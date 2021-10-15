@@ -1,46 +1,35 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] vscodium: 1.61.0 -> 1.61.1
-Date: Fri, 15 Oct 2021 04:19:11 +0000
-Message-ID: <141704.patch.0a958f41802b@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] .github/CODEOWNERS: add zakame to perl maintainers
+Date: Fri, 15 Oct 2021 04:19:12 +0000
+Message-ID: <141704.patch.4e6e60238d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/0a958f41802bdeaee3fbbea08aa3cf4837e0becb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/4e6e60238d0c5ebf3e0cff1153049441a20448f4
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 8ca19d95a7a5..7f8a0aba0ab8 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -13,10 +13,10 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 3018ebf68746..7dc14a61cbae 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -97,9 +97,9 @@
+ /pkgs/top-level/haskell-packages.nix          @cdepillabout @sternenseemann @maralorn @expipiplus1
  
-   sha256 = {
--    x86_64-linux = "072wdzl8gp4ygprgza4cfg46fvrd13zx9za5fa8s6vsd9w1l95l7";
--    x86_64-darwin = "083sipxp9r7g6p6la15jjlib52l8xjbfxn2cb05scigq3zsyffy7";
--    aarch64-linux = "1s82f6ba57r7bnjhbanmih5g7wa001sf6php1402w06cxxy7dz00";
--    armv7l-linux = "113nk1rqw07giqq8pnc11dymzxdhj3nn3q2p0fppnm3lpccaq9hs";
-+    x86_64-linux = "0ic7h5aq1lyplk01bydqwrvz40h59sf0n0q4gxj844k4qidy14md";
-+    x86_64-darwin = "15s3vj7740ksb82gdjqpxw6cyd45ymdpacamkqk800929cv715qs";
-+    aarch64-linux = "0n3bxggfzlr1cqarq861yfqka3qfgpwvk8j22l7dv4vki06f8jzy";
-+    armv7l-linux = "0jksfdals8xf3vh5hqrd40pj5qn8byjrakjnrv926qznxjj152bn";
-   }.${system};
+ # Perl
+-/pkgs/development/interpreters/perl @volth @stigtsp
+-/pkgs/top-level/perl-packages.nix   @volth @stigtsp
+-/pkgs/development/perl-modules      @volth @stigtsp
++/pkgs/development/interpreters/perl @volth @stigtsp @zakame
++/pkgs/top-level/perl-packages.nix   @volth @stigtsp @zakame
++/pkgs/development/perl-modules      @volth @stigtsp @zakame
  
-   sourceRoot = {
-@@ -31,7 +31,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.61.0";
-+    version = "1.61.1";
-     pname = "vscodium";
- 
-     executableName = "codium";
+ # R
+ /pkgs/applications/science/math/R   @jbedo @bcdarwin
