@@ -1,31 +1,30 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] libsoup_3.updateScript: correct attribute path
-Date: Fri, 15 Oct 2021 04:19:39 +0000
-Message-ID: <141704.patch.3ab5c75f8e5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] libwnck.updateScript: correct attribute path
+Date: Fri, 15 Oct 2021 04:19:40 +0000
+Message-ID: <141704.patch.55f84b7d92a2@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/3ab5c75f8e5e0cd9ebb3fab257c73533643ef337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/55f84b7d92a2cafa6810029ce6c39a4ad06da231
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsoup/3.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libwnck/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index 6fd7f3e696a2..b958ba307674 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
-       glib-networking.out
-     ];
+diff --git a/pkgs/development/libraries/libwnck/default.nix b/pkgs/development/libraries/libwnck/default.nix
+index 39a1d505b652..472a920c3e31 100644
+--- a/pkgs/development/libraries/libwnck/default.nix
++++ b/pkgs/development/libraries/libwnck/default.nix
+@@ -62,7 +62,6 @@ stdenv.mkDerivation rec {
+   passthru = {
      updateScript = gnome.updateScript {
--      attrPath = "libsoup3";
-+      attrPath = "libsoup_3";
        packageName = pname;
+-      attrPath = "${pname}${lib.versions.major version}";
        versionPolicy = "odd-unstable";
      };
+   };
