@@ -1,30 +1,32 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] gtksourceviewmm4.updateScript: correct attribute path
-Date: Fri, 15 Oct 2021 04:19:28 +0000
-Message-ID: <141704.patch.3b2c073a222b@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] meld.updateScript: remove version policy
+Date: Fri, 15 Oct 2021 04:19:29 +0000
+Message-ID: <141704.patch.013bddd2d5f6@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/3b2c073a222bab87ea5babac7278cd09ca32c8fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/013bddd2d5f6798d63d3bae588b4e7d9adf6b8ee
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Stable version was buggy so we are tracking unstable ones.
 ---
- pkgs/development/libraries/gtksourceviewmm/4.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/version-management/meld/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gtksourceviewmm/4.x.nix b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-index 3011a126c10d..5bdcc029c5c8 100644
---- a/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-+++ b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
- 
+diff --git a/pkgs/applications/version-management/meld/default.nix b/pkgs/applications/version-management/meld/default.nix
+index 9859163031c3..f3400f7e8e02 100644
+--- a/pkgs/applications/version-management/meld/default.nix
++++ b/pkgs/applications/version-management/meld/default.nix
+@@ -59,7 +59,7 @@ python3.pkgs.buildPythonApplication rec {
    passthru = {
      updateScript = gnome.updateScript {
-+      attrPath = "gtksourceviewmm4";
        packageName = pname;
-       versionPolicy = "none";
+-      versionPolicy = "odd-unstable";
++      versionPolicy = "none"; # should be odd-unstable but we are tracking unstable versions for now
      };
+   };
+ 
