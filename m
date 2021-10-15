@@ -1,47 +1,75 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_cpyparsing:_2.4.5.0.1.1_=E2=86=92_2.4.5.0.1.2?=
-Date: Fri, 15 Oct 2021 17:10:31 +0000
-Message-ID: <141783.patch.f5d61650827c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_coconut:_1.4.3_=E2=86=92_1.5.0?=
+Date: Fri, 15 Oct 2021 17:10:32 +0000
+Message-ID: <141783.patch.c61d6d45c9eb@nixpkgs.nixlore.dev>
 In-Reply-To: <141783@nixpkgs.nixlore.dev>
 References: <141783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141783/commits/f5d61650827c5fcfe6426b7d7b4631216435ca8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141783/commits/c61d6d45c9eb98c70e99f045f53f2705fe8ecd63
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cpyparsing/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/coconut/default.nix        | 31 +++++++------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
-index 66f173106e49..2cba79b4886e 100644
---- a/pkgs/development/python-modules/cpyparsing/default.nix
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -1,18 +1,20 @@
--{ lib, buildPythonPackage, fetchFromGitHub, cython, python }:
-+{ lib, buildPythonPackage, fetchFromGitHub, cython, pexpect, python }:
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
+index e964f2abaaa0..b140f8110a6d 100644
+--- a/pkgs/development/python-modules/coconut/default.nix
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -5,6 +5,7 @@
+ , cpyparsing
+ , ipykernel
+ , mypy
++, pexpect
+ , pygments
+ , pytestCheckHook
+ , prompt-toolkit
+@@ -14,34 +15,24 @@
  
- buildPythonPackage rec {
-   pname = "cpyparsing";
--  version = "2.4.5.0.1.1";
-+  version = "2.4.5.0.1.2";
+ buildPythonApplication rec {
+   pname = "coconut";
+-  version = "1.4.3";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
      owner = "evhub";
-     repo = pname;
--    rev = "aa8ee45daec5c55328446bad7202ab8f799ab0ce"; # No tags on repo
--    sha256 = "1mxa5q41cb0k4lkibs0d4lzh1w6kmhhdrsm0w0r1m3s80m05ffmw";
-+    rev = "38f2b323b99cee9a080106ae9951ffc5752599f0"; # No tags on repo
-+    sha256 = "0wrm6vzwp968z7s0qhr23v39ivyxzvav3mv9i2n0iv9zl041kypv";
+     repo = "coconut";
+     rev = "v${version}";
+-    sha256 = "1pz13vza3yy95dbylnq89fzc3mwgcqr7ds096wy25k6vxd9dp9c3";
++    sha256 = "1gc0fwqwzn1j6mcg1f6fw832w66pbaaq9mmi0r4kw3xn5f877icz";
    };
  
-   nativeBuildInputs = [ cython ];
+-  propagatedBuildInputs = [ cpyparsing pygments prompt-toolkit ipykernel mypy watchdog ];
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-setuptools-version-check.patch";
+-      url = "https://github.com/LibreCybernetics/coconut/commit/2916a087da1e063cc4438b68d4077347fd1ea4a2.patch";
+-      sha256 = "136jbd2rvnifw30y73vv667002nf7sbkm5qyihshj4db7ngysr6q";
+-    })
+-    (fetchpatch {
+-      name = "support-python-3.9.patch";
+-      url = "https://github.com/evhub/coconut/commit/5c724b4dd92fb62c614d8192e3cac3dd1d475790.patch";
+-      sha256 = "04xmzyfmyv6gr2l2z6pdxlllwzcmwxvahxzqyxglr36hfl33ad71";
+-    })
+-  ];
++  propagatedBuildInputs = [ cpyparsing ipykernel mypy pygments prompt-toolkit watchdog ];
  
-+  checkInputs = [ pexpect ];
+-  checkInputs = [
+-    pytestCheckHook
+-    tkinter
+-  ];
++  postPatch = ''
++    substituteInPlace coconut/kernel_installer.py \
++      --replace "fixpath(os.path.join(sys.exec_prefix, icoconut_custom_kernel_install_loc))" \
++                "fixpath(icoconut_custom_kernel_install_loc)"
++  '';
 +
-   checkPhase = "${python.interpreter} tests/cPyparsing_test.py";
++  checkInputs = [ pexpect pytestCheckHook tkinter ];
  
-   meta = with lib; {
+   # Currently most tests do not work on Hydra due to external fetches.
+   pytestFlagsArray = [
