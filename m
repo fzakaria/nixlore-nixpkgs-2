@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
-Date: Fri, 15 Oct 2021 02:34:08 +0000
-Message-ID: <141064.r780415324@nixpkgs.nixlore.dev>
-In-Reply-To: <141064@nixpkgs.nixlore.dev>
-References: <141064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.5.2010 -> 1.6.2106
+Date: Fri, 15 Oct 2021 03:05:31 +0000
+Message-ID: <141529.merged.1634267131@nixpkgs.nixlore.dev>
+In-Reply-To: <141529@nixpkgs.nixlore.dev>
+References: <141529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#pullrequestreview-780415324
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141529
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 7282a2bf55c2061de78e0ca2fa27fbd36d74578d.
