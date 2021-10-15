@@ -1,33 +1,46 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nomad_1_1: 1.1.5 -> 1.1.6
-Date: Fri, 15 Oct 2021 04:19:10 +0000
-Message-ID: <141704.patch.62e9e1c34c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vscodium: 1.61.0 -> 1.61.1
+Date: Fri, 15 Oct 2021 04:19:11 +0000
+Message-ID: <141704.patch.0a958f41802b@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/62e9e1c34c530541f6fd4075f33e8043525ac53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/0a958f41802bdeaee3fbbea08aa3cf4837e0becb
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/hashicorp/nomad/releases/tag/v1.1.6
 ---
- pkgs/applications/networking/cluster/nomad/1.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/vscodium.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nomad/1.1.nix b/pkgs/applications/networking/cluster/nomad/1.1.nix
-index 6363852068e5..b8c58e9c347c 100644
---- a/pkgs/applications/networking/cluster/nomad/1.1.nix
-+++ b/pkgs/applications/networking/cluster/nomad/1.1.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 8ca19d95a7a5..7f8a0aba0ab8 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -13,10 +13,10 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
  
- callPackage ./genericModule.nix {
-   inherit buildGoModule nvidia_x11 nvidiaGpuSupport;
--  version = "1.1.5";
--  sha256 = "03gxh12bd5mj1l4q3xilil806dsqaqmz93ff7ysf441frgkx3iy3";
-+  version = "1.1.6";
-+  sha256 = "1q6fqay1s9qwimjwlldc8hr6009cgx3ghz142mdx36jjv9isj9ln";
-   vendorSha256 = "0rfd22rf76mwj489zhswah4g3dhhz6davm336xgm9dbnyaz9d8r0";
- }
+   sha256 = {
+-    x86_64-linux = "072wdzl8gp4ygprgza4cfg46fvrd13zx9za5fa8s6vsd9w1l95l7";
+-    x86_64-darwin = "083sipxp9r7g6p6la15jjlib52l8xjbfxn2cb05scigq3zsyffy7";
+-    aarch64-linux = "1s82f6ba57r7bnjhbanmih5g7wa001sf6php1402w06cxxy7dz00";
+-    armv7l-linux = "113nk1rqw07giqq8pnc11dymzxdhj3nn3q2p0fppnm3lpccaq9hs";
++    x86_64-linux = "0ic7h5aq1lyplk01bydqwrvz40h59sf0n0q4gxj844k4qidy14md";
++    x86_64-darwin = "15s3vj7740ksb82gdjqpxw6cyd45ymdpacamkqk800929cv715qs";
++    aarch64-linux = "0n3bxggfzlr1cqarq861yfqka3qfgpwvk8j22l7dv4vki06f8jzy";
++    armv7l-linux = "0jksfdals8xf3vh5hqrd40pj5qn8byjrakjnrv926qznxjj152bn";
+   }.${system};
+ 
+   sourceRoot = {
+@@ -31,7 +31,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.61.0";
++    version = "1.61.1";
+     pname = "vscodium";
+ 
+     executableName = "codium";
