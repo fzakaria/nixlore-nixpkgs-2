@@ -1,16 +1,15 @@
-From: "mkroehnert" <mkroehnert@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Veloren
-Date: Sun, 03 Oct 2021 11:10:28 +0000
-Message-ID: <95226.c932925116@nixpkgs.nixlore.dev>
-In-Reply-To: <95226@nixpkgs.nixlore.dev>
-References: <95226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fileSystems: strip trailing slash of mountPoints
+Date: Fri, 15 Oct 2021 22:32:19 +0000
+Message-ID: <95308.c944784811@nixpkgs.nixlore.dev>
+In-Reply-To: <95308@nixpkgs.nixlore.dev>
+References: <95308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95226#issuecomment-932925116
-X-GitHub-Login: mkroehnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95308#issuecomment-944784811
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yusdacra thanks for the fast reply and the hint.
-For anyone also having this issue, I removed the `veloren-server-cli` and `veloren-voxygen`, started `airshipper` again and the download/install worked.
+since https://github.com/NixOS/nixpkgs/pull/95406 is merged i assume this can be closed
