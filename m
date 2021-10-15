@@ -1,35 +1,43 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] maintainers: add pennae
-Date: Fri, 15 Oct 2021 04:19:17 +0000
-Message-ID: <141704.patch.c94c1f3b5a33@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] nixos/unifi, unifi: add pennae to maintainers
+Date: Fri, 15 Oct 2021 04:19:18 +0000
+Message-ID: <141704.patch.f1138cf95ff5@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/c94c1f3b5a337a1ab0d57ff63cd0c67ce659e4ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/f1138cf95ff5e13b396ecc669b65c37cca79d879
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/networking/unifi.nix | 2 +-
+ pkgs/servers/unifi/default.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15de9bc00b44..6093288ec03d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8709,6 +8709,12 @@
-     githubId = 13225611;
-     name = "Nicolas Martin";
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 530614ad9374..caf89c84397f 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -221,5 +221,5 @@ in
+ 
    };
-+  pennae = {
-+    name = "pennae";
-+    email = "github@quasiparticle.net";
-+    github = "pennae";
-+    githubId = 82953136;
-+  };
-   p3psi = {
-     name = "Elliot Boo";
-     email = "p3psi.boo@gmail.com";
+ 
+-  meta.maintainers = with lib.maintainers; [ erictapen ];
++  meta.maintainers = with lib.maintainers; [ erictapen pennae ];
+ }
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index d2cbf8c0d520..5209927c506d 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -34,7 +34,7 @@ let
+       description = "Controller for Ubiquiti UniFi access points";
+       license = licenses.unfree;
+       platforms = platforms.unix;
+-      maintainers = with maintainers; [ erictapen globin patryk27 ];
++      maintainers = with maintainers; [ erictapen globin patryk27 pennae ];
+     };
+   };
+ 
