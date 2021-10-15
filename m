@@ -1,90 +1,73 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] blastem: removed broken (pillow is broken for python2)
-Date: Fri, 15 Oct 2021 19:20:36 +0000
-Message-ID: <141794.patch.05933c11b13f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] cde-gtk-theme: broken removed
+Date: Fri, 15 Oct 2021 19:20:37 +0000
+Message-ID: <141794.patch.b901ec82eeee@nixpkgs.nixlore.dev>
 In-Reply-To: <141794@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/05933c11b13f72cbc6577d7a5d34c478e1d7acd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/b901ec82eeee3d8c351bbfe10482e7f3fa565fd5
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/blastem/default.nix | 51 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 2 files changed, 53 deletions(-)
- delete mode 100644 pkgs/misc/emulators/blastem/default.nix
+ pkgs/data/themes/cdetheme/default.nix | 34 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/data/themes/cdetheme/default.nix
 
-diff --git a/pkgs/misc/emulators/blastem/default.nix b/pkgs/misc/emulators/blastem/default.nix
+diff --git a/pkgs/data/themes/cdetheme/default.nix b/pkgs/data/themes/cdetheme/default.nix
 deleted file mode 100644
-index c96f5d9217c5..000000000000
---- a/pkgs/misc/emulators/blastem/default.nix
+index a2d6568b9a87..000000000000
+--- a/pkgs/data/themes/cdetheme/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, pkg-config, SDL2, glew, xcftools, python2Packages, makeWrapper }:
+@@ -1,34 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, python2Packages }:
 -
--let
--  vasm =
--    stdenv.mkDerivation {
--      pname = "vasm";
--      version = "1.8c";
--      src = fetchFromGitHub {
--        owner = "mbitsnbites";
--        repo = "vasm";
--        rev = "244f8bbbdf64ae603f9f6c09a3067943837459ec";
--        sha256 = "0x4y5q7ygxfjfy2wxijkps9khsjjfb169sbda410vaw0m88wqj5p";
--      };
--      makeFlags = [ "CPU=m68k" "SYNTAX=mot" ];
--      installPhase = ''
--        mkdir -p $out/bin
--        cp vasmm68k_mot $out/bin
--      '';
--    };
--in
--stdenv.mkDerivation {
--  pname = "blastem";
--  version = "0.5.1";
--  src = fetchurl {
--    url = "https://www.retrodev.com/repos/blastem/archive/3d48cb0c28be.tar.gz";
--    sha256 = "07wzbmzp0y8mh59jxg81q17gqagz3psxigxh8dmzsipgg68y6a8r";
+-stdenv.mkDerivation rec {
+-  pname = "cdetheme";
+-  version = "1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "josvanr";
+-    repo = "cde-motif-theme";
+-    rev = version;
+-    sha256 = "1v5c4db69cmzdci8xxlkx3s3cifg1h5160qq5siwfps0sj7pvggj";
 -  };
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ pkg-config SDL2 glew xcftools python2Packages.python python2Packages.pillow vasm ];
--  preBuild = ''
--    patchShebangs img2tiles.py
--  '';
--  postBuild = ''
--    make menu.bin
--  '';
+-
+-  dontBuild = true;
+-
+-  pythonPath = with python2Packages; [ pyqt4 pillow pyxdg pyyaml ];
+-  nativeBuildInputs = with python2Packages; [ python wrapPython ];
+-
 -  installPhase = ''
--    mkdir -p $out/bin $out/share/blastem
--    cp -r {blastem,menu.bin,default.cfg,rom.db,shaders} $out/share/blastem/
--    makeWrapper $out/share/blastem/blastem $out/bin/blastem
+-    mkdir -p $out/share/themes
+-    cp -r cdetheme $out/share/themes
+-    patchShebangs $out/share/themes/cdetheme/scripts/switchtheme
+-    wrapPythonProgramsIn "$out/share/themes/cdetheme/scripts" "$out $pythonPath"
 -  '';
 -
--  meta = {
--    homepage = "https://www.retrodev.com/blastem/";
--    description = "The fast and accurate Genesis emulator";
--    maintainers = with lib.maintainers; [ puffnfresh ];
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    # Makefile:140: *** aarch64 is not a supported architecture.  Stop.
--    badPlatforms = [ "aarch64-linux" ];
+-  meta = with lib; {
+-    description = "Gtk2 / Gtk3 theme mimicking CDE / Motif";
+-    homepage = "https://www.gnome-look.org/p/1231025";
+-    license = licenses.gpl3;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
+-    hydraPlatforms = [];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a1f12b7ee1ef..e39a2469799f 100644
+index e39a2469799f..09dc74686aa5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3718,8 +3718,6 @@ with pkgs;
-   birdfont = callPackage ../tools/misc/birdfont { };
-   xmlbird = callPackage ../tools/misc/birdfont/xmlbird.nix { stdenv = gccStdenv; };
+@@ -22677,8 +22677,6 @@ with pkgs;
  
--  blastem = callPackage ../misc/emulators/blastem { };
+   cascadia-code = callPackage ../data/fonts/cascadia-code { };
+ 
+-  cde-gtk-theme = callPackage ../data/themes/cdetheme { };
 -
-   blueberry = callPackage ../tools/bluetooth/blueberry { };
+   charis-sil = callPackage ../data/fonts/charis-sil { };
  
-   blueman = callPackage ../tools/bluetooth/blueman { };
+   cherry = callPackage ../data/fonts/cherry { inherit (xorg) fonttosfnt mkfontdir; };
