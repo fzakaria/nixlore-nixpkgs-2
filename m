@@ -1,81 +1,94 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] torchat: removed packaged
-Date: Fri, 15 Oct 2021 19:20:25 +0000
-Message-ID: <141794.patch.2944e4b96a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] winpdb: removed broken
+Date: Fri, 15 Oct 2021 19:20:26 +0000
+Message-ID: <141794.patch.51e4acbd0d90@nixpkgs.nixlore.dev>
 In-Reply-To: <141794@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/2944e4b96a9a64710c9e08d612ec0a4844b171f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794/commits/51e4acbd0d909377305450bbe19b9a5d3daf4708
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/torchat/default.nix    | 40 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/torchat/default.nix
+ pkgs/development/tools/winpdb/default.nix | 55 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 2 files changed, 57 deletions(-)
+ delete mode 100644 pkgs/development/tools/winpdb/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/torchat/default.nix b/pkgs/applications/networking/instant-messengers/torchat/default.nix
+diff --git a/pkgs/development/tools/winpdb/default.nix b/pkgs/development/tools/winpdb/default.nix
 deleted file mode 100644
-index 4a1ffef292f0..000000000000
---- a/pkgs/applications/networking/instant-messengers/torchat/default.nix
+index 352dc83f9abd..000000000000
+--- a/pkgs/development/tools/winpdb/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, python, unzip, wxPython, wrapPython, tor }:
+@@ -1,55 +0,0 @@
+-{ lib, fetchurl, pythonPackages, makeDesktopItem }:
 -
--stdenv.mkDerivation rec {
--  pname = "torchat";
--  version = "0.9.9.553";
+-pythonPackages.buildPythonApplication rec {
+-  pname = "winpdb";
+-  version = "1.4.8";
+-  namePrefix = "";
 -
--  src = fetchFromGitHub {
--    owner = "prof7bit";
--    repo = "TorChat";
--    rev = version;
--    sha256 = "2LHG9qxZDo5rV6wsputdRo2Y1aHs+irMwt1ucFnXQE0=";
+-  src = fetchurl {
+-    url = "https://winpdb.googlecode.com/files/${pname}-${version}.tar.gz";
+-    sha256 = "0vkpd24r40j928vc04c721innv0168sbllg97v4zw10adm24d8fs";
 -  };
 -
--  nativeBuildInputs = [ unzip ];
--  buildInputs = [ python wxPython wrapPython ];
--  pythonPath = [ wxPython ];
+-  propagatedBuildInputs = [ pythonPackages.wxPython ];
 -
--  preConfigure = "cd torchat/src; rm portable.txt";
+-  desktopItem = makeDesktopItem {
+-    name = "winpdb";
+-    exec = "winpdb";
+-    icon = "winpdb";
+-    comment = "Platform independend Python debugger";
+-    desktopName = "Winpdb";
+-    genericName = "Python Debugger";
+-    categories = "Development;Debugger;";
+-  };
 -
--  installPhase = ''
--    substituteInPlace "Tor/tor.sh" --replace "tor -f" "${tor}/bin/tor -f"
--
--    wrapPythonPrograms
--
--    mkdir -p $out/lib/torchat
--    cp -rf * $out/lib/torchat
--    makeWrapper ${python}/bin/python $out/bin/torchat \
--        --set PYTHONPATH $out/lib/torchat:$program_PYTHONPATH \
--        --run "cd $out/lib/torchat" \
--        --add-flags "-O $out/lib/torchat/torchat.py"
+-  # Don't call gnome-terminal with "--disable-factory" flag, which is
+-  # unsupported since GNOME >= 3.10. Apparently, debian also does this fix:
+-  # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=757718
+-  postPatch = ''
+-    sed -i "s/--disable-factory//" rpdb2.py
 -  '';
 -
+-  postInstall = ''
+-    mkdir -p "$out"/share/applications
+-    cp "$desktopItem"/share/applications/* "$out"/share/applications/
+-
+-    mkdir -p "$out"/share/icons
+-    cp artwork/winpdb-icon.svg "$out"/share/icons/winpdb.svg
+-  '';
+-
+-  # no tests
+-  doCheck = false;
+-
 -  meta = with lib; {
--    homepage = "https://github.com/prof7bit/TorChat";
--    description = "Instant messaging application on top of the Tor network and it's location hidden services";
--    license = licenses.gpl3;
--    maintainers = [ maintainers.phreedom ];
--    platforms = platforms.unix;
+-    description = "Platform independent Python debugger";
+-    longDescription = ''
+-      Winpdb is a platform independent GPL Python debugger with support for
+-      multiple threads, namespace modification, embedded debugging, encrypted
+-      communication and is up to 20 times faster than pdb.
+-    '';
+-    homepage = "http://winpdb.org/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.all;
+-    maintainers = [ maintainers.bjornfor ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 894218a045dd..e2d2c6502be4 100644
+index e2d2c6502be4..d60cec4ecc39 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28204,10 +28204,6 @@ with pkgs;
+@@ -15333,8 +15333,6 @@ with pkgs;
  
-   topydo = callPackage ../applications/misc/topydo {};
+   zydis = callPackage ../development/libraries/zydis { };
  
--  torchat = callPackage ../applications/networking/instant-messengers/torchat {
--    inherit (pythonPackages) wrapPython wxPython;
--  };
+-  winpdb = callPackage ../development/tools/winpdb { };
 -
-   torrential = callPackage ../applications/networking/p2p/torrential { };
+   grabserial = callPackage ../development/tools/grabserial { };
  
-   tortoisehg = callPackage ../applications/version-management/tortoisehg { };
+   mypy = with python3Packages; toPythonApplication mypy;
