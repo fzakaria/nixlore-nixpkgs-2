@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Fri, 15 Oct 2021 15:48:38 +0000
-Message-ID: <140792.rc729937027@nixpkgs.nixlore.dev>
+Date: Fri, 15 Oct 2021 15:57:15 +0000
+Message-ID: <140792.rc729943320@nixpkgs.nixlore.dev>
 In-Reply-To: <140792.rc729681840@nixpkgs.nixlore.dev>
 References: <140792@nixpkgs.nixlore.dev> <140792.rc729681840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r729937027
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r729943320
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  let
 > +                    context = builtins.getContext testScript';
 
-Okay, this should be done now. Writing the test, I also discovered some cases I didn't handle correctly and had to add fixes for (multiple references to the same derivation and different derivations with the same name, for example). The file move will have to be accommodated either here or in #141746, depending on which is merged first.
+The file move can wait. I'll have a closer look at the test later.
