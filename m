@@ -1,19 +1,21 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
-Date: Fri, 15 Oct 2021 07:09:35 +0000
-Message-ID: <141685.c944054330@nixpkgs.nixlore.dev>
-In-Reply-To: <141685@nixpkgs.nixlore.dev>
-References: <141685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2021.9 -> 1.2021.12
+Date: Fri, 15 Oct 2021 07:19:09 +0000
+Message-ID: <141615.c944059761@nixpkgs.nixlore.dev>
+In-Reply-To: <141615@nixpkgs.nixlore.dev>
+References: <141615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-944054330
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141615#issuecomment-944059761
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this initially works, I think there's additional work for us to do, from the release notes:
+Result of `nixpkgs-review pr 141615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Added support for the GBM API. This adds the new symlink nvidia-drm_gbm.so pointing to the file libnvidia-allocator.so.VERSION to implement a GBM backend driver usable with the GBM loader from the Mesa project version 21.2 and above, as well as the files libnvidia-egl-gbm.so.1.1.0 and 15_nvidia_gbm.json, which implement EGL support for the GBM platform (EGL_KHR_platform_gbm).
+  3 packages built:
 
-I think this the so and json both probably require fixing-up so they actually install.
+- plantuml
+- python38Packages.sphinxcontrib-plantuml
+- python39Packages.sphinxcontrib-plantuml
