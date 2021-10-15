@@ -1,33 +1,46 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_android-studio-canary:_2021.1.1.13_=E2=86=92_20?= =?utf-8?q?21.2.1.1?=
-Date: Fri, 15 Oct 2021 04:19:20 +0000
-Message-ID: <141704.patch.4d169bee10fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] swtpm: improvements for use with libvirt
+Date: Fri, 15 Oct 2021 04:19:21 +0000
+Message-ID: <141704.patch.b9a6f7a7de20@nixpkgs.nixlore.dev>
 In-Reply-To: <141704@nixpkgs.nixlore.dev>
 References: <141704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/4d169bee10fee61ad6ecfff46fcef6b96490fabd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141704/commits/b9a6f7a7de2006128d5d0f333fde9b1662c14e37
 X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Before, the state directory was set to a path in the Nix store, which isn't writable and so makes for a terrible directory for storing state. See https://github.com/NixOS/nixpkgs/issues/141224 for a more detailed explanation.
+Also, swtpm-localca tried to use certtool from the environment. Change the path so it refers directly to certtool in the Nix store.
 ---
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/swtpm/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 5172f5abe7b3..9cee6485500a 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -17,8 +17,8 @@ let
-     sha256Hash = "1j1fxl4vzq3bln2z9ycxn9imjgy55yd1nbl7ycmsi90bdp96pzj0";
-   };
-   latestVersion = { # canary & dev
--    version = "2021.1.1.13"; # "Android Studio Bumblebee (2021.1.1) Canary 13"
--    sha256Hash = "04w5jw79fkxk4gy1n9iy8kjxg6k3zcl59z76f04rh556n12f01gm";
-+    version = "2021.2.1.1"; # "Android Studio Chipmunk (2021.2.1) Canary 1"
-+    sha256Hash = "1fn0jv6ybgdhgpwhamw16fjqbg2961ir9jhbjzanysi7y3935nbv";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+index daceff1486e3..fa2d774e1174 100644
+--- a/pkgs/tools/security/swtpm/default.nix
++++ b/pkgs/tools/security/swtpm/default.nix
+@@ -42,8 +42,21 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-cuse"
++    "--localstatedir=/var"
+   ];
+ 
++  prePatch = ''
++    # Makefile tries to create the directory /var/lib/swtpm-localcafor, which fails
++    substituteInPlace samples/Makefile.am \
++        --replace 'install-data-local:' 'do-not-execute:'
++
++    # Use the correct path to the certtool binary
++    # instead of relying on it being in the environment
++    substituteInPlace samples/swtpm_localca.c --replace \
++        '# define CERTTOOL_NAME "certtool"' \
++        '# define CERTTOOL_NAME "${gnutls}/bin/certtool"'
++  '';
++
+   enableParallelBuilding = true;
+ 
+   outputs = [ "out" "man" ];
