@@ -1,15 +1,19 @@
 From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] Multiple perl packages
-Date: Fri, 15 Oct 2021 12:43:54 +0000
-Message-ID: <133753.c944267209@nixpkgs.nixlore.dev>
+Date: Fri, 15 Oct 2021 13:07:07 +0000
+Message-ID: <133753.r780816288@nixpkgs.nixlore.dev>
 In-Reply-To: <133753@nixpkgs.nixlore.dev>
 References: <133753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753#issuecomment-944267209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133753#pullrequestreview-780816288
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gnucash perl532Packages.ActionCircuitBreaker perl532Packages.ActionRetry perl532Packages.AlgorithmCheckDigits perl532Packages.ApacheDB perl532Packages.BSON perl532Packages.BSONXS perl532Packages.CLDRNumber perl532Packages.ColorLibrary perl532Packages.DataDumperAutoEncode perl532Packages.DevelSize perl532Packages.EncodePunycode perl532Packages.ExcelWriterXLSX perl532Packages.Filechmod perl532Packages.FilechmodRecursive perl532Packages.FinanceQuote perl532Packages.GraphicsColor perl532Packages.IOInteractiveTiny perl532Packages.ImageOCRTesseract perl532Packages.JSONCreate perl532Packages.JSONParse perl532Packages.LEOCHARRECLI perl532Packages.LEOCHARREDebug perl532Packages.Linuxusermod perl532Packages.LocaleMaketextLexiconGetcontext perl532Packages.LogAnyAdapterTAP perl532Packages.MathFibonacci perl532Packages.ModuleBuildPluggableCPANfile perl532Packages.MongoDB perl532Packages.MooseXStorage perl532Packages.MooseXStorageFormatJSONpm perl532Packages.SpreadsheetCSV perl532Packages.TestDeepJSON perl532Packages.TestDeepType perl532Packages.TextFuzzy perl532Packages.TimeMoment perl532Packages.TypeTinyXS perl532Packages.URIEscapeXS perl532Packages.UUIDURandom perl532Packages.XMLEncoding perl532Packages.XMLRules perl532Packages.YAMLOld perl534Packages.ActionCircuitBreaker perl534Packages.ActionRetry perl534Packages.AlgorithmCheckDigits perl534Packages.ApacheDB perl534Packages.BSON perl534Packages.BSONXS perl534Packages.CLDRNumber perl534Packages.ColorLibrary perl534Packages.DataDumperAutoEncode perl534Packages.DevelSize perl534Packages.EncodePunycode perl534Packages.ExcelWriterXLSX perl534Packages.Filechmod perl534Packages.FilechmodRecursive perl534Packages.FinanceQuote perl534Packages.GraphicsColor perl534Packages.IOInteractiveTiny perl534Packages.ImageOCRTesseract perl534Packages.JSONCreate perl534Packages.JSONParse perl534Packages.LEOCHARRECLI perl534Packages.LEOCHARREDebug perl534Packages.Linuxusermod perl534Packages.LocaleMaketextLexiconGetcontext perl534Packages.LogAnyAdapterTAP perl534Packages.MathFibonacci perl534Packages.ModuleBuildPluggableCPANfile perl534Packages.MongoDB perl534Packages.MooseXStorage perl534Packages.MooseXStorageFormatJSONpm perl534Packages.SpreadsheetCSV perl534Packages.TestDeepJSON perl534Packages.TestDeepType perl534Packages.TextFuzzy perl534Packages.TimeMoment perl534Packages.TypeTinyXS perl534Packages.URIEscapeXS perl534Packages.UUIDURandom perl534Packages.XMLEncoding perl534Packages.XMLRules perl534Packages.YAMLOld
+Approved.
+
+LGTM. Agree @zakame ?
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
