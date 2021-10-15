@@ -1,32 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/39] goocanvasmm2.updateScript: change version policy
-Date: Fri, 15 Oct 2021 00:52:05 +0000
-Message-ID: <141693.patch.6db50236ef46@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/39] gnome.gucharmap: use nix-update updater
+Date: Fri, 15 Oct 2021 00:52:06 +0000
+Message-ID: <141693.patch.fcce6ede95d6@nixpkgs.nixlore.dev>
 In-Reply-To: <141693@nixpkgs.nixlore.dev>
 References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/6db50236ef460b3a1294efd6e8a3a594d1f024ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/fcce6ede95d6f5e820a069227a9ec7b0e482ed5b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is dead and stuck on  unstable version so odd-unstable policy tried to downgrade it, even though it was intentionally pinned on unstable because no stable version is available.
+The maintainer does not bother pushing it to GNOME mirrors so gnome.updateScript does not work.
 ---
- pkgs/development/libraries/goocanvasmm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/gnome/core/gucharmap/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/goocanvasmm/default.nix b/pkgs/development/libraries/goocanvasmm/default.nix
-index 4e706f409870..764208008656 100644
---- a/pkgs/development/libraries/goocanvasmm/default.nix
-+++ b/pkgs/development/libraries/goocanvasmm/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-       attrPath = "goocanvasmm2";
--      versionPolicy = "odd-unstable";
-+      versionPolicy = "none"; # stable version has not been released yet, last update 2015
+diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
+index 3d2f19b02e8b..7d15e6b41ef6 100644
+--- a/pkgs/desktops/gnome/core/gucharmap/default.nix
++++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
+ , intltool
+ , fetchFromGitLab
+ , meson
+@@ -11,7 +12,6 @@
+ , desktop-file-utils
+ , gtk-doc
+ , wrapGAppsHook
+-, gnome
+ , itstool
+ , libxml2
+ , yelp-tools
+@@ -25,6 +25,7 @@
+ , runCommand
+ , symlinkJoin
+ , gobject-introspection
++, nix-update-script
+ }:
+ 
+ let
+@@ -93,8 +94,8 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = pname;
++    updateScript = nix-update-script {
++      attrPath = "gnome.gucharmap";
      };
    };
  
