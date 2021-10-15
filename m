@@ -1,39 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.1.137 -> 3.1.138
-Date: Fri, 15 Oct 2021 00:23:16 +0000
-Message-ID: <141690.patch.7529664ff5ac@nixpkgs.nixlore.dev>
-In-Reply-To: <141690@nixpkgs.nixlore.dev>
-References: <141690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sickgear:_0.24.15_=E2=86=92_0.25.11?=
+Date: Fri, 15 Oct 2021 00:23:25 +0000
+Message-ID: <141654.c943860659@nixpkgs.nixlore.dev>
+In-Reply-To: <141654@nixpkgs.nixlore.dev>
+References: <141654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141690/commits/7529664ff5ac0aca7036fbf7857e65545a89ea3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141654#issuecomment-943860659
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 8b81d1134353..32413346310f 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.1.137";
-+  version = "3.1.138";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "v${version}";
--    sha256 = "15zl97laijn42rhh524rfb3h1rky461hwfnlny2maa3h61889xrv";
-+    sha256 = "0xjcvq7c6rrgqw8cfcfl7af122lm428cqz3v6ssxi595qxq1rg44";
-   };
- 
-   postPatch = ''
+I'm working on it now. The newer versions require python3
