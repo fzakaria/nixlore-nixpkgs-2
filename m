@@ -1,45 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_32/39]_grilo-plugins:_0.3.13_=E2=86=92_0.3.14?=
-Date: Fri, 15 Oct 2021 00:52:16 +0000
-Message-ID: <141693.patch.f6acbbfe399b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_33/39]_gthumb:_3.11.4_=E2=86=92_3.12.0?=
+Date: Fri, 15 Oct 2021 00:52:17 +0000
+Message-ID: <141693.patch.9ed32d8d858a@nixpkgs.nixlore.dev>
 In-Reply-To: <141693@nixpkgs.nixlore.dev>
 References: <141693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/f6acbbfe399bc02f65592ab3fa9c381140e066b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141693/commits/9ed32d8d858a7a131e0f0ea8c820409a160ee8e0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/grilo-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/gthumb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
-index 13ec503fae0e..ed8f8edd656f 100644
---- a/pkgs/development/libraries/grilo-plugins/default.nix
-+++ b/pkgs/development/libraries/grilo-plugins/default.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+index 50e1babda2ac..d412c6fded87 100644
+--- a/pkgs/applications/graphics/gthumb/default.nix
++++ b/pkgs/applications/graphics/gthumb/default.nix
+@@ -33,11 +33,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "grilo-plugins";
--  version = "0.3.13";
-+  version = "0.3.14";
+   pname = "gthumb";
+-  version = "3.11.4";
++  version = "3.12.0";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "HEMF1nNkqTBUODbMGYLzDpRpc7j/avPv4x2HcJq1IPg=";
-+    sha256 = "aGhEs07HOySTH/bMT2Az8AcpR6bbYKzcf7Pq8Velgcg=";
+-    sha256 = "sha256-3ZsPiUXX34Ev/a3OyMO94dyXZyMy4AVt5Cp/ELZLIGw=";
++    sha256 = "sha256-Pe/8AwOE5ktXNhxDfHm0ga4Uie9EyHroVugbsQ2OOD8=";
    };
  
-   patches = [
-@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://wiki.gnome.org/Projects/Grilo";
-     description = "A collection of plugins for the Grilo framework";
-     maintainers = teams.gnome.members;
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Plus;
-     platforms = platforms.linux;
-   };
- }
+   nativeBuildInputs = [
