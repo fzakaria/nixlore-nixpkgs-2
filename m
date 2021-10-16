@@ -1,24 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
-Date: Sat, 16 Oct 2021 20:11:10 +0000
-Message-ID: <141820.rc730308195@nixpkgs.nixlore.dev>
-In-Reply-To: <141820.rc730248390@nixpkgs.nixlore.dev>
-References: <141820@nixpkgs.nixlore.dev> <141820.rc730248390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: Fix the build
+Date: Sat, 16 Oct 2021 20:18:19 +0000
+Message-ID: <141906.merged.1634415499@nixpkgs.nixlore.dev>
+In-Reply-To: <141906@nixpkgs.nixlore.dev>
+References: <141906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#discussion_r730308195
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141906
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -28,4 +28,5 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
->    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
->    - [ ] (Module updates) Added a release notes entry if the change is significant
->    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-> +  - [ ] (Any change) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-
-```suggestion
-  - [ ] (Module changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-```
+Merged into master as ac87bcadd492d3969cde1f4eec2d9f58d61598ae.
