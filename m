@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.6_=E2=86=92_0.10.7?=
-Date: Sat, 16 Oct 2021 18:03:42 +0000
-Message-ID: <141893.c944970263@nixpkgs.nixlore.dev>
-In-Reply-To: <141893@nixpkgs.nixlore.dev>
-References: <141893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubstaff: 1.6.2-b5029032 -> 1.6.2-328c666b
+Date: Sat, 16 Oct 2021 18:03:58 +0000
+Message-ID: <141888.merged.1634407438@nixpkgs.nixlore.dev>
+In-Reply-To: <141888@nixpkgs.nixlore.dev>
+References: <141888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141893#issuecomment-944970263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141888
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 8986b750264dd37ca78b8840db8bee5e12661f42.
