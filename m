@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "implr" <implr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cockroachdb: 20.1.8 -> {20.1.17, 20.2.14, 21.1.7}
-Date: Sat, 16 Oct 2021 23:05:41 +0000
-Message-ID: <124378.rc730324569@nixpkgs.nixlore.dev>
-In-Reply-To: <124378.patch.b6be19a3de25@nixpkgs.nixlore.dev>
-References: <124378@nixpkgs.nixlore.dev> <124378.patch.b6be19a3de25@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 23:26:10 +0000
+Message-ID: <124378.rc730326241@nixpkgs.nixlore.dev>
+In-Reply-To: <124378.rc730324569@nixpkgs.nixlore.dev>
+References: <124378@nixpkgs.nixlore.dev> <124378.rc730324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#discussion_r730324569
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124378#discussion_r730326241
+X-GitHub-Login: implr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +self: {
 > +  cockroachdb_20_1 = self.lib.warn "Upstream support for v20.1 ends in 2021-11-12, please upgrade" (self.callPackage ./gopkg.nix {});
 
-unfortunately, this causes ofborg failure: https://github.com/NixOS/nixpkgs/pull/124378/checks?check_run_id=3916096187
+Yeah, that was my point in the above comment - in earlier review comments we decided to add that, as 20.1 is about to be dropped by upstream.
