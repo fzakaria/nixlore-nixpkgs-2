@@ -1,38 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] babashka: 0.6.1 -> 0.6.2
-Date: Sat, 16 Oct 2021 01:19:32 +0000
-Message-ID: <141827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] babashka: 0.6.1 -> 0.6.2
+Date: Sat, 16 Oct 2021 01:19:33 +0000
+Message-ID: <141827.patch.5fa9b22eefbc@nixpkgs.nixlore.dev>
+In-Reply-To: <141827@nixpkgs.nixlore.dev>
+References: <141827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141827/commits/5fa9b22eefbc4c999fbc9ea82a5a25a04af7a7d5
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release.
-
-Also add `passthru.updateScript` to make future updates easier.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141827
-base-commit: 5b455776e301b85e1180f71b9237b37e00f7134f
+ pkgs/development/interpreters/clojure/babashka.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index df75a233fff4..7250dbf45bf5 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "babashka";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "sha256-s0fZzx/sEAUwXY2cx2ODDhwIrJb5LykFgHBcscsZQO0=";
++    sha256 = "sha256-exNOdm17Xg4HVpjX2avoftww/flejL4mB7kSIAJUSco=";
+   };
+ 
+   dontUnpack = true;
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    # https://github.com/babashka/babashka/blob/v0.6.1/script/compile#L41-L52
++    # https://github.com/babashka/babashka/blob/v0.6.2/script/compile#L41-L52
+     args=("-jar" "$BABASHKA_JAR"
+           "-H:CLibraryPath=${graalvm11-ce.lib}/lib"
+           # Required to build babashka on darwin. Do not remove.
