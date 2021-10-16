@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_texlab:_3.2.0_=E2=86=92_3.3.0?=
-Date: Sat, 16 Oct 2021 11:37:05 +0000
-Message-ID: <141841.merged.1634384225@nixpkgs.nixlore.dev>
-In-Reply-To: <141841@nixpkgs.nixlore.dev>
-References: <141841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khronos: 3.5.9 -> 3.6.0
+Date: Sat, 16 Oct 2021 11:39:10 +0000
+Message-ID: <141837.c944902339@nixpkgs.nixlore.dev>
+In-Reply-To: <141837@nixpkgs.nixlore.dev>
+References: <141837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141841
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141837#issuecomment-944902339
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75c2a61c37fff16505be48c8633ab0db9dee3ed8.
+Result of `nixpkgs-review pr 141837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- khronos
