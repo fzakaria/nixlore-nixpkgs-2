@@ -1,15 +1,16 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: fix autostart
-Date: Wed, 13 Oct 2021 16:56:43 +0000
-Message-ID: <121238.closed.1634144203@nixpkgs.nixlore.dev>
-In-Reply-To: <121238@nixpkgs.nixlore.dev>
-References: <121238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM: cross compiled package set using llvm compilers
+Date: Sat, 16 Oct 2021 17:13:22 +0000
+Message-ID: <121323.c944957872@nixpkgs.nixlore.dev>
+In-Reply-To: <121323@nixpkgs.nixlore.dev>
+References: <121323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121238
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323#issuecomment-944957872
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That's very nice, but it pins a particular LLVM version and libcxx, while it would be better to give user the choice.
+Similar to `pkgsCross.<configuration>.hello`, it could be something like `pkgsCustomStdenv."llvmPackages_13.libcxxStdenv".hello`, `pkgsCustomStdenv."gcc11Stdenv".hello`, etc
