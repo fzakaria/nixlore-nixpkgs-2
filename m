@@ -1,147 +1,37 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/41] arrow-cpp: add flight feature flag (#144609)
-Date: Sat, 16 Oct 2021 01:36:51 +0000
-Message-ID: <141830.patch.ac4188fe579f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/41] coqPackages.coqeal: 1.0.6 -> 1.1.0
+Date: Sat, 16 Oct 2021 01:36:52 +0000
+Message-ID: <141830.patch.aeb8fae646cc@nixpkgs.nixlore.dev>
 In-Reply-To: <141830@nixpkgs.nixlore.dev>
 References: <141830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141830/commits/ac4188fe579f0c1f2121848771a372cc13200c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141830/commits/aeb8fae646cc1ea725d4498fd7e0808470a19a7f
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/arrow-cpp/default.nix           | 83 ++++++++++++++-----
- 1 file changed, 61 insertions(+), 22 deletions(-)
+ pkgs/development/coq-modules/coqeal/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index db9e5be6f2ed..65706170e547 100644
---- a/pkgs/development/libraries/arrow-cpp/default.nix
-+++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -1,8 +1,36 @@
--{ stdenv, lib, fetchurl, fetchFromGitHub, fixDarwinDylibNames
--, autoconf, boost, brotli, cmake, flatbuffers, gflags, glog, gtest, jemalloc
--, lz4, perl, python3, rapidjson, re2, snappy, thrift, tzdata , utf8proc, which
--, zlib, zstd
-+{ stdenv
-+, lib
-+, fetchurl
-+, fetchFromGitHub
-+, fixDarwinDylibNames
-+, autoconf
-+, boost
-+, brotli
-+, c-ares
-+, cmake
-+, flatbuffers
-+, gflags
-+, glog
-+, grpc
-+, gtest
-+, jemalloc
-+, libnsl
-+, lz4
-+, openssl
-+, perl
-+, protobuf
-+, python3
-+, rapidjson
-+, re2
-+, snappy
-+, thrift
-+, tzdata
-+, utf8proc
-+, which
-+, zlib
-+, zstd
- , enableShared ? !stdenv.hostPlatform.isStatic
-+, enableFlight ? !stdenv.isDarwin # libnsl is not supported on darwin
- }:
+diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
+index e9ce81c30a9d..3921104cb54b 100644
+--- a/pkgs/development/coq-modules/coqeal/default.nix
++++ b/pkgs/development/coq-modules/coqeal/default.nix
+@@ -10,12 +10,13 @@ with lib;
  
- let
-@@ -20,7 +48,8 @@ let
-     hash = "sha256-GmOAS8gGhzDI0WzORMkWHRRUl/XBwmNen2d3VefZxxc=";
-   };
+   inherit version;
+   defaultVersion = with versions; switch [ coq.version mathcomp.version ]  [
+-      { cases = [ (isGe "8.10") (isGe "1.12.0") ]; out = "1.0.6"; }
++      { cases = [ (isGe "8.10") (isGe "1.12.0") ]; out = "1.1.0"; }
+       { cases = [ (isGe "8.10") (range "1.11.0" "1.12.0") ]; out = "1.0.5"; }
+       { cases = [ (isGe "8.7") "1.11.0" ]; out = "1.0.4"; }
+       { cases = [ (isGe "8.7") "1.10.0" ]; out = "1.0.3"; }
+     ] null;
  
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "arrow-cpp";
-   version = "6.0.0";
- 
-@@ -78,6 +107,11 @@ in stdenv.mkDerivation rec {
-   ] ++ lib.optionals enableShared [
-     python3.pkgs.python
-     python3.pkgs.numpy
-+  ] ++ lib.optionals enableFlight [
-+    grpc
-+    libnsl
-+    openssl
-+    protobuf
-   ];
- 
-   preConfigure = ''
-@@ -113,6 +147,7 @@ in stdenv.mkDerivation rec {
-     # Parquet options:
-     "-DARROW_PARQUET=ON"
-     "-DPARQUET_BUILD_EXECUTABLES=ON"
-+    "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
-   ] ++ lib.optionals (!enableShared) [
-     "-DARROW_TEST_LINKAGE=static"
-   ] ++ lib.optionals stdenv.isDarwin [
-@@ -121,32 +156,36 @@ in stdenv.mkDerivation rec {
-   ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
- 
-   doInstallCheck = true;
--  ARROW_TEST_DATA =
--    if doInstallCheck then "${arrow-testing}/data" else null;
--  PARQUET_TEST_DATA =
--    if doInstallCheck then "${parquet-testing}/data" else null;
-+  ARROW_TEST_DATA = lib.optionalString doInstallCheck "${arrow-testing}/data";
-+  PARQUET_TEST_DATA = lib.optionalString doInstallCheck "${parquet-testing}/data";
-   GTEST_FILTER =
--    if doInstallCheck then let
-+    let
-       # Upstream Issue: https://issues.apache.org/jira/browse/ARROW-11398
-       filteredTests = lib.optionals stdenv.hostPlatform.isAarch64 [
-         "TestFilterKernelWithNumeric/3.CompareArrayAndFilterRandomNumeric"
-         "TestFilterKernelWithNumeric/7.CompareArrayAndFilterRandomNumeric"
-         "TestCompareKernel.PrimitiveRandomTests"
-       ];
--    in "-${builtins.concatStringsSep ":" filteredTests}" else null;
-+    in
-+    lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
-   installCheckInputs = [ perl which ];
-   installCheckPhase =
--  let
--    excludedTests = lib.optionals stdenv.isDarwin [
--      # Some plasma tests need to be patched to use a shorter AF_UNIX socket
--      # path on Darwin. See https://github.com/NixOS/nix/pull/1085
--      "plasma-external-store-tests"
--      "plasma-client-tests"
--    ];
--  in ''
--    ctest -L unittest -V \
--      --exclude-regex '^(${builtins.concatStringsSep "|" excludedTests})$'
--  '';
-+    let
-+      excludedTests = lib.optionals stdenv.isDarwin [
-+        # Some plasma tests need to be patched to use a shorter AF_UNIX socket
-+        # path on Darwin. See https://github.com/NixOS/nix/pull/1085
-+        "plasma-external-store-tests"
-+        "plasma-client-tests"
-+      ];
-+    in
-+    ''
-+      runHook preInstallCheck
-+
-+      ctest -L unittest -V \
-+        --exclude-regex '^(${builtins.concatStringsSep "|" excludedTests})$'
-+
-+      runHook postInstallCheck
-+    '';
- 
-   meta = with lib; {
-     description = "A cross-language development platform for in-memory data";
++  release."1.1.0".sha256 = "1vyhfna5frkkq2fl1fkg2mwzpg09k3sbzxxpyp14fjay81xajrxr";
+   release."1.0.6".sha256 = "0lqkyfj4qbq8wr3yk8qgn7mclw582n3fjl9l19yp8cnchspzywx0";
+   release."1.0.5".sha256 = "0cmvky8glb5z2dy3q62aln6qbav4lrf2q1589f6h1gn5bgjrbzkm";
+   release."1.0.4".sha256 = "1g5m26lr2lwxh6ld2gykailhay4d0ayql4bfh0aiwqpmmczmxipk";
