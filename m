@@ -1,54 +1,17 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: add withRedis
-Date: Sat, 16 Oct 2021 01:21:21 +0000
-Message-ID: <141828.patch.fb1cde8594f2@nixpkgs.nixlore.dev>
-In-Reply-To: <141828@nixpkgs.nixlore.dev>
-References: <141828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm11-ce: add support for aarch64-linux
+Date: Sat, 16 Oct 2021 01:24:06 +0000
+Message-ID: <141825.c944833449@nixpkgs.nixlore.dev>
+In-Reply-To: <141825@nixpkgs.nixlore.dev>
+References: <141825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141828/commits/fb1cde8594f27ab525398a46eedb352ed271557c
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141825#issuecomment-944833449
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/unbound/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+I tested this through emulation via QEMU: https://nixos.wiki/wiki/NixOS_on_ARM#Compiling_through_QEMU
 
-diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
-index a24ac1f38888..4349ef0e6894 100644
---- a/pkgs/tools/networking/unbound/default.nix
-+++ b/pkgs/tools/networking/unbound/default.nix
-@@ -20,8 +20,9 @@
- , withSystemd ? false
- , systemd ? null
-   # optionally support DNS-over-HTTPS as a server
--, withDoH ? false
--, libnghttp2
-+, withDoH ? false, libnghttp2
-+  # optionally enable the redis backend to cachedb
-+, withRedis ? false, hiredis
- }:
- 
- stdenv.mkDerivation rec {
-@@ -39,7 +40,8 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl nettle expat libevent ]
-     ++ lib.optionals withSystemd [ pkg-config systemd ]
--    ++ lib.optionals withDoH [ libnghttp2 ];
-+    ++ lib.optionals withDoH [ libnghttp2 ]
-+    ++ lib.optionals withRedis [ hiredis ];
- 
-   configureFlags = [
-     "--with-ssl=${openssl.dev}"
-@@ -57,6 +59,9 @@ stdenv.mkDerivation rec {
-     "--enable-systemd"
-   ] ++ lib.optionals withDoH [
-     "--with-libnghttp2=${libnghttp2.dev}"
-+  ] ++ lib.optionals withRedis [
-+    "--enable-cachedb"
-+    "--with-libhiredis=${hiredis}"
-   ];
- 
-   # Remove references to compile-time dependencies that are included in the configure flags
+TruffleRuby seems broken at the moment, but I will leave it to someone in the future if they want to fix it. It is also broken or darwin so it shouldn't be too much of issue.
