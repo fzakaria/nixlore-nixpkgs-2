@@ -1,19 +1,35 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracker: patch failing test due to float comparison
-Date: Sat, 16 Oct 2021 06:42:38 +0000
-Message-ID: <141796.r781335262@nixpkgs.nixlore.dev>
-In-Reply-To: <141796@nixpkgs.nixlore.dev>
-References: <141796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlp: 1.3.1 -> 1.4.0
+Date: Sat, 16 Oct 2021 06:46:44 +0000
+Message-ID: <141845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141796#pullrequestreview-781335262
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141845
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Re-do of #141782, which was reverted in #141840.
 
-This allowed me to update my system and the application that (transitively) depended on it (steam) runs without problems.
+###### Things done
 
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141845
+base-commit: 6c4e10fdca87f2373d38855819dfde04d9b90af2
