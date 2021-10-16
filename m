@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20210205 -> 20211015
-Date: Sat, 16 Oct 2021 14:58:51 +0000
-Message-ID: <141749.merged.1634396331@nixpkgs.nixlore.dev>
-In-Reply-To: <141749@nixpkgs.nixlore.dev>
-References: <141749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.79.1
+Date: Sat, 16 Oct 2021 15:02:47 +0000
+Message-ID: <141829.r781366458@nixpkgs.nixlore.dev>
+In-Reply-To: <141829@nixpkgs.nixlore.dev>
+References: <141829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141749
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141829#pullrequestreview-781366458
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4c85b5764e9276288b439f8cee86021ac011e8d.
+Approved.
+
+Looks good on x86_64-linux and aarch64-linux.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
