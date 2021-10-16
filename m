@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: add conditional to use linux-readline as the plat on 5.4+
-Date: Sat, 16 Oct 2021 18:18:59 +0000
-Message-ID: <141785.merged.1634408339@nixpkgs.nixlore.dev>
-In-Reply-To: <141785@nixpkgs.nixlore.dev>
-References: <141785@nixpkgs.nixlore.dev>
+Subject: Re: flameshot: autostart doesn't work & bad desktop file
+Date: Sat, 16 Oct 2021 18:23:14 +0000
+Message-ID: <141873.c944975390@nixpkgs.nixlore.dev>
+In-Reply-To: <141873@nixpkgs.nixlore.dev>
+References: <141873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141785
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141873#issuecomment-944975390
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d93a080a6ad6cffb2b7ac38b8e86dd46937a543.
+I do not call the shots :sweat_smile: 
+
+I have seen packages update from a release version to an "unstable" version to fix problems, for example:
+* https://github.com/NixOS/nixpkgs/pull/141201
+* https://github.com/NixOS/nixpkgs/pull/139961
+
+I do not know if there is any criteria for updating to an unstable version, but it seems like a good idea in this case.
