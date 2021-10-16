@@ -1,23 +1,21 @@
-From: "jacobi petrucciani" <jacobi.petrucciani@medable.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages: update package set
-Date: Sat, 16 Oct 2021 03:30:21 +0000
-Message-ID: <141835.patch.e6c87da4d3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <141835@nixpkgs.nixlore.dev>
-References: <141835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: init at 15.5.4
+Date: Sat, 16 Oct 2021 03:38:51 +0000
+Message-ID: <141815.r781325178@nixpkgs.nixlore.dev>
+In-Reply-To: <141815@nixpkgs.nixlore.dev>
+References: <141815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141835/commits/e6c87da4d3cd0a158378ca9f2c8a93023d0188bb
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141815#pullrequestreview-781325178
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.nix           | 7012 +++++++++++------
- 1 file changed, 4534 insertions(+), 2478 deletions(-)
+Changes requested.
 
-[nixlore: this patch is 563680 bytes, so its hunks are left out. The file headers below are complete.]
+I've packaged a from-source expression in my dotfiles (started it a while back, didn't work but you gave me the motivation to finish it 😄 ), which are generally preferred in nixpkgs. 
 
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+https://github.com/legendofmiracles/dotnix/blob/c2b5d68612d2ded26b4528062032a54633529a57/overlays/ddnet/default.nix
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e6c87da4d3cd0a158378ca9f2c8a93023d0188bb.patch
+Feel free to copy it
