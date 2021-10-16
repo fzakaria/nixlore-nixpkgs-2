@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] qtile: enable wayland backend
-Date: Sat, 16 Oct 2021 17:47:42 +0000
-Message-ID: <141866.rc730292473@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 17:47:54 +0000
+Message-ID: <141866.rc730292512@nixpkgs.nixlore.dev>
 In-Reply-To: <141866.patch.c00092afde5f@nixpkgs.nixlore.dev>
 References: <141866@nixpkgs.nixlore.dev> <141866.patch.c00092afde5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#discussion_r730292473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#discussion_r730292512
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pywayland/default.nix b/pkgs/development/python-modules/pywayland/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
 > +  buildInputs = [ wayland ];
 > +  propagatedBuildInputs = [ cffi ];
 > +
 > +  postBuild = ''
 > +    python pywayland/ffi_build.py
-> +  '';
-> +
-> +  doCheck = false;
 
-Why not?
+```suggestion
+    ${python.interpreter} pywayland/ffi_build.py
+```
