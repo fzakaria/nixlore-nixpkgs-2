@@ -1,27 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Sat, 16 Oct 2021 23:12:37 +0000
-Message-ID: <141684.rc730325192@nixpkgs.nixlore.dev>
-In-Reply-To: <141684.patch.c634cfdbe992@nixpkgs.nixlore.dev>
-References: <141684@nixpkgs.nixlore.dev> <141684.patch.c634cfdbe992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin: 2.14.6 -> 2.14.8
+Date: Sat, 16 Oct 2021 23:18:25 +0000
+Message-ID: <141923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#discussion_r730325192
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141923
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-> @@ -43,6 +43,9 @@ buildPythonPackage rec {
->      importlib-metadata
->    ];
->  
-> +  # Tests fail on Python 3.7 due to importlib using a deprecated interface
-> +  doCheck = !(pythonOlder "3.8");
+###### Motivation for this change
+Update pidgin to the latest version
 
-```suggestion
-  doCheck = pythonAtLeast "3.8";
-```
+###### Things done
 
-fwiw
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141923
+base-commit: 50ff5c608a7e9c1ce4cf25177f0e32ee3a81722c
