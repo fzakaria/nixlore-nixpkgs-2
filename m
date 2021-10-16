@@ -1,25 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
-Date: Sat, 16 Oct 2021 20:58:42 +0000
-Message-ID: <141685.c945006742@nixpkgs.nixlore.dev>
-In-Reply-To: <141685@nixpkgs.nixlore.dev>
-References: <141685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-runner: add aarch64-linux to platforms
+Date: Sat, 16 Oct 2021 21:07:11 +0000
+Message-ID: <141915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-945006742
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141915
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+###### Motivation for this change
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-141685-to-release-21.05 origin/release-21.05
-cd .worktree/backport-141685-to-release-21.05
-git checkout -b backport-141685-to-release-21.05
-ancref=$(git merge-base ee174a27c78d17ebdec215ab7b16a8356382fa10 ee4fedca0bdd3a8e443dfb8682519fc65d8429db)
-git cherry-pick -x $ancref..ee4fedca0bdd3a8e443dfb8682519fc65d8429db
-```
+Add support for aarch64-linux to github-runner.
+
+Tested on a raspberry pi 4 running NixOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141915
+base-commit: ce22a207389b7cf4c0a61929eb4b8ed4858c9f77
