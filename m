@@ -1,29 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-git: init at 0.10.0
-Date: Sat, 16 Oct 2021 17:44:47 +0000
-Message-ID: <141762.rc730292181@nixpkgs.nixlore.dev>
-In-Reply-To: <141762.patch.20c78da41fd1@nixpkgs.nixlore.dev>
-References: <141762@nixpkgs.nixlore.dev> <141762.patch.20c78da41fd1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_metals:_0.10.6_=E2=86=92_0.10.7?=
+Date: Sat, 16 Oct 2021 17:45:54 +0000
+Message-ID: <141893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141762#discussion_r730292181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141893
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +        --prefix PATH : ${lib.makeBinPath [ coreutils findutils git gnugrep gnused ]}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "The Helm downloader plugin that provides GIT protocol support";
-> +    inherit (src.meta) homepage;
+###### Motivation for this change
 
-```suggestion
-    homepage = "https://github.com/aslafy-z/helm-git";
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141893
+base-commit: 21e0cbf97d21688f1b80667a4b42089bcde46eaf
