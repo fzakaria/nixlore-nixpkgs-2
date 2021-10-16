@@ -1,36 +1,36 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Zettlr: 1.8.9 -> 2.0.0
-Date: Sat, 16 Oct 2021 21:21:44 +0000
-Message-ID: <141917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zettlr: 1.8.9 -> 2.0.0
+Date: Sat, 16 Oct 2021 21:21:45 +0000
+Message-ID: <141917.patch.4973ffc800e9@nixpkgs.nixlore.dev>
+In-Reply-To: <141917@nixpkgs.nixlore.dev>
+References: <141917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141917/commits/4973ffc800e9ca08e36772332c23505e51cd31a8
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Zettlr to last version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141917
-base-commit: c1f515547109a7e1845120449676ba6aa9a78fe9
+ pkgs/applications/misc/zettlr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
+index 77ff11b98622..f8dbc9c65e4f 100644
+--- a/pkgs/applications/misc/zettlr/default.nix
++++ b/pkgs/applications/misc/zettlr/default.nix
+@@ -10,11 +10,11 @@
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+ let
+   pname = "zettlr";
+-  version = "1.8.9";
++  version = "2.0.0";
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
+-    sha256 = "sha256-1cU9HdPXrJ4ibSjOitO8iJfMIaGub/jjlb2lssYFfcU=";
++    sha256 = "sha256-MIFgNUuuneIIkPRVRarbx6UMoB/3sdJtKvbacUnwHX8=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
