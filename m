@@ -1,23 +1,17 @@
-From: "twlz0ne" <twlz0ne@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-svn
-Date: Sat, 16 Oct 2021 00:19:06 +0000
-Message-ID: <130381.c944821866@nixpkgs.nixlore.dev>
-In-Reply-To: <130381@nixpkgs.nixlore.dev>
-References: <130381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Plasma Mobile Gear: 21.05 -> 21.06 -> 21.07 -> 21.08
+Date: Sat, 16 Oct 2021 22:43:23 +0000
+Message-ID: <130151.c945016947@nixpkgs.nixlore.dev>
+In-Reply-To: <130151@nixpkgs.nixlore.dev>
+References: <130151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130381#issuecomment-944821866
-X-GitHub-Login: twlz0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151#issuecomment-945016947
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does `nix-channel --list` say?
+### TODO
 
-```sh
-$ nix-channel --list
-darwin https://github.com/LnL7/nix-darwin/archive/master.tar.gz
-home-manager https://github.com/nix-community/home-manager/archive/master.tar.gz
-nixpkgs https://nixos.org/channels/nixpkgs-unstable
-nixpkgs-21.05-darwin https://channels.nixos.org/nixpkgs-21.05-darwin
-```
+ - [x] Break evaluation of `angelfish`'s cargo dependencies to prevent accidental bad updates
