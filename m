@@ -1,36 +1,82 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] qtile: enable wayland backend
-Date: Sat, 16 Oct 2021 11:31:51 +0000
-Message-ID: <141866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pywayland: init at 0.4.7
+Date: Sat, 16 Oct 2021 11:31:52 +0000
+Message-ID: <141866.patch.c00092afde5f@nixpkgs.nixlore.dev>
+In-Reply-To: <141866@nixpkgs.nixlore.dev>
+References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866/commits/c00092afde5f7647a5e1635bde9a0b91cb0632c0
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to try qtile as a wayland compositor
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141866
-base-commit: a9dfd23f0c1b2010adfc3fa09a282882cb3f7d3a
+ .../python-modules/pywayland/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywayland/default.nix
+
+diff --git a/pkgs/development/python-modules/pywayland/default.nix b/pkgs/development/python-modules/pywayland/default.nix
+new file mode 100644
+index 000000000000..faec2c202632
+--- /dev/null
++++ b/pkgs/development/python-modules/pywayland/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++, cffi
++, pkg-config
++, wayland
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pywayland";
++  version = "0.4.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0IMNOPTmY22JCHccIVuZxDhVr41cDcKNkx8bp+5h2CU=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  propagatedNativeBuildInputs = [ cffi ];
++  buildInputs = [ wayland ];
++  propagatedBuildInputs = [ cffi ];
++  checkInputs = [ pytestCheckHook ];
++
++  postBuild = ''
++    ${python.interpreter} pywayland/ffi_build.py
++  '';
++
++  # Tests need this to create sockets
++  preCheck = ''
++    export XDG_RUNTIME_DIR="$PWD"
++  '';
++
++  pythonImportsCheck = [ "pywayland" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/flacjacket/pywayland";
++    description = "Python bindings to wayland using cffi";
++    license = licenses.ncsa;
++    maintainers = with maintainers; [ chvp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 65392f5605fb..9fed48b2e3e6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7724,6 +7724,8 @@ in {
+ 
+   pywavelets = callPackage ../development/python-modules/pywavelets { };
+ 
++  pywayland = callPackage ../development/python-modules/pywayland { };
++
+   pywbem = callPackage ../development/python-modules/pywbem {
+     inherit (pkgs) libxml2;
+   };
