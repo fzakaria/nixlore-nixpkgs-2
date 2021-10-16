@@ -1,23 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet: 1.0.5307 -> 1.0.5415
-Date: Sat, 16 Oct 2021 17:36:27 +0000
-Message-ID: <140917.r781377113@nixpkgs.nixlore.dev>
-In-Reply-To: <140917@nixpkgs.nixlore.dev>
-References: <140917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Netfilter packages/updates
+Date: Sat, 16 Oct 2021 17:48:47 +0000
+Message-ID: <140994.rc730292640@nixpkgs.nixlore.dev>
+In-Reply-To: <140994.patch.76bdd515c471@nixpkgs.nixlore.dev>
+References: <140994@nixpkgs.nixlore.dev> <140994.patch.76bdd515c471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140917#pullrequestreview-781377113
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140994#discussion_r730292640
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/ulogd/default.nix b/pkgs/os-specific/linux/ulogd/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "A userspace logging daemon for netfilter/iptables related logging";
+> +    homepage = "https://www.netfilter.org/projects/ulogd/index.html";
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ thomassdk ];
+> +    license = licenses.gpl2;
+> +    downloadPage = "https://www.netfilter.org/projects/ulogd/files/";
+> +    updateWalker = true;
 
-LGTM
-
-Result of nixpkgs-review pr 140917 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- jitsi-meet
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+```
