@@ -1,17 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Fri, 15 Oct 2021 14:59:04 +0000
-Message-ID: <140168.c944370143@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: texlab 3.2.0 build failed
+Date: Sat, 16 Oct 2021 15:40:18 +0000
+Message-ID: <140369.c944936426@nixpkgs.nixlore.dev>
+In-Reply-To: <140369@nixpkgs.nixlore.dev>
+References: <140369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-944370143
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140369#issuecomment-944936426
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I took the liberty to add it to the 21.11 milestone, I hope that's OK :)
-
-Absolutely! I made the project board so everyone could throw what they feel is relevant there. By all means, if anyone else wants to throw something on the board in addition to this thread, feel free.
+Hi @174BD7E8! I recently updated texlab to [3.3.0](https://github.com/NixOS/nixpkgs/pull/141841) and I was able to get it building on my Mac. Can you confirm it's working for you with the latest version of nixpkgs?
