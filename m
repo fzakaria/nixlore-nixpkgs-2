@@ -1,30 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Sat, 16 Oct 2021 17:07:45 +0000
-Message-ID: <141883.rc730288235@nixpkgs.nixlore.dev>
-In-Reply-To: <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev> <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] battop: remove
+Date: Sat, 16 Oct 2021 17:09:38 +0000
+Message-ID: <141892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r730288235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141892
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -0,0 +1,400 @@
-> [...]
-> +, libXcursor, libXext, libXi, libXrender, libinput, libjpeg, libpng
-> +, libxcb, libxkbcommon, libxml2, libxslt, openssl, pcre16, pcre2, sqlite, udev
-> +, xcbutil, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, xcbutilwm
-> +, zlib, at-spi2-core
-> +
-> +  # optional dependencies
-> +, cups ? null, libmysqlclient ? null, postgresql ? null
-> +, withGtk3 ? false, dconf ? null, gtk3 ? null
+###### Motivation for this change
 
-```suggestion
-, cups, libmysqlclient, postgresql
-, withGtk3 ? false, dconf, gtk3
-```
+battop was added in #133012 without a all-packages.nix entry
+The latest stable version of battop is more than 2 years old and [the respitory](https://github.com/svartalf/rust-battop) hasn't had a update for more than a year
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141892
+base-commit: 79f6b9a339caba7f275bca4895907bb808951094
