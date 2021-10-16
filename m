@@ -1,15 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flake8: don't run tests if older than python3.8
-Date: Sat, 16 Oct 2021 22:14:20 +0000
-Message-ID: <141761.merged.1634422460@nixpkgs.nixlore.dev>
-In-Reply-To: <141761@nixpkgs.nixlore.dev>
-References: <141761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-git: init at 0.10.0
+Date: Sat, 16 Oct 2021 22:15:49 +0000
+Message-ID: <141762.rc730320257@nixpkgs.nixlore.dev>
+In-Reply-To: <141762.rc730292181@nixpkgs.nixlore.dev>
+References: <141762@nixpkgs.nixlore.dev> <141762.rc730292181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141762#discussion_r730320257
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc7b700c5440e808d48f3516cf111bd981d4f7d6.
+> diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-git.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +        --prefix PATH : ${lib.makeBinPath [ coreutils findutils git gnugrep gnused ]}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "The Helm downloader plugin that provides GIT protocol support";
+> +    inherit (src.meta) homepage;
+
+Why? That's already provided by `fetchFromGitHub` :confused:
