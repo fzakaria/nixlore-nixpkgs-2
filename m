@@ -1,19 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kernel: enable EFI initrd loader
-Date: Sat, 16 Oct 2021 01:38:30 +0000
-Message-ID: <140587.c944835069@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 01:53:18 +0000
+Message-ID: <140587.c944837239@nixpkgs.nixlore.dev>
 In-Reply-To: <140587@nixpkgs.nixlore.dev>
 References: <140587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140587#issuecomment-944835069
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140587#issuecomment-944837239
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I +1'd this pull request a while ago, but to be more explicit about my support for this PR: this is absolutely **required** for NixOS to boot on ARMv8 UEFI platforms with kernels >= 5.12 in its default configuration (systemd-boot). Currently the default configuration leads to an unbootable system.
+I'm wondering why the default value changed for us.
 
-I've been using a variant of this PR for months on my system and can confirm it works and has no noticeable harmful effect: https://github.com/delroth/infra.delroth.net/commit/2f67f445f7b2f29a2a46757dc24b1181c936acce
+```
+[samuel@ednakrabapple:~]$ zcat /proc/config.gz | grep EFI_GENERIC_STUB_INITRD_CMDLINE_LOADER
+CONFIG_EFI_GENERIC_STUB_INITRD_CMDLINE_LOADER=y
 
-Can someone please merge this PR? @samueldr
+[samuel@ednakrabapple:~]$ uname -a
+Linux ednakrabapple 5.10.68 #1-NixOS SMP Wed Sep 22 10:28:07 UTC 2021 aarch64 GNU/Linux
+```
+
+There are [no recent changes to the Kconfig](https://github.com/torvalds/linux/commits/master/drivers/firmware/efi/Kconfig).
+
+Tracking down why this value changed is desirable as it might be hiding some more subtle undesirable change.
