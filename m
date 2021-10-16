@@ -1,29 +1,29 @@
 From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] xkbcommon: init at 0.4
-Date: Sat, 16 Oct 2021 11:31:53 +0000
-Message-ID: <141866.patch.506c85ab9b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pywlroots: init at 0.14.8
+Date: Sat, 16 Oct 2021 11:31:54 +0000
+Message-ID: <141866.patch.e4ee8fcb5207@nixpkgs.nixlore.dev>
 In-Reply-To: <141866@nixpkgs.nixlore.dev>
 References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866/commits/506c85ab9b9f8737b83badc24de9988f8e394577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866/commits/e4ee8fcb520760fce73af82b389cd7695446ce44
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xkbcommon/default.nix      | 38 +++++++++++++++++++
+ .../python-modules/pywlroots/default.nix      | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/xkbcommon/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pywlroots/default.nix
 
-diff --git a/pkgs/development/python-modules/xkbcommon/default.nix b/pkgs/development/python-modules/xkbcommon/default.nix
+diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
 new file mode 100644
-index 000000000000..580ad3921905
+index 000000000000..340b190f9373
 --- /dev/null
-+++ b/pkgs/development/python-modules/xkbcommon/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/pywlroots/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -31,47 +31,54 @@ index 000000000000..580ad3921905
 +, cffi
 +, pkg-config
 +, libxkbcommon
++, libinput
++, pixman
++, udev
++, wlroots
++, wayland
++, pywayland
++, xkbcommon
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xkbcommon";
-+  version = "0.4";
++  pname = "pywlroots";
++  version = "0.14.8";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "V5LMaX5TPhk9x4ZA4MGFzDhUiC6NKPo4uTbW6Q7mdVw=";
++    sha256 = "vCVgO26yv4wJ9cejfLfrRQkbuRJGLTfsqkA9xvbwyRE=";
 +  };
 +
 +  nativeBuildInputs = [ pkg-config ];
 +  propagatedNativeBuildInputs = [ cffi ];
-+  buildInputs = [ libxkbcommon ];
-+  propagatedBuildInputs = [ cffi ];
++  buildInputs = [ libinput libxkbcommon pixman udev wayland wlroots ];
++  propagatedBuildInputs = [ cffi pywayland xkbcommon ];
 +  checkInputs = [ pytestCheckHook ];
 +
 +  postBuild = ''
-+    ${python.interpreter} xkbcommon/ffi_build.py
++    ${python.interpreter} wlroots/ffi_build.py
 +  '';
 +
-+  pythonImportsCheck = [ "xkbcommon" ];
++  pythonImportsCheck = [ "wlroots" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/sde1000/python-xkbcommon";
-+    description = "Python bindings for libxkbcommon using cffi";
-+    license = licenses.mit;
++    homepage = "https://github.com/flacjacket/pywlroots";
++    description = "Python bindings to wlroots using cffi";
++    license = licenses.ncsa;
 +    maintainers = with maintainers; [ chvp ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9fed48b2e3e6..fb20c09be20c 100644
+index fb20c09be20c..75631f1308fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9841,6 +9841,8 @@ in {
+@@ -7744,6 +7744,8 @@ in {
  
-   xhtml2pdf = callPackage ../development/python-modules/xhtml2pdf { };
+   pywizlight = callPackage ../development/python-modules/pywizlight { };
  
-+  xkbcommon = callPackage ../development/python-modules/xkbcommon { };
++  pywlroots = callPackage ../development/python-modules/pywlroots { };
 +
-   xkcdpass = callPackage ../development/python-modules/xkcdpass { };
+   pyxattr = callPackage ../development/python-modules/pyxattr { };
  
-   xknx = callPackage ../development/python-modules/xknx { };
+   pyworld = callPackage ../development/python-modules/pyworld { };
