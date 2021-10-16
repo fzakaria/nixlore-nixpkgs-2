@@ -1,31 +1,36 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "flexagoon" <flexagoon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pidgin: 2.14.6 -> 2.14.8
-Date: Sat, 16 Oct 2021 23:18:25 +0000
-Message-ID: <141923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pidgin: 2.14.6 -> 2.14.8
+Date: Sat, 16 Oct 2021 23:18:26 +0000
+Message-ID: <141923.patch.78a66307961e@nixpkgs.nixlore.dev>
+In-Reply-To: <141923@nixpkgs.nixlore.dev>
+References: <141923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141923/commits/78a66307961e05ebaf412043a8de56ab73f4d57b
 X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update pidgin to the latest version
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141923
-base-commit: 50ff5c608a7e9c1ce4cf25177f0e32ee3a81722c
+ .../networking/instant-messengers/pidgin/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+index 0f1acc1c7cce..341d9e1d840c 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+@@ -17,11 +17,11 @@
+ let unwrapped = stdenv.mkDerivation rec {
+   pname = "pidgin";
+   majorVersion = "2";
+-  version = "${majorVersion}.14.6";
++  version = "${majorVersion}.14.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pidgin/${pname}-${version}.tar.bz2";
+-    sha256 = "bb45f7c032f9efd6922a5dbf2840995775e5584771b23992d04f6eff7dff5336";
++    sha256 = "1jjc15pfyw3012q5ffv7q4r88wv07ndqh0wakyxa2k0w4708b01z";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
