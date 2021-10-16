@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Teamviewer never connects to its servers
-Date: Thu, 14 Oct 2021 14:53:45 +0000
-Message-ID: <96633.c943436801@nixpkgs.nixlore.dev>
-In-Reply-To: <96633@nixpkgs.nixlore.dev>
-References: <96633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] highlight: fix cross-platform build
+Date: Sat, 16 Oct 2021 20:37:33 +0000
+Message-ID: <97004.c945004297@nixpkgs.nixlore.dev>
+In-Reply-To: <97004@nixpkgs.nixlore.dev>
+References: <97004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96633#issuecomment-943436801
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97004#issuecomment-945004297
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deliciouslytyped: I found out there was an error about accessible dbus reading `sudo cat /var/log/teamviewer/TeamViewer15_Logfile.log`.
+Fixed the merge conflict and fixed a compression impurity
