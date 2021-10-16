@@ -1,121 +1,32 @@
 From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] winbox: init at 3.31
-Date: Sat, 16 Oct 2021 11:59:42 +0000
-Message-ID: <141868.patch.8a9447d7fe1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/tools/admin/winbox/default.nix
+Date: Sat, 16 Oct 2021 11:59:43 +0000
+Message-ID: <141868.patch.0f050987999f@nixpkgs.nixlore.dev>
 In-Reply-To: <141868@nixpkgs.nixlore.dev>
 References: <141868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141868/commits/8a9447d7fe1cc760dbf4c1baa6ccb41703f0d91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141868/commits/0f050987999fff224ba0c9d5618fb4ac1019234e
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/admin/winbox/default.nix | 79 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  5 ++
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/tools/admin/winbox/default.nix
+ pkgs/tools/admin/winbox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
-new file mode 100644
-index 000000000000..0ff46df67f90
---- /dev/null
+index 0ff46df67f90..c8595ee10726 100644
+--- a/pkgs/tools/admin/winbox/default.nix
 +++ b/pkgs/tools/admin/winbox/default.nix
-@@ -0,0 +1,79 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, makeDesktopItem
-+, makeWrapper
-+, symlinkJoin
-+, writeShellScriptBin
-+
-+, wine
-+, use64 ? false
-+}:
-+
-+let
-+  inherit (lib) last splitString;
-+
-+  pname = "winbox";
-+  version = "3.31";
-+  name = "${pname}-${version}";
-+
-+  executable = fetchurl (if use64 then {
-+    url = "https://download.mikrotik.com/winbox/${version}/${pname}64.exe";
-+    sha256 = "sha256-aE6RZ2bCYahxH5QWxBH4CJOjW9dbzibx8zQ4Z5652V4=";
-+  } else {
-+    url = "https://download.mikrotik.com/winbox/${version}/${pname}.exe";
-+    sha256 = "sha256-yyKiU5xJlp/VQVYuX79pdCEve63yV3SUzi+/c915gAc=";
-+  });
-+  # This is from the winbox AUR package:
-+  # https://aur.archlinux.org/cgit/aur.git/tree/winbox64?h=winbox64&id=8edd93792af84e87592e8645ca09e9795931e60e
-+  wrapper = writeShellScriptBin pname ''
-+    export WINEPREFIX="''${WINBOX_HOME:-"''${XDG_DATA_HOME:-"''${HOME}/.local/share"}/winbox"}/wine"
-+    export WINEARCH=${if use64 then "win64" else "win32"}
-+    export WINEDLLOVERRIDES="mscoree=" # disable mono
-+    export WINEDEBUG=-all
-+    if [ ! -d "$WINEPREFIX" ] ; then
-+      mkdir -p "$WINEPREFIX"
-+      ${wine}/bin/wineboot -u
-+    fi
-+
-+    ${wine}/bin/wine ${executable} "$@"
-+  '';
-+
-+  desktopItem = makeDesktopItem {
-+    name = pname;
-+    desktopName = "Winbox";
-+    comment = "GUI administration for Mikrotik RouterOS";
-+    exec = pname;
-+    icon = pname;
-+    type = "Application";
-+    categories = "Utility";
-+    extraDesktopEntries = {
-+      StartupWMClass = last (splitString "/" executable);
-+    };
-+  };
-+
-+  # The icon is also from the winbox AUR package (see above).
-+  icon = fetchurl {
-+    name = "winbox.png";
-+    url = "https://aur.archlinux.org/cgit/aur.git/plain/winbox.png?h=winbox";
-+    sha256 = "sha256-YD6u2N+1thRnEsXO6AHm138fRda9XEtUX5+EGTg004A=";
-+  };
-+in
-+symlinkJoin {
-+  inherit name pname version;
-+  paths = [ wrapper desktopItem ];
-+
-+  postBuild = ''
-+    mkdir -p "$out/share/pixmaps"
-+    ln -s "${icon}" "$out/share/pixmaps/${pname}.png"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Graphical configuration utility for RouterOS-based devices";
-+    homepage = "https://mikrotik.com";
-+    downloadPage = "https:/ /mikrotik.com/download";
-+    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ yrd ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff0b603190ee..90215eb3ff55 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -968,6 +968,11 @@ with pkgs;
- 
-   vopono = callPackage ../tools/networking/vopono { };
- 
-+  winbox = callPackage ../tools/admin/winbox {
-+    wine = wineWowPackages.staging;
-+    use64 = true;
-+  };
-+
-   xcd = callPackage ../tools/misc/xcd { };
- 
-   xtrt = callPackage ../tools/archivers/xtrt { };
+@@ -71,7 +71,7 @@ symlinkJoin {
+   meta = with lib; {
+     description = "Graphical configuration utility for RouterOS-based devices";
+     homepage = "https://mikrotik.com";
+-    downloadPage = "https:/ /mikrotik.com/download";
++    downloadPage = "https://mikrotik.com/download";
+     changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ yrd ];
