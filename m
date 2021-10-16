@@ -1,17 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: Remove compatibility patch for Plasma
-Date: Sat, 16 Oct 2021 22:24:45 +0000
-Message-ID: <141881.c945015313@nixpkgs.nixlore.dev>
-In-Reply-To: <141881@nixpkgs.nixlore.dev>
-References: <141881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfsprogs: fix musl build
+Date: Sat, 16 Oct 2021 22:25:50 +0000
+Message-ID: <141922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141881#issuecomment-945015313
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141922
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building `nixosTests.plasma5` on this PR, but it fails to build due to the build of `/nix/store/fqm5myr4vd38abzs5wq7p7bf2xbnh7za-python3.9-afdko-3.5.1` failing.
+###### Motivation for this change
 
-Did you test this on your machine somehow?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141922
+base-commit: ab1945331ed831b615da069862d9764d7872eab3
