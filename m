@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jktjkt" <jktjkt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbredir: 0.10.0 -> 0.11.0
-Date: Fri, 15 Oct 2021 03:14:11 +0000
-Message-ID: <136144.merged.1634267651@nixpkgs.nixlore.dev>
-In-Reply-To: <136144@nixpkgs.nixlore.dev>
-References: <136144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cpython: 3.9.6 -> 3.9.7; 3.8.11 -> 3.8.12; 3.7.11-> 3.7.12; 3.6.14 -> 3.6.15; 3.10.0-rc1 -> 3.10.0
+Date: Sat, 16 Oct 2021 18:02:44 +0000
+Message-ID: <136254.c944970035@nixpkgs.nixlore.dev>
+In-Reply-To: <136254@nixpkgs.nixlore.dev>
+References: <136254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136144
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136254#issuecomment-944970035
+X-GitHub-Login: jktjkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe2a837b19b5e6400f10d22b76dd193f2bbe6cae.
+There are two for `freezegun`:
+- one due to asyncio, https://github.com/spulec/freezegun/issues/398,
+- one about static methods, https://github.com/spulec/freezegun/issues/396
