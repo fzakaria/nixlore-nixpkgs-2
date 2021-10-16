@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-identity: 1.6.1 -> 1.7.0
-Date: Sat, 16 Oct 2021 16:00:45 +0000
-Message-ID: <141710.r781370427@nixpkgs.nixlore.dev>
-In-Reply-To: <141710@nixpkgs.nixlore.dev>
-References: <141710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.awkward: 1.5.0 -> 1.5.1
+Date: Sat, 16 Oct 2021 16:01:32 +0000
+Message-ID: <141707.r781370490@nixpkgs.nixlore.dev>
+In-Reply-To: <141707@nixpkgs.nixlore.dev>
+References: <141707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141710#pullrequestreview-781370427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141707#pullrequestreview-781370490
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 141710 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 141707 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- azure-cli
-- python38Packages.azure-identity
-- python39Packages.azure-identity
+- python38Packages.awkward
+- python38Packages.uproot
+- python39Packages.awkward
+- python39Packages.uproot
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
