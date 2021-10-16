@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flatpak:_1.10.2_=E2=86=92_1.12.2?=
-Date: Sat, 16 Oct 2021 21:25:29 +0000
-Message-ID: <141913.rc730315495@nixpkgs.nixlore.dev>
-In-Reply-To: <141913.rc730311698@nixpkgs.nixlore.dev>
-References: <141913@nixpkgs.nixlore.dev> <141913.rc730311698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfcj5320dw{lpr,cupswrapper}: init at 3.0.1-1
+Date: Sat, 16 Oct 2021 21:26:34 +0000
+Message-ID: <141813.c945009770@nixpkgs.nixlore.dev>
+In-Reply-To: <141813@nixpkgs.nixlore.dev>
+References: <141813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141913#discussion_r730315495
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141813#issuecomment-945009770
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
-> @@ -166,6 +153,8 @@ stdenv.mkDerivation rec {
->  
->    NIX_LDFLAGS = "-lpthread";
->  
-> +  FLATPAK_BINARY="flatpak"; # FIXME: This needs to be present during runtime?
-
-Yeah, this will not work at runtime, we will need to use `wrapProgram`.
+Don't merge yet, I still need to make the printer work.
