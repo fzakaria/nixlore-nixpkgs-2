@@ -1,42 +1,132 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notejot: 3.1.5 -> 3.2.0
-Date: Sat, 16 Oct 2021 02:27:56 +0000
-Message-ID: <141834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notejot: 3.1.5 -> 3.2.0
+Date: Sat, 16 Oct 2021 02:27:57 +0000
+Message-ID: <141834.patch.8e38ff698e41@nixpkgs.nixlore.dev>
+In-Reply-To: <141834@nixpkgs.nixlore.dev>
+References: <141834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141834/commits/8e38ff698e41dd8c37f98e495c7857f9777da3c4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-After the libadwaita 1.0.0.alpha.3 update, we can finally try this.
-
-Also take the chance to cleanup some dependencies, hope I didn't do something wrong
-
-- Changlog: https://github.com/lainsce/notejot/releases
-- Diff: https://github.com/lainsce/notejot/compare/3.1.5...3.2.0
-- Related: https://github.com/lainsce/notejot/pull/307
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141834
-base-commit: f0869742a4c475442b9bfaf29e4e01845c00e19d
+ pkgs/applications/misc/notejot/default.nix    | 32 +++++++++++--------
+ .../notejot/use-gtk4-update-icon-cache.patch  | 20 ++++++++++++
+ 2 files changed, 38 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/applications/misc/notejot/use-gtk4-update-icon-cache.patch
+
+diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
+index 952a7b00d087..435bbda24d03 100644
+--- a/pkgs/applications/misc/notejot/default.nix
++++ b/pkgs/applications/misc/notejot/default.nix
+@@ -2,47 +2,51 @@
+ , stdenv
+ , fetchFromGitHub
+ , gtk4
+-, gtksourceview
++, hicolor-icon-theme
+ , json-glib
+ , libadwaita
+ , libgee
+ , meson
+ , ninja
+ , nix-update-script
+-, pantheon
+ , pkg-config
+ , python3
+ , vala
+-, wrapGAppsHook
++, wrapGAppsHook4
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "notejot";
+-  version = "3.1.5";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lainsce";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-wsHQvN+sqAMs1QldiRoc9JlF4d54JFqNkqC+lyuHC7M=";
++    hash = "sha256-WyW1tGhO3+OykNa8BRavi93cBMOSBJw0M+0bwQHJOjU=";
+   };
+ 
++  patches = [
++    # build: use gtk4-update-icon-cache
++    # https://github.com/lainsce/notejot/pull/307
++    ./use-gtk4-update-icon-cache.patch
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+-    vala
+     pkg-config
+     python3
+-    wrapGAppsHook
++    vala
++    wrapGAppsHook4
+   ];
++
+   buildInputs = [
+     gtk4
+-    gtksourceview
++    hicolor-icon-theme
+     json-glib
+     libadwaita
+     libgee
+-    pantheon.elementary-icon-theme
+-    pantheon.granite
+   ];
+ 
+   postPatch = ''
+@@ -50,6 +54,10 @@ stdenv.mkDerivation rec {
+     patchShebangs build-aux/post_install.py
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/lainsce/notejot";
+     description = "Stupidly-simple sticky notes applet";
+@@ -57,8 +65,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ] ++ teams.pantheon.members;
+     platforms = platforms.linux;
+   };
+-
+-  passthru.updateScript = nix-update-script {
+-    attrPath = pname;
+-  };
+ }
+diff --git a/pkgs/applications/misc/notejot/use-gtk4-update-icon-cache.patch b/pkgs/applications/misc/notejot/use-gtk4-update-icon-cache.patch
+new file mode 100644
+index 000000000000..9431c43cef69
+--- /dev/null
++++ b/pkgs/applications/misc/notejot/use-gtk4-update-icon-cache.patch
+@@ -0,0 +1,20 @@
++diff --git a/build-aux/post_install.py b/build-aux/post_install.py
++index 1278304..fface6d 100644
++--- a/build-aux/post_install.py
+++++ b/build-aux/post_install.py
++@@ -2,11 +2,13 @@
++ import os
++ import subprocess
++ 
++-schemadir = os.path.join(os.environ['MESON_INSTALL_PREFIX'], 'share', 'glib-2.0', 'schemas')
+++install_prefix = os.environ['MESON_INSTALL_PREFIX']
+++icondir = os.path.join(install_prefix, 'share', 'icons', 'hicolor')
+++schemadir = os.path.join(install_prefix, 'share', 'glib-2.0', 'schemas')
++ 
++ if not os.environ.get('DESTDIR'):
++     print('Compiling gsettings schemas…')
++     subprocess.call(['glib-compile-schemas', schemadir], shell=False)
++ 
++     print('Rebuilding desktop icons cache...')
++-    subprocess.call(['gtk-update-icon-cache', '/usr/share/icons/hicolor/'], shell=False)
+++    subprocess.call(['gtk4-update-icon-cache', '-qtf', icondir], shell=False)
