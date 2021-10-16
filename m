@@ -1,19 +1,19 @@
 From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: fix hash mismatch
-Date: Sat, 16 Oct 2021 19:40:01 +0000
-Message-ID: <141543.r781384882@nixpkgs.nixlore.dev>
-In-Reply-To: <141543@nixpkgs.nixlore.dev>
-References: <141543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: build using fluidsynth 2.x
+Date: Sat, 16 Oct 2021 19:40:42 +0000
+Message-ID: <141512.c944994301@nixpkgs.nixlore.dev>
+In-Reply-To: <141512@nixpkgs.nixlore.dev>
+References: <141512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141543#pullrequestreview-781384882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141512#issuecomment-944994301
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 141512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Solves it for me.
+  1 package built:
 
-Reviewed-by: austinbutler <austinbutler@users.noreply.github.com>
+- lmms
