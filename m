@@ -1,294 +1,136 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] qt6: add packaging-qt6.md
-Date: Sat, 16 Oct 2021 14:45:55 +0000
-Message-ID: <141883.patch.81baaf067422@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] qt6.qtwebengine: git -> tar.xz [DRAFT]
+Date: Sat, 16 Oct 2021 14:45:56 +0000
+Message-ID: <141883.patch.1f442987cfcb@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/81baaf0674228d56345267bb219c48764ca48674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/1f442987cfcbea38c117933f1eb0392125f22b0a
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/packaging-qt6.md           | 269 ++++++++++++++++++
- 1 file changed, 269 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/packaging-qt6.md
+ .../libraries/qt-6/6.2/default.nix            | 33 ---------------
+ .../libraries/qt-6/modules/qtwebengine.nix    | 42 +++++++++++++++++--
+ 2 files changed, 38 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/packaging-qt6.md b/pkgs/development/libraries/qt-6/packaging-qt6.md
-new file mode 100644
-index 000000000000..df21b792850c
---- /dev/null
-+++ b/pkgs/development/libraries/qt-6/packaging-qt6.md
-@@ -0,0 +1,269 @@
-+qt is a huge library,
-+so here are some hints to help with packaging of qt6
+diff --git a/pkgs/development/libraries/qt-6/6.2/default.nix b/pkgs/development/libraries/qt-6/6.2/default.nix
+index 72ad85b85a7e..2835520921ae 100644
+--- a/pkgs/development/libraries/qt-6/6.2/default.nix
++++ b/pkgs/development/libraries/qt-6/6.2/default.nix
+@@ -45,39 +45,6 @@ let
+       };
+       version = "5.212.0-alpha4";
+     };
+-    qtwebengine =
+-      let
+-        branchName = "6.2.6";
+-        rev = "v${branchName}-lts";
+-      in
+-      {
+-        version = "${branchName}-${lib.substring 0 7 rev}";
+-
+-        src = fetchgit {
+-          url = "https://github.com/qt/qtwebengine.git";
+-          sha256 = "17bw9yf04zmr9ck5jkrd435c8b03zpf937vn2nwgsr8p78wkg3kr";
+-          inherit rev branchName;
+-          fetchSubmodules = true;
+-          leaveDotGit = true;
+-          name = "qtwebengine-${lib.substring 0 7 rev}.tar.gz";
+-          postFetch = ''
+-            # remove submodule .git directory
+-            rm -rf "$out/src/3rdparty/.git"
+-
+-            # compress to not exceed the 2GB output limit
+-            # try to make a deterministic tarball
+-            tar -I 'gzip -n' \
+-              --sort=name \
+-              --mtime=1970-01-01 \
+-              --owner=root --group=root \
+-              --numeric-owner --mode=go=rX,u+rw,a-s \
+-              --transform='s@^@source/@' \
+-              -cf temp  -C "$out" .
+-            rm -r "$out"
+-            mv temp "$out"
+-          '';
+-        };
+-      };
+   };
+ 
+   qtModule =
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 2ddc089eb059..a2d7ac916530 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -1,7 +1,9 @@
++# TODO https://github.com/qt/qtwebengine/releases/tag/v6.2.2
 +
-+## splitBuildInstall
+ { qtModule
+-, qtdeclarative, qtlocation, qtwebchannel
++, qtdeclarative, qtwebchannel
+ 
+-, bison, coreutils, flex, git, gperf, ninja, pkg-config, python2, which
++, bison, coreutils, flex, git, gperf, /* ninja, */ cmake, pkg-config, python2, which
+ , nodejs, qtbase, perl
+ 
+ , xorg, libXcursor, libXScrnSaver, libXrandr, libXtst
+@@ -27,15 +29,40 @@
+ 
+ qtModule {
+   pname = "qtwebengine";
+-  qtInputs = [ qtdeclarative qtlocation qtwebchannel ];
++  qtInputs = [ qtdeclarative qtwebchannel ];
+   nativeBuildInputs = [
+-    bison coreutils flex git gperf ninja pkg-config python2 which gn nodejs
++    bison coreutils flex git gperf
++    #ninja
++    cmake
++    pkg-config python2 which gn nodejs
+   ] ++ lib.optional stdenv.isDarwin xcbuild;
+   doCheck = true;
+   outputs = [ "bin" "dev" "out" ];
+ 
++  cmakeFlags = [ "--trace-expand" ]; # debug
 +
-+useful to modify post install phases, without recompiling (buildPhase)
+   enableParallelBuilding = true;
+ 
++  # debug: install is failing
++  # splitBuildInstall requires cmake, not ninja
++  splitBuildInstall =
++  let
++    # workaround for splitBuildInstall
++    pname = "qtwebengine";
++    version = "6.2.2";
++    self = { inherit qtbase; };
++    args = { postFixup = ""; };
++  in
++  {
++    # needed to disable rebuild
++    installPhase = ''
++      runHook preInstall
++      cd /build/$sourceRoot/build
++      cmake -P cmake_install.cmake
++      runHook postInstall
++    '';
++  };
 +
-+alternative: impure build + ccache
+   # Don’t use the gn setup hook
+   dontUseGnConfigure = true;
+ 
+@@ -123,6 +150,13 @@ qtModule {
+     if [ -d "$PWD/tools/qmake" ]; then
+         QMAKEPATH="$PWD/tools/qmake''${QMAKEPATH:+:}$QMAKEPATH"
+     fi
 +
-+## debugging cmake
-+
-+```nix
-+  cmakeFlags = [ "--trace-expand" ];
-+```
-+
-+this is really verbose. better write a logfile:
-+
-+```
-+nix-build . -A qt6.qtdeclarative 2>&1 | tee build.log
-+```
-+
-+example error:
-+
-+```
-+CMake Error at /nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/lib/cmake/Qt6QmlTools/Qt6QmlToolsTargets.cmake:168 (message):
-+  The imported target "Qt6::qmldom" references the file
-+
-+     "/nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/bin/qmldom"
-+
-+  but this file does not exist.  Possible reasons include:
-+```
-+
-+add `cmakeFlags = [ "--trace-expand" ];`
-+
-+look for `/nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/bin/qmldom`
-+
-+> ```/nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/lib/cmake/Qt6QmlTools/Qt6QmlToolsTargets-release.cmake(28):  set_target_properties(Qt6::qmldom PROPERTIES IMPORTED_LOCATION_RELEASE /nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/bin/qmldom```
-+
-+read `/nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/lib/cmake/Qt6QmlTools/Qt6QmlToolsTargets-release.cmake`
-+
-+line 28:
-+
-+```cmake
-+set_target_properties(Qt6::qmldom PROPERTIES
-+  IMPORTED_LOCATION_RELEASE "${_QTDECLARATIVE_NIX_DEV}/bin/qmldom"
-+  )
-+```
-+
-+2 solutions:
-+
-+1. move `/bin/qmldom` to qtdeclarative.dev
-+  * this is the correct solution, because `out` should have only `/lib/*.so` files
-+2. patch `Qt6QmlToolsTargets-release.cmake` to point to `${_QTDECLARATIVE_NIX_OUT}/bin/qmldom`
-+  * see `postFixup` phase in `modules/qtdeclarative.nix`
-+  * regex: ```s+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?bin/\\\''${_''${moduleNAME}_NIX_DEV}\/bin/g;"```
-+
-+solution 2 works, because currently, qmldom is in
-+
-+```
-+$ find /nix/store/*-qtdeclarative-6.2.2*/ -path '*/bin/qmldom'
-+/nix/store/qaq67vr1lc351rvxipgn9vswqlbhv0id-qtdeclarative-6.2.2/bin/qmldom
-+```
-+
-+i cannot remember why its not in the `dev` output ...
-+i guess that produced a cycle error
-+= circular dependency `out -> dev -> out`,
-+because of buggy library paths, see `ldd *.so`
-+
-+get source of `Qt6QmlToolsTargets-release.cmake`:
-+
-+```sh
-+ls /nix/store/*-qtdeclarative-*6.2.2*tar.xz
-+# /nix/store/3nnql1pp9gxrnir5i1jrbx1mims6ppy0-qtdeclarative-everywhere-src-6.2.2.tar.xz
-+
-+cd $(mktemp -d)
-+
-+tar xf /nix/store/*-qtdeclarative-*6.2.2*tar.xz
-+
-+find . -name Qt6QmlToolsTargets-release.cmake
-+# no match -> file is generated on build
-+
-+# look in cached buildPhase
-+ls /nix/store/*-qtdeclarative-*6.2.2/qtdeclarative-everywhere-src-6.2.2/
-+# ...
-+
-+find /nix/store/*-qtdeclarative-*6.2.2/qtdeclarative-everywhere-src-6.2.2/ -name Qt6QmlToolsTargets-release.cmake
-+# /nix/store/j9sj7l4f83afjq8cag7202rwk4pmhav9-qtdeclarative-6.2.2/qtdeclarative-everywhere-src-6.2.2/build/CMakeFiles/Export/lib/cmake/Qt6QmlTools/Qt6QmlToolsTargets-release.cmake
-+```
-+
-+line 28:
-+
-+```
-+set_target_properties(Qt6::qmldom PROPERTIES
-+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/qmldom"
-+  )
-+```
-+
-+prototyping the perl regex:
-+
-+```
-+i='IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/qmldom"'
-+echo "$i" | perl -00 -p -e
-+```
-+
-+escape hell:
-+
-+```
-+nix string: escape $ -> ''$
-+''"s/\\\''${_IMPORT_PREFIX}\/(\.\/)?bin/\\\''${_''${moduleNAME}_NIX_DEV}\/bin/g;"''
-+
-+bash string: moduleNAME=QTDECLARATIVE
-+"s/\\\${_IMPORT_PREFIX}\/(\.\/)?bin/\\\${_${moduleNAME}_NIX_DEV}\/bin/g;"
-+
-+perl regex:
-+s/\${_IMPORT_PREFIX}\/(\.\/)?bin/\${_QTDECLARATIVE_NIX_DEV}\/bin/g;
-+```
-+
-+in this case, we only must change the nix string, from NIX_DEV to NIX_OUT:
-+
-+```diff
-+-''"s/\\\''${_IMPORT_PREFIX}\/(\.\/)?bin/\\\''${_''${moduleNAME}_NIX_DEV}\/bin/g;"''
-++''"s/\\\''${_IMPORT_PREFIX}\/(\.\/)?bin/\\\''${_''${moduleNAME}_NIX_OUT}\/bin/g;"''
-+```
-+
-+with `splitBuildInstall`,
-+the rebuild of qtdeclarative takes only about 2 minutes,
-+compared to 150 minutes for a full rebuild (dual core cpu)
-+
-+## Failed to find Qt component "Quick"
-+
-+QtQuick is provided by qtdeclarative
-+
-+```
-+-- Could NOT find Qt6Quick (missing: Qt6Quick_DIR)
-+CMake Warning at /nix/store/r9ix52qw20ag8r6ym1zdfsybk4wqwdz8-qtbase-6.2.2-dev/lib/cmake/Qt6/Qt6Config.cmake:225 (message):
-+  Failed to find Qt component "Quick".
-+
-+  Expected Config file at
-+  "/nix/store/r9ix52qw20ag8r6ym1zdfsybk4wqwdz8-qtbase-6.2.2-dev/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake"
-+  does NOT exist
-+```
-+
-+the requested cmake file is in package qtdeclarative:
-+
-+```
-+$ find '/nix/store/'*-qtdeclarative-6.2.2* -path '*''/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake'
-+/nix/store/km2fxg6swjmk4l5xfs15smj7phmlrd96-qtdeclarative-6.2.2-dev/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake
-+```
-+
-+solution:
-+
-+```nix
-+  preConfigure = ''
++    # TODO verify
++    # locate cmake file /lib/cmake/Qt6Quick/Qt6QuickConfig.cmake
++    # see also: pkgs/applications/graphics/qimgv/default.nix
++    # FIXME qt6: set this automatically when adding buildInputs = [ qtsvg qt5compat ]
++    export LD_LIBRARY_PATH="${qtdeclarative}/lib:$LD_LIBRARY_PATH"
 +    export QT_ADDITIONAL_PACKAGES_PREFIX_PATH="${qtdeclarative.dev}"
-+  '';
-+```
-+
-+this is needed for:
-+
-+* qtdeclarative
-+* qtsvg
-+* qt5compat
-+* qtwebsockets
-+* ...
-+
-+example: `pkgs/applications/graphics/qimgv/default.nix`
-+
-+```nix
-+  preConfigure = ''
-+    export QT_ADDITIONAL_PACKAGES_PREFIX_PATH="${qtsvg.dev}:${qt5compat.dev}"
-+  '';
-+```
-+
-+ideally, this env var should be set by qt hooks in `pkgs/development/libraries/qt-6/hooks/`
-+
-+this variable is used by qt's cmake files, see:
-+
-+```
-+find /nix/store/*-qtbase-6.2.2* -name '*.cmake' -exec grep -Hn -C2 -F 'QT_ADDITIONAL_PACKAGES_PREFIX_PATH' '{}' \;
-+```
-+
-+examples:
-+
-+* pkgs/applications/graphics/qimgv/default.nix
-+* pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+
-+## dependency WrapOpenGL could not be found
-+
-+full error:
-+
-+```
-+Qt6Gui could not be found because dependency WrapOpenGL could not be found.
-+```
-+
-+add dependencies:
-+
-+```nix
-+{ qtModule
-+, qtbase
-+
-+# add this:
-+, libglvnd, libxkbcommon, vulkan-headers, libX11, libXcomposite
-+# TODO should be inherited from qtbase
-+
-+}:
-+```
-+
-+and
-+
-+```nix
-+  buildInputs = [
-+    wayland pkg-config xlibsWrapper libdrm
-+
-+    # add this:
-+    libglvnd libxkbcommon vulkan-headers libX11 libXcomposite
-+
-+  ];
-+```
-+
-+ideally, these dependencies should be propagated by qtbase
-+
-+examples
-+
-+* pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+
-+## failed to produce output path
-+
-+full error:
-+
-+```
-+FIXME warning: qt module has no plugins but "bin" output
-+todo: in qtModule for qtwebchannel-6.2.2, remove:
-+  outputs = [ "out" "dev" "bin" ];
-+verify that all _IMPORT_PREFIX are replaced ...
-+verify that all _IMPORT_PREFIX are replaced done
-+error: builder for '/nix/store/yrnkch6cfhq29zvjklhz2fv3jbicr5nh-qtwebchannel-6.2.2.drv' failed to produce output path for output 'bin'
-+```
-+
-+solution: remove `bin` from outputs in qt-6/modules/qtwebchannel.nix
-+
-+```diff
-+-  outputs = [ "out" "dev" "bin" ];
-++  outputs = [ "out" "dev" ];
-+```
-+
-+## optional packages have not been found
-+
-+when cmake cannot find dependencies
-+
-+example: `qt-6/modules/qtwebsockets.nix`
-+
-+```
-+-- The following OPTIONAL packages have not been found:
-+
-+ * Vulkan
-+ * PkgConfig
-+ * Qt6QmlCompilerPlus
-+```
-+
-+ideally, most of the optional dependencies should be provided
-+
-+for example `PkgConfig` -> add `pkg-config`.
-+pkg-config is used to find dependencies, but is usually not needed by qt6
-+
-+`Vulkan` is for 3D vector graphics ("3d svg").
-+missing vulkan is fine, because `WrapVulkanHeaders` is found.
-+
-+`Qt6QmlCompilerPlus`? no idea, but sounds important.
-+
+   '';
+ 
+   qmakeFlags = [ "--" "-system-ffmpeg" ]
