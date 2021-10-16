@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC ffmpeg fails when called by jellyfin but works as user
-Date: Sat, 16 Oct 2021 21:07:14 +0000
-Message-ID: <141298.c945007678@nixpkgs.nixlore.dev>
-In-Reply-To: <141298@nixpkgs.nixlore.dev>
-References: <141298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: build using fluidsynth 2.x
+Date: Sat, 16 Oct 2021 21:12:29 +0000
+Message-ID: <141512.c945008211@nixpkgs.nixlore.dev>
+In-Reply-To: <141512@nixpkgs.nixlore.dev>
+References: <141512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141298#issuecomment-945007678
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141512#issuecomment-945008211
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone should make a PR so NixOS users don't have a bad `jellyfin` experience. Any takers?
+After more searching in the codebase it seems to power at least SF2 player, and that's working fine.
