@@ -1,17 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.mdctl-cli init at 1.0.15
-Date: Sat, 16 Oct 2021 07:59:03 +0000
-Message-ID: <141835.r781339689@nixpkgs.nixlore.dev>
-In-Reply-To: <141835@nixpkgs.nixlore.dev>
-References: <141835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] unbound: enable tests
+Date: Sat, 16 Oct 2021 07:59:49 +0000
+Message-ID: <141830.rc730229326@nixpkgs.nixlore.dev>
+In-Reply-To: <141830.rc730218019@nixpkgs.nixlore.dev>
+References: <141830@nixpkgs.nixlore.dev> <141830.rc730218019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141835#pullrequestreview-781339689
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141830#discussion_r730229326
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+> @@ -8,6 +8,7 @@
+>  , dns-root-data
+>  , pkg-config
+>  , makeWrapper
+> +, yacc
 
-Could you split the generated code into a separate commit?
+Good catch, fixed.
