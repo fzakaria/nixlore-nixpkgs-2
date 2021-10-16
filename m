@@ -1,36 +1,23 @@
-From: "flexagoon" <flexagoon@pm.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidgin: 2.14.6 -> 2.14.8
-Date: Sat, 16 Oct 2021 23:18:26 +0000
-Message-ID: <141923.patch.78a66307961e@nixpkgs.nixlore.dev>
-In-Reply-To: <141923@nixpkgs.nixlore.dev>
-References: <141923@nixpkgs.nixlore.dev>
+Subject: glibc: Missing `mtrace` script
+Date: Sat, 16 Oct 2021 23:26:51 +0000
+Message-ID: <141924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141923/commits/78a66307961e05ebaf412043a8de56ab73f4d57b
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141924
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/pidgin/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* https://command-not-found.com/mtrace
+* https://man7.org/linux/man-pages/man1/mtrace.1.html
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-index 0f1acc1c7cce..341d9e1d840c 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-@@ -17,11 +17,11 @@
- let unwrapped = stdenv.mkDerivation rec {
-   pname = "pidgin";
-   majorVersion = "2";
--  version = "${majorVersion}.14.6";
-+  version = "${majorVersion}.14.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/pidgin/${pname}-${version}.tar.bz2";
--    sha256 = "bb45f7c032f9efd6922a5dbf2840995775e5584771b23992d04f6eff7dff5336";
-+    sha256 = "1jjc15pfyw3012q5ffv7q4r88wv07ndqh0wakyxa2k0w4708b01z";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`mtrace` is a perl script that comes with `glibc` that processes the output of the [`mtrace()`](https://man7.org/linux/man-pages/man3/mtrace.3.html) function, showing malloc/free invocations.
+
+It seems that `mtrace` is missing from the nixos packaging of glibc.
+
+It would be great to have this packaged.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/141924
