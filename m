@@ -1,15 +1,21 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uxn: init at 2021-08-26-c6c31aa
-Date: Fri, 15 Oct 2021 21:48:10 +0000
-Message-ID: <135723.c944714149@nixpkgs.nixlore.dev>
-In-Reply-To: <135723@nixpkgs.nixlore.dev>
-References: <135723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
+Date: Sat, 16 Oct 2021 09:38:00 +0000
+Message-ID: <135789.c944888379@nixpkgs.nixlore.dev>
+In-Reply-To: <135789@nixpkgs.nixlore.dev>
+References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135723#issuecomment-944714149
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-944888379
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh? Why was this closed?
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
