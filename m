@@ -1,29 +1,36 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-container: `destroy` fails for nested declarative containers
-Date: Sat, 16 Oct 2021 11:43:45 +0000
-Message-ID: <141867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] winbox: init at 3.31
+Date: Sat, 16 Oct 2021 11:59:41 +0000
+Message-ID: <141868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141867
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141868
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the container configuration contains a nested declarative container, destroying the container fails due to the immuatable `var/empty` file.
+###### Motivation for this change
 
-#### Reproduce
-```
-sudo nixos-container create nested-demo --config 'containers.nested = { autoStart = true; config = {}; };'
-sudo nixos-container start nested-demo
-sudo nixos-container destroy nested-demo
-# => rm: cannot remove '/var/lib/containers/nested-demo/var/lib/containers/nested/var/empty': Operation not permitted
-# => umount: /var/lib/containers/nested-demo: not mounted
-```
-#### Fix
-Amend the code around [this line](https://github.com/NixOS/nixpkgs/blob/0478f8b360288a4be8c71bf11e42fcaf09b8b773/pkgs/tools/virtualization/nixos-container/nixos-container.pl#L189) to also `chattr` the paths `"$root/var/lib/containers/*/var/empty"`.
+This PR adds a package for Winbox, a graphical configuration utility for [RouterOS](https://mikrotik.com/)-based devices. Because the software is only available for windows, it has been packaged as a wine app (which works quite well, similarly to the [AUR package](https://aur.archlinux.org/packages/winbox/)). I'm not sure what the general Nix practice is on packaging individual Wine applications, but I thought it was fitting in this case because judging by the aforementioned arch package, some config is needed to run Winbox.
 
-cc @Ma27, @globin
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/141867
+GitHub: https://github.com/NixOS/nixpkgs/pull/141868
+base-commit: 7e66e35e1f44c7e027d0bd8a6cd7b44b22422d08
