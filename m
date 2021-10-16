@@ -1,28 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.cucumber-tag-expressions: 4.0.2 -> 4.1.0
-Date: Sat, 16 Oct 2021 16:30:05 +0000
-Message-ID: <141059.r781372524@nixpkgs.nixlore.dev>
-In-Reply-To: <141059@nixpkgs.nixlore.dev>
-References: <141059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
+Date: Sat, 16 Oct 2021 16:45:37 +0000
+Message-ID: <141064.rc730285715@nixpkgs.nixlore.dev>
+In-Reply-To: <141064.patch.be65832c3df8@nixpkgs.nixlore.dev>
+References: <141064@nixpkgs.nixlore.dev> <141064.patch.be65832c3df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141059#pullrequestreview-781372524
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#discussion_r730285715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/ekam/default.nix b/pkgs/development/tools/build-managers/ekam/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    rm $out/bin/capnp*
+> +    # Don't distribute ekam-bootstrap, which is not needed outside this build.
+> +    rm $out/bin/ekam-bootstrap
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = ''Build system ("make" in reverse)'';
+> +    longDescription = ''Ekam ("make" spelled backwards) is a build system which automatically figures out what to build and how to build it purely based on the source code. No separate "makefile" is needed.'';
 
-LGTM
-
-Result of nixpkgs-review pr 141059 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python38Packages.behave
-- python38Packages.cucumber-tag-expressions
-- python38Packages.python-docx
-- python39Packages.behave
-- python39Packages.cucumber-tag-expressions
-- python39Packages.python-docx
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+    description = "Build system ("make" in reverse)";
+    longDescription = ''
+      Ekam ("make" spelled backwards) is a build system which automatically figures out what to build and how to build it purely based on the source code. No separate "makefile" is needed.
+    '';
+```
