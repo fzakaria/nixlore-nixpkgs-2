@@ -1,38 +1,34 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-10-13 -> 2021-10-15
-Date: Sat, 16 Oct 2021 01:41:41 +0000
-Message-ID: <141831.patch.9c6c5787f6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <141831@nixpkgs.nixlore.dev>
-References: <141831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update elisp packages
+Date: Sat, 16 Oct 2021 01:52:01 +0000
+Message-ID: <141832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141831/commits/9c6c5787f6b76a081f7a46c3584c4a18fc5a8610
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141832
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 9d2e23e3bd2d..86ab11f9f385 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-10-13";
-+  version = "2021-10-15";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-rJRr8MEt3GMNPgC/YvWWs8zh1X0DBstM/UeCMlV7VqI=";
-+    sha256 = "sha256-7bQoBYPfePhanh7SCZ6MO/eWtyD8cfWaYjc9AWOT2rc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141832
+base-commit: 3760e1bd71d0b22a01e76bb01e99dc02babe6b8d
