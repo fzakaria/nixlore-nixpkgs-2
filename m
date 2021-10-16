@@ -1,16 +1,17 @@
-From: "vobloeb" <vobloeb@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsLLVM: cross compiled package set using llvm compilers
-Date: Sat, 16 Oct 2021 17:13:22 +0000
-Message-ID: <121323.c944957872@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 17:42:30 +0000
+Message-ID: <121323.c944964922@nixpkgs.nixlore.dev>
 In-Reply-To: <121323@nixpkgs.nixlore.dev>
 References: <121323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323#issuecomment-944957872
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121323#issuecomment-944964922
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's very nice, but it pins a particular LLVM version and libcxx, while it would be better to give user the choice.
-Similar to `pkgsCross.<configuration>.hello`, it could be something like `pkgsCustomStdenv."llvmPackages_13.libcxxStdenv".hello`, `pkgsCustomStdenv."gcc11Stdenv".hello`, etc
+It respects the default LLVM version and thus overlays, just do `import <nixpkgs> { overlays = [ (self: super: { llvmPackages = self.llvmPackages_13; }) ]; }` and you're golden.
+
+Also note that `pkgsLLVM.stdenv` is different from the overridden stdenvs like `gcc*Stdenv` and `llvmPackages*.stdenv` since it bootstrap a completely independent cross `stdenv` instead of swapping out the compiler of whatever is the current package set's `stdenv`. It is thus closer to `pkgsCross.aarch64-multiplatform.stdenv` than to `gcc11Stdenv`.
