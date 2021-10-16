@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.strictyaml: 1.4.4 -> 1.5.0
-Date: Sat, 16 Oct 2021 15:58:32 +0000
-Message-ID: <141754.r781370257@nixpkgs.nixlore.dev>
-In-Reply-To: <141754@nixpkgs.nixlore.dev>
-References: <141754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale: 2.10.6 -> 2.11.2
+Date: Sat, 16 Oct 2021 15:59:18 +0000
+Message-ID: <141846.merged.1634399958@nixpkgs.nixlore.dev>
+In-Reply-To: <141846@nixpkgs.nixlore.dev>
+References: <141846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141754#pullrequestreview-781370257
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141846
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/141754
-
-1 package failed to build:
-devpi-client
-
-3 packages built:
-devpi-server python38Packages.strictyaml python39Packages.strictyaml
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as e4f62465a4f71c3ca14317df94dca8eeacf728b2.
