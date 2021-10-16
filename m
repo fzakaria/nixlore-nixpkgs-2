@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xscreensaver: wrap binaries to add libexec to path
-Date: Sat, 16 Oct 2021 10:48:04 +0000
-Message-ID: <141774.c944896369@nixpkgs.nixlore.dev>
-In-Reply-To: <141774@nixpkgs.nixlore.dev>
-References: <141774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notejot: 3.1.5 -> 3.2.0
+Date: Sat, 16 Oct 2021 10:52:33 +0000
+Message-ID: <141834.c944896928@nixpkgs.nixlore.dev>
+In-Reply-To: <141834@nixpkgs.nixlore.dev>
+References: <141834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141774#issuecomment-944896369
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141834#issuecomment-944896928
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Definitely not `uptime`/`uname`.
+Result of `nixpkgs-review pr 141834` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The change does not look _that_ good because the daemon already does the same change to `$PATH`…
+  1 package built:
 
-You could check out the PR branch and build from there and test. I guess.
+- notejot
