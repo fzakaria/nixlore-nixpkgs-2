@@ -1,15 +1,22 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flatpak:_1.10.2_=E2=86=92_1.12.2?=
-Date: Sat, 16 Oct 2021 22:21:27 +0000
-Message-ID: <141913.c945015044@nixpkgs.nixlore.dev>
-In-Reply-To: <141913@nixpkgs.nixlore.dev>
-References: <141913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
+Date: Sat, 16 Oct 2021 22:21:41 +0000
+Message-ID: <141820.rc730320748@nixpkgs.nixlore.dev>
+In-Reply-To: <141820.rc730248390@nixpkgs.nixlore.dev>
+References: <141820@nixpkgs.nixlore.dev> <141820.rc730248390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141913#issuecomment-945015044
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#discussion_r730320748
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Done. Thank you for the quick review, let me know if there's anything else. :)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -28,4 +28,5 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+>    - [ ] (Module updates) Added a release notes entry if the change is significant
+>    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+> +  - [ ] (Any change) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+
+Release notes changes sounds good too
