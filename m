@@ -1,15 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
-Date: Sat, 16 Oct 2021 13:44:51 +0000
-Message-ID: <141820.c944917359@nixpkgs.nixlore.dev>
-In-Reply-To: <141820@nixpkgs.nixlore.dev>
-References: <141820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macdylibbundler: 20180825 -> 1.0.0
+Date: Sat, 16 Oct 2021 13:45:56 +0000
+Message-ID: <141874.r781360883@nixpkgs.nixlore.dev>
+In-Reply-To: <141874@nixpkgs.nixlore.dev>
+References: <141874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#issuecomment-944917359
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141874#pullrequestreview-781360883
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pre-commit? And when then addition I think.
+Approved.
+
+Reviewed-by: nomeata <nomeata@users.noreply.github.com>
