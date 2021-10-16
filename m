@@ -1,35 +1,36 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dovecot: use the count backend for quota plugin
-Date: Sat, 16 Oct 2021 01:55:02 +0000
-Message-ID: <141833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dovecot: use the count backend for quota plugin
+Date: Sat, 16 Oct 2021 01:55:03 +0000
+Message-ID: <141833.patch.afd62c277375@nixpkgs.nixlore.dev>
+In-Reply-To: <141833@nixpkgs.nixlore.dev>
+References: <141833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141833/commits/afd62c277375f6962d305b27c0092f99b10c7819
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Maildir backend only works for the Maildir format. The count backend works for any format and is the recommended backend by dovecot. I think it makes sense to use the count backend by default.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141833
-base-commit: 3760e1bd71d0b22a01e76bb01e99dc02babe6b8d
+ nixos/modules/services/mail/dovecot.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index 223f3bef77db..c39827c5b867 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -103,11 +103,12 @@ let
+ 
+         plugin {
+           quota_rule = *:storage=${cfg.quotaGlobalPerUser}
+-          quota = maildir:User quota # per virtual mail user quota # BUG/FIXME broken, we couldn't get this working
++          quota = count:User quota # per virtual mail user quota
+           quota_status_success = DUNNO
+           quota_status_nouser = DUNNO
+           quota_status_overquota = "552 5.2.2 Mailbox is full"
+           quota_grace = 10%%
++          quota_vsizes = yes
+         }
+       ''
+     )
