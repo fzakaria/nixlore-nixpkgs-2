@@ -1,36 +1,42 @@
-From: "Poscat" <poscat@mail.poscat.moe>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dovecot: use the count backend for quota plugin
-Date: Sat, 16 Oct 2021 01:55:03 +0000
-Message-ID: <141833.patch.afd62c277375@nixpkgs.nixlore.dev>
-In-Reply-To: <141833@nixpkgs.nixlore.dev>
-References: <141833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notejot: 3.1.5 -> 3.2.0
+Date: Sat, 16 Oct 2021 02:27:56 +0000
+Message-ID: <141834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141833/commits/afd62c277375f6962d305b27c0092f99b10c7819
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141834
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/dovecot.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index 223f3bef77db..c39827c5b867 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -103,11 +103,12 @@ let
- 
-         plugin {
-           quota_rule = *:storage=${cfg.quotaGlobalPerUser}
--          quota = maildir:User quota # per virtual mail user quota # BUG/FIXME broken, we couldn't get this working
-+          quota = count:User quota # per virtual mail user quota
-           quota_status_success = DUNNO
-           quota_status_nouser = DUNNO
-           quota_status_overquota = "552 5.2.2 Mailbox is full"
-           quota_grace = 10%%
-+          quota_vsizes = yes
-         }
-       ''
-     )
+After the libadwaita 1.0.0.alpha.3 update, we can finally try this.
+
+Also take the chance to cleanup some dependencies, hope I didn't do something wrong
+
+- Changlog: https://github.com/lainsce/notejot/releases
+- Diff: https://github.com/lainsce/notejot/compare/3.1.5...3.2.0
+- Related: https://github.com/lainsce/notejot/pull/307
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141834
+base-commit: f0869742a4c475442b9bfaf29e4e01845c00e19d
