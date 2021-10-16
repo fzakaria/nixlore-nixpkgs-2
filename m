@@ -1,13 +1,13 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pdftoipe: init at 7.2.24.1
-Date: Sat, 16 Oct 2021 13:27:27 +0000
-Message-ID: <141878.rc730263516@nixpkgs.nixlore.dev>
-In-Reply-To: <141878.patch.57af39129bb5@nixpkgs.nixlore.dev>
-References: <141878@nixpkgs.nixlore.dev> <141878.patch.57af39129bb5@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 13:38:10 +0000
+Message-ID: <141878.rc730264796@nixpkgs.nixlore.dev>
+In-Reply-To: <141878.rc730263516@nixpkgs.nixlore.dev>
+References: <141878@nixpkgs.nixlore.dev> <141878.rc730263516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141878#discussion_r730263516
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141878#discussion_r730264796
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "jlrjrjzZQo79CKMySayhCm1dqLh89wOQuXrXa2aqc0k=";
 > +  } + "/${pname}";
 
-Instead use `sourceRoot` to change directory into the needed one.
+Thanks, didn't know about that one yet!
