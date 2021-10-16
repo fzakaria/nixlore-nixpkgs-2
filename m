@@ -1,38 +1,22 @@
-From: "Leo Maroni" <git@em0lar.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vouch-proxy: 0.34.1 -> 0.35.1
-Date: Sat, 16 Oct 2021 14:00:32 +0000
-Message-ID: <141882.patch.d4c2c9c960e3@nixpkgs.nixlore.dev>
-In-Reply-To: <141882@nixpkgs.nixlore.dev>
-References: <141882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvise: 2.3.0 -> 2.4.0
+Date: Sat, 16 Oct 2021 14:02:34 +0000
+Message-ID: <141692.c944919940@nixpkgs.nixlore.dev>
+In-Reply-To: <141692@nixpkgs.nixlore.dev>
+References: <141692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141882/commits/d4c2c9c960e34117e76614f7e927905b54ed589a
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141692#issuecomment-944919940
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/vouch-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/vouch-proxy/default.nix b/pkgs/servers/vouch-proxy/default.nix
-index 4060917ad537..94ef0b23f3b7 100644
---- a/pkgs/servers/vouch-proxy/default.nix
-+++ b/pkgs/servers/vouch-proxy/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vouch-proxy";
--  version = "0.34.1";
-+  version = "0.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "vouch";
-     repo = "vouch-proxy";
-     rev = "v${version}";
--    sha256 = "sha256-UUqETnvkdLBoxUHUpcfE3bxE7fZJEToDxz2Q6kN1/n4=";
-+    sha256 = "sha256-dKf68WjCynB73RBWneBsMoyowUcrEaBTnMKVKB0sgsg=";
-   };
- 
-   vendorSha256 = "sha256-ifH+420FIrib+zQtzzHtMMYd84BED+vgnRw4xToYIl4=";
+Seems broken currently:
+```
+$ ./result/bin/cvise
+Traceback (most recent call last):
+  File "/nix/store/6l3bhakhysvp3b2mwx8qi5sppib5h0vj-cvise-2.4.0/bin/.cvise-wrapped", line 23, in <module>
+    import chardet  # noqa: E402
+ModuleNotFoundError: No module named 'chardet'
+```
