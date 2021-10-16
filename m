@@ -1,51 +1,50 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] qt6.qtquick3d: init 6.2.0
-Date: Sat, 16 Oct 2021 14:45:23 +0000
-Message-ID: <141883.patch.cbf835db7e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] qt6.qtquicktimeline: init 6.2.0
+Date: Sat, 16 Oct 2021 14:45:24 +0000
+Message-ID: <141883.patch.8cd448e2852f@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/cbf835db7e53865921fb6a7508e71cc2bf0ab142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/8cd448e2852fe61f7a61e2ed7e572a57958dc71d
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/6.2/default.nix     |  1 +
- .../libraries/qt-6/modules/qtquick3d.nix            | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/modules/qtquick3d.nix
+ pkgs/development/libraries/qt-6/6.2/default.nix      |  1 +
+ .../libraries/qt-6/modules/qtquicktimeline.nix       | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtquicktimeline.nix
 
 diff --git a/pkgs/development/libraries/qt-6/6.2/default.nix b/pkgs/development/libraries/qt-6/6.2/default.nix
-index 985987db82a9..a78e9c053871 100644
+index a78e9c053871..ca2936d3bb19 100644
 --- a/pkgs/development/libraries/qt-6/6.2/default.nix
 +++ b/pkgs/development/libraries/qt-6/6.2/default.nix
-@@ -131,6 +131,7 @@ let
-       qtserialbus = callPackage ../modules/qtserialbus.nix {};
+@@ -132,6 +132,7 @@ let
        qtserialport = callPackage ../modules/qtserialport.nix {};
        qtshadertools = callPackage ../modules/qtshadertools.nix {};
-+      qtquick3d = callPackage ../modules/qtquick3d.nix {};
+       qtquick3d = callPackage ../modules/qtquick3d.nix {};
++      qtquicktimeline = callPackage ../modules/qtquicktimeline.nix {};
        qtsvg = callPackage ../modules/qtsvg.nix {};
        qtscxml = callPackage ../modules/qtscxml.nix {};
        qttools = callPackage ../modules/qttools.nix {};
-diff --git a/pkgs/development/libraries/qt-6/modules/qtquick3d.nix b/pkgs/development/libraries/qt-6/modules/qtquick3d.nix
+diff --git a/pkgs/development/libraries/qt-6/modules/qtquicktimeline.nix b/pkgs/development/libraries/qt-6/modules/qtquicktimeline.nix
 new file mode 100644
-index 000000000000..a4e3992e55b1
+index 000000000000..37132e5b4961
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-6/modules/qtquick3d.nix
-@@ -0,0 +1,13 @@
++++ b/pkgs/development/libraries/qt-6/modules/qtquicktimeline.nix
+@@ -0,0 +1,12 @@
 +{ qtModule
 +, qtbase
-+, libglvnd, libxkbcommon, vulkan-headers # TODO should be inherited from qtbase
++, libglvnd, vulkan-headers # TODO should be inherited from qtbase
 +, qtdeclarative # TODO verify
-+, openssl
 +}:
 +
 +qtModule {
-+  pname = "qtquick3d";
++  pname = "qtquicktimeline";
 +  qtInputs = [ qtbase qtdeclarative ];
-+  buildInputs = [ openssl openssl.dev libglvnd libxkbcommon vulkan-headers ];
++  buildInputs = [ libglvnd libxkbcommon vulkan-headers ];
 +  outputs = [ "out" "dev" "bin" ];
 +}
