@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use native qemu when cross-compiling
-Date: Sat, 16 Oct 2021 18:55:37 +0000
-Message-ID: <138774.r781382056@nixpkgs.nixlore.dev>
-In-Reply-To: <138774@nixpkgs.nixlore.dev>
-References: <138774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moodle: 3.11.2 -> 3.11.3
+Date: Sat, 16 Oct 2021 19:44:48 +0000
+Message-ID: <138616.c944995114@nixpkgs.nixlore.dev>
+In-Reply-To: <138616@nixpkgs.nixlore.dev>
+References: <138616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138774#pullrequestreview-781382056
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138616#issuecomment-944995114
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+This is an issue introduced by mariadb, without priority on moodles site. https://tracker.moodle.org/browse/MDL-72131
