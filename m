@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks: 3.2.1 -> 3.7.0
-Date: Fri, 15 Oct 2021 08:14:52 +0000
-Message-ID: <133553.closed.1634285692@nixpkgs.nixlore.dev>
-In-Reply-To: <133553@nixpkgs.nixlore.dev>
-References: <133553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: support foo-over-udp encapsulation
+Date: Sat, 16 Oct 2021 15:52:14 +0000
+Message-ID: <133486.r781369884@nixpkgs.nixlore.dev>
+In-Reply-To: <133486@nixpkgs.nixlore.dev>
+References: <133486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133553
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133486#pullrequestreview-781369884
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please add release notes for 21.11 and LGTM.
+
+Something along the lines of
+```
+The networking module has a new networking.fooOverUDP option .....
+```
