@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yizhepku" <yizhepku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: init at 15.5.4
-Date: Sat, 16 Oct 2021 16:44:23 +0000
-Message-ID: <141815.rc730285580@nixpkgs.nixlore.dev>
-In-Reply-To: <141815.patch.9889c07eb3c6@nixpkgs.nixlore.dev>
-References: <141815@nixpkgs.nixlore.dev> <141815.patch.9889c07eb3c6@nixpkgs.nixlore.dev>
+Subject: Re: flameshot: autostart doesn't work & bad desktop file
+Date: Sat, 16 Oct 2021 16:46:00 +0000
+Message-ID: <141873.c944951548@nixpkgs.nixlore.dev>
+In-Reply-To: <141873@nixpkgs.nixlore.dev>
+References: <141873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141815#discussion_r730285580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141873#issuecomment-944951548
+X-GitHub-Login: yizhepku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  cmakeFlags =
-> +    [ "-DCMAKE_BUILD_TYPE=Release"
-> +      "-DAUTOUPDATE=OFF"
-> +      "-GNinja"
-> +    ];
-> +
-> +  preConfigure = ''
-
-```suggestion
-  postPatch = ''
-```
+Well, I can certainly open a PR, but it's probably up to the maintainers to decide whether to upgrade or not? If you can "call the shots" then sure consider it done :)
