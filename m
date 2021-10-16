@@ -1,24 +1,21 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: freedv
-Date: Sat, 16 Oct 2021 20:21:46 +0000
-Message-ID: <141909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: 0.5.8.4 -> 0.5.9.1
+Date: Sat, 16 Oct 2021 20:23:27 +0000
+Message-ID: <141904.c945002524@nixpkgs.nixlore.dev>
+In-Reply-To: <141904@nixpkgs.nixlore.dev>
+References: <141904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141909
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141904#issuecomment-945002524
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Codec2 GUI for ham radio
+Result of `nixpkgs-review pr 141904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  3 packages failed to build:
 
-* homepage URL: http://www.n1su.com/freedv/
-* source URL: https://github.com/drowe67/freedv-gui
-* license: lgpl 2.1
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141909
+- lutris
+- lutris-free
+- lutris-unwrapped
