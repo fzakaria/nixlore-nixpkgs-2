@@ -1,17 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_beta: 470.42.01 -> 495.29.05
-Date: Sat, 16 Oct 2021 20:54:52 +0000
-Message-ID: <141685.c945006264@nixpkgs.nixlore.dev>
-In-Reply-To: <141685@nixpkgs.nixlore.dev>
-References: <141685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
+Date: Sat, 16 Oct 2021 20:56:40 +0000
+Message-ID: <141820.rc730312839@nixpkgs.nixlore.dev>
+In-Reply-To: <141820.rc730248390@nixpkgs.nixlore.dev>
+References: <141820@nixpkgs.nixlore.dev> <141820.rc730248390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141685#issuecomment-945006264
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#discussion_r730312839
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Again to be clear, very in favor of merging this. Thanks!
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -28,4 +28,5 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+>    - [ ] (Module updates) Added a release notes entry if the change is significant
+>    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+> +  - [ ] (Any change) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
 
-Everything builds, and going to view that as approval :)
+Maybe "(Release notes changes)"?
