@@ -1,48 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 2.10.6 -> 2.11.2
-Date: Sat, 16 Oct 2021 06:57:04 +0000
-Message-ID: <141846.patch.a6f7fdfe0875@nixpkgs.nixlore.dev>
-In-Reply-To: <141846@nixpkgs.nixlore.dev>
-References: <141846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tectonic: 0.7.0 -> 0.8.0
+Date: Sat, 16 Oct 2021 07:09:15 +0000
+Message-ID: <141847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141846/commits/a6f7fdfe0875287fa6b25b009f71a8497cdaedc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141847
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vale/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-index 25a98d299a75..fc350162845a 100644
---- a/pkgs/tools/text/vale/default.nix
-+++ b/pkgs/tools/text/vale/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "2.10.6";
-+  version = "2.11.2";
- 
-   subPackages = [ "cmd/vale" ];
-   outputs = [ "out" "data" ];
- 
-   src = fetchFromGitHub {
--    owner  = "errata-ai";
--    repo   = "vale";
--    rev    = "v${version}";
--    sha256 = "sha256-exBrs/MQhfqCxAJrnxECdKnxvsK9LvXIqpnYkR5h7uA=";
-+    owner = "errata-ai";
-+    repo = "vale";
-+    rev = "v${version}";
-+    sha256 = "1g8k9723d1xmx918f60lpla52ly90rz6z0ffzwsb2rh62r3h80h5";
-   };
- 
--  vendorSha256 = "sha256-3rCrRA9OKG2/wUlVvkG9lynJZOYFVqMkUZpGpW89KZc=";
-+  vendorSha256 = "0czxigagjbqdzzgmh1iw3q0d4sj6635384lnn1w5smws8nsqr9ia";
- 
-   postInstall = ''
-     mkdir -p $data/share/vale
+###### Motivation for this change
+
+https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141847
+base-commit: 6c4e10fdca87f2373d38855819dfde04d9b90af2
