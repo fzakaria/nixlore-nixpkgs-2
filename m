@@ -1,65 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] cargo-deny: don't vendor openssl, fix license
-Date: Sat, 16 Oct 2021 01:36:39 +0000
-Message-ID: <141830.patch.c0cc06c245fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] prowlarr: 0.1.1.978 -> 0.1.1.1030
+Date: Sat, 16 Oct 2021 01:36:40 +0000
+Message-ID: <141830.patch.2f4214e7dab1@nixpkgs.nixlore.dev>
 In-Reply-To: <141830@nixpkgs.nixlore.dev>
 References: <141830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141830/commits/c0cc06c245fb150bdc87cd26dde3ba098742acb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141830/commits/2f4214e7dab1d40d04093f45e32774c4ed0bc8c5
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/cargo-deny/default.nix         | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/servers/prowlarr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index ba151a17549d..02bc561b1573 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -1,8 +1,11 @@
--{ stdenv
--, lib
-+{ lib
- , rustPlatform
- , fetchFromGitHub
--, perl, pkg-config, openssl, Security, libiconv, curl
-+, pkg-config
-+, openssl
-+, stdenv
-+, curl
-+, Security
- }:
+diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
+index 9cfc26925cc6..8311d0aa58f3 100644
+--- a/pkgs/servers/prowlarr/default.nix
++++ b/pkgs/servers/prowlarr/default.nix
+@@ -16,14 +16,14 @@ let
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
- rustPlatform.buildRustPackage rec {
-@@ -20,17 +23,20 @@ rustPlatform.buildRustPackage rec {
+   hash = {
+-    x64-linux_hash = "sha256-9DoqyotXAUha2TMSgDIot5PD8ABpfZ8gsshS1ypr5SY=";
+-    arm64-linux_hash = "sha256-r22c70OuevRsF8gOHZOkkhlRtoD4nsTHnXF82elQIF8=";
+-    x64-osx_hash = "sha256-6jVM4iSGT7tpagocI/1nuBPVvAegfFqsCfrz2fPKCI4=";
++    x64-linux_hash = "sha256-wrBfgwzb+HI6cu9EyC70xZ5WsfkW+o+Q69jeCjoZRtI=";
++    arm64-linux_hash = "sha256-wnuLqd1T/21QyqjHbpK2w+WRyW1rd4pHqcRLFrIKHW8=";
++    x64-osx_hash = "sha256-gu+eByulCs9zLe3AXfVfcOXB49q6V7MWQ2DN2O/enfk=";
+   }."${arch}-${os}_hash";
  
-   doCheck = false;
+ in stdenv.mkDerivation rec {
+   pname = "prowlarr";
+-  version = "0.1.1.978";
++  version = "0.1.1.1030";
  
--  nativeBuildInputs = [ perl pkg-config ];
-+  nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl  ]
--    ++ lib.optionals stdenv.isDarwin [ Security libiconv curl ];
-+  buildInputs = [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [ curl Security ];
-+
-+  cargoBuildFlags = [ "--no-default-features" ];
-+
-+  cargoTestFlags = cargoBuildFlags;
- 
-   meta = with lib; {
-     description = "Cargo plugin to generate list of all licenses for a crate";
-     homepage = "https://github.com/EmbarkStudios/cargo-deny";
--    license = licenses.asl20;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ matthiasbeyer ];
-+    changelog = "https://github.com/EmbarkStudios/cargo-deny/blob/${version}/CHANGELOG.md";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ figsoda matthiasbeyer ];
-   };
- }
--
+   src = fetchurl {
+     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
