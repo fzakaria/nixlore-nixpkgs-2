@@ -1,24 +1,19 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Synology Drive Client
-Date: Sat, 16 Oct 2021 20:42:34 +0000
-Message-ID: <141912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 0.6.8 -> 0.7.0
+Date: Sat, 16 Oct 2021 20:42:54 +0000
+Message-ID: <141910.c945004895@nixpkgs.nixlore.dev>
+In-Reply-To: <141910@nixpkgs.nixlore.dev>
+References: <141910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141912
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141910#issuecomment-945004895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Drive for PC, the desktop utility of the DSM add-on package, Drive, allows you to sync and share files owned by you or shared by others between a centralized Synology NAS and multiple client computers.
+Result of `nixpkgs-review pr 141910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: https://www.synology.com/
-* source URL: https://global.download.synology.com/download/Utility/SynologyDriveClient/3.0.1-12674/Ubuntu/Installer/x86_64/synology-drive-client-12674.x86_64.deb
-* license: unfree
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/141912
+- sqlfluff
