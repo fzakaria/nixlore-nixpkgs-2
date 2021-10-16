@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetch-kde-qt.sh: use mirrorlist files to get sha256 sums
-Date: Sat, 16 Oct 2021 17:25:45 +0000
-Message-ID: <141876.rc730290203@nixpkgs.nixlore.dev>
-In-Reply-To: <141876.rc730284021@nixpkgs.nixlore.dev>
-References: <141876@nixpkgs.nixlore.dev> <141876.rc730284021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] battop: remove
+Date: Sat, 16 Oct 2021 17:32:47 +0000
+Message-ID: <141892.merged.1634405567@nixpkgs.nixlore.dev>
+In-Reply-To: <141892@nixpkgs.nixlore.dev>
+References: <141892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141876#discussion_r730290203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141892
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/fetch-kde-qt.sh b/maintainers/scripts/fetch-kde-qt.sh
-> @@ -14,16 +14,27 @@ fi
-> [...]
-> +# use mirrorlist files to get sha256 sums
-> +# patch WGET_ARGS from nixpkgs/pkgs/development/libraries/qt-6/6.2/fetch.sh etc
-> +[ "${WGET_ARGS[-1]}" = '*.tar.xz' ] && WGET_ARGS[-1]='*.tar.xz.mirrorlist'
-> +
-> +# debug
-> +echo "running wget in 5 seconds ..."
-> +echo wget -nH -r -c --no-parent "${WGET_ARGS[@]}"
-> +sleep 5
-
-yeah sure, that is not the problem but sleep 5 just slows this down by a lot.
+Merged into master as 6ff79910af6fac751c98ce594bf4cb0e1ba29f63.
