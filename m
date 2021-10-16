@@ -1,22 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added support for TPM to OVMF
-Date: Sat, 16 Oct 2021 04:38:16 +0000
-Message-ID: <141236.rc730209838@nixpkgs.nixlore.dev>
-In-Reply-To: <141236.rc726522406@nixpkgs.nixlore.dev>
-References: <141236@nixpkgs.nixlore.dev> <141236.rc726522406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mousai: 0.4.2 -> 0.6.6
+Date: Sat, 16 Oct 2021 06:05:36 +0000
+Message-ID: <141441.c944864297@nixpkgs.nixlore.dev>
+In-Reply-To: <141441@nixpkgs.nixlore.dev>
+References: <141441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236#discussion_r730209838
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141441#issuecomment-944864297
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20914,6 +20914,7 @@ with pkgs;
->    OVMF = callPackage ../applications/virtualization/OVMF { };
->    OVMF-CSM = OVMF.override { csmSupport = true; };
->    OVMF-secureBoot = OVMF.override { secureBoot = true; };
-> +  OVMF-secureBootTpm = OVMF.override { secureBoot = true; tpmSupport = true; };
-
-ahhh i grazed over that part of the patch. Will do!
+1984b89dfeaabefb854be94ac6309fb781b2b7f5 already in master, closing.
