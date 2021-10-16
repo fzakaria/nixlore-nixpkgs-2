@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibm-sw-tpm2: Fix build on RISC-V
-Date: Sat, 16 Oct 2021 19:15:48 +0000
-Message-ID: <141895.merged.1634411748@nixpkgs.nixlore.dev>
-In-Reply-To: <141895@nixpkgs.nixlore.dev>
-References: <141895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Luarocks use 3.2.1
+Date: Sat, 16 Oct 2021 19:18:42 +0000
+Message-ID: <141899.merged.1634411922@nixpkgs.nixlore.dev>
+In-Reply-To: <141899@nixpkgs.nixlore.dev>
+References: <141899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141895
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141899
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 38fe58d66bf0b4c831c620cfd40841b249707fc9.
+Merged into master as b043d79e635e6dcf45152043640a551268999aeb.
