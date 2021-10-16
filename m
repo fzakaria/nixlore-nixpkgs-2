@@ -1,39 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: Fix the build
-Date: Sat, 16 Oct 2021 19:58:06 +0000
-Message-ID: <141906.patch.b0581c2699cf@nixpkgs.nixlore.dev>
-In-Reply-To: <141906@nixpkgs.nixlore.dev>
-References: <141906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.asyncstdlib: 3.10.1 -> 3.10.2
+Date: Sat, 16 Oct 2021 20:00:47 +0000
+Message-ID: <141907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141906/commits/b0581c2699cf4f4fb7da2098385372739d4d8955
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141907
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/chromium/common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 3.10.2
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index ec4d9da93bc1..a9331041ddde 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -34,6 +34,7 @@
- , libva
- , libdrm, wayland, libxkbcommon # Ozone
- , curl
-+, epoxy
- # postPatch:
- , glibc # gconv + locale
- 
-@@ -151,6 +152,8 @@ let
-       libva
-       libdrm wayland mesa.drivers libxkbcommon
-       curl
-+    ] ++ optionals (chromiumVersionAtLeast "96") [
-+      epoxy
-     ] ++ optionals gnomeSupport [ gnome2.GConf libgcrypt ]
-       ++ optional gnomeKeyringSupport libgnome-keyring3
-       ++ optionals cupsSupport [ libgcrypt cups ]
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141907
+base-commit: c141fd8c1a227c8994669c037dc72b290e42f768
