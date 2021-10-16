@@ -1,39 +1,31 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] qt6.qtModule: refactor meta TODO rebase fixup a67bd4f
-Date: Sat, 16 Oct 2021 14:45:12 +0000
-Message-ID: <141883.patch.a4569fb22566@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] fetch-kde-qt.sh: print output file on success TODO rebase fixup 753f8f64c
+Date: Sat, 16 Oct 2021 14:45:13 +0000
+Message-ID: <141883.patch.f6fef4b5b6e2@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/a4569fb22566aeadda4c70c9829e8bb09fbf7bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/f6fef4b5b6e23ccf4e3ed06ef7d8991e057c15df
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/qtModule.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ maintainers/scripts/fetch-kde-qt.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-index c4a9a96dbc1a..b40bb10ddc5c 100644
---- a/pkgs/development/libraries/qt-6/qtModule.nix
-+++ b/pkgs/development/libraries/qt-6/qtModule.nix
-@@ -1,7 +1,5 @@
- { lib, mkDerivation, perl, cmake }:
+diff --git a/maintainers/scripts/fetch-kde-qt.sh b/maintainers/scripts/fetch-kde-qt.sh
+index a1b24379fd68..1f66e9ec0a23 100755
+--- a/maintainers/scripts/fetch-kde-qt.sh
++++ b/maintainers/scripts/fetch-kde-qt.sh
+@@ -64,6 +64,8 @@ done
  
--let inherit (lib) licenses maintainers platforms; in
--
- { self, srcs, patches }:
+ echo "}" >>"$SRCS"
  
- args:
-@@ -138,7 +136,7 @@ mkDerivation (args // {
-     ${args.postFixup or ""}
-   '';
++echo "done $SRCS"
++
+ popd >/dev/null
+ rm -fr $tmp >/dev/null
  
--  meta = {
-+  meta = with lib; {
-     homepage = "https://www.qt.io/";
-     description = "A cross-platform application framework for C++";
-     license = with licenses; [ fdl13 gpl2 lgpl21 lgpl3 ];
