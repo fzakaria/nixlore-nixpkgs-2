@@ -1,27 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve Rust language guide
-Date: Sat, 16 Oct 2021 14:38:17 +0000
-Message-ID: <141288.rc730271497@nixpkgs.nixlore.dev>
-In-Reply-To: <141288.rc730271079@nixpkgs.nixlore.dev>
-References: <141288@nixpkgs.nixlore.dev> <141288.rc730271079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-compose2: init at 2.0.1
+Date: Sat, 16 Oct 2021 15:42:38 +0000
+Message-ID: <141366.rc730278792@nixpkgs.nixlore.dev>
+In-Reply-To: <141366.patch.93ce08f883b4@nixpkgs.nixlore.dev>
+References: <141366@nixpkgs.nixlore.dev> <141366.patch.93ce08f883b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288#discussion_r730271497
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141366#discussion_r730278792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -887,39 +887,30 @@ rustc 1.26.0-nightly (188e693b3 2018-03-26)
-> [...]
-> -Mozilla provides an overlay for nixpkgs to bring a nightly version of Rust into scope.
-> -This overlay can _also_ be used to install recent unstable or stable versions
-> -of Rust, if desired.
-> +There are two community maintained approaches to Rust toolchain management:
-> +- [oxalica's Rust overlay](https://github.com/oxalica/rust-overlay)
-> +- [fenix](https://github.com/nix-community/fenix)
+> diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+> @@ -117,6 +117,10 @@ rec {
+>          ++ optional (lvm2 == null) "exclude_graphdriver_devicemapper"
+>          ++ optional (libseccomp != null) "seccomp";
+>      });
 > +
-> +Oxalica's overlay works like the Mozilla overlay and contains older toolchains.
+> +    plugins = optionals (buildxSupport) [ docker-buildx ]
+> +      ++ optionals (composeSupport) [ docker-compose_2 ];
 
-Or perhaps a link to the readme directly could work too.
+```suggestion
+    plugins = optionals buildxSupport [ docker-buildx ]
+      ++ optionals composeSupport [ docker-compose_2 ];
+```
