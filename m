@@ -1,19 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ddnet: init at 15.5.4
-Date: Sat, 16 Oct 2021 18:57:41 +0000
-Message-ID: <141815.c944983817@nixpkgs.nixlore.dev>
+Date: Sat, 16 Oct 2021 18:57:46 +0000
+Message-ID: <141815.r781382176@nixpkgs.nixlore.dev>
 In-Reply-To: <141815@nixpkgs.nixlore.dev>
 References: <141815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141815#issuecomment-944983817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141815#pullrequestreview-781382176
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ddnet
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
