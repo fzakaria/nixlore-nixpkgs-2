@@ -1,20 +1,24 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dapl, dapl-native: fix
-Date: Sat, 16 Oct 2021 20:08:59 +0000
-Message-ID: <141908.c945000442@nixpkgs.nixlore.dev>
-In-Reply-To: <141908@nixpkgs.nixlore.dev>
-References: <141908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: added md-to-db reminder
+Date: Sat, 16 Oct 2021 20:11:10 +0000
+Message-ID: <141820.rc730308195@nixpkgs.nixlore.dev>
+In-Reply-To: <141820.rc730248390@nixpkgs.nixlore.dev>
+References: <141820@nixpkgs.nixlore.dev> <141820.rc730248390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141908#issuecomment-945000442
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141820#discussion_r730308195
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -28,4 +28,5 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+>    - [ ] (Module updates) Added a release notes entry if the change is significant
+>    - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+> +  - [ ] (Any change) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
 
-  2 packages built:
-
-- dapl
-- dapl-native
+```suggestion
+  - [ ] (Module changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+```
