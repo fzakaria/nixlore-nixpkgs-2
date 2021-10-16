@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waydroid: Init module Waydroid
-Date: Sat, 16 Oct 2021 15:52:35 +0000
-Message-ID: <141076.c944939128@nixpkgs.nixlore.dev>
-In-Reply-To: <141076@nixpkgs.nixlore.dev>
-References: <141076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pulsectl: 21.9.1 -> 21.10.3
+Date: Sat, 16 Oct 2021 16:09:00 +0000
+Message-ID: <141526.c944942861@nixpkgs.nixlore.dev>
+In-Reply-To: <141526@nixpkgs.nixlore.dev>
+References: <141526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141076#issuecomment-944939128
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141526#issuecomment-944942861
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! I don't know much about systemd, but I'd think you want to tighten the unit up a little bit with some sandboxing/security features? There should be examples in other modules, I think.
-
-Never got around to changing my kernel to the _right_ kernel for testing waydroid out.
+duplicate of #141637
