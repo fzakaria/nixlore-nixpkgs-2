@@ -1,34 +1,38 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptsetup: 2.4.0 -> 2.4.1
-Date: Sat, 16 Oct 2021 08:13:33 +0000
-Message-ID: <141850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptsetup: 2.4.0 -> 2.4.1
+Date: Sat, 16 Oct 2021 08:13:34 +0000
+Message-ID: <141850.patch.1d1b097b865e@nixpkgs.nixlore.dev>
+In-Reply-To: <141850@nixpkgs.nixlore.dev>
+References: <141850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141850/commits/1d1b097b865e2d7eb2aecf60f88f4decd72f0758
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141850
-base-commit: b086df6a52bacea077a059646587eaaee46ac135
+ pkgs/os-specific/linux/cryptsetup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 9522e9e52241..150547367a34 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cryptsetup";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/cryptsetup/v2.4/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-xci9oxFZqcAQ6nLnCAU8xCUs9e69ylIOFQq8Bgkof/g=";
++    sha256 = "sha256-o1anJ6g6RkreVm6VI5Yioi2+Tg9IKxmP2wSrDTpanF8=";
+   };
+ 
+   # Disable 4 test cases that fail in a sandbox
