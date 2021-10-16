@@ -1,50 +1,35 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] babashka: add passthru.updateScript
-Date: Sat, 16 Oct 2021 01:19:34 +0000
-Message-ID: <141827.patch.38001b1454d5@nixpkgs.nixlore.dev>
-In-Reply-To: <141827@nixpkgs.nixlore.dev>
-References: <141827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbound: add withRedis
+Date: Sat, 16 Oct 2021 01:21:20 +0000
+Message-ID: <141828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141827/commits/38001b1454d57061bbc910de06992d226f7400e8
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141828
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/clojure/babashka.nix           | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Add optional redis persistent caching support for unbound
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 7250dbf45bf5..7d7a216b2fb7 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, graalvm11-ce, glibcLocales }:
-+{ lib, stdenv, fetchurl, graalvm11-ce, glibcLocales, writeScript }:
- 
- stdenv.mkDerivation rec {
-   pname = "babashka";
-@@ -58,6 +58,21 @@ stdenv.mkDerivation rec {
-     $out/bin/bb '(vec (dedupe *input*))' <<< '[1 1 1 1 2]' | grep '[1 2]'
-   '';
- 
-+  passthru.updateScript = writeScript "update-babashka" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl common-updater-scripts jq
-+
-+    set -euo pipefail
-+
-+    readonly latest_version="$(curl \
-+      ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} \
-+      -s "https://api.github.com/repos/babashka/babashka/releases/latest" \
-+      | jq -r '.tag_name')"
-+
-+    # v0.6.2 -> 0.6.2
-+    update-source-version babashka "''${latest_version/v/}"
-+  '';
-+
-   meta = with lib; {
-     description = "A Clojure babushka for the grey areas of Bash";
-     longDescription = ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141828
+base-commit: b84bf1f3c356dc018a0113ec380cb373d8f53bec
