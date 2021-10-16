@@ -1,35 +1,41 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] linux/hardened/patches/5.4: 5.4.150-hardened1 -> 5.4.152-hardened1
-Date: Sat, 16 Oct 2021 08:54:39 +0000
-Message-ID: <141855.patch.0bf9a9ec4f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] linux-libre: unbreak
+Date: Sat, 16 Oct 2021 08:54:40 +0000
+Message-ID: <141855.patch.f1e8a51254b1@nixpkgs.nixlore.dev>
 In-Reply-To: <141855@nixpkgs.nixlore.dev>
 References: <141855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141855/commits/0bf9a9ec4f4cea22a8fccabba588939490c09529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141855/commits/f1e8a51254b159d9edf07dacbe7e6388f08833d1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7b05f54dff6c0a5775523035d3ee4111050229d)
+(cherry picked from commit a8498f08bf29c129d91978aaedf60877f0047553)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index bc6cb947891b..8e1902b61dc1 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -25,8 +25,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.150-hardened1.patch",
--        "sha256": "0vaxp5lfs7d5py0530sdhz8yzbzjxlwaam63mflwfd4mm8gf3ggc",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.150-hardened1/linux-hardened-5.4.150-hardened1.patch"
-+        "name": "linux-hardened-5.4.152-hardened1.patch",
-+        "sha256": "01rf9za9sv14pxpi0pj1izq4bihhldi2qnhaka5rxlw7nifzzsj2",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.152-hardened1/linux-hardened-5.4.152-hardened1.patch"
-     }
- }
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index d8d9edcf4af7..8ee8c663b3b5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -16,7 +16,7 @@ let
+ 
+ in linux.override {
+   argsOverride = {
+-    modDirVersion = "${linux.modDirVersion}-gnu";
++    modDirVersion = "${linux.modDirVersion}-gnu1";
+     isLibre = true;
+ 
+     src = stdenv.mkDerivation {
+@@ -35,8 +35,6 @@ in linux.override {
+       '';
+     };
+ 
+-    extraMeta.broken = true;
+-
+     passthru.updateScript = ./update-libre.sh;
+ 
+     maintainers = [ lib.maintainers.qyliss ];
