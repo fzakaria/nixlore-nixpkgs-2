@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks: 3.2.1 -> 3.7.0
-Date: Sat, 16 Oct 2021 18:25:12 +0000
-Message-ID: <141718.c944975893@nixpkgs.nixlore.dev>
-In-Reply-To: <141718@nixpkgs.nixlore.dev>
-References: <141718@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.6_=E2=86=92_0.10.7?=
+Date: Sat, 16 Oct 2021 18:25:49 +0000
+Message-ID: <141893.merged.1634408749@nixpkgs.nixlore.dev>
+In-Reply-To: <141893@nixpkgs.nixlore.dev>
+References: <141893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141718#issuecomment-944975893
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c please revert this update :pray: We can't break updates for all Neovim users..
+Merged into master as fd435dcda7a5778a43dd746787ea9b93d4cf9f30.
