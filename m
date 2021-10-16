@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Sat, 16 Oct 2021 19:30:19 +0000
-Message-ID: <140168.c944992011@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serd + sord: support cross-compilation
+Date: Sat, 16 Oct 2021 21:33:26 +0000
+Message-ID: <140292.merged.1634420006@nixpkgs.nixlore.dev>
+In-Reply-To: <140292@nixpkgs.nixlore.dev>
+References: <140292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-944992011
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140292
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Absolutely! I made the project board so everyone could throw what they feel is relevant there. By all means, if anyone else wants to throw something on the board in addition to this thread, feel free.
-
-If it gets added to the project, the work should be feasible to merge before the branch-off date. Or the issue should be so pressing that it should warrant delaying the release.
+Merged into master as ce22a207389b7cf4c0a61929eb4b8ed4858c9f77.
