@@ -1,51 +1,107 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] qt6.qtbase: fix configureFlags
-Date: Sat, 16 Oct 2021 14:45:42 +0000
-Message-ID: <141883.patch.e37964119761@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] qt6.qmake2cmake: init at 6.2.1, aka pro2cmake.py
+Date: Sat, 16 Oct 2021 14:45:43 +0000
+Message-ID: <141883.patch.72e8a370e72f@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/e379641197610ed356628f622be32047533a3ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/72e8a370e72fe70e797f062edf8647fb155e921e
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtbase.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../libraries/qt-6/6.2/default.nix            |  2 +
+ .../libraries/qt-6/modules/qmake2cmake.nix    | 68 +++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qmake2cmake.nix
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index 99f566b7dd0a..24100dda7e63 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -398,15 +398,13 @@ qtbaseDrv = stdenv.mkDerivation rec {
-     ''-${if libmysqlclient != null then "plugin" else "no"}-sql-mysql''
-     ''-${if postgresql != null then "plugin" else "no"}-sql-psql''
+diff --git a/pkgs/development/libraries/qt-6/6.2/default.nix b/pkgs/development/libraries/qt-6/6.2/default.nix
+index ca2936d3bb19..3309c219c594 100644
+--- a/pkgs/development/libraries/qt-6/6.2/default.nix
++++ b/pkgs/development/libraries/qt-6/6.2/default.nix
+@@ -173,6 +173,8 @@ let
+         };
+       } ../hooks/qmake-hook.sh;
  
--    "-make libs"
--    "-make tools"
-+    "-make" "libs"
-+    "-make" "tools"
-     # TODO maybe remove examples + tests
-     # FIXME? write examples + tests to qtbase-everywhere-src-6.2.0/build/
-     # currently in
-     # qtbase-everywhere-src-6.2.0/examples
-     # qtbase-everywhere-src-6.2.0/tests
--    "-make examples"
--    "-make tests"
-     /*
-     FIXME tests are not working / missing
-     qtbase-everywhere-src-6.2.0/build/CMakeCache.txt
-@@ -414,8 +412,8 @@ qtbaseDrv = stdenv.mkDerivation rec {
-     FEATURE_testlib:BOOL=ON
-     QT_BUILD_TESTS_BY_DEFAULT:BOOL=ON
-     */
--    ''-${lib.optionalString (!buildExamples) "no"}make examples''
--    ''-${lib.optionalString (!buildTests) "no"}make tests''
-+    ''-${lib.optionalString (!buildExamples) "no"}make'' "examples"
-+    ''-${lib.optionalString (!buildTests) "no"}make'' "tests"
-   ] ++ (
-     if stdenv.isDarwin then [
-       "-platform macx-clang"
++      qmake2cmake = callPackage ../modules/qmake2cmake.nix { inherit srcs; };
++
+       wrapQtAppsHook = makeSetupHook {
+         deps = [ self.qtbase.dev makeWrapper ]
+           ++ lib.optional stdenv.isLinux self.qtwayland.dev;
+diff --git a/pkgs/development/libraries/qt-6/modules/qmake2cmake.nix b/pkgs/development/libraries/qt-6/modules/qmake2cmake.nix
+new file mode 100644
+index 000000000000..6f1e3feefb29
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qmake2cmake.nix
+@@ -0,0 +1,68 @@
++/*
++sample use
++nixpkgs/pkgs/tools/misc/qarma-for-qt6/default.nix
++*/
++
++{ python3
++, python3Packages
++, git
++, srcs
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "qmake2cmake";
++  inherit (srcs.qtbase) src version;
++  sourceRoot = "qtbase-everywhere-src-${version}/util/cmake";
++
++  propagatedBuildInputs =
++    (with python3Packages; [ pyparsing portalocker sympy pytest ])
++    ++ [ git ];
++
++  patchPhase = ''
++    mv pro2cmake.py ${pname}
++    ln -s ${pname} pro2cmake.py # for tests
++
++    cat >setup.py <<'EOF'
++    #! ${python3.interpreter}
++    from distutils.core import setup
++    setup(
++      name='${pname}',
++      version='${version}',
++      #packages=['distutils', 'distutils.command'],
++      scripts=['${pname}'],
++    )
++    EOF
++
++    # fix: read-only filesystem
++    sed -i 's|cache_path = get_cache_location()|cache_path = "/tmp/${pname}-cache.json"|' condition_simplifier_cache.py
++
++    # copy dependencies
++    mkdir -p $out/bin
++    for f in *.py
++    do
++      cp $f $out/bin/
++    done
++    chmod -x $out/bin/*.py
++
++    # fix tests
++    export HOME=/tmp
++  '';
++
++  # use original name as alias
++  postInstall = ''
++    rm $out/bin/pro2cmake.py
++    ln -s ${pname} $out/bin/pro2cmake.py
++  '';
++
++  meta = with lib; {
++    description = "Convert simple QMake projects to CMake";
++    longDescription = ''
++      This tool can only convert *simple* qmake projects.
++      More complex qmake projects must be converted by hand
++    '';
++    homepage = "https://www.qt.io/";
++    license = with licenses; [ fdl13 gpl2 lgpl21 lgpl3 ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ milahu ];
++  };
++}
