@@ -1,78 +1,92 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] qt6.qtbase: make patches optional
-Date: Sat, 16 Oct 2021 14:45:27 +0000
-Message-ID: <141883.patch.38b061d7912d@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] openvg.shivavg: update src, lint nix TODO rebase fixup c2c3d25
+Date: Sat, 16 Oct 2021 14:45:28 +0000
+Message-ID: <141883.patch.50e94b9f2fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/38b061d7912df060574ba52b614cbee8a6c69f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/50e94b9f2fa1d1aab1eb94305620ed059b3b2d62
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/modules/qtbase.nix         | 39 +------------------
- 1 file changed, 1 insertion(+), 38 deletions(-)
+ pkgs/development/libraries/openvg/default.nix | 38 ++++++++++---------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index 57b6af879465..ad9f8573b091 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib
--, src, patches, version, qtCompatVersion
-+, src, patches ? [], version, qtCompatVersion
+diff --git a/pkgs/development/libraries/openvg/default.nix b/pkgs/development/libraries/openvg/default.nix
+index 7c80f6444f40..59976a85714c 100644
+--- a/pkgs/development/libraries/openvg/default.nix
++++ b/pkgs/development/libraries/openvg/default.nix
+@@ -1,3 +1,5 @@
++# TODO add amanithvg
++
+ { lib
+ , stdenv
+ , fetchFromGitHub
+@@ -16,36 +18,37 @@
+ }:
  
- , coreutils, bison, flex, gdb, gperf, lndir, perl, pkg-config, python3
- , python3Packages # debug: split ninja build
-@@ -953,7 +953,6 @@ else (qtbaseDrv // stdenv.mkDerivation rec {
+ rec {
+-  shivavg = stdenv.mkDerivation rec {
++  shivavg =
++  let
++    owner = "vpxyz";
++    repo = "ShivaVG";
++    rev = "35e58010f3662b21b6632bbe55988dc18070534c";
++    sha256 = "1TGKdXUKZ35tft0fA+IvKP4668rZM/PvYDmcgcb33RQ=";
++  in
++  stdenv.mkDerivation rec {
+     pname = "shivavg";
+-    version = "0.2.1-e0da003";
++    version = "0.2.1-${builtins.substring 0 7 rev}";
  
+     nativeBuildInputs = [ cmake ];
  
+     buildInputs = [
+       libGLU
+       freeglut
+-      libglvnd # GL/glx.h
++      libglvnd
+       glew
+       libjpeg
+-      xlibs.libX11 # X11/Xlib.h for GL/glx.h
++      xlibs.libX11
+     ];
  
--
-     # TODO refactor. same code in qtbase.nix and qtModule.nix
-     echo "patching output paths in cmake files ..."
-     (
-@@ -1022,40 +1021,4 @@ else (qtbaseDrv // stdenv.mkDerivation rec {
-     echo "bin = $bin"
-     echo "dev = $dev"
-   '';
--
--/*
--
--latest output paths
--cached build: qtbaseDrv = /nix/store/6kzvlblkjj8dii3yivdnsl21rrqxwj2c-qtbase-6.2.0
--#out = /nix/store/al1dbwbprm5mrmpa9z8fbfkx9nshiah5-qtbase-6.2.0
-- out = /nix/store/12h9m18mvzhvcsh57h58ysjayikis3yw-qtbase-6.2.0
-- bin = /nix/store/v5l20vmiikp18asfs45bjxqnzaif0ygd-qtbase-6.2.0-bin
-- dev = /nix/store/klkjkrq1livbw8yzfyy7blv4zcyfqrv0-qtbase-6.2.0-dev
--
--
--nix-locate lib/libQt5Core.so.5.14.2
--libsForQt514.qt5.qtbase.out                   5,877,576 x /nix/store/r9dhw881gg1ql16m90w8lad57wyvbqbw-qtbase-5.14.2/lib/libQt5Core.so.5.14.2
--libsForQt514.full.out                                 0 s /nix/store/jxhqm8c8gbmn5rkx377vdvajq8xjg271-qt-full-5.14.2/lib/libQt5Core.so.5.14.2
--
--nix-locate Qt5CoreConfig.cmake
--libsForQt514.qt5.qtbase.dev                       8,126 r /nix/store/qhd5yxq9ll8nc92yfplgpnm1yqpj3pzn-qtbase-5.14.2-dev/lib/cmake/Qt5Core/Qt5CoreConfig.cmake
--
--FIXME set _IMPORT_PREFIX in qtbase-6.2.0-dev/lib/cmake/Qt6Core/Qt6CoreTargets-release.cmake
--old: $dev = /nix/store/g4pqvwxjq8yicd6irz9zg8d2fb3s1lrf-qtbase-6.2.0-dev
--new: $out = /nix/store/12h9m18mvzhvcsh57h58ysjayikis3yw-qtbase-6.2.0
--
--*/
--
--
--/*
--qt6 in gentoo https://github.com/gentoo/qt/pull/224
--
--tests go to share/qt6/tests
--
--	QT6_DATADIR=${QT6_PREFIX}/share/qt6
--	QT6_DOCDIR=${QT6_PREFIX}/share/qt6-doc
--	QT6_TRANSLATIONDIR=${QT6_DATADIR}/translations
--	QT6_EXAMPLESDIR=${QT6_DATADIR}/examples
--	QT6_TESTSDIR=${QT6_DATADIR}/tests
--*/
- })
+     src = fetchFromGitHub {
+-      /*
+-      owner = "vpxyz";
+-      repo = "ShivaVG";
+-      rev = "e0da00336ae731ad76d93312a8542a079a39cd9d";
+-      sha256 = "IrzIMggjwoEppJ0pL+vrPbRpo3anvxt/784AZYD5eXo=";
+-      */
+-      # https://github.com/vpxyz/ShivaVG/pull/4
+-      owner = "milahu";
+-      repo = "ShivaVG";
+-      rev = "a30c5bce2c6ca0d17f230b6c65687e452536f90a";
+-      sha256 = "stMJ8e02q+shZAsfCD9rC7CVnoVcs9gGH7Ym92PJHB0=";
++      inherit owner repo rev sha256;
+     };
+ 
+-    cmakeFlags = [ "-DBUILD_ALL_EXAMPLES=no" ]; # 20 seconds vs 320 seconds
++    cmakeFlags = [
++      "-DSHARED_LIBRARY_NAME=ShivaVG"
++      "-DSTATIC_LIBRARY_NAME=ShivaVG"
++      # default is OpenVG
++    ];
+ 
+     meta = with lib; {
+       description = "OpenVG implementation, based on OpenGL";
+@@ -73,8 +76,7 @@ rec {
+ 
+     nativeBuildInputs = [ autoconf automake libtool ];
+     buildInputs = [
+-      # TODO libGL -> libglvnd?
+-      libGL
++      libglvnd
+       libGLU
+       glew
+     ];
