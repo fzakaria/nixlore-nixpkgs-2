@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.6_=E2=86=92_0.10.7?=
-Date: Sat, 16 Oct 2021 18:30:01 +0000
-Message-ID: <141893.c944977101@nixpkgs.nixlore.dev>
-In-Reply-To: <141893@nixpkgs.nixlore.dev>
-References: <141893@nixpkgs.nixlore.dev>
+Subject: Re: Why does libreoffice needs a wrapper that launches dbus if needed?
+Date: Sat, 16 Oct 2021 18:32:03 +0000
+Message-ID: <141600.c944977539@nixpkgs.nixlore.dev>
+In-Reply-To: <141600@nixpkgs.nixlore.dev>
+References: <141600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141893#issuecomment-944977101
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141600#issuecomment-944977539
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> Well, lack of DBus leads to quite unobvious failure modes, so it's better to start a local instance if there is no global one. And it actually conditionally starts something, not just sets a variable, so I think it could be in its own wrapper for simpler debugging. And Nixpkgs is not only for NixOS with KDE.
+> ```
+> $ cat $(nix-build -A libreoffice-unwrapped)/bin/soffice
+> ```
+> Besides dbus, there's `JAVA_HOME` environment variable set there, which we can set in [`default.nix`]([`master`/pkgs/applications/office/libreoffice/default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/office/libreoffice/default.nix)) with `makeWrapper`'s `--set-default`.
+> Yeah, that could probably be moved to unwrapped.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-141893-to-release-21.05 origin/release-21.05
-cd .worktree/backport-141893-to-release-21.05
-git checkout -b backport-141893-to-release-21.05
-ancref=$(git merge-base 21e0cbf97d21688f1b80667a4b42089bcde46eaf 16c505e87e4724a4488c5a1a96316374c6dc3ab3)
-git cherry-pick -x $ancref..16c505e87e4724a4488c5a1a96316374c6dc3ab3
-```
+Fair enough. It would have been nice to prevent double wrapping though, but it's not that important to me personally. Maybe I'll open a PR that will fix that.. Thanks for the reply.
