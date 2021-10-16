@@ -1,15 +1,17 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waf: fix cross-compiling by not overriding python in all-packages.nix
-Date: Sat, 16 Oct 2021 03:56:08 +0000
-Message-ID: <141821.c944850579@nixpkgs.nixlore.dev>
-In-Reply-To: <141821@nixpkgs.nixlore.dev>
-References: <141821@nixpkgs.nixlore.dev>
+Subject: Re: (luksroot.nix) Add an option to request a pin when unlocking FIDO2 authenticator
+Date: Sat, 16 Oct 2021 03:59:34 +0000
+Message-ID: <141824.c944850894@nixpkgs.nixlore.dev>
+In-Reply-To: <141824@nixpkgs.nixlore.dev>
+References: <141824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141821#issuecomment-944850579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141824#issuecomment-944850894
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+relevant code: https://github.com/NixOS/nixpkgs/blob/f0869742a4c475442b9bfaf29e4e01845c00e19d/nixos/modules/system/boot/luksroot.nix#L418
+
+person who added it: @mmahut
