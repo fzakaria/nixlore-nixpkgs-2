@@ -1,84 +1,89 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] qt6.qtModule: replace _IMPORT_PREFIX with nix output paths
-Date: Sat, 16 Oct 2021 14:45:02 +0000
-Message-ID: <141883.patch.f025d6f94aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] qimgv: qt5to6 WIP runtime error: plugin wayland is not found
+Date: Sat, 16 Oct 2021 14:45:03 +0000
+Message-ID: <141883.patch.0f54390bfbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/f025d6f94aa4a980d1c6664ec00b6c0116ebf480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/0f54390bfbf5f29b941793c36c57483311fe4729
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/qtModule.nix | 40 ++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ pkgs/applications/graphics/qimgv/default.nix | 20 +++++++++++++++++++-
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/qtModule.nix b/pkgs/development/libraries/qt-6/qtModule.nix
-index 48590f9ff8a4..554df04f23f1 100644
---- a/pkgs/development/libraries/qt-6/qtModule.nix
-+++ b/pkgs/development/libraries/qt-6/qtModule.nix
-@@ -22,7 +22,9 @@ mkDerivation (args // {
-   outputs = args.outputs or [ "out" "dev" ];
-   setOutputFlags = args.setOutputFlags or false;
+diff --git a/pkgs/applications/graphics/qimgv/default.nix b/pkgs/applications/graphics/qimgv/default.nix
+index deed3d3b8882..b70a65e8149e 100644
+--- a/pkgs/applications/graphics/qimgv/default.nix
++++ b/pkgs/applications/graphics/qimgv/default.nix
+@@ -10,6 +10,8 @@
+ , mpv
+ , opencv4
+ , qtbase
++, libglvnd, libxkbcommon, vulkan-headers # TODO should be inherited from qtbase
++, qt5compat
+ , qtimageformats
+ , qtsvg
+ }:
+@@ -19,6 +21,7 @@ mkDerivation rec {
+   version = "1.0.2";
+ 
+   src = fetchFromGitHub {
++    name = "${pname}-${version}-source";
+     owner = "easymodo";
+     repo = pname;
+     rev = "v${version}";
+@@ -35,10 +38,17 @@ mkDerivation rec {
+     mpv
+     opencv4
+     qtbase
++    libglvnd libxkbcommon vulkan-headers
++    qt5compat
+     qtimageformats
+     qtsvg
+   ];
  
 +  # FIXME only needed for qt6
-   # set attributes for qt-6/hooks/qmake-hook.sh
++  # set attributes for qt-6/hooks/qmake-hook.sh
 +  # TODO better. we do not want to set this for every libsForQt6.callPackage target
-   inherit (self.qtbase) qtDocPrefix qtQmlPrefix qtPluginPrefix;
- 
-   preHook = ''
-@@ -38,6 +40,7 @@ mkDerivation (args // {
- 
-   dontWrapQtApps = args.dontWrapQtApps or true;
- 
-+  # TODO verify for qt6: patching of pkgconfig files
-   postFixup = ''
-     if [ -d "''${!outputDev}/lib/pkgconfig" ]; then
-         find "''${!outputDev}/lib/pkgconfig" -name '*.pc' | while read pc; do
-@@ -48,6 +51,43 @@ mkDerivation (args // {
-         done
-     fi
- 
-+    # TODO refactor. same code in qtbase.nix
-+    echo "patching output paths in cmake files ..."
-+    (
-+    cd $dev/lib/cmake
-+    moduleNAME="${lib.toUpper pname}"
-+    outEscaped=$(echo $out | sed 's,/,\\/,g')
-+    devEscaped=$(echo $dev | sed 's,/,\\/,g')
-+    if [ -n "$bin" ]; then
-+    binEscaped=$(echo $bin | sed 's,/,\\/,g') # optional plugins
-+    else binEscaped=""; fi
++  inherit (qtbase) qtDocPrefix qtQmlPrefix qtPluginPrefix;
 +
-+    # TODO build the perlRegex string with nix?
-+    perlRegex="s/^# Compute the installation prefix relative to this file\..*?set\(_IMPORT_PREFIX \"\"\)\nendif\(\)/# NixOS was here\nset(_''${moduleNAME}_NIX_OUT \"$outEscaped\")\nset(_''${moduleNAME}_NIX_DEV \"$devEscaped\")\nset(_''${moduleNAME}_NIX_BIN \"$binEscaped\")/s;"
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?include/\\\''${_''${moduleNAME}_NIX_DEV}\/include/g;"
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?libexec/\\\''${_''${moduleNAME}_NIX_DEV}\/libexec/g;" # both in $dev and $out, should be only in $dev, maybe
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?lib/\\\''${_''${moduleNAME}_NIX_OUT}\/lib/g;" # must come after libexec
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?plugins/\\\''${_''${moduleNAME}_NIX_BIN}\/lib\/qt-${version}\/plugins/g;"
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?bin/\\\''${_''${moduleNAME}_NIX_DEV}\/bin/g;"
-+    perlRegex+="s/\\\''${_IMPORT_PREFIX}\/(\.\/)?mkspecs/\\\''${_''${moduleNAME}_NIX_OUT}\/mkspecs/g;" # should be in $dev, maybe
-+    perlRegex+="s/set\(_IMPORT_PREFIX\)/set(_''${moduleNAME}_NIX_OUT)\nset(_''${moduleNAME}_NIX_DEV)\nset(_''${moduleNAME}_NIX_BIN)/g;"
-+
-+    echo "debug: perlRegex = $perlRegex"
-+    find . -name '*.cmake' -exec perl -00 -p -i -e "$perlRegex" '{}' \;
-+    echo "rc of find = $?" # zero when perl returns nonzero?
-+    # FIXME catch errors from perl: find -> xargs
-+    echo "patching output paths in cmake files done"
-+
-+    echo "verify that all _IMPORT_PREFIX are replaced ..."
-+    matches="$(find . -name '*.cmake' -exec grep -HnF _IMPORT_PREFIX '{}' \;)"
-+    if [ -n "$matches" ]; then
-+      echo "fatal: _IMPORT_PREFIX was not replaced in:"
-+      echo "$matches"
-+      exit 1
-+    fi
-+    echo "verify that all _IMPORT_PREFIX are replaced done"
-+    )
-+
-     moveQtDevTools
+   postPatch = ''
+     sed -i "s@/usr/bin/mpv@${mpv}/bin/mpv@" \
+       qimgv/settings.cpp
+@@ -50,8 +60,16 @@ mkDerivation rec {
+     "--prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib"
+   ];
  
-     ${args.postFixup or ""}
++  # FIXME qt6: set this automatically when adding buildInputs = [ qtsvg qt5compat ]
++  preConfigure = ''
++    export QT_ADDITIONAL_PACKAGES_PREFIX_PATH="${qtsvg.dev}:${qt5compat.dev}"
++  '';
++
++  # FIXME qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
++  # "" should be the QT_PLUGIN_PATH, which is set in the wrapper for qimgv
++
+   meta = with lib; {
+-    description = "A Qt5 image viewer with optional video support";
++    description = "A Qt image viewer with optional video support";
+     homepage = "https://github.com/easymodo/qimgv";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5996e960014..cea017214558 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28483,7 +28483,7 @@ with pkgs;
+ 
+   qjackctl = libsForQt5.callPackage ../applications/audio/qjackctl { };
+ 
+-  qimgv = libsForQt5.callPackage ../applications/graphics/qimgv { };
++  qimgv = libsForQt6.callPackage ../applications/graphics/qimgv { };
+ 
+   qlandkartegt = libsForQt514.callPackage ../applications/misc/qlandkartegt {
+     gdal = gdal.override {
