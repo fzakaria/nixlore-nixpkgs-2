@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.6_=E2=86=92_0.10.7?=
-Date: Sat, 16 Oct 2021 18:25:49 +0000
-Message-ID: <141893.merged.1634408749@nixpkgs.nixlore.dev>
-In-Reply-To: <141893@nixpkgs.nixlore.dev>
-References: <141893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: init at 15.5.4
+Date: Sat, 16 Oct 2021 18:25:51 +0000
+Message-ID: <141815.rc730296608@nixpkgs.nixlore.dev>
+In-Reply-To: <141815.patch.9889c07eb3c6@nixpkgs.nixlore.dev>
+References: <141815@nixpkgs.nixlore.dev> <141815.patch.9889c07eb3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141815#discussion_r730296608
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd435dcda7a5778a43dd746787ea9b93d4cf9f30.
+> diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+> @@ -0,0 +1,73 @@
+> +{ lib
+
+> [Arguments should be listed in the order they are used, with the exception of lib, which always goes first.](https://nixos.org/manual/nixpkgs/unstable/#sec-syntax)
