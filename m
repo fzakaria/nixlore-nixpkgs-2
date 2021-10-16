@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added support for TPM to OVMF
-Date: Sat, 16 Oct 2021 17:46:38 +0000
-Message-ID: <141236.merged.1634406398@nixpkgs.nixlore.dev>
-In-Reply-To: <141236@nixpkgs.nixlore.dev>
-References: <141236@nixpkgs.nixlore.dev>
+Subject: Re: Unstable pulumi gcp plugin SHA mismatch
+Date: Sat, 16 Oct 2021 17:47:19 +0000
+Message-ID: <141271.c944966196@nixpkgs.nixlore.dev>
+In-Reply-To: <141271@nixpkgs.nixlore.dev>
+References: <141271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141271#issuecomment-944966196
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdec961ebd8e4d92ad2605513092baf39d078ebe.
+@t0yv0 FYI
