@@ -1,17 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flatpak:_1.10.2_=E2=86=92_1.12.2?=
-Date: Sat, 16 Oct 2021 22:44:26 +0000
-Message-ID: <141913.c945017055@nixpkgs.nixlore.dev>
-In-Reply-To: <141913@nixpkgs.nixlore.dev>
-References: <141913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2021-10-15
+Date: Sat, 16 Oct 2021 23:12:37 +0000
+Message-ID: <141684.rc730325192@nixpkgs.nixlore.dev>
+In-Reply-To: <141684.patch.c634cfdbe992@nixpkgs.nixlore.dev>
+References: <141684@nixpkgs.nixlore.dev> <141684.patch.c634cfdbe992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141913#issuecomment-945017055
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#discussion_r730325192
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, forgot about that. Merged now.
+> diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
+> @@ -43,6 +43,9 @@ buildPythonPackage rec {
+>      importlib-metadata
+>    ];
+>  
+> +  # Tests fail on Python 3.7 due to importlib using a deprecated interface
+> +  doCheck = !(pythonOlder "3.8");
 
-Now the only thing remaining is the tests (`nix-build nixos/tests/installed-tests -A flatpak`). We will need the test part of the deleted patch.
+```suggestion
+  doCheck = pythonAtLeast "3.8";
+```
+
+fwiw
