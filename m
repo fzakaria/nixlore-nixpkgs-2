@@ -1,37 +1,70 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ipe: add desktop file
-Date: Sat, 16 Oct 2021 13:46:33 +0000
-Message-ID: <141879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ipe: add desktop file
+Date: Sat, 16 Oct 2021 13:46:34 +0000
+Message-ID: <141879.patch.e095dcccd037@nixpkgs.nixlore.dev>
+In-Reply-To: <141879@nixpkgs.nixlore.dev>
+References: <141879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141879/commits/e095dcccd037d4de5229e354e47979f908d1d93b
 X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Ipe package does not currently contain a `.desktop` file, which is specified as a [TODO](https://github.com/NixOS/nixpkgs/blob/2d8959825023f296637432b067c4085c1a6a15ac/pkgs/applications/graphics/ipe/default.nix#L53). This PR adds such an entry, using the icon bundled with the program.
-
-cc @ttuegel
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141879
-base-commit: 6605999f19d2d130bc59159d45db006f84639c31
+ pkgs/applications/graphics/ipe/default.nix | 26 ++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ipe/default.nix b/pkgs/applications/graphics/ipe/default.nix
+index 72c79d7dc501..cb5ea29a7f9d 100644
+--- a/pkgs/applications/graphics/ipe/default.nix
++++ b/pkgs/applications/graphics/ipe/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , mkDerivation
++, makeDesktopItem
+ , fetchurl
+ , pkg-config
++, copyDesktopItems
+ , cairo
+ , freetype
+ , ghostscript
+@@ -26,7 +28,7 @@ mkDerivation rec {
+ 
+   sourceRoot = "${pname}-${version}/src";
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config copyDesktopItems ];
+ 
+   buildInputs = [
+     cairo
+@@ -50,7 +52,27 @@ mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  # TODO: make .desktop entry
++  desktopItems = [
++    (makeDesktopItem
++      {
++        name = pname;
++        desktopName = "Ipe";
++        genericName = "Drawing editor";
++        comment = "A drawing editor for creating figures in PDF format";
++        exec = "ipe";
++        icon = "ipe";
++        categories = "Graphics;Qt;";
++        extraDesktopEntries = {
++          StartupWMClass = "ipe";
++          StartupNotify = "true";
++        };
++      })
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/icons/hicolor/128x128/apps
++    ln -s $out/share/ipe/${version}/icons/icon_128x128.png $out/share/icons/hicolor/128x128/apps/ipe.png
++  '';
+ 
+   meta = with lib; {
+     description = "An editor for drawing figures";
