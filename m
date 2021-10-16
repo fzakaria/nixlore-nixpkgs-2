@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-lsp-ts-utils: init at 2021-10-16
-Date: Sat, 16 Oct 2021 22:24:03 +0000
-Message-ID: <141916.merged.1634423043@nixpkgs.nixlore.dev>
-In-Reply-To: <141916@nixpkgs.nixlore.dev>
-References: <141916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: Remove compatibility patch for Plasma
+Date: Sat, 16 Oct 2021 22:24:45 +0000
+Message-ID: <141881.c945015313@nixpkgs.nixlore.dev>
+In-Reply-To: <141881@nixpkgs.nixlore.dev>
+References: <141881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141916
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141881#issuecomment-945015313
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3d21f28910cc5e29a7c636ab6691442c96a8893.
+I tried building `nixosTests.plasma5` on this PR, but it fails to build due to the build of `/nix/store/fqm5myr4vd38abzs5wq7p7bf2xbnh7za-python3.9-afdko-3.5.1` failing.
+
+Did you test this on your machine somehow?
