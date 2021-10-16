@@ -1,67 +1,44 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] qt6: bugfix in split-build-install.import.sh
-Date: Sat, 16 Oct 2021 14:45:38 +0000
-Message-ID: <141883.patch.b5bd2afd3cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] qt6.qtbase: fix configureFlags
+Date: Sat, 16 Oct 2021 14:45:39 +0000
+Message-ID: <141883.patch.91e89b1a86cf@nixpkgs.nixlore.dev>
 In-Reply-To: <141883@nixpkgs.nixlore.dev>
 References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/b5bd2afd3cfe9e88c71384ad6572f5531cb2eafc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883/commits/91e89b1a86cfa8575d3a27bc7dd7c314b58f2fa8
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qt-6/split-build-install.import.sh        | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ .../development/libraries/qt-6/modules/qtbase.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/split-build-install.import.sh b/pkgs/development/libraries/qt-6/split-build-install.import.sh
-index d5b8dc33b095..fa6e2ccc79e9 100644
---- a/pkgs/development/libraries/qt-6/split-build-install.import.sh
-+++ b/pkgs/development/libraries/qt-6/split-build-install.import.sh
-@@ -34,10 +34,9 @@ splitBuildInstallImport() {
-   regexList=()
-   isFirst=true
-   for o in $outputs; do
--    k=${o}Hash
--    h=${!k}
--    if $isFirst; then isFirst=false; else regex+='|'; fi
--    regex="s,$outHash$suffixEscaped,$outHashNew$suffix,g"
-+    a=${o}Hash
-+    b=${o}HashNew
-+    regex="s,${!a}$suffixEscaped,${!b}$suffix,g"
-     echo "  $o: $regex"
-     regexList+=("$regex")
-   done
-@@ -63,9 +62,7 @@ splitBuildInstallImport() {
-     done
-   )
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+index d9bb9018e63c..c54a488acc63 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+@@ -311,9 +311,18 @@ qtbaseDrv = stdenv.mkDerivation rec {
  
--  # this is working
--  #if false; then
--  if true; then
-+  if false; then
-     # debug: verify patched output paths (slow)
-     regex=".{50}("
-     isFirst=true
-@@ -82,9 +79,9 @@ splitBuildInstallImport() {
+   # TODO Remove obsolete and useless flags once the build will be totally mastered
+   configureFlags = [
+-    "-plugindir $(out)/$(qtPluginPrefix)"
+-    "-qmldir $(out)/$(qtQmlPrefix)"
+-    "-docdir $(out)/$(qtDocPrefix)"
++    # TODO verify: `qmake -query QT_INSTALL_HEADERS` should return $dev/include, qmake should find qt headers
++    # TODO try to remove the cmake/qmake patches
++    "-prefix" "$(out)" # required to set other paths https://bugreports.qt.io/browse/QTBUG-33995
++    # TODO test: "-prefix" "/"
++    # plugindir: $(out) or $(bin)?
++    "-plugindir" "$(out)/$(qtPluginPrefix)"
++    "-qmldir" "$(out)/$(qtQmlPrefix)"
++    "-docdir" "$(out)/$(qtDocPrefix)"
++    "-libdir" "$(out)/lib"
++    "-bindir" "$(bin)/bin"
++    "-headerdir" "$(dev)/include"
++    #"-hostdatadir $(dev)" # Data used by qmake. $(dev) or $(out)?
  
-     grepResult="$(find /build -type f -not -path /build/env-vars -exec grep -HnEa "$regex" '{}' \;)"
-     if [ -n "$grepResult" ]; then
--      echo "splitBuildInstallImport: fatal error: some hashes were not replaced:"
--      echo "$grepResult"
--      exit 1
-+    echo "splitBuildInstallImport: fatal error: some hashes were not replaced:"
-+    echo "$grepResult"
-+    exit 1
-     fi
- 
-     echo "splitBuildInstallImport: debug: diff cmake_install.cmake:"
-@@ -92,6 +89,4 @@ splitBuildInstallImport() {
-   fi
- 
-   cd /build/$sourceRoot/build
--
--  set -o xtrace
- }
+     "-verbose"
+     "-confirm-license"
