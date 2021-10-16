@@ -1,15 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Sat, 16 Oct 2021 18:55:43 +0000
-Message-ID: <141650.c944983329@nixpkgs.nixlore.dev>
-In-Reply-To: <141650@nixpkgs.nixlore.dev>
-References: <141650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.05]_alpine:_2.24_=E2=86=92_2.2?= =?utf-8?q?5?=
+Date: Sat, 16 Oct 2021 18:56:20 +0000
+Message-ID: <141900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#issuecomment-944983329
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141900
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.1.3 is out.
+Bot-based backport to `release-21.05`, triggered by a label in #141896.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141900
+base-commit: 2ec14d6c79134135edf49b718737c9246c71daef
