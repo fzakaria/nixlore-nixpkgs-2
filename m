@@ -1,36 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ckie" <me@ronthecookie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] nvidia_x11_beta: 456.27 -> 495.29.05
-Date: Sat, 16 Oct 2021 21:54:33 +0000
-Message-ID: <141920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia_x11_beta: 465.31 -> 472.42.01
+Date: Sat, 16 Oct 2021 21:54:34 +0000
+Message-ID: <141920.patch.b67e6edb6952@nixpkgs.nixlore.dev>
+In-Reply-To: <141920@nixpkgs.nixlore.dev>
+References: <141920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141920/commits/b67e6edb695217a02a41b4a3c30dfb1d7ff2a25a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport beta bumps to nvidia drivers. Should allow for new gbm backend.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3b5153599756c9b6c7d8f1f380a5409f94b295e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141920
-base-commit: 3f7c00fe13ae64e134e751744d27c05517162af6
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index c818063e0d3d..7dccdccaf7b8 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -27,10 +27,10 @@ rec {
+     else legacy_390;
+ 
+   beta = generic {
+-    version = "465.31";
+-    sha256_64bit = "YAjQAckzWGMEnDOOe6arlkBvT3rzFCeqjBjG0ncnLNo=";
+-    settingsSha256 = "33zHXxfG/t6REbHqhYjzBhtuus7jP34r2wK90sBT9vE=";
+-    persistencedSha256 = "1r/QqjOxg6836mQ46hNsPscKliNAtpN9xW6M++02woY=";
++    version = "470.42.01";
++    sha256_64bit = "04w9nmi3vyww07pmgbd2r1x37s5p6xiy4qg9s06a1kjwzpm59xfd";
++    settingsSha256 = "Ohbkm7j0/V0kzcxfsHujBkrdnaefneoLutf2Rju2hIQ=";
++    persistencedSha256 = "1gfj4ffkidbhgjzdi6sv2sngdcb27w7b0rvfnj129rs36mcxy02j";
+   };
+ 
+   # Vulkan developer beta driver
