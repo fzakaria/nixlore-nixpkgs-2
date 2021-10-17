@@ -1,31 +1,28 @@
 From: "MoritzBoehme" <mr.x@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] synology-drive: use libsForQt5 instead of qt5
-Date: Sun, 17 Oct 2021 11:20:57 +0000
-Message-ID: <141977.patch.603d74c2e447@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] synology-drive: fixes missing mkDerivation
+Date: Sun, 17 Oct 2021 11:20:58 +0000
+Message-ID: <141977.patch.fbe969c6c246@nixpkgs.nixlore.dev>
 In-Reply-To: <141977@nixpkgs.nixlore.dev>
 References: <141977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141977/commits/603d74c2e4472f0b29e11239d61f3355fbae5c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141977/commits/fbe969c6c24612b8a5199cd49cce2adf5a714e62
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
+ pkgs/applications/networking/synology-drive/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40fd1ba03387..6c87a3cb31fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26728,7 +26728,7 @@ with pkgs;
-     mlt-qt5 = libsForQt514.mlt;
-   };
+diff --git a/pkgs/applications/networking/synology-drive/default.nix b/pkgs/applications/networking/synology-drive/default.nix
+index 4039e9f9d1ae..20b0f1168cb3 100644
+--- a/pkgs/applications/networking/synology-drive/default.nix
++++ b/pkgs/applications/networking/synology-drive/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, autoPatchelfHook, dpkg, glibc, gnome }:
++{ lib, mkDerivation, fetchurl, autoPatchelfHook, dpkg, glibc, gnome }:
  
--  synology-drive = callPackage ../applications/networking/synology-drive { };
-+  synology-drive = libsForQt5.callPackage ../applications/networking/synology-drive { };
- 
-   taxi = callPackage ../applications/networking/ftp/taxi { };
- 
+ mkDerivation rec {
+   pname = "synology-drive";
