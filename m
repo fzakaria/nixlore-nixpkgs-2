@@ -1,19 +1,38 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: FB_SIMPLE
-Date: Sun, 17 Oct 2021 21:56:52 +0000
-Message-ID: <142015.c945201553@nixpkgs.nixlore.dev>
-In-Reply-To: <142015@nixpkgs.nixlore.dev>
-References: <142015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/libvirtd: refactor module
+Date: Sun, 17 Oct 2021 21:59:59 +0000
+Message-ID: <142032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142015#issuecomment-945201553
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142032
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be an issue:
+###### Motivation for this change
 
- - https://github.com/NixOS/nixpkgs/blob/e90bc337f0151c52c14a0f8d7c25e8c95d35bd9e/nixos/modules/profiles/all-hardware.nix#L62-L63
+Move all `virtualisation.libvirtd.qemu*` options to a `virtualisation.libvirtd.qemu` submodule.
 
-We'll need to apply this only for older than 5.14 kernels.
+Also for consistency, add `virtualisation.libvirtd.qemu.swtpm.package` (only new option during this refactor.)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142032
+base-commit: ab8489cc404462f4108c0735c7e33106917f82d9
