@@ -1,36 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update gnome extensions and remove manuall packaging for dash-to-dock
-Date: Sun, 17 Oct 2021 22:56:58 +0000
-Message-ID: <142037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnomeExtensions: auto-update
+Date: Sun, 17 Oct 2021 22:56:59 +0000
+Message-ID: <142037.patch.9cb9b011ac58@nixpkgs.nixlore.dev>
+In-Reply-To: <142037@nixpkgs.nixlore.dev>
+References: <142037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142037/commits/9cb9b011ac5843e7b8479dd477112b0c51d250e2
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gnome extensions and remove manual packaging for `dash-to-dock` to get the latest release `70` from <https://extensions.gnome.org/>.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142037
-base-commit: 073fe478e1ba748731d537bd38eac0969f503143
+ .../desktops/gnome/extensions/collisions.json |  4 +
+ .../gnome/extensions/extensionRenames.nix     |  2 +
+ .../desktops/gnome/extensions/extensions.json | 91 +++++++++++--------
+ 3 files changed, 57 insertions(+), 40 deletions(-)
+
+[nixlore: this patch is 531549 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9cb9b011ac5843e7b8479dd477112b0c51d250e2.patch
