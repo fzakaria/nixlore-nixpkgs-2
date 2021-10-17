@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fritzconnection: 1.7.0 -> 1.7.1
-Date: Sun, 17 Oct 2021 16:15:27 +0000
-Message-ID: <141984.c945152537@nixpkgs.nixlore.dev>
-In-Reply-To: <141984@nixpkgs.nixlore.dev>
-References: <141984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rates: init at 0.5.0
+Date: Sun, 17 Oct 2021 16:15:36 +0000
+Message-ID: <141998.r781466882@nixpkgs.nixlore.dev>
+In-Reply-To: <141998@nixpkgs.nixlore.dev>
+References: <141998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141984#issuecomment-945152537
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141998#pullrequestreview-781466882
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.fritzconnection
-- python39Packages.fritzconnection
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
