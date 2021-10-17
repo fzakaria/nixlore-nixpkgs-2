@@ -1,26 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: strip debug symbols (closure size)
-Date: Sun, 17 Oct 2021 12:45:35 +0000
-Message-ID: <141942.rc730409895@nixpkgs.nixlore.dev>
-In-Reply-To: <141942.patch.eefdd9ffb29f@nixpkgs.nixlore.dev>
-References: <141942@nixpkgs.nixlore.dev> <141942.patch.eefdd9ffb29f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pulsectl: 21.10.4 -> 21.10.5
+Date: Sun, 17 Oct 2021 12:46:24 +0000
+Message-ID: <141940.merged.1634474784@nixpkgs.nixlore.dev>
+In-Reply-To: <141940@nixpkgs.nixlore.dev>
+References: <141940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141942#discussion_r730409895
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141940
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -140,6 +140,10 @@ let
->          "INSTALL_MOD_PATH=\${out}"
->        ];
->  
-> +      postBuild = optionalString buildKernel ''
-> +         find . -name "*.ko" -print0 | xargs -0 -P$NIX_BUILD_CORES strip --strip-debug
-
-Is it guaranteed that `NIX_BUILD_CORES` will always be non-empty? Otherwise this might be better:
-```suggestion
-         find . -name "*.ko" -print0 | xargs -0 -P''${NIX_BUILD_CORES:-1} strip --strip-debug
-```
+Merged into master as 9c48d558f838c1c34abb1dcd43cce65c228461ef.
