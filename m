@@ -1,41 +1,36 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTest closure too big for headless tests
-Date: Sun, 17 Oct 2021 22:52:58 +0000
-Message-ID: <142036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update gnome extensions and remove manuall packaging for dash-to-dock
+Date: Sun, 17 Oct 2021 22:56:58 +0000
+Message-ID: <142037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142036
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142037
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
 
-NixOS tests include graphical bells and whistles by default.
-When the vm testing infrastructure is used out-of-tree, this causes more "build" dependencies to be downloaded than necessary.
-This pain is mostly felt in external projects, but will also speed up non-graphical tests within NixOS.
+Update gnome extensions and remove manual packaging for `dash-to-dock` to get the latest release `70` from <https://extensions.gnome.org/>.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Invoke `nixosTest` in an external project which uses its own commit of nixpkgs
-2. Observe that a bunch of graphical libs and tools are downloaded
+###### Things done
 
-### Expected behavior
-
-NixOS tests are non-graphical by default. Only graphical use results in download of graphical dependencies.
-
-### Notify maintainers
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - nixosTest
- - nixosTests
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142036
+GitHub: https://github.com/NixOS/nixpkgs/pull/142037
+base-commit: 073fe478e1ba748731d537bd38eac0969f503143
