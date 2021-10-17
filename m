@@ -1,68 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] python3Packages.pytest-httpx: 0.13.0 -> 0.14.0
-Date: Sun, 17 Oct 2021 11:01:09 +0000
-Message-ID: <141974.patch.201db55ade63@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] python3Packages.respx: 0.17.1 -> 0.18.2
+Date: Sun, 17 Oct 2021 11:01:10 +0000
+Message-ID: <141974.patch.ba6feaaca78c@nixpkgs.nixlore.dev>
 In-Reply-To: <141974@nixpkgs.nixlore.dev>
 References: <141974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974/commits/201db55ade6300749afdfcdeb81f1093ac5c587a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974/commits/ba6feaaca78cf08e98cb69ea8ba2f85d258f3a90
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-httpx/default.nix   | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/respx/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-httpx/default.nix b/pkgs/development/python-modules/pytest-httpx/default.nix
-index b0bc07b6c162..9bf48790ad78 100644
---- a/pkgs/development/python-modules/pytest-httpx/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpx/default.nix
-@@ -5,20 +5,26 @@
- , pytest
+diff --git a/pkgs/development/python-modules/respx/default.nix b/pkgs/development/python-modules/respx/default.nix
+index 0d7f509b4a0e..6eccac9e9144 100644
+--- a/pkgs/development/python-modules/respx/default.nix
++++ b/pkgs/development/python-modules/respx/default.nix
+@@ -1,24 +1,28 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, flask
+ , httpcore
+ , httpx
+-, flask
  , pytest-asyncio
  , pytestCheckHook
 +, pythonOlder
+ , starlette
+ , trio
  }:
  
  buildPythonPackage rec {
-   pname = "pytest-httpx";
--  version = "0.13.0";
-+  version = "0.14.0";
+   pname = "respx";
+-  version = "0.17.1";
++  version = "0.18.2";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "Colin-b";
-     repo = "pytest_httpx";
-     rev = "v${version}";
--    sha256 = "0lh7df3ysxmjzvx6242xb6qiwpfxrnj70kjmw5sndvzmy5dfpxfc";
-+    sha256 = "sha256-B95HJOQ0g/ZqKgrJWCRMXD8Z81S06nH/O/PgA4tdtnY=";
+     owner = "lundberg";
+     repo = pname;
+     rev = version;
+-    sha256 = "0w8idh6l2iq04ydz7r2qisq9jsxq8wszkx97kx4g3yjwg4ypvc6k";
++    sha256 = "sha256-JgXnR2WpVbENFePLK2W8z9RkEwsGxqs08pO2eIpPpZ0=";
    };
  
--  buildInputs = [ pytest ];
-+  buildInputs = [
-+    pytest
-+  ];
- 
    propagatedBuildInputs = [
-     httpx
-@@ -29,7 +35,14 @@ buildPythonPackage rec {
-     pytestCheckHook
+@@ -43,7 +47,9 @@ buildPythonPackage rec {
+     "test_pass_through"
    ];
  
--  pythonImportsCheck = [ "pytest_httpx" ];
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "httpx==0.20.*" "httpx"
-+  '';
-+
+-  pythonImportsCheck = [ "respx" ];
 +  pythonImportsCheck = [
-+    "pytest_httpx"
++    "respx"
 +  ];
  
    meta = with lib; {
-     description = "Send responses to httpx";
+     description = "Python library for mocking HTTPX";
