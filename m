@@ -1,28 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
-Date: Sun, 17 Oct 2021 12:51:43 +0000
-Message-ID: <141972.rc730410717@nixpkgs.nixlore.dev>
-In-Reply-To: <141972.patch.5044a4d9b531@nixpkgs.nixlore.dev>
-References: <141972@nixpkgs.nixlore.dev> <141972.patch.5044a4d9b531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] synology-drive: init at 3.0.1-12674
+Date: Sun, 17 Oct 2021 12:54:48 +0000
+Message-ID: <141977.rc730411155@nixpkgs.nixlore.dev>
+In-Reply-To: <141977.patch.fbe969c6c246@nixpkgs.nixlore.dev>
+References: <141977@nixpkgs.nixlore.dev> <141977.patch.fbe969c6c246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#discussion_r730410717
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141977#discussion_r730411155
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -31,7 +32,9 @@ rec {
->        license = [ licenses.mit licenses.asl20 ];
->      };
->  
-> +    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
->      buildInputs = [ bash ]
-> +      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
+> diff --git a/pkgs/applications/networking/synology-drive/default.nix b/pkgs/applications/networking/synology-drive/default.nix
+> @@ -0,0 +1,44 @@
+> +{ autoPatchelfHook, dpkg, fetchurl, glibc, lib, gnome, qt5, stdenv, }:
 
-Would prefer the `libgcc` derivation if it works here.
+> Arguments should be listed in the order they are used, with the exception of lib, which always goes first.
 
-```suggestion
-      ++ lib.optionals (!stdenv.isDarwin) [ libgcc zlib ]
-```
+See: https://nixos.org/manual/nixpkgs/unstable/#sec-syntax
