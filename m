@@ -1,15 +1,15 @@
-From: "garrison" <garrison@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ekam: init at 2021-09-18
-Date: Sun, 17 Oct 2021 00:52:11 +0000
-Message-ID: <141064.c945028887@nixpkgs.nixlore.dev>
-In-Reply-To: <141064@nixpkgs.nixlore.dev>
-References: <141064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: add qemuOvmfPackage option
+Date: Sun, 17 Oct 2021 01:05:25 +0000
+Message-ID: <141115.c945030023@nixpkgs.nixlore.dev>
+In-Reply-To: <141115@nixpkgs.nixlore.dev>
+References: <141115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141064#issuecomment-945028887
-X-GitHub-Login: garrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141115#issuecomment-945030023
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now addressed all comments and tested again locally.
+@sternenseemann Can you merge it?
