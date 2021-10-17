@@ -1,19 +1,37 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add musl patches
-Date: Sun, 17 Oct 2021 11:53:31 +0000
-Message-ID: <141980.c945100180@nixpkgs.nixlore.dev>
-In-Reply-To: <141980@nixpkgs.nixlore.dev>
-References: <141980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yeelight: 0.7.7 -> 0.7.8
+Date: Sun, 17 Oct 2021 11:57:20 +0000
+Message-ID: <141986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#issuecomment-945100180
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141986
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Who will be in charge of rebasing these? I certainly won't be doing that. A regular Systemd upgrade is already very involved for us.
+###### Motivation for this change
+Update to latest upstream release 0.7.8
 
-"They should not block future systemd upgrades."
+Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md
 
-Just like with many other packages this _will_ break regularly on systemd upgrades, but that's fine. You don't have to care about these patches at all. Some musl user (most of which are already very involved with distro development) will submit an update once the rebased patchset is available in OpenEmbedded.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141986
+base-commit: 091567a3363b1999bb9216e5779c827592db651c
