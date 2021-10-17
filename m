@@ -1,20 +1,21 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [pkgs.clapper] JS ERROR: Error: Requiring Soup, version 2.4:
-Date: Sun, 17 Oct 2021 10:28:37 +0000
-Message-ID: <141937.c945088153@nixpkgs.nixlore.dev>
-In-Reply-To: <141937@nixpkgs.nixlore.dev>
-References: <141937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytradfri: 7.0.7 -> 7.1.0
+Date: Sun, 17 Oct 2021 10:33:52 +0000
+Message-ID: <141948.c945088870@nixpkgs.nixlore.dev>
+In-Reply-To: <141948@nixpkgs.nixlore.dev>
+References: <141948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141937#issuecomment-945088153
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141948#issuecomment-945088870
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`clapper` works fine for me on my amd64 desktop, but I can reproduce your error on my Pinephone.
+Result of `nixpkgs-review pr 141948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> It seems missing a build deps appstream-glib & a runtime deps libsoup.
-> If the mantainer agrees, I can do a PR : )
+  3 packages built:
 
-Sounds good to me! :)
+- home-assistant
+- python38Packages.pytradfri
+- python39Packages.pytradfri
