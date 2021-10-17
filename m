@@ -1,22 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapper: add missing deps
-Date: Sun, 17 Oct 2021 13:09:58 +0000
-Message-ID: <141985.rc730413207@nixpkgs.nixlore.dev>
-In-Reply-To: <141985.patch.9763f0b83f95@nixpkgs.nixlore.dev>
-References: <141985@nixpkgs.nixlore.dev> <141985.patch.9763f0b83f95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: fix source revision reference
+Date: Sun, 17 Oct 2021 13:10:26 +0000
+Message-ID: <141979.merged.1634476226@nixpkgs.nixlore.dev>
+In-Reply-To: <141979@nixpkgs.nixlore.dev>
+References: <141979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141985#discussion_r730413207
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141979
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-> @@ -55,6 +57,8 @@ stdenv.mkDerivation rec {
->      libadwaita
->      wayland
->      wayland-protocols
-> +    appstream-glib
-
-Shall we put this in `nativeBuildInputs`?
+Merged into master as 6605999f19d2d130bc59159d45db006f84639c31.
