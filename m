@@ -1,45 +1,36 @@
-From: "flexagoon" <flexagoon@pm.me>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purple-discord: 2018-04-10 -> 2021-10-17
-Date: Sat, 16 Oct 2021 23:37:23 +0000
-Message-ID: <141926.patch.5c94423069c8@nixpkgs.nixlore.dev>
-In-Reply-To: <141926@nixpkgs.nixlore.dev>
-References: <141926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scummvm: 2.2.0 -> 2.5.0
+Date: Sun, 17 Oct 2021 00:00:16 +0000
+Message-ID: <141927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141926/commits/5c94423069c897849df478ca93de1a3886930b74
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141927
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin-plugins/purple-discord/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-discord/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-discord/default.nix
-index 10cbcb6c1d29..8af6811d6a58 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/purple-discord/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, pidgin, json-glib }:
-+{ lib, stdenv, fetchFromGitHub, imagemagick, gettext, pidgin, json-glib }:
- 
- stdenv.mkDerivation {
-   pname = "purple-discord";
--  version = "unstable-2018-04-10";
-+  version = "unstable-2021-10-17";
- 
-   src = fetchFromGitHub {
-     owner = "EionRobb";
-     repo = "purple-discord";
--    rev = "9a97886d15a1f028de54b5e6fc54e784531063b0";
--    sha256 = "0dc344zh1v4yh9c8javcw5ylzwc1wpx0ih8bww8p8cjmhr8kcl32";
-+    rev = "b7ac72399218d2ce011ac84bb171b572560aa2d2";
-+    sha256 = "0xvj9rdvgsvcr55sk9m40y07rchg699l1yr98xqwx7sc2sba3814";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ imagemagick gettext ];
-   buildInputs = [ pidgin json-glib ];
- 
-   PKG_CONFIG_PURPLE_PLUGINDIR = "${placeholder "out"}/lib/purple-2";
+![7b3b59e8f2a36cb1](https://user-images.githubusercontent.com/4971975/137623593-d880f4e6-d1f4-4d8c-956a-32715893369b.gif)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141927
+base-commit: 50ff5c608a7e9c1ce4cf25177f0e32ee3a81722c
