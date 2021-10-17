@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catcli: 0.7.3 -> 0.7.4
-Date: Sun, 17 Oct 2021 15:11:31 +0000
-Message-ID: <142003.patch.802aa64773c2@nixpkgs.nixlore.dev>
-In-Reply-To: <142003@nixpkgs.nixlore.dev>
-References: <142003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: bump min version for musl to 11+
+Date: Sun, 17 Oct 2021 15:12:27 +0000
+Message-ID: <141978.rc730430849@nixpkgs.nixlore.dev>
+In-Reply-To: <141978.patch.502620fdf42d@nixpkgs.nixlore.dev>
+References: <141978@nixpkgs.nixlore.dev> <141978.patch.502620fdf42d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142003/commits/802aa64773c246c2db157f5072401a64bf9ab519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141978#discussion_r730430849
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/catcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12265,7 +12265,9 @@ with pkgs;
+>        /**/ if platform.isDarwin then (if platform.isAarch64 then 11 else 7)
+>        else if platform.isFreeBSD then 7
+>        else if platform.isAndroid then 12
+> -      else if platform.isLinux then (if platform.isRiscV then 11 else 7)
+> +      else if platform.isLinux && platform.isRiscV then 11
+> +      else if platform.isLinux && platform.isMusl then 11
+> +      else if platform.isLinux then 7
 
-diff --git a/pkgs/tools/filesystems/catcli/default.nix b/pkgs/tools/filesystems/catcli/default.nix
-index ac2f856c3c0c..7bd6265851c4 100644
---- a/pkgs/tools/filesystems/catcli/default.nix
-+++ b/pkgs/tools/filesystems/catcli/default.nix
-@@ -7,13 +7,13 @@
- buildPythonApplication rec {
- 
-   pname = "catcli";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "deadc0de6";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "03yf9sjqdg3xcbvkn1591zxd2d0r8wz1b749zrn55k3a03c7jzf5";
-+    sha256 = "1mzhfcf67dc5m0i9b216m58qg36g63if6273ch5bsckd0yrwdk8x";
-   };
- 
-   propagatedBuildInputs = [ docopt anytree ];
+```suggestion
+      else if platform.isLinux then
+        /**/ if platform.isRiscV then 11
+        else if platform.isMusl then 11
+        else 7
+```
