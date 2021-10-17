@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskell.packages.ghc921.cabal2nix: make dependencies build
-Date: Sun, 17 Oct 2021 12:39:07 +0000
-Message-ID: <141247.c945111118@nixpkgs.nixlore.dev>
-In-Reply-To: <141247@nixpkgs.nixlore.dev>
-References: <141247@nixpkgs.nixlore.dev>
+Date: Sun, 17 Oct 2021 13:46:28 +0000
+Message-ID: <141247.rc730418347@nixpkgs.nixlore.dev>
+In-Reply-To: <141247.rc727691624@nixpkgs.nixlore.dev>
+References: <141247@nixpkgs.nixlore.dev> <141247.rc727691624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141247#issuecomment-945111118
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141247#discussion_r730418347
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will merge as soon as gitlab.haskell.org stops 502ing…
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+> @@ -145,8 +157,50 @@ self: super: {
+> [...]
+> +        sha256 = "0xrn1gv6b2n76522pk2nfp4z69kvp14l2zpif2f8zzz6cwcrx9w8";
+> +      })
+> +    ];
+> +    # acrobatics to make the patch apply
+> +    prePatch = ''
+> +      find . -type f | xargs -L 1 ${pkgs.buildPackages.dos2unix}/bin/dos2unix
+> +    '';
+> +    editedCabalFile = null;
+
+Ah, I see.
