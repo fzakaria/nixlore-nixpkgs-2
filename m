@@ -1,39 +1,35 @@
-From: "Joerie de Gram" <j.de.gram@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminator: use `dontWrapGApps` to fix desktop icon
-Date: Sun, 17 Oct 2021 12:02:03 +0000
-Message-ID: <141987.patch.5bee472a9b76@nixpkgs.nixlore.dev>
-In-Reply-To: <141987@nixpkgs.nixlore.dev>
-References: <141987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bytecode: 0.12.0 -> 0.13.0
+Date: Sun, 17 Oct 2021 12:03:47 +0000
+Message-ID: <141988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141987/commits/5bee472a9b76e594bc94b6bb37af06e37fffa3a4
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Terminator is currently wrapped twice, which makes the python hook use a
-wrapped executable name to set argv[0]. As a result, Terminator can't be
-matched to its desktop entry and fails to group correctly in e.g. the GNOME app
-launcher. Ensuring we only wrap the executable once solves this.
----
- pkgs/applications/terminal-emulators/terminator/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.13.0
 
-diff --git a/pkgs/applications/terminal-emulators/terminator/default.nix b/pkgs/applications/terminal-emulators/terminator/default.nix
-index e922a34423c0..67c7196e24da 100644
---- a/pkgs/applications/terminal-emulators/terminator/default.nix
-+++ b/pkgs/applications/terminal-emulators/terminator/default.nix
-@@ -56,6 +56,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   doCheck = false;
- 
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   meta = with lib; {
-     description = "Terminal emulator with support for tiling and tabs";
-     longDescription = ''
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141988
+base-commit: 091567a3363b1999bb9216e5779c827592db651c
