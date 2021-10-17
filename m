@@ -1,22 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deezer-python: 3.1.0 -> 3.2.0
-Date: Sun, 17 Oct 2021 10:36:50 +0000
-Message-ID: <141964.c945089199@nixpkgs.nixlore.dev>
-In-Reply-To: <141964@nixpkgs.nixlore.dev>
-References: <141964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add more Matrix IDs
+Date: Sun, 17 Oct 2021 10:37:10 +0000
+Message-ID: <141965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141964#issuecomment-945089199
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141965
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built:
+Adding the first batch of maintainers that replied to the discourse
+[thread](https://discourse.nixos.org/t/nixpkgs-maintainers-matrix-ids/15350).
 
-- python38Packages.deezer-python
-- python38Packages.environs
-- python39Packages.deezer-python
-- python39Packages.environs
+###### Things done
+
+- [x] Tested evaluation
+- [x] Tested with `nix build -f lib/tests/release.nix`
+- [x] All IDs have been confirmed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141965
+base-commit: 06bc193d23e65790f4c37b88d33ddee3363802f6
