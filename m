@@ -1,37 +1,79 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.svgcairo: Update header name exposed by librsvg
-Date: Sun, 17 Oct 2021 17:25:20 +0000
-Message-ID: <142017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.svgcairo: Update header name exposed by librsvg
+Date: Sun, 17 Oct 2021 17:25:21 +0000
+Message-ID: <142017.patch.f9c77deb66d9@nixpkgs.nixlore.dev>
+In-Reply-To: <142017@nixpkgs.nixlore.dev>
+References: <142017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142017/commits/f9c77deb66d9a785e129ec20d1e5e870427d37e6
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-librsvg version 2.51.0 renames `librsvg-features.h` to `rsvg-features.h` and with 08fcd73d9dc9a28aa901210b259d9bfb3c228018 going in svgcairo broke again.
+librsvg version 2.51.0 renames librsvg-features.h to rsvg-features.h and with
+08fcd73d9dc9a28aa901210b259d9bfb3c228018 going in svgcairo broke again.
 
 Renaming the library in the call site fixes the build.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142017
-base-commit: 5a1f5fea02d2d5fb9465b5757f283dcbe243245d
+ .../haskell-modules/configuration-common.nix  | 19 +++++++++++++++----
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../haskell-modules/hackage-packages.nix      |  2 --
+ 3 files changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 812029e5974d..3d98bcdaed88 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1272,10 +1272,21 @@ self: super: {
+   gi-cairo-render = doJailbreak super.gi-cairo-render;
+   gi-cairo-connector = doJailbreak super.gi-cairo-connector;
+ 
+-  # Remove when https://github.com/gtk2hs/svgcairo/pull/10 gets merged.
+-  svgcairo = appendPatch super.svgcairo (pkgs.fetchpatch {
+-    url = "https://github.com/gtk2hs/svgcairo/commit/df6c6172b52ecbd32007529d86ba9913ba001306.patch";
+-    sha256 = "128qrns56y139vfzg1rbyqfi2xn8gxsmpnxv3zqf4v5spsnprxwh";
++  svgcairo = overrideCabal super.svgcairo (drv: {
++    patches = [
++      # Remove when https://github.com/gtk2hs/svgcairo/pull/10 gets merged.
++      (pkgs.fetchpatch {
++        url = "https://github.com/gtk2hs/svgcairo/commit/df6c6172b52ecbd32007529d86ba9913ba001306.patch";
++        sha256 = "128qrns56y139vfzg1rbyqfi2xn8gxsmpnxv3zqf4v5spsnprxwh";
++      })
++      # The update here breaks svgcairo:
++      # https://github.com/NixOS/nixpkgs/commit/08fcd73d9dc9a28aa901210b259d9bfb3c228018
++      # and updating the call to the header with the correct name fixes it.
++      (pkgs.fetchpatch {
++        url = "https://github.com/dalpd/svgcairo/commit/4dc6d8d3a6c24be0b8c1fd73b282ff247e7b1e6f.patch";
++        sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
++      })
++    ];
+   });
+ 
+   # Missing -Iinclude parameter to doc-tests (pull has been accepted, so should be resolved when 0.5.3 released)
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 6e40108ff8ba..8525f5542605 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4716,7 +4716,6 @@ broken-packages:
+   - SVD2HS
+   - svfactor
+   - svg-builder-fork
+-  - svgcairo
+   - svgutils
+   - svm-light-utils
+   - svm-simple
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 85c8ffed4f4e..8ea0c18300b3 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -258925,8 +258925,6 @@ self: {
+        libraryPkgconfigDepends = [ librsvg ];
+        description = "Binding to the libsvg-cairo library";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {inherit (pkgs) librsvg;};
+ 
+   "svgone" = callPackage
