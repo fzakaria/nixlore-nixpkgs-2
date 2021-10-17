@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: propagate important meta attrs to FHSEnv wrapper
-Date: Sun, 17 Oct 2021 12:06:56 +0000
-Message-ID: <139004.rc730404621@nixpkgs.nixlore.dev>
-In-Reply-To: <139004.rc715080922@nixpkgs.nixlore.dev>
-References: <139004@nixpkgs.nixlore.dev> <139004.rc715080922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: remove build references from cross compiles
+Date: Sun, 17 Oct 2021 17:42:39 +0000
+Message-ID: <138580.c945165530@nixpkgs.nixlore.dev>
+In-Reply-To: <138580@nixpkgs.nixlore.dev>
+References: <138580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139004#discussion_r730404621
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138580#issuecomment-945165530
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-> @@ -121,4 +121,16 @@ in buildFHSUserEnv {
-> [...]
-> +      homepage
-> +      description
-> +      platforms
-> +      license
-> +      maintainers
-> +      broken;
-> +
-> +    mainProgram = "lutris";
-
-I know and the solution is `meta = lutris-unwrapped.meta // { mainProgram = "lutris"; }` but that puts a bunch of stuff into lutris' meta that doesn't belong there.
+I do currently build entire cross systems with this change, though it's worth noting that if anything did need these and has glib in `nativeBuildInputs`, they'll come from `buildPackages.glib` via splicing which will not have these files removed (unless doing a canadian cross I guess?).
