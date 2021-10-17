@@ -1,27 +1,27 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libusb1: 1.9.3 -> 2.0.1
-Date: Sun, 17 Oct 2021 17:45:20 +0000
-Message-ID: <142013.rc730451381@nixpkgs.nixlore.dev>
-In-Reply-To: <142013.rc730445717@nixpkgs.nixlore.dev>
-References: <142013@nixpkgs.nixlore.dev> <142013.rc730445717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vapoursynth: add fixes for API v4/R55+
+Date: Sun, 17 Oct 2021 17:46:16 +0000
+Message-ID: <141961.rc730451492@nixpkgs.nixlore.dev>
+In-Reply-To: <141961.rc730442776@nixpkgs.nixlore.dev>
+References: <141961@nixpkgs.nixlore.dev> <141961.rc730442776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142013#discussion_r730451381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141961#discussion_r730451492
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
-> @@ -2,15 +2,15 @@
+> diff --git a/pkgs/development/libraries/vapoursynth/editor.nix b/pkgs/development/libraries/vapoursynth/editor.nix
+> @@ -1,18 +1,18 @@
 > [...]
->    pname = "libusb1";
-> -  version = "1.9.3";
-> +  version = "2.0.1";
+>    unwrapped = mkDerivation rec {
+>      pname = "vapoursynth-editor";
+> -    version = "R19";
+> +    version = "R19-mod-4";
 >  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "60e6ce37be064f6e51d02b25da44230ecc9c0b1fdb6f14568c71457d963c1749";
-> +    sha256 = "0ikc7z7mdyr8pm0mk3ibab1hqrq4cpi9frmc3p94hsmbyzn85fnk";
+> -    src = fetchFromBitbucket {
+> -      owner = "mystery_keeper";
+> +    src = fetchFromGitHub {
 
-Ok, done.
+Ok, thank you for the confirmation.
