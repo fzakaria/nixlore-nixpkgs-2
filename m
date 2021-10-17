@@ -1,41 +1,34 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustc: set crt-static flag
-Date: Sun, 17 Oct 2021 10:57:20 +0000
-Message-ID: <141972.patch.97d8c7e45cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <141972@nixpkgs.nixlore.dev>
-References: <141972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: add musl patches
+Date: Sun, 17 Oct 2021 11:00:36 +0000
+Message-ID: <141973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972/commits/97d8c7e45cd9868fe80b7684d71b267a82e3a664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141973
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/rustc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index dae944092409..a3e0865b1cc9 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -59,6 +59,7 @@ in stdenv.mkDerivation rec {
-     cxxForHost = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}c++";
-     ccForTarget  = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc";
-     cxxForTarget = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}c++";
-+    toFlag = x: if x then "true" else "false";
-   in [
-     "--release-channel=stable"
-     "--set=build.rustc=${rustPlatform.rust.rustc}/bin/rustc"
-@@ -87,6 +88,10 @@ in stdenv.mkDerivation rec {
-     "${setBuild}.cxx=${cxxForBuild}"
-     "${setHost}.cxx=${cxxForHost}"
-     "${setTarget}.cxx=${cxxForTarget}"
-+
-+    "${setBuild}.crt-static=${toFlag stdenv.buildPlatform.isStatic}"
-+    "${setHost}.crt-static=${toFlag stdenv.hostPlatform.isStatic}"
-+    "${setTarget}.crt-static=${toFlag stdenv.targetPlatform.isStatic}"
-   ] ++ optionals (!withBundledLLVM) [
-     "--enable-llvm-link-shared"
-     "${setBuild}.llvm-config=${llvmSharedForBuild.dev}/bin/llvm-config"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141973
+base-commit: 4ed40e8ff9c2a68cc8f5dbe37e22400d1c64ab02
