@@ -1,48 +1,38 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtorrent-jesec: 0.13.8-r2 -> 0.13.8-r3
-Date: Sun, 17 Oct 2021 01:42:53 +0000
-Message-ID: <141936.patch.50b7bd3a4556@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rtorrent-jesec: 0.9.8-r14 -> 0.9.8-r15
+Date: Sun, 17 Oct 2021 01:42:54 +0000
+Message-ID: <141936.patch.f2963c2a9182@nixpkgs.nixlore.dev>
 In-Reply-To: <141936@nixpkgs.nixlore.dev>
 References: <141936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141936/commits/50b7bd3a4556ca1da652883fca259d71c6ed5579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141936/commits/f2963c2a918202d118b812a816dd27fa33884f87
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/libtorrent-jesec/default.nix      | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/p2p/rtorrent-jesec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
-index 0fd16f4799d6..f17bb472d30b 100644
---- a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
-+++ b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
-@@ -2,23 +2,15 @@
- 
+diff --git a/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
+index eeff6e91399d..c98a4218b2ba 100644
+--- a/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
++++ b/pkgs/tools/networking/p2p/rtorrent-jesec/default.nix
+@@ -16,13 +16,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "libtorrent-jesec";
--  version = "0.13.8-r2";
-+  version = "0.13.8-r3";
+   pname = "rtorrent-jesec";
+-  version = "0.9.8-r14";
++  version = "0.9.8-r15";
  
    src = fetchFromGitHub {
      owner = "jesec";
-     repo = "libtorrent";
+     repo = "rtorrent";
      rev = "v${version}";
--    sha256 = "sha256-eIXVTbVOCRHcxSsLPvIm9F60t2upk5ORpDSOOYqTCJ4=";
-+    sha256 = "0j84717wyai4iavrz2g6kix6fl09sw1cgsqp4yclzgg46lmwww2b";
+-    sha256 = "sha256-AbjzNIha3MkCZi6MuyUfPx9r3zeXeTUzkbD7uHB85lo=";
++    sha256 = "0sdf76yhyzgbgfmqwxxhyzdk0sqixl1jx8wqy0xxwh921grv10y9";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "test-fallback";
--      url = "https://github.com/jesec/libtorrent/commit/a38205ce06aadc9908478ec3a9c8aefd9be06344.patch";
--      sha256 = "sha256-2TyQ9zYWZw6bzAfVZzTOQSkfIZnDU8ykgpRAFXscEH0=";
--    })
--  ];
--
    nativeBuildInputs = [ cmake ];
-   buildInputs = [ openssl zlib ];
- 
