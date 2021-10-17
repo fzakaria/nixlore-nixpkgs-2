@@ -1,71 +1,35 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Kid" <44045911+kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] yt-dlp: 2021.08.10 -> 2021.9.2
-Date: Sun, 17 Oct 2021 09:02:15 +0000
-Message-ID: <141956.patch.bb5e5bf09adc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] yt-dlp: remove obsolete `postPatch`
+Date: Sun, 17 Oct 2021 09:02:16 +0000
+Message-ID: <141956.patch.12973b2af507@nixpkgs.nixlore.dev>
 In-Reply-To: <141956@nixpkgs.nixlore.dev>
 References: <141956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141956/commits/bb5e5bf09adc88e23772cdfb776eb57a06265aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141956/commits/12973b2af507fb05b5d3b83041117580924a7a43
 X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/yt-dlp/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index ac6d841c725b..9cb2d1dea0da 100644
+index 9cb2d1dea0da..e2c90ef05308 100644
 --- a/pkgs/tools/misc/yt-dlp/default.nix
 +++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -1,6 +1,13 @@
--{ lib, buildPythonPackage, fetchPypi
--, ffmpeg, rtmpdump, phantomjs2, atomicparsley, pycryptodome
--, websockets, mutagen
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, ffmpeg
-+, rtmpdump
-+, phantomjs2
-+, atomicparsley
-+, pycryptodome
-+, websockets
-+, mutagen
- , ffmpegSupport ? true
- , rtmpSupport ? true
- , phantomjsSupport ? false
-@@ -12,12 +19,12 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2021.08.10";
-+  version = "2021.9.2";
- 
-   src = fetchPypi {
-     inherit pname;
-     version = builtins.replaceStrings [ ".0" ] [ "." ] version;
--    sha256 = "8da1bf4dc4641d37d137443c4783109ee8393caad5e0d270d9d1d534e8f25240";
-+    sha256 = "sha256-yn53zbBVuiaD31sIB6qxweEgy+AsjzXZ0yk9lNva6mM=";
+@@ -27,12 +27,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-yn53zbBVuiaD31sIB6qxweEgy+AsjzXZ0yk9lNva6mM=";
    };
  
-   # build_lazy_extractors assumes this directory exists but it is not present in
-@@ -33,12 +40,14 @@ buildPythonPackage rec {
-   # - ffmpeg: post-processing & transcoding support
-   # - rtmpdump: download files over RTMP
-   # - atomicparsley: embedding thumbnails
--  makeWrapperArgs = let
-+  makeWrapperArgs =
-+    let
-       packagesToBinPath = [ atomicparsley ]
-         ++ lib.optional ffmpegSupport ffmpeg
-         ++ lib.optional rtmpSupport rtmpdump
-         ++ lib.optional phantomjsSupport phantomjs2;
--    in [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
-+    in
-+    [ ''--prefix PATH : "${lib.makeBinPath packagesToBinPath}"'' ];
+-  # build_lazy_extractors assumes this directory exists but it is not present in
+-  # the PyPI package
+-  postPatch = ''
+-    mkdir -p ytdlp_plugins/extractor
+-  '';
+-
+   propagatedBuildInputs = [ websockets mutagen ]
+     ++ lib.optional hlsEncryptedSupport pycryptodome;
  
-   setupPyBuildFlags = [
-     "build_lazy_extractors"
