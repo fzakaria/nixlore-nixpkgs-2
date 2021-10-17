@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
-Date: Sun, 17 Oct 2021 16:37:07 +0000
-Message-ID: <141210.rc730442665@nixpkgs.nixlore.dev>
-In-Reply-To: <141210.patch.10ac0a893783@nixpkgs.nixlore.dev>
-References: <141210@nixpkgs.nixlore.dev> <141210.patch.10ac0a893783@nixpkgs.nixlore.dev>
+Date: Sun, 17 Oct 2021 17:10:35 +0000
+Message-ID: <141210.rc730447005@nixpkgs.nixlore.dev>
+In-Reply-To: <141210.rc730442665@nixpkgs.nixlore.dev>
+References: <141210@nixpkgs.nixlore.dev> <141210.rc730442665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#discussion_r730442665
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#discussion_r730447005
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # gnulib relies on --host= to detect iconv() features on musl().
 > +  # Otherwise tests fail due to incorrect unicode sumbol oconversion.
 
-typo
+Updated `s/sumbol/symbol`.
