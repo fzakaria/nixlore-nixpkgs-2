@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] help2man: 1.48.1 -> 1.48.3
-Date: Sun, 10 Oct 2021 22:46:30 +0000
-Message-ID: <121030.closed.1633905990@nixpkgs.nixlore.dev>
-In-Reply-To: <121030@nixpkgs.nixlore.dev>
-References: <121030@nixpkgs.nixlore.dev>
+Subject: Re: migrate away from ffmpeg_3
+Date: Sun, 17 Oct 2021 11:55:38 +0000
+Message-ID: <120705.c945100590@nixpkgs.nixlore.dev>
+In-Reply-To: <120705@nixpkgs.nixlore.dev>
+References: <120705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121030
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-945100590
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+tvheadend was already fixed in #135662
