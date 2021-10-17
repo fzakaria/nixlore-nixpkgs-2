@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.comment-nvim: init at 2021-10-17
-Date: Sun, 17 Oct 2021 15:41:41 +0000
-Message-ID: <142007.patch.1ba118f40ae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.telescope-cheat-nvim: init at 2021-09-24
+Date: Sun, 17 Oct 2021 15:41:42 +0000
+Message-ID: <142007.patch.826f620ffe4c@nixpkgs.nixlore.dev>
 In-Reply-To: <142007@nixpkgs.nixlore.dev>
 References: <142007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142007/commits/1ba118f40ae227ac7545f547d0996e5000d9cd66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142007/commits/826f620ffe4c8202bcbf45ebe72533e5620ae567
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/overrides.nix    |  4 ++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+ 3 files changed, 17 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index adb3c03b3d12..8de5a65fdd2f 100644
+index 8de5a65fdd2f..d2f8e3609a08 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -868,6 +868,18 @@ final: prev:
-     meta.homepage = "https://github.com/wincent/command-t/";
+@@ -5738,6 +5738,18 @@ final: prev:
+     meta.homepage = "https://github.com/tomtom/tcomment_vim/";
    };
  
-+  comment-nvim = buildVimPluginFrom2Nix {
-+    pname = "comment.nvim";
-+    version = "2021-10-17";
++  telescope-cheat-nvim = buildVimPluginFrom2Nix {
++    pname = "telescope-cheat.nvim";
++    version = "2021-09-24";
 +    src = fetchFromGitHub {
-+      owner = "numtostr";
-+      repo = "comment.nvim";
-+      rev = "a86384dc153e86a9a3cbec1436a8acfa4b07690d";
-+      sha256 = "043nczs67sa7i2nmmadhrd52d3yzjr1kcm3bgb4q5zig1a7r4dcj";
++      owner = "nvim-telescope";
++      repo = "telescope-cheat.nvim";
++      rev = "4a58b92fc70af622ddc115f843b0e552ca5bd6ea";
++      sha256 = "132drgpak97sbwjma6h7zwflg386xhqmdb3rqvzgxav36p9f0xsw";
 +    };
-+    meta.homepage = "https://github.com/numtostr/comment.nvim/";
++    meta.homepage = "https://github.com/nvim-telescope/telescope-cheat.nvim/";
 +  };
 +
-   committia-vim = buildVimPluginFrom2Nix {
-     pname = "committia.vim";
-     version = "2020-08-27";
+   telescope-coc-nvim = buildVimPluginFrom2Nix {
+     pname = "telescope-coc.nvim";
+     version = "2021-10-13";
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 3fe11c3a2d88..887a0fb1778d 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -560,6 +560,10 @@ self: super: {
+       };
+     });
+ 
++  telescope-cheat-nvim = super.telescope-cheat-nvim.overrideAttrs (old: {
++    dependencies = with self; [ sqlite-lua telescope-nvim ];
++  });
++
+   telescope-frecency-nvim = super.telescope-frecency-nvim.overrideAttrs (old: {
+     dependencies = with self; [ sqlite-lua telescope-nvim ];
+   });
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 93e75d2cdce4..2da33d35cc70 100644
+index 2da33d35cc70..90ec235376e6 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -519,6 +519,7 @@ norcalli/nvim-terminal.lua
- norcalli/snippets.nvim
- ntpeters/vim-better-whitespace
- numirias/semshi
-+numtostr/comment.nvim
- nvie/vim-flake8
- nvim-lua/completion-nvim
- nvim-lua/diagnostic-nvim
+@@ -528,6 +528,7 @@ nvim-lua/lsp_extensions.nvim
+ nvim-lua/plenary.nvim
+ nvim-lua/popup.nvim
+ nvim-neorg/neorg@main
++nvim-telescope/telescope-cheat.nvim
+ nvim-telescope/telescope-dap.nvim
+ nvim-telescope/telescope-frecency.nvim
+ nvim-telescope/telescope-fzf-native.nvim@main
