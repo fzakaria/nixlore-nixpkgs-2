@@ -1,23 +1,18 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnping: init at 2021-04-04
-Date: Thu, 14 Oct 2021 18:25:55 +0000
-Message-ID: <135026.rc729236841@nixpkgs.nixlore.dev>
-In-Reply-To: <135026.rc729061800@nixpkgs.nixlore.dev>
-References: <135026@nixpkgs.nixlore.dev> <135026.rc729061800@nixpkgs.nixlore.dev>
+Subject: Re: cryptsetup cannot be built statically
+Date: Sun, 17 Oct 2021 13:19:08 +0000
+Message-ID: <134948.c945121557@nixpkgs.nixlore.dev>
+In-Reply-To: <134948@nixpkgs.nixlore.dev>
+References: <134948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135026#discussion_r729236841
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134948#issuecomment-945121557
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/cnping/default.nix b/pkgs/tools/networking/cnping/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib, stdenv, fetchFromGitHub, libglvnd, xorg }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "cnping";
-> +  version = "2021-04-04";
+I still have this on my todo.
 
-It looks like in reality there is a [mix](https://i.ckie.dev/4zoyrf2.txt) but I'll correct it into the majority format.
+I got `pkgsMusl.lvm2` to build by downgrading it to the same version alpine and void are using: https://github.com/yu-re-ka/nixpkgs/commit/958a6f2a055ff03ff50f903c9744140f3ba53453
+But even then, `pkgsStatic.lvm2` is still broken.
