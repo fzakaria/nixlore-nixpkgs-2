@@ -1,19 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
-Date: Sun, 17 Oct 2021 20:36:07 +0000
-Message-ID: <142012.c945190751@nixpkgs.nixlore.dev>
-In-Reply-To: <142012@nixpkgs.nixlore.dev>
-References: <142012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add musl patches
+Date: Sun, 17 Oct 2021 20:39:01 +0000
+Message-ID: <141980.rc730473467@nixpkgs.nixlore.dev>
+In-Reply-To: <141980.rc730434562@nixpkgs.nixlore.dev>
+References: <141980@nixpkgs.nixlore.dev> <141980.rc730434562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#issuecomment-945190751
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730473467
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @r-burns / @lovesegfault:
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -75,24 +76,24 @@
+> [...]
+>  , withHostnamed ? true
+>  , withHwdb ? true
+> -, withImportd ? true
+> +, withImportd ? !stdenv.hostPlatform.isMusl
+>  , withLibBPF ? false # currently fails while generating BPF objects
+>  , withLocaled ? true
+> -, withLogind ? true
+> +, withLogind ? !stdenv.hostPlatform.isMusl
 
-it seems like there was a patch committed for CVE-2020-35448 in the nixpkgs tree; since it currently applies and I am not familiar with the patch nor upstream I am inclined to leave it there.
-
-As for CVE-2021-3487, as per the nix expression warning on no fetchpatch usage, should I commit only the source changes and skip the ChangeLog changes?
+Actually it builds just fine with logind enabled, thanks
