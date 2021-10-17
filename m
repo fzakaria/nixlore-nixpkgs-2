@@ -1,27 +1,17 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.packages.ghc921.cabal2nix: make dependencies build
-Date: Sun, 17 Oct 2021 13:46:28 +0000
-Message-ID: <141247.rc730418347@nixpkgs.nixlore.dev>
-In-Reply-To: <141247.rc727691624@nixpkgs.nixlore.dev>
-References: <141247@nixpkgs.nixlore.dev> <141247.rc727691624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.9.0 -> 1.10.0
+Date: Sun, 17 Oct 2021 13:47:27 +0000
+Message-ID: <141503.c945127435@nixpkgs.nixlore.dev>
+In-Reply-To: <141503@nixpkgs.nixlore.dev>
+References: <141503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141247#discussion_r730418347
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141503#issuecomment-945127435
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-> @@ -145,8 +157,50 @@ self: super: {
-> [...]
-> +        sha256 = "0xrn1gv6b2n76522pk2nfp4z69kvp14l2zpif2f8zzz6cwcrx9w8";
-> +      })
-> +    ];
-> +    # acrobatics to make the patch apply
-> +    prePatch = ''
-> +      find . -type f | xargs -L 1 ${pkgs.buildPackages.dos2unix}/bin/dos2unix
-> +    '';
-> +    editedCabalFile = null;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ah, I see.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/606
