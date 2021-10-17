@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.mypy-boto3-s3: 1.18.62 -> 1.18.63
-Date: Sun, 17 Oct 2021 03:06:37 +0000
-Message-ID: <141938.patch.6e8bde444482@nixpkgs.nixlore.dev>
-In-Reply-To: <141938@nixpkgs.nixlore.dev>
-References: <141938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: update
+Date: Sun, 17 Oct 2021 03:30:28 +0000
+Message-ID: <141939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141938/commits/6e8bde44448205b05a769f75624584343961204f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141939
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index 046f0b3149ab..31b29364a7b8 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.18.62";
-+  version = "1.18.63";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a12c44b1a1a9653d6f9148f174a9b7b71785481374ef43d962bd580967b6bca8";
-+    sha256 = "cf676b3d36677382429a3ed29e17edfdd342c1879db37868723b2a0761640d62";
-   };
- 
-   propagatedBuildInputs = [
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141939
+base-commit: 9aeeb7574fb784eaf6395f4400705b5f619e6cc3
