@@ -1,38 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymodbus: 2.5.3rc1 -> 2.5.3
-Date: Sun, 17 Oct 2021 18:02:27 +0000
-Message-ID: <142019.patch.2e00a8a31c7f@nixpkgs.nixlore.dev>
-In-Reply-To: <142019@nixpkgs.nixlore.dev>
-References: <142019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: FB_SIMPLE
+Date: Sun, 17 Oct 2021 18:07:15 +0000
+Message-ID: <142015.c945169109@nixpkgs.nixlore.dev>
+In-Reply-To: <142015@nixpkgs.nixlore.dev>
+References: <142015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142019/commits/2e00a8a31c7f505c4bde0b19a40d992fac4ff115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142015#issuecomment-945169109
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We had a chat on Matrix.
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index 40dae5c6997b..41babc82175e 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "2.5.3rc1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "riptideio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jynljjTipN/Yx97RSWikcotxCqosNWSDH7GdwcSIiRU=";
-+    sha256 = "sha256-pf1TU/imBqNVYdG4XX8fnma8O8kQHuOHu6DT3E/PUk4=";
-   };
- 
-   # Twisted asynchronous version is not supported due to a missing dependency
+This change alone is inadequate since this conflict represents a **huge** change with how upstream Linux wants to handle framebuffers.
+
+Context:
+
+ - https://lore.kernel.org/all/20210430105840.30515-1-tzimmermann@suse.de/
+ - https://github.com/torvalds/linux/blame/d999ade1cc86cd2951d41c11ea769cb4452c8811/drivers/gpu/drm/tiny/Kconfig#L54-L68
+ - https://github.com/torvalds/linux/blob/master/drivers/firmware/Kconfig#L224-L249
+
+With 5.14 alone, `simplefb` is the only driver being left behind with this change.
+
+Starting with 5.15, `efifb` and `vesafb` will share this common implementation.
+
+We have two way forwards:
+
+ - Being conservative and not using `DRM_SIMPLEDRM` at all, or at least until judged correct.
+ - Jump feet first into the future and start using `DRM_SIMPLEDRM=y` as a replacement ASAP, and use `SYSFB_SIMPLEFB` with 5.15+.
+
+I would advocate with following what upstream does here. Though note that we'd need to unconditionally enable those options with `=y` on all platforms (when the option is available). Reading from the cover letter of the change it's likely to be a desirable change all the way.
