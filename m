@@ -1,111 +1,36 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] binutils: patch CVE-2021-3487
-Date: Sun, 17 Oct 2021 16:48:52 +0000
-Message-ID: <142012.patch.745023e01a28@nixpkgs.nixlore.dev>
-In-Reply-To: <142012@nixpkgs.nixlore.dev>
-References: <142012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.libusb1: 1.9.3 -> 2.0.1
+Date: Sun, 17 Oct 2021 16:54:47 +0000
+Message-ID: <142013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012/commits/745023e01a287d8833b6c95a7a12f675dfef6d45
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142013
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/binutils/CVE-2021-3487.patch   | 73 +++++++++++++++++++
- .../tools/misc/binutils/default.nix           |  1 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
-new file mode 100644
-index 000000000000..004271bd45ab
---- /dev/null
-+++ b/pkgs/development/tools/misc/binutils/CVE-2021-3487.patch
-@@ -0,0 +1,73 @@
-+From: Nick Clifton <nickc@redhat.com>
-+Date: Thu, 26 Nov 2020 17:08:33 +0000 (+0000)
-+Subject: Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
-+X-Git-Tag: binutils-2_36~485
-+X-Git-Url: https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff_plain;h=647cebce12a6b0a26960220caff96ff38978cf24;hp=239ca5e497dda2c151009d664d500086a5c2173a
-+
-+Prevent a memory allocation failure when parsing corrupt DWARF debug sections.
-+
-+	PR 26946
-+	* dwarf2.c (read_section): Check for debug sections with excessive
-+	sizes.
-+---
-+
-+diff --git a/bfd/dwarf2.c b/bfd/dwarf2.c
-+index 977bf43a6a1..8bbfc81d3e7 100644
-+--- a/bfd/dwarf2.c
-++++ b/bfd/dwarf2.c
-+@@ -531,22 +531,24 @@ read_section (bfd *	      abfd,
-+ 	      bfd_byte **     section_buffer,
-+ 	      bfd_size_type * section_size)
-+ {
-+-  asection *msec;
-+   const char *section_name = sec->uncompressed_name;
-+   bfd_byte *contents = *section_buffer;
-+-  bfd_size_type amt;
-+ 
-+   /* The section may have already been read.  */
-+   if (contents == NULL)
-+     {
-++      bfd_size_type amt;
-++      asection *msec;
-++      ufile_ptr filesize;
-++
-+       msec = bfd_get_section_by_name (abfd, section_name);
-+-      if (! msec)
-++      if (msec == NULL)
-+ 	{
-+ 	  section_name = sec->compressed_name;
-+ 	  if (section_name != NULL)
-+ 	    msec = bfd_get_section_by_name (abfd, section_name);
-+ 	}
-+-      if (! msec)
-++      if (msec == NULL)
-+ 	{
-+ 	  _bfd_error_handler (_("DWARF error: can't find %s section."),
-+ 			      sec->uncompressed_name);
-+@@ -554,12 +556,23 @@ read_section (bfd *	      abfd,
-+ 	  return FALSE;
-+ 	}
-+ 
-+-      *section_size = msec->rawsize ? msec->rawsize : msec->size;
-++      amt = bfd_get_section_limit_octets (abfd, msec);
-++      filesize = bfd_get_file_size (abfd);
-++      if (amt >= filesize)
-++	{
-++	  /* PR 26946 */
-++	  _bfd_error_handler (_("DWARF error: section %s is larger than its filesize! (0x%lx vs 0x%lx)"),
-++			      section_name, (long) amt, (long) filesize);
-++	  bfd_set_error (bfd_error_bad_value);
-++	  return FALSE;
-++	}
-++      *section_size = amt;
-+       /* Paranoia - alloc one extra so that we can make sure a string
-+ 	 section is NUL terminated.  */
-+-      amt = *section_size + 1;
-++      amt += 1;
-+       if (amt == 0)
-+ 	{
-++	  /* Paranoia - this should never happen.  */
-+ 	  bfd_set_error (bfd_error_no_memory);
-+ 	  return FALSE;
-+ 	}
-+
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index f05e0e8f5945..a8c20bbd128f 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -84,6 +84,7 @@ stdenv.mkDerivation {
-     ./gold-Update-GNU_PROPERTY_X86_XXX-macros.patch
- 
-     ./CVE-2020-35448.patch
-+    ./CVE-2021-3487.patch
-   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
-     ++ # This patch was suggested by Nick Clifton to fix
-        # https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+Version bump
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (NixOS)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (none)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142013
+base-commit: 249d3f306ab433e39302273f19f53e4cd7abe2cb
