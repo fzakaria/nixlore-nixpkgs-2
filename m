@@ -1,27 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Sun, 17 Oct 2021 17:24:34 +0000
-Message-ID: <140701.rc730448833@nixpkgs.nixlore.dev>
-In-Reply-To: <140701.rc730404629@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev> <140701.rc730404629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pantheon.evince: init
+Date: Sun, 17 Oct 2021 17:32:53 +0000
+Message-ID: <140828.r781473206@nixpkgs.nixlore.dev>
+In-Reply-To: <140828@nixpkgs.nixlore.dev>
+References: <140828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730448833
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140828#pullrequestreview-781473206
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-> @@ -12,11 +10,11 @@ let
-> [...]
-> -  version = "1.9.2";
-> +  inherit (data) version;
->  
->    src = fetchurl {
->      url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
-> -    sha256 = "sha256-Qkn0vyZGvBAeOfTzxydWzjFQJwY39INAhwZNX4xsM7U=";
-> +    sha256 = data.webHash;
->    };
+Approved.
 
-I'd rather the second one. It would be atypical for an updateScript to make commits.
+Change looks good
+
+Builds, works
+
+dark-mode is respected now
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
