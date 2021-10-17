@@ -1,62 +1,38 @@
 From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vapoursynth: remove flags for optional plugins
-Date: Sun, 17 Oct 2021 09:30:06 +0000
-Message-ID: <141961.patch.dc2bdfbb3bc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vapoursynth: R55 -> R57
+Date: Sun, 17 Oct 2021 09:30:07 +0000
+Message-ID: <141961.patch.5f3551afd921@nixpkgs.nixlore.dev>
 In-Reply-To: <141961@nixpkgs.nixlore.dev>
 References: <141961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141961/commits/dc2bdfbb3bc68791544e4ec935aac6044b270b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141961/commits/5f3551afd921db1825a540b2fd61f4b249e5f282
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since R55 vapoursynth no longer bundles any plugins.
-
-This also creates an empty directory at $out/lib/vapoursynth, which now
-no longer exists, to suppress a warning about this directory missing.
 ---
- .../development/libraries/vapoursynth/default.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/vapoursynth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/vapoursynth/default.nix b/pkgs/development/libraries/vapoursynth/default.nix
-index 3eaeeccc4544..75b4a6bc91c7 100644
+index 75b4a6bc91c7..f97723bc6543 100644
 --- a/pkgs/development/libraries/vapoursynth/default.nix
 +++ b/pkgs/development/libraries/vapoursynth/default.nix
-@@ -2,8 +2,6 @@
- , runCommandCC, runCommand, vapoursynth, writeText, patchelf, buildEnv
- , zimg, libass, python3, libiconv
- , ApplicationServices
--, ocrSupport ? false, tesseract
--, imwriSupport ? true, imagemagick
- }:
+@@ -8,13 +8,13 @@ with lib;
  
- with lib;
-@@ -27,14 +25,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     zimg libass
-     (python3.withPackages (ps: with ps; [ sphinx cython ]))
--  ] ++ optionals stdenv.isDarwin [ libiconv ApplicationServices ]
--    ++ optional ocrSupport   tesseract
--    ++ optional imwriSupport imagemagick;
--
--  configureFlags = [
--    (optionalString (!ocrSupport)   "--disable-ocr")
--    (optionalString (!imwriSupport) "--disable-imwri")
--  ];
-+  ] ++ optionals stdenv.isDarwin [ libiconv ApplicationServices ];
+ stdenv.mkDerivation rec {
+   pname = "vapoursynth";
+-  version = "R55";
++  version = "R57";
  
-   enableParallelBuilding = true;
+   src = fetchFromGitHub {
+     owner  = "vapoursynth";
+     repo   = "vapoursynth";
+     rev    = version;
+-    sha256 = "sha256-91lPknNX3NM3NraIcPAR478paPoYvgjgCOIcdgaR5nE=";
++    sha256 = "sha256-tPQ1SOIpFevOYzL9a8Lc5+dv2egVX1CY3km8yWVv+Sk=";
+   };
  
-@@ -54,6 +45,10 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     wrapProgram $out/bin/vspipe \
-         --prefix PYTHONPATH : $out/${python3.sitePackages}
-+
-+    # VapourSynth does not include any plugins by default
-+    # and emits a warning when the system plugin directory does not exist.
-+    mkdir $out/lib/vapoursynth
-   '';
- 
-   meta = with lib; {
+   patches = [
