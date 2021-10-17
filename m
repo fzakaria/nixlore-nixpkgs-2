@@ -1,19 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: run checks late
-Date: Sun, 17 Oct 2021 01:21:36 +0000
-Message-ID: <141933.c945031744@nixpkgs.nixlore.dev>
-In-Reply-To: <141933@nixpkgs.nixlore.dev>
-References: <141933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kn: init at 0.26.0
+Date: Sun, 17 Oct 2021 01:21:56 +0000
+Message-ID: <141928.rc730335781@nixpkgs.nixlore.dev>
+In-Reply-To: <141928.rc730334459@nixpkgs.nixlore.dev>
+References: <141928@nixpkgs.nixlore.dev> <141928.rc730334459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141933#issuecomment-945031744
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141928#discussion_r730335781
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* This will definitely break packages which have made implicit assumptions about the ordering of phases.
-* It is unintuitive IMO for installCheckPhase to happen before checkPhase 
-* If this is python-specific, modifying global stdenv seems like too big a hammer
+> diff --git a/pkgs/applications/networking/cluster/kn/default.nix b/pkgs/applications/networking/cluster/kn/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/kn version | grep ${version} > /dev/null
+> +  '';
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
 
-I would prefer something like https://github.com/NixOS/nixpkgs/issues/26400
+Done plus rebase.
