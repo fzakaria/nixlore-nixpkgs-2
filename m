@@ -1,27 +1,27 @@
 From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.versionfinder: init at 1.1.1
-Date: Sun, 17 Oct 2021 06:55:19 +0000
-Message-ID: <141520.rc730365284@nixpkgs.nixlore.dev>
-In-Reply-To: <141520.rc730291984@nixpkgs.nixlore.dev>
-References: <141520@nixpkgs.nixlore.dev> <141520.rc730291984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awslimitchecker: init at 12.0.0
+Date: Sun, 17 Oct 2021 07:00:53 +0000
+Message-ID: <141518.rc730365879@nixpkgs.nixlore.dev>
+In-Reply-To: <141518.rc730291640@nixpkgs.nixlore.dev>
+References: <141518@nixpkgs.nixlore.dev> <141518.rc730291640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141520#discussion_r730365284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141518#discussion_r730365879
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/versionfinder/default.nix b/pkgs/development/python-modules/versionfinder/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
+> diff --git a/pkgs/tools/admin/awslimitchecker/default.nix b/pkgs/tools/admin/awslimitchecker/default.nix
+> @@ -0,0 +1,58 @@
+> +{ pkgs, lib, python3, fetchFromGitHub }:
 > +
-> +  propagatedBuildInputs = [
-> +    GitPython
-> +    backoff
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
+> +with pkgs; python3.pkgs.buildPythonApplication rec {
 
-Right, thanks! :pray:  Wasn't aware of that hook until a bit later - adding that here will also mean adding a `disabledTestPaths` for this package's acceptance tests (as it uses the network.)  Will make a new PR.
+There's a duplicate `python3` in the suggestion, shouldn't that be
+
+```suggestion
+{ lib, python3, fetchFromGitHub }:
+
+python3.pkgs.buildPythonApplication rec {
+```
