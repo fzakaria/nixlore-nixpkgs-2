@@ -1,69 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: package 2.02.x for musl
-Date: Sun, 17 Oct 2021 15:25:36 +0000
-Message-ID: <141995.c945144541@nixpkgs.nixlore.dev>
-In-Reply-To: <141995@nixpkgs.nixlore.dev>
-References: <141995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.5.4 -> 4.5.6
+Date: Sun, 17 Oct 2021 15:29:31 +0000
+Message-ID: <142006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141995#issuecomment-945144541
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142006
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141995` at 2cc29125 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages failed to build:
+Version bump
 
-- python38Packages.pyblock <https://gist.github.com/cacc422883980df7c812283b7d7d5957>
-- python39Packages.pyblock <https://gist.github.com/8dd393f4150a52ce03a72ebd9fef5496>
+###### Things done
 
-  100 packages skipped due to time constraints:
+- Built on platform(s)
+  - [x] x86_64-linux (NixOS)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via `pdns-recursor.tests`
+- [x] Tested compilation of all packages that depend on this change (none)
+- [x] Tested execution of all binary files
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- calls
-- cantata
-- chatty
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- ...
-
-  4 packages built successfully:
-
-- dmraid
-- lvm2-2_02
-- lvm2-2_03
-- lvm2_dmeventd
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 141995` at 2cc29125 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  92 packages skipped due to time constraints:
-
-- adapta-gtk-theme
-- almanah
-- bubblemail
-- calls
-- cantata
-- chatty
-- chrome-gnome-shell
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-screensaver
-- ...
-
-  4 packages built successfully:
-
-- dmraid
-- lvm2-2_02
-- lvm2-2_03
-- lvm2_dmeventd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142006
+base-commit: 96a99266450b0d25d40049693971cb699cfeaa5e
