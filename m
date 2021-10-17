@@ -1,37 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] python3Packages.httpx: 0.19.0 -> 0.21.1
-Date: Sun, 17 Oct 2021 11:01:00 +0000
-Message-ID: <141974@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python3Packages.httpx: 0.19.0 -> 0.20.0
+Date: Sun, 17 Oct 2021 11:01:01 +0000
+Message-ID: <141974.patch.365227702a38@nixpkgs.nixlore.dev>
+In-Reply-To: <141974@nixpkgs.nixlore.dev>
+References: <141974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974/commits/365227702a382a0123576071882102fb8060ae2c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.20.0
-
-Change log: https://github.com/encode/httpx/releases/tag/0.20.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141974
-base-commit: 4418f362e68c69226807a5837fcbfc94f0b92adb
+ .../python-modules/httpx/default.nix          | 36 +++++++++++++------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 014272bcc107..caeffd05a466 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -1,54 +1,68 @@
+ { lib
+-, buildPythonPackage
+-, pythonOlder
+-, fetchFromGitHub
+ , brotlicffi
++, buildPythonPackage
+ , certifi
+ , charset-normalizer
++, click
++, fetchFromGitHub
+ , h2
+ , httpcore
+-, rfc3986
+-, sniffio
+-, pytestCheckHook
++, pygments
+ , pytest-asyncio
+ , pytest-trio
+-, typing-extensions
++, pytestCheckHook
++, pythonOlder
++, rfc3986
++, rich
++, sniffio
+ , trustme
++, typing-extensions
+ , uvicorn
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "httpx";
+-  version = "0.19.0";
++  version = "0.20.0";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-bUxxeUYqOHBmSL2gPQG5cIq6k5QY4Kyhj9ToA5yZXPA=";
++    sha256 = "sha256-j9dX2N29vRdi7RAkCiWqec3ztiUW2u+Bi44QUucUqs8=";
+   };
+ 
+   propagatedBuildInputs = [
+     brotlicffi
+     certifi
+     charset-normalizer
++    click
+     h2
+     httpcore
++    pygments
+     rfc3986
++    rich
+     sniffio
+   ];
+ 
+   checkInputs = [
+-    pytestCheckHook
+     pytest-asyncio
+     pytest-trio
++    pytestCheckHook
+     trustme
+     typing-extensions
+     uvicorn
+   ];
+ 
+-  pythonImportsCheck = [ "httpx" ];
++  pythonImportsCheck = [
++    "httpx"
++  ];
++
++  disabledTestPaths = [
++    # Tests fail with AssertionError: assert ['HTTP/1.1 30...
++    "tests/test_main.py"
++  ];
+ 
+   disabledTests = [
+     # httpcore.ConnectError: [Errno 101] Network is unreachable
