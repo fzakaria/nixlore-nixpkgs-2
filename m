@@ -1,25 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: bump min version for musl to 11+
-Date: Sun, 17 Oct 2021 15:21:51 +0000
-Message-ID: <141978.rc730432142@nixpkgs.nixlore.dev>
-In-Reply-To: <141978.rc730430849@nixpkgs.nixlore.dev>
-References: <141978@nixpkgs.nixlore.dev> <141978.rc730430849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add musl patches
+Date: Sun, 17 Oct 2021 15:23:04 +0000
+Message-ID: <141980.rc730432358@nixpkgs.nixlore.dev>
+In-Reply-To: <141980.patch.7d89b9435a16@nixpkgs.nixlore.dev>
+References: <141980@nixpkgs.nixlore.dev> <141980.patch.7d89b9435a16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141978#discussion_r730432142
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730432358
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12265,7 +12265,9 @@ with pkgs;
->        /**/ if platform.isDarwin then (if platform.isAarch64 then 11 else 7)
->        else if platform.isFreeBSD then 7
->        else if platform.isAndroid then 12
-> -      else if platform.isLinux then (if platform.isRiscV then 11 else 7)
-> +      else if platform.isLinux && platform.isRiscV then 11
-> +      else if platform.isLinux && platform.isMusl then 11
-> +      else if platform.isLinux then 7
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -178,7 +179,40 @@ stdenv.mkDerivation {
+>      # fix for the same. Upstream now has a test for this scenario.
+>      # https://github.com/systemd/systemd/issues/20514
+>      ./0023-path-util-make-find_executable-work-without-proc-mounted.patch
+> -  ];
+> +  ] ++ lib.optional stdenv.hostPlatform.isMusl (let
+> +    oe-core = fetchgit {
 
-Sure, done
+No need for `fetchgit` here — openembedded's cgit can generate tarballs, e.g. https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-14c6e5a4b72d0e4665279158a0740dd1dc21f72f.tar.bz2
