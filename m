@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynws: 1.3.1 -> 1.3.2
-Date: Sun, 17 Oct 2021 18:16:03 +0000
-Message-ID: <140945.closed.1634494563@nixpkgs.nixlore.dev>
-In-Reply-To: <140945@nixpkgs.nixlore.dev>
-References: <140945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
+Date: Sun, 17 Oct 2021 18:57:04 +0000
+Message-ID: <140701.rc730460234@nixpkgs.nixlore.dev>
+In-Reply-To: <140701.rc730404629@nixpkgs.nixlore.dev>
+References: <140701@nixpkgs.nixlore.dev> <140701.rc730404629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140945
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730460234
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+> @@ -12,11 +10,11 @@ let
+> [...]
+> -  version = "1.9.2";
+> +  inherit (data) version;
+>  
+>    src = fetchurl {
+>      url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
+> -    sha256 = "sha256-Qkn0vyZGvBAeOfTzxydWzjFQJwY39INAhwZNX4xsM7U=";
+> +    sha256 = data.webHash;
+>    };
+
+With locally I meant manually, without using r-ryantm.
