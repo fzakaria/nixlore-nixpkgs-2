@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add more Matrix IDs
-Date: Sun, 17 Oct 2021 13:25:03 +0000
-Message-ID: <141965.r781449948@nixpkgs.nixlore.dev>
-In-Reply-To: <141965@nixpkgs.nixlore.dev>
-References: <141965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.httpx: 0.19.0 -> 0.21.1
+Date: Sun, 17 Oct 2021 13:44:18 +0000
+Message-ID: <141974.c945126675@nixpkgs.nixlore.dev>
+In-Reply-To: <141974@nixpkgs.nixlore.dev>
+References: <141974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141965#pullrequestreview-781449948
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974#issuecomment-945126675
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+Is that what's likely causing my failures on this for `sanic` `envoy-reader` and `wapiti`? (nixos x86_64)
