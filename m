@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Sun, 17 Oct 2021 17:22:28 +0000
-Message-ID: <140701.rc730448616@nixpkgs.nixlore.dev>
+Date: Sun, 17 Oct 2021 17:24:34 +0000
+Message-ID: <140701.rc730448833@nixpkgs.nixlore.dev>
 In-Reply-To: <140701.rc730404629@nixpkgs.nixlore.dev>
 References: <140701@nixpkgs.nixlore.dev> <140701.rc730404629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730448616
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730448833
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = data.webHash;
 >    };
 
-So do you want to create two seperate commits locally, or is one automatic commit "element-desktop: xyz -> xyz" that also updates element-web fine?
+I'd rather the second one. It would be atypical for an updateScript to make commits.
