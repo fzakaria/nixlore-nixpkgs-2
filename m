@@ -1,38 +1,25 @@
-From: "Wei Tang" <wei@that.world>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mailman: use separate virtualHosts
-Date: Sun, 17 Oct 2021 15:15:41 +0000
-Message-ID: <142005.patch.a62c5f34356f@nixpkgs.nixlore.dev>
-In-Reply-To: <142005@nixpkgs.nixlore.dev>
-References: <142005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: bump min version for musl to 11+
+Date: Sun, 17 Oct 2021 15:21:51 +0000
+Message-ID: <141978.rc730432142@nixpkgs.nixlore.dev>
+In-Reply-To: <141978.rc730430849@nixpkgs.nixlore.dev>
+References: <141978@nixpkgs.nixlore.dev> <141978.rc730430849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142005/commits/a62c5f34356fcbbec9b02f54ed655d06cc9634c2
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141978#discussion_r730432142
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/mailman.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12265,7 +12265,9 @@ with pkgs;
+>        /**/ if platform.isDarwin then (if platform.isAarch64 then 11 else 7)
+>        else if platform.isFreeBSD then 7
+>        else if platform.isAndroid then 12
+> -      else if platform.isLinux then (if platform.isRiscV then 11 else 7)
+> +      else if platform.isLinux && platform.isRiscV then 11
+> +      else if platform.isLinux && platform.isMusl then 11
+> +      else if platform.isLinux then 7
 
-diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-index 0c9b38b44b24..263f3b159d25 100644
---- a/nixos/modules/services/mail/mailman.nix
-+++ b/nixos/modules/services/mail/mailman.nix
-@@ -277,13 +277,12 @@ in {
- 
-     services.nginx = mkIf cfg.serve.enable {
-       enable = mkDefault true;
--      virtualHosts."${lib.head cfg.webHosts}" = {
--        serverAliases = cfg.webHosts;
-+      virtualHosts = lib.genAttrs cfg.webHosts (webHost: {
-         locations = {
-           "/".extraConfig = "uwsgi_pass unix:/run/mailman-web.socket;";
-           "/static/".alias = webSettings.STATIC_ROOT + "/";
-         };
--      };
-+      });
-     };
- 
-     environment.systemPackages = [ (pkgs.buildEnv {
+Sure, done
