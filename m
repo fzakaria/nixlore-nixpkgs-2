@@ -1,21 +1,19 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awslimitchecker: init at 12.0.0
-Date: Sun, 17 Oct 2021 07:15:41 +0000
-Message-ID: <141518.rc730367697@nixpkgs.nixlore.dev>
-In-Reply-To: <141518.rc730291640@nixpkgs.nixlore.dev>
-References: <141518@nixpkgs.nixlore.dev> <141518.rc730291640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.33.0 -> 0.35.1
+Date: Sun, 17 Oct 2021 08:17:42 +0000
+Message-ID: <141532.c945071347@nixpkgs.nixlore.dev>
+In-Reply-To: <141532@nixpkgs.nixlore.dev>
+References: <141532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141518#discussion_r730367697
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141532#issuecomment-945071347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awslimitchecker/default.nix b/pkgs/tools/admin/awslimitchecker/default.nix
-> @@ -0,0 +1,58 @@
-> +{ pkgs, lib, python3, fetchFromGitHub }:
-> +
-> +with pkgs; python3.pkgs.buildPythonApplication rec {
+Result of `nixpkgs-review pr 141532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Applied the above, thanks!
+  1 package built:
+
+- terragrunt
