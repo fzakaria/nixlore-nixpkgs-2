@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediainfo: add musl patch
-Date: Sun, 17 Oct 2021 15:06:36 +0000
-Message-ID: <141966.c945141631@nixpkgs.nixlore.dev>
-In-Reply-To: <141966@nixpkgs.nixlore.dev>
-References: <141966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl: set 'configurePlatforms = [];' to prepare for default change
+Date: Sun, 17 Oct 2021 15:09:21 +0000
+Message-ID: <142002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141966#issuecomment-945141631
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142002
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a comment explaining that this fixes the Musl build?
+Prepare for default 'configurePlatforms = [ "build" "host" ];': perl
+does not support gnu-stile target specification.
+
+Extracted from PR#87909.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142002
+base-commit: 49b132183a94c3ce5f8db6570c75293348e16daf
