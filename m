@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.53_=E2=86=92_1.0.0-alpha.54?=
-Date: Sun, 17 Oct 2021 15:00:04 +0000
-Message-ID: <141901.c945140485@nixpkgs.nixlore.dev>
-In-Reply-To: <141901@nixpkgs.nixlore.dev>
-References: <141901@nixpkgs.nixlore.dev>
+Subject: Re: [pkgs.clapper] JS ERROR: Error: Requiring Soup, version 2.4:
+Date: Sun, 17 Oct 2021 15:04:57 +0000
+Message-ID: <141937.closed.1634483097@nixpkgs.nixlore.dev>
+In-Reply-To: <141937@nixpkgs.nixlore.dev>
+References: <141937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141901#issuecomment-945140485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141937
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/vs-in-a-commit-message/11180/4
+Closed.
