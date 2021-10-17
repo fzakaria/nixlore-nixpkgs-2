@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
-Date: Sun, 17 Oct 2021 13:03:15 +0000
-Message-ID: <141972.rc730412322@nixpkgs.nixlore.dev>
+Date: Sun, 17 Oct 2021 13:05:01 +0000
+Message-ID: <141972.rc730412517@nixpkgs.nixlore.dev>
 In-Reply-To: <141972.rc730410717@nixpkgs.nixlore.dev>
 References: <141972@nixpkgs.nixlore.dev> <141972.rc730410717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#discussion_r730412322
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#discussion_r730412517
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 >      buildInputs = [ bash ]
 > +      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
 
-That does not seem to work:
-
-```
-autoPatchelfHook could not satisfy dependency libgcc_s.so.1
+ah, right libgcc_s :|
