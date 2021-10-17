@@ -1,15 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediainfo: add musl patch
-Date: Sun, 17 Oct 2021 19:00:43 +0000
-Message-ID: <141966.merged.1634497243@nixpkgs.nixlore.dev>
-In-Reply-To: <141966@nixpkgs.nixlore.dev>
-References: <141966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibcLocales: support building on musl
+Date: Sun, 17 Oct 2021 19:03:42 +0000
+Message-ID: <141971.c945177256@nixpkgs.nixlore.dev>
+In-Reply-To: <141971@nixpkgs.nixlore.dev>
+References: <141971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141966
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141971#issuecomment-945177256
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ce8cd7cbe4a7b4d8de0ff08599a3d42c6c3e1ca2.
+Gets further, but still broken:
+
+```
+aa_DJ.UTF-8...cannot create temporary file: /build/nix/store/2zchy9mdx3kk166i98cx5sriq2c1bdsn-glibc-2.33-55/lib/locale/locale-archive.yit4KF: No such file or directory
+```
+
+(Building `pkgsCross.aarch64-multiplatform.glibcLocales` from x86_64-linux.)
