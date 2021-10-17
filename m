@@ -1,27 +1,18 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Sun, 17 Oct 2021 18:57:04 +0000
-Message-ID: <140701.rc730460234@nixpkgs.nixlore.dev>
-In-Reply-To: <140701.rc730404629@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev> <140701.rc730404629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-nix: bumped to pass args too
+Date: Sun, 17 Oct 2021 21:56:47 +0000
+Message-ID: <140801.c945201549@nixpkgs.nixlore.dev>
+In-Reply-To: <140801@nixpkgs.nixlore.dev>
+References: <140801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730460234
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140801#issuecomment-945201549
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-> @@ -12,11 +10,11 @@ let
-> [...]
-> -  version = "1.9.2";
-> +  inherit (data) version;
->  
->    src = fetchurl {
->      url = "https://github.com/vector-im/element-web/releases/download/v${version}/element-v${version}.tar.gz";
-> -    sha256 = "sha256-Qkn0vyZGvBAeOfTzxydWzjFQJwY39INAhwZNX4xsM7U=";
-> +    sha256 = data.webHash;
->    };
+This updates luarocks-nix to generate packages via a scoped callPackage code like in the haskell ecosystem. It's cleaner as we dont need to rely on a `with self;`. 
+It makes overriding some arguments a bit harder though, hence the new `overrideLuarocks` function. Some arguments have to be overriden this way since the generation of the luarocks config needs the info. If we had structured attributes, we could geneate that config via a hook (cleaner) but until then that should do the trick.
 
-With locally I meant manually, without using r-ryantm.
+Once this is merged, I can finally work on automating neovim lua plugins packaging.
