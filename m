@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.bond-api: 0.1.13 -> 0.1.14
-Date: Sun, 17 Oct 2021 13:02:36 +0000
-Message-ID: <141963.merged.1634475756@nixpkgs.nixlore.dev>
-In-Reply-To: <141963@nixpkgs.nixlore.dev>
-References: <141963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
+Date: Sun, 17 Oct 2021 13:03:15 +0000
+Message-ID: <141972.rc730412322@nixpkgs.nixlore.dev>
+In-Reply-To: <141972.rc730410717@nixpkgs.nixlore.dev>
+References: <141972@nixpkgs.nixlore.dev> <141972.rc730410717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#discussion_r730412322
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff68d0464e76b32e45ad6e06a1bb159e08f4713.
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -31,7 +32,9 @@ rec {
+>        license = [ licenses.mit licenses.asl20 ];
+>      };
+>  
+> +    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+>      buildInputs = [ bash ]
+> +      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
+
+That does not seem to work:
+
+```
+autoPatchelfHook could not satisfy dependency libgcc_s.so.1
