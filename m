@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
-Date: Sun, 17 Oct 2021 13:51:04 +0000
-Message-ID: <141210.c945128162@nixpkgs.nixlore.dev>
-In-Reply-To: <141210@nixpkgs.nixlore.dev>
-References: <141210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.packages.ghc921.cabal2nix: make dependencies build
+Date: Sun, 17 Oct 2021 14:21:13 +0000
+Message-ID: <141247.merged.1634480473@nixpkgs.nixlore.dev>
+In-Reply-To: <141247@nixpkgs.nixlore.dev>
+References: <141247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#issuecomment-945128162
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141247
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed that tests fail on `pkgsMusl.bison` due to gnulib's conservative workaround for `musl` (does not get enabled in nixpkgs). Applied workaround unconditionally. Now all tests pass on `x86_64-musl`.
+Merged into haskell-updates as 5a1f5fea02d2d5fb9465b5757f283dcbe243245d.
