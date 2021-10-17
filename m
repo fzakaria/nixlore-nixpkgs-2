@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymodbus: 2.5.3rc1 -> 2.5.3
-Date: Sun, 17 Oct 2021 18:02:26 +0000
-Message-ID: <142019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymodbus: 2.5.3rc1 -> 2.5.3
+Date: Sun, 17 Oct 2021 18:02:27 +0000
+Message-ID: <142019.patch.2e00a8a31c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <142019@nixpkgs.nixlore.dev>
+References: <142019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142019/commits/2e00a8a31c7f505c4bde0b19a40d992fac4ff115
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.5.3
-
-Change log: https://github.com/riptideio/pymodbus/blob/master/CHANGELOG.rst#version-253
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142019
-base-commit: 249d3f306ab433e39302273f19f53e4cd7abe2cb
+ pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
+index 40dae5c6997b..41babc82175e 100644
+--- a/pkgs/development/python-modules/pymodbus/default.nix
++++ b/pkgs/development/python-modules/pymodbus/default.nix
+@@ -18,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymodbus";
+-  version = "2.5.3rc1";
++  version = "2.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "riptideio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-jynljjTipN/Yx97RSWikcotxCqosNWSDH7GdwcSIiRU=";
++    sha256 = "sha256-pf1TU/imBqNVYdG4XX8fnma8O8kQHuOHu6DT3E/PUk4=";
+   };
+ 
+   # Twisted asynchronous version is not supported due to a missing dependency
