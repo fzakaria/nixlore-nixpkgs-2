@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
-Date: Sun, 17 Oct 2021 17:31:59 +0000
-Message-ID: <141210.c945163975@nixpkgs.nixlore.dev>
-In-Reply-To: <141210@nixpkgs.nixlore.dev>
-References: <141210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
+Date: Sun, 17 Oct 2021 17:44:17 +0000
+Message-ID: <141264.rc730451290@nixpkgs.nixlore.dev>
+In-Reply-To: <141264.rc726270470@nixpkgs.nixlore.dev>
+References: <141264@nixpkgs.nixlore.dev> <141264.rc726270470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#issuecomment-945163975
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r730451290
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuildin'... (p.s. testing against a cherry-pick of this onto master because of the massive rebuilds required for staging, I reckon it should still be >90% accurate)
+> diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +, http-parser
+> +}:
+> +
+> +rec {
+> +  ffmpeg-jami = ffmpeg.overrideAttrs (old:
+> +    with builtins; let
+> +      patch-src = src + "/daemon/contrib/src/ffmpeg/";
+> +      findArgs = regex: map head
+
+Done.
