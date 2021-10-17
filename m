@@ -1,36 +1,36 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scummvm: 2.2.0 -> 2.5.0
-Date: Sun, 17 Oct 2021 00:00:17 +0000
-Message-ID: <141927.patch.bcc112fa14a2@nixpkgs.nixlore.dev>
-In-Reply-To: <141927@nixpkgs.nixlore.dev>
-References: <141927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kn: init at 0.26.0
+Date: Sun, 17 Oct 2021 00:05:30 +0000
+Message-ID: <141928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141927/commits/bcc112fa14a23e6163f7eaf549fe7e71b5cc07bb
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141928
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scummvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index b22d292f2070..d7208265e39d 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scummvm";
--  version = "2.2.0";
-+  version = "2.5.0";
- 
-   src = fetchurl {
-     url = "http://scummvm.org/frs/scummvm/${version}/${pname}-${version}.tar.xz";
--    sha256 = "FGllflk72Ky8+sC4ObCG9kDr8SBjPpPxFsq2UrWyc4c=";
-+    sha256 = "sha256:08ynw1cmld41p4bwrw84gb1nv229va70i91qiqsjr3c2jnqy8zml";
-   };
- 
-   nativeBuildInputs = [ nasm ];
+Include Knative CLI client
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141928
+base-commit: 32c831f7056cc22e335dd151fa127e37e6d6a30f
