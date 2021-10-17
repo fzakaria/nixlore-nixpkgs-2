@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyintesishome: 1.8.0 -> 1.8.1
-Date: Sun, 17 Oct 2021 07:00:44 +0000
-Message-ID: <141947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyintesishome: 1.8.0 -> 1.8.1
+Date: Sun, 17 Oct 2021 07:00:45 +0000
+Message-ID: <141947.patch.79ffee21c539@nixpkgs.nixlore.dev>
+In-Reply-To: <141947@nixpkgs.nixlore.dev>
+References: <141947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141947/commits/79ffee21c5395c9e71b1a7456f5ee60942177d44
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.8.1
-
-Change log: https://github.com/jnimmo/pyIntesisHome/releases/tag/1.8.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141947
-base-commit: 9aeeb7574fb784eaf6395f4400705b5f619e6cc3
+ pkgs/development/python-modules/pyintesishome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyintesishome/default.nix b/pkgs/development/python-modules/pyintesishome/default.nix
+index 6e8b8fef32fc..c6b1a7319f3e 100644
+--- a/pkgs/development/python-modules/pyintesishome/default.nix
++++ b/pkgs/development/python-modules/pyintesishome/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyintesishome";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jnimmo";
+     repo = "pyIntesisHome";
+     rev = version;
+-    sha256 = "1y1agdr32p7m4dbb6kzchh0vb49gy0rqp8hq9zadwrq2vp70k5sn";
++    sha256 = "sha256-+bad3VIoP0sVw0blK9YIot2GfK5de4HTXv5/ipV2Nds=";
+   };
+ 
+   propagatedBuildInputs = [
