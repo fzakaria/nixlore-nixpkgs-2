@@ -1,34 +1,36 @@
-From: "Alexander Sosedkin" <monk@unboiled.info>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tinycc: simplify specifying cc/ar
-Date: Sun, 17 Oct 2021 14:17:13 +0000
-Message-ID: <141999.patch.8eeae5320e74@nixpkgs.nixlore.dev>
-In-Reply-To: <141999@nixpkgs.nixlore.dev>
-References: <141999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Kernels 2021-10-17
+Date: Sun, 17 Oct 2021 14:29:03 +0000
+Message-ID: <142000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141999/commits/8eeae5320e741d55ec1b891853fa48419e3a5a26
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142000
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Artturi <Artturin@artturin.com>
----
- pkgs/development/compilers/tinycc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/tinycc/default.nix b/pkgs/development/compilers/tinycc/default.nix
-index 90cd702de92a..b46dee899a33 100644
---- a/pkgs/development/compilers/tinycc/default.nix
-+++ b/pkgs/development/compilers/tinycc/default.nix
-@@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   configureFlags = [
--    "--cc=${stdenv.cc.targetPrefix}cc"
--    "--ar=${stdenv.cc.targetPrefix}ar"
-+    "--cc=$CC"
-+    "--ar=$AR"
-     "--crtprefix=${lib.getLib stdenv.cc.libc}/lib"
-     "--sysincludepaths=${lib.getDev stdenv.cc.libc}/include:{B}/include"
-     "--libpaths=${lib.getLib stdenv.cc.libc}/lib"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Previous: #141499, #141112, #140765
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142000
+base-commit: 6605999f19d2d130bc59159d45db006f84639c31
