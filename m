@@ -1,90 +1,41 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustc: use autoPatchelfHook for bootstrap binaries
-Date: Sun, 17 Oct 2021 10:57:19 +0000
-Message-ID: <141972.patch.5044a4d9b531@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rustc: set crt-static flag
+Date: Sun, 17 Oct 2021 10:57:20 +0000
+Message-ID: <141972.patch.97d8c7e45cd9@nixpkgs.nixlore.dev>
 In-Reply-To: <141972@nixpkgs.nixlore.dev>
 References: <141972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972/commits/5044a4d9b531009b3609447f2a1f2468c2c22ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972/commits/97d8c7e45cd9868fe80b7684d71b267a82e3a664
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/binary.nix | 34 +++++-----------------
- 1 file changed, 8 insertions(+), 26 deletions(-)
+ pkgs/development/compilers/rust/rustc.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index ce4250f675e9..8f1c2038493e 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, makeWrapper, bash, curl, darwin, zlib
-+, autoPatchelfHook, gcc
- , version
- , src
- , platform
-@@ -31,7 +32,9 @@ rec {
-       license = [ licenses.mit licenses.asl20 ];
-     };
- 
-+    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-     buildInputs = [ bash ]
-+      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
-       ++ lib.optional stdenv.isDarwin Security;
- 
-     postPatch = ''
-@@ -42,24 +45,6 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=${installComponents}
- 
--      ${optionalString (stdenv.isLinux && bootstrapping) (''
--        patchelf \
--          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--          "$out/bin/rustc"
--        '' + optionalString (lib.versionAtLeast version "1.46")
--        # rustc bootstrap needs libz starting from 1.46
--        ''
--          ln -s ${zlib}/lib/libz.so.1 $out/lib/libz.so.1
--          ln -s ${zlib}/lib/libz.so $out/lib/libz.so
--        '' + ''
--        patchelf \
--          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--          "$out/bin/rustdoc"
--        patchelf \
--          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--          "$out/bin/cargo"
--      '')}
--
-       # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
-       # (or similar) here. It causes strange effects where rustc loads
-       # the wrong libraries in a bootstrap-build causing failures that
-@@ -83,8 +68,11 @@ rec {
-       license = [ licenses.mit licenses.asl20 ];
-     };
- 
--    nativeBuildInputs = [ makeWrapper ];
--    buildInputs = [ bash ] ++ lib.optional stdenv.isDarwin Security;
-+    nativeBuildInputs = [ makeWrapper ]
-+      ++ lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-+    buildInputs = [ bash ]
-+      ++ lib.optional (!stdenv.isDarwin) gcc.cc.lib
-+      ++ lib.optional stdenv.isDarwin Security;
- 
-     postPatch = ''
-       patchShebangs .
-@@ -95,12 +83,6 @@ rec {
-       ./install.sh --prefix=$out \
-         --components=cargo
- 
--      ${optionalString (stdenv.isLinux && bootstrapping) ''
--        patchelf \
--          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--          "$out/bin/cargo"
--      ''}
--
-       wrapProgram "$out/bin/cargo" \
-         --suffix PATH : "${rustc}/bin"
-     '';
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index dae944092409..a3e0865b1cc9 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -59,6 +59,7 @@ in stdenv.mkDerivation rec {
+     cxxForHost = "${pkgsBuildHost.targetPackages.stdenv.cc}/bin/${pkgsBuildHost.targetPackages.stdenv.cc.targetPrefix}c++";
+     ccForTarget  = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}cc";
+     cxxForTarget = "${pkgsBuildTarget.targetPackages.stdenv.cc}/bin/${pkgsBuildTarget.targetPackages.stdenv.cc.targetPrefix}c++";
++    toFlag = x: if x then "true" else "false";
+   in [
+     "--release-channel=stable"
+     "--set=build.rustc=${rustPlatform.rust.rustc}/bin/rustc"
+@@ -87,6 +88,10 @@ in stdenv.mkDerivation rec {
+     "${setBuild}.cxx=${cxxForBuild}"
+     "${setHost}.cxx=${cxxForHost}"
+     "${setTarget}.cxx=${cxxForTarget}"
++
++    "${setBuild}.crt-static=${toFlag stdenv.buildPlatform.isStatic}"
++    "${setHost}.crt-static=${toFlag stdenv.hostPlatform.isStatic}"
++    "${setTarget}.crt-static=${toFlag stdenv.targetPlatform.isStatic}"
+   ] ++ optionals (!withBundledLLVM) [
+     "--enable-llvm-link-shared"
+     "${setBuild}.llvm-config=${llvmSharedForBuild.dev}/bin/llvm-config"
