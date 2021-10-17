@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "dcarosone" <dcarosone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Thu, 14 Oct 2021 13:48:57 +0000
-Message-ID: <138343.c943376498@nixpkgs.nixlore.dev>
-In-Reply-To: <138343@nixpkgs.nixlore.dev>
-References: <138343@nixpkgs.nixlore.dev>
+Subject: Re: Flakes devShells recently broke with weird error
+Date: Sun, 17 Oct 2021 02:01:56 +0000
+Message-ID: <138157.c945035534@nixpkgs.nixlore.dev>
+In-Reply-To: <138157@nixpkgs.nixlore.dev>
+References: <138157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-943376498
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138157#issuecomment-945035534
+X-GitHub-Login: dcarosone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+This reappeared for me recently, after waiting several weeks for the fix to bubble through `staging-next`, it was finally gone - but now it's back:
+```
+$ nix develop
+error: [json.exception.parse_error.101] parse error at line 55, column 178: syntax error while parsing value - invalid string: ill-formed UTF-8 byte; last read: '" \n    local fn=\"$1\";\n    local fd;\n    local magic;\n    exec {fd}< \"$fn\";\n    read -r -n 4 -u \"$fd\" magic;\n    exec {fd}>&-;\n    if [[ \"$magic\" = '�'
+```
