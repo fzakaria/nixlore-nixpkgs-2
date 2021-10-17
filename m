@@ -1,26 +1,39 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add musl patches
-Date: Sun, 17 Oct 2021 19:59:48 +0000
-Message-ID: <141980.rc730468226@nixpkgs.nixlore.dev>
-In-Reply-To: <141980.rc730467083@nixpkgs.nixlore.dev>
-References: <141980@nixpkgs.nixlore.dev> <141980.rc730467083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-bindgen-cli: clarify license, clean up
+Date: Sun, 17 Oct 2021 20:23:48 +0000
+Message-ID: <142023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730468226
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142023
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -178,7 +179,39 @@ stdenv.mkDerivation {
->      # fix for the same. Upstream now has a test for this scenario.
->      # https://github.com/systemd/systemd/issues/20514
->      ./0023-path-util-make-find_executable-work-without-proc-mounted.patch
-> -  ];
-> +  ] ++ lib.optional stdenv.hostPlatform.isMusl (let
-> +    oe-core = fetchzip {
-> +      url = "https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-14c6e5a4b72d0e4665279158a0740dd1dc21f72f.tar.bz2";
-> +      sha256 = "1jixya4czkr5p5rdcw3d6ips8zzr82dvnanvzvgjh67730scflba";
+###### Motivation for this change
 
-fixed
+follow up of #141488
+
+nodejs was not required because the `interface-types` tests are not ran by default
+but the default tests only work inside the monorepo, so I enabled `interface-types`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142023
+base-commit: 0645328c22635a9fdd18a79ffb96f9f6a10ee47a
