@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: enable more features
-Date: Sun, 17 Oct 2021 08:00:53 +0000
-Message-ID: <138641.merged.1634457653@nixpkgs.nixlore.dev>
-In-Reply-To: <138641@nixpkgs.nixlore.dev>
-References: <138641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
+Date: Sun, 17 Oct 2021 09:55:40 +0000
+Message-ID: <138741.rc730387517@nixpkgs.nixlore.dev>
+In-Reply-To: <138741.rc730308695@nixpkgs.nixlore.dev>
+References: <138741@nixpkgs.nixlore.dev> <138741.rc730308695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138641
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#discussion_r730387517
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a7badc75c59d54fab8004b5705124058962cd9.
+> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+> @@ -175,22 +175,51 @@ in
+> [...]
+> -        '';
+> +          Nix daemon process CPU scheduling policy. This policy propagates to
+> +          build processes. other is the default scheduling policy for regular
+> +          tasks. The batch policy is similar to other, but optimised for
+> +          non-interactive tasks. idle is for extremely low-priority tasks
+> +          that should only be run when no other task requires CPU time.
+> +
+> +          Please not that while using the idle policy may greatly improve
+
+Thanks. Corrected it.
