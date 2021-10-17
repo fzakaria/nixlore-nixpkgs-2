@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Sun, 17 Oct 2021 15:26:31 +0000
-Message-ID: <140701.rc730432799@nixpkgs.nixlore.dev>
+Date: Sun, 17 Oct 2021 15:29:26 +0000
+Message-ID: <140701.rc730433241@nixpkgs.nixlore.dev>
 In-Reply-To: <140701.rc730404629@nixpkgs.nixlore.dev>
 References: <140701@nixpkgs.nixlore.dev> <140701.rc730404629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730432799
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#discussion_r730433241
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = data.webHash;
 >    };
 
-I can:
-
-- split it into seperate element-web and element-desktop update scripts and add each as `passthru.updateScript`
-- leave as it is => combined update script run locally by package maintainers
-- add the current (combined) update script as `passthru.updateScript` on element-desktop
-
-Just let me know which option you prefer
+element-desktop internally uses element-web, that's why these have to be kept in sync, so two distinct PRs (from two different update scripts) are probably not a good idea.
