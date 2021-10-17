@@ -1,29 +1,24 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: add extraFlags configuration option
-Date: Sun, 17 Oct 2021 12:49:19 +0000
-Message-ID: <141869.rc730410349@nixpkgs.nixlore.dev>
-In-Reply-To: <141869.patch.e34ee918d593@nixpkgs.nixlore.dev>
-References: <141869@nixpkgs.nixlore.dev> <141869.patch.e34ee918d593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Add `openFirewall` option
+Date: Sun, 17 Oct 2021 12:52:48 +0000
+Message-ID: <141861.rc730410875@nixpkgs.nixlore.dev>
+In-Reply-To: <141861.patch.43d2eefea6a4@nixpkgs.nixlore.dev>
+References: <141861@nixpkgs.nixlore.dev> <141861.patch.43d2eefea6a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141869#discussion_r730410349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141861#discussion_r730410875
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -125,6 +125,15 @@ in
-> [...]
+> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+> @@ -94,6 +94,14 @@ in
+>          '';
 >        };
 >  
-> +      extraFlags = mkOption {
-> +        type = types.listOf types.str;
-> +        default = [];
-> +        example = [ "--log-debug" ];
-> +        description = ''
-> +          Extra flags passed to the trasnsmission command in the service definition.
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-```suggestion
-          Extra flags passed to the transmission command in the service definition.
-```
+openFirewall should default to `false`. It's not great, but that's what the consensus is.
