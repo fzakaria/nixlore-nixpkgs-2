@@ -1,36 +1,37 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfsprogs: add musl patch
-Date: Sun, 17 Oct 2021 10:48:38 +0000
-Message-ID: <141968.patch.a88766d46d05@nixpkgs.nixlore.dev>
-In-Reply-To: <141968@nixpkgs.nixlore.dev>
-References: <141968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.databases: 0.5.2 -> 0.5.3
+Date: Sun, 17 Oct 2021 10:48:47 +0000
+Message-ID: <141969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141968/commits/a88766d46d0538fc68a38b92de6852f2ffa0114a
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/xfsprogs/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.5.3
 
-diff --git a/pkgs/tools/filesystems/xfsprogs/default.nix b/pkgs/tools/filesystems/xfsprogs/default.nix
-index 85efb13b82ef..a0d0e965bfbd 100644
---- a/pkgs/tools/filesystems/xfsprogs/default.nix
-+++ b/pkgs/tools/filesystems/xfsprogs/default.nix
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0lxks616nmdk8zkdbwpq5sf9zz19smgy5rpmp3hpk2mvrl7kk70f";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://git.alpinelinux.org/aports/plain/main/xfsprogs/missing-signal.h.patch?id=aec53d35eadc54a52697e699589692dedf045f81";
-+      sha256 = "sha256-fB9tf7opx3T800UGobobjGD+ztiRyh7gBwuNlgrvrig=";
-+    })
-+  ];
-+
-   outputs = [ "bin" "dev" "out" "doc" ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+Change log: https://github.com/encode/databases/releases/tag/0.5.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141969
+base-commit: 06bc193d23e65790f4c37b88d33ddee3363802f6
