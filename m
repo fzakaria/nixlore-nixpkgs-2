@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MoritzMaxeiner" <MoritzMaxeiner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml-freestanding:_0.6.4_?= =?utf-8?q?=E2=86=92_0.6.5?=
-Date: Sun, 17 Oct 2021 09:42:01 +0000
-Message-ID: <141944.c945081863@nixpkgs.nixlore.dev>
-In-Reply-To: <141944@nixpkgs.nixlore.dev>
-References: <141944@nixpkgs.nixlore.dev>
+Subject: Re: LUKS authentication with Yubikey FDE creates a broken key for next boot
+Date: Sun, 17 Oct 2021 09:43:01 +0000
+Message-ID: <141786.c945081979@nixpkgs.nixlore.dev>
+In-Reply-To: <141786@nixpkgs.nixlore.dev>
+References: <141786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141944#issuecomment-945081863
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141786#issuecomment-945081979
+X-GitHub-Login: MoritzMaxeiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Hey @seam345, thanks for fixing that bug. I'd just like to point out that I haven't used this in a long time and recommended [dropping it](https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-313933720) the last time an issue with it was discovered; I won't be able to assist further.
