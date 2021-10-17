@@ -1,15 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.8.4 -> 0.5.9.1
-Date: Sun, 17 Oct 2021 17:02:28 +0000
-Message-ID: <141904.c945159519@nixpkgs.nixlore.dev>
-In-Reply-To: <141904@nixpkgs.nixlore.dev>
-References: <141904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: Remove compatibility patch for Plasma
+Date: Sun, 17 Oct 2021 17:14:39 +0000
+Message-ID: <141881.c945161495@nixpkgs.nixlore.dev>
+In-Reply-To: <141881@nixpkgs.nixlore.dev>
+References: <141881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141904#issuecomment-945159519
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141881#issuecomment-945161495
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try looking into getting my patch upstreamed.
+I was able to run the plasma5 tests successfully, so let's merge this in :-)
