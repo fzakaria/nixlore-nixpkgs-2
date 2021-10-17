@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable DEBUG_INFO_BTF by default
-Date: Sun, 17 Oct 2021 05:46:26 +0000
-Message-ID: <141284.c945053975@nixpkgs.nixlore.dev>
-In-Reply-To: <141284@nixpkgs.nixlore.dev>
-References: <141284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
+Date: Sun, 17 Oct 2021 06:34:09 +0000
+Message-ID: <141451.c945058901@nixpkgs.nixlore.dev>
+In-Reply-To: <141451@nixpkgs.nixlore.dev>
+References: <141451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141284#issuecomment-945053975
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#issuecomment-945058901
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stripping debug symbols seems to solve the size issue without having to disable btf: https://github.com/NixOS/nixpkgs/pull/141942
+Thank you @piperswe for making this PR! I'm excited to see sparc64 support in Nixpkgs
