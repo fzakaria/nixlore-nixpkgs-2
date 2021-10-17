@@ -1,37 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plexapi: 4.7.1 -> 4.7.2
-Date: Sun, 17 Oct 2021 11:37:33 +0000
-Message-ID: <141983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plexapi: 4.7.1 -> 4.7.2
+Date: Sun, 17 Oct 2021 11:37:34 +0000
+Message-ID: <141983.patch.d92c70a199fc@nixpkgs.nixlore.dev>
+In-Reply-To: <141983@nixpkgs.nixlore.dev>
+References: <141983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141983/commits/d92c70a199fcccd63d52111ea595b315395f06cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.7.2
-
-Change log: https://github.com/pkkid/python-plexapi/releases/tag/4.7.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/141983
-base-commit: a81d34c542891b86a31b62da2d6e1d1329faac5c
+ pkgs/development/python-modules/plexapi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
+index eba416fd3562..66e16d7e8762 100644
+--- a/pkgs/development/python-modules/plexapi/default.nix
++++ b/pkgs/development/python-modules/plexapi/default.nix
+@@ -9,14 +9,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "plexapi";
+-  version = "4.7.1";
+-  disabled = pythonOlder "3.5";
++  version = "4.7.2";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pkkid";
+     repo = "python-plexapi";
+     rev = version;
+-    sha256 = "sha256-kZREcjLBSWXGULEKfWiherRCl5UXLOw4f3JFaqs8dXw=";
++    sha256 = "sha256-v12CL2VR9QAoj44F8V1qw/qflzQ1WRi1cvWn/U/wW/E=";
+   };
+ 
+   propagatedBuildInputs = [
