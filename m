@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libredirect is failed to build on MacOS (unstable channel)
-Date: Sun, 17 Oct 2021 22:08:04 +0000
-Message-ID: <141811.c945203034@nixpkgs.nixlore.dev>
-In-Reply-To: <141811@nixpkgs.nixlore.dev>
-References: <141811@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.pomodoro:_0.19.1_=E2=86=92_0.20.0?=
+Date: Sun, 17 Oct 2021 22:26:21 +0000
+Message-ID: <141780.merged.1634509581@nixpkgs.nixlore.dev>
+In-Reply-To: <141780@nixpkgs.nixlore.dev>
+References: <141780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141811#issuecomment-945203034
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141780
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot reproduce, it builds for me. Your channels say you are on commit ee084c02040e864eeeb4cf4f8538d92f7c675671 but the hash of the derivation `/nix/store/cjpqz1r3z04lh16f6mfms47p7w93f2in-libredirect-0.drv` is not correct for that commit. Can you figure out what commit you are building libredirect from?
+Merged into master as fe49c16a0f1d1ed61e595008f28f5c88b847dcbd.
