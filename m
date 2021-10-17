@@ -1,23 +1,34 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: add aarch64-linux to platforms
-Date: Sun, 17 Oct 2021 09:06:03 +0000
-Message-ID: <141915.rc730381197@nixpkgs.nixlore.dev>
-In-Reply-To: <141915.rc730360857@nixpkgs.nixlore.dev>
-References: <141915@nixpkgs.nixlore.dev> <141915.rc730360857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aml: 0.2.0 -> 0.2.1
+Date: Sun, 17 Oct 2021 09:06:28 +0000
+Message-ID: <141957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141915#discussion_r730381197
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141957
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/github-runner/deps.nix b/pkgs/development/tools/continuous-integration/github-runner/deps.nix
-> @@ -18,6 +18,11 @@ in
->      version = "3.1.19";
->      sha256 = "19z4zrchaxcz0a33c33n1qd11z9khj4323nfzsbzah0xxkkj8ka8";
->    })
-> +  (fetchNuGet {
-> +    name = "microsoft.aspnetcore.app.runtime.linux-arm64";
+###### Motivation for this change
 
-I don't think so. When I initially packaged `github-runner`, I used a semi-automatic script, adapted from another .NET package (for example, [`WasabiBackend`](https://github.com/NixOS/nixpkgs/blob/ff9d9c338734708d3b421516cd0f8618eb3f1ace/pkgs/applications/blockchains/wasabibackend/create_deps.sh)). It was a mess and I wanted to implement a proper update script as soon as it becomes necessary.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/141957
+base-commit: 96125a24a89c45e9a9ed99856c01d9099e195be9
