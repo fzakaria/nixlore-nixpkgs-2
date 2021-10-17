@@ -1,39 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_latest-libre: fix build
-Date: Sun, 17 Oct 2021 08:10:59 +0000
-Message-ID: <141952.patch.19cf1f8e6cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/kernel-generic: add libre kernels to the test matrix
+Date: Sun, 17 Oct 2021 08:11:00 +0000
+Message-ID: <141952.patch.1e640f1c9763@nixpkgs.nixlore.dev>
 In-Reply-To: <141952@nixpkgs.nixlore.dev>
 References: <141952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141952/commits/19cf1f8e6cb43517a75a49fb975f894d250d344b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141952/commits/1e640f1c9763fd0619c826e12584cad3ba4596a2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems as if the `modDirVersion` is only called `{version}-gnu1` for
-all Linux versions <5.14[1].
-
-[1] https://web.archive.org/web/20211008193807/https://linux-libre.fsfla.org/pub/linux-libre/releases/
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/tests/kernel-generic.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 8ee8c663b3b5..a4795c1f232e 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -14,9 +14,11 @@ let
-   minor = lib.versions.minor linux.modDirVersion;
-   patch = lib.versions.patch linux.modDirVersion;
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 192dc810d7ad..d316a46d75d6 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -38,6 +38,9 @@ let
+       linuxPackages_5_4_hardened
+       linuxPackages_5_10_hardened
  
-+  suffix = "gnu${lib.optionalString (!(lib.versionAtLeast linux.modDirVersion "5.14")) "1"}";
++      linuxPackages_latest-libre
++      linuxPackages-libre
 +
- in linux.override {
-   argsOverride = {
--    modDirVersion = "${linux.modDirVersion}-gnu1";
-+    modDirVersion = "${linux.modDirVersion}-${suffix}";
-     isLibre = true;
+       linuxPackages_testing;
+   };
  
-     src = stdenv.mkDerivation {
