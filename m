@@ -1,15 +1,15 @@
-From: "mfsch" <mfsch@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect documentation for networking.wireless.iwd.settings option
-Date: Sat, 16 Oct 2021 22:06:35 +0000
-Message-ID: <139218.c945013597@nixpkgs.nixlore.dev>
-In-Reply-To: <139218@nixpkgs.nixlore.dev>
-References: <139218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt-extras: 2021-09-15 -> 2021-09-22
+Date: Sun, 17 Oct 2021 08:44:24 +0000
+Message-ID: <139280.c945074394@nixpkgs.nixlore.dev>
+In-Reply-To: <139280@nixpkgs.nixlore.dev>
+References: <139280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139218#issuecomment-945013597
-X-GitHub-Login: mfsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139280#issuecomment-945074394
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe my explanation was not very clear, but I’m talking about the documentation strings in [iwd.nix](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/networking/iwd.nix), which do not make it clear that `networking.wireless.iwd.settings` is written to `main.conf`, link to “supported options” that do not belong in `main.conf`, and provide an example that (afaik) has no effect in `main.conf`. So I do think this should be categorized as an issue with the NixOS documentation.
+Already in master, see #140610
