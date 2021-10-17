@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 5.14.14
-Date: Sun, 17 Oct 2021 19:57:44 +0000
-Message-ID: <141737.c945185404@nixpkgs.nixlore.dev>
-In-Reply-To: <141737@nixpkgs.nixlore.dev>
-References: <141737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pydal: init at 20210626.3
+Date: Sun, 17 Oct 2021 20:11:27 +0000
+Message-ID: <141808.rc730469786@nixpkgs.nixlore.dev>
+In-Reply-To: <141808.rc730387411@nixpkgs.nixlore.dev>
+References: <141808@nixpkgs.nixlore.dev> <141808.rc730387411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141737#issuecomment-945185404
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141808#discussion_r730469786
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.13 is out.
+> diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "043s52b7srqwwmj7rh783arqryilmv3m8dmmg9bn5sjgfi004jn4";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +  ];
+> +
+> +  doCheck = false;  # uses tox
+
+Had to remove a few tests via postPatch, but the remaining tests seem to work.
