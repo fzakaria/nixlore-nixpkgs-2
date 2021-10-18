@@ -1,37 +1,15 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/subsonic: use jre8
-Date: Mon, 18 Oct 2021 18:49:33 +0000
-Message-ID: <142118.patch.668bbeb2d262@nixpkgs.nixlore.dev>
-In-Reply-To: <142118@nixpkgs.nixlore.dev>
-References: <142118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.privacyidea-ldap-proxy: 0.6.1 -> 0.6.2, switch to python3
+Date: Mon, 18 Oct 2021 18:50:43 +0000
+Message-ID: <142108.c946065030@nixpkgs.nixlore.dev>
+In-Reply-To: <142108@nixpkgs.nixlore.dev>
+References: <142108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142118/commits/668bbeb2d2628836ba829d18cf9bfb41d9115bc0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142108#issuecomment-946065030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest version of Subsonic (6.1.6) does not suport Java SE 9 or later
-because it depends on the JAXB APIs. Those are considered to be Java EE
-APIs are no longer contained on the default classpath in Java SE 9 and
-are completely removed in Java SE 11..
-
-(cherry picked from commit 14c5fe8c1b61c957ad45d0df801c7928d9e4d134)
----
- nixos/modules/services/misc/subsonic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/subsonic.nix b/nixos/modules/services/misc/subsonic.nix
-index 152917d345cc..0f59c9a1e94e 100644
---- a/nixos/modules/services/misc/subsonic.nix
-+++ b/nixos/modules/services/misc/subsonic.nix
-@@ -108,7 +108,7 @@ let cfg = config.services.subsonic; in {
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       script = ''
--        ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
-+        ${pkgs.jre8}/bin/java -Xmx${toString cfg.maxMemory}m \
-           -Dsubsonic.home=${cfg.home} \
-           -Dsubsonic.host=${cfg.listenAddress} \
-           -Dsubsonic.port=${toString cfg.port} \
+Please fix ``Unused argument: isPy3k.``.
