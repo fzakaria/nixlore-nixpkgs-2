@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.0.13 -> 1.0.16
-Date: Mon, 18 Oct 2021 08:52:38 +0000
-Message-ID: <142053.merged.1634547158@nixpkgs.nixlore.dev>
-In-Reply-To: <142053@nixpkgs.nixlore.dev>
-References: <142053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
+Date: Mon, 18 Oct 2021 09:17:44 +0000
+Message-ID: <142012.c945572008@nixpkgs.nixlore.dev>
+In-Reply-To: <142012@nixpkgs.nixlore.dev>
+References: <142012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#issuecomment-945572008
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a766d57f9fa92da579aff7358c6f0da362b185c7.
+OK, sounds relatively safe.  Half of the changes sounds specific to Power* plaftorms which are all experimental in NixPkgs at best, and some are only tests.
