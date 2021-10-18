@@ -1,40 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pytile: 5.2.3 -> 5.2.4
-Date: Mon, 18 Oct 2021 10:31:29 +0000
-Message-ID: <142074.patch.18a3921f0e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] home-assistant: 2021.10.4 -> 2021.10.6
+Date: Mon, 18 Oct 2021 10:31:30 +0000
+Message-ID: <142074.patch.521b3ca398f7@nixpkgs.nixlore.dev>
 In-Reply-To: <142074@nixpkgs.nixlore.dev>
 References: <142074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/18a3921f0e4d55305d91fa95e1f33d7fe936674f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/521b3ca398f7e4510d1c57ebe4d35c89b3cde0e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
-index 779703723eeb..93197e1c2bad 100644
---- a/pkgs/development/python-modules/pytile/default.nix
-+++ b/pkgs/development/python-modules/pytile/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5b00199373e6..56e30167ad35 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pytile";
--  version = "5.2.3";
-+  version = "5.2.4";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+ {
+-  version = "2021.10.4";
++  version = "2021.10.6";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+@@ -151,7 +151,7 @@
+     "cover" = ps: with ps; [ ];
+     "cppm_tracker" = ps: with ps; [ ]; # missing inputs: clearpasspy
+     "cpuspeed" = ps: with ps; [ py-cpuinfo ];
+-    "crownstone" = ps: with ps; [ aiohttp-cors pyserial pyudev ]; # missing inputs: crownstone-cloud crownstone-sse crownstone-uart
++    "crownstone" = ps: with ps; [ aiohttp-cors crownstone-cloud crownstone-sse crownstone-uart pyserial pyudev ];
+     "cups" = ps: with ps; [ pycups ];
+     "currencylayer" = ps: with ps; [ ];
+     "daikin" = ps: with ps; [ pydaikin ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 49cb6670de20..a693fc377d23 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -114,7 +114,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2021.10.4";
++  hassVersion = "2021.10.6";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -131,7 +131,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
      rev = version;
--    sha256 = "01gxq6dbqjmsqndjcbqv79wd2wgs7krm0rn47k883gh2xg9sn606";
-+    sha256 = "sha256-9FbcGhRmXULJgfJOmy6mhiZwQUDNmvxZI/WxjJIbnc8=";
+-    sha256 = "1cl0h15285x7xba425d9anv882adi6bdqx4i3cicg3gf0nzcc8am";
++    sha256 = "0275f327dzr4cggfw5n8x533b4h8zz8yli5d0js7cw1rmi3cmkbc";
    };
  
-   nativeBuildInputs = [
+   # leave this in, so users don't have to constantly update their downstream patch handling
