@@ -1,15 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 21.9.2 -> 21.10.9
-Date: Mon, 18 Oct 2021 14:49:11 +0000
-Message-ID: <142081.merged.1634568551@nixpkgs.nixlore.dev>
-In-Reply-To: <142081@nixpkgs.nixlore.dev>
-References: <142081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycwd: 0.0.1 -> 0.0.2
+Date: Mon, 18 Oct 2021 14:52:57 +0000
+Message-ID: <142093.rc731014061@nixpkgs.nixlore.dev>
+In-Reply-To: <142093.rc731009732@nixpkgs.nixlore.dev>
+References: <142093@nixpkgs.nixlore.dev> <142093.rc731009732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142081
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142093#discussion_r731014061
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 632b0246117dbc2bfc17757ec1965cb13a7b0eda.
+> diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
+> @@ -9,8 +9,8 @@ nimPackages.buildNimPackage {
+>      src = fetchFromGitLab {
+>        owner = "cab404";
+>        repo = "swaycwd";
+> -      rev = "aca81695ec2102b9bca6f5bae364f69a8b9d399f";
+> -      hash = "sha256-MkyY3wWByQo0l0J28xKDfGtxfazVPRyZHCObl9Fszh4=";
+> +      rev = "956611f2ecf6c031137e4df04e1fca4e0c86e98b";
+
+mmmh, true
