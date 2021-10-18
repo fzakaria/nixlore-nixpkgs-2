@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sammy-ette" <sammy-ette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-options-docs: don't sort the options XML file
-Date: Mon, 18 Oct 2021 02:13:24 +0000
-Message-ID: <142040.c945304417@nixpkgs.nixlore.dev>
-In-Reply-To: <142040@nixpkgs.nixlore.dev>
-References: <142040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hilbish: 0.5.1 -> 0.6.0
+Date: Mon, 18 Oct 2021 02:21:11 +0000
+Message-ID: <142044.rc730528047@nixpkgs.nixlore.dev>
+In-Reply-To: <142044.rc730512545@nixpkgs.nixlore.dev>
+References: <142044@nixpkgs.nixlore.dev> <142044.rc730512545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142040#issuecomment-945304417
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142044#discussion_r730528047
+X-GitHub-Login: sammy-ette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 warned about this in https://github.com/NixOS/nixpkgs/commit/a7d75ab6489dc5834e8402db374b4d0f1e774d53#commitcomment-27486286
+> diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
+> @@ -2,25 +2,24 @@
+> [...]
+>    buildInputs = [ readline ];
+>  
+>    ldflags = [ "-s" "-w" ];
+>  
+>    postPatch = ''
+> -    # in master vars.go is called vars_linux.go
+> -    substituteInPlace vars.go \
+> +    substituteInPlace vars_linux.go \
+
+what has to be fixed?
