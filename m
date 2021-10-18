@@ -1,15 +1,72 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sdk-cpp: nix copy --to s3 is not working with aws-sdk-cpp 1.9.121
-Date: Mon, 18 Oct 2021 18:03:45 +0000
-Message-ID: <142107.c946028115@nixpkgs.nixlore.dev>
-In-Reply-To: <142107@nixpkgs.nixlore.dev>
-References: <142107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.privacyidea-ldap-proxy: 0.6.1 -> 0.6.2, switch to python3
+Date: Mon, 18 Oct 2021 18:12:25 +0000
+Message-ID: <142108.c946035308@nixpkgs.nixlore.dev>
+In-Reply-To: <142108@nixpkgs.nixlore.dev>
+References: <142108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142107#issuecomment-946028115
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142108#issuecomment-946035308
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No you're correct to open this here, this is a good place to start. I'll try to bisect further to see which aws-sdk-cpp commit broke this functionality, hopefully that will tell us more about how to proceed.
+Result of `nixpkgs-review pr 142108` at 53195544 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.privacyidea-ldap-proxy
+- python39Packages.privacyidea-ldap-proxy
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `isPy3k`.
+Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:1:28:
+```
+  |
+1 | { lib, buildPythonPackage, isPy3k, fetchFromGitHub, twisted, ldaptor, configobj }:
+  |                            ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.agpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 142108` at 53195544 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.privacyidea-ldap-proxy
+- python39Packages.privacyidea-ldap-proxy
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.agpl3;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `isPy3k`.
+Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:1:28:
+```
+  |
+1 | { lib, buildPythonPackage, isPy3k, fetchFromGitHub, twisted, ldaptor, configobj }:
+  |                            ^
+```
