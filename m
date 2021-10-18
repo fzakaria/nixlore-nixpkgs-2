@@ -1,15 +1,31 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-sdk-cpp: nix copy --to s3 is not working with aws-sdk-cpp 1.9.121
+Subject: [PATCH 2/2] Update pkgs/servers/http/nginx/modules.nix
 Date: Mon, 18 Oct 2021 17:55:04 +0000
-Message-ID: <142107.c946019663@nixpkgs.nixlore.dev>
-In-Reply-To: <142107@nixpkgs.nixlore.dev>
-References: <142107@nixpkgs.nixlore.dev>
+Message-ID: <142114.patch.955b1fc5fdf2@nixpkgs.nixlore.dev>
+In-Reply-To: <142114@nixpkgs.nixlore.dev>
+References: <142114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142107#issuecomment-946019663
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142114/commits/955b1fc5fdf279179bfeeb30f25b05153738bbd1
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wondered if here is the right place for the issue but I’m quite lost on this. Maybe this is a nix bug?
+---
+ pkgs/servers/http/nginx/modules.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index 1f618334fcc8..2919438d1e4b 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -512,7 +512,7 @@ in
+       rev = "1.29";
+       sha256 = "1z0ka0cwqbgh3fv2d5yva395sf90626rdzx7lyfrgs89gy4h9nrr";
+     };
+-    inputs = [ pkgs.ffmpeg pkgs.fdk_aac pkgs.openssl pkgs.libxml2 pkgs.libiconv ];
++    inputs = with pkgs; [ ffmpeg fdk_aac openssl libxml2 libiconv ];
+   };
+ 
+   vts = {
