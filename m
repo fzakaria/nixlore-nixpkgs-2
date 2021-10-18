@@ -1,40 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.velbus-aio: 2021.10.1 -> 2021.10.2
-Date: Mon, 18 Oct 2021 19:39:19 +0000
-Message-ID: <142125.patch.d2cef3c9018f@nixpkgs.nixlore.dev>
-In-Reply-To: <142125@nixpkgs.nixlore.dev>
-References: <142125@nixpkgs.nixlore.dev>
+Subject: Re: perl534Packages.IOTty doesn't cross-compile
+Date: Mon, 18 Oct 2021 19:41:08 +0000
+Message-ID: <142122.c946104399@nixpkgs.nixlore.dev>
+In-Reply-To: <142122@nixpkgs.nixlore.dev>
+References: <142122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142125/commits/d2cef3c9018fa57f67d3bb35c48258ac97e572ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142122#issuecomment-946104399
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/velbus-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I tried if reverting d7caefe891d34de1bc0a8cb0aa8a7ad5e8bfc695 fixed it, but it didn't help - so not sure if it's (only) caused/fixed by a package bump.
 
-diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
-index 603aae8585de..17ed9f4eb02f 100644
---- a/pkgs/development/python-modules/velbus-aio/default.nix
-+++ b/pkgs/development/python-modules/velbus-aio/default.nix
-@@ -9,7 +9,7 @@
+I applied (just) that bump manually:
+
+```
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 96203b0be03..00640363302 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -11215,10 +11215,10 @@ let
  
- buildPythonPackage rec {
-   pname = "velbus-aio";
--  version = "2021.10.1";
-+  version = "2021.10.2";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Cereal2nd";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-vE25b95tWxsB+uJNVpXtY5AcJZo5qsBm6Jug1ckhz7k=";
-+    sha256 = "sha256-zamFDlahHQGo5g0dlGF6uWG53K/IkEjP0dA8cWYrhtI=";
+   IOTty = buildPerlPackage {
+     pname = "IO-Tty";
+-    version = "1.15";
++    version = "1.16";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.15.tar.gz";
+-      sha256 = "06mmyr4fkkix1z0j8hnhrccn93isnabf3408kqavn2v2hw7wrya3";
++      url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.16.tar.gz";
++      sha256 = "1pcl281fd84hqc5lr48vk66xs223yzkz40zrbmlxr2kkf300j6lg";
+     };
+     doCheck = !stdenv.isDarwin;  # openpty fails in the sandbox
    };
- 
-   propagatedBuildInputs = [
+```
+
+But the package still fails with the same error, dynamic loading not available in this perl:
+```
+patching ./t/pty_get_winsize.t...
+patching ./t/test.t...
+Can't load module IO, dynamic loading not available in this perl.
+  (You may need to build a new perl executable which either supports
+  dynamic loading or has the IO module statically linked into it.)
+```
