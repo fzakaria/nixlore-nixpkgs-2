@@ -1,41 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flux-led: 0.22 -> 0.24.8
-Date: Mon, 18 Oct 2021 08:12:30 +0000
-Message-ID: <142063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flux-led: 0.22 -> 0.24.8
+Date: Mon, 18 Oct 2021 08:12:31 +0000
+Message-ID: <142063.patch.ba44b2ccccc7@nixpkgs.nixlore.dev>
+In-Reply-To: <142063@nixpkgs.nixlore.dev>
+References: <142063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142063/commits/ba44b2ccccc7e7ddf4dbabd411681ff7d40f1a3d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.24.8
-
-Change log: https://github.com/Danielhiversen/flux_led/releases/tag/0.24.8
-
-- Enable tests
-- Update inputs
-- Add `pythonImportsCheck`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142063
-base-commit: ea31b7954175f94cd41b28cb565edf938ea5365b
+ .../python-modules/flux-led/default.nix       | 37 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
+index 64eafed6c198..92c1d0c1d269 100644
+--- a/pkgs/development/python-modules/flux-led/default.nix
++++ b/pkgs/development/python-modules/flux-led/default.nix
+@@ -1,23 +1,44 @@
+-{ lib, buildPythonPackage, fetchFromGitHub
+-, aiohttp, zigpy
+-, pytest, isPy27 }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, webcolors
++, pythonOlder
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "flux_led";
+-  version = "0.22";
+-  disabled = isPy27;
++  version = "0.24.8";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "flux_led";
+     rev = version;
+-    sha256 = "1zgajlkhclyrqhkmivna4ha2lyvfpk5929s042gy59p7mzpkvjx7";
++    sha256 = "sha256-A4Duwa4IRDrxpPUb0yyfgoR0GsXD0ewO0cr+1bvl7/4=";
+   };
+ 
++  propagatedBuildInputs = [
++    webcolors
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "tests.py"
++  ];
++
++  pythonImportsCheck = [
++    "flux_led"
++  ];
++
+   meta = with lib; {
+-    description = "A Python library to communicate with the flux_led smart bulbs";
++    description = "Python library to communicate with the flux_led smart bulbs";
+     homepage = "https://github.com/Danielhiversen/flux_led";
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Plus;
+     maintainers = with maintainers; [ colemickens ];
+     platforms = platforms.linux;
+   };
