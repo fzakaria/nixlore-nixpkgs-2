@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
-Date: Mon, 18 Oct 2021 05:31:22 +0000
-Message-ID: <142012.c945378901@nixpkgs.nixlore.dev>
-In-Reply-To: <142012@nixpkgs.nixlore.dev>
-References: <142012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrw: 2018-10-26 -> 2021-10-14
+Date: Mon, 18 Oct 2021 05:36:31 +0000
+Message-ID: <141997.c945380581@nixpkgs.nixlore.dev>
+In-Reply-To: <141997@nixpkgs.nixlore.dev>
+References: <141997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#issuecomment-945378901
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141997#issuecomment-945380581
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have built over 2500 derivations so far for my nixos configuration, about ~350 left to boot.
+> Do you want to become a maintainer of this package?
+
+Not really, sorry. I don't play this game, and also it doesnt have releases.
