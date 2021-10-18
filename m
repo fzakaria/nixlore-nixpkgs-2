@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] glibc: 2.33-108 -> 2.34-115
-Date: Sun, 17 Oct 2021 14:27:11 +0000
-Message-ID: <133431.c945134984@nixpkgs.nixlore.dev>
-In-Reply-To: <133431@nixpkgs.nixlore.dev>
-References: <133431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: systemd unit hardening of exporters
+Date: Mon, 18 Oct 2021 13:53:50 +0000
+Message-ID: <133189.c945791305@nixpkgs.nixlore.dev>
+In-Reply-To: <133189@nixpkgs.nixlore.dev>
+References: <133189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133431#issuecomment-945134984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133189#issuecomment-945791305
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+This also breaks the node-exporter filesystem exporter for anything mounted under /home. ProtectHome needs to be set to false, or possibly some read-only state?
