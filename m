@@ -1,12 +1,12 @@
 From: "lugray" <lugray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] google_cloud_sdk: 351.0.0 -> 360.0.0
-Date: Mon, 18 Oct 2021 18:52:21 +0000
-Message-ID: <141773.rc731221782@nixpkgs.nixlore.dev>
+Date: Mon, 18 Oct 2021 18:56:16 +0000
+Message-ID: <141773.rc731224568@nixpkgs.nixlore.dev>
 In-Reply-To: <141773.rc731220069@nixpkgs.nixlore.dev>
 References: <141773@nixpkgs.nixlore.dev> <141773.rc731220069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141773#discussion_r731221782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141773#discussion_r731224568
 X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 >    }.${system};
 
-I think you're looking for an improvement at the same time as the bump, which I'm happy to do, but I'm not quite sure exactly what you're looking for.  Would you mind pointing me in the direction of a derivation that has what you're looking for?
+Never mind, I found an example. Fix incoming.
