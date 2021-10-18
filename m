@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deezer-python: 3.1.0 -> 3.2.0
-Date: Mon, 18 Oct 2021 06:14:42 +0000
-Message-ID: <141964.merged.1634537682@nixpkgs.nixlore.dev>
-In-Reply-To: <141964@nixpkgs.nixlore.dev>
-References: <141964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
+Date: Mon, 18 Oct 2021 06:17:43 +0000
+Message-ID: <142012.r781624105@nixpkgs.nixlore.dev>
+In-Reply-To: <142012@nixpkgs.nixlore.dev>
+References: <142012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141964
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#pullrequestreview-781624105
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 467753144622af4d098d075110d34a685c5d550c.
+Approved.
+
+AOK
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
