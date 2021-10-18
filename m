@@ -1,21 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: FB_SIMPLE
-Date: Mon, 18 Oct 2021 21:19:41 +0000
-Message-ID: <142015.c946175200@nixpkgs.nixlore.dev>
-In-Reply-To: <142015@nixpkgs.nixlore.dev>
-References: <142015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: added variant with Wayland support (Ozone flags)
+Date: Mon, 18 Oct 2021 21:26:25 +0000
+Message-ID: <142042.rc731328363@nixpkgs.nixlore.dev>
+In-Reply-To: <142042.rc731316394@nixpkgs.nixlore.dev>
+References: <142042@nixpkgs.nixlore.dev> <142042.rc731316394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142015#issuecomment-946175200
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042#discussion_r731328363
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As you can't currently can't build the latest kernel for arm64 boards like the Pi 4 I see this as a valid fix.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9242,6 +9242,10 @@ with pkgs;
+>  
+>    signal-desktop = callPackage ../applications/networking/instant-messengers/signal-desktop { };
+>  
+> +  signal-desktop-wayland = signal-desktop.override {
 
-Without providing the module in stage-1 by default, we're realistically breaking the feature for end-users. Any currently in-use system which relies on simplefb for stage-1 display output will stop providing display out in stage-1. In turn this means that if there was something like full disk encryption in use, the user cannot see that they are asked for their passphrase.
-
-The appropriate "while waiting" fix is to `DRM_SIMPLEDRM=n` and keep `FB_SIMPLE=y`.
-
-Furthermore correct `SYSFB_SIMPLEFB+DRM_SIMPLEDRM` use will **require** that aforementioned refactor of the modules handling in stage-1. Otherwise we could be breaking `efifb` and `vesafb`.
+I mostly just followed the example of `element-desktop` and some other packages as you said... the `config.wayland` option seems interesting though... if I understand correctly, it enables the flag if Wayland is being used in the user's configuration?
