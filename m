@@ -1,16 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_android-studio:_2020.3.1.24_=E2=86=92_2020.3.1.?= =?utf-8?q?25?=
-Date: Mon, 18 Oct 2021 14:44:50 +0000
-Message-ID: <142092.c945850867@nixpkgs.nixlore.dev>
-In-Reply-To: <142092@nixpkgs.nixlore.dev>
-References: <142092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaycwd: 0.0.1 -> 0.0.2
+Date: Mon, 18 Oct 2021 14:48:36 +0000
+Message-ID: <142093.rc731009732@nixpkgs.nixlore.dev>
+In-Reply-To: <142093.patch.5a44d082c803@nixpkgs.nixlore.dev>
+References: <142093@nixpkgs.nixlore.dev> <142093.patch.5a44d082c803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142092#issuecomment-945850867
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142093#discussion_r731009732
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/tools/wayland/swaycwd/default.nix b/pkgs/tools/wayland/swaycwd/default.nix
+> @@ -9,8 +9,8 @@ nimPackages.buildNimPackage {
+>      src = fetchFromGitLab {
+>        owner = "cab404";
+>        repo = "swaycwd";
+> -      rev = "aca81695ec2102b9bca6f5bae364f69a8b9d399f";
+> -      hash = "sha256-MkyY3wWByQo0l0J28xKDfGtxfazVPRyZHCObl9Fszh4=";
+> +      rev = "956611f2ecf6c031137e4df04e1fca4e0c86e98b";
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+why is this used instead of the v0.0.2 tag?
