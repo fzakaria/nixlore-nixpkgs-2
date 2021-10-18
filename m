@@ -1,21 +1,24 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.8.4 -> 0.5.9.1
-Date: Mon, 18 Oct 2021 16:01:23 +0000
-Message-ID: <141904.c945925537@nixpkgs.nixlore.dev>
-In-Reply-To: <141904@nixpkgs.nixlore.dev>
-References: <141904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.mdctl-cli init at 1.0.15
+Date: Mon, 18 Oct 2021 16:26:55 +0000
+Message-ID: <141835.rc731109425@nixpkgs.nixlore.dev>
+In-Reply-To: <141835.rc730293804@nixpkgs.nixlore.dev>
+References: <141835@nixpkgs.nixlore.dev> <141835.rc730293804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141904#issuecomment-945925537
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141835#discussion_r731109425
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 141904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -91,6 +91,24 @@ let
+>        '';
+>      };
+>  
+> +    mdctl-cli = super."@medable/mdctl-cli".override {
+> +      nativeBuildInputs = with pkgs; [
+> +        gcc
 
-  3 packages built:
-
-- lutris
-- lutris-free
-- lutris-unwrapped
+Apologies, this was just something I had added in getting it working in the first place!
