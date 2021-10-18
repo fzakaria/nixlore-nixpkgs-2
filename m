@@ -1,36 +1,30 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drone-cli: add 'meta.mainProgram'
-Date: Mon, 18 Oct 2021 16:00:42 +0000
-Message-ID: <142099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drone-cli: add 'meta.mainProgram'
+Date: Mon, 18 Oct 2021 16:00:43 +0000
+Message-ID: <142099.patch.c0ec0aa140d6@nixpkgs.nixlore.dev>
+In-Reply-To: <142099@nixpkgs.nixlore.dev>
+References: <142099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142099/commits/c0ec0aa140d63431e6d1b39cf033843a4f7ac900
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allows using `nix run nixpkgs#drone-cli`.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142099
-base-commit: ab8489cc404462f4108c0735c7e33106917f82d9
+ .../tools/continuous-integration/drone-cli/default.nix           | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/continuous-integration/drone-cli/default.nix b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
+index a95f9914fe71..38382ea43474 100644
+--- a/pkgs/development/tools/continuous-integration/drone-cli/default.nix
++++ b/pkgs/development/tools/continuous-integration/drone-cli/default.nix
+@@ -21,6 +21,7 @@ buildGoModule rec {
+   };
+ 
+   meta = with lib; {
++    mainProgram = "drone";
+     maintainers = with maintainers; [ ];
+     license = licenses.asl20;
+     description = "Command line client for the Drone continuous integration server";
