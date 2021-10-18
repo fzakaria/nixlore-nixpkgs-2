@@ -1,19 +1,24 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: 0.5.1 -> 0.6.0
-Date: Mon, 18 Oct 2021 00:25:01 +0000
-Message-ID: <142044.c945228054@nixpkgs.nixlore.dev>
-In-Reply-To: <142044@nixpkgs.nixlore.dev>
-References: <142044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord,discord-ptb,discord-canary: added variant with Wayland support
+Date: Mon, 18 Oct 2021 00:25:45 +0000
+Message-ID: <142031.c945228267@nixpkgs.nixlore.dev>
+In-Reply-To: <142031@nixpkgs.nixlore.dev>
+References: <142031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142044#issuecomment-945228054
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142031#issuecomment-945228267
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed that it's putting `docgen` in $out/bin, will investigate
+Result of `nixpkgs-review pr 142031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: fixed
+  6 packages built:
 
-@TorchedSammy I have a question about hilbish, but cannot add you on discord, can you add me? (for any third party who's confused, i know them personally 😅 )
+- discord
+- discord-canary
+- discord-canary-wayland
+- discord-ptb
+- discord-ptb-wayland
+- discord-wayland
