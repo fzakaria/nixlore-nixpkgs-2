@@ -1,27 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 5.32.1 -> 5.37.2
-Date: Mon, 18 Oct 2021 20:16:55 +0000
-Message-ID: <142097.rc731285413@nixpkgs.nixlore.dev>
-In-Reply-To: <142097.rc731240536@nixpkgs.nixlore.dev>
-References: <142097@nixpkgs.nixlore.dev> <142097.rc731240536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.auth0-python: 3.18.0 -> 3.19.0
+Date: Mon, 18 Oct 2021 20:17:39 +0000
+Message-ID: <142103.merged.1634588259@nixpkgs.nixlore.dev>
+In-Reply-To: <142103@nixpkgs.nixlore.dev>
+References: <142103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142097#discussion_r731285413
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142103
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-> @@ -1,23 +1,24 @@
-> [...]
->  
-> -    goPackagePath = "github.com/mattermost/mattermost-server";
-> +    vendorSha256 = null;
-> +    doCheck = false;
->  
->      ldflags = [
-> -      "-X ${goPackagePath}/model.BuildNumber=nixpkgs-${version}"
-> +      "-X github.com/mattermost/mattermost-server/v${lib.versions.major version}/model.BuildNumber=${version}"
-
-Done.
+Merged into master as a593bc3d294081660486d79ad3cc3fcc64932e7c.
