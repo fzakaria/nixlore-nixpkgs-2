@@ -1,47 +1,41 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 21.2.2 -> 21.2.3
-Date: Mon, 18 Oct 2021 08:11:22 +0000
-Message-ID: <142062.patch.8b54980441fb@nixpkgs.nixlore.dev>
-In-Reply-To: <142062@nixpkgs.nixlore.dev>
-References: <142062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flux-led: 0.22 -> 0.24.8
+Date: Mon, 18 Oct 2021 08:12:30 +0000
+Message-ID: <142063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142062/commits/8b54980441fbeb1fe24f9b746386b0a91a7a3869
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142063
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dbeaver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.24.8
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 0e501135a98f..1fec32d9f70e 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dbeaver";
--  version = "21.2.2"; # When updating also update fetchedMavenDeps.sha256
-+  version = "21.2.3"; # When updating also update fetchedMavenDeps.sha256
- 
-   src = fetchFromGitHub {
-     owner = "dbeaver";
-     repo = "dbeaver";
-     rev = version;
--    sha256 = "6FQd7UGX19Ez/updybia/tzl+9GYyPPzPGFsV67Enq0=";
-+    sha256 = "0xu/uMMloCUuhKs392kn6qJzlobDNuvwlHGdS/gGAB8=";
-   };
- 
-   fetchedMavenDeps = stdenv.mkDerivation {
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-     dontFixup = true;
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "VHOIK6sOAP+O9HicUiE2avLcppRzocPUf1XIcyuGw30=";
-+    outputHash = "7Sm1hAoi5xc4MLONOD8ySLLkpao0qmlMRRva/8zR210=";
-   };
- 
-   nativeBuildInputs = [
+Change log: https://github.com/Danielhiversen/flux_led/releases/tag/0.24.8
+
+- Enable tests
+- Update inputs
+- Add `pythonImportsCheck`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142063
+base-commit: ea31b7954175f94cd41b28cb565edf938ea5365b
