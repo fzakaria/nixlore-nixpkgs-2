@@ -1,19 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.0.13 -> 1.0.16
-Date: Mon, 18 Oct 2021 07:05:28 +0000
-Message-ID: <142053.c945425563@nixpkgs.nixlore.dev>
-In-Reply-To: <142053@nixpkgs.nixlore.dev>
-References: <142053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrw: 2018-10-26 -> 2021-10-14
+Date: Mon, 18 Oct 2021 07:11:37 +0000
+Message-ID: <141997.r781661573@nixpkgs.nixlore.dev>
+In-Reply-To: <141997@nixpkgs.nixlore.dev>
+References: <141997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142053#issuecomment-945425563
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141997#pullrequestreview-781661573
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- btop
+Reviewed-by: kragniz <kragniz@users.noreply.github.com>
