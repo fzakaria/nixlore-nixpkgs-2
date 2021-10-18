@@ -1,56 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-containerservice: 16.2.0 -> 16.3.0
-Date: Mon, 18 Oct 2021 18:14:34 +0000
-Message-ID: <142110.c946036954@nixpkgs.nixlore.dev>
-In-Reply-To: <142110@nixpkgs.nixlore.dev>
-References: <142110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: 5.24.0 -> 5.29.0
+Date: Mon, 18 Oct 2021 18:17:22 +0000
+Message-ID: <142116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142110#issuecomment-946036954
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142116
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142110` at dfe3b148 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+Also refresh the Debian patches. The last ones were from calibre-{0.8.29,2.9.0}, and now they're up-to-date to version 5.29.0
+(also downloading it directly from Debian bug tracker instead of copying them).
 
-- azure-cli
-- python38Packages.azure-mgmt-containerservice
-- python39Packages.azure-mgmt-containerservice
+As a side effect, plugins are supported again. I am assuming that if Debian doesn't try to disable this anymore, they should be safer to use now, or Debian decided that the risk is on the user. Either way, should also be fine for us.
 
-  1 suggestion:
+###### Things done
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+- Built on platform(s)
+  - [ x x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/azure-mgmt-containerservice/default.nix:35:0:
-```
-   |
-35 |     description = "This is the Microsoft Azure Container Service Management Client Library";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 142110` at dfe3b148 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- azure-cli
-- python38Packages.azure-mgmt-containerservice
-- python39Packages.azure-mgmt-containerservice
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/azure-mgmt-containerservice/default.nix:35:0:
-```
-   |
-35 |     description = "This is the Microsoft Azure Container Service Management Client Library";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142116
+base-commit: f12ffac9c82b4384997d9aca6d245251bd59f731
