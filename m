@@ -1,34 +1,33 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxQuic: 5b0c229ba5fe -> 404de224517e
-Date: Mon, 18 Oct 2021 12:42:51 +0000
-Message-ID: <142085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxQuic: 5b0c229ba5fe -> 404de224517e
+Date: Mon, 18 Oct 2021 12:42:52 +0000
+Message-ID: <142085.patch.d2e869a55e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <142085@nixpkgs.nixlore.dev>
+References: <142085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142085/commits/d2e869a55e9bfe46eda33c6b9821ec57f3e07bfe
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142085
-base-commit: 0645328c22635a9fdd18a79ffb96f9f6a10ee47a
+ pkgs/servers/http/nginx/quic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
+index 8bb383d59964..a6efda3bed7a 100644
+--- a/pkgs/servers/http/nginx/quic.nix
++++ b/pkgs/servers/http/nginx/quic.nix
+@@ -6,8 +6,8 @@
+ callPackage ./generic.nix args {
+   src = fetchhg {
+     url = "https://hg.nginx.org/nginx-quic";
+-    rev = "5b0c229ba5fe"; # branch=quic
+-    sha256 = "1bb6n6b4nkc1cfllj75lwr4gjijl8883bkcvq8ncg7r4s5xs7r90";
++    rev = "404de224517e"; # branch=quic
++    sha256 = "00x8djp3hqnq60jzpddfrj0v23j2fbl27jyw609ha3wqkkbxrip9";
+   };
+ 
+   preConfigure = ''
