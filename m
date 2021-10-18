@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: add musl patches
-Date: Mon, 18 Oct 2021 11:10:39 +0000
-Message-ID: <141980.rc730813565@nixpkgs.nixlore.dev>
-In-Reply-To: <141980.patch.7d89b9435a16@nixpkgs.nixlore.dev>
-References: <141980@nixpkgs.nixlore.dev> <141980.patch.7d89b9435a16@nixpkgs.nixlore.dev>
+Date: Mon, 18 Oct 2021 12:08:28 +0000
+Message-ID: <141980.rc730854471@nixpkgs.nixlore.dev>
+In-Reply-To: <141980.rc730813565@nixpkgs.nixlore.dev>
+References: <141980@nixpkgs.nixlore.dev> <141980.rc730813565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730813565
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730854471
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + #include "virt.h"
 > ++#include "missing_type.h"
 
-Is this something that should be sent upstream? Or why is it not part of the openembedded patchset?
+Good point. I have sent this bit upstream, I don't see why it wouldn't apply to them, and I suspect they haven't tested the musl build since 249.1.
