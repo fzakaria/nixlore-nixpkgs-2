@@ -1,36 +1,92 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hedgedoc: add more options for oauth2
-Date: Mon, 18 Oct 2021 12:42:07 +0000
-Message-ID: <142084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hedgedoc: add more options for oauth2
+Date: Mon, 18 Oct 2021 12:42:08 +0000
+Message-ID: <142084.patch.cb7459c28648@nixpkgs.nixlore.dev>
+In-Reply-To: <142084@nixpkgs.nixlore.dev>
+References: <142084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142084/commits/cb7459c286489c4811d376bbeb3cc59e9a1c0175
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add more options for oauth2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142084
-base-commit: 0645328c22635a9fdd18a79ffb96f9f6a10ee47a
+ nixos/modules/services/web-apps/hedgedoc.nix | 63 ++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+index b434f16e9bdc..e0c00fe67ea3 100644
+--- a/nixos/modules/services/web-apps/hedgedoc.nix
++++ b/nixos/modules/services/web-apps/hedgedoc.nix
+@@ -539,6 +539,69 @@ in
+                 Specify the OAuth token URL.
+               '';
+             };
++            baseURL = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the OAuth base URL.
++              '';
++            };
++            userProfileURL = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the OAuth userprofile URL.
++              '';
++            };
++            userProfileUsernameAttr = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the name of the attribute for the username from the claim.
++              '';
++            };
++            userProfileDisplayNameAttr = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the name of the attribute for the display name from the claim.
++              '';
++            };
++            userProfileEmailAttr = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the name of the attribute for the email from the claim.
++              '';
++            };
++            scope = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the OAuth scope.
++              '';
++            };
++            providerName = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the name to be displayed for this strategy.
++              '';
++            };
++            rolesClaim = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify the role claim name.
++              '';
++            };
++            accessRole = mkOption {
++              type = with types; nullOr str;
++              default = null;
++              description = ''
++                Specify role which should be included in the ID token roles claim to grant access
++              '';
++            };
+             clientID = mkOption {
+               type = types.str;
+               description = ''
