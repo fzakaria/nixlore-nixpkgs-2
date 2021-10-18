@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.debugpy:_1.4.3_=E2=86=92_1.5.0?=
-Date: Mon, 18 Oct 2021 18:42:54 +0000
-Message-ID: <141887.merged.1634582574@nixpkgs.nixlore.dev>
-In-Reply-To: <141887@nixpkgs.nixlore.dev>
-References: <141887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google_cloud_sdk: 351.0.0 -> 360.0.0
+Date: Mon, 18 Oct 2021 18:49:52 +0000
+Message-ID: <141773.rc731220069@nixpkgs.nixlore.dev>
+In-Reply-To: <141773.patch.b1bbecfd5183@nixpkgs.nixlore.dev>
+References: <141773@nixpkgs.nixlore.dev> <141773.patch.b1bbecfd5183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141773#discussion_r731220069
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbaffb3fcafbd3dd3628b3f068db419cdebe8d54.
+> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+> @@ -13,41 +13,41 @@ let
+> [...]
+>      };
+>  
+>      aarch64-linux = {
+>        url = "${baseUrl}/${name}-linux-arm.tar.gz";
+> -      sha256 = "0f6xrij2wbx57s4897bi12l9fz3flj1wyibbk7jjg0l5332h4yhr";
+> +      sha256 = "1jk17fn3q1i625q1cdyxlvv58rw9ma7lwvngc04jqrccczsl1jqr";
+>      };
+>    }.${system};
+
+This is missing an or throw which is required to fix eval on unsupported platforms.
