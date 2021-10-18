@@ -1,51 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.4.11 -> 1.5.0
-Date: Mon, 18 Oct 2021 21:46:52 +0000
-Message-ID: <142148.patch.4f88fb93316d@nixpkgs.nixlore.dev>
-In-Reply-To: <142148@nixpkgs.nixlore.dev>
-References: <142148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: enable oomd by default
+Date: Mon, 18 Oct 2021 21:50:45 +0000
+Message-ID: <142149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142148/commits/4f88fb93316d99f512ef04820119b8383b0e1ca6
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142149
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.5.0
----
- nixos/modules/services/mail/roundcube.nix | 2 +-
- pkgs/servers/roundcube/default.nix        | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+It's not clear why we had this set to false before, so I'm enabling it by
+default for the main systemd derivation. `systemdMinimal` remains unchanged.
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index bf5abc7ba556..ac192c56aa60 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -7,7 +7,7 @@ let
-   fpm = config.services.phpfpm.pools.roundcube;
-   localDB = cfg.database.host == "localhost";
-   user = cfg.database.username;
--  phpWithPspell = pkgs.php74.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
-+  phpWithPspell = pkgs.php80.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
- in
- {
-   options.services.roundcube = {
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 0b0b5a0f8299..4ae18f795332 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.4.11";
-+  version = "1.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-rHMZBwwwX8LIjHcjYFVi2GBwMHMr7ukxzbQJHPBeabc=";
-+    sha256 = "sha256-L9x7FmPl6ZcGv/NAk6pHMdS/IqWMtVWiUg7RveeNASw=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+cc. @flokli
+Fixes https://github.com/NixOS/nixpkgs/issues/113903
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142149
+base-commit: 6f91c2a673a52d2db6333ffbf86b6f9056d8ea7d
