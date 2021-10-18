@@ -1,22 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gnome extensions and remove manuall packaging for dash-to-dock
-Date: Mon, 18 Oct 2021 09:22:44 +0000
-Message-ID: <142037.rc730733064@nixpkgs.nixlore.dev>
-In-Reply-To: <142037.rc730667517@nixpkgs.nixlore.dev>
-References: <142037@nixpkgs.nixlore.dev> <142037.rc730667517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] synology-drive: init at 3.0.1-12674
+Date: Mon, 18 Oct 2021 09:28:28 +0000
+Message-ID: <141977.rc730737829@nixpkgs.nixlore.dev>
+In-Reply-To: <141977.rc730411155@nixpkgs.nixlore.dev>
+References: <141977@nixpkgs.nixlore.dev> <141977.rc730411155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142037#discussion_r730733064
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141977#discussion_r730737829
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-> @@ -11,6 +11,10 @@
->  # the upstream repository's sources.
->  super: super // {
->  
-> +  "dash-to-dock@micxgx.gmail.com" = super."unite@hardpixel.eu".overrideAttrs (old: {
+> diff --git a/pkgs/applications/networking/synology-drive/default.nix b/pkgs/applications/networking/synology-drive/default.nix
+> @@ -0,0 +1,44 @@
+> +{ autoPatchelfHook, dpkg, fetchurl, glibc, lib, gnome, qt5, stdenv, }:
 
-🤦🏻‍♂️
+Oh, thanks, I didn't know that. I fixed it in my latest commit.
