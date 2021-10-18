@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-options-docs: don't sort the options XML file
-Date: Mon, 18 Oct 2021 01:32:30 +0000
-Message-ID: <142040.c945273406@nixpkgs.nixlore.dev>
-In-Reply-To: <142040@nixpkgs.nixlore.dev>
-References: <142040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] multimc: add Microsoft account support
+Date: Mon, 18 Oct 2021 01:33:19 +0000
+Message-ID: <142045.r781525271@nixpkgs.nixlore.dev>
+In-Reply-To: <142045@nixpkgs.nixlore.dev>
+References: <142045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142040#issuecomment-945273406
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142045#pullrequestreview-781525271
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tried to figure out what the most expensive part of the module system is, ran a system instantiation with NIX_COUNT_CALLS=1, discovered that `hasPrefix` was the most often called function in the entire thing and went digging :D
+Approved.
+
+Reviewed-by: leo60228 <leo60228@users.noreply.github.com>
