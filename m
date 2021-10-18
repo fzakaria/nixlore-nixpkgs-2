@@ -1,15 +1,28 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: openvscode-server
-Date: Mon, 18 Oct 2021 19:54:24 +0000
-Message-ID: <140344.c946113970@nixpkgs.nixlore.dev>
-In-Reply-To: <140344@nixpkgs.nixlore.dev>
-References: <140344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
+Date: Mon, 18 Oct 2021 21:39:12 +0000
+Message-ID: <140257.rc731335331@nixpkgs.nixlore.dev>
+In-Reply-To: <140257.rc731241827@nixpkgs.nixlore.dev>
+References: <140257@nixpkgs.nixlore.dev> <140257.rc731241827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140344#issuecomment-946113970
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r731335331
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, let me try to find some time to poke around at it this week. My guess is that inserting the binary using `ESBUILD_BINARY_PATH` will be the way to go, and it might be easier/more reliable to compile esbuild in the derivation rather than trying to install a prebuild in one of the earlier phases and copy it through.
+> diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +      # Remove some broken manpages.
+> +      rm -rf $out/lib/openjdk/man/ja*
+> +
+> +      # Mirror some stuff in top-level.
+> +      mkdir -p $out/share
+> +      ln -s $out/lib/openjdk/include $out/include
+> +      ln -s $out/lib/openjdk/man $out/share/man
+> +      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
+
+IDEs use the provided src.zip to navigate the java codebase. 
+https://github.com/NixOS/nixpkgs/pull/95081
