@@ -1,24 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: added variant with Wayland support (Ozone flags)
-Date: Mon, 18 Oct 2021 21:06:16 +0000
-Message-ID: <142042.rc731316394@nixpkgs.nixlore.dev>
-In-Reply-To: <142042.patch.692f8974d274@nixpkgs.nixlore.dev>
-References: <142042@nixpkgs.nixlore.dev> <142042.patch.692f8974d274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: FB_SIMPLE
+Date: Mon, 18 Oct 2021 21:19:41 +0000
+Message-ID: <142015.c946175200@nixpkgs.nixlore.dev>
+In-Reply-To: <142015@nixpkgs.nixlore.dev>
+References: <142015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042#discussion_r731316394
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142015#issuecomment-946175200
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9242,6 +9242,10 @@ with pkgs;
->  
->    signal-desktop = callPackage ../applications/networking/instant-messengers/signal-desktop { };
->  
-> +  signal-desktop-wayland = signal-desktop.override {
+> As you can't currently can't build the latest kernel for arm64 boards like the Pi 4 I see this as a valid fix.
 
-I'm not a big fan of adding `$pkg-wayland` variants to `all-packages.nix`. It would be nice if there was some consensus on this but I guess that's unlikely. Unfortunately a few other packages already seem to use that pattern (vs. using something like `useWayland ? config.wayland` which would probably be much better).
+Without providing the module in stage-1 by default, we're realistically breaking the feature for end-users. Any currently in-use system which relies on simplefb for stage-1 display output will stop providing display out in stage-1. In turn this means that if there was something like full disk encryption in use, the user cannot see that they are asked for their passphrase.
 
-I'm also not sure for how long those flags will still be required as the platform should be detected automatically at some point (there are issues and patchsets regarding this, IIRC - e.g. https://chromium-review.googlesource.com/c/chromium/src/+/3188974).
+The appropriate "while waiting" fix is to `DRM_SIMPLEDRM=n` and keep `FB_SIMPLE=y`.
+
+Furthermore correct `SYSFB_SIMPLEFB+DRM_SIMPLEDRM` use will **require** that aforementioned refactor of the modules handling in stage-1. Otherwise we could be breaking `efifb` and `vesafb`.
