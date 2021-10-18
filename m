@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Mon, 18 Oct 2021 17:57:30 +0000
-Message-ID: <142112.merged.1634579850@nixpkgs.nixlore.dev>
-In-Reply-To: <142112@nixpkgs.nixlore.dev>
-References: <142112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial_4: remove
+Date: Mon, 18 Oct 2021 18:02:53 +0000
+Message-ID: <142102.r782406346@nixpkgs.nixlore.dev>
+In-Reply-To: <142102@nixpkgs.nixlore.dev>
+References: <142102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142112
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142102#pullrequestreview-782406346
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12ffac9c82b4384997d9aca6d245251bd59f731.
+Approved.
+
+Result of `nixpkgs-review pr 142102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
