@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Plasma Mobile Gear: 21.05 -> 21.06 -> 21.07 -> 21.08
-Date: Sun, 17 Oct 2021 02:24:36 +0000
-Message-ID: <130151.rc730341149@nixpkgs.nixlore.dev>
-In-Reply-To: <130151.patch.a24b5e511cf2@nixpkgs.nixlore.dev>
-References: <130151@nixpkgs.nixlore.dev> <130151.patch.a24b5e511cf2@nixpkgs.nixlore.dev>
+Date: Mon, 18 Oct 2021 20:07:28 +0000
+Message-ID: <130151.rc731278884@nixpkgs.nixlore.dev>
+In-Reply-To: <130151.rc730340770@nixpkgs.nixlore.dev>
+References: <130151@nixpkgs.nixlore.dev> <130151.rc730340770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151#discussion_r730341149
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130151#discussion_r731278884
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kweathercore/default.nix b/pkgs/development/libraries/kweathercore/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/applications/plasma-mobile/audiotube.nix b/pkgs/applications/plasma-mobile/audiotube.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    qtlocation
-> +  ];
-> +
-> +  nativeBuildInputs = [ extra-cmake-modules ];
-> +
-> +  meta = with lib; {
-> +    license = [ licenses.cc0 ];
-> +    maintainers = [ maintainers.samueldr ];
+> +    kcoreaddons
+> +    kcrash
+> +    ki18n
+> +    kirigami2
+> +    qtmultimedia
+> +    qtquickcontrols2
+> +    python3Packages.pybind11
+> +    python3Packages.youtube-dl
 
-`description`?
+Are you sure? `pybind11` I can see either way, I don't know where it runs.
+
+But `youtube-dl` is used at runtime. That doesn't seem like it would go in `nativeBuildInputs`.
