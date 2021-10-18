@@ -1,38 +1,22 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop: 1.0.13 -> 1.0.16
-Date: Mon, 18 Oct 2021 06:56:14 +0000
-Message-ID: <142053.patch.f23899c9c1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <142053@nixpkgs.nixlore.dev>
-References: <142053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: add musl patches
+Date: Mon, 18 Oct 2021 06:56:19 +0000
+Message-ID: <141973.rc730618059@nixpkgs.nixlore.dev>
+In-Reply-To: <141973.rc730488709@nixpkgs.nixlore.dev>
+References: <141973@nixpkgs.nixlore.dev> <141973.rc730488709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142053/commits/f23899c9c1f29b19d6b840c9653019dcacf31b7f
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141973#discussion_r730618059
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/btop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+> @@ -48,6 +49,18 @@ in stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ] ++ lib.optional doCheck "test";
+>  
+> +  patches = [
 
-diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-index 51dad59e819a..99d1d0bfa970 100644
---- a/pkgs/tools/system/btop/default.nix
-+++ b/pkgs/tools/system/btop/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btop";
--  version = "1.0.13";
-+  version = "1.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Znap1MSWEdKtb9G7+DmfYAhq3q2NfGu1v2cjbYuvUmE=";
-+    sha256 = "sha256-navmEd77+LOvCpjPe6dReOYGO1wGRO3OGIv8mC05Kec=";
-   };
- 
-   installFlags = [ "PREFIX=$(out)" ];
+fixed
