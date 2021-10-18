@@ -1,17 +1,17 @@
-From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: crash loop on start inside vmware guest
-Date: Mon, 18 Oct 2021 01:55:56 +0000
-Message-ID: <140513.c945281201@nixpkgs.nixlore.dev>
-In-Reply-To: <140513@nixpkgs.nixlore.dev>
-References: <140513@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Mon, 18 Oct 2021 02:17:26 +0000
+Message-ID: <140168.c945307419@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-945281201
-X-GitHub-Login: hazel-ocean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-945307419
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll make the attempt. I'm also not sure how to help you reproduce the issue on your end if it's stemming from my use of NixOS as a vmware guest running on macOS, but you should be able to replicate my setup using the configuration in the repo I linked.
-
-- https://github.com/davidarmstronglewis/nix-config/tree/57bbfb45e4da0f29e889cc04bd3ecebf8e12ac53
+Hi, this might not be the right place, but I just thought I would mention it.
+The darwin machines are completely stuck at the moment, and there doesn't seem to be any progress on the situation. The channel is about 2 weeks old now and the machines are still blocked. At what point does this start affecting the release schedule ? (the channel can't be moved forward without darwin right ?)
+If this isn't the right place, I'm happy to take the conversation elsewhere. To be clear, I'm interested in helping. I've seen several times this was mentioned in the chat, but it kind of slipped away. I think this is starting to get important enough to start being talked about in the open.
