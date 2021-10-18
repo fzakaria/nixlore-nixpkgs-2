@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pascal Wittmann" <mail@pascal-wittmann.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] nixos/subsonic: use jre8
-Date: Mon, 18 Oct 2021 18:49:32 +0000
-Message-ID: <142118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/subsonic: use jre8
+Date: Mon, 18 Oct 2021 18:49:33 +0000
+Message-ID: <142118.patch.668bbeb2d262@nixpkgs.nixlore.dev>
+In-Reply-To: <142118@nixpkgs.nixlore.dev>
+References: <142118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142118/commits/668bbeb2d2628836ba829d18cf9bfb41d9115bc0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #142028.
+The latest version of Subsonic (6.1.6) does not suport Java SE 9 or later
+because it depends on the JAXB APIs. Those are considered to be Java EE
+APIs are no longer contained on the default classpath in Java SE 9 and
+are completely removed in Java SE 11..
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 14c5fe8c1b61c957ad45d0df801c7928d9e4d134)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142118
-base-commit: f001876680c0e32a89bced8d02d2c61250684e17
+ nixos/modules/services/misc/subsonic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/subsonic.nix b/nixos/modules/services/misc/subsonic.nix
+index 152917d345cc..0f59c9a1e94e 100644
+--- a/nixos/modules/services/misc/subsonic.nix
++++ b/nixos/modules/services/misc/subsonic.nix
+@@ -108,7 +108,7 @@ let cfg = config.services.subsonic; in {
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       script = ''
+-        ${pkgs.jre}/bin/java -Xmx${toString cfg.maxMemory}m \
++        ${pkgs.jre8}/bin/java -Xmx${toString cfg.maxMemory}m \
+           -Dsubsonic.home=${cfg.home} \
+           -Dsubsonic.host=${cfg.listenAddress} \
+           -Dsubsonic.port=${toString cfg.port} \
