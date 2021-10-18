@@ -1,37 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysma: 0.6.6 -> 0.6.7
-Date: Mon, 18 Oct 2021 20:03:54 +0000
-Message-ID: <142129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysma: 0.6.6 -> 0.6.7
+Date: Mon, 18 Oct 2021 20:03:55 +0000
+Message-ID: <142129.patch.bcb6ae1ea691@nixpkgs.nixlore.dev>
+In-Reply-To: <142129@nixpkgs.nixlore.dev>
+References: <142129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142129/commits/bcb6ae1ea691ae2e3827f466742eecc52256983d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.7
-
-Change log: https://github.com/kellerza/pysma/releases/tag/0.6.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142129
-base-commit: 8b535fb1f325d9abd01d602a4d76d0aec7eeb91f
+ pkgs/development/python-modules/pysma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
+index 9efd55e32429..1392f91b6363 100644
+--- a/pkgs/development/python-modules/pysma/default.nix
++++ b/pkgs/development/python-modules/pysma/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysma";
+-  version = "0.6.6";
++  version = "0.6.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-ahSc45fIoYvFc0QOt8LV44J3mlJe8uTkwTLJ6cu8gKo=";
++    sha256 = "sha256-8HADY6+qwfzYyEVLQyMiXiUYinADSA1iKUay3YHhNXI=";
+   };
+ 
+   propagatedBuildInputs = [
