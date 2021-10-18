@@ -1,39 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: enable oomd by default
-Date: Mon, 18 Oct 2021 21:50:45 +0000
-Message-ID: <142149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: enable oomd by default
+Date: Mon, 18 Oct 2021 21:50:46 +0000
+Message-ID: <142149.patch.171f29bff4dc@nixpkgs.nixlore.dev>
+In-Reply-To: <142149@nixpkgs.nixlore.dev>
+References: <142149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142149/commits/171f29bff4dc926e191edb17fa05ca45c9f3df48
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's not clear why we had this set to false before, so I'm enabling it by
-default for the main systemd derivation. `systemdMinimal` remains unchanged.
-
-cc. @flokli
-Fixes https://github.com/NixOS/nixpkgs/issues/113903
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142149
-base-commit: 6f91c2a673a52d2db6333ffbf86b6f9056d8ea7d
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 446aa73609ba..6048f6ce4378 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -82,7 +82,7 @@
+ , withMachined ? true
+ , withNetworkd ? true
+ , withNss ? true
+-, withOomd ? false
++, withOomd ? true
+ , withPCRE2 ? true
+ , withPolkit ? true
+ , withPortabled ? false
