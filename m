@@ -1,19 +1,17 @@
-From: "colinramsay" <colinramsay@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.neovim.configure doesn't work
-Date: Mon, 18 Oct 2021 10:54:18 +0000
-Message-ID: <141982.c945645744@nixpkgs.nixlore.dev>
-In-Reply-To: <141982@nixpkgs.nixlore.dev>
-References: <141982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cbor2: 5.4.1 -> 5.4.2
+Date: Mon, 18 Oct 2021 10:56:59 +0000
+Message-ID: <142054.r781897598@nixpkgs.nixlore.dev>
+In-Reply-To: <142054@nixpkgs.nixlore.dev>
+References: <142054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141982#issuecomment-945645744
-X-GitHub-Login: colinramsay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142054#pullrequestreview-781897598
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this same issue but I don't use neovim. It seems to be a problem with building tracker.
+Approved.
 
-```
-Tracker:ERROR:../tests/libtracker-sparql/tracker-resource-test.c:61:test_resource_get_set_simple: 'tracker_resource_get_first_double (resource, "http://example.com/1") == 0.6' should be TRUE
-```
+Reviewed-by: Taneb <Taneb@users.noreply.github.com>
