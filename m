@@ -1,18 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "CameronNemo" <CameronNemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cryptsetup cannot be built statically
-Date: Sun, 17 Oct 2021 13:19:08 +0000
-Message-ID: <134948.c945121557@nixpkgs.nixlore.dev>
-In-Reply-To: <134948@nixpkgs.nixlore.dev>
-References: <134948@nixpkgs.nixlore.dev>
+Subject: Re: nix-rebuild switch silently fails when out of RAM
+Date: Mon, 18 Oct 2021 00:21:04 +0000
+Message-ID: <135033.c945226918@nixpkgs.nixlore.dev>
+In-Reply-To: <135033@nixpkgs.nixlore.dev>
+References: <135033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134948#issuecomment-945121557
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135033#issuecomment-945226918
+X-GitHub-Login: CameronNemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still have this on my todo.
-
-I got `pkgsMusl.lvm2` to build by downgrading it to the same version alpine and void are using: https://github.com/yu-re-ka/nixpkgs/commit/958a6f2a055ff03ff50f903c9744140f3ba53453
-But even then, `pkgsStatic.lvm2` is still broken.
+One challenge is that the process is going to be SIGKILL'd if it dies due to OOM. No way to catch that. But! The return code will be non-zero. Perhaps you should ensure that you are checking the return code when you do a rebuild.
