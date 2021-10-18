@@ -1,72 +1,56 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.privacyidea-ldap-proxy: 0.6.1 -> 0.6.2, switch to python3
-Date: Mon, 18 Oct 2021 18:12:25 +0000
-Message-ID: <142108.c946035308@nixpkgs.nixlore.dev>
-In-Reply-To: <142108@nixpkgs.nixlore.dev>
-References: <142108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.azure-mgmt-containerservice: 16.2.0 -> 16.3.0
+Date: Mon, 18 Oct 2021 18:14:34 +0000
+Message-ID: <142110.c946036954@nixpkgs.nixlore.dev>
+In-Reply-To: <142110@nixpkgs.nixlore.dev>
+References: <142110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142108#issuecomment-946035308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142110#issuecomment-946036954
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142108` at 53195544 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 142110` at dfe3b148 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.privacyidea-ldap-proxy
-- python39Packages.privacyidea-ldap-proxy
+- azure-cli
+- python38Packages.azure-mgmt-containerservice
+- python39Packages.azure-mgmt-containerservice
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Unused argument: `isPy3k`.
-Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:1:28:
-```
-  |
-1 | { lib, buildPythonPackage, isPy3k, fetchFromGitHub, twisted, ldaptor, configobj }:
-  |                            ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:21:5:
+Near pkgs/development/python-modules/azure-mgmt-containerservice/default.nix:35:0:
 ```
    |
-21 |     license = licenses.agpl3;
-   |     ^
+35 |     description = "This is the Microsoft Azure Container Service Management Client Library";
+   | ^
 ```
 --------
 
-Result of `nixpkgs-review pr 142108` at 53195544 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 142110` at dfe3b148 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  3 packages built successfully:
 
-- python38Packages.privacyidea-ldap-proxy
-- python39Packages.privacyidea-ldap-proxy
+- azure-cli
+- python38Packages.azure-mgmt-containerservice
+- python39Packages.azure-mgmt-containerservice
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:21:5:
+Near pkgs/development/python-modules/azure-mgmt-containerservice/default.nix:35:0:
 ```
    |
-21 |     license = licenses.agpl3;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `isPy3k`.
-Near pkgs/development/python-modules/privacyidea-ldap-proxy/default.nix:1:28:
-```
-  |
-1 | { lib, buildPythonPackage, isPy3k, fetchFromGitHub, twisted, ldaptor, configobj }:
-  |                            ^
+35 |     description = "This is the Microsoft Azure Container Service Management Client Library";
+   | ^
 ```
