@@ -1,16 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
-Date: Mon, 18 Oct 2021 12:12:22 +0000
-Message-ID: <142012.c945702484@nixpkgs.nixlore.dev>
-In-Reply-To: <142012@nixpkgs.nixlore.dev>
-References: <142012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add musl patches
+Date: Mon, 18 Oct 2021 12:46:58 +0000
+Message-ID: <141980.rc730885205@nixpkgs.nixlore.dev>
+In-Reply-To: <141980.rc730813565@nixpkgs.nixlore.dev>
+References: <141980@nixpkgs.nixlore.dev> <141980.rc730813565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#issuecomment-945702484
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730885205
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok starting on git, postgresql and rustc.
-I'll update in the morning.
+> diff --git a/pkgs/os-specific/linux/systemd/musl.diff b/pkgs/os-specific/linux/systemd/musl.diff
+> @@ -0,0 +1,12 @@
+> [...]
+> +index ef3527e..cc1ba23 100644
+> +--- a/src/shared/mount-setup.c
+> ++++ b/src/shared/mount-setup.c
+> +@@ -32,6 +32,7 @@
+> + #include "strv.h"
+> + #include "user-util.h"
+> + #include "virt.h"
+> ++#include "missing_type.h"
+
+Can you link to it in a comment next to the patch?
