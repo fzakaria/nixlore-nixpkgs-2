@@ -1,43 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] home-assistant: pin simplisafe-python at 11.0.7
-Date: Mon, 18 Oct 2021 10:31:31 +0000
-Message-ID: <142074.patch.11dabf448604@nixpkgs.nixlore.dev>
-In-Reply-To: <142074@nixpkgs.nixlore.dev>
-References: <142074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: Fix and test #118722 path in contents
+Date: Mon, 18 Oct 2021 10:42:28 +0000
+Message-ID: <142075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/11dabf448604bf2468b272e41650fd5a8987b850
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142075
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a693fc377d23..ef1ce97ae74c 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -68,6 +68,20 @@ let
-     # Pinned due to API changes in 0.1.0
-     (mkOverride "poolsense" "0.0.8" "09y4fq0gdvgkfsykpxnvmfv92dpbknnq5v82spz43ak6hjnhgcyp")
- 
-+    # Pinned due to missing simpliypy.errors.PendingAuthorizationError in simplisafe-python>12 which results in a failing import
-+    (self: super: {
-+      simplisafe-python = super.simplisafe-python.overridePythonAttrs (oldAttrs: rec {
-+        version = "11.0.7";
-+        src = fetchFromGitHub {
-+          owner = "bachya";
-+          repo = "simplisafe-python";
-+          rev = version;
-+          sha256 = "02nrighkdcd5n9qgbizm9gyfnpgdm4iibw7y8nbyfaxpng069fzp";
-+        };
-+        checkInputs = oldAttrs.checkInputs ++ [ super.aioresponses ];
-+      });
-+    })
-+
-     # Pinned due to changes in total-connect-client>0.58 which made the tests fails at the moment
-     (self: super: {
-       total-connect-client = super.total-connect-client.overridePythonAttrs (oldAttrs: rec {
+Fixes  #118722
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142075
+base-commit: af1ac44440c3918910cf378a4ead96a94a3f6bd6
