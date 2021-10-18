@@ -1,49 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lesspipe doesn't cross-compile
-Date: Mon, 18 Oct 2021 18:58:49 +0000
-Message-ID: <142119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-theme: 20210412 -> 20211018
+Date: Mon, 18 Oct 2021 18:59:21 +0000
+Message-ID: <142120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142119
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142120
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`nix-build -A  pkgsCross.aarch64-multiplatform.lesspipe` fails:
+###### Motivation for this change
 
-```
-these derivations will be built:
-  /nix/store/cqm9pa2pqd8ghzaz4qb9pkhgpl9zk8sp-lesspipe-aarch64-unknown-linux-gnu-1.85.drv
-building '/nix/store/cqm9pa2pqd8ghzaz4qb9pkhgpl9zk8sp-lesspipe-aarch64-unknown-linux-gnu-1.85.drv'...
-unpacking sources
-unpacking source archive /nix/store/kdzxb1wwzgjx65ajs3f5g8vrfqyq4i8i-source
-source root is source
-patching sources
-applying patch /nix/store/ddmjrpl648ablaxdjii94gx49h3fdx2j-fix-paths.patch
-patching file lesspipe.sh.in
-Hunk #1 succeeded at 48 with fuzz 1.
-Hunk #2 succeeded at 687 with fuzz 1 (offset 141 lines).
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-patching script interpreter paths in .
-./lesspipe.sh: interpreter directive changed from "#!/bin/bash" to "/nix/store/wadmyilr414n7bimxysbny876i2vlm5r-bash-5.1-p8/bin/bash"
-configure flags: --prefix=/nix/store/hy0ck5vkwls2wjqm26qnfzxj502ajkjx-lesspipe-aarch64-unknown-linux-gnu-1.85 --build=x86_64-unknown-linux-gnu --host=aarch64-unknown-linux-gnu
-/nix/store/36radwm4zv0ms8qpqss74g5msmncyg0r-stdenv-linux/setup: ./configure: /usr/bin/env: bad interpreter: No such file or directory
-builder for '/nix/store/cqm9pa2pqd8ghzaz4qb9pkhgpl9zk8sp-lesspipe-aarch64-unknown-linux-gnu-1.85.drv' failed with exit code 126
-error: build of '/nix/store/cqm9pa2pqd8ghzaz4qb9pkhgpl9zk8sp-lesspipe-aarch64-unknown-linux-gnu-1.85.drv' failed
-```
+Update to version [20211018](https://github.com/jnsh/arc-theme/releases/tag/20211018)
 
-`less` configured with `lesspipe` is default since d7caefe891d34de1bc0a8cb0aa8a7ad5e8bfc695. 
+###### Things done
 
-As `lesspipe doesn't build, this breaks cross-compilation of NixOS closures.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A  pkgsCross.aarch64-multiplatform.lesspipe`
-
-cc @NixOS/mobile-nixos @NixOS/exotic-platform-maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142119
+GitHub: https://github.com/NixOS/nixpkgs/pull/142120
+base-commit: bd0882eb5778424c0841c3fb47ad066f49c0b0bb
