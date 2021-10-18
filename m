@@ -1,37 +1,733 @@
-From: "itihas" <itihas@users.noreply.github.com>
+From: "itihas" <itihas@nixos>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
-Date: Mon, 18 Oct 2021 11:25:50 +0000
-Message-ID: <142078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/apache-kafka: add mirrormaker service and related options
+Date: Mon, 18 Oct 2021 11:25:51 +0000
+Message-ID: <142078.patch.cfe56a722e24@nixpkgs.nixlore.dev>
+In-Reply-To: <142078@nixpkgs.nixlore.dev>
+References: <142078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078/commits/cfe56a722e245b72faf48d24b174b52eb110aaf8
 X-GitHub-Login: itihas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Create nixos/modules/services/misc/apache-kafka/mirrormaker.nix
 
-###### Motivation for this change
+Co-authored-by: illustris <rharikrishnan95@gmail.com>
 
-Kafka clusters can be mirrored (wholly or in part) using a tool provided in the package. Options to run it as a systemd service, and configure which topics are mirrored, have been created.
+options formatting
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixos/apache-kafka: add kafka test
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142078
-base-commit: 2de888a972be0747c29a23de73a092fd0e558677
+ .../from_md/release-notes/rl-2111.section.xml |   6 +
+ .../manual/release-notes/rl-2111.section.md   |   1 +
+ nixos/modules/module-list.nix                 |   3 +-
+ nixos/modules/services/misc/apache-kafka.nix  | 151 -------------
+ .../services/misc/apache-kafka/default.nix    | 151 +++++++++++++
+ .../misc/apache-kafka/mirrormaker.nix         | 118 ++++++++++
+ nixos/tests/kafka.nix                         | 202 ++++++++++++------
+ 7 files changed, 411 insertions(+), 221 deletions(-)
+ delete mode 100644 nixos/modules/services/misc/apache-kafka.nix
+ create mode 100644 nixos/modules/services/misc/apache-kafka/default.nix
+ create mode 100644 nixos/modules/services/misc/apache-kafka/mirrormaker.nix
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index e5e7c112c617..b68c07b46c48 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -449,6 +449,12 @@
+           RandomX benchmark.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=27846330">Apache
++          Kafka MirrorMaker</link>, the Kafka cluster mirroring service.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-21.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 144e08340157..205cb950e5b2 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -132,6 +132,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - `code-server`-module now available
+ 
+ - [xmrig](https://github.com/xmrig/xmrig), a high performance, open source, cross platform RandomX, KawPow, CryptoNight and AstroBWT unified CPU/GPU miner and RandomX benchmark.
++- [Apache Kafka MirrorMaker](https://cwiki.apache.org/confluence/pages/viewpage.action?pageId=27846330), the Kafka cluster mirroring service.
+ 
+ ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8021682e3ffe..b1e24dd21163 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -487,7 +487,8 @@
+   ./services/mail/nullmailer.nix
+   ./services/misc/airsonic.nix
+   ./services/misc/ankisyncd.nix
+-  ./services/misc/apache-kafka.nix
++  ./services/misc/apache-kafka/default.nix
++  ./services/misc/apache-kafka/mirrormaker.nix
+   ./services/misc/autofs.nix
+   ./services/misc/autorandr.nix
+   ./services/misc/bazarr.nix
+diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
+deleted file mode 100644
+index d1856fff4aa4..000000000000
+--- a/nixos/modules/services/misc/apache-kafka.nix
++++ /dev/null
+@@ -1,151 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let
+-  cfg = config.services.apache-kafka;
+-
+-  serverProperties =
+-    if cfg.serverProperties != null then
+-      cfg.serverProperties
+-    else
+-      ''
+-        # Generated by nixos
+-        broker.id=${toString cfg.brokerId}
+-        port=${toString cfg.port}
+-        host.name=${cfg.hostname}
+-        log.dirs=${concatStringsSep "," cfg.logDirs}
+-        zookeeper.connect=${cfg.zookeeper}
+-        ${toString cfg.extraProperties}
+-      '';
+-
+-  serverConfig = pkgs.writeText "server.properties" serverProperties;
+-  logConfig = pkgs.writeText "log4j.properties" cfg.log4jProperties;
+-
+-in {
+-
+-  options.services.apache-kafka = {
+-    enable = mkOption {
+-      description = "Whether to enable Apache Kafka.";
+-      default = false;
+-      type = types.bool;
+-    };
+-
+-    brokerId = mkOption {
+-      description = "Broker ID.";
+-      default = -1;
+-      type = types.int;
+-    };
+-
+-    port = mkOption {
+-      description = "Port number the broker should listen on.";
+-      default = 9092;
+-      type = types.int;
+-    };
+-
+-    hostname = mkOption {
+-      description = "Hostname the broker should bind to.";
+-      default = "localhost";
+-      type = types.str;
+-    };
+-
+-    logDirs = mkOption {
+-      description = "Log file directories";
+-      default = [ "/tmp/kafka-logs" ];
+-      type = types.listOf types.path;
+-    };
+-
+-    zookeeper = mkOption {
+-      description = "Zookeeper connection string";
+-      default = "localhost:2181";
+-      type = types.str;
+-    };
+-
+-    extraProperties = mkOption {
+-      description = "Extra properties for server.properties.";
+-      type = types.nullOr types.lines;
+-      default = null;
+-    };
+-
+-    serverProperties = mkOption {
+-      description = ''
+-        Complete server.properties content. Other server.properties config
+-        options will be ignored if this option is used.
+-      '';
+-      type = types.nullOr types.lines;
+-      default = null;
+-    };
+-
+-    log4jProperties = mkOption {
+-      description = "Kafka log4j property configuration.";
+-      default = ''
+-        log4j.rootLogger=INFO, stdout
+-
+-        log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+-        log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+-        log4j.appender.stdout.layout.ConversionPattern=[%d] %p %m (%c)%n
+-      '';
+-      type = types.lines;
+-    };
+-
+-    jvmOptions = mkOption {
+-      description = "Extra command line options for the JVM running Kafka.";
+-      default = [];
+-      type = types.listOf types.str;
+-      example = [
+-        "-Djava.net.preferIPv4Stack=true"
+-        "-Dcom.sun.management.jmxremote"
+-        "-Dcom.sun.management.jmxremote.local.only=true"
+-      ];
+-    };
+-
+-    package = mkOption {
+-      description = "The kafka package to use";
+-      default = pkgs.apacheKafka;
+-      defaultText = literalExpression "pkgs.apacheKafka";
+-      type = types.package;
+-    };
+-
+-    jre = mkOption {
+-      description = "The JRE with which to run Kafka";
+-      default = cfg.package.passthru.jre;
+-      defaultText = literalExpression "pkgs.apacheKafka.passthru.jre";
+-      type = types.package;
+-    };
+-
+-  };
+-
+-  config = mkIf cfg.enable {
+-
+-    environment.systemPackages = [cfg.package];
+-
+-    users.users.apache-kafka = {
+-      isSystemUser = true;
+-      group = "apache-kafka";
+-      description = "Apache Kafka daemon user";
+-      home = head cfg.logDirs;
+-    };
+-    users.groups.apache-kafka = {};
+-
+-    systemd.tmpfiles.rules = map (logDir: "d '${logDir}' 0700 apache-kafka - - -") cfg.logDirs;
+-
+-    systemd.services.apache-kafka = {
+-      description = "Apache Kafka Daemon";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
+-      serviceConfig = {
+-        ExecStart = ''
+-          ${cfg.jre}/bin/java \
+-            -cp "${cfg.package}/libs/*" \
+-            -Dlog4j.configuration=file:${logConfig} \
+-            ${toString cfg.jvmOptions} \
+-            kafka.Kafka \
+-            ${serverConfig}
+-        '';
+-        User = "apache-kafka";
+-        SuccessExitStatus = "0 143";
+-      };
+-    };
+-
+-  };
+-}
+diff --git a/nixos/modules/services/misc/apache-kafka/default.nix b/nixos/modules/services/misc/apache-kafka/default.nix
+new file mode 100644
+index 000000000000..d1856fff4aa4
+--- /dev/null
++++ b/nixos/modules/services/misc/apache-kafka/default.nix
+@@ -0,0 +1,151 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.apache-kafka;
++
++  serverProperties =
++    if cfg.serverProperties != null then
++      cfg.serverProperties
++    else
++      ''
++        # Generated by nixos
++        broker.id=${toString cfg.brokerId}
++        port=${toString cfg.port}
++        host.name=${cfg.hostname}
++        log.dirs=${concatStringsSep "," cfg.logDirs}
++        zookeeper.connect=${cfg.zookeeper}
++        ${toString cfg.extraProperties}
++      '';
++
++  serverConfig = pkgs.writeText "server.properties" serverProperties;
++  logConfig = pkgs.writeText "log4j.properties" cfg.log4jProperties;
++
++in {
++
++  options.services.apache-kafka = {
++    enable = mkOption {
++      description = "Whether to enable Apache Kafka.";
++      default = false;
++      type = types.bool;
++    };
++
++    brokerId = mkOption {
++      description = "Broker ID.";
++      default = -1;
++      type = types.int;
++    };
++
++    port = mkOption {
++      description = "Port number the broker should listen on.";
++      default = 9092;
++      type = types.int;
++    };
++
++    hostname = mkOption {
++      description = "Hostname the broker should bind to.";
++      default = "localhost";
++      type = types.str;
++    };
++
++    logDirs = mkOption {
++      description = "Log file directories";
++      default = [ "/tmp/kafka-logs" ];
++      type = types.listOf types.path;
++    };
++
++    zookeeper = mkOption {
++      description = "Zookeeper connection string";
++      default = "localhost:2181";
++      type = types.str;
++    };
++
++    extraProperties = mkOption {
++      description = "Extra properties for server.properties.";
++      type = types.nullOr types.lines;
++      default = null;
++    };
++
++    serverProperties = mkOption {
++      description = ''
++        Complete server.properties content. Other server.properties config
++        options will be ignored if this option is used.
++      '';
++      type = types.nullOr types.lines;
++      default = null;
++    };
++
++    log4jProperties = mkOption {
++      description = "Kafka log4j property configuration.";
++      default = ''
++        log4j.rootLogger=INFO, stdout
++
++        log4j.appender.stdout=org.apache.log4j.ConsoleAppender
++        log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
++        log4j.appender.stdout.layout.ConversionPattern=[%d] %p %m (%c)%n
++      '';
++      type = types.lines;
++    };
++
++    jvmOptions = mkOption {
++      description = "Extra command line options for the JVM running Kafka.";
++      default = [];
++      type = types.listOf types.str;
++      example = [
++        "-Djava.net.preferIPv4Stack=true"
++        "-Dcom.sun.management.jmxremote"
++        "-Dcom.sun.management.jmxremote.local.only=true"
++      ];
++    };
++
++    package = mkOption {
++      description = "The kafka package to use";
++      default = pkgs.apacheKafka;
++      defaultText = literalExpression "pkgs.apacheKafka";
++      type = types.package;
++    };
++
++    jre = mkOption {
++      description = "The JRE with which to run Kafka";
++      default = cfg.package.passthru.jre;
++      defaultText = literalExpression "pkgs.apacheKafka.passthru.jre";
++      type = types.package;
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    environment.systemPackages = [cfg.package];
++
++    users.users.apache-kafka = {
++      isSystemUser = true;
++      group = "apache-kafka";
++      description = "Apache Kafka daemon user";
++      home = head cfg.logDirs;
++    };
++    users.groups.apache-kafka = {};
++
++    systemd.tmpfiles.rules = map (logDir: "d '${logDir}' 0700 apache-kafka - - -") cfg.logDirs;
++
++    systemd.services.apache-kafka = {
++      description = "Apache Kafka Daemon";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      serviceConfig = {
++        ExecStart = ''
++          ${cfg.jre}/bin/java \
++            -cp "${cfg.package}/libs/*" \
++            -Dlog4j.configuration=file:${logConfig} \
++            ${toString cfg.jvmOptions} \
++            kafka.Kafka \
++            ${serverConfig}
++        '';
++        User = "apache-kafka";
++        SuccessExitStatus = "0 143";
++      };
++    };
++
++  };
++}
+diff --git a/nixos/modules/services/misc/apache-kafka/mirrormaker.nix b/nixos/modules/services/misc/apache-kafka/mirrormaker.nix
+new file mode 100644
+index 000000000000..59d8bd475e7c
+--- /dev/null
++++ b/nixos/modules/services/misc/apache-kafka/mirrormaker.nix
+@@ -0,0 +1,118 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.apache-kafka.mirrormaker;
++  mirrormakerOpts = { name, ... }:
++    {
++      options = with types; {
++        package = mkOption {
++          type = package;
++          default = pkgs.apacheKafka;
++          description = "kafka package this instance refers to";
++        };
++
++        topics = mkOption {
++          type = listOf str;
++          description = "topics this mirrormaker instance will mirror";
++        };
++
++        heapOpts = mkOption {
++          type = str;
++          description = "heap options to pass to java";
++          default = "";
++        };
++
++        streams = mkOption {
++          type = int;
++          description = "number of consumer threads";
++          default = 1;
++        };
++
++        consumer = {
++          bootstrapServers = mkOption {
++            type = str;
++            description = "[`bootstrap.servers`](https://jaceklaskowski.gitbooks.io/apache-kafka/content/kafka-properties-bootstrap-servers.html?q=group.id) is a comma-separated list of host and port pairs that are the addresses of the Kafka brokers in a \" bootstrap \" Kafka cluster that a Kafka client connects to initially to bootstrap itself.";
++          };
++
++          groupId = mkOption {
++            type = str;
++            description = "[`group.id`](https://jaceklaskowski.gitbooks.io/apache-kafka/content/kafka-properties-group-id.html) is the name of the consumer group a Kafka consumer belongs to.";
++          };
++
++          extraConfig = mkOption {
++            type = str;
++            description = "extra config options to add to `consumer.properties` .";
++            default = "";
++          };
++        };
++
++        producer = {
++
++          bootstrapServers = mkOption {
++            type = str;
++            description = "[`bootstrap.servers`](https://jaceklaskowski.gitbooks.io/apache-kafka/content/kafka-properties-bootstrap-servers.html?q=group.id) is a comma-separated list of host and port pairs that are the addresses of the Kafka brokers in a \" bootstrap \" Kafka cluster that a Kafka client connects to initially to bootstrap itself.";
++          };
++
++          extraConfig = mkOption {
++            type = str;
++            description = "extra config options to add to `producer.properties` .";
++            default = "";
++          };
++
++        };
++      };
++    };
++in
++{
++  options.services.apache-kafka.mirrormaker = with types;  {
++
++    enable = mkEnableOption "mirrormaker";
++
++    instances = mkOption {
++      type = attrsOf (submodule mirrormakerOpts);
++      default = null;
++      description = "attrset of instances of mirrormaker to run, with their individual specifications.";
++    };
++  };
++
++  config.systemd = mkIf cfg.enable {
++    targets.mirrormaker = {
++      description = "Apache Kafka Mirrormaker instance target";
++      wantedBy = [ "multi-user.target" ];
++    };
++
++    services = mapAttrs'
++      (mm: mmOpts:
++        nameValuePair "mirrormaker-${mm}" {
++          description = "Apache Kafka Mirrormaker service for instance ${mm}";
++          after = [ "network.target" ];
++          wantedBy = [ "mirrormaker.target" ];
++          partOf = [ "mirrormaker.target" ];
++          environment = {
++            KAFKA_HEAP_OPTS = mmOpts.heapOpts;
++          };
++          serviceConfig =
++            let
++              consumerProperties = pkgs.writeText "consumer.properties" ''
++                bootstrap.servers = ${mmOpts.consumer.bootstrapServers}
++                group.id = ${mmOpts.consumer.groupId}
++                ${mmOpts.consumer.extraConfig}
++              '';
++              producerProperties = pkgs.writeText "producer.properties" ''
++                bootstrap.servers = ${mmOpts.producer.bootstrapServers}
++                ${mmOpts.producer.extraConfig}
++              '';
++            in
++            {
++              ExecStart = ''${mmOpts.package}/bin/kafka-mirror-maker.sh \
++            --consumer.config ${consumerProperties} --producer.config ${producerProperties} --num.streams ${toString mmOpts.streams} \
++            ${foldr (topic: sofar: " --whitelist=" + topic + sofar) "" mmOpts.topics} \
++            '';
++            };
++        })
++      cfg.instances;
++  };
++}
++
+diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
+index 95711808a2c3..8fee748d34ef 100644
+--- a/nixos/tests/kafka.nix
++++ b/nixos/tests/kafka.nix
+@@ -1,80 +1,144 @@
+-{ system ? builtins.currentSystem,
+-  config ? {},
+-  pkgs ? import ../.. { inherit system config; }
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
+ }:
+ 
+ with pkgs.lib;
+ 
+ let
+-  makeKafkaTest = name: kafkaPackage: (import ./make-test-python.nix ({
+-    inherit name;
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ nequissimus ];
+-    };
+-
+-    nodes = {
+-      zookeeper1 = { ... }: {
+-        services.zookeeper = {
+-          enable = true;
++  makeKafkaTest = name: kafkaPackage: (import ./make-test-python.nix
++    ({
++      inherit name;
++      meta = with pkgs.lib.maintainers; {
++        maintainers = [ nequissimus ];
++      };
++
++      nodes = {
++        zookeeper1 = { ... }: {
++          services.zookeeper = {
++            enable = true;
++          };
++
++          networking.firewall.allowedTCPPorts = [ 2181 ];
++          virtualisation.memorySize = 1024;
+         };
+ 
+-        networking.firewall.allowedTCPPorts = [ 2181 ];
+-        virtualisation.memorySize = 1024;
+-      };
+-      kafka = { ... }: {
+-        services.apache-kafka = {
+-          enable = true;
+-          extraProperties = ''
+-            offsets.topic.replication.factor = 1
+-            zookeeper.session.timeout.ms = 600000
+-          '';
+-          package = kafkaPackage;
+-          zookeeper = "zookeeper1:2181";
++        zookeeper2 = { ... }: {
++          services.zookeeper = {
++            enable = true;
++          };
++
++          networking.firewall.allowedTCPPorts = [ 2181 ];
++          virtualisation.memorySize = 1024;
+         };
+ 
+-        networking.firewall.allowedTCPPorts = [ 9092 ];
+-        # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
+-        virtualisation.memorySize = 2047;
++        kafka1 = { ... }: {
++          services.apache-kafka = {
++            enable = true;
++            extraProperties = ''
++              offsets.topic.replication.factor = 1
++              zookeeper.session.timeout.ms = 600000
++              listeners = PLAINTEXT://0.0.0.0:9092
++              advertised.listeners = PLAINTEXT://kafka1:9092
++            '';
++            package = kafkaPackage;
++            zookeeper = "zookeeper1:2181";
++            mirrormaker = {
++              enable = true;
++              instances."testmirror" = {
++                package = kafkaPackage;
++                topics = [ "testtopic" ];
++                consumer = {
++                  bootstrapServers = "kafka1:9092";
++                  groupId = "test_mirror";
++                };
++                producer.bootstrapServers = "kafka2:9092";
++              };
++            };
++          };
++
++          networking.firewall.allowedTCPPorts = [ 9092 ];
++          # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
++          virtualisation.memorySize = 2047;
++        };
++
++        kafka2 = { ... }: {
++          services.apache-kafka = {
++            enable = true;
++            extraProperties = ''
++              offsets.topic.replication.factor = 1
++              zookeeper.session.timeout.ms = 600000
++              listeners = PLAINTEXT://0.0.0.0:9092
++              advertised.listeners = PLAINTEXT://kafka2:9092
++            '';
++            package = kafkaPackage;
++            zookeeper = "zookeeper2:2181";
++          };
++
++          networking.firewall.allowedTCPPorts = [ 9092 ];
++          # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
++          virtualisation.memorySize = 2047;
++        };
+       };
+-    };
+-
+-    testScript = ''
+-      start_all()
+-
+-      zookeeper1.wait_for_unit("default.target")
+-      zookeeper1.wait_for_unit("zookeeper.service")
+-      zookeeper1.wait_for_open_port(2181)
+-
+-      kafka.wait_for_unit("default.target")
+-      kafka.wait_for_unit("apache-kafka.service")
+-      kafka.wait_for_open_port(9092)
+-
+-      kafka.wait_until_succeeds(
+-          "${kafkaPackage}/bin/kafka-topics.sh --create "
+-          + "--zookeeper zookeeper1:2181 --partitions 1 "
+-          + "--replication-factor 1 --topic testtopic"
+-      )
+-      kafka.succeed(
+-          "echo 'test 1' | "
+-          + "${kafkaPackage}/bin/kafka-console-producer.sh "
+-          + "--broker-list localhost:9092 --topic testtopic"
+-      )
+-    '' + (if name == "kafka_0_9" then ''
+-      assert "test 1" in kafka.succeed(
+-          "${kafkaPackage}/bin/kafka-console-consumer.sh "
+-          + "--zookeeper zookeeper1:2181 --topic testtopic "
+-          + "--from-beginning --max-messages 1"
+-      )
+-    '' else ''
+-      assert "test 1" in kafka.succeed(
+-          "${kafkaPackage}/bin/kafka-console-consumer.sh "
+-          + "--bootstrap-server localhost:9092 --topic testtopic "
+-          + "--from-beginning --max-messages 1"
+-      )
+-    '');
+-  }) { inherit system; });
+-
+-in with pkgs; {
+-  kafka_2_7  = makeKafkaTest "kafka_2_7"  apacheKafka_2_7;
+-  kafka_2_8  = makeKafkaTest "kafka_2_8"  apacheKafka_2_8;
++
++      testScript = ''
++        start_all()
++
++        zookeeper1.wait_for_unit("default.target")
++        zookeeper1.wait_for_unit("zookeeper.service")
++        zookeeper1.wait_for_open_port(2181)
++
++        kafka1.wait_for_unit("default.target")
++        kafka1.wait_for_unit("apache-kafka.service")
++        kafka1.wait_for_unit("mirrormaker-testmirror.service")
++        kafka1.wait_for_open_port(9092)
++
++        zookeeper2.wait_for_unit("default.target")
++        zookeeper2.wait_for_unit("zookeeper.service")
++        zookeeper2.wait_for_open_port(2181)
++
++        kafka2.wait_for_unit("default.target")
++        kafka2.wait_for_unit("apache-kafka.service")
++        kafka2.wait_for_open_port(9092)
++
++        kafka1.wait_until_succeeds(
++            "${kafkaPackage}/bin/kafka-topics.sh --create "
++            + "--zookeeper zookeeper1:2181 --partitions 1 "
++            + "--replication-factor 1 --topic testtopic"
++        )
++        kafka1.succeed(
++            "echo 'test 1' | "
++            + "${kafkaPackage}/bin/kafka-console-producer.sh "
++            + "--broker-list localhost:9092 --topic testtopic"
++        )
++      '' + (if name == "kafka_0_9" then ''
++        assert "test 1" in kafka1.succeed(
++            "${kafkaPackage}/bin/kafka-console-consumer.sh "
++            + "--zookeeper zookeeper1:2181 --topic testtopic "
++            + "--from-beginning --max-messages 1"
++        )
++         assert "test 1" in kafka2.succeed(
++            "${kafkaPackage}/bin/kafka-console-consumer.sh "
++            + "--zookeeper zookeeper2:2181 --topic testtopic "
++            + "--from-beginning --max-messages 1"
++        )
++      '' else ''
++        assert "test 1" in kafka1.succeed(
++            "${kafkaPackage}/bin/kafka-console-consumer.sh "
++            + "--bootstrap-server localhost:9092 --topic testtopic "
++            + "--from-beginning --max-messages 1"
++        )
++        assert "test 1" in kafka2.succeed(
++            "${kafkaPackage}/bin/kafka-console-consumer.sh "
++            + "--bootstrap-server localhost:9092 --topic testtopic "
++            + "--from-beginning --max-messages 1"
++        )
++      '');
++    })
++    { inherit system; });
++
++in
++with pkgs; {
++  kafka_2_7 = makeKafkaTest "kafka_2_7" apacheKafka_2_7;
++  kafka_2_8 = makeKafkaTest "kafka_2_8" apacheKafka_2_8;
+ }
