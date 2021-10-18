@@ -1,47 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fscrypt-experimental: 0.3.0 -> 0.3.1
-Date: Mon, 18 Oct 2021 20:50:56 +0000
-Message-ID: <142138.patch.a73a5d6dcb56@nixpkgs.nixlore.dev>
-In-Reply-To: <142138@nixpkgs.nixlore.dev>
-References: <142138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 5.32.1 -> 5.37.2
+Date: Mon, 18 Oct 2021 20:50:59 +0000
+Message-ID: <142097.merged.1634590259@nixpkgs.nixlore.dev>
+In-Reply-To: <142097@nixpkgs.nixlore.dev>
+References: <142097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142138/commits/a73a5d6dcb56221bdcee2ea28a6f7d0cffe39305
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fscrypt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-index 7528fae6bdd7..226c6e1c72ad 100644
---- a/pkgs/os-specific/linux/fscrypt/default.nix
-+++ b/pkgs/os-specific/linux/fscrypt/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoModule rec {
-   pname = "fscrypt";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fscrypt";
-     rev = "v${version}";
--    sha256 = "1zdadi9f7wj6kgmmk9zlkpdm1lb3gfiscg9gkqqdql2si7y6g2nq";
-+    sha256 = "0gi91vm0ai4vjzj6cfnjsfy8kbfxjiq2n7jnbhf5470qbx49qixr";
-   };
- 
-   postPatch = ''
-@@ -19,7 +19,7 @@ buildGoModule rec {
-       --replace "/usr/local" "$out"
-   '';
- 
--  vendorSha256 = "0yak221mlyfacvlsaq9g3xiyk94n94vqgkbaji8d21pi8hhr38m6";
-+  vendorSha256 = "1gw3q2pn8v6n9wkl5881rbxglislnr98a9gjqnqm894gnz7hfdzb";
- 
-   doCheck = false;
- 
+Merged into master as 3435dfa2e025b8b7722374b136a0cc8ab5f1d35f.
