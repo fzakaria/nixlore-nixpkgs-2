@@ -1,15 +1,28 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-cli: add 'meta.mainProgram'
-Date: Mon, 18 Oct 2021 21:42:36 +0000
-Message-ID: <142099.merged.1634593356@nixpkgs.nixlore.dev>
-In-Reply-To: <142099@nixpkgs.nixlore.dev>
-References: <142099@nixpkgs.nixlore.dev>
+Subject: Should libphonenumber propagate protobuf?
+Date: Mon, 18 Oct 2021 21:43:01 +0000
+Message-ID: <142146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142099
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142146
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4052c2e2915069416ab145d0ee1b2448219c0e24.
+### Describe the issue
+
+>  Can libphonenumber propagate [protobuf]?
+
+ - https://github.com/NixOS/nixpkgs/pull/130151#discussion_r731308405
+
+All uses of `libphonenumber` in Nixpkgs seem to also require the use of `protobuf` as an undeclared dependency in build inputs.
+
+I'm not sure when propagated inputs should be used, or even *if* they should be used.
+
+Anyway, this is to get the ball rolling on the discussion, as this shouldn't be a task part of packaging something else.
+
+cc @illegalprime @SuperSandro2000
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142146
