@@ -1,37 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.open-garage: 0.1.5 -> 0.1.6
-Date: Mon, 18 Oct 2021 08:03:17 +0000
-Message-ID: <142060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.open-garage: 0.1.5 -> 0.1.6
+Date: Mon, 18 Oct 2021 08:03:18 +0000
+Message-ID: <142060.patch.3ba3855da800@nixpkgs.nixlore.dev>
+In-Reply-To: <142060@nixpkgs.nixlore.dev>
+References: <142060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142060/commits/3ba3855da8001238efa0e5f76d0fbd4178f96fda
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.6
-
-Change log: https://github.com/Danielhiversen/pyOpenGarage/releases/tag/0.1.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142060
-base-commit: ea31b7954175f94cd41b28cb565edf938ea5365b
+ pkgs/development/python-modules/open-garage/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/open-garage/default.nix b/pkgs/development/python-modules/open-garage/default.nix
+index cbf9ee308713..87d524845751 100644
+--- a/pkgs/development/python-modules/open-garage/default.nix
++++ b/pkgs/development/python-modules/open-garage/default.nix
+@@ -8,14 +8,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "open-garage";
+-  version = "0.1.5";
++  version = "0.1.6";
++
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pyOpenGarage";
+     rev = version;
+-    sha256 = "1iqcqkbb1ik5lmsvwgy6i780x6y3wlm1gx257anxyvp1b21gm24p";
++    sha256 = "sha256-vm51Fjej0OQ7LftisS/tsnxZxa5c/j7eGIROMsEcXNE=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -26,7 +27,9 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "opengarage" ];
++  pythonImportsCheck = [
++    "opengarage"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to communicate with opengarage.io";
