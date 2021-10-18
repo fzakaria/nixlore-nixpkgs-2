@@ -1,38 +1,35 @@
-From: "Matthias Thym" <git@thym.at>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 21.9.2 -> 21.10.9
-Date: Mon, 18 Oct 2021 12:05:15 +0000
-Message-ID: <142081.patch.de8fa2f43c43@nixpkgs.nixlore.dev>
-In-Reply-To: <142081@nixpkgs.nixlore.dev>
-References: <142081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fluxcd: 0.17.2 -> 0.18.3
+Date: Mon, 18 Oct 2021 12:08:15 +0000
+Message-ID: <142082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142081/commits/de8fa2f43c437f9c0291ca6f62ef148c28095d70
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142082
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update fluxcd to latest
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index c843715fcd21..1bd29b06d9b9 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -5,13 +5,13 @@
- 
- mkDerivation rec {
-   pname = "qownnotes";
--  version = "21.9.2";
-+  version = "21.10.9";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-     # Fetch the checksum of current version with curl:
-     # curl https://download.tuxfamily.org/qownnotes/src/qownnotes-<version>.tar.xz.sha256
--    sha256 = "sha256-R+aXPnQ2Ns2D8PBTvaeh8ht3juZZhZJIb52A8CVRtFI=";
-+    sha256 = "2c86d66ae427bdcd16d706b982cedaa669a27340f7819fc97a8e2b24c709e74f";
-   };
- 
-   nativeBuildInputs = [ qmake qttools ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142082
+base-commit: ef64a9a4fce0f2e482899de68323c27751ba97a3
