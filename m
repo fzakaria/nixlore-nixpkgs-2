@@ -1,15 +1,15 @@
-From: "kvark" <kvark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM start failed, possibly related to wpa_supplicant
-Date: Sun, 17 Oct 2021 18:11:13 +0000
-Message-ID: <99184.c945169658@nixpkgs.nixlore.dev>
-In-Reply-To: <99184@nixpkgs.nixlore.dev>
-References: <99184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrbk: 0.29.1 -> 0.31.3
+Date: Mon, 18 Oct 2021 14:01:11 +0000
+Message-ID: <99303.merged.1634565671@nixpkgs.nixlore.dev>
+In-Reply-To: <99303@nixpkgs.nixlore.dev>
+References: <99303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99184#issuecomment-945169658
-X-GitHub-Login: kvark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My problem was caused by some of the folders owned by the user instead of root, which in turn was caused by #141557.
+Merged into master as f3df5ef25bfc8b5736da8311353af45f47999936.
