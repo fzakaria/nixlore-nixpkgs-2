@@ -1,76 +1,55 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] mailman-web: unstable-2021-04-10 -> 0.0.5
-Date: Mon, 18 Oct 2021 22:28:00 +0000
-Message-ID: <142153.patch.5f8d34ad3128@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.hyperkitty: 1.3.4 -> 1.3.5
+Date: Mon, 18 Oct 2021 22:28:01 +0000
+Message-ID: <142153.patch.92b9bd4eb65e@nixpkgs.nixlore.dev>
 In-Reply-To: <142153@nixpkgs.nixlore.dev>
 References: <142153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153/commits/5f8d34ad31289e31746d0e9d39705cb993f253cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153/commits/92b9bd4eb65e2205a13d74108c80b73f9736430d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/mailman/web.nix | 31 ++++++++++++-------------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+ pkgs/servers/mail/mailman/hyperkitty.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-index 10adb49be84f..c517cb3e4e30 100644
---- a/pkgs/servers/mail/mailman/web.nix
-+++ b/pkgs/servers/mail/mailman/web.nix
-@@ -1,24 +1,18 @@
--{ buildPythonPackage, lib, fetchgit, isPy3k
--, git, makeWrapper, sassc, hyperkitty, postorius, whoosh, setuptools-scm
-+{ buildPythonPackage, lib, fetchPypi, pythonOlder
-+, sassc, hyperkitty, postorius, whoosh, setuptools-scm
- }:
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index d0d7cbc7fbb6..4d4f714e7487 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitLab
+-, isPy3k
++, fetchPypi
++, pythonOlder
  
- buildPythonPackage rec {
-   pname = "mailman-web";
--  version = "unstable-2021-04-10";
+ # dependencies
+ , defusedxml
+@@ -32,18 +32,12 @@ buildPythonPackage rec {
+   pname = "HyperKitty";
+   # Note: Mailman core must be on the latest version before upgrading HyperKitty.
+   # See: https://gitlab.com/mailman/postorius/-/issues/516#note_544571309
+-  #
+-  # Update to next stable version > 1.3.4 that has fixed tests, see
+-  # https://gitlab.com/mailman/django-mailman3/-/issues/48
+   version = "1.3.5";
 -  disabled = !isPy3k;
--
--  src = fetchgit {
--    url = "https://gitlab.com/mailman/mailman-web";
--    rev = "19a7abe27dd3bc39c0250440de073f0adecd4da1";
--    sha256 = "0h25140n2jaisl0ri5x7gdmbypiys8vlq8dql1zmaxvq459ybxkn";
--    leaveDotGit = true;
-+  version = "0.0.5";
 +  disabled = pythonOlder "3.8";
-+
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.com";
+-    owner = "mailman";
+-    repo = "hyperkitty";
+-    rev = version;
+-    sha256 = "0v70r0r6w0q56hk2hw1qp3ci0bwd9x8inf4gai6ybjqjfskqrxi4";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-9pvs/VATAsMcGNrj58b/LifysEPTNhrAP57sfp4nX6Q=";
++    sha256 = "sha256-gmkiK8pIHfubbbxNdm/D6L2o722FptxYgINYdIUOn4Y=";
    };
  
    postPatch = ''
--    # This is just so people installing from pip also get uwsgi
--    # installed, AFAICT.
--    sed -i '/^  uwsgi$/d' setup.cfg
--
-     # Django is depended on transitively by hyperkitty and postorius,
-     # and mailman_web has overly restrictive version bounds on it, so
-     # let's remove it.
-@@ -32,16 +26,15 @@ buildPythonPackage rec {
-         --replace /opt/mailman/web /var/lib/mailman-web
-   '';
- 
--  nativeBuildInputs = [ git makeWrapper setuptools-scm ];
-+  nativeBuildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [ hyperkitty postorius whoosh ];
- 
-   # Tries to check runtime configuration.
-   doCheck = false;
- 
--  postInstall = ''
--    wrapProgram $out/bin/mailman-web \
--        --suffix PATH : ${lib.makeBinPath [ sassc ]}
--  '';
-+  makeWrapperArgs = [
-+    "--suffix PATH : ${lib.makeBinPath [ sassc ]}"
-+  ];
- 
-   meta = with lib; {
-     description = "Django project for Mailman 3 web interface";
