@@ -1,27 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libvirtd: refactor module
-Date: Mon, 18 Oct 2021 19:54:30 +0000
-Message-ID: <142032.rc731270414@nixpkgs.nixlore.dev>
-In-Reply-To: <142032.rc731253654@nixpkgs.nixlore.dev>
-References: <142032@nixpkgs.nixlore.dev> <142032.rc731253654@nixpkgs.nixlore.dev>
+Subject: Re: nix-daemon systemd unit security
+Date: Mon, 18 Oct 2021 19:57:50 +0000
+Message-ID: <141991.c946116245@nixpkgs.nixlore.dev>
+In-Reply-To: <141991@nixpkgs.nixlore.dev>
+References: <141991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142032#discussion_r731270414
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141991#issuecomment-946116245
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-> @@ -166,6 +222,13 @@ in {
-> [...]
->  
-> +    qemu = mkOption {
-> +      type = qemuModule;
-> +      default = { };
-> +      description = ''
-> +        QEMU related options.
-> +      '';
-> +    };
+> I guess you could fork Nix and make a daemon that writes to the store and the daemon that starts the builds separate processes with different sandboxing
 
-But them I don't have a top-level description on `qemu` (important for documentation).
+I don't even know if this would help much as attacking the build daemon itself probably could lead to full compromise and attacking the daemon that writes to the store would probably also lead to a full compromise.
+
+Maybe it would reduce the attack surface minimally but I don't really know. Also as you said it would increase the complexity.
+
+Actually I think this is a pretty hard problem as the attack surface seems comparably large. Fuzzing / security audits would probably be really worth it.
