@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lugray" <lugray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] go_1_17: init at 1.17.2
-Date: Mon, 18 Oct 2021 18:05:35 +0000
-Message-ID: <141929.c946029616@nixpkgs.nixlore.dev>
-In-Reply-To: <141929@nixpkgs.nixlore.dev>
-References: <141929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google_cloud_sdk: 351.0.0 -> 360.0.0
+Date: Mon, 18 Oct 2021 18:14:09 +0000
+Message-ID: <141773.c946036625@nixpkgs.nixlore.dev>
+In-Reply-To: <141773@nixpkgs.nixlore.dev>
+References: <141773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141929#issuecomment-946029616
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141773#issuecomment-946036625
+X-GitHub-Login: lugray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps, though I'd like to keep this separate and can't-possibly-break-anything.
+@SuperSandro2000, you merged the last version bump for this. I was hoping you might have the context to look at this?
