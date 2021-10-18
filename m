@@ -1,37 +1,35 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openttd-jgrpp: 0.41.0 -> 0.43.1
-Date: Mon, 18 Oct 2021 08:10:45 +0000
-Message-ID: <142061.patch.507d0eadcbb0@nixpkgs.nixlore.dev>
-In-Reply-To: <142061@nixpkgs.nixlore.dev>
-References: <142061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 21.2.2 -> 21.2.3
+Date: Mon, 18 Oct 2021 08:11:21 +0000
+Message-ID: <142062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142061/commits/507d0eadcbb0d522074d1a2d0427108319952fb6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142062
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/jgrpp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest release https://dbeaver.io/2021/10/17/dbeaver-21-2-3/.
 
-diff --git a/pkgs/games/openttd/jgrpp.nix b/pkgs/games/openttd/jgrpp.nix
-index 3dcb621db4b3..280665389598 100644
---- a/pkgs/games/openttd/jgrpp.nix
-+++ b/pkgs/games/openttd/jgrpp.nix
-@@ -2,12 +2,12 @@
- 
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.41.0";
-+  version = "0.43.1";
- 
-   src = fetchFromGitHub rec {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    sha256 = "sha256-DrtxqXyeqA+X4iLTvTSPFDKDoLCyVd458+nJWc+9MF4=";
-+    sha256 = "sha256-nCZ3UN2BdpDGbW0CKX/ijxlA3cQ7FPflajQ5TBM1Hdk=";
-   };
- })
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142062
+base-commit: ea31b7954175f94cd41b28cb565edf938ea5365b
