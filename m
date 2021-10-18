@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add musl patches
-Date: Mon, 18 Oct 2021 13:30:03 +0000
-Message-ID: <141980.rc730923422@nixpkgs.nixlore.dev>
-In-Reply-To: <141980.rc730813565@nixpkgs.nixlore.dev>
-References: <141980@nixpkgs.nixlore.dev> <141980.rc730813565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epick: init at 0.5.1
+Date: Mon, 18 Oct 2021 13:35:49 +0000
+Message-ID: <142022.rc730928784@nixpkgs.nixlore.dev>
+In-Reply-To: <142022.rc730657328@nixpkgs.nixlore.dev>
+References: <142022@nixpkgs.nixlore.dev> <142022.rc730657328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141980#discussion_r730923422
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142022#discussion_r730928784
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/musl.diff b/pkgs/os-specific/linux/systemd/musl.diff
-> @@ -0,0 +1,12 @@
+> diff --git a/pkgs/applications/graphics/epick/default.nix b/pkgs/applications/graphics/epick/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +index ef3527e..cc1ba23 100644
-> +--- a/src/shared/mount-setup.c
-> ++++ b/src/shared/mount-setup.c
-> +@@ -32,6 +32,7 @@
-> + #include "strv.h"
-> + #include "user-util.h"
-> + #include "virt.h"
-> ++#include "missing_type.h"
+> +    libxkbcommon
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    AppKit
+> +    IOKit
+> +  ];
+> +
+> +  postFixup = lib.optionalString stdenv.isLinux ''
+> +    patchelf --set-rpath ${lib.makeLibraryPath buildInputs} $out/bin/epick
 
-Yes!
+I tried linking using `NIX_LDFLAGS` with no luck, I think they are loaded at runtime
