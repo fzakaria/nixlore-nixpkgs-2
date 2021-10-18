@@ -1,36 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] home-assistant: 2021.10.4 -> 2021.10.6
-Date: Mon, 18 Oct 2021 10:31:26 +0000
-Message-ID: <142074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.crownstone-cloud: 1.4.5 -> 1.4.8
+Date: Mon, 18 Oct 2021 10:31:27 +0000
+Message-ID: <142074.patch.eacb6f8e44b1@nixpkgs.nixlore.dev>
+In-Reply-To: <142074@nixpkgs.nixlore.dev>
+References: <142074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/eacb6f8e44b1ace3ad3eb3ec4920b3e8a518b98e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/home-assistant/core/releases/tag/2021.10.5
-https://github.com/home-assistant/core/releases/tag/2021.10.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142074
-base-commit: af1ac44440c3918910cf378a4ead96a94a3f6bd6
+ .../python-modules/crownstone-cloud/default.nix    | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/crownstone-cloud/default.nix b/pkgs/development/python-modules/crownstone-cloud/default.nix
+index 94e6219264c0..882f7d95df57 100644
+--- a/pkgs/development/python-modules/crownstone-cloud/default.nix
++++ b/pkgs/development/python-modules/crownstone-cloud/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "crownstone-cloud";
+-  version = "1.4.5";
++  version = "1.4.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -18,8 +18,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "crownstone";
+     repo = "crownstone-lib-python-cloud";
+-    rev = "v${version}";
+-    sha256 = "1a8bkqkrc7iyggr5rr20qdqg67sycdx2d94dd1ylkmr7627r34ys";
++    rev = version;
++    sha256 = "sha256-iHn4g52/QM0TS/flKkcFrX6IFrCjiXUxcjVLHNg6tVo=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -32,9 +32,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # https://github.com/crownstone/crownstone-lib-python-cloud/issues/1
++    "test_data_structure"
++  ];
++
+   postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "codecov>=2.1.10" ""
++    sed -i '/codecov/d' requirements.txt
+   '';
+ 
+   pythonImportsCheck = [
