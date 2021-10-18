@@ -1,15 +1,29 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin: NVENC ffmpeg fails when called by jellyfin but works as user
-Date: Mon, 18 Oct 2021 12:43:34 +0000
-Message-ID: <141298.c945725353@nixpkgs.nixlore.dev>
-In-Reply-To: <141298@nixpkgs.nixlore.dev>
-References: <141298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: improve Rust language guide
+Date: Mon, 18 Oct 2021 13:19:43 +0000
+Message-ID: <141288.rc730913629@nixpkgs.nixlore.dev>
+In-Reply-To: <141288.rc730271416@nixpkgs.nixlore.dev>
+References: <141288@nixpkgs.nixlore.dev> <141288.rc730271416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141298#issuecomment-945725353
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288#discussion_r730913629
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson I can confirm from my side that the options in the PR work for my usecase (Intel, not NVIDIA). See https://github.com/NixOS/nixpkgs/pull/108224#issuecomment-945723768.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -930,33 +921,4 @@ Note that this will fetch the latest overlay version when rebuilding your system
+>  
+>  ### Rust overlay usage {#rust-overlay-usage}
+>  
+> -The overlay contains attribute sets corresponding to different versions of the rust toolchain, such as:
+
+Thank you for reviewing @happysalada !
+
+> It would be a bit duplicating the information. The intent is just to make it easier to consume.
+I understand you might disagree here, I don't feel strongly about this.
+
+I do see what you are saying. This manual section should be a one stop shop for how to get something done in Rust using nix or on NixOS.
+
+So I'll restore those sections for the practical examples you raise.
