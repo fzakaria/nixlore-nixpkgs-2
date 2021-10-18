@@ -1,33 +1,22 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnet: cleanup; point dotnet-sdk alias to 5.0; remove unsupported SDKs
-Date: Mon, 18 Oct 2021 21:07:55 +0000
-Message-ID: <139571.r782576609@nixpkgs.nixlore.dev>
-In-Reply-To: <139571@nixpkgs.nixlore.dev>
-References: <139571@nixpkgs.nixlore.dev>
+Date: Mon, 18 Oct 2021 21:49:33 +0000
+Message-ID: <139571.rc731340734@nixpkgs.nixlore.dev>
+In-Reply-To: <139571.rc731314988@nixpkgs.nixlore.dev>
+References: <139571@nixpkgs.nixlore.dev> <139571.rc731314988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139571#pullrequestreview-782576609
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139571#discussion_r731340734
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+> @@ -8,9 +8,6 @@ let
+>      ffmpeg_4 alsa-lib SDL2 lttng-ust numactl
+>    ];
+>  
+> -  dotnet-sdk = dotnetCorePackages.sdk_5_0;
 
-Thanks for the contribution! I really appreciate it. Just a few minor issues:
-
-The manual does stilllseem to mention `netcore` a few times. `nixpkgs-review` Also seems to fail on `evenstore`, is that an regression?
-
-Result of `nixpkgs-review pr 139571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- eventstore
-
-  5 packages built:
-
-- dotnet-aspnetcore
-- dotnet-runtime (dotnetCorePackages.runtime_5_0)
-- dotnet-sdk
-- dotnetCorePackages.runtime_3_1
-- wasabiwallet
+Addressed in eca667180beb2473ec85895a8679df7ffff9e7c8
