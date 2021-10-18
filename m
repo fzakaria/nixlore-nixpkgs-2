@@ -1,30 +1,34 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: replace youtube-dl with yt-dlp
-Date: Mon, 18 Oct 2021 00:18:53 +0000
-Message-ID: <142033.rc730502186@nixpkgs.nixlore.dev>
-In-Reply-To: <142033.patch.f54b11788f58@nixpkgs.nixlore.dev>
-References: <142033@nixpkgs.nixlore.dev> <142033.patch.f54b11788f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hilbish: 0.5.1 -> 0.6.0
+Date: Mon, 18 Oct 2021 00:19:44 +0000
+Message-ID: <142044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142033#discussion_r730502186
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142044
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26486,7 +26486,7 @@ with pkgs;
->    };
->  
->    # Wraps without trigerring a rebuild
-> -  wrapMpv = callPackage ../applications/video/mpv/wrapper.nix { };
-> +  wrapMpv = callPackage ../applications/video/mpv/wrapper.nix { youtube-dl = yt-dlp.override { withAlias = true; }; };
+###### Motivation for this change
 
-mpv upstream will actually use yt-dlp if it discovers it, but it hasn't made it into a release yet.  I'm worried that if we take the approach in this PR, we'll forget to clean it up when that new mpv is released (especially because `withAlias` is a big hack).
+###### Things done
 
-I think it would be more future-proof to change the wrapper to know about yt-dlp instead of youtube-dl, and then either
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- backport https://github.com/mpv-player/mpv/commit/cc4ada655aae06218b900bb434e3521566394cde
-- set `ytdl_path` in the wrapper
-
-The latter is simpler, but would need cleanup next mpv release.  In the former case, the patch would start failing to apply, so it would be obvious it would need to be removed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142044
+base-commit: 5f0194220f2402b06f7f79bba6351895facb5acb
