@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurial_4: remove
-Date: Mon, 18 Oct 2021 16:59:28 +0000
-Message-ID: <142102.c945975032@nixpkgs.nixlore.dev>
-In-Reply-To: <142102@nixpkgs.nixlore.dev>
-References: <142102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] barman: 2.12 -> 2.15
+Date: Mon, 18 Oct 2021 17:03:06 +0000
+Message-ID: <142098.r782344374@nixpkgs.nixlore.dev>
+In-Reply-To: <142098@nixpkgs.nixlore.dev>
+References: <142098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142102#issuecomment-945975032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142098#pullrequestreview-782344374
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/607
+LGTM
+
+Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
