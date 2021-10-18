@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google_cloud_sdk: 351.0.0 -> 360.0.0
-Date: Mon, 18 Oct 2021 18:49:52 +0000
-Message-ID: <141773.rc731220069@nixpkgs.nixlore.dev>
-In-Reply-To: <141773.patch.b1bbecfd5183@nixpkgs.nixlore.dev>
-References: <141773@nixpkgs.nixlore.dev> <141773.patch.b1bbecfd5183@nixpkgs.nixlore.dev>
+Subject: Re: plover.dev and plover.stable will not start. Error is: Xlib.error.DisplayConnectionError: Can't connect to display ":0": b'No protocol specified\n'
+Date: Mon, 18 Oct 2021 18:51:32 +0000
+Message-ID: <141797.c946065515@nixpkgs.nixlore.dev>
+In-Reply-To: <141797@nixpkgs.nixlore.dev>
+References: <141797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141773#discussion_r731220069
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141797#issuecomment-946065515
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-> @@ -13,41 +13,41 @@ let
-> [...]
->      };
->  
->      aarch64-linux = {
->        url = "${baseUrl}/${name}-linux-arm.tar.gz";
-> -      sha256 = "0f6xrij2wbx57s4897bi12l9fz3flj1wyibbk7jjg0l5332h4yhr";
-> +      sha256 = "1jk17fn3q1i625q1cdyxlvv58rw9ma7lwvngc04jqrccczsl1jqr";
->      };
->    }.${system};
+the plover you're running is `python3.6-plover` but if it was from on unstable it would be `python3.9-plover`
 
-This is missing an or throw which is required to fix eval on unsupported platforms.
+> Try opening plover in a pure shell and running it.
+
+works
+
+check if the plover file is qt wrapped `vim $(which plover)`
