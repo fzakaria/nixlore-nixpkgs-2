@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pijul:_1.0.0-alpha.53_=E2=86=92_1.0.0-alpha.54?=
-Date: Mon, 18 Oct 2021 14:39:29 +0000
-Message-ID: <141901.merged.1634567969@nixpkgs.nixlore.dev>
-In-Reply-To: <141901@nixpkgs.nixlore.dev>
-References: <141901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] haskellPackages: update stackage and hackage
+Date: Mon, 18 Oct 2021 14:53:17 +0000
+Message-ID: <141755.merged.1634568797@nixpkgs.nixlore.dev>
+In-Reply-To: <141755@nixpkgs.nixlore.dev>
+References: <141755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141901
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141755
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f76aa12455e17f9406f88a1a2cc6061fb58b0296.
+Merged into master as 880e844975572205ba566148f3e0a74504d90b17.
