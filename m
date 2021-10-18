@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.ecoaliface: 0.4.0 -> 0.5.0
-Date: Mon, 18 Oct 2021 20:16:39 +0000
-Message-ID: <142131.patch.99e7d5031531@nixpkgs.nixlore.dev>
-In-Reply-To: <142131@nixpkgs.nixlore.dev>
-References: <142131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 5.32.1 -> 5.37.2
+Date: Mon, 18 Oct 2021 20:16:55 +0000
+Message-ID: <142097.rc731285413@nixpkgs.nixlore.dev>
+In-Reply-To: <142097.rc731240536@nixpkgs.nixlore.dev>
+References: <142097@nixpkgs.nixlore.dev> <142097.rc731240536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142131/commits/99e7d50315311152b6475326ffb64b2513bcf312
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142097#discussion_r731285413
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ecoaliface/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
+> @@ -1,23 +1,24 @@
+> [...]
+>  
+> -    goPackagePath = "github.com/mattermost/mattermost-server";
+> +    vendorSha256 = null;
+> +    doCheck = false;
+>  
+>      ldflags = [
+> -      "-X ${goPackagePath}/model.BuildNumber=nixpkgs-${version}"
+> +      "-X github.com/mattermost/mattermost-server/v${lib.versions.major version}/model.BuildNumber=${version}"
 
-diff --git a/pkgs/development/python-modules/ecoaliface/default.nix b/pkgs/development/python-modules/ecoaliface/default.nix
-index e3001d7fa46c..f37a85da7d01 100644
---- a/pkgs/development/python-modules/ecoaliface/default.nix
-+++ b/pkgs/development/python-modules/ecoaliface/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "ecoaliface";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1hzx0r3311f952jik3pgmrg74xp5m6w9c5v6snfrb8w2m19vs6qy";
-+    sha256 = "f17b3452cfd31bb8c3509d59b846889c81db5fb85082c061c32703162cbe9083";
-   };
- 
-   propagatedBuildInputs = [
+Done.
