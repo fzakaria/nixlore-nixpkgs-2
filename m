@@ -1,57 +1,35 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wireguard systemd unit dependencies are broken
-Date: Mon, 18 Oct 2021 22:27:44 +0000
-Message-ID: <142152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mailman related updates
+Date: Mon, 18 Oct 2021 22:27:56 +0000
+Message-ID: <142153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142152
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+###### Motivation for this change
+Closes #141870
 
-Current wireguard-wgXX.service dependencies are as follows:
-```
-description = "WireGuard Tunnel - ${name}";
-requires = [ "network-online.target" ];                                                                      
-after = [ "network.target" "network-online.target" ];                                                        
-wantedBy = [ "multi-user.target" ];                                                                          
-```
+###### Things done
 
-Now it depends on network-online.target which I believe is wrong. The following is correct:
-```
-after = [ "network-pre.target" ];
-before = [ "network-setup.target" ];
-wantedBy = [ "network-setup.target" "network.target" ];
-```
-
-These settings allow wgXX interface to be brought up just like others. The other services that depend on network.target or network-online.target can now use wgXX interfaces. Similarly the following in the PeerUnit 
-
-```
-wantedBy = [ "multi-user.target" "wireguard-${interfaceName}.service" ];
-```
-
-can be altered by the following.
-
-```
-wantedBy = [ "network-online.target" "wireguard-${interfaceName}.service" ];
-```
-
-evrim.
-
-```
-$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.12, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11pre323695.9aeeb7574fb"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142152
+GitHub: https://github.com/NixOS/nixpkgs/pull/142153
+base-commit: 47036da610bdc8a1624605b7d2815d2acf07f604
