@@ -1,27 +1,29 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Mon, 18 Oct 2021 14:08:30 +0000
-Message-ID: <140792.rc730961732@nixpkgs.nixlore.dev>
-In-Reply-To: <140792.rc730233088@nixpkgs.nixlore.dev>
-References: <140792@nixpkgs.nixlore.dev> <140792.rc730233088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ms-dotnettools.csharp: 1.23.2 -> 1.23.15
+Date: Mon, 18 Oct 2021 14:51:31 +0000
+Message-ID: <140559.rc731012637@nixpkgs.nixlore.dev>
+In-Reply-To: <140559.rc730939000@nixpkgs.nixlore.dev>
+References: <140559@nixpkgs.nixlore.dev> <140559.rc730939000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#discussion_r730961732
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140559#discussion_r731012637
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -465,6 +465,47 @@ rec {
+> diff --git a/pkgs/misc/vscode-extensions/_maintainers/update-bin-srcs-lib.sh b/pkgs/misc/vscode-extensions/_maintainers/update-bin-srcs-lib.sh
+> @@ -106,14 +106,7 @@ formatExtRuntimeDeps() {
 > [...]
-> +   *
-> +   * Note that this only works as intended on Nix >= 2.3.
-> +   */
-> +  writeStringReferencesToFile = string:
-> +    let
-> +      context = builtins.getContext string;
-> +      derivations = lib.attrNames (lib.filterAttrs (n: v: v ? outputs) context);
-> +      filePaths = lib.attrNames (lib.filterAttrs (n: v: v ? path) context);
+> -.runtimeDependencies \
+> -| map(select(.platforms[] | in({"linux": null}))) \
+> -| map(select(.architectures[] | in({"x86_64": null}))) \
+> -| .[] | {(.id + "-" + (.architectures[0]) + "-" + (.platforms[0])): \
+> -{installPath, binaries, urls: [.url, .fallbackUrl]}}
+> -EOF
+> -)
+> +  jqQuery='.runtimeDependencies | map(select(.platforms[] | in({"linux": null}))) | map(select(.architectures[] | in({"x86_64": null}))) | .[] | {(.id + "__" + (.architectures[0]) + "-" + (.platforms[0])): {installPath, binaries, urls: [.url, .fallbackUrl] | map(select(. != null))}}'
 
-To answer my own question, yes the `builtins.fetch*`ed paths count. I'll change the name to `sources` and add a comment.
+I agree, I had some trouble with the query in its previous form and took the quick route.
+
+I will take some time to fix this.
