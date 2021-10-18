@@ -1,37 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.twilio: 7.1.0 -> 7.2.0
-Date: Mon, 18 Oct 2021 21:42:34 +0000
-Message-ID: <142145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.twilio: 7.1.0 -> 7.2.0
+Date: Mon, 18 Oct 2021 21:42:35 +0000
+Message-ID: <142145.patch.dbb4882075bb@nixpkgs.nixlore.dev>
+In-Reply-To: <142145@nixpkgs.nixlore.dev>
+References: <142145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142145/commits/dbb4882075bb3a5f9d05ca51affa65b642004c4b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 7.2.0
-
-Change log: https://github.com/twilio/twilio-python/releases/tag/7.2.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142145
-base-commit: 8fdc8fe5ce0ca71a2b1b5e7262983f51d48d411d
+ pkgs/development/python-modules/twilio/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
+index d441e97feea1..d85446f5387c 100644
+--- a/pkgs/development/python-modules/twilio/default.nix
++++ b/pkgs/development/python-modules/twilio/default.nix
+@@ -4,30 +4,28 @@
+ , mock
+ , nose
+ , pyjwt
+-, pysocks
++, pythonOlder
+ , pytz
+ , requests
+-, six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "twilio";
+-  version = "7.1.0";
++  version = "7.2.0";
+ 
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "twilio";
+     repo = "twilio-python";
+     rev = version;
+-    sha256 = "sha256-pagqetDQ8/1xDCxZJVTZc9T0dmFA1opd7tMDR11wlVs=";
++    sha256 = "sha256-lhRlLZ9RpOpNIPEgrO7+JO8CnqeC3gqgGqXjznsA9ls=";
+   };
+ 
+   propagatedBuildInputs = [
+     pyjwt
+-    pysocks
+     pytz
+     requests
+-    six
+   ];
+ 
+   checkInputs = [
+@@ -35,7 +33,9 @@ buildPythonPackage rec {
+     nose
+   ];
+ 
+-  pythonImportsCheck = [ "twilio" ];
++  pythonImportsCheck = [
++    "twilio"
++  ];
+ 
+   meta = with lib; {
+     description = "Twilio API client and TwiML generator";
