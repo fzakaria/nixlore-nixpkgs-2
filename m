@@ -1,17 +1,36 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Fix and test #118722 path in contents
-Date: Mon, 18 Oct 2021 11:12:51 +0000
-Message-ID: <142075.r781912000@nixpkgs.nixlore.dev>
-In-Reply-To: <142075@nixpkgs.nixlore.dev>
-References: <142075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: fix typo in comment
+Date: Mon, 18 Oct 2021 11:22:29 +0000
+Message-ID: <142077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142075#pullrequestreview-781912000
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142077
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: utdemir <utdemir@users.noreply.github.com>
+Spotted this while looking at the file. Not a rebuild, but there's a bunch of other systemd changes queued up in staging, so might make sense to batch it with those here.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142077
+base-commit: ba0649790452a507c0972d788e551baad0ad18be
