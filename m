@@ -1,17 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "hazel-ocean" <hazel-ocean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Pantheon: crash loop on start inside vmware guest
-Date: Mon, 18 Oct 2021 01:40:41 +0000
-Message-ID: <140513.c945276218@nixpkgs.nixlore.dev>
+Date: Mon, 18 Oct 2021 01:55:56 +0000
+Message-ID: <140513.c945281201@nixpkgs.nixlore.dev>
 In-Reply-To: <140513@nixpkgs.nixlore.dev>
 References: <140513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-945276218
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-945281201
+X-GitHub-Login: hazel-ocean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Absolutely I can try applying these patches. This isn't something I have done before, so I'm not sure how to accomplish it. If there's a resource you can share of applying a patch I can probably figure out how to apply the ones you've linked. I'm guessing there's a way to via an overlay or similar?
+I'll make the attempt. I'm also not sure how to help you reproduce the issue on your end if it's stemming from my use of NixOS as a vmware guest running on macOS, but you should be able to replicate my setup using the configuration in the repo I linked.
 
-You can clone the Nixpkgs repository, apply the patch with `git apply` then use `env NIX_PATH=nixpkgs=/path/to/nixpkgs:nixos-config=/path/to/configuration.nix nixos-rebuild boot` (do not forget to adjust the path).
+- https://github.com/davidarmstronglewis/nix-config/tree/57bbfb45e4da0f29e889cc04bd3ecebf8e12ac53
