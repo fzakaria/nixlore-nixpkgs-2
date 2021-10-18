@@ -1,36 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arc-theme: 20210412 -> 20211018
-Date: Mon, 18 Oct 2021 18:59:21 +0000
-Message-ID: <142120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arc-theme: 20210412 -> 20211018
+Date: Mon, 18 Oct 2021 18:59:22 +0000
+Message-ID: <142120.patch.41879391a507@nixpkgs.nixlore.dev>
+In-Reply-To: <142120@nixpkgs.nixlore.dev>
+References: <142120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142120/commits/41879391a5074030fae87eb28891ce16e423609b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20211018](https://github.com/jnsh/arc-theme/releases/tag/20211018)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142120
-base-commit: bd0882eb5778424c0841c3fb47ad066f49c0b0bb
+ pkgs/data/themes/arc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
+index ea2362c0529f..ea18da119c7e 100644
+--- a/pkgs/data/themes/arc/default.nix
++++ b/pkgs/data/themes/arc/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "arc-theme";
+-  version = "20210412";
++  version = "20211018";
+ 
+   src = fetchFromGitHub {
+     owner = "jnsh";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-BNJirtBtdWsIzQfsJsZzg1zFbJEzZPq1j2qZ+1QjRH8=";
++    sha256 = "1rrxm5b7l8kq1h0lm08ck54xljzm8w573mxx904n3rhdg3ri9d63";
+   };
+ 
+   nativeBuildInputs = [
