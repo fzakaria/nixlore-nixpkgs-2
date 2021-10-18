@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.chenglou92.rescript-vscode: init at 1.1.3
-Date: Mon, 18 Oct 2021 15:26:58 +0000
-Message-ID: <140433.rc731050441@nixpkgs.nixlore.dev>
-In-Reply-To: <140433.patch.dae098f47299@nixpkgs.nixlore.dev>
-References: <140433@nixpkgs.nixlore.dev> <140433.patch.dae098f47299@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Mon, 18 Oct 2021 15:27:56 +0000
+Message-ID: <140168.c945894078@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140433#discussion_r731050441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-945894078
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/rescript/rescript-editor-analysis.nix b/pkgs/misc/vscode-extensions/rescript/rescript-editor-analysis.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    sed -i 's|/bin/bash|${bash}/bin/bash|g' Makefile
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./rescript-editor-analysis.exe $out/bin
+I would be happy to help and I've already got some Nix Mac builder experience from my day job. @tomberek also mentioned he'd be happy to help on [matrix](https://matrix.to/#/!aGqRytqbCECitOFhbt:nixos.org/$OMEjteqePYByzoqBtGf0MBijvVkdds5b_sPLBSYmAZ0?via=nixos.org&via=matrix.org&via=nixos.dev).
 
-install can do this in one line.
+So I guess we just need access and we can try to coordinate an effort here :crossed_fingers:
