@@ -1,19 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: ensure tests run
-Date: Sat, 16 Oct 2021 19:34:12 +0000
-Message-ID: <138034.r781384516@nixpkgs.nixlore.dev>
-In-Reply-To: <138034@nixpkgs.nixlore.dev>
-References: <138034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.flufl_i18n: 3.1.5 -> 3.2
+Date: Mon, 18 Oct 2021 20:33:53 +0000
+Message-ID: <137619.merged.1634589233@nixpkgs.nixlore.dev>
+In-Reply-To: <137619@nixpkgs.nixlore.dev>
+References: <137619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#pullrequestreview-781384516
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137619
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I suggest removing the `fetchpatch` input. Other than that, LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Merged into master as 06609b8d635f6e9c47294cc9d1d28315d8dc6387.
