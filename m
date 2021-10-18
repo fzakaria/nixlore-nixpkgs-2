@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: remove build references from cross compiles
-Date: Sun, 17 Oct 2021 18:08:15 +0000
-Message-ID: <138580.c945169231@nixpkgs.nixlore.dev>
-In-Reply-To: <138580@nixpkgs.nixlore.dev>
-References: <138580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
+Date: Mon, 18 Oct 2021 08:48:45 +0000
+Message-ID: <138741.c945543261@nixpkgs.nixlore.dev>
+In-Reply-To: <138741@nixpkgs.nixlore.dev>
+References: <138741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138580#issuecomment-945169231
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-945543261
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'll believe in Canadian cross when we get a VM test for it… I was indeed mostly wondering whether we have an accidentally large population of packages cross-building for all the wrong reasons
+As this PR is merging to the master branch, the corresponding breaking changes should appear in `nixos/doc/manual/release-notes/rl-2111.section.md` under the `## Backward Incompatibilities` part.
+
+It seems that the release note should be short, inform the user "what to do", and provide the links to detailed documentation. You can link to the documentation of the options like
+```MarkDown
+[`nix.daemonCPUSchedPolicy`](options.html#opt-nix.daemonCPUSchedPolicy)
+```
