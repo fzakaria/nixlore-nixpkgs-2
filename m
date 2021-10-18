@@ -1,54 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perl534Packages.IOTty doesn't cross-compile
-Date: Mon, 18 Oct 2021 19:02:16 +0000
-Message-ID: <142122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uwufetch: init at 1.7
+Date: Mon, 18 Oct 2021 19:06:07 +0000
+Message-ID: <142123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142122
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142123
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`nix-build -A  pkgsCross.aarch64-multiplatform.perl534Packages.IOTty` fails:
+###### Motivation for this change
 
-```
-these derivations will be built:
-  /nix/store/7wmnpdwycwc6al6c71i91k0fq1b8b19y-perl5.34.0-IO-Tty-aarch64-unknown-linux-gnu-1.15.drv
-building '/nix/store/7wmnpdwycwc6al6c71i91k0fq1b8b19y-perl5.34.0-IO-Tty-aarch64-unknown-linux-gnu-1.15.drv'...
-unpacking sources
-unpacking source archive /nix/store/phiymjsipz66gkjibxmbrqzj7js4xinj-IO-Tty-1.15.tar.gz
-source root is IO-Tty-1.15
-setting SOURCE_DATE_EPOCH to timestamp 1604441416 of file IO-Tty-1.15/META.yml
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-patching ./t/test.t...
-patching ./t/pty_get_winsize.t...
-Can't load module IO, dynamic loading not available in this perl.
-  (You may need to build a new perl executable which either supports
-  dynamic loading or has the IO module statically linked into it.)
- at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/Handle.pm line 268.
-Compilation failed in require at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/Handle.pm line 268.
-BEGIN failed--compilation aborted at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/Handle.pm line 268.
-Compilation failed in require at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/Seekable.pm line 100.
-BEGIN failed--compilation aborted at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/Seekable.pm line 100.
-Compilation failed in require at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/File.pm line 132.
-BEGIN failed--compilation aborted at /nix/store/98rdfdqc7kax6ipm1jrmyqiacc7264vp-perl-5.34.0-aarch64-unknown-linux-gnu/lib/perl5/5.34.0/aarch64-linux/IO/File.pm line 132.
-Compilation failed in require at Makefile.PL line 10.
-BEGIN failed--compilation aborted at Makefile.PL line 10.
-builder for '/nix/store/7wmnpdwycwc6al6c71i91k0fq1b8b19y-perl5.34.0-IO-Tty-aarch64-unknown-linux-gnu-1.15.drv' failed with exit code 255
-error: build of '/nix/store/7wmnpdwycwc6al6c71i91k0fq1b8b19y-perl5.34.0-IO-Tty-aarch64-unknown-linux-gnu-1.15.drv' failed
-```
+###### Things done
 
-This seems to be part of the mosh `buildInputs`, breaking cross-compilation of NixOS closures.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-build -A  pkgsCross.aarch64-multiplatform.perl534Packages.IOTty`
-
-cc @NixOS/mobile-nixos @NixOS/exotic-platform-maintainers
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142122
+GitHub: https://github.com/NixOS/nixpkgs/pull/142123
+base-commit: 0d96f131f747a5fa02a647e92e303f5f6d118452
