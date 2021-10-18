@@ -1,38 +1,37 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "itihas" <itihas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix typo in comment
-Date: Mon, 18 Oct 2021 11:22:30 +0000
-Message-ID: <142077.patch.6b1bac2a236e@nixpkgs.nixlore.dev>
-In-Reply-To: <142077@nixpkgs.nixlore.dev>
-References: <142077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
+Date: Mon, 18 Oct 2021 11:25:50 +0000
+Message-ID: <142078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142077/commits/6b1bac2a236e0be200612cd1a4b7b9c757c9765d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078
+X-GitHub-Login: itihas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 15985f4d9e50..b99d872f2816 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -164,10 +164,11 @@ stdenv.mkDerivation {
-     ./0019-core-respect-install_sysconfdir_samples-in-meson-fil.patch
-     ./0020-login-respect-install_sysconfdir_samples-in-meson-fi.patch
- 
--    # In v248 or v249 we started to get in trouble due to our /etc/systemd/sytem being
--    # a symlink and thus being treated differently by systemd. With the below
--    # patch we mitigate that effect by special casing all our root unit dirs
--    # if they are symlinks. This does exactly what we need (AFAICT).
-+    # In v248 or v249 we started to get in trouble due to our
-+    # /etc/systemd/system being a symlink and thus being treated differently by
-+    # systemd. With the below patch we mitigate that effect by special casing
-+    # all our root unit dirs if they are symlinks. This does exactly what we
-+    # need (AFAICT).
-     ./0021-core-handle-lookup-paths-being-symlinks.patch
- 
-     # The way files are being tested for being executable changed in v248/v249
+###### Motivation for this change
+
+Kafka clusters can be mirrored (wholly or in part) using a tool provided in the package. Options to run it as a systemd service, and configure which topics are mirrored, have been created.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142078
+base-commit: 2de888a972be0747c29a23de73a092fd0e558677
