@@ -1,35 +1,31 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] android-studio: add fabianhjr to maintainers
-Date: Mon, 18 Oct 2021 14:30:31 +0000
-Message-ID: <142092.patch.6c156651f450@nixpkgs.nixlore.dev>
-In-Reply-To: <142092@nixpkgs.nixlore.dev>
-References: <142092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaycwd: 0.0.1 -> 0.0.2
+Date: Mon, 18 Oct 2021 14:38:42 +0000
+Message-ID: <142093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142092/commits/6c156651f450f1fdd57c36796df0af14e201020f
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142093
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 8062d26b2843..1393ae943028 100644
---- a/pkgs/applications/editors/android-studio/common.nix
-+++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -214,9 +214,9 @@ in runCommand
-       # source-code itself).
-       platforms = [ "x86_64-linux" ];
-       maintainers = with maintainers; rec {
--        stable = [ meutraa ];
--        beta = [ meutraa ];
--        canary = [ meutraa ];
-+        stable = [ meutraa fabianhjr ];
-+        beta = [ meutraa fabianhjr ];
-+        canary = [ meutraa fabianhjr ];
-         dev = canary;
-       }."${channel}";
-     };
+Updated (and fixed) swaycwd
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142093
+base-commit: ec1fb9d12a4cc2495dc27a4fe8bda01b9a516808
