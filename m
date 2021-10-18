@@ -1,19 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Discourse: add plugins: assign, chat-integration, docs, prometheus, saved-searches
-Date: Mon, 18 Oct 2021 07:45:08 +0000
-Message-ID: <140904.r781692270@nixpkgs.nixlore.dev>
-In-Reply-To: <140904@nixpkgs.nixlore.dev>
-References: <140904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nix: 2.3.15 -> 2.3.16
+Date: Mon, 18 Oct 2021 09:58:14 +0000
+Message-ID: <140998.r781841481@nixpkgs.nixlore.dev>
+In-Reply-To: <140998@nixpkgs.nixlore.dev>
+References: <140998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140904#pullrequestreview-781692270
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140998#pullrequestreview-781841481
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! I deployed all the plugins and checked that the settings interface worked for all of them, tried enabling docs and tested the prometheus plugin.
+This should solve an unpleasant issue: https://github.com/NixOS/nix/issues/5089
 
-Reviewed-by: talyz <talyz@users.noreply.github.com>
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
