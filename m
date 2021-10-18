@@ -1,21 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: crash loop on start inside vmware guest
-Date: Mon, 18 Oct 2021 11:57:49 +0000
-Message-ID: <140513.c945690458@nixpkgs.nixlore.dev>
-In-Reply-To: <140513@nixpkgs.nixlore.dev>
-References: <140513@nixpkgs.nixlore.dev>
+Subject: Re: 21.11 Feature Freeze
+Date: Mon, 18 Oct 2021 15:23:18 +0000
+Message-ID: <140168.c945889626@nixpkgs.nixlore.dev>
+In-Reply-To: <140168@nixpkgs.nixlore.dev>
+References: <140168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140513#issuecomment-945690458
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-945889626
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry again I don't have new ideas currently, if you still perfer Pantheon, maybe just don't use their greeter for now.
+See also https://github.com/NixOS/nixos-org-configurations/issues/182 
 
-```nix
-services.xserver.displayManager.lightdm.greeters.pantheon.enable = false;
-```
-
-Looking through https://github.com/elementary/greeter/compare/5.0.4...6.0.1 I was not able to find something what can break the greeter yet.
+The few who have access aren't responding, maybe release managers could step up to resolve this?
