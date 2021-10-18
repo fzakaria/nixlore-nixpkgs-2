@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bascht" <bascht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inconsolata: revert to working unstable version
-Date: Sat, 16 Oct 2021 17:13:52 +0000
-Message-ID: <136647.merged.1634404432@nixpkgs.nixlore.dev>
-In-Reply-To: <136647@nixpkgs.nixlore.dev>
-References: <136647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix logseq unable to run by pinning electron version
+Date: Mon, 18 Oct 2021 09:18:45 +0000
+Message-ID: <137023.c945572828@nixpkgs.nixlore.dev>
+In-Reply-To: <137023@nixpkgs.nixlore.dev>
+References: <137023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137023#issuecomment-945572828
+X-GitHub-Login: bascht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d2f5ff63ea20bebc6e4cfacbc319a39655b7807.
+@fufexan as to @SuperSandro2000's comment: I don't think the package update alone will fix the issue. It still needs the pinned electron version from this PR. It's just perpetually lagging behind since logseq is publishing new versions almost weekly. (They're on 0.4.4 now)
