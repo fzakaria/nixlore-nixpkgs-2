@@ -1,15 +1,28 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "fedoranvar" <fedoranvar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ogre: 1.12.1 -> 1.12.9, cegui: enable build on darwin
-Date: Tue, 12 Oct 2021 14:43:43 +0000
-Message-ID: <99727.c941079468@nixpkgs.nixlore.dev>
-In-Reply-To: <99727@nixpkgs.nixlore.dev>
-References: <99727@nixpkgs.nixlore.dev>
+Subject: Re: nnn fm plugins and icons feature
+Date: Mon, 18 Oct 2021 05:15:40 +0000
+Message-ID: <99822.c945372660@nixpkgs.nixlore.dev>
+In-Reply-To: <99822@nixpkgs.nixlore.dev>
+References: <99822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99727#issuecomment-941079468
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99822#issuecomment-945372660
+X-GitHub-Login: fedoranvar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I've recompiled nnn with icons, by using unstable branch and overriding nnn-package:
+```nix
+# <...>
+
+environment.systemPackages = with pkgs;
+    let
+      unstable = import (fetchTarball https://nixos.org/channels/nixos-unstab  unstable = import (fetchTarball https://nixos.org/channels/nixos-unstable/nixexprs.tar.xz) { config = config.nixpkgs.config; };
+    in
+      [
+        (unstable.nnn.override { withNerdIcons = true; })
+     ]
+     
+# <..>
+```
