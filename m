@@ -1,27 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: cleanup
-Date: Mon, 18 Oct 2021 20:34:42 +0000
-Message-ID: <142133.rc731296549@nixpkgs.nixlore.dev>
-In-Reply-To: <142133.patch.64b48e6883e8@nixpkgs.nixlore.dev>
-References: <142133@nixpkgs.nixlore.dev> <142133.patch.64b48e6883e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-httpserver: 1.0.1 -> 1.0.2
+Date: Mon, 18 Oct 2021 20:38:03 +0000
+Message-ID: <142134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142133#discussion_r731296549
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -934,16 +913,15 @@ mapAliases ({
-> [...]
->    tex-gyre-termes-math = tex-gyre-math.termes; # added 2018-04-03
->    tftp_hpa = tftp-hpa; # added 2015-04-03
->    timescale-prometheus = promscale; # added 2020-09-29
->    timetable = throw "timetable has been removed, as the upstream project has been abandoned"; # added 2021-09-05
-> -  tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
-> -  tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
-> +  tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
-> +  tomcat8 = throw "tomcat8 has been removed from nixpkgs as it has reached end of life."; # added 2021-06-16
+###### Motivation for this change
+Update to latest upstream release 1.0.2
 
-Typo, added on a future date.
+Change log: https://github.com/csernazs/pytest-httpserver/blob/master/CHANGES.rst#102
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142134
+base-commit: 649870d15023724be5971b425a19e380e87254d2
