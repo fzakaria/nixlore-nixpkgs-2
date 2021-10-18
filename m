@@ -1,43 +1,35 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.owncast: fix eval
-Date: Sun, 17 Oct 2021 23:58:37 +0000
-Message-ID: <142041.patch.f77f8941476a@nixpkgs.nixlore.dev>
-In-Reply-To: <142041@nixpkgs.nixlore.dev>
-References: <142041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: added variant with Wayland support (Ozone flags)
+Date: Mon, 18 Oct 2021 00:02:25 +0000
+Message-ID: <142042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142041/commits/f77f8941476a34efb88e088f64bcf0e36eb6c745
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142042
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test is failing, but at least it evaluates now.
+###### Motivation for this change
+Added a Wayland variant which sets the necessary Ozone flags in the wrapper, similarly to #132776.
 
-	curl: (7) Failed to connect to localhost port 8080: Connection refused
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/owncast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/owncast.nix b/nixos/tests/owncast.nix
-index e54d2cc5dd48..4f156d07b12a 100644
---- a/nixos/tests/owncast.nix
-+++ b/nixos/tests/owncast.nix
-@@ -1,14 +1,14 @@
- { system ? builtins.currentSystem, config ? { }
- , pkgs ? import ../.. { inherit system config; } }:
- 
--with import (nixpkgs + "/nixos/lib/testing-python.nix") { inherit system; };
-+with import ../lib/testing-python.nix { inherit system; };
- makeTest {
-   name = "owncast";
--  meta = with pkgs.stdenv.lib.maintainers; { maintainers = [ MayNiklas ]; };
-+  meta = with pkgs.lib.maintainers; { maintainers = [ MayNiklas ]; };
- 
-   nodes = {
-     client = { ... }: {
--      environment.systemPackages = [ curl ];
-+      environment.systemPackages = with pkgs; [ curl ];
-       services.owncast = { enable = true; };
-     };
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/142042
+base-commit: e7c8c949f11b841cddef3a19e2549029595c6ad0
