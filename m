@@ -1,40 +1,39 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] coqPackages.hydras: 0.4 -> 0.5
-Date: Mon, 18 Oct 2021 09:49:26 +0000
-Message-ID: <142071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coqPackages.addition-chains: 0.4 -> 0.5
+Date: Mon, 18 Oct 2021 09:49:27 +0000
+Message-ID: <142071.patch.856da48b6503@nixpkgs.nixlore.dev>
+In-Reply-To: <142071@nixpkgs.nixlore.dev>
+References: <142071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142071/commits/856da48b65037bdc281e09f2bd037163450739c7
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/coq-community/hydra-battles/releases/tag/v0.5
-
-This new version of the Hydras & Co. packages includes a new gaia-hydras package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-There's something unsatisfying in having to repeat the same information on the available releases in three different packages, but I don't really know a better way to do this. Maybe @CohenCyril, with his experience of packaging math-comp, has suggestions?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142071
-base-commit: 073fe478e1ba748731d537bd38eac0969f503143
+ pkgs/development/coq-modules/addition-chains/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/addition-chains/default.nix b/pkgs/development/coq-modules/addition-chains/default.nix
+index f2ddacf2e308..929d23c81869 100644
+--- a/pkgs/development/coq-modules/addition-chains/default.nix
++++ b/pkgs/development/coq-modules/addition-chains/default.nix
+@@ -6,12 +6,14 @@ mkCoqDerivation {
+   pname = "addition-chains";
+   repo = "hydra-battles";
+ 
+-  release."0.4".sha256 = "sha256:1f7pc4w3kir4c9p0fjx5l77401bx12y72nmqxrqs3qqd3iynvqlp";
++  release."0.4".sha256 = "1f7pc4w3kir4c9p0fjx5l77401bx12y72nmqxrqs3qqd3iynvqlp";
++  release."0.5".sha256 = "121pcbn6v59l0c165ha9n00whbddpy11npx2y9cn7g879sfk2nqk";
+   releaseRev = (v: "v${v}");
+ 
+   inherit version;
+   defaultVersion = with versions; switch coq.coq-version [
+-    { case = isGe "8.11"; out = "0.4"; }
++    { case = range "8.13" "8.14"; out = "0.5"; }
++    { case = range "8.11" "8.12"; out = "0.4"; }
+   ] null;
+ 
+   propagatedBuildInputs = [ mathcomp-ssreflect mathcomp-algebra paramcoq ];
