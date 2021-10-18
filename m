@@ -1,63 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] home-assistant: 2021.10.4 -> 2021.10.6
-Date: Mon, 18 Oct 2021 10:31:30 +0000
-Message-ID: <142074.patch.521b3ca398f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] home-assistant: pin simplisafe-python at 11.0.7
+Date: Mon, 18 Oct 2021 10:31:31 +0000
+Message-ID: <142074.patch.11dabf448604@nixpkgs.nixlore.dev>
 In-Reply-To: <142074@nixpkgs.nixlore.dev>
 References: <142074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/521b3ca398f7e4510d1c57ebe4d35c89b3cde0e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142074/commits/11dabf448604bf2468b272e41650fd5a8987b850
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 5b00199373e6..56e30167ad35 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2021.10.4";
-+  version = "2021.10.6";
-   components = {
-     "abode" = ps: with ps; [ abodepy ];
-     "accuweather" = ps: with ps; [ accuweather ];
-@@ -151,7 +151,7 @@
-     "cover" = ps: with ps; [ ];
-     "cppm_tracker" = ps: with ps; [ ]; # missing inputs: clearpasspy
-     "cpuspeed" = ps: with ps; [ py-cpuinfo ];
--    "crownstone" = ps: with ps; [ aiohttp-cors pyserial pyudev ]; # missing inputs: crownstone-cloud crownstone-sse crownstone-uart
-+    "crownstone" = ps: with ps; [ aiohttp-cors crownstone-cloud crownstone-sse crownstone-uart pyserial pyudev ];
-     "cups" = ps: with ps; [ pycups ];
-     "currencylayer" = ps: with ps; [ ];
-     "daikin" = ps: with ps; [ pydaikin ];
 diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 49cb6670de20..a693fc377d23 100644
+index a693fc377d23..ef1ce97ae74c 100644
 --- a/pkgs/servers/home-assistant/default.nix
 +++ b/pkgs/servers/home-assistant/default.nix
-@@ -114,7 +114,7 @@ let
-   extraBuildInputs = extraPackages py.pkgs;
+@@ -68,6 +68,20 @@ let
+     # Pinned due to API changes in 0.1.0
+     (mkOverride "poolsense" "0.0.8" "09y4fq0gdvgkfsykpxnvmfv92dpbknnq5v82spz43ak6hjnhgcyp")
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2021.10.4";
-+  hassVersion = "2021.10.6";
- 
- in with py.pkgs; buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -131,7 +131,7 @@ in with py.pkgs; buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = version;
--    sha256 = "1cl0h15285x7xba425d9anv882adi6bdqx4i3cicg3gf0nzcc8am";
-+    sha256 = "0275f327dzr4cggfw5n8x533b4h8zz8yli5d0js7cw1rmi3cmkbc";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
++    # Pinned due to missing simpliypy.errors.PendingAuthorizationError in simplisafe-python>12 which results in a failing import
++    (self: super: {
++      simplisafe-python = super.simplisafe-python.overridePythonAttrs (oldAttrs: rec {
++        version = "11.0.7";
++        src = fetchFromGitHub {
++          owner = "bachya";
++          repo = "simplisafe-python";
++          rev = version;
++          sha256 = "02nrighkdcd5n9qgbizm9gyfnpgdm4iibw7y8nbyfaxpng069fzp";
++        };
++        checkInputs = oldAttrs.checkInputs ++ [ super.aioresponses ];
++      });
++    })
++
+     # Pinned due to changes in total-connect-client>0.58 which made the tests fails at the moment
+     (self: super: {
+       total-connect-client = super.total-connect-client.overridePythonAttrs (oldAttrs: rec {
