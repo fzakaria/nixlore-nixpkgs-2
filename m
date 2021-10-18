@@ -1,19 +1,18 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
-Date: Mon, 18 Oct 2021 16:40:44 +0000
-Message-ID: <141972.c945960800@nixpkgs.nixlore.dev>
-In-Reply-To: <141972@nixpkgs.nixlore.dev>
-References: <141972@nixpkgs.nixlore.dev>
+Subject: Re: Package request: purple-libnotify
+Date: Mon, 18 Oct 2021 16:42:49 +0000
+Message-ID: <142043.c945962318@nixpkgs.nixlore.dev>
+In-Reply-To: <142043@nixpkgs.nixlore.dev>
+References: <142043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#issuecomment-945960800
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142043#issuecomment-945962318
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to draft status since this is not really useful on its own and the remaining fixes are still WIP.
+Maybe this helps, I basically made a PR for this :): https://github.com/NixOS/nixpkgs/pull/65426 .
+Sorry for dropping the ball on that PR, I'm not sure I can commit to addressing the feedback soon (sorry) but at a glance it seems uncontroversial and straightforward (Thanks guys!).  Hopefully soon I'll have time and be able to get things setup again but for now maybe that helps a motivated party save some effort.  No obligation to save it if it seems easier to start over or whatever :+1:.
 
-See https://github.com/yu-re-ka/nixpkgs/commit/c3ff9944c85d4e6fb88acda60cf1500ae3be4ba5
-We need patches on rustc or it will produce binaries that segfault, because in the Rust world it is assumed that musl => statically linked and bundled libc.
-Also need to build cargo with our own rustc (the one with patches) instead of the binary one, or it won't build.
+Hope this helps!
