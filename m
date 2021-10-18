@@ -1,37 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-httpserver: 1.0.1 -> 1.0.2
-Date: Mon, 18 Oct 2021 20:38:04 +0000
-Message-ID: <142134.patch.daa4f35079fb@nixpkgs.nixlore.dev>
-In-Reply-To: <142134@nixpkgs.nixlore.dev>
-References: <142134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: cleanup
+Date: Mon, 18 Oct 2021 20:43:51 +0000
+Message-ID: <142133.rc731302461@nixpkgs.nixlore.dev>
+In-Reply-To: <142133.patch.64b48e6883e8@nixpkgs.nixlore.dev>
+References: <142133@nixpkgs.nixlore.dev> <142133.patch.64b48e6883e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142134/commits/daa4f35079fbc4e9cd979965fa4ae9d9f0d554df
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142133#discussion_r731302461
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-httpserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1092,11 +1068,6 @@ mapAliases ({
+> [...]
+>    dina-font-pcf = dina-font; # added 2020-02-09
+>  
+> -  # added 2019-04-13
+> -  # *-polly pointed to llvmPackages_latest
+> -  llvm-polly = throw "llvm-polly: clang is now built with polly-plugin by default";
+> -  clang-polly = throw "clang-polly: clang is now built with polly-plugin by default";
+> -
+>    /* Cleanup before 20.09 */
 
-diff --git a/pkgs/development/python-modules/pytest-httpserver/default.nix b/pkgs/development/python-modules/pytest-httpserver/default.nix
-index 79d10f8cf743..5a5c3b1449f2 100644
---- a/pkgs/development/python-modules/pytest-httpserver/default.nix
-+++ b/pkgs/development/python-modules/pytest-httpserver/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-httpserver";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchPypi {
-     pname = "pytest_httpserver";
-     inherit version;
--    sha256 = "12b0028vp5rh9bg712klgjzm4vl4biyza1j6iyv3pgg25ircang3";
-+    sha256 = "sha256-JwH9HZgU1YVR+dEETbM1xrqYcxaTZsWDSVI6WM907UA=";
-   };
- 
-   propagatedBuildInputs = [ werkzeug ];
+could these go away too? unlike the others they've got an explicit expiration date
