@@ -1,31 +1,20 @@
-From: "Sam Hug" <s@m-h.ug>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hyperv: fix evaluation of kernelParams
-Date: Mon, 18 Oct 2021 18:46:57 +0000
-Message-ID: <142117.patch.d6e1fb43c4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <142117@nixpkgs.nixlore.dev>
-References: <142117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos/subsonic: use jre8
+Date: Mon, 18 Oct 2021 18:49:32 +0000
+Message-ID: <142118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142117/commits/d6e1fb43c4e61e7f3df7c72d167758d48aae4647
-X-GitHub-Login: samhug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142118
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/hyperv-guest.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-21.05`, triggered by a label in #142028.
 
-diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
-index b3bcfff19807..fb6502644b80 100644
---- a/nixos/modules/virtualisation/hyperv-guest.nix
-+++ b/nixos/modules/virtualisation/hyperv-guest.nix
-@@ -34,7 +34,7 @@ in {
-       initrd.availableKernelModules = [ "hyperv_keyboard" ];
- 
-       kernelParams = [
--        "video=hyperv_fb:${cfg.videoMode} elevator=noop"
-+        "video=hyperv_fb:${cfg.videoMode}" "elevator=noop"
-       ];
-     };
- 
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142118
+base-commit: f001876680c0e32a89bced8d02d2c61250684e17
