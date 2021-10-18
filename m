@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.clash-prelude is broken
-Date: Mon, 18 Oct 2021 14:53:21 +0000
-Message-ID: <140613.closed.1634568801@nixpkgs.nixlore.dev>
-In-Reply-To: <140613@nixpkgs.nixlore.dev>
-References: <140613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Mon, 18 Oct 2021 15:25:03 +0000
+Message-ID: <140792.c945891322@nixpkgs.nixlore.dev>
+In-Reply-To: <140792@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140613
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-945891322
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@roberth I think I've addressed all your feedback now, but I'll keep the changes as fixups until you've reviewed them.
