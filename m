@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibcLocales: support building on musl
-Date: Mon, 18 Oct 2021 06:53:36 +0000
-Message-ID: <141971.merged.1634540016@nixpkgs.nixlore.dev>
-In-Reply-To: <141971@nixpkgs.nixlore.dev>
-References: <141971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOps test
+Date: Mon, 18 Oct 2021 06:54:34 +0000
+Message-ID: <142035.rc730617024@nixpkgs.nixlore.dev>
+In-Reply-To: <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
+References: <142035@nixpkgs.nixlore.dev> <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141971
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142035#discussion_r730617024
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ba0649790452a507c0972d788e551baad0ad18be.
+> diff --git a/nixos/tests/nixops/legacy/base-configuration.nix b/nixos/tests/nixops/legacy/base-configuration.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  inherit (import ssh-keys pkgs)
+> +    snakeOilPrivateKey snakeOilPublicKey;
+> +in
+> +{
+> +  imports = [
+> +    (nixpkgs + "/nixos/modules/virtualisation/qemu-vm.nix")
+> +    (nixpkgs + "/nixos/modules/testing/test-instrumentation.nix")
+
+i feel like the nixos config standard parameter `modulesPath` would be the most appropriate choice here.
