@@ -1,32 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: add docs why we strip symbols manual
-Date: Mon, 18 Oct 2021 08:02:16 +0000
-Message-ID: <142059.patch.54bf57aa1b52@nixpkgs.nixlore.dev>
-In-Reply-To: <142059@nixpkgs.nixlore.dev>
-References: <142059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.open-garage: 0.1.5 -> 0.1.6
+Date: Mon, 18 Oct 2021 08:03:17 +0000
+Message-ID: <142060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142059/commits/54bf57aa1b52068862f59a5ca00b629ba50be822
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.1.6
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 2d1775dac63e..cd25f0e981bd 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -140,6 +140,9 @@ let
-         "INSTALL_MOD_PATH=\${out}"
-       ];
- 
-+      # Enabling BTF causes zfs to be build with debug symbols.
-+      # Since zfs compress kernel modules on installation, our strip hooks skip stripping them.
-+      # Hence we strip modules prior to compression.
-       postBuild = optionalString buildKernel ''
-          find . -name "*.ko" -print0 | xargs -0 -P$NIX_BUILD_CORES strip --strip-debug
-       '';
+Change log: https://github.com/Danielhiversen/pyOpenGarage/releases/tag/0.1.6
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142060
+base-commit: ea31b7954175f94cd41b28cb565edf938ea5365b
