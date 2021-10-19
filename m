@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gnome extensions and remove manuall packaging for dash-to-dock
-Date: Tue, 19 Oct 2021 14:44:55 +0000
-Message-ID: <142037.merged.1634654695@nixpkgs.nixlore.dev>
-In-Reply-To: <142037@nixpkgs.nixlore.dev>
-References: <142037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snis: init at 20211017
+Date: Tue, 19 Oct 2021 15:01:04 +0000
+Message-ID: <142034.rc731964042@nixpkgs.nixlore.dev>
+In-Reply-To: <142034.rc731600708@nixpkgs.nixlore.dev>
+References: <142034@nixpkgs.nixlore.dev> <142034.rc731600708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142037
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142034#discussion_r731964042
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34462eb0de31ca20a021dd87fa3d10b2884a2e37.
+> diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +, sox
+> +, libopus
+> +, openscad
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "snis_launcher";
+> +  version = "20211017";
+
+Yes, that's more readable
