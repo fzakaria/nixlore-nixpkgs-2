@@ -1,36 +1,31 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwufetch: styling fixup
-Date: Tue, 19 Oct 2021 14:26:38 +0000
-Message-ID: <142217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwufetch: styling fixup
+Date: Tue, 19 Oct 2021 14:26:39 +0000
+Message-ID: <142217.patch.c3b28c1d401b@nixpkgs.nixlore.dev>
+In-Reply-To: <142217@nixpkgs.nixlore.dev>
+References: <142217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142217/commits/c3b28c1d401b607cfe5865b1ece0b9639b67d2b2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixup #142123, applied suggestion broke editorconfig
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142217
-base-commit: 9aedbca409d6068f4da03b8b706b67c3e6d9df88
+ pkgs/tools/misc/uwufetch/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/uwufetch/default.nix b/pkgs/tools/misc/uwufetch/default.nix
+index 4bb4f9446716..c728a0c8dbee 100644
+--- a/pkgs/tools/misc/uwufetch/default.nix
++++ b/pkgs/tools/misc/uwufetch/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     wrapProgram $out/bin/uwufetch \
+-    	--prefix PATH ":" ${lib.makeBinPath [ viu ]}
++      --prefix PATH ":" ${lib.makeBinPath [ viu ]}
+   '';
+ 
+   meta = with lib; {
