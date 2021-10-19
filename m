@@ -1,67 +1,38 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: add passthru.updateScript
-Date: Tue, 19 Oct 2021 23:17:19 +0000
-Message-ID: <142266.patch.f661c6b18b39@nixpkgs.nixlore.dev>
-In-Reply-To: <142266@nixpkgs.nixlore.dev>
-References: <142266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustracerd: remove
+Date: Tue, 19 Oct 2021 23:18:22 +0000
+Message-ID: <142267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142266/commits/f661c6b18b390045a20228fe416fe701fa146aae
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142267
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/clojure/default.nix          | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 4ce8cacb845a..371700bd3636 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, installShellFiles, jdk, rlwrap, makeWrapper }:
-+{ lib, stdenv, fetchurl, installShellFiles, jdk, rlwrap, makeWrapper, writeScript }:
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "1xhfp186mk9h3jdl9bpkigqrrrgdhgij7ba65j6783nh11llpa3x";
-+    sha256 = "fahLaQjQDnSMLEatI+OD7eWc8YvzrkSbHDDNalC4DvY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,12 +48,29 @@ stdenv.mkDerivation rec {
-     '';
- 
-   doInstallCheck = true;
-+
-   installCheckPhase = ''
-     CLJ_CONFIG=$TMPDIR CLJ_CACHE=$TMPDIR/.clj_cache $out/bin/clojure \
-       -Spath \
-       -Sverbose \
-       -Scp $out/libexec/clojure-tools-${version}.jar
-   '';
-+
-+  passthru.updateScript = writeScript "update-clojure" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl common-updater-scripts jq
-+
-+    set -euo pipefail
-+
-+    # `jq -r '.[0].name'` results in `v0.0`
-+    readonly latest_version="$(curl \
-+      ''${GITHUB_TOKEN:+"-u \":$GITHUB_TOKEN\""} \
-+      -s "https://api.github.com/repos/clojure/brew-install/tags" \
-+      | jq -r '.[1].name')"
-+
-+    update-source-version clojure "$latest_version"
-+  '';
-+
-   meta = with lib; {
-     description = "A Lisp dialect for the JVM";
-     homepage = "https://clojure.org/";
+racerd is broken and unmaintained
+
+https://github.com/jwilm/racerd
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142267
+base-commit: 5b3ac7b07e2479df5c40320b1b218918800919ea
