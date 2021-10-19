@@ -1,34 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cagebreak: use lib.makeBinPath instead of hardcoding bin paths
-Date: Tue, 19 Oct 2021 21:59:27 +0000
-Message-ID: <142258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cagebreak: use lib.makeBinPath instead of hardcoding bin paths
+Date: Tue, 19 Oct 2021 21:59:28 +0000
+Message-ID: <142258.patch.74a96b807a88@nixpkgs.nixlore.dev>
+In-Reply-To: <142258@nixpkgs.nixlore.dev>
+References: <142258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142258/commits/74a96b807a889e0584e0c507d6d00c4ba22bee61
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142258
-base-commit: d68053da0ab2e890703f6760854fe9f1d050b801
+ pkgs/applications/window-managers/cagebreak/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
+index fe4b2be47929..124c1abe6f9c 100644
+--- a/pkgs/applications/window-managers/cagebreak/default.nix
++++ b/pkgs/applications/window-managers/cagebreak/default.nix
+@@ -74,7 +74,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = lib.optionalString withXwayland ''
+-    wrapProgram $out/bin/cagebreak --prefix PATH : "${xwayland}/bin"
++    wrapProgram $out/bin/cagebreak \
++      --prefix PATH : "${lib.makeBinPath [ xwayland ]}"
+   '';
+ 
+   meta = with lib; {
