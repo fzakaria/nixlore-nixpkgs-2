@@ -1,76 +1,88 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pysmart: init at 1.1.0
-Date: Tue, 19 Oct 2021 11:40:36 +0000
-Message-ID: <142203.patch.253c5a5d085f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pysmart-smartx: alias of pysmart
+Date: Tue, 19 Oct 2021 11:40:37 +0000
+Message-ID: <142203.patch.23da6c741cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <142203@nixpkgs.nixlore.dev>
 References: <142203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142203/commits/253c5a5d085fd937a66132d3b28b1847a3904569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142203/commits/23da6c741cb865d6595708df4ea188709f184ec3
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmart/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysmart/default.nix
+ .../python-modules/pysmart-smartx/default.nix | 36 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysmart-smartx/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmart/default.nix b/pkgs/development/python-modules/pysmart/default.nix
-new file mode 100644
-index 000000000000..7404bc5673e5
---- /dev/null
-+++ b/pkgs/development/python-modules/pysmart/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, smartmontools
-+, humanfriendly
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysmart";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "truenas";
-+    repo = "py-SMART";
-+    rev = "v${version}";
-+    sha256 = "sha256-e46ALiYg0Db/gOzqLmVc1vi9ObhfxzqwfQk9/9pz+r0=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pySMART/utils.py \
-+      --replace "which('smartctl')" "\"${smartmontools}/bin/smartctl\""
-+  '';
-+
-+  propagatedBuildInputs = [ humanfriendly ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "pySMART" ];
-+
-+  meta = with lib; {
-+    description = "Wrapper for smartctl (smartmontools)";
-+    homepage = "https://github.com/truenas/py-SMART";
-+    maintainers = with maintainers; [ nyanloutre ];
-+    license = licenses.lgpl21Only;
-+  };
-+}
+diff --git a/pkgs/development/python-modules/pysmart-smartx/default.nix b/pkgs/development/python-modules/pysmart-smartx/default.nix
+deleted file mode 100644
+index 66b789668a01..000000000000
+--- a/pkgs/development/python-modules/pysmart-smartx/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, isPy3k
+-, future
+-, pytestCheckHook
+-, mock
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pysmart-smartx";
+-  version = "0.3.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "smartxworks";
+-    repo = "pySMART";
+-    rev = "v${version}";
+-    sha256 = "1irl4nlgz3ds3aikraa9928gzn6hz8chfh7jnpmq2q7d2vqbdrjs";
+-  };
+-
+-  propagatedBuildInputs = [ future ];
+-
+-  # tests require contextlib.nested
+-  doCheck = !isPy3k;
+-
+-  checkInputs = [ pytestCheckHook mock ];
+-
+-  pythonImportsCheck = [ "pySMART" ];
+-
+-  meta = with lib; {
+-    description = "It's a fork of pySMART with lots of bug fix and enhances";
+-    homepage = "https://github.com/smartxworks/pySMART";
+-    maintainers = with maintainers; [ rhoriguchi ];
+-    license = licenses.gpl2Only;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 00b97d1c6590..7de7feb00063 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -61,6 +61,7 @@ mapAliases ({
+   prompt_toolkit = prompt-toolkit;
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+   pymssql = throw "pymssql has been abandoned upstream."; # added 2020-05-04
++  pysmart-smartx = pysmart; # added 2021-10-22
+   pytestcov = pytest-cov; # added 2021-01-04
+   pytest-pep8 = pytestpep8; # added 2021-01-04
+   pytestpep8 = throw "pytestpep8 was removed because it is abandoned and no longer compatible with pytest v6.0"; # added 2020-12-10
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ccf8056dbdbe..a69d2ce863c4 100644
+index a69d2ce863c4..62fe6967e15a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6961,6 +6961,8 @@ in {
+@@ -6963,8 +6963,6 @@ in {
  
-   pysmappee = callPackage ../development/python-modules/pysmappee { };
+   pysmart = callPackage ../development/python-modules/pysmart { };
  
-+  pysmart = callPackage ../development/python-modules/pysmart { };
-+
-   pysmart-smartx = callPackage ../development/python-modules/pysmart-smartx { };
- 
+-  pysmart-smartx = callPackage ../development/python-modules/pysmart-smartx { };
+-
    pysmartapp = callPackage ../development/python-modules/pysmartapp { };
+ 
+   pysmartthings = callPackage ../development/python-modules/pysmartthings { };
