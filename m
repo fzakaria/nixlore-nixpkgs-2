@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flitter: init at unstable-2020-10-05
-Date: Sat, 16 Oct 2021 17:16:53 +0000
-Message-ID: <122562.c944958684@nixpkgs.nixlore.dev>
-In-Reply-To: <122562@nixpkgs.nixlore.dev>
-References: <122562@nixpkgs.nixlore.dev>
+Subject: Re: Cisco Webex Client for Linux
+Date: Tue, 19 Oct 2021 20:12:30 +0000
+Message-ID: <122744.c947069320@nixpkgs.nixlore.dev>
+In-Reply-To: <122744@nixpkgs.nixlore.dev>
+References: <122744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122562#issuecomment-944958684
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122744#issuecomment-947069320
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-122562-to-release-21.05 origin/release-21.05
-cd .worktree/backport-122562-to-release-21.05
-git checkout -b backport-122562-to-release-21.05
-ancref=$(git merge-base 329f38c54f59aa9fb065e8dfa40231432fb2e660 a14f1b0f1915ee8b34b8771bfe080b0c16e9f993)
-git cherry-pick -x $ancref..a14f1b0f1915ee8b34b8771bfe080b0c16e9f993
-```
+I wonder if the audio issue I experience has to do with my soundcard being 48k as opposed to 44.1k and something in webex doesn't like that... it might be specific to my setup and not this packaging.
