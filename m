@@ -1,55 +1,37 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.zopfli: link against our zopfli instead of vendoring
-Date: Tue, 19 Oct 2021 14:55:18 +0000
-Message-ID: <142221.patch.51dd26733512@nixpkgs.nixlore.dev>
-In-Reply-To: <142221@nixpkgs.nixlore.dev>
-References: <142221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycares: 4.0.0 -> 4.1.2
+Date: Tue, 19 Oct 2021 14:55:53 +0000
+Message-ID: <142222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142221/commits/51dd26733512b3d2393ab8ad307662ee64a5b29a
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fonttools/py-zopfli/pull/9
----
- pkgs/development/python-modules/zopfli/default.nix | 5 ++++-
- pkgs/top-level/python-packages.nix                 | 4 +++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 4.1.2
 
-diff --git a/pkgs/development/python-modules/zopfli/default.nix b/pkgs/development/python-modules/zopfli/default.nix
-index 6a7808f4fe91..d7e9cf507f03 100644
---- a/pkgs/development/python-modules/zopfli/default.nix
-+++ b/pkgs/development/python-modules/zopfli/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, setuptools-scm, pytest }:
-+{ lib, buildPythonPackage, fetchPypi, setuptools-scm, zopfli, pytest }:
- 
- buildPythonPackage rec {
-   pname = "zopfli";
-@@ -12,6 +12,9 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ setuptools-scm ];
- 
-+  buildInputs = [ zopfli ];
-+  USE_SYSTEM_ZOPFLI = "True";
-+
-   # doesn't work with pytestCheckHook
-   checkInputs = [ pytest ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dd01245a1798..9ad592468f91 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10079,7 +10079,9 @@ in {
- 
-   zope_testrunner = callPackage ../development/python-modules/zope_testrunner { };
- 
--  zopfli = callPackage ../development/python-modules/zopfli { };
-+  zopfli = callPackage ../development/python-modules/zopfli {
-+    inherit (pkgs) zopfli;
-+  };
- 
-   zstandard = callPackage ../development/python-modules/zstandard { };
- 
+Change log: https://github.com/saghul/pycares/releases/tag/pycares-4.1.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142222
+base-commit: 34462eb0de31ca20a021dd87fa3d10b2884a2e37
