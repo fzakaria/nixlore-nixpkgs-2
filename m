@@ -1,20 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.afdko:_disable_broken_test_afte?= =?utf-8?q?r_ufonormalizer-0.6.1_=E2=80=A6?=
-Date: Tue, 19 Oct 2021 17:03:00 +0000
-Message-ID: <142230.c946922905@nixpkgs.nixlore.dev>
-In-Reply-To: <142230@nixpkgs.nixlore.dev>
-References: <142230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.howdoi: 2.0.17 -> 2.0.19
+Date: Tue, 19 Oct 2021 17:25:29 +0000
+Message-ID: <142238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142230#issuecomment-946922905
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142238
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm actually have you tried something like (see <https://github.com/adobe-type-tools/afdko/issues/1418#issuecomment-944297946>):
-```nix
-  preCheck = ''
-    find tests -name layerinfo.plist | xargs rm
-  '';
-```
+###### Motivation for this change
+Update to latest upstream release 2.0.19
+
+Change log: https://github.com/gleitz/howdoi/blob/master/CHANGES.txt
+
+Fix build (https://hydra.nixos.org/build/155334895). I was not able to reproduce it locally.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142238
+base-commit: a9b7ae8883026a5f613a3813c3625a14eb376726
