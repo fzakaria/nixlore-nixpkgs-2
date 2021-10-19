@@ -1,17 +1,26 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jitsi-meet / jicofo uses old config file sip-communicator.properties (breaks secure domain auth)
-Date: Tue, 19 Oct 2021 02:35:30 +0000
-Message-ID: <141641.c946316552@nixpkgs.nixlore.dev>
-In-Reply-To: <141641@nixpkgs.nixlore.dev>
-References: <141641@nixpkgs.nixlore.dev>
+Subject: Re: Virtualized hosts failing to start guest VM after qemu update 6.0.0 -> 6.1.0
+Date: Tue, 19 Oct 2021 04:08:22 +0000
+Message-ID: <141596.c946350500@nixpkgs.nixlore.dev>
+In-Reply-To: <141596@nixpkgs.nixlore.dev>
+References: <141596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141641#issuecomment-946316552
-X-GitHub-Login: sophrosyne97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141596#issuecomment-946350500
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been working on trying to get secure domain auth to work for a bit, though I keep running into an error ```CONFERENCE FAILED: conference.authenticationRequired``` for some reason before I even get to add a moderator's credentials. I've made some local changes to the jicofo module to allow writing a ```jicofo.conf``` file but I've got to test some things and consider some other modules before I make a PR for it which I'll try to do tomorrow.
+I have dug deeper into nested virtualization with QEMU, and found a setting in VirtualBox: `Enable Nested VT-x/AMD-V`, and from my quick tests `runInLinuxVm` is working now with `cpu max`.
 
-I'd be interested in seeing your configuration and would be willing to try to reproduce the error and use it as a test to see if my ```jicofo.conf``` option could fix it for you. I've also have been trying to go through tutorials and blogs stating how to setup the auth but haven't found anything to address my issues so perhaps your configs could give a new perspective.
+For others with a similar problem that can't be fixed from that option, you can create an overlay for `vmTools`
+
+The overlay:
+```nix
+final: prev:
+{
+  vmTools = prev.makeOverridable (import ./vmTools_patched.nix) { pkgs = final.pkgs; lib = final.lib; };
+}
+```
+`vmTools_patched.nix` is just a straight copy of https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/vm/default.nix, but with line 17 changed to point to `qemu-common-patched.nix`. `qemu-common-patched.nix` is a straight copy of   `https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/qemu-common.nix` with the changes suggested by @mkg20001 above. It seems a bit heavy handed to overlay the entire `vmTools` set, but I couldn't figure out how to just overlay parts of it.
