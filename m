@@ -1,19 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] q4wine: init at 1.3.13
-Date: Tue, 19 Oct 2021 02:29:49 +0000
-Message-ID: <142087.c946314591@nixpkgs.nixlore.dev>
-In-Reply-To: <142087@nixpkgs.nixlore.dev>
-References: <142087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitter: 1.4.4 -> 1.4.10
+Date: Tue, 19 Oct 2021 02:42:32 +0000
+Message-ID: <142161.merged.1634611352@nixpkgs.nixlore.dev>
+In-Reply-To: <142161@nixpkgs.nixlore.dev>
+References: <142161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142087#issuecomment-946314591
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142161
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142087` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- q4wine
+Merged into master as bc1974e35d36f87fdbcebf0d5b18b1883af2e61a.
