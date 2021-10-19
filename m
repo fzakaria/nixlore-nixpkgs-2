@@ -1,38 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add gnome41Extensions
-Date: Tue, 19 Oct 2021 14:16:33 +0000
-Message-ID: <142215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnomeExtensions: auto-update and add gnome41Extensions
+Date: Tue, 19 Oct 2021 14:16:34 +0000
+Message-ID: <142215.patch.050c5948fcc1@nixpkgs.nixlore.dev>
+In-Reply-To: <142215@nixpkgs.nixlore.dev>
+References: <142215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142215/commits/050c5948fcc15a71eef5e591624c1ee3196651c4
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Depends on #142037
-
-Currently no extension work since unstable switched to Gnome 41.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142215
-base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
+ .../desktops/gnome/extensions/collisions.json |  10 +
+ .../desktops/gnome/extensions/extensions.json | 285 +++++++++---------
+ .../gnome/extensions/update-extensions.py     |   1 +
+ 3 files changed, 155 insertions(+), 141 deletions(-)
+
+[nixlore: this patch is 1341229 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/050c5948fcc15a71eef5e591624c1ee3196651c4.patch
