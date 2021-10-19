@@ -1,37 +1,46 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad: use new domain name
-Date: Tue, 19 Oct 2021 21:35:39 +0000
-Message-ID: <142256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: use new domain name
+Date: Tue, 19 Oct 2021 21:35:40 +0000
+Message-ID: <142256.patch.e2ae6cc0f430@nixpkgs.nixlore.dev>
+In-Reply-To: <142256@nixpkgs.nixlore.dev>
+References: <142256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142256/commits/e2ae6cc0f430307d3ea7511aff44328fdc98e4f3
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 as the old one is now no longer controlled by the kicad organization
-
-###### Motivation for this change
-[the old domain name was sold to an unknown third party that is not affiliated with the KiCad project](https://forum.kicad.info/t/warning-about-potentially-malicious-software/31521)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142256
-base-commit: f253b507e57f284342bd9e279adbfd8ca246cc7c
+ pkgs/applications/science/electronics/kicad/base.nix    | 2 +-
+ pkgs/applications/science/electronics/kicad/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+index d7398f39ec43..0b024d5c947e 100644
+--- a/pkgs/applications/science/electronics/kicad/base.nix
++++ b/pkgs/applications/science/electronics/kicad/base.nix
+@@ -183,7 +183,7 @@ stdenv.mkDerivation rec {
+       Just the build products, optionally with the i18n linked in
+       the libraries are passed via an env var in the wrapper, default.nix
+     '';
+-    homepage = "https://www.kicad-pcb.org/";
++    homepage = "https://www.kicad.org/";
+     license = lib.licenses.agpl3;
+     platforms = lib.platforms.all;
+   };
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 770b73c71244..9d7b1b7e5636 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -277,7 +277,7 @@ stdenv.mkDerivation rec {
+     then "Open Source Electronics Design Automation suite"
+     else "Open Source EDA suite, development build")
+     + (if (!with3d) then ", without 3D models" else "");
+-    homepage = "https://www.kicad-pcb.org/";
++    homepage = "https://www.kicad.org/";
+     longDescription = ''
+       KiCad is an open source software suite for Electronic Design Automation.
+       The Programs handle Schematic Capture, and PCB Layout with Gerber output.
