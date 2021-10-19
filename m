@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextpnr: add gowin arch
-Date: Mon, 18 Oct 2021 19:52:24 +0000
-Message-ID: <139370.merged.1634586744@nixpkgs.nixlore.dev>
-In-Reply-To: <139370@nixpkgs.nixlore.dev>
-References: <139370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] coreutils: 8.32 -> 9.0
+Date: Tue, 19 Oct 2021 01:11:13 +0000
+Message-ID: <139541.c946285746@nixpkgs.nixlore.dev>
+In-Reply-To: <139541@nixpkgs.nixlore.dev>
+References: <139541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139370
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139541#issuecomment-946285746
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7ba226245131cddcafb852c0f543910739210f7.
+I noticed some Go packages were segfaulting in https://github.com/NixOS/nixpkgs/pull/141684, and the segfaults reproduce locally. I bisected the `jx` failure https://hydra.nixos.org/build/156019589 to this bump. Any ideas?
