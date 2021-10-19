@@ -1,42 +1,38 @@
-From: "happysalada" <raphael@megzari.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: 1.19.3 -> 1.19.4
-Date: Tue, 19 Oct 2021 06:51:05 +0000
-Message-ID: <142180.patch.1f635614e829@nixpkgs.nixlore.dev>
-In-Reply-To: <142180@nixpkgs.nixlore.dev>
-References: <142180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rasdaemon: init at 0.6.7.
+Date: Tue, 19 Oct 2021 06:56:21 +0000
+Message-ID: <142181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142180/commits/1f635614e829b9be3d462866f3065e7c484755de
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142181
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wrangler/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Signed-off-by: David Anderson <dave@natulte.net>
 
-diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-index cdcb95b43488..3c16977ae7ba 100644
---- a/pkgs/development/tools/wrangler/default.nix
-+++ b/pkgs/development/tools/wrangler/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wrangler";
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2LtjaxDClVYPcsCA7v+5GN3MY5VkTJ8TDxz5l0Oq4sQ=";
-+    sha256 = "sha256-Qe/bl5H+ieHGC2GXdWlXCR+ZI1SNfy4l+VIGMy193lk=";
-   };
- 
--  cargoSha256 = "sha256-f/nYBBfxl9JHhdo00smm6rYYH2kfgJKaCw/wflVgABc=";
-+  cargoSha256 = "sha256-KYxqir/wxvyn9sgLF0OjM2Zn42Wt9eUqIX0Xbsvq1c4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+###### Motivation for this change
+
+nixpkgs ships mcelog for consulting ECC memory error logs, but mcelog relies on a kernel driver that's been obsoleted and disabled. Its replacement is rasdaemon, which uses a new driver infrastructure for machine error reporting.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142181
+base-commit: f92719248a4395fec4e9b27a2fbc19f8b63d3cc8
