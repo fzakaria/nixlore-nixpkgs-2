@@ -1,15 +1,22 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 94.0.4606.81 -> 95.0.4638.54
-Date: Tue, 19 Oct 2021 20:19:48 +0000
-Message-ID: <142245.merged.1634674788@nixpkgs.nixlore.dev>
-In-Reply-To: <142245@nixpkgs.nixlore.dev>
-References: <142245@nixpkgs.nixlore.dev>
+Subject: fcitx5-mozc: add support for mozc UT
+Date: Tue, 19 Oct 2021 20:20:15 +0000
+Message-ID: <142250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142245
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142250
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c09bbd01d574803fe5a338e7d372110cc4bae71.
+The default mozc dictionary for Japanese leaves quite a bit to be desired in terms of completion suggestions.
+
+[Mozc UT](http://linuxplayers.g1.xrea.com/mozc-ut.html), adds "over 1,000,000 entries to Mozc", by means of including more dictionaries than what is in the current NixOS install script.
+
+https://osdn.net/users/utuhiro/pf/utuhiro/dl/mozcdic-ut-20211009.tar.bz2 is a direct link to the dictionary (which is located at `./mozcdic-ut-20211009/mozcdic-ut-20211009.txt` in the tar).
+
+@berberman
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142250
