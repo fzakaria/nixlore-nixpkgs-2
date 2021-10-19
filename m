@@ -1,22 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/owncast: init at 0.0.8
-Date: Mon, 18 Oct 2021 12:32:31 +0000
-Message-ID: <136233.rc730873343@nixpkgs.nixlore.dev>
-In-Reply-To: <136233.rc730497504@nixpkgs.nixlore.dev>
-References: <136233@nixpkgs.nixlore.dev> <136233.rc730497504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: Add ncurses dependencies on Linux
+Date: Tue, 19 Oct 2021 15:34:21 +0000
+Message-ID: <136227.rc731997041@nixpkgs.nixlore.dev>
+In-Reply-To: <136227.patch.b481b80b9fb6@nixpkgs.nixlore.dev>
+References: <136227@nixpkgs.nixlore.dev> <136227.patch.b481b80b9fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136233#discussion_r730873343
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136227#discussion_r731997041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/owncast.nix b/nixos/tests/owncast.nix
-> @@ -0,0 +1,21 @@
-> +{ system ? builtins.currentSystem, config ? { }
-> +, pkgs ? import ../.. { inherit system config; } }:
-> +
-> +with import (nixpkgs + "/nixos/lib/testing-python.nix") { inherit system; };
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -30,18 +30,24 @@ rec {
+> [...]
+> +        popd
+> +      done
+>  
+>        # The scanner doesn't pick up the runtime dependency in the jar.
+>        # Manually add a reference where it will be found.
+>        mkdir $out/nix-support
+>        echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
+> +      echo ${ncurses5} >> $out/nix-support/manual-runtime-dependencies
 
-Sorry for the hassle @alyssais. I guess I wasn't paying as close attention as I should have :disappointed: Thanks for taking on the fix.
+Why do we need ncurses 5 and 6?
