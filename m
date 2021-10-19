@@ -1,15 +1,17 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasdaemon: init at 0.6.7.
-Date: Tue, 19 Oct 2021 17:08:18 +0000
-Message-ID: <142181.closed.1634663298@nixpkgs.nixlore.dev>
-In-Reply-To: <142181@nixpkgs.nixlore.dev>
-References: <142181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build Perl with GDBM
+Date: Tue, 19 Oct 2021 17:29:53 +0000
+Message-ID: <142105.c946944148@nixpkgs.nixlore.dev>
+In-Reply-To: <142105@nixpkgs.nixlore.dev>
+References: <142105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142181
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142105#issuecomment-946944148
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg 
+On master: 86.6MB
+On master + the patch from this PR: 87.4MB
