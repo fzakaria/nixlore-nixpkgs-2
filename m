@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zrythm: init at 1.0.0-alpha.19.0.1
-Date: Sun, 17 Oct 2021 10:18:42 +0000
-Message-ID: <129457.c945086836@nixpkgs.nixlore.dev>
-In-Reply-To: <129457@nixpkgs.nixlore.dev>
-References: <129457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security/sgx: init
+Date: Tue, 19 Oct 2021 07:05:42 +0000
+Message-ID: <129432.rc731554502@nixpkgs.nixlore.dev>
+In-Reply-To: <129432.rc728797280@nixpkgs.nixlore.dev>
+References: <129432@nixpkgs.nixlore.dev> <129432.rc728797280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129457#issuecomment-945086836
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r731554502
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/security/sgx.nix b/nixos/modules/security/sgx.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +        default = pkgs.intel-sgx-sdk;
+> +        defaultText = "pkgs.intel-sgx-sdk";
+> +        description = "The SGX SDK (software development kit) package to use.";
+> +      };
+> +
+> +      driver = mkOption {
+> +        type = types.package;
+> +        default = pkgs.linuxPackages.isgx;
 
-https://discourse.nixos.org/t/packaging-zrythm/15530/1
+Then we could flip the SGX kernel option on for newer kernels by default and get rid of the third-party module.
