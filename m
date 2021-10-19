@@ -1,15 +1,28 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2021-10-13 -> 2021-10-18
-Date: Tue, 19 Oct 2021 15:27:12 +0000
-Message-ID: <142211.merged.1634657232@nixpkgs.nixlore.dev>
-In-Reply-To: <142211@nixpkgs.nixlore.dev>
-References: <142211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] picom-next: init at vNext
+Date: Tue, 19 Oct 2021 15:27:38 +0000
+Message-ID: <142171.c946839771@nixpkgs.nixlore.dev>
+In-Reply-To: <142171@nixpkgs.nixlore.dev>
+References: <142171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142211
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#issuecomment-946839771
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbeaf9d0e0ccc237def2f21f7ca58ec4dbe7d68e.
+An example on how to override the version directly from `pkgs/top-level/all-packages.nix` (can't link directly to GitHub link since this file is too big to GitHub to render it):
+
+```nix
+  libgit2_0_27 = libgit2.overrideAttrs (oldAttrs: rec {
+    version = "0.27.10";
+    src = fetchFromGitHub {
+      owner = "libgit2";
+      repo = "libgit2";
+      rev = "v${version}";
+      sha256 = "09jz2fzv0zl5058s0g1cpnw87a2rgg8wnjwlygi18i2n9nn6m0ad";
+    };
+  });
+
+```
