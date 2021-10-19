@@ -1,15 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hedgedoc: add more options for oauth2
-Date: Tue, 19 Oct 2021 13:23:46 +0000
-Message-ID: <142084.merged.1634649826@nixpkgs.nixlore.dev>
-In-Reply-To: <142084@nixpkgs.nixlore.dev>
-References: <142084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Common lisp update
+Date: Tue, 19 Oct 2021 13:23:59 +0000
+Message-ID: <142209.rc731862190@nixpkgs.nixlore.dev>
+In-Reply-To: <142209.rc731858792@nixpkgs.nixlore.dev>
+References: <142209@nixpkgs.nixlore.dev> <142209.rc731858792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142084
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#discussion_r731862190
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b11e0a853a16dff2844643ccffa3522d9c211366.
+> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+> @@ -205,5 +205,47 @@ let lispPackages = rec {
+> [...]
+> +    baseName = "mgl";
+> +    version = "2021-10-07";
+> +    description = "MGL is a machine learning library for backpropagation neural networks, boltzmann machines, gaussian processes and more";
+> +    deps = with pkgs.lispPackages; [
+> +      alexandria closer-mop array-operations lla cl-reexport mgl-mat mgl-pax
+> +      named-readtables pythonic-string-reader
+> +    ];
+> +    src = {
+
+Ah, and that's why I was not auto-mentioned by ofBorg.
