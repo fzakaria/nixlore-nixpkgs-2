@@ -1,19 +1,21 @@
-From: "CharlesHD" <CharlesHD@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmusfm: use versiont tags, add compile options
-Date: Tue, 19 Oct 2021 16:31:29 +0000
-Message-ID: <142135.r783525149@nixpkgs.nixlore.dev>
-In-Reply-To: <142135@nixpkgs.nixlore.dev>
-References: <142135@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_android-studio:_2020.3.1.24_=E2=86=92_2020.3.1.?= =?utf-8?q?25?=
+Date: Tue, 19 Oct 2021 16:37:51 +0000
+Message-ID: <142092.r783531945@nixpkgs.nixlore.dev>
+In-Reply-To: <142092@nixpkgs.nixlore.dev>
+References: <142092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142135#pullrequestreview-783525149
-X-GitHub-Login: CharlesHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142092#pullrequestreview-783531945
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Hey cool, it's a lot cleaner and configurable. Thank you for your contribution !
+Thanks!
 
-Reviewed-by: CharlesHD <CharlesHD@users.noreply.github.com>
+/status needs_merger
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
