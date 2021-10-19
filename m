@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: add runtime dependencies correctly, nixos/espanso remove path hack
-Date: Tue, 19 Oct 2021 17:02:26 +0000
-Message-ID: <126874.c946922390@nixpkgs.nixlore.dev>
-In-Reply-To: <126874@nixpkgs.nixlore.dev>
-References: <126874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
+Date: Tue, 19 Oct 2021 21:11:46 +0000
+Message-ID: <126990.c947108334@nixpkgs.nixlore.dev>
+In-Reply-To: <126990@nixpkgs.nixlore.dev>
+References: <126990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126874#issuecomment-946922390
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#issuecomment-947108334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #142237 for `release-21.05`.
+> Simply applying the patch doesn't work as custom SGX headers are needed that are introduced with the patch. 
+
+If the headers come with the patch I don't understand the problem. Applying the patch to nixpkgs openmp would be the best solution to collect potential other patches.
