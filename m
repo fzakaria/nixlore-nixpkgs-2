@@ -1,15 +1,51 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfcj5320dw{lpr,cupswrapper}: init at 3.0.1-1
-Date: Tue, 19 Oct 2021 16:46:33 +0000
-Message-ID: <141813.c946909302@nixpkgs.nixlore.dev>
-In-Reply-To: <141813@nixpkgs.nixlore.dev>
-References: <141813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: 2.14.6 -> 2.14.8
+Date: Tue, 19 Oct 2021 16:51:03 +0000
+Message-ID: <141923.r783545672@nixpkgs.nixlore.dev>
+In-Reply-To: <141923@nixpkgs.nixlore.dev>
+References: <141923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141813#issuecomment-946909302
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141923#pullrequestreview-783545672
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't find anything. With just `opt` there are only links to /nix/store.
+Approved.
+
+Builds and runs successfully on `x86_64-linux`. Connects to `xmpp` successfully. :+1:
+
+Result of `nixpkgs-review pr 141923` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  27 packages built:
+
+- chatty
+- pidgin
+- pidgin-carbons
+- pidgin-indicator
+- pidgin-latex
+- pidgin-mra
+- pidgin-msn-pecan
+- pidgin-opensteamworks
+- pidgin-osd
+- pidgin-otr
+- pidgin-sipe
+- pidgin-skypeweb
+- pidgin-window-merge
+- pidgin-xmpp-receipts
+- purple-discord
+- purple-facebook
+- purple-hangouts
+- purple-lurch
+- purple-matrix
+- purple-mm-sms
+- purple-plugin-pack
+- purple-slack
+- purple-vk-plugin
+- purple-xmpp-http-upload
+- telegram-purple
+- telepathy-haze
+- toxprpl
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
