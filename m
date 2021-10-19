@@ -1,38 +1,37 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nmon: fix cross-compiling
-Date: Tue, 19 Oct 2021 19:18:00 +0000
-Message-ID: <142242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nmon: fix cross-compiling
+Date: Tue, 19 Oct 2021 19:18:01 +0000
+Message-ID: <142242.patch.85a18cf3fec8@nixpkgs.nixlore.dev>
+In-Reply-To: <142242@nixpkgs.nixlore.dev>
+References: <142242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142242/commits/85a18cf3fec8da4d1411c4d70bc45ed70d99b667
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cross compiling `nmon`:
-```nix
-nix -L build -f . pkgsCross.armv7l-hf-multiplatform.nmon
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch32-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142242
-base-commit: ef64a9a4fce0f2e482899de68323c27751ba97a3
+ pkgs/os-specific/linux/nmon/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nmon/default.nix b/pkgs/os-specific/linux/nmon/default.nix
+index 7ec84443cfe8..18adf9c69057 100644
+--- a/pkgs/os-specific/linux/nmon/default.nix
++++ b/pkgs/os-specific/linux/nmon/default.nix
+@@ -11,7 +11,13 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ncurses ];
+   dontUnpack = true;
+-  buildPhase = "cc -o nmon ${src} -g -O2 -D JFS -D GETUSER -Wall -D LARGEMEM -lncurses -lm -g -D X86";
++  buildPhase = "${stdenv.cc.targetPrefix}cc -o nmon ${src} -g -O2 -D JFS -D GETUSER -Wall -D LARGEMEM -lncurses -lm -g -D ${
++    with stdenv.targetPlatform;
++    if isx86_32 || isx86_64 then "X86"
++    else if isAarch32 || isAarch64 then "ARM"
++    else if isPower then "POWER"
++    else "UNKNOWN"
++  }";
+   installPhase = ''
+     mkdir -p $out/bin
+     cp nmon $out/bin
