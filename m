@@ -1,17 +1,17 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagebreak: use lib.makeBinPath instead of hardcoding bin paths
-Date: Tue, 19 Oct 2021 22:35:57 +0000
-Message-ID: <142258.r783846271@nixpkgs.nixlore.dev>
-In-Reply-To: <142258@nixpkgs.nixlore.dev>
-References: <142258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce: 21.2.0 -> 21.3.0
+Date: Tue, 19 Oct 2021 22:36:22 +0000
+Message-ID: <142243.c947156822@nixpkgs.nixlore.dev>
+In-Reply-To: <142243@nixpkgs.nixlore.dev>
+References: <142243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142258#pullrequestreview-783846271
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142243#issuecomment-947156822
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I just realized that the `update.sh` script may generate unnecessary downloads of big chunks of tarballs because it doesn't check first if there is an update.
 
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+Let me fix this first.
