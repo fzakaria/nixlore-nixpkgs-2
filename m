@@ -1,17 +1,28 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The repo URL is missing for jwm-settings-manager
-Date: Tue, 19 Oct 2021 19:59:24 +0000
-Message-ID: <141493.c947060451@nixpkgs.nixlore.dev>
-In-Reply-To: <141493@nixpkgs.nixlore.dev>
-References: <141493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-machete: 3.3.0 -> 3.4.1
+Date: Tue, 19 Oct 2021 20:46:10 +0000
+Message-ID: <141307.rc732231358@nixpkgs.nixlore.dev>
+In-Reply-To: <141307.rc730935203@nixpkgs.nixlore.dev>
+References: <141307@nixpkgs.nixlore.dev> <141307.rc730935203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141493#issuecomment-947060451
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141307#discussion_r732231358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am changing the upstream source to the launchpad repository, as it is the most correct.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-machete/default.nix b/pkgs/applications/version-management/git-and-tools/git-machete/default.nix
+> @@ -33,16 +33,15 @@ buildPythonApplication rec {
+>      installShellCompletion --zsh --name _git-machete completion/git-machete.completion.zsh
+>    '';
+>  
+> +  postInstallCheck = ''
+> +    git init
+> +    test "$($out/bin/git-machete version)" = "git-machete version ${version}"
 
-I am also watching the two forks on github, so that I will be notified of new actions on them.
+>  also [[ is bashism, so [ should probably be preferred over [[
+
+That is not quite right. For example alpine has [[ as a binary which I think is a busybox applet behind the scenes.
+
+Also it is not a problem to use bashism as you can't change the stdenv shell.
