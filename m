@@ -1,26 +1,32 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
-Date: Tue, 19 Oct 2021 03:43:58 +0000
-Message-ID: <141229.c946342157@nixpkgs.nixlore.dev>
-In-Reply-To: <141229@nixpkgs.nixlore.dev>
-References: <141229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Tue, 19 Oct 2021 04:22:53 +0000
+Message-ID: <141296.c946355650@nixpkgs.nixlore.dev>
+In-Reply-To: <141296@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-946342157
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#issuecomment-946355650
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of using a chat room over a permanent github issue. I also just remembered that NixOS has a discourse site, as another place people might go for help. If we have clear guidelines then other users can refer newbies from discourse to matrix.
+> Still doesn't entirely seem to function:
+> 
+> ```shell
+> [nix-shell:~/.cache/nixpkgs-review/pr-141296]$ ./results/rpcs3/bin/rpcs3
+> Debugger: 0
+> Failed to set RLIMIT_MEMLOCK size to 2 GiB. Try to update your system configuration.
+> Invalid MIT-MAGIC-COOKIE-1 keyqt.qpa.xcb: could not connect to display :0
+> qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> 
+> Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+> 
+> Aborted (core dumped)
+> ```
 
-I propose:
+...interesting, it works for me on 21.05. I'm using Plasma, if that changes anything. Could we just bump stdenv to gcc11 for 21.11? ^_^
 
-1. Referring users to the matrix channel for R support, including requesting fixes to packages marked `broken`.
-2. Establish a github issue label for people who don't know about the matrix channel, and for genuine issues that need fixing.
-
-The channel would be the preferred way for getting help, but we leave the option of opening issues, especially for genuine bugs. PR's should ping @jbedo as a code owner though anyway, so it is mostly issues that need the tag. Putting `rPackages` in the title isn't reliable, because of typos and a history of also using `r-modules` in Nixpkgs.
-
-> Core packages wouldn't be useful until we're generating automatic update PRs, they would form one necessary checks.
-
-At this stage, identifying a set of core packages might be difficult or arbitrary anyway. Until we have automatic merging, should we just require that all packages are either building or marked as broken?
+In all seriousness though, I'll look into this after work.
