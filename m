@@ -1,36 +1,50 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] [21.05] chromium: 94.0.4606.81 -> 95.0.4638.54
-Date: Tue, 19 Oct 2021 20:32:39 +0000
-Message-ID: <142252@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] chromiumDev: 95.0.4638.17 -> 96.0.4651.0
+Date: Tue, 19 Oct 2021 20:32:40 +0000
+Message-ID: <142252.patch.37c13136ac5d@nixpkgs.nixlore.dev>
+In-Reply-To: <142252@nixpkgs.nixlore.dev>
+References: <142252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142252/commits/37c13136ac5d229f9214a7cfad1d8f065f2504be
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/142245.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit eba807d5949801334cf4742423e8a7d5eb161d26)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142252
-base-commit: 8fe3b97ef4527ac88d03ea33e0789f3512e01adc
+ pkgs/applications/networking/browsers/chromium/common.nix   | 2 +-
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 767a3f4483ce..4b7fbc38bbcc 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -181,7 +181,7 @@ let
+         substituteInPlace third_party/harfbuzz-ng/src/src/update-unicode-tables.make \
+           --replace "/usr/bin/env -S make -f" "/usr/bin/make -f"
+       fi
+-      chmod -x third_party/webgpu-cts/src/tools/deno
++      chmod -x third_party/webgpu-cts/src/tools/${lib.optionalString (chromiumVersionAtLeast "96") "run_"}deno
+ 
+       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
+       substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 0b61f1a46d72..a7128bfb4e5f 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -31,9 +31,9 @@
+     }
+   },
+   "dev": {
+-    "version": "95.0.4638.17",
+-    "sha256": "1v5r8m3wlwh6prcj7bd4zprsr4g43869lhxv43m207c5nlnqiriz",
+-    "sha256bin64": "1azn9216jhcdg4yjr6frz8vp98qbcnnhifp9jn9bwvyg69lr0dwb",
++    "version": "96.0.4651.0",
++    "sha256": "0da1mhz3cy0k2igdh208i28k8fxca0yjfypvmj7624p7igrp4an6",
++    "sha256bin64": "1gslpdnpjp7w40lsl748rmbkbs31v22f2x45gahrijkvfrkgdqp9",
+     "deps": {
+       "gn": {
+         "version": "2021-08-11",
