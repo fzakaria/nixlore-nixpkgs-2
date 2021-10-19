@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pavucontrol: use gitlab source, clean up
-Date: Tue, 19 Oct 2021 22:05:57 +0000
-Message-ID: <142236.c947141351@nixpkgs.nixlore.dev>
-In-Reply-To: <142236@nixpkgs.nixlore.dev>
-References: <142236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.howdoi: 2.0.17 -> 2.0.19
+Date: Tue, 19 Oct 2021 22:13:01 +0000
+Message-ID: <142238.r783833335@nixpkgs.nixlore.dev>
+In-Reply-To: <142238@nixpkgs.nixlore.dev>
+References: <142238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142236#issuecomment-947141351
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142238#pullrequestreview-783833335
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can point to this in meta.homepage
+Changes requested.
 
-The current homepage is correct, and it includes links to the gitlab. It does have a link to the original source as a downloadable form, but there is not easy way to look at the files without downloading the tarball
+Please also update the sha256 value.
