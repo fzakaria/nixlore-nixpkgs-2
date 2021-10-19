@@ -1,46 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare2: 5.4.0 -> 5.4.2
-Date: Tue, 19 Oct 2021 18:59:27 +0000
-Message-ID: <142241.patch.d32824e71da8@nixpkgs.nixlore.dev>
-In-Reply-To: <142241@nixpkgs.nixlore.dev>
-References: <142241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmon: fix cross-compiling
+Date: Tue, 19 Oct 2021 19:18:00 +0000
+Message-ID: <142242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142241/commits/d32824e71da8268aba24343d33c4320cf642a793
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142242
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/radare2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Cross compiling `nmon`:
+```nix
+nix -L build -f . pkgsCross.armv7l-hf-multiplatform.nmon
+```
+###### Things done
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 198ce101bf56..64301a383b42 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -31,19 +31,19 @@ let
-   arm64 = fetchFromGitHub {
-     owner = "radareorg";
-     repo = "vector35-arch-arm64";
--    rev = "5837915960c2ce862a77c99a374abfb7d18a8534";
--    sha256 = "sha256-bs8wjOX+txB193oqIIZ7yx9pwpVhR3HAaWuDLPLG7m4=";
-+    rev = "3c5eaba46dab72ecb7d5f5b865a13fdeee95b464";
-+    sha256 = "sha256-alcGEi+D8CptXzfznnuxQKCvU2mbzn2sQge5jSqLVpg=";
-   };
- in
- stdenv.mkDerivation rec {
-   pname = "radare2";
--  version = "5.4.0";
-+  version = "5.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "radare";
-     repo = "radare2";
-     rev = version;
--    sha256 = "sha256-KRHMJ0lW0OF8ejcrigp4caPsuR3iaGcglCYxJSUhGJw=";
-+    sha256 = "sha256-5GvJ7J+pAL8GIZ4Tv09wdGyihfMm1bUABhmf7ozQoxc=";
-   };
- 
-   preBuild = ''
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch32-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142242
+base-commit: ef64a9a4fce0f2e482899de68323c27751ba97a3
