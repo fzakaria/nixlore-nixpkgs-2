@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.ppx_deriving_yaml: init at 0.1.0
-Date: Tue, 19 Oct 2021 06:14:03 +0000
-Message-ID: <139635.c946398507@nixpkgs.nixlore.dev>
+Date: Tue, 19 Oct 2021 06:25:52 +0000
+Message-ID: <139635.merged.1634624752@nixpkgs.nixlore.dev>
 In-Reply-To: <139635@nixpkgs.nixlore.dev>
 References: <139635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635#issuecomment-946398507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139635
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ppx_deriving_yaml
+Merged into master as e753a9141a9f7e610ae80978cec3ef1366b06b2d.
