@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-branchless: 0.3.2 -> 0.3.6
-Date: Tue, 19 Oct 2021 14:12:44 +0000
-Message-ID: <141787.merged.1634652764@nixpkgs.nixlore.dev>
+Date: Tue, 19 Oct 2021 14:17:49 +0000
+Message-ID: <141787.c946771612@nixpkgs.nixlore.dev>
 In-Reply-To: <141787@nixpkgs.nixlore.dev>
 References: <141787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141787
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141787#issuecomment-946771612
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c941ccefcfc12ed926387ce20c0631878ad8941.
+Result of `nixpkgs-review pr 141787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- git-branchless
