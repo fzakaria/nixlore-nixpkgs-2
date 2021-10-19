@@ -1,15 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pam_tty_audit and corresponding option in pam module
-Date: Tue, 19 Oct 2021 13:28:52 +0000
-Message-ID: <137646.merged.1634650132@nixpkgs.nixlore.dev>
-In-Reply-To: <137646@nixpkgs.nixlore.dev>
-References: <137646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: ensure tests run
+Date: Tue, 19 Oct 2021 15:55:01 +0000
+Message-ID: <138034.rc732016970@nixpkgs.nixlore.dev>
+In-Reply-To: <138034.rc711611807@nixpkgs.nixlore.dev>
+References: <138034@nixpkgs.nixlore.dev> <138034.rc711611807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137646
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#discussion_r732016970
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b33ac6e5c077c83f3e28eaa1254442a6e28d8008.
+> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+> @@ -21,17 +24,17 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    nativeBuildInputs = [
+>      pkg-config unixtools.netstat expect socat
+>      perl # for pod2man
+>      autoreconfHook
+> +
+> +    # tests
+> +    python3 which
+
+still this does not compile with doCheck=false because checkInputs are not added in this case. So the patch is needed.
