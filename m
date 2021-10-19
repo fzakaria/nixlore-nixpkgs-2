@@ -1,27 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: ensure tests run
-Date: Tue, 19 Oct 2021 16:31:23 +0000
-Message-ID: <138034.rc732048428@nixpkgs.nixlore.dev>
-In-Reply-To: <138034.rc711611807@nixpkgs.nixlore.dev>
-References: <138034@nixpkgs.nixlore.dev> <138034.rc711611807@nixpkgs.nixlore.dev>
+Subject: Re: Calligra office build fails on unstable branch
+Date: Tue, 19 Oct 2021 16:53:28 +0000
+Message-ID: <137794.c946915034@nixpkgs.nixlore.dev>
+In-Reply-To: <137794@nixpkgs.nixlore.dev>
+References: <137794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#discussion_r732048428
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137794#issuecomment-946915034
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
-> @@ -21,17 +24,17 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    nativeBuildInputs = [
->      pkg-config unixtools.netstat expect socat
->      perl # for pod2man
->      autoreconfHook
-> +
-> +    # tests
-> +    python3 which
-
-yes, I changed that.
+Perhaps the fix did not yet reach channel you are using? https://nixpk.gs/pr-tracker.html?pr=139565
