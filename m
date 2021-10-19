@@ -1,31 +1,34 @@
-From: "Luke Gorrie" <luke@nuddy.co>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] top-level/all-packages: Switch to SBCL 2.1.9 as default (from 2.1.2)
-Date: Tue, 19 Oct 2021 13:05:29 +0000
-Message-ID: <142209.patch.a52ad3936d88@nixpkgs.nixlore.dev>
-In-Reply-To: <142209@nixpkgs.nixlore.dev>
-References: <142209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procs: 0.11.9 -> 0.11.10
+Date: Tue, 19 Oct 2021 13:06:49 +0000
+Message-ID: <142210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/a52ad3936d8816852ab59a9f7cf65c4d965a2752
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2f6f1763e06..a1d1da4f8832 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12750,7 +12750,7 @@ with pkgs;
-   sbcl_2_1_1 = callPackage ../development/compilers/sbcl/2.1.1.nix {};
-   sbcl_2_1_2 = callPackage ../development/compilers/sbcl/2.1.2.nix {};
-   sbcl_2_1_9 = callPackage ../development/compilers/sbcl/2.1.9.nix {};
--  sbcl = sbcl_2_1_2;
-+  sbcl = sbcl_2_1_9;
- 
-   roswell = callPackage ../development/tools/roswell/default.nix { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142210
+base-commit: 0d96f131f747a5fa02a647e92e303f5f6d118452
