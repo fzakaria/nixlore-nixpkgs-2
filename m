@@ -1,50 +1,72 @@
 From: "Luke Gorrie" <luke@nuddy.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] lisp-modules/define-package.nix: Fix package path deduplication
-Date: Tue, 19 Oct 2021 13:05:20 +0000
-Message-ID: <142209.patch.d11078f5cc7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] lisp-modules/lisp-packages.nix: Add mgl and mgl-mat (non-Quicklisp)
+Date: Tue, 19 Oct 2021 13:05:21 +0000
+Message-ID: <142209.patch.0d7eee3a3b7a@nixpkgs.nixlore.dev>
 In-Reply-To: <142209@nixpkgs.nixlore.dev>
 References: <142209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/d11078f5cc7ba3db2637c36caa2a57dd128e442a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/0d7eee3a3b7ad1dc3304b58fa8acd4e2317ad821
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deduplication of NIX_LISP_ASDF_PATHS was not working, apparently
-due to a shell quoting bug causing the sort/uniq pipeline to run at
-the wrong time. This is now deduplicated in a separate step.
-
-This fixes a series problem where environments with many Lisp packages
-would exhasut the available environment space on Linux, causing
-obscure "too many arguments" error messages from the shell, because
-the NIX_LISP_ASDF_PATHS list was bloated with ~90% duplicates.
+Add Gábor Melis' machine learning libraries. These are not currently a
+part of Quicklisp.
 ---
- pkgs/development/lisp-modules/define-package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../lisp-modules/lisp-packages.nix            | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/pkgs/development/lisp-modules/define-package.nix b/pkgs/development/lisp-modules/define-package.nix
-index ca969ab2327d..6956313d2541 100644
---- a/pkgs/development/lisp-modules/define-package.nix
-+++ b/pkgs/development/lisp-modules/define-package.nix
-@@ -29,7 +29,9 @@ let
-     echo "source '$path_config_script'" >> "$config_script"
-     echo "fi" >> "$config_script"
-     echo "if test -z \"\''${_''${outhash}_NIX_LISP_PATH_CONFIG:-}\"; then export _''${outhash}_NIX_LISP_PATH_CONFIG=1; " >> "$path_config_script"
--    echo "export NIX_LISP_ASDF_PATHS=\"$( ( echo "\''${NIX_LISP_ASDF_PATHS:-}"; echo "$NIX_LISP_ASDF_PATHS"; echo "$out/lib/common-lisp/${args.baseName}" ) | grep . | sort | uniq)\"" >> "$path_config_script"
-+    echo "NIX_LISP_ASDF_PATHS=\"$( echo "\''${NIX_LISP_ASDF_PATHS:-}"; echo "$NIX_LISP_ASDF_PATHS"; echo "$out/lib/common-lisp/${args.baseName}" )\"" >> "$path_config_script"
-+    echo "export NIX_LISP_ASDF_PATHS=\$((tr ' ' '\n' | sort | uniq | tr '\n' ' ') <<< \$NIX_LISP_ASDF_PATHS)" >> $path_config_script    
-+    
-     test -n "$LD_LIBRARY_PATH" &&
-         echo "export LD_LIBRARY_PATH=\"\$LD_LIBRARY_PATH\''${LD_LIBRARY_PATH:+:}\"'$LD_LIBRARY_PATH'" >> "$path_config_script"
-     test -n "$NIX_LISP_LD_LIBRARY_PATH" &&
-@@ -107,6 +109,8 @@ basePackage = {
- 
-   ASDF_OUTPUT_TRANSLATIONS="${builtins.storeDir}/:${builtins.storeDir}";
- 
-+  noAuditTmpDir = true;
+diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
+index e4f623686a9a..0fdc87ef432d 100644
+--- a/pkgs/development/lisp-modules/lisp-packages.nix
++++ b/pkgs/development/lisp-modules/lisp-packages.nix
+@@ -205,5 +205,47 @@ let lispPackages = rec {
+       pkgs.sbcl
+     ];
+   };
 +
-   meta = {
-     inherit description version;
-   } // meta;
++  mgl = buildLispPackage rec {
++    baseName = "mgl";
++    version = "2021-10-07";
++    description = "MGL is a machine learning library for backpropagation neural networks, boltzmann machines, gaussian processes and more";
++    deps = with pkgs.lispPackages; [
++      alexandria closer-mop array-operations lla cl-reexport mgl-mat mgl-pax
++      named-readtables pythonic-string-reader
++    ];
++    src = {
++      owner = "melisgl";
++      repo = "mgl";
++      rev = "e697791a9bcad3b6e7b3845246a2aa55238cfef7";
++      sha256 = "1bcg13g7qb3dr8z50aihdjqa6miz5ivlc9wsj2csgv1km1mak2k0";
++      # date = 2021-10-18T14:15+02:00
++    };
++    packageName = "mgl";
++    parasites = [ "mgl/test" ];
++    asdFilesToKeep = [ "mgl.asd" "mgl-example.asd" "gnuplot/mgl-gnuplot.asd" "visuals/mgl-visuals.asd" ];
++  };
++
++  mgl-mat = buildLispPackage rec {
++    baseName = "mgl-mat";
++    version = "2021-10-11";
++    description = "Multi-dimensional arrays with FFI/CUDA support";
++    deps = with pkgs.lispPackages; [
++      alexandria bordeaux-threads cffi cffi-grovel cl-cuda flexi-streams ieee-floats
++      lla mgl-pax static-vectors trivial-garbage
++    ];     
++    src = pkgs.fetchFromGitHub {
++      owner = "melisgl";
++      repo = "mgl-mat";
++      rev = "3710858bc876b1b86e50f1db2abe719e92d810e7";
++      sha256 = "sha256:1aa2382mi55rp8pd31dz4d94yhfzh30vkggcvmvdfrr4ngffj0dx";
++      # date = 2021-10-18T14:15+02:00
++    };
++    packageName = "mgl-mat";
++    buildSystems = [ "mgl-mat" ];
++    parasites = [ "mgl-mat/test" ];
++    asdFilesToKeep = [ "mgl-mat.asd" ];
++  };
++
+ };
+ in lispPackages
