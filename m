@@ -1,23 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Tue, 19 Oct 2021 07:59:26 +0000
-Message-ID: <141883.rc731594435@nixpkgs.nixlore.dev>
-In-Reply-To: <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev> <141883.patch.a083ad8d3e7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: Add `openFirewall` option
+Date: Tue, 19 Oct 2021 08:03:54 +0000
+Message-ID: <141861.rc731598079@nixpkgs.nixlore.dev>
+In-Reply-To: <141861.rc730410875@nixpkgs.nixlore.dev>
+References: <141861@nixpkgs.nixlore.dev> <141861.rc730410875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r731594435
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141861#discussion_r731598079
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -181,6 +181,10 @@ stdenv.mkDerivation {
->      done
->    '';
+> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+> @@ -94,6 +94,14 @@ in
+>          '';
+>        };
 >  
-> +  preBuild = ''
-> +    echo 'note: the build is silent. please wait'
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-:/ that is really bad because when nix detects no output for X it stops the build because it thinks the build hangs and goes nowhere.
+This stuff seems to be missing now in `config`:
+```
+..... mkIf .....
+            networking.firewall.allowedTCPPorts = [ 139 445 ];
+            networking.firewall.allowedUDPPorts = [ 137 138 ];
+```
