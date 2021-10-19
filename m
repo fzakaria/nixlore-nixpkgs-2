@@ -1,47 +1,42 @@
 From: "Luke Gorrie" <luke@nuddy.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] lisp-modules: Delete trailing whitespace
-Date: Tue, 19 Oct 2021 13:05:27 +0000
-Message-ID: <142209.patch.0fb70a0fd394@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] lisp-modules: Override esrap with patches for SBCL 2.1.9 compat
+Date: Tue, 19 Oct 2021 13:05:28 +0000
+Message-ID: <142209.patch.5b6644f602e8@nixpkgs.nixlore.dev>
 In-Reply-To: <142209@nixpkgs.nixlore.dev>
 References: <142209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/0fb70a0fd3945b592806c777dd58e4f73962e78f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/5b6644f602e8f08652a8e2e736080dde35be2c48
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/define-package.nix | 4 ++--
- pkgs/development/lisp-modules/lisp-packages.nix  | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../lisp-modules/quicklisp-to-nix-overrides.nix    | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/lisp-modules/define-package.nix b/pkgs/development/lisp-modules/define-package.nix
-index 6956313d2541..b787e8795030 100644
---- a/pkgs/development/lisp-modules/define-package.nix
-+++ b/pkgs/development/lisp-modules/define-package.nix
-@@ -30,8 +30,8 @@ let
-     echo "fi" >> "$config_script"
-     echo "if test -z \"\''${_''${outhash}_NIX_LISP_PATH_CONFIG:-}\"; then export _''${outhash}_NIX_LISP_PATH_CONFIG=1; " >> "$path_config_script"
-     echo "NIX_LISP_ASDF_PATHS=\"$( echo "\''${NIX_LISP_ASDF_PATHS:-}"; echo "$NIX_LISP_ASDF_PATHS"; echo "$out/lib/common-lisp/${args.baseName}" )\"" >> "$path_config_script"
--    echo "export NIX_LISP_ASDF_PATHS=\$((tr ' ' '\n' | sort | uniq | tr '\n' ' ') <<< \$NIX_LISP_ASDF_PATHS)" >> $path_config_script    
--    
-+    echo "export NIX_LISP_ASDF_PATHS=\$((tr ' ' '\n' | sort | uniq | tr '\n' ' ') <<< \$NIX_LISP_ASDF_PATHS)" >> $path_config_script
-+
-     test -n "$LD_LIBRARY_PATH" &&
-         echo "export LD_LIBRARY_PATH=\"\$LD_LIBRARY_PATH\''${LD_LIBRARY_PATH:+:}\"'$LD_LIBRARY_PATH'" >> "$path_config_script"
-     test -n "$NIX_LISP_LD_LIBRARY_PATH" &&
-diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-index b4c56eb95ef4..b71ad69a46bf 100644
---- a/pkgs/development/lisp-modules/lisp-packages.nix
-+++ b/pkgs/development/lisp-modules/lisp-packages.nix
-@@ -234,7 +234,7 @@ let lispPackages = rec {
-     deps = with pkgs.lispPackages; [
-       alexandria bordeaux-threads cffi cffi-grovel cl-cuda flexi-streams ieee-floats
-       lla mgl-pax static-vectors trivial-garbage
--    ];     
-+    ];
-     src = pkgs.fetchFromGitHub {
-       owner = "melisgl";
-       repo = "mgl-mat";
+diff --git a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
+index b68a2b2c2fb7..157cf8302c82 100644
+--- a/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
++++ b/pkgs/development/lisp-modules/quicklisp-to-nix-overrides.nix
+@@ -292,5 +292,19 @@ $out/lib/common-lisp/query-fs"
+     };
+   };
+   lla = addNativeLibs [ pkgs.openblas ];
++  esrap = x: {
++    overrides = y: (x.overrides y) // {
++      postPatch = ''
++        patch -p1 < ${
++          # Quicklisp 2021-08-07 packages an Esrap that doesn't build with SBCL 2.1.9.
++          # Therefore we pull patches from the Esrap repo to fix this.
++          # See https://github.com/scymtym/parser.common-rules/issues/1
++          pkgs.fetchurl {
++            url = https://github.com/scymtym/esrap/compare/4034df872c2b1b8e91adbccab491645c8138253b...c99c33a33ff58ca85e8ba73912eba45d458eaa72.diff;
++            sha256 = "sha256:1sg2mgzilmwj5kwlmx0s60wk2769c3mpqjl00ga2p74ra5hykvx8";
++          }}
++      '';
++    };
++  };
+ #  cl-opengl = addNativeLibs [ pkgs.libGL pkgs.glfw ];
+ }
