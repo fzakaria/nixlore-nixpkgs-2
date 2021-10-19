@@ -1,12 +1,12 @@
 From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/security/sgx: init
-Date: Tue, 19 Oct 2021 07:05:42 +0000
-Message-ID: <129432.rc731554502@nixpkgs.nixlore.dev>
+Date: Tue, 19 Oct 2021 07:05:55 +0000
+Message-ID: <129432.rc731554642@nixpkgs.nixlore.dev>
 In-Reply-To: <129432.rc728797280@nixpkgs.nixlore.dev>
 References: <129432@nixpkgs.nixlore.dev> <129432.rc728797280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r731554502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129432#discussion_r731554642
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        type = types.package;
 > +        default = pkgs.linuxPackages.isgx;
 
-Then we could flip the SGX kernel option on for newer kernels by default and get rid of the third-party module.
+I'll have a modern Atom to test this on next week or so.
