@@ -1,43 +1,33 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Luke Gorrie" <luke@nuddy.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Common lisp update
-Date: Tue, 19 Oct 2021 13:05:18 +0000
-Message-ID: <142209@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] lisp-modules: Update README.txt
+Date: Tue, 19 Oct 2021 13:05:19 +0000
+Message-ID: <142209.patch.95900d88f15e@nixpkgs.nixlore.dev>
+In-Reply-To: <142209@nixpkgs.nixlore.dev>
+References: <142209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209/commits/95900d88f15e50e8218ffdf91c921533c2ceed16
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update the Common Lisp collection (`lispPackages`):
-
-- Upgrade to the latest Quicklisp release 2021-08-07.
-- Add assorted Quicklisp packages.
-- Remove stale Quicklisp packages
-- Add `mgl` and `mgl-mat` machine learning libraries that are outside Quicklisp.
-- Fix shell script bug leading to environment space exhaustion.
-- Update `shell.nix` and add instructions about doing so.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Mention that shell.nix needs to be updated when adding packages that
+have external dependencies during package analysis, e.g. package :LLA
+that specifically wants to load libblas.so at compile-time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142209
-base-commit: 0d96f131f747a5fa02a647e92e303f5f6d118452
+ pkgs/development/lisp-modules/README.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/lisp-modules/README.txt b/pkgs/development/lisp-modules/README.txt
+index 46d7208bcd22..c16d02594e8f 100644
+--- a/pkgs/development/lisp-modules/README.txt
++++ b/pkgs/development/lisp-modules/README.txt
+@@ -7,6 +7,7 @@ Want to add a package?  There are 3 simple steps!
+   specify the native dependencies correctly the first time.
+   (Might be nice to ensure the cache directories exist)
+ 3. Add native libraries and whatever else is needed to quicklisp-to-nix-overrides.nix.
++   If libraries are needed during package analysis then add them to shell.nix, too.
+ 4. Sometimes there are problems with loading implementation-provided systems.
+   In this case you might need to add more systems in the implementation's (so
+   SBCL's) entry into *implementation-systems* in quicklisp-to-nix/system-info.lisp
