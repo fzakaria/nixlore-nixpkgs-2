@@ -1,45 +1,51 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] chromiumDev: 96.0.4655.0 -> 96.0.4662.6
-Date: Tue, 19 Oct 2021 20:32:45 +0000
-Message-ID: <142252.patch.6011e236a54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] chromium: Start dropping Python 2
+Date: Tue, 19 Oct 2021 20:32:46 +0000
+Message-ID: <142252.patch.101abfd61815@nixpkgs.nixlore.dev>
 In-Reply-To: <142252@nixpkgs.nixlore.dev>
 References: <142252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142252/commits/6011e236a54d6e96cab75d6f18362774baf92b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142252/commits/101abfd618157ee2f91b9d994e34f670941f29c0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35a26a5b210eb0ac5656f21adee96281339a1b36)
+(cherry picked from commit 7e6d80740d01dd42f1684cbb64d0f236e69dd3c8)
 ---
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index a58280a27bb6..a7ef9e495b1b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "96.0.4655.0",
--    "sha256": "00gax7xqi1n4jiqwpff43c43mpqb5jakckwdfbgwhrp6h35xxdv1",
--    "sha256bin64": "1xyyz6p4qllzyd6wbdbhs6kp062dz40i03wrlsggb919bgp7ivnw",
-+    "version": "96.0.4662.6",
-+    "sha256": "14vr0nlp195h0hwfsd43fifl9r3qr875fw2da3gi9l5yi0pxns2q",
-+    "sha256bin64": "1lq114rsgxqrdh18f2x3i0iwdn5ijxw3jb6nrxjxx0c3bvlzhsw8",
-     "deps": {
-       "gn": {
--        "version": "2021-09-13",
-+        "version": "2021-09-24",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "de86ec4176235871a7cb335756987e41246dae4a",
--        "sha256": "0mlnsqcj06azz5cpwlafi5gg6pvf2s6x9qq02zl1sm2h288y152g"
-+        "rev": "0153d369bbccc908f4da4993b1ba82728055926a",
-+        "sha256": "0y4414h8jqsbz5af6pn91c0vkfp4s281s85g992xfyl785c5zbsi"
-       }
-     }
-   },
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 4b7fbc38bbcc..e269d6313ae1 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -53,9 +53,6 @@ buildFun:
+ with lib;
+ 
+ let
+-  python2WithPackages = python2.withPackages(ps: with ps; [
+-    ply jinja2 setuptools
+-  ]);
+   python3WithPackages = python3.withPackages(ps: with ps; [
+     ply jinja2 setuptools
+   ]);
+@@ -125,7 +122,7 @@ let
+ 
+     nativeBuildInputs = [
+       ninja pkg-config
+-      python2WithPackages python3WithPackages perl
++      python2 python3WithPackages perl
+       gnutar which
+       llvmPackages.bintools
+     ];
+@@ -308,7 +305,7 @@ let
+ 
+       # This is to ensure expansion of $out.
+       libExecPath="${libExecPath}"
+-      ${python2}/bin/python2 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
++      ${python3}/bin/python3 build/linux/unbundle/replace_gn_files.py --system-libraries ${toString gnSystemLibraries}
+       ${gnChromium}/bin/gn gen --args=${escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
+ 
+       # Fail if `gn gen` contains a WARNING.
