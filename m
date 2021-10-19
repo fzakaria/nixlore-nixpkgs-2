@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.15.1 -> 1.15.2
-Date: Tue, 19 Oct 2021 11:12:11 +0000
-Message-ID: <142201.c946619072@nixpkgs.nixlore.dev>
-In-Reply-To: <142201@nixpkgs.nixlore.dev>
-References: <142201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: fix file dialog crashes
+Date: Tue, 19 Oct 2021 11:15:48 +0000
+Message-ID: <142195.c946621484@nixpkgs.nixlore.dev>
+In-Reply-To: <142195@nixpkgs.nixlore.dev>
+References: <142195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142201#issuecomment-946619072
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142195#issuecomment-946621484
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> FYI the basic evaluation check failure should be fixed in #142193.
 
-  1 package failed to build:
-
-- deno
+Thanks! Done
