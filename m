@@ -1,19 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.9.2 -> 0.9.3
-Date: Tue, 19 Oct 2021 14:48:23 +0000
-Message-ID: <142101.c946801461@nixpkgs.nixlore.dev>
-In-Reply-To: <142101@nixpkgs.nixlore.dev>
-References: <142101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Common lisp update
+Date: Tue, 19 Oct 2021 14:48:49 +0000
+Message-ID: <142209.c946801862@nixpkgs.nixlore.dev>
+In-Reply-To: <142209@nixpkgs.nixlore.dev>
+References: <142209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142101#issuecomment-946801461
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#issuecomment-946801862
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>I pushed a fix to the syntax error on `mgl`. The failing `lispPackages` builds are now `iolib`, `dbus`, `nyxt`, and `mgl.` I'll troubleshoot when I have a chance and meanwhile the log is at https://gist.github.com/lukego/195feb701abe5996441119149f6cc01b.
 
-  1 package built:
+Hmmm. OK, so `iolib` seems to have gained a new test that defaults to resolving a host on the public internet… https://github.com/sionescu/iolib
 
-- kopia
+Sounds like we either need to drop those tests, or replace the address in the test (and compile and run the echo server)
