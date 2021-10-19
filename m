@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should libphonenumber propagate protobuf?
-Date: Tue, 19 Oct 2021 20:42:20 +0000
-Message-ID: <142146.c947089262@nixpkgs.nixlore.dev>
-In-Reply-To: <142146@nixpkgs.nixlore.dev>
-References: <142146@nixpkgs.nixlore.dev>
+Subject: Re: Add Hacktoberfest label
+Date: Tue, 19 Oct 2021 20:49:36 +0000
+Message-ID: <142170.c947093843@nixpkgs.nixlore.dev>
+In-Reply-To: <142170@nixpkgs.nixlore.dev>
+References: <142170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142146#issuecomment-947089262
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142170#issuecomment-947093843
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-grpc does the same for a similar reason IIRC https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/grpc/default.nix#L47
+Where do I add the topic?
