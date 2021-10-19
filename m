@@ -1,29 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: Add `openFirewall` option
-Date: Tue, 19 Oct 2021 08:03:54 +0000
-Message-ID: <141861.rc731598079@nixpkgs.nixlore.dev>
-In-Reply-To: <141861.rc730410875@nixpkgs.nixlore.dev>
-References: <141861@nixpkgs.nixlore.dev> <141861.rc730410875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ms-toolsai.jupyter: 2021.5.745244803 -> 2021.9.1101343141
+Date: Tue, 19 Oct 2021 08:04:15 +0000
+Message-ID: <141772.merged.1634630655@nixpkgs.nixlore.dev>
+In-Reply-To: <141772@nixpkgs.nixlore.dev>
+References: <141772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141861#discussion_r731598079
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-> @@ -94,6 +94,14 @@ in
->          '';
->        };
->  
-> +      openFirewall = mkOption {
-> +        type = types.bool;
-> +        default = true;
-
-This stuff seems to be missing now in `config`:
-```
-..... mkIf .....
-            networking.firewall.allowedTCPPorts = [ 139 445 ];
-            networking.firewall.allowedUDPPorts = [ 137 138 ];
-```
+Merged into master as 4937a5f303dead15421ecc1df7c1f2fd2130b960.
