@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytile: 5.2.3 -> 5.2.4
-Date: Tue, 19 Oct 2021 06:59:12 +0000
-Message-ID: <142055.merged.1634626752@nixpkgs.nixlore.dev>
-In-Reply-To: <142055@nixpkgs.nixlore.dev>
-References: <142055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cbor2: 5.4.1 -> 5.4.2
+Date: Tue, 19 Oct 2021 07:03:34 +0000
+Message-ID: <142054.merged.1634627014@nixpkgs.nixlore.dev>
+In-Reply-To: <142054@nixpkgs.nixlore.dev>
+References: <142054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142054
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18fbbf4c3ca1c037d50d1a9ce843c892e80b12e7.
+Merged into master as 7501735959747ed997d6b44c908a8d3921bab631.
