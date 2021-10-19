@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.millheater: 0.6.2 -> 0.7.3
-Date: Tue, 19 Oct 2021 21:06:40 +0000
-Message-ID: <142132.merged.1634677600@nixpkgs.nixlore.dev>
-In-Reply-To: <142132@nixpkgs.nixlore.dev>
-References: <142132@nixpkgs.nixlore.dev>
+Subject: Re: Add Hacktoberfest label
+Date: Tue, 19 Oct 2021 21:39:31 +0000
+Message-ID: <142170.closed.1634679571@nixpkgs.nixlore.dev>
+In-Reply-To: <142170@nixpkgs.nixlore.dev>
+References: <142170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142132
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142170
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdfbc6608746f58440e40d8db32bd7cde4f721b8.
+Closed.
