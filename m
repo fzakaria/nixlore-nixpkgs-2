@@ -1,27 +1,23 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Common lisp update
-Date: Tue, 19 Oct 2021 13:50:41 +0000
-Message-ID: <142209.rc731888758@nixpkgs.nixlore.dev>
-In-Reply-To: <142209.rc731859349@nixpkgs.nixlore.dev>
-References: <142209@nixpkgs.nixlore.dev> <142209.rc731859349@nixpkgs.nixlore.dev>
+Subject: Package request: rofi-wayland
+Date: Tue, 19 Oct 2021 13:51:26 +0000
+Message-ID: <142213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#discussion_r731888758
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142213
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-> @@ -205,5 +205,47 @@ let lispPackages = rec {
-> [...]
->    };
-> +
-> +  mgl = buildLispPackage rec {
-> +    baseName = "mgl";
-> +    version = "2021-10-07";
-> +    description = "MGL is a machine learning library for backpropagation neural networks, boltzmann machines, gaussian processes and more";
-> +    deps = with pkgs.lispPackages; [
-> +      alexandria closer-mop array-operations lla cl-reexport mgl-mat mgl-pax
+**Project description**
+A window switcher, application launcher and dmenu replacement (Wayland fork)
 
-Should be: `mgl-pax` is in Quicklisp and I included it in `quicklisp-to-nix-systems.txt`.
+**Metadata**
+
+* homepage URL: https://github.com/lbonn/rofi
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142213
