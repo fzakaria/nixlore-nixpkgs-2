@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-kms: 2.9.0 -> 2.10.0
-Date: Tue, 19 Oct 2021 20:35:21 +0000
-Message-ID: <142248.merged.1634675721@nixpkgs.nixlore.dev>
-In-Reply-To: <142248@nixpkgs.nixlore.dev>
-References: <142248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-ce: 21.2.0 -> 21.3.0
+Date: Tue, 19 Oct 2021 20:37:22 +0000
+Message-ID: <142243.c947086200@nixpkgs.nixlore.dev>
+In-Reply-To: <142243@nixpkgs.nixlore.dev>
+References: <142243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142243#issuecomment-947086200
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206fdf269841c638d75fae3f906bca1fbddc7fc4.
+Tested build on x86_64-linux and that also LGTM
