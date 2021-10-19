@@ -1,28 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] picom-next: init at vNext
-Date: Tue, 19 Oct 2021 15:27:38 +0000
-Message-ID: <142171.c946839771@nixpkgs.nixlore.dev>
-In-Reply-To: <142171@nixpkgs.nixlore.dev>
-References: <142171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 7.1.0 -> 7.2.0
+Date: Tue, 19 Oct 2021 15:28:26 +0000
+Message-ID: <142145.c946840484@nixpkgs.nixlore.dev>
+In-Reply-To: <142145@nixpkgs.nixlore.dev>
+References: <142145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#issuecomment-946839771
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142145#issuecomment-946840484
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An example on how to override the version directly from `pkgs/top-level/all-packages.nix` (can't link directly to GitHub link since this file is too big to GitHub to render it):
+Result of `nixpkgs-review pr 142145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-  libgit2_0_27 = libgit2.overrideAttrs (oldAttrs: rec {
-    version = "0.27.10";
-    src = fetchFromGitHub {
-      owner = "libgit2";
-      repo = "libgit2";
-      rev = "v${version}";
-      sha256 = "09jz2fzv0zl5058s0g1cpnw87a2rgg8wnjwlygi18i2n9nn6m0ad";
-    };
-  });
+  3 packages built:
 
-```
+- home-assistant
+- python38Packages.twilio
+- python39Packages.twilio
