@@ -1,24 +1,26 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/docker: add daemon.settings option
-Date: Tue, 19 Oct 2021 15:42:26 +0000
-Message-ID: <141549.rc732004936@nixpkgs.nixlore.dev>
-In-Reply-To: <141549.rc731999035@nixpkgs.nixlore.dev>
-References: <141549@nixpkgs.nixlore.dev> <141549.rc731999035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.9.0 -> 1.10.0
+Date: Tue, 19 Oct 2021 15:51:56 +0000
+Message-ID: <141503.rc732013937@nixpkgs.nixlore.dev>
+In-Reply-To: <141503.rc732003201@nixpkgs.nixlore.dev>
+References: <141503@nixpkgs.nixlore.dev> <141503.rc732003201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141549#discussion_r732004936
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141503#discussion_r732013937
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -52,6 +53,20 @@ in
->            '';
->        };
+> diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
+> @@ -2,11 +2,11 @@
 >  
-> +    daemon.settings =
+>  stdenv.mkDerivation rec {
+>    pname = "terminology";
+> -  version = "1.9.0";
+> +  version = "1.10.0";
+>  
+>    src = fetchurl {
+>      url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
 
-This looks better to me as well, but the rest of the file standardized on `mkOption` being below the attribute name. I can fix them all, but I'd rather do that in a separate PR.
-
-I can additionally run it against https://github.com/nix-community/nixpkgs-fmt
+Done in https://github.com/NixOS/nixpkgs/pull/142229
