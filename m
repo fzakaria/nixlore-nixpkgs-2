@@ -1,87 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.bc-python-hcl2: 0.3.11 -> 0.3.24
-Date: Tue, 19 Oct 2021 23:04:45 +0000
-Message-ID: <142264.patch.ea0a2bb3a10d@nixpkgs.nixlore.dev>
-In-Reply-To: <142264@nixpkgs.nixlore.dev>
-References: <142264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] routinator: remove patch
+Date: Tue, 19 Oct 2021 23:08:57 +0000
+Message-ID: <142265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142264/commits/ea0a2bb3a10d73ed53a3868f25fc30bd6a702916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142265
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bc-python-hcl2/default.nix | 30 ++++++++++++-------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bc-python-hcl2/default.nix b/pkgs/development/python-modules/bc-python-hcl2/default.nix
-index 34eab21bf5d0..e889fff9688a 100644
---- a/pkgs/development/python-modules/bc-python-hcl2/default.nix
-+++ b/pkgs/development/python-modules/bc-python-hcl2/default.nix
-@@ -1,13 +1,17 @@
--{ lib, buildPythonPackage, fetchPypi, nose }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nose
-+}:
- 
- let
-   lark-parser = buildPythonPackage rec {
-     pname = "lark-parser";
--    version = "0.7.8";
-+    version = "0.10.1";
- 
-     src = fetchPypi {
-       inherit pname version;
--      sha256 = "JiFeuxV+b7LudDGapERbnzt+RW4mviFc4Z/aqpAcIKQ=";
-+      sha256 = "15jr4c1falvgkq664xdgamykk6waklh1psy8v3wlrg0v59hngws2";
-     };
- 
-     doCheck = true;
-@@ -15,11 +19,11 @@ let
- in
- buildPythonPackage rec {
-   pname = "bc-python-hcl2";
--  version = "0.3.11";
-+  version = "0.3.24";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "VZhI1oJ2EDZGyz3iI6/KYvJq4BGafzR+rcSgHqlUDrA=";
-+    sha256 = "sha256-YsiMkTPRSKR4511csJOv9/Jf1b3TVUM7N2lInejdNrQ=";
-   };
- 
-   # Nose is required during build process, so can not use `checkInputs`.
-@@ -31,19 +35,23 @@ buildPythonPackage rec {
-     lark-parser
-   ];
- 
--  pythonImportsCheck = [ "hcl2" ];
-+  # This fork of python-hcl2 doesn't ship tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "hcl2"
-+  ];
- 
-   meta = with lib; {
--    description = "A parser for HCL2 written in Python using Lark";
-+    description = "Parser for HCL2 written in Python using Lark";
-     longDescription = ''
--    A parser for HCL2 written in Python using Lark.
--    This parser only supports HCL2 and isn't backwards compatible with HCL v1.
--    It can be used to parse any HCL2 config file such as Terraform.
-+      This parser only supports HCL2 and isn't backwards compatible with HCL v1.
-+      It can be used to parse any HCL2 config file such as Terraform.
-     '';
-     # Although this is the main homepage from PyPi but it is also a homepage
-     # of another PyPi package (python-hcl2). But these two are different.
-     homepage = "https://github.com/amplify-education/python-hcl2";
-     license = licenses.mit;
--    maintainers = [ maintainers.anhdle14 ];
-+    maintainers = with maintainers; [ anhdle14 ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142265
+base-commit: 5b3ac7b07e2479df5c40320b1b218918800919ea
