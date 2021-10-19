@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.authheaders: 0.13.0 -> 0.14.1
-Date: Tue, 19 Oct 2021 01:45:27 +0000
-Message-ID: <142162.patch.29e06158ef44@nixpkgs.nixlore.dev>
-In-Reply-To: <142162@nixpkgs.nixlore.dev>
-References: <142162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q4wine: init at 1.3.13
+Date: Tue, 19 Oct 2021 01:52:59 +0000
+Message-ID: <142087.rc731433316@nixpkgs.nixlore.dev>
+In-Reply-To: <142087.patch.096c956ef732@nixpkgs.nixlore.dev>
+References: <142087@nixpkgs.nixlore.dev> <142087.patch.096c956ef732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142162/commits/29e06158ef44ac16296a71721d7cc080f67a690d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142087#discussion_r731433316
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/authheaders/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/q4wine/default.nix b/pkgs/applications/misc/q4wine/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake wrapQtAppsHook ];
+> +
+> +  # Add runtime deps.
+> +  postInstall = ''
+> +    wrapProgram $out/bin/q4wine \
+> +      --prefix PATH : ${lib.makeBinPath [ icoutils wget fuseiso wine sudo which ]}
 
-diff --git a/pkgs/development/python-modules/authheaders/default.nix b/pkgs/development/python-modules/authheaders/default.nix
-index a1d049ebb151..8593f7f4d742 100644
---- a/pkgs/development/python-modules/authheaders/default.nix
-+++ b/pkgs/development/python-modules/authheaders/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "authheaders";
--  version = "0.13.0";
-+  version = "0.14.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "935726b784cc636cbcfed2c977f1a6887dc60056806da4eff60db932c5896692";
-+    sha256 = "4e601b5b54080019a2f548fadf80ddf9c5538615607c7fb602936404aafe67e2";
-   };
- 
-   propagatedBuildInputs = [ authres dnspython dkimpy publicsuffix2 ]
+```suggestion
+      --prefix PATH : ${lib.makeBinPath [ icoutils wget fuseiso wine which ]}
+```
+Adding sudo as a dependency won't do much if it isn't setup, I think it's better to just rely on the user having it installed/aliases set up. 
+Feel free to not apply this if you don't think it's applicable here
