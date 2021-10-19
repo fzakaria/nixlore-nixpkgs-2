@@ -1,26 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.9.0 -> 1.10.0
-Date: Tue, 19 Oct 2021 15:51:56 +0000
-Message-ID: <141503.rc732013937@nixpkgs.nixlore.dev>
-In-Reply-To: <141503.rc732003201@nixpkgs.nixlore.dev>
-References: <141503@nixpkgs.nixlore.dev> <141503.rc732003201@nixpkgs.nixlore.dev>
+Subject: Re: [staging regression] python3Packages.afdko: build failure:
+Date: Tue, 19 Oct 2021 15:53:14 +0000
+Message-ID: <141423.c946862864@nixpkgs.nixlore.dev>
+In-Reply-To: <141423@nixpkgs.nixlore.dev>
+References: <141423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141503#discussion_r732013937
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141423#issuecomment-946862864
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
-> @@ -2,11 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "terminology";
-> -  version = "1.9.0";
-> +  version = "1.10.0";
->  
->    src = fetchurl {
->      url = "http://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
-
-Done in https://github.com/NixOS/nixpkgs/pull/142229
+How about something benign like: https://github.com/NixOS/nixpkgs/pull/142230
