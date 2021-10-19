@@ -1,31 +1,30 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nbxplorer: use buildDotnetModule
-Date: Tue, 19 Oct 2021 14:41:07 +0000
-Message-ID: <142218.patch.e8b4515f39d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] btcpayserver: use buildDotnetModule
+Date: Tue, 19 Oct 2021 14:41:08 +0000
+Message-ID: <142218.patch.a5e3a7e16c27@nixpkgs.nixlore.dev>
 In-Reply-To: <142218@nixpkgs.nixlore.dev>
 References: <142218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142218/commits/e8b4515f39d8393c77baf5d751db5e764c3d0fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142218/commits/a5e3a7e16c274d7bc2624758dffcf12d817b13be
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/nbxplorer/default.nix         | 44 +++++--------------
- 1 file changed, 10 insertions(+), 34 deletions(-)
+ .../blockchains/btcpayserver/default.nix      | 48 ++++++-------------
+ 1 file changed, 15 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
-index c55965054b7e..2a5f1aec2dc5 100644
---- a/pkgs/applications/blockchains/nbxplorer/default.nix
-+++ b/pkgs/applications/blockchains/nbxplorer/default.nix
-@@ -1,19 +1,6 @@
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+index a5d9432b143b..5a4c7f4e33dc 100644
+--- a/pkgs/applications/blockchains/btcpayserver/default.nix
++++ b/pkgs/applications/blockchains/btcpayserver/default.nix
+@@ -1,19 +1,7 @@
 -{ lib, stdenv, fetchFromGitHub, fetchurl, linkFarmFromDrvs, makeWrapper,
--  dotnetPackages, dotnetCorePackages
+-  dotnetPackages, dotnetCorePackages, altcoinSupport ? false
 -}:
-+{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages }:
- 
+-
 -let
 -  deps = import ./deps.nix {
 -    fetchNuGet = { name, version, sha256 }: fetchurl {
@@ -36,14 +35,16 @@ index c55965054b7e..2a5f1aec2dc5 100644
 -  };
 -  dotnetSdk = dotnetCorePackages.sdk_3_1;
 -in
--
++{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages
++, altcoinSupport ? false }:
+ 
 -stdenv.mkDerivation rec {
 +buildDotnetModule rec {
-   pname = "nbxplorer";
-   version = "2.2.11";
+   pname = "btcpayserver";
+   version = "1.2.4";
  
-@@ -24,31 +11,20 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-ZDqzkANGMdvv3e5gWCYcacUYKLJRquXRHLr8RAzT9hY=";
+@@ -24,35 +12,29 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-vjNJ08twsJ036TTFF6srOGshDpP7ZwWCGN0XjrtFT/g=";
    };
  
 -  nativeBuildInputs = [ dotnetSdk dotnetPackages.Nuget makeWrapper ];
@@ -52,7 +53,7 @@ index c55965054b7e..2a5f1aec2dc5 100644
 -    export HOME=$TMP/home
 -    export DOTNET_CLI_TELEMETRY_OPTOUT=1
 -    export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
-+  projectFile = "NBXplorer/NBXplorer.csproj";
++  projectFile = "BTCPayServer/BTCPayServer.csproj";
 +  nugetDeps = ./deps.nix;
  
 -    nuget sources Add -Name tmpsrc -Source $TMP/nuget
@@ -60,21 +61,29 @@ index c55965054b7e..2a5f1aec2dc5 100644
 +  dotnet-sdk = dotnetCorePackages.sdk_3_1;
 +  dotnet-runtime = dotnetCorePackages.aspnetcore_3_1;
  
--    dotnet restore --source $TMP/nuget NBXplorer/NBXplorer.csproj
--    dotnet publish --no-restore --output $out/share/$pname -c Release NBXplorer/NBXplorer.csproj
-+  postInstall = ''
-+    mv $out/bin/{NBXplorer,nbxplorer}
+-    dotnet restore --source $TMP/nuget ${lib.optionalString altcoinSupport ''/p:Configuration="Altcoins-Release"''} BTCPayServer/BTCPayServer.csproj
+-    dotnet publish --no-restore --output $out/share/$pname ${lib.optionalString altcoinSupport "-c Altcoins-Release"} BTCPayServer/BTCPayServer.csproj
+-  '';
++  dotnetFlags = lib.optionals altcoinSupport [ "/p:Configuration=Altcoins-Release" ];
+ 
+   # btcpayserver requires the publish directory as its working dir
+   # https://github.com/btcpayserver/btcpayserver/issues/1894
+-  installPhase = ''
+-    makeWrapper $out/share/$pname/BTCPayServer $out/bin/$pname \
+-      --set DOTNET_ROOT "${dotnetSdk}" \
+-      --run "cd $out/share/$pname"
++  preInstall = ''
++    makeWrapperArgs+=(--run "cd $out/lib/btcpayserver")
    '';
  
--  installPhase = ''
--    makeWrapper $out/share/$pname/NBXplorer $out/bin/$pname \
--      --set DOTNET_ROOT "${dotnetSdk}"
--  '';
--
 -  dontStrip = true;
--
++  postInstall = ''
++    mv $out/bin/{BTCPayServer,btcpayserver}
++  '';
+ 
    meta = with lib; {
-     description = "Minimalist UTXO tracker for HD Cryptocurrency Wallets";
+     description = "Self-hosted, open-source cryptocurrency payment processor";
+     homepage = "https://btcpayserver.org";
      maintainers = with maintainers; [ kcalvinalvin earvstedt ];
 -    license = lib.licenses.mit;
 -    platforms = lib.platforms.linux;
