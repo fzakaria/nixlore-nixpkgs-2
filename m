@@ -1,38 +1,39 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: fix file dialog crashes
-Date: Tue, 19 Oct 2021 10:19:46 +0000
-Message-ID: <142195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: fix file dialog crashes
+Date: Tue, 19 Oct 2021 10:19:47 +0000
+Message-ID: <142195.patch.dbf8fe770e88@nixpkgs.nixlore.dev>
+In-Reply-To: <142195@nixpkgs.nixlore.dev>
+References: <142195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142195/commits/dbf8fe770e88ebb607ac51d08008293badf44141
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Application routinely crashed when opening file dialogs due to missing native build input "wrapGAppsHook" similar to issue [#111368](https://github.com/NixOS/nixpkgs/issues/111368).
-
-###### Things done
-
-Added missing native build input like in PR #127273 for mailspring. This fixed the issues with file dialogs.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142195
-base-commit: a4adda08e0ed6ea9dc65d81f77777f228494458b
+ pkgs/applications/office/qownnotes/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index 1bd29b06d9b9..c2818e19f609 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -1,6 +1,7 @@
+ { mkDerivation, lib, stdenv, fetchurl
+ , qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets
+ , qtx11extras, qtwayland
++, wrapGAppsHook
+ }:
+ 
+ mkDerivation rec {
+@@ -14,7 +15,7 @@ mkDerivation rec {
+     sha256 = "2c86d66ae427bdcd16d706b982cedaa669a27340f7819fc97a8e2b24c709e74f";
+   };
+ 
+-  nativeBuildInputs = [ qmake qttools ];
++  nativeBuildInputs = [ qmake qttools wrapGAppsHook ];
+ 
+   buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
+     ++ lib.optionals stdenv.isLinux [ qtwayland ];
