@@ -1,196 +1,87 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] checkov: 1.0.674 -> 2.0.496
-Date: Tue, 19 Oct 2021 23:04:44 +0000
-Message-ID: <142264.patch.e93fbd5ed131@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.bc-python-hcl2: 0.3.11 -> 0.3.24
+Date: Tue, 19 Oct 2021 23:04:45 +0000
+Message-ID: <142264.patch.ea0a2bb3a10d@nixpkgs.nixlore.dev>
 In-Reply-To: <142264@nixpkgs.nixlore.dev>
 References: <142264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142264/commits/e93fbd5ed131a4f9a5a73b2111b378021bac3a91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142264/commits/ea0a2bb3a10d73ed53a3868f25fc30bd6a702916
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/checkov/default.nix        | 147 ++++++++++++------
- 1 file changed, 98 insertions(+), 49 deletions(-)
+ .../python-modules/bc-python-hcl2/default.nix | 30 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 8750b61c48fa..da72bbbf6ed8 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -1,75 +1,124 @@
--{ pkgs, lib, python3, fetchFromGitHub }:
--
+diff --git a/pkgs/development/python-modules/bc-python-hcl2/default.nix b/pkgs/development/python-modules/bc-python-hcl2/default.nix
+index 34eab21bf5d0..e889fff9688a 100644
+--- a/pkgs/development/python-modules/bc-python-hcl2/default.nix
++++ b/pkgs/development/python-modules/bc-python-hcl2/default.nix
+@@ -1,13 +1,17 @@
+-{ lib, buildPythonPackage, fetchPypi, nose }:
 +{ lib
-+, fetchFromGitHub
-+, python3
++, buildPythonPackage
++, fetchPypi
++, nose
 +}:
+ 
  let
--  pname = "checkov";
--  version = "1.0.674";
--  src = fetchFromGitHub {
--    owner = "bridgecrewio";
--    repo = pname;
--    rev = version;
--    sha256 = "/S8ic5ZVxA2vd/rjRPX5gslbmnULL7BSx34vgWIsheQ=";
--  };
-+  py = python3.override {
-+    packageOverrides = self: super: {
+   lark-parser = buildPythonPackage rec {
+     pname = "lark-parser";
+-    version = "0.7.8";
++    version = "0.10.1";
  
--  disabled = pkgs.python3Packages.pythonOlder "3.7";
-+      boto3 = super.boto3.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.17.112";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "1byqrffbgpp1mq62gnn3w3hnm54dfar0cwgvmkl7mrgbwz5xmdh8";
-+        };
-+      });
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "JiFeuxV+b7LudDGapERbnzt+RW4mviFc4Z/aqpAcIKQ=";
++      sha256 = "15jr4c1falvgkq664xdgamykk6waklh1psy8v3wlrg0v59hngws2";
+     };
  
--  # CheckOV only work with `dpath 1.5.0`
--  dpath = pkgs.python3Packages.buildPythonPackage rec {
--    pname = "dpath";
--    version = "1.5.0";
-+      botocore = super.botocore.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.20.112";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "1ksdjh3mwbzgqgfj58vyrhann23b9gqam8id2svmpdmmdq5vgffh";
-+        };
-+      });
- 
--    src = pkgs.python3Packages.fetchPypi {
--      inherit pname version;
--      sha256 = "SWYVtOqEI20Y4NKGEi3nSGmmDg+H4sfsZ4f/KGxINhs=";
--    };
-+      s3transfer = super.s3transfer.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.4.2";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "1cp169vz9rvng7dwbn33fgdbl3b014zpsdqsnfxxw7jm2r5jy0nb";
-+        };
-+      });
-+
-+      dpath = super.dpath.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.5.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "06rn91n2izw7czncgql71w7acsa8wwni51njw0c6s8w4xas1arj9";
-+        };
-+        doCheck = false;
-+      });
- 
--    doCheck = false;
-+    };
-   };
+     doCheck = true;
+@@ -15,11 +19,11 @@ let
  in
--python3.pkgs.buildPythonPackage rec {
--  inherit pname version disabled src;
-+with py.pkgs;
-+
-+buildPythonApplication rec {
-+  pname = "checkov";
-+  version = "2.0.496";
+ buildPythonPackage rec {
+   pname = "bc-python-hcl2";
+-  version = "0.3.11";
++  version = "0.3.24";
  
--  nativeBuildInputs = with python3.pkgs; [ setuptools-scm ];
-+  disabled = python3.pythonOlder "3.7";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "VZhI1oJ2EDZGyz3iI6/KYvJq4BGafzR+rcSgHqlUDrA=";
++    sha256 = "sha256-YsiMkTPRSKR4511csJOv9/Jf1b3TVUM7N2lInejdNrQ=";
+   };
  
--  propagatedBuildInputs = with python3.pkgs; [
--    pytest
--    coverage
--    bandit
-+  src = fetchFromGitHub {
-+    owner = "bridgecrewio";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-JDKM706z8e+e+LhZ/3bMcVkYGW+gOF2iOUYLQASlXbc=";
-+  };
-+
-+  nativeBuildInputs = with py.pkgs; [
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = with py.pkgs; [
-     bc-python-hcl2
--    deep_merge
--    tabulate
-+    boto3
-+    cachetools
-+    cloudsplaining
-     colorama
--    termcolor
--    junit-xml
-+    configargparse
-+    cyclonedx-python-lib
-+    deep_merge
-+    detect-secrets
-+    docker
-+    dockerfile-parse
-     dpath
--    pyyaml
--    boto3
-     GitPython
--    six
-     jmespath
-+    junit-xml
-+    networkx
-+    packaging
-+    policyuniverse
-+    pyyaml
-+    semantic-version
-+    tabulate
-+    termcolor
-     tqdm
-+    typing-extensions
-     update_checker
--    semantic-version
--    packaging
+   # Nose is required during build process, so can not use `checkInputs`.
+@@ -31,19 +35,23 @@ buildPythonPackage rec {
+     lark-parser
    ];
  
--  # Both of these tests are pulling from external srouces (https://github.com/bridgecrewio/checkov/blob/f03a4204d291cf47e3753a02a9b8c8d805bbd1be/.github/workflows/build.yml)
--  preCheck = ''
--    rm -rf integration_tests/*
--    rm -rf tests/terraform/*
--  '';
-+  checkInputs = with py.pkgs; [
-+    jsonschema
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
- 
--  # Wrap the executable so that the python packages are available
--  # it's just a shebang script which calls `python -m checkov "$@"`
--  postFixup = ''
--    wrapProgram $out/bin/checkov \
--      --set PYTHONPATH $PYTHONPATH
--  '';
-+  disabledTests = [
-+    # No API key available
-+    "api_key"
-+    # Requires network access
-+    "TestSarifReport"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests are pulling from external sources
-+    # https://github.com/bridgecrewio/checkov/blob/f03a4204d291cf47e3753a02a9b8c8d805bbd1be/.github/workflows/build.yml
-+    "integration_tests/"
-+    "tests/terraform/"
-+  ];
+-  pythonImportsCheck = [ "hcl2" ];
++  # This fork of python-hcl2 doesn't ship tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "checkov"
++    "hcl2"
 +  ];
  
    meta = with lib; {
--    homepage = "https://github.com/bridgecrewio/checkov";
-     description = "Static code analysis tool for infrastructure-as-code";
-+    homepage = "https://github.com/bridgecrewio/checkov";
+-    description = "A parser for HCL2 written in Python using Lark";
++    description = "Parser for HCL2 written in Python using Lark";
      longDescription = ''
--    Prevent cloud misconfigurations during build-time for Terraform, Cloudformation, Kubernetes, Serverless framework and other infrastructure-as-code-languages with Checkov by Bridgecrew.
-+      Prevent cloud misconfigurations during build-time for Terraform, Cloudformation,
-+      Kubernetes, Serverless framework and other infrastructure-as-code-languages.
+-    A parser for HCL2 written in Python using Lark.
+-    This parser only supports HCL2 and isn't backwards compatible with HCL v1.
+-    It can be used to parse any HCL2 config file such as Terraform.
++      This parser only supports HCL2 and isn't backwards compatible with HCL v1.
++      It can be used to parse any HCL2 config file such as Terraform.
      '';
-     license = licenses.asl20;
-     maintainers = with maintainers; [ anhdle14 ];
+     # Although this is the main homepage from PyPi but it is also a homepage
+     # of another PyPi package (python-hcl2). But these two are different.
+     homepage = "https://github.com/amplify-education/python-hcl2";
+     license = licenses.mit;
+-    maintainers = [ maintainers.anhdle14 ];
++    maintainers = with maintainers; [ anhdle14 ];
+   };
+ }
