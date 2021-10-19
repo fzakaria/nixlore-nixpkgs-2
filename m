@@ -1,35 +1,44 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegraf: 1.20.0 -> 1.20.2
-Date: Tue, 19 Oct 2021 08:48:29 +0000
-Message-ID: <142185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegraf: 1.20.0 -> 1.20.2
+Date: Tue, 19 Oct 2021 08:48:30 +0000
+Message-ID: <142185.patch.406d8173049a@nixpkgs.nixlore.dev>
+In-Reply-To: <142185@nixpkgs.nixlore.dev>
+References: <142185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142185/commits/406d8173049a2cfc95ed73b9c4324d618d8293ce
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/influxdata/telegraf/releases/tag/v1.20.1 + https://github.com/influxdata/telegraf/releases/tag/v1.20.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142185
-base-commit: d4c2aaab6f116a876e89c88b2bd024da0a5a6763
+ pkgs/servers/monitoring/telegraf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
+index a830cfe3427b..918aea224305 100644
+--- a/pkgs/servers/monitoring/telegraf/default.nix
++++ b/pkgs/servers/monitoring/telegraf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "telegraf";
+-  version = "1.20.0";
++  version = "1.20.2";
+ 
+   excludedPackages = "test";
+ 
+@@ -12,10 +12,10 @@ buildGoModule rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    sha256 = "sha256-whsPXevnN/Kg09hcjEAeAduLZsYbo7IvUm5z4HodwrQ=";
++    sha256 = "sha256-6XPdqTW5dP5nOfV9fdnXkyzWPYEILEx4AF61u691b6c=";
+   };
+ 
+-  vendorSha256 = "sha256-VywVlCcdOV/TdXQBa88oU9V8U4EbuYMId4aT4YAY1Wk=";
++  vendorSha256 = "sha256-7Crf2mQy0C7Fw6S7KY3bQj4Cu8GceFxoB7D2Vkv6X9U=";
+   proxyVendor = true;
+ 
+   ldflags = [
