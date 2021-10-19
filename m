@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_binutils:_2.35.1_=E2=86=92_2.35.2?=
-Date: Tue, 19 Oct 2021 05:14:40 +0000
-Message-ID: <142012.merged.1634620480@nixpkgs.nixlore.dev>
+Date: Tue, 19 Oct 2021 05:18:37 +0000
+Message-ID: <142012.c946374940@nixpkgs.nixlore.dev>
 In-Reply-To: <142012@nixpkgs.nixlore.dev>
 References: <142012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142012#issuecomment-946374940
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fa5ad84c00e59207a469ee7c484fc279dbdac724.
+Thanks for all the help, :crossed_fingers: that this goes as smoothly as possible. :3
