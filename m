@@ -1,67 +1,71 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] coqPackages.deriving: init at 0.1.0
-Date: Tue, 19 Oct 2021 19:58:29 +0000
-Message-ID: <142247.patch.04cdf3f5e892@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.extructures: init at 0.3.0
+Date: Tue, 19 Oct 2021 19:58:30 +0000
+Message-ID: <142247.patch.eb9860db57cb@nixpkgs.nixlore.dev>
 In-Reply-To: <142247@nixpkgs.nixlore.dev>
 References: <142247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142247/commits/04cdf3f5e892563120d1735b5c94e4f0742e9c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142247/commits/eb9860db57cb6a780264e5c12d2c8568eab2036f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/deriving/default.nix          | 29 +++++++++++++++++++
+ .../coq-modules/extructures/default.nix       | 33 +++++++++++++++++++
  pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/coq-modules/deriving/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/extructures/default.nix
 
-diff --git a/pkgs/development/coq-modules/deriving/default.nix b/pkgs/development/coq-modules/deriving/default.nix
+diff --git a/pkgs/development/coq-modules/extructures/default.nix b/pkgs/development/coq-modules/extructures/default.nix
 new file mode 100644
-index 000000000000..5f5723870938
+index 000000000000..c34fa76f6e05
 --- /dev/null
-+++ b/pkgs/development/coq-modules/deriving/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/coq-modules/extructures/default.nix
+@@ -0,0 +1,33 @@
 +{ lib, mkCoqDerivation, coq, version ? null
 +, ssreflect
++, deriving
 +}:
 +with lib;
 +
-+mkCoqDerivation {
-+  pname = "deriving";
++(mkCoqDerivation {
++  pname = "extructures";
 +  owner = "arthuraa";
 +
 +  inherit version;
 +  defaultVersion = with versions; switch coq.coq-version [
-+    { case = range "8.11" "8.14"; out = "0.1.0"; }
++    { case = range "8.11" "8.14"; out = "0.3.0"; }
++    { case = range "8.10" "8.12"; out = "0.2.2"; }
 +  ] null;
 +
 +  releaseRev = v: "v${v}";
 +
-+  release."0.1.0".sha256 = "sha256:11crnjm8hyis1qllkks3d7r07s1rfzwvyvpijya3s6iqfh8c7xwh";
++  release."0.3.0".sha256 = "sha256:14rm0726f1732ldds495qavg26gsn30w6dfdn36xb12g5kzavp38";
++  release."0.2.2".sha256 = "sha256:1clzza73gccy6p6l95n6gs0adkqd3h4wgl4qg5l0qm4q140grvm7";
 +
 +  propagatedBuildInputs = [ ssreflect ];
 +
-+  mlPlugin = true;
-+
 +  meta = {
-+    description = "Generic instances of MathComp classes";
++    description = "Finite data structures with extensional reasoning";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.vbgl ];
 +  };
 +
-+}
++}).overrideAttrs (o: {
++  propagatedBuildInputs = o.propagatedBuildInputs
++  ++ optional (versionAtLeast o.version "0.3.0") deriving;
++})
 diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index dc657ab1df5b..a8d5a69ecd72 100644
+index a8d5a69ecd72..2a8b4cf138fa 100644
 --- a/pkgs/top-level/coq-packages.nix
 +++ b/pkgs/top-level/coq-packages.nix
-@@ -37,6 +37,7 @@ let
-       coqtail-math = callPackage ../development/coq-modules/coqtail-math {};
-       coquelicot = callPackage ../development/coq-modules/coquelicot {};
-       corn = callPackage ../development/coq-modules/corn {};
-+      deriving = callPackage ../development/coq-modules/deriving {};
+@@ -40,6 +40,7 @@ let
+       deriving = callPackage ../development/coq-modules/deriving {};
        dpdgraph = callPackage ../development/coq-modules/dpdgraph {};
        equations = callPackage ../development/coq-modules/equations { };
++      extructures = callPackage ../development/coq-modules/extructures { };
        fiat_HEAD = callPackage ../development/coq-modules/fiat/HEAD.nix {};
+       flocq = callPackage ../development/coq-modules/flocq {};
+       fourcolor = callPackage ../development/coq-modules/fourcolor {};
