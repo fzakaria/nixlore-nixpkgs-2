@@ -1,15 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: 0.3.2 -> 0.3.6
-Date: Tue, 19 Oct 2021 07:20:33 +0000
-Message-ID: <141787.c946433954@nixpkgs.nixlore.dev>
-In-Reply-To: <141787@nixpkgs.nixlore.dev>
-References: <141787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix `netlify-cli` and add test
+Date: Tue, 19 Oct 2021 07:35:08 +0000
+Message-ID: <141799.c946443285@nixpkgs.nixlore.dev>
+In-Reply-To: <141799@nixpkgs.nixlore.dev>
+References: <141799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141787#issuecomment-946433954
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141799#issuecomment-946443285
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Thank you for your review. I've addressed all comments, rebased on master and built again. Is there anything else left to do?
+> ...
+
+@SuperSandro2000 are you implying that you're going to work with Sander to fix https://github.com/svanderburg/node2nix/issues/233? That's awesome!
