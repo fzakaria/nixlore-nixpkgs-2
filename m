@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.wakeonlan: 2.0.1 -> 2.1.0
-Date: Tue, 19 Oct 2021 11:09:03 +0000
-Message-ID: <142192.c946616961@nixpkgs.nixlore.dev>
-In-Reply-To: <142192@nixpkgs.nixlore.dev>
-References: <142192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.15.1 -> 1.15.2
+Date: Tue, 19 Oct 2021 11:09:09 +0000
+Message-ID: <142197.c946617015@nixpkgs.nixlore.dev>
+In-Reply-To: <142197@nixpkgs.nixlore.dev>
+References: <142197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142192#issuecomment-946616961
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142197#issuecomment-946617015
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI the basic evaluation check failure should be fixed in #142193.
+Thanks @bobby285271
+I think I'll just close it in favor of #142201 now :sweat_smile:
