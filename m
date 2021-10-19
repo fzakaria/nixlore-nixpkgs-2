@@ -1,15 +1,15 @@
-From: "eliasvasylenko" <eliasvasylenko@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eclipse derivations are not properly isolated in their plugin selection
-Date: Tue, 19 Oct 2021 09:39:55 +0000
-Message-ID: <142190.c946539247@nixpkgs.nixlore.dev>
-In-Reply-To: <142190@nixpkgs.nixlore.dev>
-References: <142190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 2.5.0 -> 2.6.0
+Date: Tue, 19 Oct 2021 09:57:51 +0000
+Message-ID: <142188.merged.1634637471@nixpkgs.nixlore.dev>
+In-Reply-To: <142188@nixpkgs.nixlore.dev>
+References: <142188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142190#issuecomment-946539247
-X-GitHub-Login: eliasvasylenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142188
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I reckon this issue would be subsumed by a solution for #142191 as that issue requires more significant changes and touches on some of the same areas. But I created a separate issue to A) provide more motivation for #142191, and B) in case #142191 gets shot down in which case this will need addressing separately.
+Merged into master as ab57b395a772c1a7af9b8ee37685d8656ea7baf5.
