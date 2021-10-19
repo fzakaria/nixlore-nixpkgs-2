@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.9.2 -> 0.9.3
-Date: Tue, 19 Oct 2021 15:37:41 +0000
-Message-ID: <142101.merged.1634657861@nixpkgs.nixlore.dev>
-In-Reply-To: <142101@nixpkgs.nixlore.dev>
-References: <142101@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_android-studio:_2020.3.1.24_=E2=86=92_2020.3.1.?= =?utf-8?q?25?=
+Date: Tue, 19 Oct 2021 15:46:44 +0000
+Message-ID: <142092.c946857015@nixpkgs.nixlore.dev>
+In-Reply-To: <142092@nixpkgs.nixlore.dev>
+References: <142092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142101
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142092#issuecomment-946857015
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34590eea1ec939eaa7973a16a5623416d8824e97.
+in this pr, can be done in the same commit as the update
