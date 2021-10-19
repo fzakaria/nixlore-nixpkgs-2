@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pprof: 2018-08-15 -> 2021-09-30
-Date: Mon, 18 Oct 2021 14:14:00 +0000
-Message-ID: <138721.merged.1634566440@nixpkgs.nixlore.dev>
-In-Reply-To: <138721@nixpkgs.nixlore.dev>
-References: <138721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-fast-export: 200213 -> 210917
+Date: Tue, 19 Oct 2021 10:05:29 +0000
+Message-ID: <138624.c946572902@nixpkgs.nixlore.dev>
+In-Reply-To: <138624@nixpkgs.nixlore.dev>
+References: <138624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138721
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138624#issuecomment-946572902
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f158eebe8468b0f7131f6bbf41f81341ad473b.
+Duplicate PR #142046 now merged.
