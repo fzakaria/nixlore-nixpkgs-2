@@ -1,23 +1,24 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: displaycal-3.8.9.3 depends on broken python2.7-Pillow-6.2.2
-Date: Mon, 11 Oct 2021 17:09:22 +0000
-Message-ID: <124590.c940204901@nixpkgs.nixlore.dev>
-In-Reply-To: <124590@nixpkgs.nixlore.dev>
-References: <124590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
+Date: Tue, 19 Oct 2021 12:59:38 +0000
+Message-ID: <124556.rc731839190@nixpkgs.nixlore.dev>
+In-Reply-To: <124556.patch.d5e028a441dd@nixpkgs.nixlore.dev>
+References: <124556@nixpkgs.nixlore.dev> <124556.patch.d5e028a441dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124590#issuecomment-940204901
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r731839190
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Statements from the developer:
-- https://discuss.pixls.us/t/rip-displaycal/21775/8
-- https://discuss.pixls.us/t/rip-displaycal/21775/75
+> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
+> @@ -1,3 +1,12 @@
+> +# Assert that FILE exists and is executable
+> +#
+> +# assertExecutable FILE
+> +assertExecutable() {
+> +    local file="$1"
+> +    [[ -f "$file" && -x "$file" ]] || \
 
-An inactive fork: https://github.com/RomanHargrave/displaycal
-
-People have created a Flatpak to keep using it: https://flathub.org/apps/details/net.displaycal.DisplayCAL
-
-The best option seem to keep using this insecure package until a new version is available, which could take a long time, since the one maintainer has other priorities and don't accept contributions. A good initiative would be a community fork.
+Should this fail if the file is a symlink?
