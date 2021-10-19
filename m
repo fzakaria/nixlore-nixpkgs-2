@@ -1,13 +1,13 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/49] Generate tiny compiled binary for wrapping executables
-Date: Tue, 19 Oct 2021 13:25:42 +0000
-Message-ID: <124556.rc731863856@nixpkgs.nixlore.dev>
+Date: Tue, 19 Oct 2021 14:17:34 +0000
+Message-ID: <124556.rc731917143@nixpkgs.nixlore.dev>
 In-Reply-To: <124556.rc731839190@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev> <124556.rc731839190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r731863856
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556#discussion_r731917143
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,15 +21,21 @@ Content-Transfer-Encoding: 8bit
 > +    local file="$1"
 > +    [[ -f "$file" && -x "$file" ]] || \
 
-This assertion is identical to the one in makeWrapper.
+> Is there a reason we might want to disallow wrapping symlinks?
 
-On my Linux-machine, I have:
+I don't think so, unless we wish that symlinks will be followed, i.e:
+```diff
+diff --git i/pkgs/build-support/setup-hooks/make-binary-wrapper.sh w/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
+index bb9b5f453d1..c6fc00f1813 100644
+--- i/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
++++ w/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
+@@ -124,7 +124,7 @@ makeCWrapper() {
+     # shellcheck disable=SC2086
+     [ -z "$flagsBefore" ] || main="$main"${main:+$'\n'}$(addFlags $flagsBefore)$'\n'$'\n'
+     main="$main    argv[0] = \"${argv0:-${executable}}\";"$'\n'
+-    main="$main    return execv(\"${executable}\", argv);"$'\n'
++    main="$main    return execv(\"$(readlink ${executable})\", argv);"$'\n'
+ 
+     printf '%s\n' "#include <unistd.h>"
+     printf '%s\n' "#include <stdlib.h>"
 ```
-lrwxrwxrwx 1 root root     7 May 24 14:50 /usr/bin/python -> python3
-lrwxrwxrwx 1 root root     9 May 24 14:50 /usr/bin/python3 -> python3.9
--rwxr-xr-x 1 root root 14168 May 24 14:50 /usr/bin/python3.9
-```
-
-Wrapping `/usr/bin/python` (symlink) seems to work fine on my machine, and passes the assertion.
-
-Is there a reason we might want to disallow wrapping symlinks?
