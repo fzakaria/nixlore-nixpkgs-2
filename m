@@ -1,23 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-daemon systemd unit security
-Date: Tue, 19 Oct 2021 07:57:21 +0000
-Message-ID: <141991.c946458130@nixpkgs.nixlore.dev>
-In-Reply-To: <141991@nixpkgs.nixlore.dev>
-References: <141991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snis: init at 20211017
+Date: Tue, 19 Oct 2021 08:07:17 +0000
+Message-ID: <142034.rc731600708@nixpkgs.nixlore.dev>
+In-Reply-To: <142034.patch.2c3ee2223917@nixpkgs.nixlore.dev>
+References: <142034@nixpkgs.nixlore.dev> <142034.patch.2c3ee2223917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141991#issuecomment-946458130
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142034#discussion_r731600708
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I don't even know if this would help much as attacking the build daemon itself probably could lead to full compromise and attacking the daemon that writes to the store would probably also lead to a full compromise.
+> diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +, sox
+> +, libopus
+> +, openscad
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "snis_launcher";
+> +  version = "20211017";
 
-Well, if you split things, there is protocol handling daemon (exposed to untrusted input, needs version negotiation for upgrade path reasons, can do nothing on its own), store writing daemon (can in principle damage _preexisting_ paths, has quite restricted protocol and no longer needs version negotiation, sandboxed from network stuff and such), build spawning daemon (at least no more version negotiation, can only write temporary things and not alter the past, maybe hashing the entire input of build-spawning daemon could be done by yet another very simple daemon to exclude wrongly-building-critical-paths without changing hash).
-
-You probably gain something by sufficient amount of work. But it's quite a lot of work.
-
->Maybe it would reduce the attack surface minimally but I don't really know. Also as you said it would increase the complexity.
->
->Actually I think this is a pretty hard problem as the attack surface seems comparably large.
+```suggestion
+  version = "2021-10-17";
+```
