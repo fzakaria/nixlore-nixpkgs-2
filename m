@@ -1,16 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {btcpayserver,nbxplorer}: use buildDotnetModule
-Date: Wed, 20 Oct 2021 20:08:38 +0000
-Message-ID: <142218.c947998203@nixpkgs.nixlore.dev>
-In-Reply-To: <142218@nixpkgs.nixlore.dev>
-References: <142218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linkerd: fix updateScript 5th attempt
+Date: Wed, 20 Oct 2021 20:08:48 +0000
+Message-ID: <142411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142218#issuecomment-947998203
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142411
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+linkerd: fix updateScript 5th attempt
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+I have high hopes for this fix.
+
+Error logs at:
+https://r.ryantm.com/log/updatescript/linkerd_edge/2021-10-20.log
+
+But the solution here is obviously right. It will work. Did I tell you I have high hopes for this fix?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142411
+base-commit: 8b056e32cdd32feb2bed2a6b25800620e4305239
