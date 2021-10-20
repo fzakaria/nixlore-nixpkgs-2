@@ -1,23 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
-Date: Wed, 20 Oct 2021 21:03:44 +0000
-Message-ID: <142368.rc733144621@nixpkgs.nixlore.dev>
-In-Reply-To: <142368.r784986590@nixpkgs.nixlore.dev>
-References: <142368@nixpkgs.nixlore.dev> <142368.r784986590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lsassy: 3.0.0 -> 3.0.3
+Date: Wed, 20 Oct 2021 21:04:52 +0000
+Message-ID: <142423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733144621
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142423
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/codec2/default.nix b/pkgs/development/libraries/codec2/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "codec2";
-> -  version = "1.0.0";
-> +  version = "1.0.1";
+###### Motivation for this change
+Update to latest upstream release 3.0.3
 
-This update is part of a separate PR (https://github.com/NixOS/nixpkgs/pull/142377). No need to update it here also.
+Change log: https://github.com/Hackndo/lsassy/releases/tag/v3.0.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142423
+base-commit: cc2e4d29ee19a5364e0f8a7e07582763f4b5bbba
