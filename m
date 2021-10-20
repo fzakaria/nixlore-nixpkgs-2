@@ -1,24 +1,34 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Nvidia GBM patches for Sway
-Date: Wed, 20 Oct 2021 17:50:05 +0000
-Message-ID: <142234.c947899879@nixpkgs.nixlore.dev>
-In-Reply-To: <142234@nixpkgs.nixlore.dev>
-References: <142234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-tui: init at unstable-2021-10-20
+Date: Wed, 20 Oct 2021 18:00:14 +0000
+Message-ID: <142391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142234#issuecomment-947899879
-X-GitHub-Login: tadeokondrak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142391
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> all the relevant patches
+###### Motivation for this change
 
-What are the relevant patches?
+###### Things done
 
-> Though Sway developers reject to support the proprietary driver
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-My understanding is that they will close issues about anything relating to using the proprietary drivers, and that they will not accept driver-specific code.
-If the NVIDIA driver implements things that Sway needs, Sway will work. The latest version of the driver supposedly does.
-
-It looks like the NVIDIA forum post you linked to shows installing pre-release versions of libraries. Nixpkgs generally doesn't have pre-release versions of packages, so it will likely work once every library update necessary is released and is updated in Nixpkgs.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142391
+base-commit: 06078e865d08b729a041ac63de10937da9886f88
