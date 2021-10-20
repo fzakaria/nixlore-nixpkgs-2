@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swaylock-fancy: 2020-02-22 -> 2021-10-11
-Date: Wed, 20 Oct 2021 20:19:14 +0000
-Message-ID: <142337.merged.1634761154@nixpkgs.nixlore.dev>
-In-Reply-To: <142337@nixpkgs.nixlore.dev>
-References: <142337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
+Date: Wed, 20 Oct 2021 20:19:22 +0000
+Message-ID: <142412.c948005545@nixpkgs.nixlore.dev>
+In-Reply-To: <142412@nixpkgs.nixlore.dev>
+References: <142412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142337
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#issuecomment-948005545
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2921a9a7d3679bfd658118bd1640940646d375af.
+/cc @Ma27 (_eventually_ useful in the context of https://github.com/NixOS/rfcs/pull/108)
+> containers with only the requisite store paths for that system instead of mounting the full /nix/store.
