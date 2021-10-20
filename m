@@ -1,15 +1,38 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "pimeys" <pimeys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Nvidia GBM patches for Sway
-Date: Wed, 20 Oct 2021 18:56:06 +0000
-Message-ID: <142234.c947948348@nixpkgs.nixlore.dev>
-In-Reply-To: <142234@nixpkgs.nixlore.dev>
-References: <142234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-prisma: init at 2021-10-20
+Date: Wed, 20 Oct 2021 18:56:53 +0000
+Message-ID: <142397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142234#issuecomment-947948348
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142397
+X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already `programs.sway.extraOptions` (NixOS) and `extraOptions` (wrapper). That should be enough as Nvidia is unsupported (except nouveau).
+###### Motivation for this change
+
+A vim/neovim plugin for Prisma data model syntax hilight, indent and autocomplete.
+
+https://github.com/pantharshit00/vim-prisma
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142397
+base-commit: c9c534493015bb07051f9f832e313719fcc9d9bd
