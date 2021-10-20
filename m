@@ -1,44 +1,105 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] doc: add systemd chapter
-Date: Wed, 20 Oct 2021 02:06:21 +0000
-Message-ID: <142282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] doc: add systemd chapter
+Date: Wed, 20 Oct 2021 02:06:22 +0000
+Message-ID: <142282.patch.3ef13777f2ce@nixpkgs.nixlore.dev>
+In-Reply-To: <142282@nixpkgs.nixlore.dev>
+References: <142282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282/commits/3ef13777f2cebdf71b0ee3ec7be312574310d6ad
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Systemd has many features, some useful to create modules, but most features are hard to discover and use if you don't already know about them. This is an attempt at covering the basics that are useful in nixpkgs
-see https://github.com/NixOS/nixpkgs/issues/102397 for more details.
-
-Please note that this is still an overview, I would like feedback on
-- Potential secctions that you think are important but you feel are missing
-- Better order of the section to create a more natural flow.
-- Better place to put that documentation ?
-
-I will populate each sections shortly, ideally there is consensus on the sections and their order before that.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142282
-base-commit: ce4181027814af6c25273057c1ee63c71923d7a7
+ doc/manual.xml               |  1 +
+ doc/using/systemd.chapter.md | 67 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 doc/using/systemd.chapter.md
+
+diff --git a/doc/manual.xml b/doc/manual.xml
+index b43021d85ca5..19bb52851795 100644
+--- a/doc/manual.xml
++++ b/doc/manual.xml
+@@ -11,6 +11,7 @@
+   <xi:include href="using/configuration.chapter.xml" />
+   <xi:include href="using/overlays.chapter.xml" />
+   <xi:include href="using/overrides.chapter.xml" />
++  <xi:include href="using/systemd.chapter.xml" />
+   <xi:include href="functions.xml" />
+  </part>
+  <part>
+diff --git a/doc/using/systemd.chapter.md b/doc/using/systemd.chapter.md
+new file mode 100644
+index 000000000000..166259f35e64
+--- /dev/null
++++ b/doc/using/systemd.chapter.md
+@@ -0,0 +1,67 @@
++# Systemd  {#chap-systemd}
++
++From the [project's webpage](https://systemd.io/)
++```
++systemd is a suite of basic building blocks for a Linux system. It provides a system and service manager that runs as PID 1 and starts the rest of the system.
++
++systemd provides aggressive parallelization capabilities, uses socket and D-Bus activation for starting services, offers on-demand starting of daemons, keeps track of processes using Linux control groups, maintains mount and automount points, and implements an elaborate transactional dependency-based service control logic. systemd supports SysV and LSB init scripts and works as a replacement for sysvinit.
++
++Other parts include a logging daemon, utilities to control basic system configuration like the hostname, date, locale, maintain a list of logged-in users and running containers and virtual machines, system accounts, runtime directories and settings, and daemons to manage simple network configuration, network time synchronization, log forwarding, and name resolution.
++```
++
++Index
++
++- usage in modules
++  - Starting a service
++    [ref](https://man.archlinux.org/man/systemd.service.5.en)
++  - Handling dependencies
++    Talk about `requires` `wants` `after` `partOf` and the likes
++    [ref](https://man.archlinux.org/man/systemd.unit.5#%5BUNIT%5D_SECTION_OPTIONS)
++  - Environment
++    Talk about `environment` how to use it and not passing secrets
++    [ref](https://man.archlinux.org/man/systemd.exec.5.en#ENVIRONMENT)
++  - Managing state
++    Talk about StateDir RunDir WorkingDir and when to use each
++  - Initialisation of state and dependents (e.g. database)
++    Talk about adding a systemd service to handle database initialisation
++  - Database management
++    Talk about connection via a unix socket for more performance and reduced secret management
++  - Managing secrets
++    Talk about LoadCredential and how to use it
++    [ref](https://man.archlinux.org/man/systemd.exec.5.en#CREDENTIALS)
++  - Security and principle of least privilege
++    Talk about `DynamicUser` and user management
++    [ref](https://man.archlinux.org/man/systemd.exec.5.en#USER/GROUP_IDENTITY)
++  - Template units
++    Show an example and explain why you would use them
++  - Advanced topics
++    - Capabilities
++    [ref](https://man.archlinux.org/man/systemd.exec.5.en#CAPABILITIES)
++    - Socket activation for zero downtime deploys
++
++- cli usage
++- Additional resources
++
++## cli usage {#sec-systemd-cli-usage}
++
++This section aims to list most commonly used systemd commands when using NixOS. See the [Additonal resources section](#sec-systemd-additional-resources) for more information.
++
++- list all running services `systemctl`
++- list install unit files `systemctl list-unit-files`
++- see the status of a service `systemctl status example.service`
++
++[systemctl man page](https://man.archlinux.org/man/systemctl.1.en)
++
++Journalctl is the main program to view logs for services
++
++- view logs of failed services `journalctl -xeu`
++- view logs of a particular failed service `journalctl -xeu example.service`
++
++[journalctl man page](https://man.archlinux.org/man/journalctl.1.en)
++
++## Additional resources {#sec-systemd-additional-resources}
++
++[Systemd official website](https://systemd.io/)
++[Wikipedia](https://en.wikipedia.org/wiki/Systemd)
++[Debian](https://wiki.debian.org/systemd)
++[Systemd announcement from Lennart Poettering (one of the 2 original developpers of systemd)](http://0pointer.de/blog/projects/systemd.html)
