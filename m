@@ -1,17 +1,15 @@
-From: "rkitover" <rkitover@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need guidance for fixing dict network dictionary lookup for users properly.
-Date: Wed, 20 Oct 2021 14:20:56 +0000
-Message-ID: <142363.c947716082@nixpkgs.nixlore.dev>
-In-Reply-To: <142363@nixpkgs.nixlore.dev>
-References: <142363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonelib-gfx: 4.6.6 -> 4.7.0
+Date: Wed, 20 Oct 2021 14:25:10 +0000
+Message-ID: <142259.c947720194@nixpkgs.nixlore.dev>
+In-Reply-To: <142259@nixpkgs.nixlore.dev>
+References: <142259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142363#issuecomment-947716082
-X-GitHub-Login: rkitover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142259#issuecomment-947720194
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have created a wiki page for now:
-
-https://nixos.wiki/wiki/Dict
+@orivej
