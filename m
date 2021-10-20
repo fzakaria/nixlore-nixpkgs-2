@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ipe: add desktop file
-Date: Wed, 20 Oct 2021 11:01:55 +0000
-Message-ID: <141879.merged.1634727715@nixpkgs.nixlore.dev>
-In-Reply-To: <141879@nixpkgs.nixlore.dev>
-References: <141879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qtile: enable wayland backend
+Date: Wed, 20 Oct 2021 11:04:07 +0000
+Message-ID: <141866.c947558747@nixpkgs.nixlore.dev>
+In-Reply-To: <141866@nixpkgs.nixlore.dev>
+References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#issuecomment-947558747
+X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9842fa819c6b0ecf7508aa7bf9e46b45d72488.
+Thanks! 
+
+Does `./result/bin/qtile start -b wayland` work for you? I'm getting a segfault, not sure what's going on
