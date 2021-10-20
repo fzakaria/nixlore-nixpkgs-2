@@ -1,19 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modules/nix-daemon: Replace daemon(IO)NiceLevel options
-Date: Wed, 20 Oct 2021 08:42:00 +0000
-Message-ID: <138741.c947454012@nixpkgs.nixlore.dev>
-In-Reply-To: <138741@nixpkgs.nixlore.dev>
-References: <138741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.2.3337 -> 8.2.3451
+Date: Wed, 20 Oct 2021 12:54:49 +0000
+Message-ID: <138870.r784443991@nixpkgs.nixlore.dev>
+In-Reply-To: <138870@nixpkgs.nixlore.dev>
+References: <138870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138741#issuecomment-947454012
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138870#pullrequestreview-784443991
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thank you. I moved it to rl-2111.section.md and reduced it a bit.
-> 
-> It seems that the lines are put under the `## Other Notable Changes` As the change is incompatible, `## Backward Incompatibilities` would be a better place. Just move them to the bottom of `Backward Incompatibilities` (above `## Other Notable Changes`)
+Approved.
 
-Sorry about that. Moved it to the correct place.
+Change LGTM, tested editing a file with the new vim.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>
