@@ -1,17 +1,20 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: add systemd chapter
-Date: Wed, 20 Oct 2021 15:23:01 +0000
-Message-ID: <142282.c947776262@nixpkgs.nixlore.dev>
-In-Reply-To: <142282@nixpkgs.nixlore.dev>
-References: <142282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] pgsync: 0.6.7 -> 0.6.8
+Date: Wed, 20 Oct 2021 15:25:05 +0000
+Message-ID: <142378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#issuecomment-947776262
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142378
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada thanks for starting this!
+Bot-based backport to `release-21.05`, triggered by a label in #139932.
 
-Can you make the PR a draft until it is ready to merge?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142378
+base-commit: f46390a8733096606e1ff18f393609769fa72d39
