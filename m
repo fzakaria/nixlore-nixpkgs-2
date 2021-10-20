@@ -1,19 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.45.0 -> 1.45.1
-Date: Wed, 20 Oct 2021 20:50:24 +0000
-Message-ID: <142410.r784981742@nixpkgs.nixlore.dev>
-In-Reply-To: <142410@nixpkgs.nixlore.dev>
-References: <142410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: fix updateScript 5th attempt
+Date: Wed, 20 Oct 2021 20:55:17 +0000
+Message-ID: <142411.merged.1634763317@nixpkgs.nixlore.dev>
+In-Reply-To: <142411@nixpkgs.nixlore.dev>
+References: <142411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142410#pullrequestreview-784981742
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142411
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Running on my server and it works.
-
-Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
+Merged into master as 47740ac4e6b0078b273ac53a297524fc8283e434.
