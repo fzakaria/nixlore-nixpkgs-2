@@ -1,15 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iwd: workaround for race condition where wlan device disappears
-Date: Wed, 20 Oct 2021 01:03:41 +0000
-Message-ID: <141877.c947221454@nixpkgs.nixlore.dev>
-In-Reply-To: <141877@nixpkgs.nixlore.dev>
-References: <141877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xinit: fix cross-compiling
+Date: Wed, 20 Oct 2021 02:51:05 +0000
+Message-ID: <141903.c947274533@nixpkgs.nixlore.dev>
+In-Reply-To: <141903@nixpkgs.nixlore.dev>
+References: <141903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141877#issuecomment-947221454
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141903#issuecomment-947274533
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @Mic92 and @dtzWill as module maintainers
+mesa cross will be fixed by https://github.com/NixOS/nixpkgs/pull/138569 (in staging https://nixpk.gs/pr-tracker.html?pr=138569)
+
+i tested `nix build ".#pkgsCross.aarch64-multiplatform.xorg.xinit"` on staging with this pr applied and it worked
+
+
+ignore the error i posted, i built in the wrong nixpkgs.
