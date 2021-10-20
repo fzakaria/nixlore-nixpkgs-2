@@ -1,36 +1,38 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] vim: 8.2.2567 -> 8.2.3451
-Date: Wed, 20 Oct 2021 13:06:12 +0000
-Message-ID: <142355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vim: 8.2.2567 -> 8.2.3337
+Date: Wed, 20 Oct 2021 13:06:13 +0000
+Message-ID: <142355.patch.c2bdd22e9d3f@nixpkgs.nixlore.dev>
+In-Reply-To: <142355@nixpkgs.nixlore.dev>
+References: <142355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142355/commits/c2bdd22e9d3ffb4fa2d99a01a6c0b9d4f8e9a98b
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backporting security fix in #138870 
 (cherry picked from commit b40c96c34050f642ef9d199405493e897a7d7335)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142355
-base-commit: eec1992f346e0d48649d3bc6b5ef07070cf46147
+ pkgs/applications/editors/vim/common.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 71e7be66b1eb..89d49f5e6285 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "8.2.2567";
++  version = "8.2.3337";
+ 
+   src = fetchFromGitHub {
+     owner = "vim";
+     repo = "vim";
+     rev = "v${version}";
+-    sha256 = "sha256-FS3TZX7FKnnNpGYKbng2LIfWA9z2jqg7d2HC6t3xYTU=";
++    sha256 = "sha256-iwSGcLeqXH0bVIXEI5OnotG88Uv8ntycisD9EcHjz/c=";
+   };
+ 
+   enableParallelBuilding = true;
