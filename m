@@ -1,38 +1,35 @@
-From: "Paul-Nicolas Madelaine" <pnm@pnm.tf>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fstar: 2021.09.30 -> 2021.10.16
-Date: Wed, 20 Oct 2021 15:55:12 +0000
-Message-ID: <142382.patch.862c6390f97e@nixpkgs.nixlore.dev>
-In-Reply-To: <142382@nixpkgs.nixlore.dev>
-References: <142382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-10-16 -> 2021-10-20
+Date: Wed, 20 Oct 2021 16:08:44 +0000
+Message-ID: <142343.r784708014@nixpkgs.nixlore.dev>
+In-Reply-To: <142343@nixpkgs.nixlore.dev>
+References: <142343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142382/commits/862c6390f97e75fa280a0b37ebac9db72fd7dae4
-X-GitHub-Login: pnmadelaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142343#pullrequestreview-784708014
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/fstar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-index a8a7e2076c1c..9c25f9ec94a5 100644
---- a/pkgs/development/compilers/fstar/default.nix
-+++ b/pkgs/development/compilers/fstar/default.nix
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "fstar";
--  version = "2021.09.30";
-+  version = "2021.10.16";
- 
-   src = fetchFromGitHub {
-     owner = "FStarLang";
-     repo = "FStar";
-     rev = "v${version}";
--    sha256 = "gqy9iaLZlTyv9ufHrUG87ta2xyc1OaZ/KRGhAzB+wsQ=";
-+    sha256 = "03b693s7s7dzflv5qkf61gd8ji9bn6fq4pxd8pd3a6ppkwj6b5vc";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+Looks good to me 
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-142343]$ ./results/exploitdb/bin/searchsploit "Mitsubishi Electric & INEA SmartRTU"
+[i] Found (#1): /nix/store/g6q1zfj1gzshwh7f8d85cqk0186cgp4z-exploitdb-2021-10-20/share/exploitdb/files_exploits.csv
+[i] To remove this message, please edit "/nix/store/g6q1zfj1gzshwh7f8d85cqk0186cgp4z-exploitdb-2021-10-20/share/exploitdb/.searchsploit_rc" for "files_exploits.csv" (package_array: exploitdb)
+
+[i] Found (#1): /nix/store/g6q1zfj1gzshwh7f8d85cqk0186cgp4z-exploitdb-2021-10-20/share/exploitdb/files_shellcodes.csv
+[i] To remove this message, please edit "/nix/store/g6q1zfj1gzshwh7f8d85cqk0186cgp4z-exploitdb-2021-10-20/share/exploitdb/.searchsploit_rc" for "files_shellcodes.csv" (package_array: exploitdb)
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+ Exploit Title                                                                                                                                                  |  Path
+---------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+Mitsubishi Electric & INEA SmartRTU - Reflected Cross-Site Scripting (XSS)                                                                                      | hardware/webapps/50423.txt
+Mitsubishi Electric & INEA SmartRTU - Source Code Disclosure                                                                                                    | hardware/webapps/50422.txt
+---------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------
+Shellcodes: No Results
+```
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
