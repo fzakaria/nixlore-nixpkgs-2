@@ -1,17 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubecfg: add -s, -w and version to ldflags
-Date: Wed, 20 Oct 2021 12:44:38 +0000
-Message-ID: <142320.r784431675@nixpkgs.nixlore.dev>
-In-Reply-To: <142320@nixpkgs.nixlore.dev>
-References: <142320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncio-nats-client: disable failing tests
+Date: Wed, 20 Oct 2021 12:50:05 +0000
+Message-ID: <142352.c947633431@nixpkgs.nixlore.dev>
+In-Reply-To: <142352@nixpkgs.nixlore.dev>
+References: <142352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142320#pullrequestreview-784431675
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142352#issuecomment-947633431
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 142352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+  2 packages built:
+
+- python38Packages.asyncio-nats-client
+- python39Packages.asyncio-nats-client
