@@ -1,15 +1,30 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: fix updateScript 5th attempt
-Date: Wed, 20 Oct 2021 20:55:40 +0000
-Message-ID: <142358.merged.1634763340@nixpkgs.nixlore.dev>
-In-Reply-To: <142358@nixpkgs.nixlore.dev>
-References: <142358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
+Date: Wed, 20 Oct 2021 20:56:00 +0000
+Message-ID: <142368.rc733139316@nixpkgs.nixlore.dev>
+In-Reply-To: <142368.patch.932c1bca7c0f@nixpkgs.nixlore.dev>
+References: <142368@nixpkgs.nixlore.dev> <142368.patch.932c1bca7c0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142358
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733139316
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4315b80ac3a2b8d16e2a35cf736ef5248a973786.
+> diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    lpcnetfreedv
+> +    portaudio
+> +    speexdsp
+> +    hamlib
+> +    wxGTK31-gtk3
+> +  ];
+> +
+> +  cmakeFlags = [ "-DUSE_INTERNAL_CODEC2:BOOL=FALSE"
+
+```suggestion
+  cmakeFlags = [ 
+    "-DUSE_INTERNAL_CODEC2:BOOL=FALSE"
+```
