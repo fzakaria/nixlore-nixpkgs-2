@@ -1,27 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: add systemd chapter
-Date: Wed, 20 Oct 2021 15:35:42 +0000
-Message-ID: <142282.rc732906098@nixpkgs.nixlore.dev>
-In-Reply-To: <142282.rc732893113@nixpkgs.nixlore.dev>
-References: <142282@nixpkgs.nixlore.dev> <142282.rc732893113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CuboCore.packages: added
+Date: Wed, 20 Oct 2021 15:37:08 +0000
+Message-ID: <142380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#discussion_r732906098
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142380
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/systemd.chapter.md b/doc/using/systemd.chapter.md
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +[journalctl man page](https://man.archlinux.org/man/journalctl.1.en)
-> +
-> +## Additional resources {#sec-systemd-additional-resources}
-> +
-> +[Systemd official website](https://systemd.io/)
-> +[Wikipedia](https://en.wikipedia.org/wiki/Systemd)
-> +[Debian](https://wiki.debian.org/systemd)
+###### Motivation for this change
 
-Agreed. Debian usually ships much older `systemd` versions than we do, so maybe not great.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142380
+base-commit: 3ef1d2a9602c18f8742e1fb63d5ae9867092e3d6
