@@ -1,17 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
-Date: Wed, 20 Oct 2021 15:01:15 +0000
-Message-ID: <142078.r784542052@nixpkgs.nixlore.dev>
-In-Reply-To: <142078@nixpkgs.nixlore.dev>
-References: <142078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Common lisp update
+Date: Wed, 20 Oct 2021 15:18:16 +0000
+Message-ID: <142209.c947771678@nixpkgs.nixlore.dev>
+In-Reply-To: <142209@nixpkgs.nixlore.dev>
+References: <142209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078#pullrequestreview-784542052
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#issuecomment-947771678
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Couldn't check if the mirrormaker service can actually mirror data yet, but these changes are needed for it to build successfully.
+And thank you for maintaining the upstream Lisp packages. I've been doing lots of downstream packaging work with Nix over the past few years, partly with Lisp but mostly other languages, and haven't been very successful at finding people to collaborate with. I was really pleased to check `git log` and see that people are doing stuff with Lisp in `nixpkgs`.
