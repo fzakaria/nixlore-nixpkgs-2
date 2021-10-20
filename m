@@ -1,27 +1,26 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fiksn" <fiksn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
-Date: Wed, 20 Oct 2021 13:32:12 +0000
-Message-ID: <141264.rc732781088@nixpkgs.nixlore.dev>
-In-Reply-To: <141264.rc732497047@nixpkgs.nixlore.dev>
-References: <141264@nixpkgs.nixlore.dev> <141264.rc732497047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 0.140.1 -> 0.141.0
+Date: Wed, 20 Oct 2021 13:56:06 +0000
+Message-ID: <141391.c947692691@nixpkgs.nixlore.dev>
+In-Reply-To: <141391@nixpkgs.nixlore.dev>
+References: <141391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r732781088
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141391#issuecomment-947692691
+X-GitHub-Login: fiksn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/client-gnome.nix b/pkgs/applications/networking/instant-messengers/jami/client-gnome.nix
-> @@ -31,11 +32,15 @@ stdenv.mkDerivation {
-> [...]
->      cmake
-> -    wrapQtAppsHook
->      wrapGAppsHook
->    ];
-> +  # Needed because jami-libclient propagates qtbase which is also needed here
-> +  # from some reason. Eventually qt wrapping is not needed for this package and
-> +  # it does not depend on qt.
-> +  dontWrapQtApps = true;
+Tried 
+`nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/tarball/pull/141391/head -p helmfile --run 'helmfile version'`
 
-It doesn't work. With this the client can't find the settings. I can't create an account.
+and:
+```
+[...]
+stripping (with command strip and flags -S) in /nix/store/8avn76a01j6lbfh1y7m93jpyi5d9pd1n-helmfile-0.141.0/bin
+patching script interpreter paths in /nix/store/8avn76a01j6lbfh1y7m93jpyi5d9pd1n-helmfile-0.141.0
+checking for references to /build/ in /nix/store/8avn76a01j6lbfh1y7m93jpyi5d9pd1n-helmfile-0.141.0...
+helmfile version 0.141.0
+```
+LGTM.
