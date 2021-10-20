@@ -1,38 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgrep: 2.5.1 -> 2.5.3
-Date: Wed, 20 Oct 2021 11:27:07 +0000
-Message-ID: <142341.patch.f1ad6af36aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <142341@nixpkgs.nixlore.dev>
-References: <142341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages.node2nix: backport patch to reduce derivation sizes
+Date: Wed, 20 Oct 2021 11:34:35 +0000
+Message-ID: <142319.c947578944@nixpkgs.nixlore.dev>
+In-Reply-To: <142319@nixpkgs.nixlore.dev>
+References: <142319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142341/commits/f1ad6af36aafad0b06de65941dc6bba991bc5d4e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142319#issuecomment-947578944
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/vgrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm still working on this, no need to comment yet. Should've marked it as a draft. All node2nix generated packages need changes now. But this is exciting:
 
-diff --git a/pkgs/tools/text/vgrep/default.nix b/pkgs/tools/text/vgrep/default.nix
-index 1eea8b7f67b3..1269d1a66c16 100644
---- a/pkgs/tools/text/vgrep/default.nix
-+++ b/pkgs/tools/text/vgrep/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vgrep";
--  version = "2.5.1";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "vrothberg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06rnmg6ljj4f1g602wdp2wy9v0m1m0sj6jl6wywyjl8grjqc3vac";
-+    sha256 = "sha256-AFjVgFWNhRt8co2eeSGRutNA9peb3xd5sOW0QMSPufw=";
-   };
- 
-   vendorSha256 = null;
+```
+❯ nix-instantiate -A zigbee2mqtt
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/rnznlzsfg8p627m1139wd5hiw5jbgna4-zigbee2mqtt-1.20.0.drv
+❯ du -h /nix/store/rnznlzsfg8p627m1139wd5hiw5jbgna4-zigbee2mqtt-1.20.0.drv
+1008K	/nix/store/rnznlzsfg8p627m1139wd5hiw5jbgna4-zigbee2mqtt-1.20.0.drv
+```
