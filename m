@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flux-led: 0.24.9 -> 0.24.12
-Date: Wed, 20 Oct 2021 08:22:16 +0000
-Message-ID: <142307.merged.1634718136@nixpkgs.nixlore.dev>
-In-Reply-To: <142307@nixpkgs.nixlore.dev>
-References: <142307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.python-crontab: 2.5.1 -> 2.6.0
+Date: Wed, 20 Oct 2021 08:40:36 +0000
+Message-ID: <142293.c947452947@nixpkgs.nixlore.dev>
+In-Reply-To: <142293@nixpkgs.nixlore.dev>
+References: <142293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142307
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142293#issuecomment-947452947
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e341fb0a36f00500079cccab6f8fc01d2de34e47.
+Ok
