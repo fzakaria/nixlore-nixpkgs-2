@@ -1,31 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: make pipewire optional
-Date: Wed, 20 Oct 2021 11:05:27 +0000
-Message-ID: <142332.rc732659045@nixpkgs.nixlore.dev>
-In-Reply-To: <142332.patch.10a54d382b92@nixpkgs.nixlore.dev>
-References: <142332@nixpkgs.nixlore.dev> <142332.patch.10a54d382b92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: add pipewire support
+Date: Wed, 20 Oct 2021 11:07:13 +0000
+Message-ID: <142316.c947560929@nixpkgs.nixlore.dev>
+In-Reply-To: <142316@nixpkgs.nixlore.dev>
+References: <142316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142332#discussion_r732659045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142316#issuecomment-947560929
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-> @@ -33,10 +33,11 @@
-> [...]
->  , nss
->  , pango
-> -, pipewire
->  , systemd
->  , xdg-utils
->  , xorg
-> +, enablePipewire ? false
-> +, pipewire ? null
+> Hmm why is it a required package? has the audio stack migrated to pipewire exclusively?
 
-```suggestion
-, pipewire
-```
-
-``? null`` is not required and actual harmful because it hides errors.
+Because this is how it is done right now on NixOS because otherwise you would need to rebuild large parts of the packages if you switch from pulseaudio to pipewire. Also pulseaudio and wayland is enabled by default for all packages to reduce the rebuild amount.
