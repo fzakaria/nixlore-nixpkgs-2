@@ -1,19 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.54 -> 1.0.0-alpha.55
-Date: Wed, 20 Oct 2021 20:47:46 +0000
-Message-ID: <142402.r784979464@nixpkgs.nixlore.dev>
-In-Reply-To: <142402@nixpkgs.nixlore.dev>
-References: <142402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.45.0 -> 1.45.1
+Date: Wed, 20 Oct 2021 20:50:24 +0000
+Message-ID: <142410.r784981742@nixpkgs.nixlore.dev>
+In-Reply-To: <142410@nixpkgs.nixlore.dev>
+References: <142410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142402#pullrequestreview-784979464
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142410#pullrequestreview-784981742
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built and tested the binary. :+1:
+Running on my server and it works.
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>
