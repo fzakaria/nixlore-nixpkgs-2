@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asgiref: 3.3.4 -> 3.4.1
-Date: Wed, 20 Oct 2021 07:03:33 +0000
-Message-ID: <139852.merged.1634713413@nixpkgs.nixlore.dev>
-In-Reply-To: <139852@nixpkgs.nixlore.dev>
-References: <139852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: fix locale selection
+Date: Wed, 20 Oct 2021 07:07:45 +0000
+Message-ID: <139701.c947388657@nixpkgs.nixlore.dev>
+In-Reply-To: <139701@nixpkgs.nixlore.dev>
+References: <139701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139701#issuecomment-947388657
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a49e6b19ef471b1f78617192c59109d8c04244d0.
+@lovesegfault I'd love to have this in for 21.11, but I don't think I can do the changes in time.
+Help is welcome.
