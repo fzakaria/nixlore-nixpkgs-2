@@ -1,24 +1,15 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cqrprop
-Date: Wed, 20 Oct 2021 10:10:51 +0000
-Message-ID: <142328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.61.1 -> 1.61.2
+Date: Wed, 20 Oct 2021 10:21:13 +0000
+Message-ID: <142271.merged.1634725273@nixpkgs.nixlore.dev>
+In-Reply-To: <142271@nixpkgs.nixlore.dev>
+References: <142271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142328
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142271
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Propagation conditions
-
-**Metadata**
-
-* homepage URL: https://github.com/ok2cqr/cqrprop/
-* source URL: https://github.com/ok2cqr/cqrprop/
-* license: gpl2
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142328
+Merged into master as e06171f926295789358ce8f3b2ebdf5c0208e898.
