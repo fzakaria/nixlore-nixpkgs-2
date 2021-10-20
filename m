@@ -1,17 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.12.15 -> 0.12.19
-Date: Wed, 20 Oct 2021 21:37:22 +0000
-Message-ID: <142348.r785019748@nixpkgs.nixlore.dev>
-In-Reply-To: <142348@nixpkgs.nixlore.dev>
-References: <142348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Kernels 2021-10-20
+Date: Wed, 20 Oct 2021 21:39:13 +0000
+Message-ID: <142342.r785021017@nixpkgs.nixlore.dev>
+In-Reply-To: <142342@nixpkgs.nixlore.dev>
+References: <142342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142348#pullrequestreview-785019748
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142342#pullrequestreview-785021017
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
