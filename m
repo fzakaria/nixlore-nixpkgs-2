@@ -1,19 +1,26 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/waydroid: Init module Waydroid
-Date: Tue, 19 Oct 2021 23:24:44 +0000
-Message-ID: <141076.c947180896@nixpkgs.nixlore.dev>
-In-Reply-To: <141076@nixpkgs.nixlore.dev>
-References: <141076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] writeShellApplication: init
+Date: Wed, 20 Oct 2021 03:15:24 +0000
+Message-ID: <141400.c947284983@nixpkgs.nixlore.dev>
+In-Reply-To: <141400@nixpkgs.nixlore.dev>
+References: <141400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141076#issuecomment-947180896
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141400#issuecomment-947284983
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice! I don't know much about systemd, but I'd think you want to tighten the unit up a little bit with some sandboxing/security features? There should be examples in other modules, I think.
-> 
-> Never got around to changing my kernel to the _right_ kernel for testing waydroid out.
+It took me some time to find this, I am a little late to the party.
+I do agree that having it merged with resholve sounds nice.
 
-systemd can make use of cgroups to limit resource usage or it can be configured to run a service as a different user. I'm not sure if waydroid can be run as a user other than root, specifically setting-up waydroid0 and loading kernel modules when necessary.
+Regarding the shopts flags, there are a couple that could be interesting ([ref](https://www.gnu.org/software/bash/manual/html_node/The-Shopt-Builtin.html)
+- inherit_errexit (which just landed on stdenv)
+- failglob (which I think is what people want in most cases).
+
+Regarding the interpreter. Osh can bring a couple of nice things (proper dictionaries, and more shopts that just make sense without changing bash's syntax. This could be a nice testing ground for it).
+
+I do agree that this will badly need documentation though. Even if this is documented, I'm not sure how discoverable it will be. Happy to work on this front once some package migrations are done (just to have examples).
+
+Should be just add a `shopt` argument to the resholve functions and have it with `sane` defaults ?
