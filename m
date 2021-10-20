@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.dash: 1.21.0 -> 2.0.0
-Date: Wed, 20 Oct 2021 10:59:03 +0000
-Message-ID: <142324.rc732654699@nixpkgs.nixlore.dev>
-In-Reply-To: <142324.patch.b0f90411b541@nixpkgs.nixlore.dev>
-References: <142324@nixpkgs.nixlore.dev> <142324.patch.b0f90411b541@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 11:00:22 +0000
+Message-ID: <142324.r784323522@nixpkgs.nixlore.dev>
+In-Reply-To: <142324@nixpkgs.nixlore.dev>
+References: <142324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#discussion_r732654699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#pullrequestreview-784323522
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-> @@ -12,43 +12,40 @@
-> [...]
->    ];
->  
-> -  checkPhase = ''
-> -    pytest tests/unit/test_{configs,fingerprint,resources}.py \
-> -      tests/unit/dash/
-> -  '';
-> -
-> -  pythonImportsCheck = [
-
-Please leave the `pythonImportsCheck` in place.
+Also, please fix the commit messages.
