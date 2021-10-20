@@ -1,21 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: propagate aws-crt-cpp
-Date: Wed, 20 Oct 2021 07:51:26 +0000
-Message-ID: <142306.rc732503974@nixpkgs.nixlore.dev>
-In-Reply-To: <142306.rc732493217@nixpkgs.nixlore.dev>
-References: <142306@nixpkgs.nixlore.dev> <142306.rc732493217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.faraday-plugins: 1.5.3 -> 1.5.4
+Date: Wed, 20 Oct 2021 07:51:54 +0000
+Message-ID: <142314.c947416799@nixpkgs.nixlore.dev>
+In-Reply-To: <142314@nixpkgs.nixlore.dev>
+References: <142314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142306#discussion_r732503974
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142314#issuecomment-947416799
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-> @@ -57,6 +56,7 @@ stdenv.mkDerivation rec {
->      aws-c-common
->      aws-checksums
->      s2n-tls
+Result of `nixpkgs-review pr 142314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-updated, i'd like to check this is still okay for other architectures, static, darwin, etc.
+  3 packages built:
+
+- faraday-cli
+- python38Packages.faraday-plugins
+- python39Packages.faraday-plugins
