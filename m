@@ -1,73 +1,88 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lpcfreenetdv: init at unstable-2021-06-29
-Date: Wed, 20 Oct 2021 14:40:44 +0000
-Message-ID: <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freedv: init at 1.6.1
+Date: Wed, 20 Oct 2021 14:40:45 +0000
+Message-ID: <142368.patch.932c1bca7c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <142368@nixpkgs.nixlore.dev>
 References: <142368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368/commits/32e10ca78a4594eacdaa83dca9bb1263bc30809f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368/commits/932c1bca7c0ff0cdc70d4fc50a9a1d6cda6bea98
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/lpcnetfreedv/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/libraries/lpcnetfreedv/default.nix
+ pkgs/applications/radio/freedv/default.nix | 49 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/radio/freedv/default.nix
 
-diff --git a/pkgs/development/libraries/lpcnetfreedv/default.nix b/pkgs/development/libraries/lpcnetfreedv/default.nix
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
 new file mode 100644
-index 000000000000..ac12d3a5fd6b
+index 000000000000..b369a5475e53
 --- /dev/null
-+++ b/pkgs/development/libraries/lpcnetfreedv/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, stdenv, fetchFromGitHub, fetchurl, cmake, codec2 }:
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, codec2
++, libsamplerate
++, libsndfile
++, lpcnetfreedv
++, portaudio
++, speexdsp
++, hamlib
++, wxGTK31-gtk3
++}:
 +
-+let
-+  dataVersion = "191005_v1.0";
-+  data = fetchurl {
-+    url = "http://rowetel.com/downloads/deep/lpcnet_${dataVersion}.tgz";
-+    sha256 = "1j1695hm2pg6ri611f9kr3spm4yxvpikws55z9zxizai8y94152h";
-+  };
-+in stdenv.mkDerivation rec {
-+  pname = "lpcnetfreedv";
-+  version = "unstable-2021-06-29";
++stdenv.mkDerivation rec {
++  pname = "freedv";
++  version = "1.6.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "drowe67";
-+    repo = "LPCNet";
-+    rev = "0dc5935bbf49ff3ba3c9654cc2f802838ebbaead";
-+    sha256 = "0r6488z40fkar11ync8achpg5l6qz7y7cbh7cs3b3w4fsxn58q9i";
++    repo = "freedv-gui";
++    rev = "v${version}";
++    sha256 = "1dzhf944vgla9a5ilcgwivhzgdbfaknqnwbpb071a0rz8rajnv0q";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ codec2 ];
++  buildInputs = [
++    codec2
++    libsamplerate
++    libsndfile
++    lpcnetfreedv
++    portaudio
++    speexdsp
++    hamlib
++    wxGTK31-gtk3
++  ];
 +
-+  postPatch = ''
-+    mkdir build
-+    ln -s ${data} build/lpcnet_${dataVersion}.tgz
-+  '';
++  cmakeFlags = [
++    "-DUSE_INTERNAL_CODEC2:BOOL=FALSE"
++    "-DUSE_STATIC_DEPS:BOOL=FALSE"
++  ];
 +
 +  meta = with lib; {
 +    homepage = "https://freedv.org/";
-+    description = "Experimental Neural Net speech coding for FreeDV";
-+    license = licenses.bsd3;
++    description = "Digital voice for HF radio";
++    license = licenses.lgpl21;
 +    maintainers = with maintainers; [ mvs ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b022361f2752..24fbba49a917 100644
+index 24fbba49a917..acbbe8335319 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6792,6 +6792,8 @@ with pkgs;
+@@ -24989,6 +24989,8 @@ with pkgs;
+       shiboken2;
+   };
  
-   lottieconverter = callPackage ../tools/misc/lottieconverter { };
- 
-+  lpcnetfreedv = callPackage ../development/libraries/lpcnetfreedv { };
++  freedv = callPackage ../applications/radio/freedv { };
 +
-   lsd = callPackage ../tools/misc/lsd { };
- 
-   lsdvd = callPackage ../tools/cd-dvd/lsdvd {};
+   freemind = callPackage ../applications/misc/freemind {
+     jdk = jdk8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
+     jre = jre8; # TODO: remove override https://github.com/NixOS/nixpkgs/pull/89731
