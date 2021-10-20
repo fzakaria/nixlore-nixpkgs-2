@@ -1,20 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adb-enhanced: 2.5.11 -> 2.5.12
-Date: Wed, 20 Oct 2021 11:40:08 +0000
-Message-ID: <142340.c947582418@nixpkgs.nixlore.dev>
-In-Reply-To: <142340@nixpkgs.nixlore.dev>
-References: <142340@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Kernels 2021-10-20
+Date: Wed, 20 Oct 2021 11:44:38 +0000
+Message-ID: <142342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142340#issuecomment-947582418
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142342
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142340` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  2 packages built:
-
-- python38Packages.adb-enhanced
-- python39Packages.adb-enhanced
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142342
+base-commit: 8018eea2df53ef05fe81fb8383d1d2e8464cc062
