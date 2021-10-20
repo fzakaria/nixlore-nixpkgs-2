@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
-Date: Wed, 20 Oct 2021 09:19:59 +0000
-Message-ID: <140257.rc732576679@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 09:20:17 +0000
+Message-ID: <140257.rc732576925@nixpkgs.nixlore.dev>
 In-Reply-To: <140257.rc731241827@nixpkgs.nixlore.dev>
 References: <140257@nixpkgs.nixlore.dev> <140257.rc731241827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r732576679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r732576925
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s $out/lib/openjdk/man $out/share/man
 > +      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
 
-Does this really need to be /lib/src.zip? This will cause problems when you use multiple versions of openjdk.
+Also this should have a comment with that information.
