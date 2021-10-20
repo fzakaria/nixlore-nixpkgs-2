@@ -1,15 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 37, 38, 39: Tensorflow broken
-Date: Fri, 15 Oct 2021 23:53:55 +0000
-Message-ID: <128829.c944814184@nixpkgs.nixlore.dev>
-In-Reply-To: <128829@nixpkgs.nixlore.dev>
-References: <128829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pgadmin4: init at 5.4
+Date: Wed, 20 Oct 2021 11:53:16 +0000
+Message-ID: <128986.c947590738@nixpkgs.nixlore.dev>
+In-Reply-To: <128986@nixpkgs.nixlore.dev>
+References: <128986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128829#issuecomment-944814184
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128986#issuecomment-947590738
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/tensorflow/tensorflow/issues/47691#issuecomment-944003768 2.6 supports the new numpy.
+@mkg20001 are you still working on this and/or need some help with testing?
