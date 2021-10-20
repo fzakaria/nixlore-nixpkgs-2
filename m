@@ -1,15 +1,19 @@
-From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qtile: enable wayland backend
-Date: Wed, 20 Oct 2021 07:19:00 +0000
-Message-ID: <141866.c947395812@nixpkgs.nixlore.dev>
-In-Reply-To: <141866@nixpkgs.nixlore.dev>
-References: <141866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
+Date: Wed, 20 Oct 2021 07:56:41 +0000
+Message-ID: <141794.r784122113@nixpkgs.nixlore.dev>
+In-Reply-To: <141794@nixpkgs.nixlore.dev>
+References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#issuecomment-947395812
-X-GitHub-Login: jwijenbergh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#pullrequestreview-784122113
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! I also had this packaged, but didn't submit the pr yet. Would it maybe be a good idea to make these dependencies optional using ```lib.optional``` (and set to True by default)?
+Approved.
+
+LGTM to me overall, but it'd be nice to get a second :+1: from someone else.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
