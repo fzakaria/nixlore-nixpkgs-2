@@ -1,76 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [21.05] Backport request for patchelf 0.13
-Date: Wed, 20 Oct 2021 09:45:15 +0000
-Message-ID: <142325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonelib-gfx: 4.6.6 -> 4.7.0
+Date: Wed, 20 Oct 2021 09:46:19 +0000
+Message-ID: <142259.c947505358@nixpkgs.nixlore.dev>
+In-Reply-To: <142259@nixpkgs.nixlore.dev>
+References: <142259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142325
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142259#issuecomment-947505358
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+OK, I've switched to unpackСmd.
 
-I'm currently cross-compiling software for PowerPC64 using nixpkgs' `nixos-21.05` branch for stability reason. Currently patchelf fails to shrink the rpath of executable and libraries for ppc64, but that was fixed with NixOS/patchelf#269. Since this makes program and libraries unusable without setting the proper `$LD_LIBRARY_PATH`, I thought it would be acceptable to request a backport for the 21.05 branch.
+> I wanted to say that it is not necessary in principle to leave the second binary
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Using this flake:
-
-```nix
-{
-  description = "A very basic flake";
-
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-21.05";
-
-  outputs = { self, nixpkgs }: {
-    defaultPackage.x86_64-linux =
-      let
-        pkgs = import nixpkgs {
-          localSystem.config = "x86_64-linux";
-          crossSystem = {
-            config = "powerpc64-unknown-linux-gnueabihf";
-            gcc = {
-              cpu = "e6500";
-            };
-          };
-          config.allowUnsupportedSystem = true;
-        };
-      in pkgs.hello;
-  };
-}
-```
-
-2. Compile with `nix build -L` **Warning**: this builds gcc
-3. Observe empty rpath with `readelf -d ./result/bin/hello`.
-
-### Expected behavior
-
-The `rpath` of binaries is properly set for all architectures.
-
-### Notify maintainers
-
-@edolstra 
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.70, NixOS, 21.05.20211019.8fe3b97 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20211006_53e4794`
- - channels(root): `"nixos-21.05.3532.aff647e2704"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - patchelf
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142325
+Note that `bin/tonelib-gfx` is not in the .deb: it is created in our `installPhase`. I can remove it if you are OK with this.
