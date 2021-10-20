@@ -1,29 +1,39 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] graalvm-ce: add missing gnused to update.sh
-Date: Wed, 20 Oct 2021 17:20:30 +0000
-Message-ID: <142388.patch.19e8890e5f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] graalvm-ce: add hashes parameter to mkGraal
+Date: Wed, 20 Oct 2021 17:20:31 +0000
+Message-ID: <142388.patch.81df00fb45b8@nixpkgs.nixlore.dev>
 In-Reply-To: <142388@nixpkgs.nixlore.dev>
 References: <142388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388/commits/19e8890e5f8667f20b462287c8772bfd3328f656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388/commits/81df00fb45b8140c330f4ce821c8e9a95ecd2495
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/graalvm/community-edition/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../compilers/graalvm/community-edition/mkGraal.nix         | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
-index 391263732ed6..9b54faa87e84 100755
---- a/pkgs/development/compilers/graalvm/community-edition/update.sh
-+++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -p curl -i bash coreutils nix curl jq
-+#!nix-shell -p curl -i bash coreutils nix curl jq gnused
+diff --git a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+index 24b2e6868b1e..2b1aa6b64694 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix
+@@ -1,4 +1,4 @@
+-{ version, javaVersion, platforms }:
++{ version, javaVersion, platforms, hashes ? import ./hashes.nix }:
  
- set -eou pipefail
+ { stdenv, lib, fetchurl, autoPatchelfHook, setJavaClassPath, makeWrapper
+ # minimum dependencies
+@@ -35,9 +35,7 @@ let
+         maybeFetchUrl = url: if url.sha256 != null then (fetchurl url) else null;
+       in
+       (lib.remove null
+-        (map
+-          maybeFetchUrl
+-          (import ./hashes.nix { inherit javaVersionPlatform; })));
++        (map maybeFetchUrl (hashes { inherit javaVersionPlatform; })));
  
+     buildInputs = lib.optionals stdenv.isLinux [
+       alsa-lib # libasound.so wanted by lib/libjsound.so
