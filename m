@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcube: 1.4.11 -> 1.5.0
-Date: Wed, 20 Oct 2021 21:47:57 +0000
-Message-ID: <142148.merged.1634766477@nixpkgs.nixlore.dev>
-In-Reply-To: <142148@nixpkgs.nixlore.dev>
-References: <142148@nixpkgs.nixlore.dev>
+Subject: Re: aws-sdk-cpp: nix copy --to s3 is not working with aws-sdk-cpp 1.9.121
+Date: Wed, 20 Oct 2021 22:52:36 +0000
+Message-ID: <142107.c948095218@nixpkgs.nixlore.dev>
+In-Reply-To: <142107@nixpkgs.nixlore.dev>
+References: <142107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142148
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142107#issuecomment-948095218
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1350d3f99a012e476cbc9ac57392e99f19bcdb.
+Thanks for reporting, and sorry if this broke your workflow. I've bookmarked this issue and I'm going to look into adding an installCheck regression test to ensure s3 stays functional on future updates.
