@@ -1,29 +1,29 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.dash: 1.21.0 -> 2.0.0
-Date: Wed, 20 Oct 2021 11:08:58 +0000
-Message-ID: <142324.rc732661846@nixpkgs.nixlore.dev>
-In-Reply-To: <142324.rc732654699@nixpkgs.nixlore.dev>
-References: <142324@nixpkgs.nixlore.dev> <142324.rc732654699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.idna: 3.2 -> 3.3
+Date: Wed, 20 Oct 2021 11:09:49 +0000
+Message-ID: <142312.c947562815@nixpkgs.nixlore.dev>
+In-Reply-To: <142312@nixpkgs.nixlore.dev>
+References: <142312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#discussion_r732661846
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142312#issuecomment-947562815
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-> @@ -12,43 +12,40 @@
-> [...]
->    ];
->  
-> -  checkPhase = ''
-> -    pytest tests/unit/test_{configs,fingerprint,resources}.py \
-> -      tests/unit/dash/
-> -  '';
-> -
-> -  pythonImportsCheck = [
+ofborg failed with the following:
 
-Thanks, is now added back in. 
+```
 
-I was think that we did not need `pythonImportsCheck` when we run the tests in src, since `dash` then is imported.
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+================= 911 passed, 1 skipped, 20 warnings in 21.37s =================
+Finished executing pytestCheckPhase
+pytestcachePhase
+building of '/nix/store/1ih77c6h88xkajif40gm92gfv1xwah33-python3.9-snitun-0.30.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/3hm0fym2rjlcdph441fk7sa4yyygdwhy-python3.9-hass-nabucasa-0.50.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jl2kx2ar3cn0m39hqbkgnkqfqy6zwy0k-homeassistant-2021.10.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/jl2kx2ar3cn0m39hqbkgnkqfqy6zwy0k-homeassistant-2021.10.4.drv' failed
+```
+
+Not sure if it is related to this PR.
