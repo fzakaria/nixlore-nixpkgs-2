@@ -1,69 +1,105 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] editor config checks
-Date: Wed, 20 Oct 2021 02:06:25 +0000
-Message-ID: <142282.patch.7e0abb67d512@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] add missing ids
+Date: Wed, 20 Oct 2021 02:06:26 +0000
+Message-ID: <142282.patch.f871c0428256@nixpkgs.nixlore.dev>
 In-Reply-To: <142282@nixpkgs.nixlore.dev>
 References: <142282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282/commits/7e0abb67d512970c6f06f5d7a909f4cab5552937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282/commits/f871c04282568baed0a6709003f001791f58f7d3
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../systemd-environment-and-secrets.section.md            | 2 +-
- .../development/systemd-handling-dependencies.section.md  | 8 ++++----
- .../development/systemd-state-management.section.md       | 2 +-
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ .../development/systemd-environment-and-secrets.section.md  | 4 ++--
+ .../manual/development/systemd-state-management.section.md  | 4 ++--
+ .../development/systemd-environment-and-secrets.section.xml | 4 ++--
+ .../development/systemd-state-management.section.xml        | 6 +++---
+ 4 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/doc/manual/development/systemd-environment-and-secrets.section.md b/nixos/doc/manual/development/systemd-environment-and-secrets.section.md
-index 99fc7087b7fd..c63395977ffe 100644
+index c63395977ffe..42f68679e611 100644
 --- a/nixos/doc/manual/development/systemd-environment-and-secrets.section.md
 +++ b/nixos/doc/manual/development/systemd-environment-and-secrets.section.md
-@@ -29,4 +29,4 @@ Note that this requires your application to read secrets from a file.
- If your service can only read secrets through environment variables, the best alternative is to ask the end user to pass an `environmentFile` containing the secrets.
+@@ -1,4 +1,4 @@
+-## Environment and secret maangement {#sec-systemd-environment-and-secrets}
++## Environment and secret maangement {#sec-systemd-environment}
  
- If your service reads secrets from a configuration file, you can use the `script` attribute of your systemd service to populate that file with the secrets before starting the service.
--[example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L172)
-\ No newline at end of file
-+[example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L172)
-diff --git a/nixos/doc/manual/development/systemd-handling-dependencies.section.md b/nixos/doc/manual/development/systemd-handling-dependencies.section.md
-index b8c1d3d6b8a2..8563b34e2d08 100644
---- a/nixos/doc/manual/development/systemd-handling-dependencies.section.md
-+++ b/nixos/doc/manual/development/systemd-handling-dependencies.section.md
-@@ -3,8 +3,8 @@
- When a systemd service A depends on another service B.
- There are 3 choices to make
- wants vs requires vs bindsTo:
--- use `wants = [ "B" ];`, if service A can start even if B fails. Systemd will try to start B but will start A even in case of a failure of B. 
--- use `requires = [ "B" ];`, if service A will not start without B. Systemd will try to start B and will not start A in case B fails. 
-+- use `wants = [ "B" ];`, if service A can start even if B fails. Systemd will try to start B but will start A even in case of a failure of B.
-+- use `requires = [ "B" ];`, if service A will not start without B. Systemd will try to start B and will not start A in case B fails.
- - use `bindsTo = [ "B" ];`, if service A should be shutdown in case of a failure of B.
+ The `environment` attribute is used to pass environment variables to the systemd service.
+ ```
+@@ -13,7 +13,7 @@ Environment variables should not contain secret data.
+ The main reason being that environment variables are accessible to unpriviledged users.
+ See [systemd doc](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#Environment=) for a more detailed explanation.
  
- After:
-@@ -20,7 +20,7 @@ Note that `wants,requires,bindsTo` are orthogonal to `after`. The most common oc
- - Web-app dependency on a database. If the web-app cannot start without the database, use `requires` and `after`. If you would rather have it operate even without a database use `wants` and `after`. [example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L169)
- - Database migration and setup script for a web-app. It is common to make a service for database setup and migration. This service should be `partOf` the webapp service as everytime the webapp is restarted, this service should be restarted as well.
- [example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L214)
--- A web-app has two separate services, a UI and a server. The ui `requires` `after` the server. [example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L205) 
-+- A web-app has two separate services, a UI and a server. The ui `requires` `after` the server. [example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L205)
+-### Secret management
++### Secret management {#sec-systemd-secrets}
  
- 
--Note there are many other settings, for a complete reference and more detailed explanations, see the [systemd manual section](https://man.archlinux.org/man/systemd.unit.5#%5BUNIT%5D_SECTION_OPTIONS)
-\ No newline at end of file
-+Note there are many other settings, for a complete reference and more detailed explanations, see the [systemd manual section](https://man.archlinux.org/man/systemd.unit.5#%5BUNIT%5D_SECTION_OPTIONS)
+ To pass secret data to a systemd service, systemd has the `LoadCredential` mechanism.
+ By passing a file path to systemd, it will make sure that the file is available to the process under a specific path.
 diff --git a/nixos/doc/manual/development/systemd-state-management.section.md b/nixos/doc/manual/development/systemd-state-management.section.md
-index 680008c0d25a..c3c1e285aa58 100644
+index c3c1e285aa58..b254e53a73e7 100644
 --- a/nixos/doc/manual/development/systemd-state-management.section.md
 +++ b/nixos/doc/manual/development/systemd-state-management.section.md
-@@ -1,6 +1,6 @@
- ## State management {#sec-systemd-state-management}
- 
--State refers to files and directories for config or running a service. 
-+State refers to files and directories for config or running a service.
- A special section is dedicated at the end regarding databases.
+@@ -5,7 +5,7 @@ A special section is dedicated at the end regarding databases.
  
  TODO: section on RuntimeDir, StateDir, WorkingDir
+ 
+-### Database management
++### Database connection {#sec-systemd-state-management-database-connection}
+ 
+ Most databases have 2 modes of connection, over TCP or over Unix socket. Connecting over a unix socket can provide 2 advantages
+ - 30% performance improvement as packets don't need to be encoder over TCP
+@@ -14,7 +14,7 @@ Most databases have 2 modes of connection, over TCP or over Unix socket. Connect
+ Therefore the default for database connection for services is recommended to be with a unix socket. For postgres for example, the `host` needs to start with a `/`.
+ [nixpkgs-example](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L98)
+ 
+-### Database initialisation
++### Database initialisation {#sec-systemd-state-management-database-initialisation}
+ 
+ To initialise a database that a service depends on, it's customary to create another systemd service that will be `partOf` your main service.
+ The initialisation service should be run by the database superuser so as not to require sudo.
+diff --git a/nixos/doc/manual/from_md/development/systemd-environment-and-secrets.section.xml b/nixos/doc/manual/from_md/development/systemd-environment-and-secrets.section.xml
+index 776d053edd3c..69f7be3c3c50 100644
+--- a/nixos/doc/manual/from_md/development/systemd-environment-and-secrets.section.xml
++++ b/nixos/doc/manual/from_md/development/systemd-environment-and-secrets.section.xml
+@@ -1,4 +1,4 @@
+-<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-systemd-environment-and-secrets">
++<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-systemd-environment">
+   <title>Environment and secret maangement</title>
+   <para>
+     The <literal>environment</literal> attribute is used to pass
+@@ -22,7 +22,7 @@ environment = {
+     <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.exec.html#Environment=">systemd
+     doc</link> for a more detailed explanation.
+   </para>
+-  <section>
++  <section xml:id="sec-systemd-secrets">
+     <title>Secret management</title>
+     <para>
+       To pass secret data to a systemd service, systemd has the
+diff --git a/nixos/doc/manual/from_md/development/systemd-state-management.section.xml b/nixos/doc/manual/from_md/development/systemd-state-management.section.xml
+index 311cce6553c1..e3ffd69fa31d 100644
+--- a/nixos/doc/manual/from_md/development/systemd-state-management.section.xml
++++ b/nixos/doc/manual/from_md/development/systemd-state-management.section.xml
+@@ -8,8 +8,8 @@
+   <para>
+     TODO: section on RuntimeDir, StateDir, WorkingDir
+   </para>
+-  <section>
+-    <title>Database management</title>
++  <section xml:id="sec-systemd-state-management-database-connection">
++    <title>Database connection</title>
+     <para>
+       Most databases have 2 modes of connection, over TCP or over Unix
+       socket. Connecting over a unix socket can provide 2 advantages
+@@ -37,7 +37,7 @@
+       <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L98">nixpkgs-example</link>
+     </para>
+   </section>
+-  <section>
++  <section xml:id="sec-systemd-state-management-database-initialisation">
+     <title>Database initialisation</title>
+     <para>
+       To initialise a database that a service depends on, it’s customary
