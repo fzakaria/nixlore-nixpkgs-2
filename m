@@ -1,19 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayerd: 4.25.2-66 -> 4.26.0-67
-Date: Wed, 20 Oct 2021 01:59:49 +0000
-Message-ID: <142281.c947247598@nixpkgs.nixlore.dev>
-In-Reply-To: <142281@nixpkgs.nixlore.dev>
-References: <142281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.61.1 -> 1.61.2
+Date: Wed, 20 Oct 2021 02:01:24 +0000
+Message-ID: <142271.r783930484@nixpkgs.nixlore.dev>
+In-Reply-To: <142271@nixpkgs.nixlore.dev>
+References: <142271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142281#issuecomment-947247598
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142271#pullrequestreview-783930484
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`vscode` and `vscode-fhs` launches on x86_64 NixOS.
 
-- hqplayerd
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
