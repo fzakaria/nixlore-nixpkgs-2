@@ -1,29 +1,33 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] graalvm-ce: fix nix-shell incantation order on update.sh
-Date: Wed, 20 Oct 2021 17:20:32 +0000
-Message-ID: <142388.patch.60e61073917c@nixpkgs.nixlore.dev>
-In-Reply-To: <142388@nixpkgs.nixlore.dev>
-References: <142388@nixpkgs.nixlore.dev>
+Subject: rust: add support for `wasm32-unknown-unknown`
+Date: Wed, 20 Oct 2021 17:23:12 +0000
+Message-ID: <142389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388/commits/60e61073917cc474bc9ed8e78e71b5b689bedafc
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142389
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/graalvm/community-edition/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Running [`wasm-pack build --target web`](https://github.com/nitnelave/lldap/blob/main/app/build.sh) errors out:
+```
+[INFO]: Checking for the Wasm target...
+Error: wasm32-unknown-unknown target not found in sysroot: "/nix/store/sw7kr9clh3y3rpghgh50j023nbnwqz9i-rustc-1.55.0"
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
-index 9b54faa87e84..c821c83a59c8 100755
---- a/pkgs/development/compilers/graalvm/community-edition/update.sh
-+++ b/pkgs/development/compilers/graalvm/community-edition/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -p curl -i bash coreutils nix curl jq gnused
-+#!nix-shell -p coreutils curl nix jq gnused -i bash
- 
- set -eou pipefail
- 
+Used rustc from the following path: "/nix/store/sw7kr9clh3y3rpghgh50j023nbnwqz9i-rustc-1.55.0/bin/rustc"
+It looks like Rustup is not being used. For non-Rustup setups, the wasm32-unknown-unknown target needs to be installed manually. See https://rustwasm.github.io/wasm-pack/book/prerequisites/non-rustup-setups.html on how to do this.
+```
+
+From `Nix/NixOS` on `matrix`:
+> Alyssa Ross
+> aanderse: it looks like we don't actually support wasm32-unknown-unknown in Nixpkgs, from what I can tell, only wasm32-unknown-wasi.
+
+Any and all help is much appreciated.
+
+Motivation: https://github.com/NixOS/nixpkgs/issues/142275
+
+ping @alyssais @K900
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142389
