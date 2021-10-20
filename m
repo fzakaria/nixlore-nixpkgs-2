@@ -1,42 +1,21 @@
-From: "binarycode" <binarycode@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: podman rootless startup: missing dependency in systemd PATH
-Date: Wed, 20 Oct 2021 17:34:43 +0000
-Message-ID: <138423.c947888673@nixpkgs.nixlore.dev>
-In-Reply-To: <138423@nixpkgs.nixlore.dev>
-References: <138423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
+Date: Wed, 20 Oct 2021 18:33:31 +0000
+Message-ID: <138343.c947932403@nixpkgs.nixlore.dev>
+In-Reply-To: <138343@nixpkgs.nixlore.dev>
+References: <138343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138423#issuecomment-947888673
-X-GitHub-Login: binarycode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138343#issuecomment-947932403
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, looks like the issue was that the `newuidmap` binary from `shadow` package lacks suid bit, and a wrapper located in `/run/wrappers/bin/newuidmap` should be used instead.
+**Reminder: Please review!**
 
-I'm able to successfully run rootless containers using following configuration:
-```nix
-{ pkgs, ... }: let
-  user = "test";
-  group = "test";
-  container = "rootless-podman-test";
-in {
-  systemd.services.rootless-podman-test = {
-    path = [ "/run/wrappers" ];
-    serviceConfig = {
-      User = user;
-      Group = group;
-      Type = "oneshot";
-    };
-    script = "${pkgs.podman}/bin/podman run --name ${container} --replace --rm docker.io/library/hello-world:latest";
-    preStop = "${pkgs.podman}/bin/podman stop ${container}";
-  };
-  users = {
-    groups.${group} = {};
-    users.${user} = {
-      isNormalUser = true;
-      group = group;
-    };
-  };
-}
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
