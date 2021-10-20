@@ -1,40 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: luaPackages.lgi fails to find cairo
-Date: Tue, 19 Oct 2021 15:14:17 +0000
-Message-ID: <139159.c946827166@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 08:05:27 +0000
+Message-ID: <139159.c947426653@nixpkgs.nixlore.dev>
 In-Reply-To: <139159@nixpkgs.nixlore.dev>
 References: <139159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139159#issuecomment-946827166
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139159#issuecomment-947426653
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getLuaPath was fixed by another PR, did that help ?
-
-also I noticed there is a patch applied to lgi, maybe it went out of sync ? 
+Sadly no. The error still persists:
 ```
-  lgi = prev.lib.overrideLuarocks prev.lgi (drv: {
-    nativeBuildInputs = [
-      pkgs.pkg-config
-    ];
-    buildInputs = [
-      pkgs.glib
-      pkgs.gobject-introspection
-    ];
-    patches = [
-      (pkgs.fetchpatch {
-        name = "lgi-find-cairo-through-typelib.patch";
-        url = "https://github.com/psychon/lgi/commit/46a163d9925e7877faf8a4f73996a20d7cf9202a.patch";
-        sha256 = "0gfvvbri9kyzhvq3bvdbj2l6mwvlz040dk4mrd5m9gz79f7w109c";
-      })
-    ];
+×  nix run
+warning: Git tree '/home/pinpox/code/github.com/pinpox/wallpaper-generator' is dirty
 
-    # there is only a rockspec.in in the repo, the actual rockspec must be generated
-    preConfigure = ''
-      make rock
-    '';
-  });
+(process:2798810): GLib-GObject-WARNING **: 10:04:36.263: cannot retrieve class for invalid (unclassed) type '<invalid>'
+
+(process:2798810): GLib-GObject-WARNING **: 10:04:36.265: cannot retrieve class for invalid (unclassed) type '<invalid>'
+/nix/store/pl60bqsgp9klgf2aqzgv24pdzwdynysc-lua-5.2.4/bin/lua: ...1ac2yj52607kpqs9-lua-5.2.4-env/share/lua/5.2/lgi/ffi.lua:84: bad argument #1 to 'cast' (lgi.record expected, got nil)
+stack traceback:
+        [C]: in function 'cast'
+        ...1ac2yj52607kpqs9-lua-5.2.4-env/share/lua/5.2/lgi/ffi.lua:84: in function 'load_enum'
+        ...kpqs9-lua-5.2.4-env/share/lua/5.2/lgi/override/cairo.lua:45: in main chunk
+        [C]: in function 'require'
+        ...52607kpqs9-lua-5.2.4-env/share/lua/5.2/lgi/namespace.lua:183: in function <...52607kpqs9-lua-5.2.4-env/share/lua/5.2/lgi/namespace.lua:155>
+        (...tail calls...)
+        ...wallpaper-generator-1.0/bin/.wallpaper-generator-wrapped:4: in main chunk
+        [C]: in ?
 ```
