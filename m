@@ -1,19 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linode-cli: 5.9.0 -> 5.11.1
-Date: Wed, 20 Oct 2021 20:47:19 +0000
-Message-ID: <142417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: init at unstable-2021-10-20
+Date: Wed, 20 Oct 2021 20:47:20 +0000
+Message-ID: <142391.c948024408@nixpkgs.nixlore.dev>
+In-Reply-To: <142391@nixpkgs.nixlore.dev>
+References: <142391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142417
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142391#issuecomment-948024408
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linode-cli: 5.9.0 -> 5.11.1
+> It does not appear that the homepage URL exists. I believe the meta should look like this:
+> 
+> ```
+> {
+>   meta = with lib; {
+>     description = "A simple and easy to use Wikipedia Text User Interface";
+>     homepage = "https://github.com/Builditluc/wiki-tui";
+>     license = licenses.mit;
+>     maintainers = with maintainers; [ legendofmiracles ];
+>     mainProgram = "wiki-tui";
+>   };
+> }
+> ```
 
-As update script for `linode-cli` is broken (#142403) I'm doing this manual upgrade.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/142417
-base-commit: 2921a9a7d3679bfd658118bd1640940646d375af
+Thank you; fixed
