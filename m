@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Common lisp update
-Date: Wed, 20 Oct 2021 14:17:30 +0000
-Message-ID: <142209.c947712698@nixpkgs.nixlore.dev>
-In-Reply-To: <142209@nixpkgs.nixlore.dev>
-References: <142209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
+Date: Wed, 20 Oct 2021 14:19:44 +0000
+Message-ID: <142078.rc732829319@nixpkgs.nixlore.dev>
+In-Reply-To: <142078.patch.cfe56a722e24@nixpkgs.nixlore.dev>
+References: <142078@nixpkgs.nixlore.dev> <142078.patch.cfe56a722e24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#issuecomment-947712698
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078#discussion_r732829319
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, checked the Quicklisp data files. We install things by ASDF system name, and caveman is indeed dropped; caveman release carries caveman2 systems.
+> diff --git a/nixos/modules/services/misc/apache-kafka/mirrormaker.nix b/nixos/modules/services/misc/apache-kafka/mirrormaker.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +          extraConfig = mkOption { type = str; description = "extra config options to add to `consumer.properties` ."; };
+> +        };
+> +        producer = {
+> +          bootstrapServers = mkOption {
+> +            type = str;
+> +            description = "[`bootstrap.servers`](https://jaceklaskowski.gitbooks.io/apache-kafka/content/kafka-properties-bootstrap-servers.html?q=group.id) is a comma-separated list of host and port pairs that are the addresses of the Kafka brokers in a \" bootstrap \" Kafka cluster that a Kafka client connects to initially to bootstrap itself.";
+> +          };
+> +          extraConfig = mkOption { type = str; description = "extra config options to add to `producer.properties` ."; };
+
+needs default
