@@ -1,34 +1,38 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sumneko-lua-language-server: 2.4.3 -> 2.4.5
-Date: Wed, 20 Oct 2021 20:59:43 +0000
-Message-ID: <142419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sumneko-lua-language-server: 2.4.3 -> 2.4.5
+Date: Wed, 20 Oct 2021 20:59:44 +0000
+Message-ID: <142419.patch.92d4c88d6e07@nixpkgs.nixlore.dev>
+In-Reply-To: <142419@nixpkgs.nixlore.dev>
+References: <142419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142419/commits/92d4c88d6e07843f3a0fad094a7c1fe5a48c4757
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142419
-base-commit: cc2e4d29ee19a5364e0f8a7e07582763f4b5bbba
+ .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+index ed51a6fedc6b..1290da858746 100644
+--- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
++++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sumneko-lua-language-server";
+-  version = "2.4.3";
++  version = "2.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "sumneko";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "sha256-qap6TsqaCy+9prWiUow78eBgaWGq5eUkOXBTYFnAZyo=";
++    sha256 = "sha256-7eTYHZDJLmYTwe0K+RJMRl4tRz9o0DeniHD5+v9f1Jw=";
+     fetchSubmodules = true;
+   };
+ 
