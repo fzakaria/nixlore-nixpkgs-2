@@ -1,57 +1,57 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] python3Packages.cairocffi: fix cross-compilation, patch out unneeded tests
-Date: Wed, 20 Oct 2021 05:31:20 +0000
-Message-ID: <142301.patch.1cb2fc3cb698@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] python3Packages.cairosvg: fix cross-compilation, patch out unneeded tests
+Date: Wed, 20 Oct 2021 05:31:21 +0000
+Message-ID: <142301.patch.c65f18a506a4@nixpkgs.nixlore.dev>
 In-Reply-To: <142301@nixpkgs.nixlore.dev>
 References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/1cb2fc3cb69836397adcac3933d7f1d95394b90d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/c65f18a506a421dfa0890862d2b6328db13250ea
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cairocffi/default.nix           |  1 -
- .../python-modules/cairocffi/generic.nix           | 14 +++++++++++++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ .../python-modules/cairosvg/default.nix       | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
-index 9b64dbeb66c1..8e26517ba218 100644
---- a/pkgs/development/python-modules/cairocffi/default.nix
-+++ b/pkgs/development/python-modules/cairocffi/default.nix
-@@ -8,7 +8,6 @@
- , makeFontsConf
- , freefont_ttf
- , pytest
+diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
+index 5e8e8d985aab..df6600e3faac 100644
+--- a/pkgs/development/python-modules/cairosvg/default.nix
++++ b/pkgs/development/python-modules/cairosvg/default.nix
+@@ -8,9 +8,6 @@
+ , pillow
+ , tinycss2
+ , pytestCheckHook
 -, pytest-runner
- , glibcLocales
- , cairo
- , cffi
-diff --git a/pkgs/development/python-modules/cairocffi/generic.nix b/pkgs/development/python-modules/cairocffi/generic.nix
-index cdcdbad3395d..004cf8ae7841 100644
---- a/pkgs/development/python-modules/cairocffi/generic.nix
-+++ b/pkgs/development/python-modules/cairocffi/generic.nix
-@@ -23,8 +23,20 @@ buildPythonPackage rec {
-     fontDirectories = [ freefont_ttf ];
+-, pytest-flake8
+-, pytest-isort
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,11 +20,21 @@ buildPythonPackage rec {
+     sha256 = "sha256-sLmSnPXboAUXjXRqgDb88AJVUPSYylTbYYczIjhHg7w=";
    };
  
--  checkInputs = [ numpy pytest pytest-runner glibcLocales ];
-   propagatedBuildInputs = [ cairo cffi ] ++ lib.optional withXcffib xcffib;
-+  propagatedNativeBuildInputs = [ cffi ];
+-  nativeBuildInputs = [ pytest-runner ];
+-
+   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-flake8 pytest-isort ];
++  propagatedNativeBuildInputs = [ cairocffi ];
 +
-+  # pytestCheckHook does not work
-+  checkInputs = [ numpy pytest glibcLocales ];
++  checkInputs = [ pytestCheckHook ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.cfg \
 +      --replace "pytest-runner" "" \
-+      --replace "pytest-cov" "" \
 +      --replace "pytest-flake8" "" \
 +      --replace "pytest-isort" "" \
-+      --replace "--flake8 --isort" ""
++      --replace "pytest-cov" "" \
++      --replace "--flake8" "" \
++      --replace "--isort" ""
 +  '';
  
-   checkPhase = ''
-     py.test $out/${python.sitePackages}
+   pytestFlagsArray = [
+     "cairosvg/test_api.py"
