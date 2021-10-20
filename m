@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.sawja:_1.5.8_=E2=86=92_1.5.10?=
-Date: Wed, 20 Oct 2021 07:07:48 +0000
-Message-ID: <141457.merged.1634713668@nixpkgs.nixlore.dev>
-In-Reply-To: <141457@nixpkgs.nixlore.dev>
-References: <141457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
+Date: Wed, 20 Oct 2021 07:29:23 +0000
+Message-ID: <141264.rc732487525@nixpkgs.nixlore.dev>
+In-Reply-To: <141264.patch.6c7a6bf895f8@nixpkgs.nixlore.dev>
+References: <141264@nixpkgs.nixlore.dev> <141264.patch.6c7a6bf895f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141457
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r732487525
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a85cb38ba5689e0d828df7d347fcc4c5bea143c8.
+> diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  };
+> +
+> +  jami-daemon = stdenv.mkDerivation rec {
+> +    pname = "jami-daemon";
+> +    inherit src;
+> +    sourceRoot = "source/daemon";
+> +
+> +    version = "10.1.0";
+
+Why does the daemon have a different version from all other packages?
