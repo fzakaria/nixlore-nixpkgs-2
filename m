@@ -1,35 +1,142 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: make pipewire optional
-Date: Wed, 20 Oct 2021 10:48:51 +0000
-Message-ID: <142332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: make pipewire optional
+Date: Wed, 20 Oct 2021 10:48:52 +0000
+Message-ID: <142332.patch.10a54d382b92@nixpkgs.nixlore.dev>
+In-Reply-To: <142332@nixpkgs.nixlore.dev>
+References: <142332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142332/commits/10a54d382b92605c7641486011689b6dad177b02
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make pipewire optional
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142332
-base-commit: e06171f926295789358ce8f3b2ebdf5c0208e898
+ .../instant-messengers/slack/default.nix      | 96 ++++++++++---------
+ 1 file changed, 49 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 4f876013903e..c431c1967ac1 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -33,10 +33,11 @@
+ , nspr
+ , nss
+ , pango
+-, pipewire
+ , systemd
+ , xdg-utils
+ , xorg
++, enablePipewire ? false
++, pipewire ? null
+ }:
+ 
+ let
+@@ -84,7 +85,7 @@ let
+     homepage = "https://slack.com";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ mmahut ];
+-    platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin"];
++    platforms = [ "x86_64-darwin" "x86_64-linux" "aarch64-darwin" ];
+   };
+ 
+   linux = stdenv.mkDerivation rec {
+@@ -92,51 +93,52 @@ let
+ 
+     passthru.updateScript = ./update.sh;
+ 
+-    rpath = lib.makeLibraryPath [
+-      alsa-lib
+-      at-spi2-atk
+-      at-spi2-core
+-      atk
+-      cairo
+-      cups
+-      curl
+-      dbus
+-      expat
+-      fontconfig
+-      freetype
+-      gdk-pixbuf
+-      glib
+-      gnome2.GConf
+-      gtk3
+-      libGL
+-      libappindicator-gtk3
+-      libdrm
+-      libnotify
+-      libpulseaudio
+-      libuuid
+-      libxcb
+-      libxkbcommon
+-      mesa
+-      nspr
+-      nss
+-      pango
+-      pipewire
+-      stdenv.cc.cc
+-      systemd
+-      xorg.libX11
+-      xorg.libXScrnSaver
+-      xorg.libXcomposite
+-      xorg.libXcursor
+-      xorg.libXdamage
+-      xorg.libXext
+-      xorg.libXfixes
+-      xorg.libXi
+-      xorg.libXrandr
+-      xorg.libXrender
+-      xorg.libXtst
+-      xorg.libxkbfile
+-      xorg.libxshmfence
+-    ] + ":${stdenv.cc.cc.lib}/lib64";
++    rpath = lib.makeLibraryPath
++      ([
++        alsa-lib
++        at-spi2-atk
++        at-spi2-core
++        atk
++        cairo
++        cups
++        curl
++        dbus
++        expat
++        fontconfig
++        freetype
++        gdk-pixbuf
++        glib
++        gnome2.GConf
++        gtk3
++        libGL
++        libappindicator-gtk3
++        libdrm
++        libnotify
++        libpulseaudio
++        libuuid
++        libxcb
++        libxkbcommon
++        mesa
++        nspr
++        nss
++        pango
++        stdenv.cc.cc
++        systemd
++        xorg.libX11
++        xorg.libXScrnSaver
++        xorg.libXcomposite
++        xorg.libXcursor
++        xorg.libXdamage
++        xorg.libXext
++        xorg.libXfixes
++        xorg.libXi
++        xorg.libXrandr
++        xorg.libXrender
++        xorg.libXtst
++        xorg.libxkbfile
++        xorg.libxshmfence
++      ] ++ lib.optional enablePipewire pipewire)
++    + ":${stdenv.cc.cc.lib}/lib64";
+ 
+     buildInputs = [
+       gtk3 # needed for GSETTINGS_SCHEMAS_PATH
