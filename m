@@ -1,40 +1,36 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pijul: 1.0.0-alpha.54 -> 1.0.0-alpha.55
-Date: Wed, 20 Oct 2021 19:34:08 +0000
-Message-ID: <142402.patch.1dda3d25a340@nixpkgs.nixlore.dev>
-In-Reply-To: <142402@nixpkgs.nixlore.dev>
-References: <142402@nixpkgs.nixlore.dev>
+Subject: linode-cli: updateScript is broken
+Date: Wed, 20 Oct 2021 19:34:09 +0000
+Message-ID: <142403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142402/commits/1dda3d25a34025e55d55fa3c7c49e14b19b36f3f
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142403
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/pijul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`linode-cli` updateScript is failing with error:
+```
+Could not load spec: unacceptable character #x0000: special characters are not allowed
+  in "<unicode string>", position 780839
+```
+Logs at: https://r.ryantm.com/log/updatescript/linode-cli/2021-10-20.log
 
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index 14b318abab45..32126c7ce663 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -13,14 +13,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-alpha.54";
-+  version = "1.0.0-alpha.55";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "0b9494kwchfds8hk566k3fkwdvcskpgw0ajlrdry9lmmvx3vj7dc";
-+    sha256 = "sha256-1nnn0cdDe+WOetGtRe7dMEyuCcbfRHdJWFxQ4bTXebQ=";
-   };
- 
--  cargoSha256 = "0rgd6mfxbxgzpj2nj2y315kgvxiayr9xbma4j014bc61ms7cnys7";
-+  cargoSha256 = "sha256-j9xf97qPdhtakIwhAql0/Go5fPxlyWKAVLk5CMBfAbs=";
- 
-   cargoBuildFlags = lib.optional gitImportSupport "--features=git";
- 
+To reproduce problem on your host, try adding:
+```
+  postConfigure = ''
+    echo -ne '\0' | cat ${spec} - > openapi.yaml
+    python3 -m linodecli bake openapi.yaml --skip-config
+    cp data-3 linodecli/
+  '';
+```
+A test that could be done is to erase the openapi.yaml file from the nix store. Just in case it is some sort of cache or storage issue.
+
+## Pending
+Check:
+https://r.ryantm.com/log/updatescript/linode-cli/
+As the bot machine was rebuilt problem might be gone now. Waiting for a re-run.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142403
