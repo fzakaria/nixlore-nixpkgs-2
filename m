@@ -1,38 +1,26 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumneko-lua-language-server: 2.4.3 -> 2.4.5
-Date: Wed, 20 Oct 2021 20:59:44 +0000
-Message-ID: <142419.patch.92d4c88d6e07@nixpkgs.nixlore.dev>
-In-Reply-To: <142419@nixpkgs.nixlore.dev>
-References: <142419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
+Date: Wed, 20 Oct 2021 21:00:09 +0000
+Message-ID: <142368.rc733142192@nixpkgs.nixlore.dev>
+In-Reply-To: <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
+References: <142368@nixpkgs.nixlore.dev> <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142419/commits/92d4c88d6e07843f3a0fad094a7c1fe5a48c4757
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733142192
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/lpcnetfreedv/default.nix b/pkgs/development/libraries/lpcnetfreedv/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchFromGitHub, fetchurl, cmake, codec2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "lpcnetfreedv";
+> +  version = "0dc5935bbf49ff3ba3c9654cc2f802838ebbaead";
 
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index ed51a6fedc6b..1290da858746 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sumneko-lua-language-server";
--  version = "2.4.3";
-+  version = "2.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "sumneko";
-     repo = "lua-language-server";
-     rev = version;
--    sha256 = "sha256-qap6TsqaCy+9prWiUow78eBgaWGq5eUkOXBTYFnAZyo=";
-+    sha256 = "sha256-7eTYHZDJLmYTwe0K+RJMRl4tRz9o0DeniHD5+v9f1Jw=";
-     fetchSubmodules = true;
-   };
- 
+There is actually a release. if there is a good reason to use unstable instead, the version should be the date of the commit:
+```suggestion
+  version = "2021-06-29";
+```
