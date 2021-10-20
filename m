@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libressl: 3.4.0 -> 3.4.1, libressl_3_2: 3.2.5 -> 3.2.7, fix generated pkg-config files
-Date: Wed, 20 Oct 2021 20:25:36 +0000
-Message-ID: <142232.r784960396@nixpkgs.nixlore.dev>
-In-Reply-To: <142232@nixpkgs.nixlore.dev>
-References: <142232@nixpkgs.nixlore.dev>
+Subject: Re: rust: add support for `wasm32-unknown-unknown`
+Date: Wed, 20 Oct 2021 20:26:29 +0000
+Message-ID: <142389.c948010561@nixpkgs.nixlore.dev>
+In-Reply-To: <142389@nixpkgs.nixlore.dev>
+References: <142389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142232#pullrequestreview-784960396
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142389#issuecomment-948010561
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+might be a duplicate of #89426
