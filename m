@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "linux_testing_bcachefs: upstream tarballs rather patchsets"
-Date: Wed, 20 Oct 2021 19:11:52 +0000
-Message-ID: <142399.c947959680@nixpkgs.nixlore.dev>
-In-Reply-To: <142399@nixpkgs.nixlore.dev>
-References: <142399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethogs: fix cross-compiling
+Date: Wed, 20 Oct 2021 19:12:23 +0000
+Message-ID: <142268.merged.1634757143@nixpkgs.nixlore.dev>
+In-Reply-To: <142268@nixpkgs.nixlore.dev>
+References: <142268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142399#issuecomment-947959680
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142268
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you don't want to maintain this anymore than we should probably drop this kernel all together: @davidak @chiiruno
-
-Maintaining a kernel requires more commitment than an average package.
+Merged into master as 0f9307a68429f285da0b4b84de4a2f132a0571e6.
