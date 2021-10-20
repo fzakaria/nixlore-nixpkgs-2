@@ -1,35 +1,45 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "Nikita Uvarov" <uv.nikita@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: update component-packages
-Date: Wed, 20 Oct 2021 13:51:40 +0000
-Message-ID: <142362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: update component-packages
+Date: Wed, 20 Oct 2021 13:51:41 +0000
+Message-ID: <142362.patch.690963072fd2@nixpkgs.nixlore.dev>
+In-Reply-To: <142362@nixpkgs.nixlore.dev>
+References: <142362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142362/commits/690963072fd20ffde68862fc55fdc3d5def44a96
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `synology_dsm` home assistant component and add it to `componentTests`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add synology_dsm to componentTests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142362
-base-commit: 0f9307a68429f285da0b4b84de4a2f132a0571e6
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5b00199373e6..d0def5646902 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -845,7 +845,7 @@
+     "syncthing" = ps: with ps; [ aiosyncthing ];
+     "syncthru" = ps: with ps; [ pysyncthru url-normalize ];
+     "synology_chat" = ps: with ps; [ ];
+-    "synology_dsm" = ps: with ps; [ ]; # missing inputs: py-synologydsm-api
++    "synology_dsm" = ps: with ps; [ py-synologydsm-api ];
+     "synology_srm" = ps: with ps; [ ]; # missing inputs: synology-srm
+     "syslog" = ps: with ps; [ ];
+     "system_bridge" = ps: with ps; [ aiohttp-cors ifaddr systembridge zeroconf ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 49cb6670de20..ce5a99df0b4a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -626,6 +626,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "switcher_kis"
+     "syncthing"
+     "syncthru"
++    "synology_dsm"
+     "system_health"
+     "system_log"
+     "tado"
