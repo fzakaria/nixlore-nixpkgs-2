@@ -1,36 +1,35 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saleae-logic-2: 2.3.37 -> 2.3.38
-Date: Wed, 20 Oct 2021 01:38:41 +0000
-Message-ID: <142278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saleae-logic-2: 2.3.37 -> 2.3.38
+Date: Wed, 20 Oct 2021 01:38:42 +0000
+Message-ID: <142278.patch.2bbeeceb949f@nixpkgs.nixlore.dev>
+In-Reply-To: <142278@nixpkgs.nixlore.dev>
+References: <142278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142278/commits/2bbeeceb949f6813ed1254e48024112b0183e30e
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update saleae-logic-2.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - N/A aarch64-linux
-  - N/A x86_64-darwin
-  - N/A aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142278
-base-commit: 37a9affe1bae825ab230e8ed197d0f4af0f11fb1
+ pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+index 6318dbb3ff63..57a513a63d80 100644
+--- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
++++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
+@@ -1,10 +1,10 @@
+ { lib, fetchurl, makeDesktopItem, appimageTools, gtk3 }:
+ let
+   name = "saleae-logic-2";
+-  version = "2.3.37";
++  version = "2.3.38";
+   src = fetchurl {
+     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
+-    sha256 = "0jclzd4s1r6h2p1r0vhmzz3jnwpp7d41g70lcamrsxidxrmm8d45";
++    sha256 = "0y3ys3q6gd9fxgaf36q5av0kgvy7jv5anyjxb4cva8d95l4k3ask";
+   };
+   desktopItem = makeDesktopItem {
+     inherit name;
