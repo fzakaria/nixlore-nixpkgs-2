@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration-ghc-9.2.x.nix: jailbreak `constraints` to fix build
-Date: Wed, 20 Oct 2021 23:35:57 +0000
-Message-ID: <142420.merged.1634772957@nixpkgs.nixlore.dev>
-In-Reply-To: <142420@nixpkgs.nixlore.dev>
-References: <142420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubecfg: add -s, -w and version to ldflags
+Date: Wed, 20 Oct 2021 23:40:42 +0000
+Message-ID: <142320.merged.1634773242@nixpkgs.nixlore.dev>
+In-Reply-To: <142320@nixpkgs.nixlore.dev>
+References: <142320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142420
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142320
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 70af1c8ef815cc40b7d6eacf44de78cfcfe5ee3a.
+Merged into master as 704f9f8a16d3fc57087a52a7b03ad16bd1dbd78f.
