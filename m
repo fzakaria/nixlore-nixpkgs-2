@@ -1,12 +1,12 @@
 From: "pmeiyu" <pmeiyu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
-Date: Wed, 20 Oct 2021 09:21:07 +0000
-Message-ID: <140257.rc732577663@nixpkgs.nixlore.dev>
-In-Reply-To: <140257.patch.64a379be05a8@nixpkgs.nixlore.dev>
-References: <140257@nixpkgs.nixlore.dev> <140257.patch.64a379be05a8@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 09:58:24 +0000
+Message-ID: <140257.rc732611278@nixpkgs.nixlore.dev>
+In-Reply-To: <140257.rc731241827@nixpkgs.nixlore.dev>
+References: <140257@nixpkgs.nixlore.dev> <140257.rc731241827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r732577663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r732611278
 X-GitHub-Login: pmeiyu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s $out/lib/openjdk/man $out/share/man
 > +      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
 
-The $out/lib/src.zip symlink is indeed weird. The reason why this symlink is created here should be put in a comment above this line. Otherwise future maintainers will be confused.
+According to [this](https://stackoverflow.com/questions/61114268/what-is-correct-location-of-src-zip-file-in-jdk), the `src.zip` file should be at `$JAVA_HOME/lib/src.zip`.  I guess previous nix maintainers mirror the `/include` and `/lib/src.zip` in top level so that they can set `$JAVA_HOME` to `$PROFILE/` or `/nix/store/xxxx...xxxx-openjdk-xx/` rather than `$PROFILE/lib/openjdk/` or `/nix/store/xxxx....xxxx-openjdk-xx/lib/openjdk/`.  This is only a guess.
