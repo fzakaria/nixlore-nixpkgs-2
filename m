@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.dash: 1.21.0 -> 2.0.0
-Date: Wed, 20 Oct 2021 16:50:40 +0000
-Message-ID: <142324.r784754843@nixpkgs.nixlore.dev>
-In-Reply-To: <142324@nixpkgs.nixlore.dev>
-References: <142324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] vscodium: 1.61.1 -> 1.61.2
+Date: Wed, 20 Oct 2021 17:06:34 +0000
+Message-ID: <142376.merged.1634749594@nixpkgs.nixlore.dev>
+In-Reply-To: <142376@nixpkgs.nixlore.dev>
+References: <142376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#pullrequestreview-784754843
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142376
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 142324 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
-
-- python38Packages.dash
-- python38Packages.dash-core-components
-- python38Packages.dash-html-components
-- python38Packages.dash-table
-- python39Packages.dash
-- python39Packages.dash-core-components
-- python39Packages.dash-html-components
-- python39Packages.dash-table
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into release-21.05 as c1dd303d5d4d9da379ef8d532e9fac689ff85f28.
