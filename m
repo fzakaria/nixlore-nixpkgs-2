@@ -1,38 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.apcaccess: init at 0.0.13
-Date: Wed, 20 Oct 2021 14:29:06 +0000
-Message-ID: <142330.rc732839332@nixpkgs.nixlore.dev>
-In-Reply-To: <142330.rc732651832@nixpkgs.nixlore.dev>
-References: <142330@nixpkgs.nixlore.dev> <142330.rc732651832@nixpkgs.nixlore.dev>
+Subject: It is necessary to set enableUtils to be true in `uhd`
+Date: Wed, 20 Oct 2021 14:29:31 +0000
+Message-ID: <142366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142330#discussion_r732839332
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142366
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apcaccess/default.nix b/pkgs/development/python-modules/apcaccess/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  version = "0.0.13";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "cc87998c86029eb6d0e8b2cbf79f7d32022de82e1dbf4e9fdfcaa16cd92ea330";
-> +  };
-> +
-> +  checkInputs = [ pytest-runner pytest ];
+### Describe the bug
+A clear and concise description of what the bug is.
+for the package uhd, it is necessary to set `enableUtils` to be `true`
 
-Removing only `pytest-runner` is not enough in `setup.py` file. I would suggest to remove the whole `setup_requires` entry as the outcome is more predicable. `pytestCheckHook` will pull in `pytest`.
+### Steps To Reproduce
+The package can be install normally, but the necessary utilities `uhd_usrp_probe` and `uhd_image_loader` are missing, which is necessary for initializing a usrp device.
 
-```bash
-  checkInputs = [
-    pytestCheckHook
-  ];
+### Expected behavior
+A clear and concise description of what you expected to happen.
+in the file
+i.e., [`pkgs/applications/radio/uhd/default.nix`](https://github.com/NixOS/nixpkgs/blob/8284fc30c84ea47e63209d1a892aca1dfcd6bdf3/pkgs/applications/radio/uhd/default.nix#L14)
+Line 14, the option `enableUtils` should be set to `true` so that the necessary utilities will be installed into the system.
 
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace "setup_requires='pytest-runner'," ""
-  '';
+It is also better that set `enableExamples` to be `true`.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.10, NixOS, 21.05.3761.93ca5ab64f7 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05"`
+ - channels(astrojhgu): `"android"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142366
