@@ -1,24 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lldap
-Date: Wed, 20 Oct 2021 01:01:17 +0000
-Message-ID: <142275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: add Cubieboard2 build
+Date: Wed, 20 Oct 2021 01:01:53 +0000
+Message-ID: <142274.c947220676@nixpkgs.nixlore.dev>
+In-Reply-To: <142274@nixpkgs.nixlore.dev>
+References: <142274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142275
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142274#issuecomment-947220676
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An lightweight authentication server that provides an opinionated, simplified LDAP interface for authentication: clients that can only speak LDAP protocol can talk to it and use it as an authentication server.
+*Time for some self-promotion™*
 
-**Metadata**
+I've been slowly inching towards a [better NixOS on ARM](https://discourse.nixos.org/t/planning-for-a-better-nixos-on-arm/15346), in case you hadn't read this.
 
-* homepage URL: https://github.com/nitnelave/lldap
-* source URL: https://github.com/nitnelave/lldap
-* license: [GPL-3.0](https://github.com/nitnelave/lldap/blob/main/LICENSE)
-* platforms: unix
+The gist of it is that my opinion is that no distro should manage and bundle the *platform firmware*. I can't do much for other distros, so let's start showing the good example with NixOS. To do so, I'm working on producing *the best* opinionated generic U-Boot builds with [the Tow-Boot project](https://github.com/Tow-Boot/Tow-Boot).
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142275
+If you have questions or want to hear more, do ask. In the Discourse thread would be best.
