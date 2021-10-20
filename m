@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-prisma: init at 2021-10-20
-Date: Wed, 20 Oct 2021 20:04:29 +0000
-Message-ID: <142397.r784942064@nixpkgs.nixlore.dev>
-In-Reply-To: <142397@nixpkgs.nixlore.dev>
-References: <142397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portaudio: explicitly disable parallel building
+Date: Wed, 20 Oct 2021 20:06:57 +0000
+Message-ID: <142385.c947997030@nixpkgs.nixlore.dev>
+In-Reply-To: <142385@nixpkgs.nixlore.dev>
+References: <142385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142397#pullrequestreview-784942064
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142385#issuecomment-947997030
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-generated files shouldn't be formatted
+Can't we just use the patch you linked, until it's included in an upstream release?
