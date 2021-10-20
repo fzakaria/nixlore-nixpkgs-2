@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jwijenbergh" <jwijenbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pydal: init at 20210626.3
-Date: Wed, 20 Oct 2021 07:12:30 +0000
-Message-ID: <141808.merged.1634713950@nixpkgs.nixlore.dev>
-In-Reply-To: <141808@nixpkgs.nixlore.dev>
-References: <141808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qtile: enable wayland backend
+Date: Wed, 20 Oct 2021 07:19:00 +0000
+Message-ID: <141866.c947395812@nixpkgs.nixlore.dev>
+In-Reply-To: <141866@nixpkgs.nixlore.dev>
+References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#issuecomment-947395812
+X-GitHub-Login: jwijenbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f00a3308d124f7d91f968437b50863932115e0d0.
+Thanks for this! I also had this packaged, but didn't submit the pr yet. Would it maybe be a good idea to make these dependencies optional using ```lib.optional``` (and set to True by default)?
