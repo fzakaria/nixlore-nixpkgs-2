@@ -1,30 +1,30 @@
-From: "D Anzorge" <d.anzorge@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dracula-theme: remove vonfry from maintainers
-Date: Wed, 20 Oct 2021 21:01:31 +0000
-Message-ID: <142421.patch.7cf45c578678@nixpkgs.nixlore.dev>
-In-Reply-To: <142421@nixpkgs.nixlore.dev>
-References: <142421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
+Date: Wed, 20 Oct 2021 21:02:01 +0000
+Message-ID: <142368.rc733143496@nixpkgs.nixlore.dev>
+In-Reply-To: <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
+References: <142368@nixpkgs.nixlore.dev> <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142421/commits/7cf45c578678d633c20a409f761b103e39634a83
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733143496
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/dracula-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/lpcnetfreedv/default.nix b/pkgs/development/libraries/lpcnetfreedv/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ codec2 ];
+> +
+> +  patchPhase = ''
+> +    mkdir build
+> +    ln -s $data build/lpcnet_191005_v1.0.tgz
 
-diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
-index 9f5f6fb514b9..1b6a9025eef8 100644
---- a/pkgs/data/themes/dracula-theme/default.nix
-+++ b/pkgs/data/themes/dracula-theme/default.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/dracula/gtk";
-     license = licenses.gpl3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ alexarice vonfry ];
-+    maintainers = with maintainers; [ alexarice ];
-   };
- }
+The date stamp of the data file appears twice. This could be in a variable instead.
+```suggestion
+    ln -s $data build/lpcnet_${dataVersion}.tgz
+```
