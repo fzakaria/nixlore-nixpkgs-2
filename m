@@ -1,37 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cascadia-code: 2106.17 -> 2108.26
-Date: Wed, 20 Oct 2021 02:29:55 +0000
-Message-ID: <142287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cascadia-code: 2106.17 -> 2108.26
+Date: Wed, 20 Oct 2021 02:29:56 +0000
+Message-ID: <142287.patch.68e11aa478f7@nixpkgs.nixlore.dev>
+In-Reply-To: <142287@nixpkgs.nixlore.dev>
+References: <142287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142287/commits/68e11aa478f78fcc5ad3998fd1a302330d496a0f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/microsoft/cascadia-code/releases/tag/v2108.26
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142287
-base-commit: ce4181027814af6c25273057c1ee63c71923d7a7
+ pkgs/data/fonts/cascadia-code/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/cascadia-code/default.nix b/pkgs/data/fonts/cascadia-code/default.nix
+index c223f9366af1..b6a1a7a2c174 100644
+--- a/pkgs/data/fonts/cascadia-code/default.nix
++++ b/pkgs/data/fonts/cascadia-code/default.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchzip }:
+ let
+-  version = "2106.17";
++  version = "2108.26";
+ in
+ fetchzip {
+   name = "cascadia-code-${version}";
+ 
+   url = "https://github.com/microsoft/cascadia-code/releases/download/v${version}/CascadiaCode-${version}.zip";
+ 
+-  sha256 = "sha256-EsXD6gY3q3KIk37vYPz731lLz5989cd+s5fz5rKIn2k=";
++  sha256 = "1dvwn5rs4ss4rwd64namy8ccz8dagkk84qjg13sxxqizyd5y08h1";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/
