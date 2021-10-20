@@ -1,52 +1,57 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] python3Packages.pynacl: add cffi dependency also at runtime
-Date: Wed, 20 Oct 2021 05:31:19 +0000
-Message-ID: <142301.patch.93304eb45f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] python3Packages.cairocffi: fix cross-compilation, patch out unneeded tests
+Date: Wed, 20 Oct 2021 05:31:20 +0000
+Message-ID: <142301.patch.1cb2fc3cb698@nixpkgs.nixlore.dev>
 In-Reply-To: <142301@nixpkgs.nixlore.dev>
 References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/93304eb45f5ac90709e86c9d5af034de281ff198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/1cb2fc3cb69836397adcac3933d7f1d95394b90d
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bcrypt/default.nix | 2 ++
- pkgs/development/python-modules/pynacl/default.nix | 2 ++
- 2 files changed, 4 insertions(+)
+ .../python-modules/cairocffi/default.nix           |  1 -
+ .../python-modules/cairocffi/generic.nix           | 14 +++++++++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
-index cfd17262a2b3..d6347b179046 100644
---- a/pkgs/development/python-modules/bcrypt/default.nix
-+++ b/pkgs/development/python-modules/bcrypt/default.nix
-@@ -15,6 +15,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ six ] ++ lib.optional (!isPyPy) cffi;
- 
-+  propagatedNativeBuildInputs = lib.optional (!isPyPy) cffi;
-+
-   meta = with lib; {
-     maintainers = with maintainers; [ domenkozar ];
-     description = "Modern password hashing for your software and your servers";
-diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
-index 8c5c239aeb41..91a197e7cf66 100644
---- a/pkgs/development/python-modules/pynacl/default.nix
-+++ b/pkgs/development/python-modules/pynacl/default.nix
-@@ -6,6 +6,7 @@
- , libsodium
+diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
+index 9b64dbeb66c1..8e26517ba218 100644
+--- a/pkgs/development/python-modules/cairocffi/default.nix
++++ b/pkgs/development/python-modules/cairocffi/default.nix
+@@ -8,7 +8,6 @@
+ , makeFontsConf
+ , freefont_ttf
+ , pytest
+-, pytest-runner
+ , glibcLocales
+ , cairo
  , cffi
- , hypothesis
-+, stdenv
- , six
- }:
+diff --git a/pkgs/development/python-modules/cairocffi/generic.nix b/pkgs/development/python-modules/cairocffi/generic.nix
+index cdcdbad3395d..004cf8ae7841 100644
+--- a/pkgs/development/python-modules/cairocffi/generic.nix
++++ b/pkgs/development/python-modules/cairocffi/generic.nix
+@@ -23,8 +23,20 @@ buildPythonPackage rec {
+     fontDirectories = [ freefont_ttf ];
+   };
  
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   ];
+-  checkInputs = [ numpy pytest pytest-runner glibcLocales ];
+   propagatedBuildInputs = [ cairo cffi ] ++ lib.optional withXcffib xcffib;
++  propagatedNativeBuildInputs = [ cffi ];
++
++  # pytestCheckHook does not work
++  checkInputs = [ numpy pytest glibcLocales ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "pytest-runner" "" \
++      --replace "pytest-cov" "" \
++      --replace "pytest-flake8" "" \
++      --replace "pytest-isort" "" \
++      --replace "--flake8 --isort" ""
++  '';
  
-   propagatedBuildInputs = [
-+    cffi
-     six
-   ];
- 
+   checkPhase = ''
+     py.test $out/${python.sitePackages}
