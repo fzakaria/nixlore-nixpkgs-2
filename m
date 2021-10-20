@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.33.1 -> 2.34.3
-Date: Wed, 20 Oct 2021 22:57:15 +0000
-Message-ID: <142430.c948097253@nixpkgs.nixlore.dev>
-In-Reply-To: <142430@nixpkgs.nixlore.dev>
-References: <142430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-vis: Disable library profiling
+Date: Wed, 20 Oct 2021 23:00:26 +0000
+Message-ID: <142425.c948098637@nixpkgs.nixlore.dev>
+In-Reply-To: <142425@nixpkgs.nixlore.dev>
+References: <142425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142430#issuecomment-948097253
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142425#issuecomment-948098637
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> As far as I understand the problem is caused by the fact that `ghc-vis` is a library but functions as an executable, one that needs `dot` (provided by `graphviz`) at runtime. Including `graphviz` in my shell works around the issue.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Probably doing `wrapProgram "$out/bin/ghc-vis" --prefix ":" "${lib.getBin graphviz}/bin"` in `postInstall`.
