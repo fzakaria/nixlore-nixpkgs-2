@@ -1,27 +1,27 @@
 From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] winbox: init at 3.31
-Date: Wed, 20 Oct 2021 22:59:06 +0000
-Message-ID: <141868.rc733204406@nixpkgs.nixlore.dev>
-In-Reply-To: <141868.patch.0f050987999f@nixpkgs.nixlore.dev>
-References: <141868@nixpkgs.nixlore.dev> <141868.patch.0f050987999f@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 23:10:39 +0000
+Message-ID: <141868.rc733208766@nixpkgs.nixlore.dev>
+In-Reply-To: <141868.rc730285044@nixpkgs.nixlore.dev>
+References: <141868@nixpkgs.nixlore.dev> <141868.rc730285044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141868#discussion_r733204406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141868#discussion_r733208766
 X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
-> @@ -0,0 +1,75 @@
+> @@ -0,0 +1,70 @@
 > [...]
-> +  version = "3.31";
-> +  name = "${pname}-${version}";
+> +    exec = pname;
+> +    icon = pname;
+> +    type = "Application";
+> +    categories = "Utility";
+> +  };
 > +
-> +  executable = fetchurl (if use64 then {
-> +    url = "http://download.mikrotik.com/winbox/${version}/${pname}64.exe";
-> +    sha256 = "sha256-aE6RZ2bCYahxH5QWxBH4CJOjW9dbzibx8zQ4Z5652V4=";
-> +  } else {
-> +    url = "http://download.mikrotik.com/winbox/${version}/${pname}.exe";
+> +  # The icon is also from the winbox AUR package (see above).
+> +  icon = ./icon.png;
 
-Same.
+There doesn't seem to be a decent vendor source - you can't download that without logging in. There also don't appear to be too many icons in the nixpkgs repo (for good measure). I don't know, maybe fetching it from AUR isn't too bad.
