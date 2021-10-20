@@ -1,39 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: 3.4.0 -> 3.4.1
-Date: Wed, 20 Oct 2021 19:42:37 +0000
-Message-ID: <142405.patch.c4e4efa5fec0@nixpkgs.nixlore.dev>
-In-Reply-To: <142405@nixpkgs.nixlore.dev>
-References: <142405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] promscale: 0.6.0 -> 0.6.2
+Date: Wed, 20 Oct 2021 19:43:13 +0000
+Message-ID: <142406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142405/commits/c4e4efa5fec03f7f33c4587064b5fb8e3019f5b7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142406
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/podman/releases/tag/v3.4.1
----
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Upgrate to [0.6.2](https://github.com/timescale/promscale/releases/tag/0.6.2) incorporating these [changes](https://github.com/timescale/promscale/compare/0.6.0...0.6.2).
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index a945b2c79d79..705e5b5d6111 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "podman";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    sha256 = "sha256-AeddndkKyUs9i0bg0XO5QCmYgqgWREnHWsmce6VM7Oo=";
-+    sha256 = "sha256-+6ALwm1Hc76rYwlQN0r8zX2n+nxBk5iW4AHWBlzAIOc=";
-   };
- 
-   vendorSha256 = null;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142406
+base-commit: 18b39d6b57c2778af0eaff2d970911a46b188303
