@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "eduarrrd" <eduarrrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
-Date: Wed, 20 Oct 2021 14:36:17 +0000
-Message-ID: <140257.c947730919@nixpkgs.nixlore.dev>
-In-Reply-To: <140257@nixpkgs.nixlore.dev>
-References: <140257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd: Include hostname in udhcpc DHCP options
+Date: Wed, 20 Oct 2021 17:17:39 +0000
+Message-ID: <140201.c947871011@nixpkgs.nixlore.dev>
+In-Reply-To: <140201@nixpkgs.nixlore.dev>
+References: <140201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#issuecomment-947730919
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140201#issuecomment-947871011
+X-GitHub-Login: eduarrrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FYI there's a new release of java 17.0.1: https://github.com/openjdk/jdk17u/tags
+Unfortunately release-note updates to master seem prone to merge conflicts. Resolved (for now).
