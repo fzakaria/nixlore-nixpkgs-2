@@ -1,35 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adb-enhanced: 2.5.11 -> 2.5.12
-Date: Wed, 20 Oct 2021 11:24:17 +0000
-Message-ID: <142340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adb-enhanced: 2.5.11 -> 2.5.12
+Date: Wed, 20 Oct 2021 11:24:18 +0000
+Message-ID: <142340.patch.29b9cd329ca8@nixpkgs.nixlore.dev>
+In-Reply-To: <142340@nixpkgs.nixlore.dev>
+References: <142340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142340/commits/29b9cd329ca82b949abde42c74ef4df8f4ce504e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.5.12
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142340
-base-commit: 8018eea2df53ef05fe81fb8383d1d2e8464cc062
+ .../python-modules/adb-enhanced/default.nix   | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adb-enhanced/default.nix b/pkgs/development/python-modules/adb-enhanced/default.nix
+index 62922efa530c..c38851160c22 100644
+--- a/pkgs/development/python-modules/adb-enhanced/default.nix
++++ b/pkgs/development/python-modules/adb-enhanced/default.nix
+@@ -1,8 +1,15 @@
+-{ lib, jdk11, fetchFromGitHub, buildPythonPackage, docopt, psutil, pythonOlder }:
++{ lib
++, buildPythonPackage
++, docopt
++, fetchFromGitHub
++, jdk11
++, psutil
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "adb-enhanced";
+-  version = "2.5.11";
++  version = "2.5.12";
+ 
+   disabled = pythonOlder "3.4";
+ 
+@@ -10,20 +17,25 @@ buildPythonPackage rec {
+     owner = "ashishb";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-jb5O7Qxk2xAX5sax6nqywcGBJao5Xfff9s1yvdfvDCs=";
++    sha256 = "sha256-OZSLk5qXX6rEclo6JC8o/7Mz0Y2sJqUsLhnrVK4gkVI=";
+   };
+ 
++  propagatedBuildInputs = [
++    psutil
++    docopt
++  ];
++
+   postPatch = ''
+     substituteInPlace adbe/adb_enhanced.py \
+       --replace "cmd = 'java" "cmd = '${jdk11}/bin/java"
+   '';
+ 
+-  propagatedBuildInputs = [ psutil docopt ];
+-
+-  # Disable tests because they require a dedicated android emulator
++  # Disable tests because they require a dedicated Android emulator
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "adbe" ];
++  pythonImportsCheck = [
++    "adbe"
++  ];
+ 
+   meta = with lib; {
+     description = "Tool for Android testing and development";
