@@ -1,48 +1,34 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: fix updateScript 5th attempt
-Date: Wed, 20 Oct 2021 14:47:54 +0000
-Message-ID: <142358.r784601403@nixpkgs.nixlore.dev>
-In-Reply-To: <142358@nixpkgs.nixlore.dev>
-References: <142358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.7.1 -> 0.7.3, add SuperSandro2000 as maintainer
+Date: Wed, 20 Oct 2021 14:48:09 +0000
+Message-ID: <142370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142358#pullrequestreview-784601403
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Works perfectly! Thanks.
+###### Things done
 
-PS: the diff:
-```patch
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index a2b61a66e11..c55e2c68465 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
- let
--  version = "0.18.3";
--  sha256 = "0nvvjc0ml1irn7vxyq4m43qimp128cx8hczk21y5m39i2rg4yzx4";
--  manifestsSha256 = "1qgw9ij0b85vvdx03wmbbwanhq1hf69wphy58lsqwf33rdq0bb1m";
-+  version = "0.19.0";
-+  sha256 = "02a6rjyd4p9kbcxyrrxddvcrclr6cpa32bwghw198a0rkx4xwnx2";
-+  manifestsSha256 = "0hdj44di6yk6pgvx6yy6pcc26r1v3bd9rax68i4dj27snyyfc067";
-
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
-@@ -23,7 +23,7 @@ buildGoModule rec {
-     inherit sha256;
-   };
-
--  vendorSha256 = "0vgi5cnvmc98xa2ibpgvvqlc90hf3gj3v17yqncid596ig3dnqsc";
-+  vendorSha256 = "sha256-OcHJPmms+3QR0ETQqtOcTbhu7Wtwo+O4WSbNUOTmvxc=";
-
-   nativeBuildInputs = [ installShellFiles ];
-```
-
-Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142370
+base-commit: f7454b28cbe155b25acf194a14741d66b0e48e2a
