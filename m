@@ -1,34 +1,64 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wiki-tui: init at unstable-2021-10-20
-Date: Wed, 20 Oct 2021 18:00:14 +0000
-Message-ID: <142391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wiki-tui: init at unstable-2021-10-20
+Date: Wed, 20 Oct 2021 18:00:15 +0000
+Message-ID: <142391.patch.6705114e501e@nixpkgs.nixlore.dev>
+In-Reply-To: <142391@nixpkgs.nixlore.dev>
+References: <142391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142391/commits/6705114e501e4c774faf3ad6315df327fb4d395f
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142391
-base-commit: 06078e865d08b729a041ac63de10937da9886f88
+ pkgs/misc/wiki-tui/default.nix  | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/misc/wiki-tui/default.nix
+
+diff --git a/pkgs/misc/wiki-tui/default.nix b/pkgs/misc/wiki-tui/default.nix
+new file mode 100644
+index 000000000000..b07dd8c731b1
+--- /dev/null
++++ b/pkgs/misc/wiki-tui/default.nix
+@@ -0,0 +1,25 @@
++{ lib, rustPlatform, fetchCrate, ncurses, openssl, pkg-config }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wiki-tui";
++  version = "0.3.4";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-H+C1AbZ2zUhw6TNlSPaNaNuY5iNf39JW4q2g6uolevM=";
++  };
++
++  buildInputs = [ ncurses openssl ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  cargoSha256 = "sha256-PIt592nGtNEREQMukqRl/6KSJ/P32fWucHEMyOOc7BA=";
++
++  meta = with lib; {
++    description = "A simple and easy to use Wikipedia Text User Interface";
++    homepage = "https://github.com/builditluc/wiki-tui";
++    license = licenses.mit;
++    maintainers = with maintainers; [ legendofmiracles ];
++    mainProgram = "wiki-tui";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a6cc3ddcb33c..be7d1036a408 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32438,6 +32438,8 @@ with pkgs;
+ 
+   wiki-js = callPackage ../servers/web-apps/wiki-js { };
+ 
++  wiki-tui = callPackage ../misc/wiki-tui { };
++
+   winePackagesFor = wineBuild: lib.makeExtensible (self: with self; {
+     callPackage = newScope self;
+ 
