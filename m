@@ -1,31 +1,31 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] python3Packages.pykeepass: fix cross-compilation
-Date: Wed, 20 Oct 2021 05:31:15 +0000
-Message-ID: <142301.patch.3839065f738a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] python3Packages.prox-tv: fix cross-compilation
+Date: Wed, 20 Oct 2021 05:31:16 +0000
+Message-ID: <142301.patch.b60178bda672@nixpkgs.nixlore.dev>
 In-Reply-To: <142301@nixpkgs.nixlore.dev>
 References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/3839065f738a53f6cbdf32751752367223e854b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301/commits/b60178bda67240794763399a91141b214bf3983b
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pykeepass/default.nix | 2 ++
+ pkgs/development/python-modules/prox-tv/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index 5d23949eba62..cb893c98ac92 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -24,6 +24,8 @@ buildPythonPackage rec {
-     argon2_cffi python-dateutil future
+diff --git a/pkgs/development/python-modules/prox-tv/default.nix b/pkgs/development/python-modules/prox-tv/default.nix
+index 1cc2ab89360f..1af942b92675 100644
+--- a/pkgs/development/python-modules/prox-tv/default.nix
++++ b/pkgs/development/python-modules/prox-tv/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage {
+     cffi
    ];
  
-+  propagatedNativeBuildInputs = [ argon2_cffi ];
++  propagatedNativeBuildInputs = [ cffi ];
 +
-   checkPhase = ''
-     ${python.interpreter} -m unittest tests.tests
-   '';
+   buildInputs = [ blas lapack ];
+ 
+   enableParallelBuilding = true;
