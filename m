@@ -1,39 +1,31 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnomeExtensions.night-theme-switcher: 50 -> 53
-Date: Wed, 20 Oct 2021 12:11:07 +0000
-Message-ID: <142346.patch.6918d00504a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix
+Date: Wed, 20 Oct 2021 12:11:08 +0000
+Message-ID: <142346.patch.1b63e748aebc@nixpkgs.nixlore.dev>
 In-Reply-To: <142346@nixpkgs.nixlore.dev>
 References: <142346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142346/commits/6918d00504a7669941e9e4c425287f8e4008c719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142346/commits/1b63e748aebc91f152ab08c47bd0793e9e369de7
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome/extensions/night-theme-switcher/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix b/pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix
-index d57ccdcff837..aaab82a16dd2 100644
+index aaab82a16dd2..8332d0afa4ac 100644
 --- a/pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix
 +++ b/pkgs/desktops/gnome/extensions/night-theme-switcher/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-night-theme-switcher";
--  version = "50";
-+  version = "53";
- 
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitLab {
      owner = "rmnvgr";
      repo = "nightthemeswitcher-gnome-shell-extension";
--    rev = "v${version}";
--    sha256 = "0rs08kr3wizs1vpkmm6pbcvnn7rz47yrq7vnb1s8d58yda9a850d";
-+    rev = "${version}";
-+    sha256 = "0dgnh1aj0y89jzfkpj8zs4gdbmyc1v8lbki2q30gld17ljv4l6lh";
+-    rev = "${version}";
++    rev = version;
+     sha256 = "0dgnh1aj0y89jzfkpj8zs4gdbmyc1v8lbki2q30gld17ljv4l6lh";
    };
  
-   nativeBuildInputs = [ unzip ];
