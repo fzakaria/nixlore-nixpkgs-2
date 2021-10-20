@@ -1,26 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
-Date: Wed, 20 Oct 2021 21:00:09 +0000
-Message-ID: <142368.rc733142192@nixpkgs.nixlore.dev>
-In-Reply-To: <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
-References: <142368@nixpkgs.nixlore.dev> <142368.patch.32e10ca78a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] configuration-ghc-9.2.x.nix: jailbreak `constraints` to fix build
+Date: Wed, 20 Oct 2021 21:00:51 +0000
+Message-ID: <142420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733142192
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142420
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lpcnetfreedv/default.nix b/pkgs/development/libraries/lpcnetfreedv/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchFromGitHub, fetchurl, cmake, codec2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "lpcnetfreedv";
-> +  version = "0dc5935bbf49ff3ba3c9654cc2f802838ebbaead";
+###### Motivation for this change
 
-There is actually a release. if there is a good reason to use unstable instead, the version should be the date of the commit:
-```suggestion
-  version = "2021-06-29";
-```
+`constraints` has a bound on `base` that is too restrictive, so without this change `nix-build -A pkgs.haskell.packages.ghc921.constraints` fails to build.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142420
+base-commit: 9e02d3ebd6aa7b1676add8c4bd60b3f0622ff6b1
