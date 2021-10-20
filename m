@@ -1,25 +1,24 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: add Cubieboard2 build
-Date: Wed, 20 Oct 2021 00:59:26 +0000
-Message-ID: <142274.r783907715@nixpkgs.nixlore.dev>
-In-Reply-To: <142274@nixpkgs.nixlore.dev>
-References: <142274@nixpkgs.nixlore.dev>
+Subject: Package request: lldap
+Date: Wed, 20 Oct 2021 01:01:17 +0000
+Message-ID: <142275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142274#pullrequestreview-783907715
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142275
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+An lightweight authentication server that provides an opinionated, simplified LDAP interface for authentication: clients that can only speak LDAP protocol can talk to it and use it as an authentication server.
 
-Ran:
+**Metadata**
 
-```
- $ nix-build -A pkgsCross.armv7l-hf-multiplatform.ubootCubieboard2
-```
+* homepage URL: https://github.com/nitnelave/lldap
+* source URL: https://github.com/nitnelave/lldap
+* license: [GPL-3.0](https://github.com/nitnelave/lldap/blob/main/LICENSE)
+* platforms: unix
 
-Output is as expected for an Allwinner board.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142275
