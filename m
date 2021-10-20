@@ -1,38 +1,27 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pt2-clone: 1.34 -> 1.36
-Date: Wed, 20 Oct 2021 15:30:32 +0000
-Message-ID: <142379.patch.d0150d9366e2@nixpkgs.nixlore.dev>
-In-Reply-To: <142379@nixpkgs.nixlore.dev>
-References: <142379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: add systemd chapter
+Date: Wed, 20 Oct 2021 15:35:42 +0000
+Message-ID: <142282.rc732906098@nixpkgs.nixlore.dev>
+In-Reply-To: <142282.rc732893113@nixpkgs.nixlore.dev>
+References: <142282@nixpkgs.nixlore.dev> <142282.rc732893113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142379/commits/d0150d9366e2a12d0efb810a1c5e49723cc84fd1
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142282#discussion_r732906098
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/using/systemd.chapter.md b/doc/using/systemd.chapter.md
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +[journalctl man page](https://man.archlinux.org/man/journalctl.1.en)
+> +
+> +## Additional resources {#sec-systemd-additional-resources}
+> +
+> +[Systemd official website](https://systemd.io/)
+> +[Wikipedia](https://en.wikipedia.org/wiki/Systemd)
+> +[Debian](https://wiki.debian.org/systemd)
 
-diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
-index 6abc120379d6..606f80d1e41e 100644
---- a/pkgs/applications/audio/pt2-clone/default.nix
-+++ b/pkgs/applications/audio/pt2-clone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pt2-clone";
--  version = "1.34";
-+  version = "1.36";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-JT3I06qm3oljsySIgK5xP2RC3KAb5QBrNVdip0ds4KE=";
-+    sha256 = "sha256-QyhBoWCkj7iYXAFsyVH6+XH2P/MQEXZQfAcUDu4Rtco=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Agreed. Debian usually ships much older `systemd` versions than we do, so maybe not great.
