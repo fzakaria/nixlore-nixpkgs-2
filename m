@@ -1,83 +1,51 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "linux_testing_bcachefs: upstream tarballs rather patchsets"
-Date: Wed, 20 Oct 2021 19:07:10 +0000
-Message-ID: <142399.patch.161d1b7f6ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "bcachefs-tools: 2021-07-08 -> 2021-10-01"
+Date: Wed, 20 Oct 2021 19:07:11 +0000
+Message-ID: <142399.patch.ec8f42f3970f@nixpkgs.nixlore.dev>
 In-Reply-To: <142399@nixpkgs.nixlore.dev>
 References: <142399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142399/commits/161d1b7f6ece405ccfc1510ebac82b734053f174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142399/commits/ec8f42f3970f95a3ba0ffbaa1dda21c3e29f5c47
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 98ae18fa62979ac9837629a39fb18234fcc74772.
+This reverts commit 6eb75312553092f4b0b1a7a98868c7303dfe2125.
 
-Appearantly the consens is that a broken kernel is preferred over a
-working one that is based on an outdated kernel:
-
-https://github.com/NixOS/nixpkgs/commit/98ae18fa62979ac9837629a39fb18234fcc74772
+to keep in sync with the kernel version.
 ---
- .../linux/kernel/linux-testing-bcachefs.nix   | 51 +++++++++++--------
- 1 file changed, 30 insertions(+), 21 deletions(-)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index fa5729baf73a..48f1a22475fc 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,24 +1,33 @@
--{ lib, buildPackages, fetchFromGitHub, fetchpatch, perl, buildLinux, ... } @ args:
-+{ lib
-+, fetchpatch
-+, kernel
-+, date ? "2021-07-08"
-+, commit ? "3693b2ca83ff9eda49660b31299d2bebe3a1075f"
-+, diffHash ? "1sfq3vwc2kxa761s292f2cqrm0vvqvkdx6drpyn5yaxwnapwidcw"
-+, kernelPatches # must always be defined in bcachefs' all-packages.nix entry because it's also a top-level attribute supplied by callPackage
-+, argsOverride ? {}
-+, ...
-+} @ args:
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index bdb7e55b5cf5..be7a42e19e9d 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -22,21 +22,20 @@
  
--buildLinux (args // {
--  # NOTE: bcachefs-tools should be updated simultaneously to preserve compatibility
--  version = "5.13.0-2021.10.01";
--  modDirVersion = "5.13.0";
-+# NOTE: bcachefs-tools should be updated simultaneously to preserve compatibility
-+(kernel.override ( args // {
-+  argsOverride = {
-+    version = "${kernel.version}-bcachefs-unstable-${date}";
-+    extraMeta = {
-+      branch = "master";
-+      maintainers = with lib.maintainers; [ davidak chiiruno ];
-+      platforms = [ "x86_64-linux" ];
-+    };
-+  } // argsOverride;
+ stdenv.mkDerivation {
+   pname = "bcachefs-tools";
+-  version = "unstable-2021-10-01";
++  version = "unstable-2021-07-08";
  
--  src = fetchFromGitHub {
--    owner = "koverstreet";
--    repo = "bcachefs";
--    rev = "4114ced1db465b8f4e7f4d6a78aa11416a9ab5d9";
--    sha256 = "sha256-viFC3HHIcjUTDPvloSKKsz9PuSLyvxfYnrtkVUB79mQ=";
--  };
-+  kernelPatches = [ {
-+      name = "bcachefs-${commit}";
-+      patch = fetchpatch {
-+        name = "bcachefs-${commit}.diff";
-+        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.majorMinor kernel.version}";
-+        sha256 = diffHash;
-+      };
-+      extraConfig = "BCACHEFS_FS m";
-+    } ] ++ kernelPatches;
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+-    rev = "37850436dd7dfbe67738749c4d4a2506ffff1ec3";
+-    sha256 = "040vgxrimahmfs9rhlggfwg0bzl7h9j2ksx3563rh63asjwlhnhi";
++    rev = "050d5f7bcf08bd02f5077a1c5559f352fa449e1e";
++    sha256 = "15bl9ni0ckmvs5d7hi6v26z690rrmkb7dx00skn6gwq87ffz3imw";
+   };
  
--  extraConfig = "BCACHEFS_FS m";
--
--  extraMeta = {
--    branch = "master";
--    hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
--    maintainers = with lib.maintainers; [ davidak chiiruno ];
--    platforms = [ "x86_64-linux" ];
--  };
--
--} // (args.argsOverride or {}))
-+})).overrideAttrs ({ meta ? {}, ... }: { meta = meta // { broken = true; }; })
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace "pytest-3" "pytest --verbose" \
+       --replace "INITRAMFS_DIR=/etc/initramfs-tools" \
+-                "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools" \
+-      --replace "doc/macro2rst.py" "python3 doc/macro2rst.py"
++                "INITRAMFS_DIR=${placeholder "out"}/etc/initramfs-tools"
+   '';
+ 
+   nativeBuildInputs = [ pkg-config docutils ];
