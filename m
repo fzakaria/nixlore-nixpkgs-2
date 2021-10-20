@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lsassy: 3.0.0 -> 3.0.3
-Date: Wed, 20 Oct 2021 21:04:52 +0000
-Message-ID: <142423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lsassy: 3.0.0 -> 3.0.3
+Date: Wed, 20 Oct 2021 21:04:53 +0000
+Message-ID: <142423.patch.c1545849734d@nixpkgs.nixlore.dev>
+In-Reply-To: <142423@nixpkgs.nixlore.dev>
+References: <142423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142423/commits/c1545849734dfaf39bde02863dad322cb2d922ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.0.3
-
-Change log: https://github.com/Hackndo/lsassy/releases/tag/v3.0.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142423
-base-commit: cc2e4d29ee19a5364e0f8a7e07582763f4b5bbba
+ pkgs/development/python-modules/lsassy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
+index 7b550b2430e6..c235b5700fa2 100644
+--- a/pkgs/development/python-modules/lsassy/default.nix
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "lsassy";
+-  version = "3.0.0";
++  version = "3.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Hackndo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-75gs08QGjN5iUT4HQZZTSKi3vzNNKQvZR2JTObYNb7w=";
++    sha256 = "sha256-P68c2kQh2/3fUb1fsNujjpjvvXI5zN4WebaeR09N+lY=";
+   };
+ 
+   propagatedBuildInputs = [
