@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDl2_mixer: fix MIDI playback by adding timidity paths
-Date: Wed, 20 Oct 2021 00:16:57 +0000
-Message-ID: <136788.merged.1634689017@nixpkgs.nixlore.dev>
-In-Reply-To: <136788@nixpkgs.nixlore.dev>
-References: <136788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
+Date: Wed, 20 Oct 2021 17:28:22 +0000
+Message-ID: <136777.c947883804@nixpkgs.nixlore.dev>
+In-Reply-To: <136777@nixpkgs.nixlore.dev>
+References: <136777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136788
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#issuecomment-947883804
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37a9affe1bae825ab230e8ed197d0f4af0f11fb1.
+Um, what about `security.certerrors.mitm.auto_enable_enterprise_roots` ?
+
+https://support.mozilla.org/en-US/kb/how-disable-enterprise-roots-preference
