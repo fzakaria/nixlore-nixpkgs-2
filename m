@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] qtile: enable wayland backend
-Date: Wed, 20 Oct 2021 11:17:29 +0000
-Message-ID: <141866.r784336368@nixpkgs.nixlore.dev>
+Date: Wed, 20 Oct 2021 11:35:36 +0000
+Message-ID: <141866.c947579601@nixpkgs.nixlore.dev>
 In-Reply-To: <141866@nixpkgs.nixlore.dev>
 References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#pullrequestreview-784336368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#issuecomment-947579601
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are those packages all linux only?
+> Thanks!
+> 
+> Does `./result/bin/qtile start -b wayland` work for you? I'm getting a segfault, not sure what's going on
+
+It does work for me, yeah. Both nested in a sway session and from a tty.
