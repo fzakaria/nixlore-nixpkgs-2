@@ -1,30 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.islpy: remove unused input
-Date: Wed, 20 Oct 2021 11:15:44 +0000
-Message-ID: <142339.patch.d6f6c26e3972@nixpkgs.nixlore.dev>
-In-Reply-To: <142339@nixpkgs.nixlore.dev>
-References: <142339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dash: 1.21.0 -> 2.0.0
+Date: Wed, 20 Oct 2021 11:18:57 +0000
+Message-ID: <142324.rc732670856@nixpkgs.nixlore.dev>
+In-Reply-To: <142324.rc732654641@nixpkgs.nixlore.dev>
+References: <142324@nixpkgs.nixlore.dev> <142324.rc732654641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142339/commits/d6f6c26e397218f82bd87d0a07ab347a315294e4
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#discussion_r732670856
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/islpy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+> @@ -12,43 +12,40 @@
+> [...]
+> -    dash-renderer
+>      dash-html-components
+>      dash-table
+>    ];
+>  
+>    checkInputs = [
+> +    pytestCheckHook
+>      pytest
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index 918d8be8e9f1..d6e4332fdeaa 100644
---- a/pkgs/development/python-modules/islpy/default.nix
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -5,7 +5,6 @@
- , pybind11
- , pytestCheckHook
- , pythonOlder
--, cffi
- , six
- }:
- 
+Test will not run without `pytestCheckHook` but removed `pytest` as dependency since it is contained in `pytestCheckHook`
