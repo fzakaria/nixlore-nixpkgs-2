@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Common lisp update
-Date: Wed, 20 Oct 2021 14:57:08 +0000
-Message-ID: <142209.c947751212@nixpkgs.nixlore.dev>
-In-Reply-To: <142209@nixpkgs.nixlore.dev>
-References: <142209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
+Date: Wed, 20 Oct 2021 15:01:15 +0000
+Message-ID: <142078.r784542052@nixpkgs.nixlore.dev>
+In-Reply-To: <142078@nixpkgs.nixlore.dev>
+References: <142078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142209#issuecomment-947751212
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078#pullrequestreview-784542052
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all your work testing and fixing and documenting the things! (And patience updating and building…)
+Changes requested.
+
+Couldn't check if the mirrormaker service can actually mirror data yet, but these changes are needed for it to build successfully.
