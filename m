@@ -1,27 +1,25 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk17: init at 17.0.1+12
-Date: Wed, 20 Oct 2021 12:58:50 +0000
-Message-ID: <140257.rc732749556@nixpkgs.nixlore.dev>
-In-Reply-To: <140257.rc731241827@nixpkgs.nixlore.dev>
-References: <140257@nixpkgs.nixlore.dev> <140257.rc731241827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerd: 1.5.5 -> 1.5.7; containerd_1_4: 1.4.9 -> 1.4.11
+Date: Wed, 20 Oct 2021 13:06:09 +0000
+Message-ID: <140501.c947647354@nixpkgs.nixlore.dev>
+In-Reply-To: <140501@nixpkgs.nixlore.dev>
+References: <140501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140257#discussion_r732749556
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140501#issuecomment-947647354
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
-> @@ -0,0 +1,160 @@
-> [...]
-> +      # Remove some broken manpages.
-> +      rm -rf $out/lib/openjdk/man/ja*
-> +
-> +      # Mirror some stuff in top-level.
-> +      mkdir -p $out/share
-> +      ln -s $out/lib/openjdk/include $out/include
-> +      ln -s $out/lib/openjdk/man $out/share/man
-> +      ln -s $out/lib/openjdk/lib/src.zip $out/lib/src.zip
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-I would just leave it as it is, because a change here would break some people's setup, and it would IMO be more of an issue than a potential clash with multiple jdks in profile. There doesn't seem to be any bug in the issue tracker related to this, so I would simply not touch it until it becomes a real problem for somebody.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-140501-to-release-21.05 origin/release-21.05
+cd .worktree/backport-140501-to-release-21.05
+git checkout -b backport-140501-to-release-21.05
+ancref=$(git merge-base 86a3d865f4b05fb8c913980b6d470802e70fe577 ccdde0a882e026a15a5142727bcdf2c95e4b68f2)
+git cherry-pick -x $ancref..ccdde0a882e026a15a5142727bcdf2c95e4b68f2
+```
