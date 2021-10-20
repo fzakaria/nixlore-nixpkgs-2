@@ -1,52 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flux-led: 0.24.9 -> 0.24.12
-Date: Wed, 20 Oct 2021 07:02:52 +0000
-Message-ID: <142307.patch.7ede52510dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <142307@nixpkgs.nixlore.dev>
-References: <142307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.howdoi: 2.0.17 -> 2.0.19
+Date: Wed, 20 Oct 2021 07:04:55 +0000
+Message-ID: <142238.c947387007@nixpkgs.nixlore.dev>
+In-Reply-To: <142238@nixpkgs.nixlore.dev>
+References: <142238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142307/commits/7ede52510dcdc9f9da20398abf8d7cfd99d989ab
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142238#issuecomment-947387007
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flux-led/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+It builds fine, but is not usable:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-142238]$ howdoi use howdoi
+Traceback (most recent call last):
+  File "/nix/store/iana2wcap623yjb8jpm3mq5mkmv7vnvd-python3.9-pyquery-1.4.3/lib/python3.9/site-packages/pyquery/__init__.py", line 8, in <module>
+    import webob
+ModuleNotFoundError: No module named 'webob'
 
-diff --git a/pkgs/development/python-modules/flux-led/default.nix b/pkgs/development/python-modules/flux-led/default.nix
-index eb4a226f26c2..d0f90da8fe4f 100644
---- a/pkgs/development/python-modules/flux-led/default.nix
-+++ b/pkgs/development/python-modules/flux-led/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flux_led";
--  version = "0.24.9";
-+  version = "0.24.12";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "flux_led";
-     rev = version;
--    sha256 = "sha256-U2Z7fsXO5Wb4WmcOOXm+6zmk+7pLcUxz/a5/QtWwC2Y=";
-+    sha256 = "sha256-vhmqfHAqbgDUvbn+dR7TuA5SFjF72/nhCL1h+GPy+9c=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -27,6 +27,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner>=5.2",' ""
-+  '';
-+
-   pytestFlagsArray = [
-     "tests.py"
-   ];
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/nix/store/38h7vzv06mlriy5sfm03qf7cb45dc4jp-python3.8-howdoi-2.0.19/bin/.howdoi-wrapped", line 6, in <module>
+    from howdoi.howdoi import command_line_runner
+  File "/nix/store/iszfii8y5d4q0sfby6v289yr7m0r2a97-python3.9-howdoi-2.0.19/lib/python3.9/site-packages/howdoi/howdoi.py", line 40, in <module>
+    from pyquery import PyQuery as pq
+  File "/nix/store/iana2wcap623yjb8jpm3mq5mkmv7vnvd-python3.9-pyquery-1.4.3/lib/python3.9/site-packages/pyquery/__init__.py", line 11, in <module>
+    from .pyquery import PyQuery
+  File "/nix/store/iana2wcap623yjb8jpm3mq5mkmv7vnvd-python3.9-pyquery-1.4.3/lib/python3.9/site-packages/pyquery/pyquery.py", line 9, in <module>
+    from lxml import etree
+ImportError: cannot import name 'etree' from 'lxml' (/nix/store/162fc0n0xpg6xlrqvdscxpgzxim8rzzs-python3.9-lxml-4.6.3/lib/python3.9/site-packages/lxml/__init__.py)
+```
