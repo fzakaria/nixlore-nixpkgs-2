@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crater: init at 4.2.0
-Date: Thu, 21 Oct 2021 21:53:32 +0000
-Message-ID: <141822.rc734071547@nixpkgs.nixlore.dev>
-In-Reply-To: <141822.patch.b3c88b76a8ff@nixpkgs.nixlore.dev>
-References: <141822@nixpkgs.nixlore.dev> <141822.patch.b3c88b76a8ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] patchutils: add 0.4.2 variant + remove meta.executable + enable tests + fix inter-dependencies by wrapping
+Date: Thu, 21 Oct 2021 21:53:45 +0000
+Message-ID: <141567.rc734071654@nixpkgs.nixlore.dev>
+In-Reply-To: <141567.rc734062503@nixpkgs.nixlore.dev>
+References: <141567@nixpkgs.nixlore.dev> <141567.rc734062503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141822#discussion_r734071547
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141567#discussion_r734071654
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -25,6 +25,11 @@ in mkLicense lset) ({
->     * add it to this list. The URL mentioned above is a good source for inspiration.
->     */
->  
-> +  aal= {
+> diff --git a/pkgs/tools/text/patchutils/generic.nix b/pkgs/tools/text/patchutils/generic.nix
+> @@ -11,18 +11,34 @@ stdenv.mkDerivation rec {
+> [...]
+> +  doCheck = lib.versionAtLeast version "0.3.4";
+> +
+> +  preCheck = ''
+> +    patchShebangs tests
+> +    chmod +x scripts/*
+> +  '' + lib.optionalString (lib.versionOlder version "0.4.2") ''
+> +    find tests -type f -name 'run-test' \
+> +      -exec echo "Patching {}" \; \
 
-```suggestion
-  aal = {
-```
+removed it
