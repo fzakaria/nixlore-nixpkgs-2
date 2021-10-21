@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.unicode-slugify: 0.1.3 -> 0.1.5
-Date: Thu, 21 Oct 2021 06:01:23 +0000
-Message-ID: <142442.patch.9505ac25f001@nixpkgs.nixlore.dev>
-In-Reply-To: <142442@nixpkgs.nixlore.dev>
-References: <142442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
+Date: Thu, 21 Oct 2021 06:02:55 +0000
+Message-ID: <142412.rc733343803@nixpkgs.nixlore.dev>
+In-Reply-To: <142412.rc733166974@nixpkgs.nixlore.dev>
+References: <142412@nixpkgs.nixlore.dev> <142412.rc733166974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142442/commits/9505ac25f0019c8644cb065160213c23592d7906
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#discussion_r733343803
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unicode-slugify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+> @@ -62,10 +62,7 @@ chown -f 0:30000 /nix/store
+>  chmod -f 1775 /nix/store
+>  if [ -n "@readOnlyStore@" ]; then
+>      if ! [[ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]]; then
+> -        # FIXME when linux < 4.5 is EOL, switch to atomic bind mounts
+> -        #mount /nix/store /nix/store -o bind,remount,ro
+> -        mount --bind /nix/store /nix/store
+> -        mount -o remount,ro,bind /nix/store
+> +        mount /nix/store /nix/store -o bind,remount,ro
 
-diff --git a/pkgs/development/python-modules/unicode-slugify/default.nix b/pkgs/development/python-modules/unicode-slugify/default.nix
-index a0574f948f0d..102af56618b8 100644
---- a/pkgs/development/python-modules/unicode-slugify/default.nix
-+++ b/pkgs/development/python-modules/unicode-slugify/default.nix
-@@ -9,11 +9,11 @@
- 
- buildPythonPackage rec {
-   pname = "unicode-slugify";
--  version = "0.1.3";
-+  version = "0.1.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0l7nphfdq9rgiczbl8n3mra9gx7pxap0xz540pkyz034zbz3mkrl";
-+    sha256 = "25f424258317e4cb41093e2953374b3af1f23097297664731cdb3ae46f6bd6c3";
-   };
- 
-   propagatedBuildInputs = [ six unidecode ];
+I tried with just `bind,ro`, but that didn't work. It fails on https://github.com/pennae/nixpkgs/blob/master/nixos/modules/system/boot/stage-2-init.sh#L74 for some reason.
+I'll leave this open for other people to discuss that hopefully know more about filesystems than me.
