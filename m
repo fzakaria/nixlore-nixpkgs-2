@@ -1,29 +1,34 @@
-From: "figsoda" <figsoda@pm.me>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] editorconfig-core-c: set meta.mainProgram
-Date: Thu, 21 Oct 2021 13:22:10 +0000
-Message-ID: <142471.patch.18335b226e67@nixpkgs.nixlore.dev>
-In-Reply-To: <142471@nixpkgs.nixlore.dev>
-References: <142471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {btcpayserver,nbxplorer}: use buildDotnetModule
+Date: Thu, 21 Oct 2021 13:26:26 +0000
+Message-ID: <142218.rc733674762@nixpkgs.nixlore.dev>
+In-Reply-To: <142218.rc733635092@nixpkgs.nixlore.dev>
+References: <142218@nixpkgs.nixlore.dev> <142218.rc733635092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142471/commits/18335b226e67bb5dc54e3f493329e8a024255afd
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142218#discussion_r733674762
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/editorconfig-core-c/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+> @@ -24,31 +11,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -    export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+> +  projectFile = "NBXplorer/NBXplorer.csproj";
+> +  nugetDeps = ./deps.nix;
+>  
+> -    nuget sources Add -Name tmpsrc -Source $TMP/nuget
+> -    nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
+> +  dotnet-sdk = dotnetCorePackages.sdk_3_1;
+> +  dotnet-runtime = dotnet-sdk;
 
-diff --git a/pkgs/development/tools/misc/editorconfig-core-c/default.nix b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
-index f48ba999d868..eb2e124a35e9 100644
---- a/pkgs/development/tools/misc/editorconfig-core-c/default.nix
-+++ b/pkgs/development/tools/misc/editorconfig-core-c/default.nix
-@@ -33,5 +33,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ bsd2 bsd3 ];
-     maintainers = with maintainers; [ dochang ];
-     platforms = platforms.unix;
-+    mainProgram = "editorconfig";
-   };
- }
+On [my rebased branch](https://github.com/erikarvstedt/nixpkgs/commits/use/nbxporer-buildDotnetModule-ea-dotnet-runtime), the executables fail with:
+```
+It was not possible to find any compatible framework version
+The framework 'Microsoft.AspNetCore.App', version '3.1.0' was not found.
+  - No frameworks were found.
+
+You can resolve the problem by installing the specified framework and/or SDK.
+```
