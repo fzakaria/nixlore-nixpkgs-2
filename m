@@ -1,24 +1,32 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix pkgsMusl.rustc build
-Date: Thu, 21 Oct 2021 13:21:08 +0000
-Message-ID: <141972.rc733669853@nixpkgs.nixlore.dev>
-In-Reply-To: <141972.rc730410717@nixpkgs.nixlore.dev>
-References: <141972@nixpkgs.nixlore.dev> <141972.rc730410717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.owncast: fix eval
+Date: Thu, 21 Oct 2021 15:41:46 +0000
+Message-ID: <142041.c948738402@nixpkgs.nixlore.dev>
+In-Reply-To: <142041@nixpkgs.nixlore.dev>
+References: <142041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141972#discussion_r733669853
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142041#issuecomment-948738402
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -31,7 +32,9 @@ rec {
->        license = [ licenses.mit licenses.asl20 ];
->      };
->  
-> +    nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
->      buildInputs = [ bash ]
-> +      ++ lib.optionals (!stdenv.isDarwin) [ gcc.cc.lib zlib ]
+@alyssais I'm really sorry it took me 4 days to reply, a medical issue accured (…).
+I'm really sorry for the hassle I caused!
 
-Can I resolve this conversation?
+Before merging the original PR, we got asked to inlcude a test. We also were given an example for such a test.
+I always assumed it worked. I don't know how to manually debugg / test nixosTests.
+
+On my owncast server:
+```bash
+curl localhost:8989/api/status
+{"online":false,"viewerCount":0,"lastConnectTime":null,"lastDisconnectTime":"2021-09-29T12:40:52+02:00","versionNumber":"0.0.9","streamTitle":""}
+```
+seems to give a response.
+
+In my interpretation, `Connection refused` could mean two things:
+- owncast isn't running
+- some networking problem (?)
+ 
+I'm really sorry, but I really don't have a clue what could be the cause of the issue.
