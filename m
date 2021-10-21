@@ -1,42 +1,35 @@
-From: "Leo Maroni" <git@em0lar.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.18.2 -> 1.18.3
-Date: Thu, 21 Oct 2021 19:16:33 +0000
-Message-ID: <142506.patch.987db695d81f@nixpkgs.nixlore.dev>
-In-Reply-To: <142506@nixpkgs.nixlore.dev>
-References: <142506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.sqlalchemy: 1.4.25 -> 1.4.27
+Date: Thu, 21 Oct 2021 19:17:17 +0000
+Message-ID: <142507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142506/commits/987db695d81f99bd8d619f490dbe72e4271ab5b1
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142507
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 4b1150159a4e..261a99698726 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -4,16 +4,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.18.2";
-+      version = "1.18.3";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "1r5vd501p3ydi6rr2k4cqdl3pixdr79lfwpnc90xmd1i6mlyxrma";
-+        sha256 = "sha256-wc4+j2kTSwZsxIdJHmznkNIq436p0yNrskchuEJtL5E=";
-       };
- 
--      vendorSha256 = "1v8hdr2na7bndx6q1kk0dkg1v9149gbhxcva1wq075xjl0kw21ip";
-+      vendorSha256 = "sha256-klbAVOHLefxG33zpEYFlPezrKrXfuWOaE+UnIsu462M=";
- 
-       doCheck = false;
- 
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_26
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142507
+base-commit: 9e0b3e9715a116756ffbf6d9debf3e160da66752
