@@ -1,20 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deezer-python: 4.0.0 -> 4.1.0
-Date: Thu, 21 Oct 2021 11:37:31 +0000
-Message-ID: <142463.c948524792@nixpkgs.nixlore.dev>
-In-Reply-To: <142463@nixpkgs.nixlore.dev>
-References: <142463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
+Date: Thu, 21 Oct 2021 11:38:00 +0000
+Message-ID: <142371.rc733587615@nixpkgs.nixlore.dev>
+In-Reply-To: <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
+References: <142371@nixpkgs.nixlore.dev> <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142463#issuecomment-948524792
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733587615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -162,7 +162,9 @@ with pkgs;
+>        }
+>      '');
+>  
+> -  addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
+> +    addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
+> +
+> +    quickemu = callPackage ../development/quickemu { };
 
-  2 packages built:
+```suggestion
+  addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
 
-- python38Packages.deezer-python
-- python39Packages.deezer-python
+  quickemu = callPackage ../development/quickemu { };
+```
