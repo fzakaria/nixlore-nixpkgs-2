@@ -1,41 +1,56 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: use tzdata from Nix on Darwin
-Date: Thu, 21 Oct 2021 17:43:47 +0000
-Message-ID: <142494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: use tzdata from Nix on Darwin
+Date: Thu, 21 Oct 2021 17:43:48 +0000
+Message-ID: <142494.patch.5e9d1478149b@nixpkgs.nixlore.dev>
+In-Reply-To: <142494@nixpkgs.nixlore.dev>
+References: <142494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142494/commits/5e9d1478149bb45a5c71a0c2d9a464441dbeb376
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `time` package from go standard library depends on timezone database which is searched on a few common paths (https://cs.opensource.google/go/go/+/refs/tags/go1.17.2:src/time/zoneinfo_unix.go;l=20-27). Currently, the go derivation patches this file and adds another path to `tzinfo` in Nix store. This happens only on Linux and go binaries built on Darwin are using only the default system paths.
-
-I did some research and the reason why patching is disabled on Darwin remains unknown to me. It seems like this condition was introduced years ago and was copied over to new derivations when new go releases came out. Is there any reason to keep this behavior? The same question was raised by @kalbasit in this comment https://github.com/NixOS/nixpkgs/pull/75013/files#r355208482 without any answer.
-
-Apart from being an impure dependency on Darwin there is another case where this surfaces. Because `tzinfo` derivation is not recognised as a dependency on Darwin, cross-compiling a go program for musl64 and placing it in a Docker image with `dockerTools.buildImage` will result in a broken program due to missing `tzinfo` dependency (found by my friend @patryk4815).
-
-This PR removes the condition and binaries built on Darwin will have the same dependency on `tzinfo` from Nix as those built on Linux.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142494
-base-commit: a0dbe47318bbab7559ffbfa7c4872a517833409f
+ pkgs/development/compilers/go/1.15.nix | 1 -
+ pkgs/development/compilers/go/1.16.nix | 1 -
+ pkgs/development/compilers/go/1.17.nix | 1 -
+ 3 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+index f9bba06d6336..8908c6afceba 100644
+--- a/pkgs/development/compilers/go/1.15.nix
++++ b/pkgs/development/compilers/go/1.15.nix
+@@ -124,7 +124,6 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+diff --git a/pkgs/development/compilers/go/1.16.nix b/pkgs/development/compilers/go/1.16.nix
+index acd04c24a3be..433d3f9af7a3 100644
+--- a/pkgs/development/compilers/go/1.16.nix
++++ b/pkgs/development/compilers/go/1.16.nix
+@@ -126,7 +126,6 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
+diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
+index 2f62c450c2e0..279be309427a 100644
+--- a/pkgs/development/compilers/go/1.17.nix
++++ b/pkgs/development/compilers/go/1.17.nix
+@@ -125,7 +125,6 @@ stdenv.mkDerivation rec {
+     # Disable cgo lookup tests not works, they depend on resolver
+     rm src/net/cgo_unix_test.go
+ 
+-  '' + lib.optionalString stdenv.isLinux ''
+     # prepend the nix path to the zoneinfo files but also leave the original value for static binaries
+     # that run outside a nix server
+     sed -i 's,\"/usr/share/zoneinfo/,"${tzdata}/share/zoneinfo/\"\,\n\t&,' src/time/zoneinfo_unix.go
