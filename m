@@ -1,27 +1,32 @@
 From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Thu, 21 Oct 2021 20:36:16 +0000
-Message-ID: <141240.rc734027742@nixpkgs.nixlore.dev>
-In-Reply-To: <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev> <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 20:52:38 +0000
+Message-ID: <141240.r786139104@nixpkgs.nixlore.dev>
+In-Reply-To: <141240@nixpkgs.nixlore.dev>
+References: <141240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#discussion_r734027742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#pullrequestreview-786139104
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-> @@ -273,41 +288,34 @@ in {
-> [...]
->          ExecStart = lib.escapeShellArgs ([
-> -          "${openldap}/libexec/slapd" "-u" cfg.user "-g" cfg.group "-F" configDir
-> +          "${openldap}/libexec/slapd" "-d" "0" "-F" configDir
->            "-h" (lib.concatStringsSep " " cfg.urlList)
->          ]);
-> -        Type = "forking";
-> -        PIDFile = cfg.settings.attrs.olcPidFile;
-> +        StateDirectory = [ "openldap/slapd.d" ] ++ additionalStateDirectories;
+Changes requested.
 
-Can we use `ConfigurationDirectory` for the configuration? IMO it makes sense for it to be separate from the rest of the state.
+> - Run OpenLDAP in foreground
+
+I don't think this is a good idea, for reasons mentioned inline.
+
+> - Change the default config directory to /var/lib/openldap/slapd.d
+
+Why this change? Generally, system configuration lives in `/etc`, and this seems like system configuration...
+
+> - Use systemd's StateDirectory to create configuration dir (if it is the default config dir), and database dirs (if they are located under /var/lib/openldap)
+
+Makes sense for database dirs, but I'm not sure about the configuration dir. See inline comment as well.
+
+> - Forbid setting declarativeContents for database whos directory is not under /var/lib/openldap to avoid accidentally rm -rf of the whole directory
+> - Run both the prestart script and slapd as unprivileged user instead of root
+
+I like these, these are good improvements.
