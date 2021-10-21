@@ -1,40 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.sphinxcontrib-tikz: add import check and fix patching
-Date: Thu, 21 Oct 2021 18:09:37 +0000
-Message-ID: <142496.patch.f58162a4bb72@nixpkgs.nixlore.dev>
-In-Reply-To: <142496@nixpkgs.nixlore.dev>
-References: <142496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rapidfuzz: 1.7.1 -> 1.8.0
+Date: Thu, 21 Oct 2021 18:10:22 +0000
+Message-ID: <142484.merged.1634839822@nixpkgs.nixlore.dev>
+In-Reply-To: <142484@nixpkgs.nixlore.dev>
+References: <142484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142496/commits/f58162a4bb724762924b43c398290bffa560ea2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142484
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/sphinxcontrib-tikz/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-index 44772172dffb..94799dc6a4b8 100644
---- a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace sphinxcontrib/tikz.py \
--      --replace "config.latex_engine" "${texLive}/bin/pdflatex" \
-+      --replace "config.latex_engine" "'${texLive}/bin/pdflatex'" \
-       --replace "system(['pdf2svg'" "system(['${pdf2svg}/bin/pdf2svg'"
-   '';
- 
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-   # no tests in package
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "sphinxcontrib.tikz" ];
-+
-   meta = with lib; {
-     description = "TikZ extension for Sphinx";
-     homepage = "https://bitbucket.org/philexander/tikz";
+Merged into master as 99c0c8cc1ad4712dc7102629495d39c7ab7657ae.
