@@ -1,69 +1,114 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discount: enable parallel builds
-Date: Thu, 21 Oct 2021 17:35:13 +0000
-Message-ID: <142491.patch.d1bcd00cd6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <142491@nixpkgs.nixlore.dev>
-References: <142491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.14-1 -> 5.14.14-2
+Date: Thu, 21 Oct 2021 17:38:25 +0000
+Message-ID: <142489.c948855272@nixpkgs.nixlore.dev>
+In-Reply-To: <142489@nixpkgs.nixlore.dev>
+References: <142489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142491/commits/d1bcd00cd6cae51fd77ab2cb99847b302ed1c4b2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142489#issuecomment-948855272
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/discount/default.nix         | 10 +++++++++-
- pkgs/tools/text/discount/parallel-make.patch | 15 +++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/text/discount/parallel-make.patch
+Result of `nixpkgs-review pr 142489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
-index 264e944028e3..805876bd21e2 100644
---- a/pkgs/tools/text/discount/default.nix
-+++ b/pkgs/tools/text/discount/default.nix
-@@ -11,7 +11,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0p2gznrsvv82zxbajqir8y2ap1ribbgagqg1bzhv3i81p2byhjh7";
-   };
- 
--  patches = ./fix-configure-path.patch;
-+  patches = [
-+    ./fix-configure-path.patch
-+
-+    # Fix parallel make depends:
-+    # - https://github.com/Orc/discount/commit/e42188e6c4c30d9de668cf98d98dd0c13ecce7cf.patch
-+    # - https://github.com/Orc/discount/pull/245
-+    ./parallel-make.patch
-+  ];
-   configureScript = "./configure.sh";
- 
-   configureFlags = [
-@@ -21,6 +28,7 @@ stdenv.mkDerivation rec {
-     "--with-fenced-code"
-   ];
- 
-+  enableParallelBuilding = true;
-   doCheck = true;
- 
-   meta = with lib; {
-diff --git a/pkgs/tools/text/discount/parallel-make.patch b/pkgs/tools/text/discount/parallel-make.patch
-new file mode 100644
-index 000000000000..583622a9152f
---- /dev/null
-+++ b/pkgs/tools/text/discount/parallel-make.patch
-@@ -0,0 +1,15 @@
-+https://github.com/Orc/discount/pull/245
-+https://github.com/Orc/discount/commit/e42188e6c4c30d9de668cf98d98dd0c13ecce7cf.patch
-+
-+Fix parallel make failure: add missing pandoc_headers dependency.
-+--- a/Makefile.in
-++++ b/Makefile.in
-+@@ -139,7 +139,7 @@ test:	$(PGMS) $(TESTFRAMEWORK) verify
-+ 
-+ pandoc_headers.o: tools/pandoc_headers.c config.h
-+ 	$(BUILD) -c -o pandoc_headers.o tools/pandoc_headers.c
-+-pandoc_headers: pandoc_headers.o
-++pandoc_headers: pandoc_headers.o $(COMMON) $(MKDLIB)
-+ 	$(LINK) -o pandoc_headers pandoc_headers.o $(COMMON) -lmarkdown 
-+ 
-+ branch.o: tools/branch.c config.h
+  11 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_xanmod.anbox
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.phc-intel
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.rtl8723bs
+- linuxKernel.packages.linux_xanmod.rtlwifi_new
+- linuxKernel.packages.linux_xanmod.sch_cake
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod.xmm7360-pci
+
+  5 packages failed to build:
+
+- linuxKernel.packages.linux_xanmod.amdgpu-pro
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+
+  74 packages built:
+
+- linuxKernel.kernels.linux_xanmod
+- linuxKernel.packages.linux_xanmod.acpi_call
+- linuxKernel.packages.linux_xanmod.akvcam
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod.asus-wmi-sensors
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod.bbswitch
+- linuxKernel.packages.linux_xanmod.bcc
+- linuxKernel.packages.linux_xanmod.bpftrace
+- linuxKernel.packages.linux_xanmod.broadcom_sta
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod.cpupower
+- linuxKernel.packages.linux_xanmod.cryptodev
+- linuxKernel.packages.linux_xanmod.ddcci-driver
+- linuxKernel.packages.linux_xanmod.digimend
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod.evdi
+- linuxKernel.packages.linux_xanmod.facetimehd
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
+- linuxKernel.packages.linux_xanmod.hid-nintendo
+- linuxKernel.packages.linux_xanmod.hyperv-daemons
+- linuxKernel.packages.linux_xanmod.intel-speed-select
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.it87
+- linuxKernel.packages.linux_xanmod.jool
+- linuxKernel.packages.linux_xanmod.kvmfr
+- linuxKernel.packages.linux_xanmod.lttng-modules
+- linuxKernel.packages.linux_xanmod.mba6x_bl
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
+- linuxKernel.packages.linux_xanmod.mwprocapture
+- linuxKernel.packages.linux_xanmod.netatop
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openafs_1_9
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod.perf
+- linuxKernel.packages.linux_xanmod.ply
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8192eu
+- linuxKernel.packages.linux_xanmod.rtl8812au
+- linuxKernel.packages.linux_xanmod.rtl8814au
+- linuxKernel.packages.linux_xanmod.rtl8821au
+- linuxKernel.packages.linux_xanmod.rtl8821ce
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl88x2bu
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod.rtw89
+- linuxKernel.packages.linux_xanmod.sysdig
+- linuxKernel.packages.linux_xanmod.system76
+- linuxKernel.packages.linux_xanmod.system76-acpi
+- linuxKernel.packages.linux_xanmod.system76-io
+- linuxKernel.packages.linux_xanmod.systemtap
+- linuxKernel.packages.linux_xanmod.tmon
+- linuxKernel.packages.linux_xanmod.tp_smapi
+- linuxKernel.packages.linux_xanmod.turbostat
+- linuxKernel.packages.linux_xanmod.tuxedo-keyboard
+- linuxKernel.packages.linux_xanmod.usbip
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v86d
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.vendor-reset
+- linuxKernel.packages.linux_xanmod.vhba
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod.zenpower
+- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
