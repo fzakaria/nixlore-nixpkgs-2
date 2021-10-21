@@ -1,20 +1,24 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Thu, 21 Oct 2021 20:55:25 +0000
-Message-ID: <141240.c948995496@nixpkgs.nixlore.dev>
-In-Reply-To: <141240@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nzyme: init at 1.1.1
+Date: Thu, 21 Oct 2021 21:14:44 +0000
+Message-ID: <141480.rc734051230@nixpkgs.nixlore.dev>
+In-Reply-To: <141480.patch.7afe5467b68c@nixpkgs.nixlore.dev>
+References: <141480@nixpkgs.nixlore.dev> <141480.patch.7afe5467b68c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#issuecomment-948995496
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r734051230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like good improvements to maintainability, especially this one: 
-> Forbid setting declarativeContents for database whos directory is not under /var/lib/openldap to avoid accidentally rm -rf of the whole directory
+> diff --git a/pkgs/servers/web-apps/nzyme/default.nix b/pkgs/servers/web-apps/nzyme/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, lib, fetchurl, jre }:
+> +stdenv.mkDerivation rec {
 
-That was kind of dangerous before!
+```suggestion
+{ stdenv, lib, fetchurl, jre }:
 
-Sorry for the delay in reviewing, I meant to do it last weekend but was busier than I expected.
+stdenv.mkDerivation rec {
+```
