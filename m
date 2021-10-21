@@ -1,25 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Thu, 21 Oct 2021 12:18:52 +0000
-Message-ID: <142301.rc733616507@nixpkgs.nixlore.dev>
-In-Reply-To: <142301.rc733584553@nixpkgs.nixlore.dev>
-References: <142301@nixpkgs.nixlore.dev> <142301.rc733584553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kubecfg: install shell completions
+Date: Thu, 21 Oct 2021 12:19:09 +0000
+Message-ID: <142449.c948557977@nixpkgs.nixlore.dev>
+In-Reply-To: <142449@nixpkgs.nixlore.dev>
+References: <142449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#discussion_r733616507
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142449#issuecomment-948557977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
-> @@ -29,8 +29,8 @@ buildPythonPackage rec {
->    ];
->  
->    propagatedBuildInputs = [
-> -    six
-> -  ];
-> +    cffi
-> +  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ six ];
+Result of `nixpkgs-review pr 142449` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/142415#discussion_r733216647
+  1 package built:
+
+- kubecfg
