@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update python3Packages.apache-airflow >= 1.10.13
-Date: Sat, 09 Oct 2021 07:18:15 +0000
-Message-ID: <106671.closed.1633763895@nixpkgs.nixlore.dev>
-In-Reply-To: <106671@nixpkgs.nixlore.dev>
-References: <106671@nixpkgs.nixlore.dev>
+Subject: Re: Unable to install KDE global themes
+Date: Thu, 21 Oct 2021 07:48:19 +0000
+Message-ID: <106602.c948347975@nixpkgs.nixlore.dev>
+In-Reply-To: <106602@nixpkgs.nixlore.dev>
+References: <106602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106671
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106602#issuecomment-948347975
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The issue is that KDE tries to install to the nix store, which obviously fails. 
+
+Same as https://github.com/NixOS/nixpkgs/issues/98997 and https://github.com/NixOS/nixpkgs/issues/99071
