@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.greeclimate: 0.11.9 -> 0.12.1
-Date: Thu, 21 Oct 2021 19:37:03 +0000
-Message-ID: <142477.merged.1634845023@nixpkgs.nixlore.dev>
-In-Reply-To: <142477@nixpkgs.nixlore.dev>
-References: <142477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codec2: 1.0.0 -> 1.0.1
+Date: Thu, 21 Oct 2021 19:38:18 +0000
+Message-ID: <142377.c948944129@nixpkgs.nixlore.dev>
+In-Reply-To: <142377@nixpkgs.nixlore.dev>
+References: <142377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142377#issuecomment-948944129
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cef1dc55a66323e9a3af44e9baac8a0ad7e5cfd4.
+Is there a patch handling the codec2 update for gnuradio-3.8 (either directly or from another distribution)?
