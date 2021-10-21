@@ -1,29 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kubecfg: install shell completions
-Date: Thu, 21 Oct 2021 11:12:52 +0000
-Message-ID: <142449.rc733570178@nixpkgs.nixlore.dev>
-In-Reply-To: <142449.patch.3bab9062b349@nixpkgs.nixlore.dev>
-References: <142449@nixpkgs.nixlore.dev> <142449.patch.3bab9062b349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita: 11.2 -> 11.2.1
+Date: Thu, 21 Oct 2021 11:13:57 +0000
+Message-ID: <142462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142449#discussion_r733570178
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142462
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kubecfg/default.nix b/pkgs/applications/networking/cluster/kubecfg/default.nix
-> @@ -1,8 +1,6 @@
-> [...]
-> +{ lib, buildGoPackage, fetchFromGitHub, installShellFiles }:
->  
-> -let version = "0.21.0"; in
-> -
-> -buildGoPackage {
-> +buildGoPackage rec {
->    pname = "kubecfg";
->    inherit version;
+###### Motivation for this change
 
-```suggestion
-  version = "0.21.0";
-```
+Update to version [11.2.1](https://github.com/darkomarko42/Marwaita/releases/tag/11.2.1)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142462
+base-commit: 2992ef656a80232ff5bf4777b31162cd81b82339
