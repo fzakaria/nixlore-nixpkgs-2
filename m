@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nzyme: init at 1.1.1
-Date: Thu, 21 Oct 2021 21:14:55 +0000
-Message-ID: <141480.rc734051339@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 21:15:10 +0000
+Message-ID: <141480.rc734051528@nixpkgs.nixlore.dev>
 In-Reply-To: <141480.patch.7afe5467b68c@nixpkgs.nixlore.dev>
 References: <141480@nixpkgs.nixlore.dev> <141480.patch.7afe5467b68c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r734051339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r734051528
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/web-apps/nzyme/default.nix b/pkgs/servers/web-apps/nzyme/default.nix
 > @@ -0,0 +1,35 @@
-> +{ stdenv, lib, fetchurl, jre }:
-> +stdenv.mkDerivation rec {
-> +  pname = "nzyme";
-> +  version = "1.1.1";
+> [...]
+> +    cp $jar $out/share/java/nzyme.jar
 > +
-> +  src = fetchurl {
-> +    url = "https://assets.nzyme.org/releases/${pname}-${version}.jar";
+> +    mkdir -p $out/bin
+> +    cat > $out/bin/nzyme <<EOF
+> +    #! $SHELL -e
+> +    exec $jre/bin/java -jar $out/share/java/nzyme.jar --config-file \$1
+> +    EOF
+> +    chmod +x $out/bin/nzyme
 
-```suggestion
-    url = "https://assets.nzyme.org/releases/nzyme-${version}.jar";
-```
+Please use makeWrapper.
