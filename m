@@ -1,19 +1,16 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: use tzdata from Nix on Darwin
-Date: Thu, 21 Oct 2021 22:35:39 +0000
-Message-ID: <142494.c949052670@nixpkgs.nixlore.dev>
-In-Reply-To: <142494@nixpkgs.nixlore.dev>
-References: <142494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.03.12 -> 2.03.14
+Date: Thu, 21 Oct 2021 22:38:08 +0000
+Message-ID: <142369.c949053712@nixpkgs.nixlore.dev>
+In-Reply-To: <142369@nixpkgs.nixlore.dev>
+References: <142369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142494#issuecomment-949052670
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142369#issuecomment-949053712
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm confused why this was pushed to staging branch rather a feature branch. Anyway, looks good to me.
-> 
-> No particular reason, just a mistake on my side. It seems I can't change that now, should I open a new PR?
-
-I'm OK leaving as it is, as long as you merge it before another PR is merged into staging. If you want to get more reviews on the PR, then I'd open a new one now.
+That apparently was dropped in https://github.com/lvmteam/lvm2/commit/67722b312390cdab29c076c912e14bd739c5c0f6.
+Same commit that also added/renamed the udev rule.
