@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-enter: Add IN_NIXOS_ENTER variable
-Date: Thu, 21 Oct 2021 00:07:41 +0000
-Message-ID: <141487.merged.1634774861@nixpkgs.nixlore.dev>
-In-Reply-To: <141487@nixpkgs.nixlore.dev>
-References: <141487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
+Date: Thu, 21 Oct 2021 01:00:00 +0000
+Message-ID: <141210.c948149642@nixpkgs.nixlore.dev>
+In-Reply-To: <141210@nixpkgs.nixlore.dev>
+References: <141210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141487
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#issuecomment-948149642
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57f96274f4d48149f9b043c3297bd55683b9795.
+Other than that, have managed to build `thrift` `mono` `flasm` `sdcc` `glslang` `bisonc++` `php74` `php80` `tmux` `binutils` `libbfd` `swig1` `swig2` `swig3` `swig4` on macos 10.15 & nixos x86_64. `bisonc++` `gecode` on just nixos.
