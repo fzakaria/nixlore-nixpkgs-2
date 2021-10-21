@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.canonicaljson: 1.4.0 -> 1.5.0
-Date: Thu, 21 Oct 2021 18:53:47 +0000
-Message-ID: <142503.c948909978@nixpkgs.nixlore.dev>
-In-Reply-To: <142503@nixpkgs.nixlore.dev>
-References: <142503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: use yt-dlp instead of youtube-dl
+Date: Thu, 21 Oct 2021 18:55:07 +0000
+Message-ID: <142493.merged.1634842507@nixpkgs.nixlore.dev>
+In-Reply-To: <142493@nixpkgs.nixlore.dev>
+References: <142493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142503#issuecomment-948909978
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142493
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrixcli
-- python38Packages.canonicaljson
-- python38Packages.signedjson
-- python39Packages.canonicaljson
-- python39Packages.signedjson
+Merged into master as 2d7122a94ee19e4494ee2e57ab27a9c34f479422.
