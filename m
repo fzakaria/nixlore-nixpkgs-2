@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aliases: cleanup
-Date: Thu, 21 Oct 2021 21:49:27 +0000
-Message-ID: <142133.c949028999@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 21:49:28 +0000
+Message-ID: <142133.c949029012@nixpkgs.nixlore.dev>
 In-Reply-To: <142133@nixpkgs.nixlore.dev>
 References: <142133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142133#issuecomment-949028999
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142133#issuecomment-949029012
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+The PR author cannot set the status to `needs_merger`. Please wait for an external review.
+
+If you are not the PR author and you are reading this, please review the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) of this bot. You may be able to help. Please make an honest attempt to resolve all outstanding issues before setting to `needs_merger`.
