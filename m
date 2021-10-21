@@ -1,19 +1,34 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc-vis: Disable library profiling
-Date: Thu, 21 Oct 2021 06:07:07 +0000
-Message-ID: <142425.c948287009@nixpkgs.nixlore.dev>
-In-Reply-To: <142425@nixpkgs.nixlore.dev>
-References: <142425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.14.8-zen1 -> 5.14.14-zen1
+Date: Thu, 21 Oct 2021 06:09:58 +0000
+Message-ID: <142444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142425#issuecomment-948287009
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142444
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably doing `wrapProgram "$out/bin/ghc-vis" --prefix ":" "${lib.getBin graphviz}/bin"` in `postInstall`.
+###### Motivation for this change
 
-That'll have to be done in whatever executable uses ghc-vis, it doesn't itself produce any executables. 
+###### Things done
 
-@dalpd If you do have an executable in haskellPackages depending on ghc-vis you could do something like this: https://github.com/nixos/nixpkgs/blob/524d665f4d2b9446f9b67cfed60515b0070bb79c/pkgs/development/haskell-modules/configuration-common.nix#L1395-L1399 as suggested above
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142444
+base-commit: 3897b34444c325967e4da83033539fc7f37cc489
