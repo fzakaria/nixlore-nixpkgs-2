@@ -1,30 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 19:31:22 +0000
-Message-ID: <142371.rc733987232@nixpkgs.nixlore.dev>
-In-Reply-To: <142371@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_testing: 5.13-rc6 -> 5.15-rc6
+Date: Thu, 21 Oct 2021 19:32:14 +0000
+Message-ID: <142511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733987232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142511
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender-alpha/default.nix b/pkgs/applications/misc/blender-alpha/default.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +                  '${python39Packages.numpy}/${python.sitePackages}/numpy'
-> +    '' else ''
-> +      substituteInPlace extern/clew/src/clew.c --replace '"libOpenCL.so"' '"${ocl-icd}/lib/libOpenCL.so"'
-> +    '');
-> +
-> +  cmakeFlags =
-> +    [
-> +      "-DWITH_ALEMBIC=ON"
+###### Motivation for this change
 
-```suggestion
-  cmakeFlags = [
-    "-DWITH_ALEMBIC=ON"
-```
+[release notes](https://lwn.net/Articles/873175/)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142511
+base-commit: a28e93bd66ab030c0b7eee51c2762867a0a8aad1
