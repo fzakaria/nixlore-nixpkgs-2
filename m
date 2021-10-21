@@ -1,17 +1,24 @@
-From: "rkitover" <rkitover@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need guidance for fixing dict network dictionary lookup for users properly.
-Date: Thu, 21 Oct 2021 17:14:41 +0000
-Message-ID: <142363.c948832804@nixpkgs.nixlore.dev>
-In-Reply-To: <142363@nixpkgs.nixlore.dev>
-References: <142363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cramfsswap: fix parallel build failure
+Date: Thu, 21 Oct 2021 17:15:38 +0000
+Message-ID: <142478.c948834455@nixpkgs.nixlore.dev>
+In-Reply-To: <142478@nixpkgs.nixlore.dev>
+References: <142478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142363#issuecomment-948832804
-X-GitHub-Login: rkitover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142478#issuecomment-948834455
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we have a module for it `services.dictd.enable`
+Result of `nixpkgs-review pr 142478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes but that's the server, I'm interested in being able to just install the client and use the internet server.
+  6 packages built:
+
+- binwalk (python39Packages.binwalk)
+- cramfsswap
+- diffoscope
+- python38Packages.binwalk
+- python38Packages.binwalk-full
+- python39Packages.binwalk-full
