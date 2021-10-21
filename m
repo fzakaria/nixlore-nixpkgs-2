@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: 2.2.0 -> 2.5.0
-Date: Thu, 21 Oct 2021 00:05:57 +0000
-Message-ID: <141927.merged.1634774757@nixpkgs.nixlore.dev>
-In-Reply-To: <141927@nixpkgs.nixlore.dev>
-References: <141927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.11.2 -> 1.12.2
+Date: Thu, 21 Oct 2021 00:49:20 +0000
+Message-ID: <141651.r785114861@nixpkgs.nixlore.dev>
+In-Reply-To: <141651@nixpkgs.nixlore.dev>
+References: <141651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141927
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141651#pullrequestreview-785114861
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b52bed4fd7b86c39ed12c6b83ed4cbd1cfb8afe.
+Approved.
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
