@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: 2021.10.0 -> 2021.10.1, python3Packages.gcsfs: 2021.10.0 -> 2021.10.1
-Date: Thu, 21 Oct 2021 19:35:54 +0000
-Message-ID: <142475.merged.1634844954@nixpkgs.nixlore.dev>
-In-Reply-To: <142475@nixpkgs.nixlore.dev>
-References: <142475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet-bolt: 3.17.0 -> 3.19.0
+Date: Thu, 21 Oct 2021 19:36:36 +0000
+Message-ID: <142327.merged.1634844996@nixpkgs.nixlore.dev>
+In-Reply-To: <142327@nixpkgs.nixlore.dev>
+References: <142327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142327
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68baba39c70ad212f2e7ab7f4e125b7f39ddc585.
+Merged into master as 3094228f3e781023003aa43675f9bb3af2194d12.
