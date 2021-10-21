@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: unstable-2021-06-18 -> 2021.3
-Date: Thu, 21 Oct 2021 21:46:30 +0000
-Message-ID: <142364.merged.1634852790@nixpkgs.nixlore.dev>
-In-Reply-To: <142364@nixpkgs.nixlore.dev>
-References: <142364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snowflake: init at 1.1.0
+Date: Thu, 21 Oct 2021 21:50:13 +0000
+Message-ID: <142367.rc734069920@nixpkgs.nixlore.dev>
+In-Reply-To: <142367.patch.cc73b42c4fcf@nixpkgs.nixlore.dev>
+References: <142367@nixpkgs.nixlore.dev> <142367.patch.cc73b42c4fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142367#discussion_r734069920
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d0484cefb456396354f45392d57aeea32a133de.
+> diff --git a/pkgs/tools/networking/snowflake/default.nix b/pkgs/tools/networking/snowflake/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchgit, buildGoModule }:
+> +buildGoModule rec {
+
+```suggestion
+{ lib, fetchgit, buildGoModule }:
+
+buildGoModule rec {
+```
