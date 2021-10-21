@@ -1,116 +1,37 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.gcsfs: 2021.10.0 -> 2021.10.1, python3Packages.gcsfs: 2021.10.0 -> 2021.10.1
-Date: Thu, 21 Oct 2021 14:29:28 +0000
-Message-ID: <142475.c948675749@nixpkgs.nixlore.dev>
-In-Reply-To: <142475@nixpkgs.nixlore.dev>
-References: <142475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.paho-mqtt: 1.5.1 -> 1.6.1
+Date: Thu, 21 Oct 2021 14:46:58 +0000
+Message-ID: <142476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142475#issuecomment-948675749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142476
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 1.6.1
 
-  4 packages marked as broken and skipped:
+Change log: https://github.com/eclipse/paho.mqtt.python/blob/master/ChangeLog.txt
 
-- python38Packages.dask-xgboost
-- python38Packages.rl-coach
-- python39Packages.dask-xgboost
-- python39Packages.rl-coach
+###### Things done
 
-  91 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- intensity-normalization (python39Packages.intensity-normalization)
-- python38Packages.aplpy
-- python38Packages.asdf
-- python38Packages.batchgenerators
-- python38Packages.caffe
-- python38Packages.clifford
-- python38Packages.dask
-- python38Packages.dask-gateway
-- python38Packages.dask-glm
-- python38Packages.dask-image
-- python38Packages.dask-jobqueue
-- python38Packages.dask-ml
-- python38Packages.dask-mpi
-- python38Packages.datasets
-- python38Packages.datashader
-- python38Packages.distributed
-- python38Packages.fastparquet
-- python38Packages.fsspec
-- python38Packages.gcsfs
-- python38Packages.glymur
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.imgaug
-- python38Packages.intake
-- python38Packages.intake-parquet
-- python38Packages.intensity-normalization
-- python38Packages.mask-rcnn
-- python38Packages.pims
-- python38Packages.pyfftw
-- python38Packages.pyregion
-- python38Packages.pytest-astropy
-- python38Packages.pytest-astropy-header
-- python38Packages.reproject
-- python38Packages.s3fs
-- python38Packages.scikitimage
-- python38Packages.slicedimage
-- python38Packages.spacy-transformers
-- python38Packages.sparse
-- python38Packages.spectral-cube
-- python38Packages.streamz
-- python38Packages.stumpy
-- python38Packages.stytra
-- python38Packages.sunpy
-- python38Packages.tensorly
-- python38Packages.tokenizers
-- python38Packages.transformers
-- python39Packages.aplpy
-- python39Packages.asdf
-- python39Packages.batchgenerators
-- python39Packages.caffe
-- python39Packages.clifford
-- python39Packages.dask
-- python39Packages.dask-gateway
-- python39Packages.dask-glm
-- python39Packages.dask-image
-- python39Packages.dask-jobqueue
-- python39Packages.dask-ml
-- python39Packages.dask-mpi
-- python39Packages.datasets
-- python39Packages.datashader
-- python39Packages.distributed
-- python39Packages.fastparquet
-- python39Packages.fsspec
-- python39Packages.gcsfs
-- python39Packages.glymur
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.imgaug
-- python39Packages.intake
-- python39Packages.intake-parquet
-- python39Packages.mask-rcnn
-- python39Packages.pims
-- python39Packages.pyfftw
-- python39Packages.pyregion
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.reproject
-- python39Packages.s3fs
-- python39Packages.scikitimage
-- python39Packages.slicedimage
-- python39Packages.spacy-transformers
-- python39Packages.sparse
-- python39Packages.spectral-cube
-- python39Packages.streamz
-- python39Packages.stumpy
-- python39Packages.stytra
-- python39Packages.sunpy
-- python39Packages.tensorly
-- python39Packages.tokenizers
-- python39Packages.transformers
-- tts
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142476
+base-commit: a9efc15c162d747295cb97964512cbc7fd2593e7
