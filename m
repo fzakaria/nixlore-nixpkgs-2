@@ -1,20 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.16.0 -> 3.16.1
-Date: Thu, 21 Oct 2021 16:22:41 +0000
-Message-ID: <142482.c948775518@nixpkgs.nixlore.dev>
-In-Reply-To: <142482@nixpkgs.nixlore.dev>
-References: <142482@nixpkgs.nixlore.dev>
+Subject: chirp(-daily)
+Date: Thu, 21 Oct 2021 16:23:02 +0000
+Message-ID: <142483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142482#issuecomment-948775518
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142483
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  2 packages built:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- python38Packages.adafruit-platformdetect
-- python39Packages.adafruit-platformdetect
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: chirp (chirp-daily)
+
+current version: 20210724
+desired version: 20211016
+
+###### Notify maintainers
+
+maintainers: None (!) - I can probably volunteer to keep this up to date? The last PR was submitted by @greizgh, though.
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142483
