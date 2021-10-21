@@ -1,15 +1,29 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: copy kde theme components to expected locations
-Date: Thu, 21 Oct 2021 13:03:18 +0000
-Message-ID: <142421.c948594293@nixpkgs.nixlore.dev>
-In-Reply-To: <142421@nixpkgs.nixlore.dev>
-References: <142421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {btcpayserver,nbxplorer}: use buildDotnetModule
+Date: Thu, 21 Oct 2021 13:03:59 +0000
+Message-ID: <142218.rc733654039@nixpkgs.nixlore.dev>
+In-Reply-To: <142218.rc733635092@nixpkgs.nixlore.dev>
+References: <142218@nixpkgs.nixlore.dev> <142218.rc733635092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142421#issuecomment-948594293
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142218#discussion_r733654039
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use this package any more. Would you like to remove me from the maintainer list in a new commit?
+> diff --git a/pkgs/applications/blockchains/nbxplorer/default.nix b/pkgs/applications/blockchains/nbxplorer/default.nix
+> @@ -24,31 +11,20 @@ stdenv.mkDerivation rec {
+> [...]
+> -    export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
+> +  projectFile = "NBXplorer/NBXplorer.csproj";
+> +  nugetDeps = ./deps.nix;
+>  
+> -    nuget sources Add -Name tmpsrc -Source $TMP/nuget
+> -    nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
+> +  dotnet-sdk = dotnetCorePackages.sdk_3_1;
+> +  dotnet-runtime = dotnet-sdk;
+
+It does (in master).
+
+I refactored the packages in https://github.com/NixOS/nixpkgs/pull/139571
