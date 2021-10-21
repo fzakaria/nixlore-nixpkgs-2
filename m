@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add hardening exceptions to node-exporter
-Date: Wed, 20 Oct 2021 23:15:35 +0000
-Message-ID: <142109.merged.1634771735@nixpkgs.nixlore.dev>
-In-Reply-To: <142109@nixpkgs.nixlore.dev>
-References: <142109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: cleanup
+Date: Thu, 21 Oct 2021 00:44:11 +0000
+Message-ID: <142133.c948141891@nixpkgs.nixlore.dev>
+In-Reply-To: <142133@nixpkgs.nixlore.dev>
+References: <142133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142109
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142133#issuecomment-948141891
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5adcd46bc03cf52957129312902c478c109c101c.
+/marvin opt-in
+/status needs_reviewer
