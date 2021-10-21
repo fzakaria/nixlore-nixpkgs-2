@@ -1,35 +1,52 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovide: only enable wayland on linux
-Date: Thu, 21 Oct 2021 17:18:22 +0000
-Message-ID: <142488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovide: only enable wayland on linux
+Date: Thu, 21 Oct 2021 17:18:23 +0000
+Message-ID: <142488.patch.24b7f415e6d0@nixpkgs.nixlore.dev>
+In-Reply-To: <142488@nixpkgs.nixlore.dev>
+References: <142488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488/commits/24b7f415e6d08370a5f0908066a286adfc368360
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #141788
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142488
-base-commit: 16a55a22a569041cf9e375f5b17a5619dd5e71b0
+ .../editors/neovim/neovide/default.nix            | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+index a40ff76eea34..e6443e21eac3 100644
+--- a/pkgs/applications/editors/neovim/neovide/default.nix
++++ b/pkgs/applications/editors/neovim/neovide/default.nix
+@@ -17,6 +17,8 @@
+ , makeFontsConf
+ , libglvnd
+ , libxkbcommon
++, stdenv
++, enableWayland ? stdenv.isLinux
+ , wayland
+ , xorg
+ }:
+@@ -96,9 +98,18 @@ rustPlatform.buildRustPackage rec {
+     }))
+   ];
+ 
+-  postFixup = ''
++  postFixup = let
++    libPath = lib.makeLibraryPath ([
++      libglvnd
++      libxkbcommon
++      xorg.libXcursor
++      xorg.libXext
++      xorg.libXrandr
++      xorg.libXi
++    ] ++ lib.optionals enableWayland [ wayland ]);
++  in ''
+       wrapProgram $out/bin/neovide \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd libxkbcommon wayland xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ]}
++        --prefix LD_LIBRARY_PATH : ${libPath}
+     '';
+ 
+   postInstall = ''
