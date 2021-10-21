@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-motd: init at 0.1.1
-Date: Thu, 21 Oct 2021 20:42:24 +0000
-Message-ID: <142516.c948987840@nixpkgs.nixlore.dev>
-In-Reply-To: <142516@nixpkgs.nixlore.dev>
-References: <142516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.03.12 -> 2.03.14
+Date: Thu, 21 Oct 2021 20:43:37 +0000
+Message-ID: <142369.c948988565@nixpkgs.nixlore.dev>
+In-Reply-To: <142369@nixpkgs.nixlore.dev>
+References: <142369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142516#issuecomment-948987840
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142369#issuecomment-948988565
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rust-motd
+Hmm, not sure where pvscan unit should come from… is it a part of lvm2 package (which got renamed)?
