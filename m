@@ -1,43 +1,22 @@
-From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helvum: 0.3.0 -> 0.3.1
-Date: Thu, 21 Oct 2021 17:48:28 +0000
-Message-ID: <142495.patch.6936a589db89@nixpkgs.nixlore.dev>
-In-Reply-To: <142495@nixpkgs.nixlore.dev>
-References: <142495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: only enable wayland on linux
+Date: Thu, 21 Oct 2021 17:49:37 +0000
+Message-ID: <142488.rc733917310@nixpkgs.nixlore.dev>
+In-Reply-To: <142488.rc733910787@nixpkgs.nixlore.dev>
+References: <142488@nixpkgs.nixlore.dev> <142488.rc733910787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142495/commits/6936a589db89dd8945e9f5e81f9e0108c01cb3e8
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488#discussion_r733917310
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/helvum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+> @@ -96,9 +98,18 @@ rustPlatform.buildRustPackage rec {
+>      }))
+>    ];
+>  
+> +  libPath = lib.makeLibraryPath ([
 
-diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
-index 39c8a3b3184c..757b83cd4d57 100644
---- a/pkgs/applications/audio/helvum/default.nix
-+++ b/pkgs/applications/audio/helvum/default.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "helvum";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "ryuukyu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-AlHCK4pWaoNjR0eflxHBsuVaaily/RvCbgJv/ByQZK4=";
-+    sha256 = "sha256-f6+6Qicg5J6oWcafG4DF0HovTmF4r6yfw6p/3dJHmB4=";
-   };
- 
--  cargoSha256 = "sha256-mAhh12rGvQjs2xtm+OrtVv0fgG6qni/QM/oRYoFR7U8=";
-+  cargoSha256 = "sha256-zGa6nAmOOrpiMr865J06Ez3L6lPL0j18/lW8lw1jPyU=";
- 
-   nativeBuildInputs = [ clang copyDesktopItems pkg-config ];
-   buildInputs = [ glib gtk4 pipewire ];
+thanks, done
