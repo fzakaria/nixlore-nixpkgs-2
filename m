@@ -1,66 +1,30 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.py-synologydsm-api: enable tests
-Date: Thu, 21 Oct 2021 20:38:22 +0000
-Message-ID: <142517.patch.0d94eb0a0534@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] home-assistant: test synology_dsm component
+Date: Thu, 21 Oct 2021 20:38:23 +0000
+Message-ID: <142517.patch.76445df05b0b@nixpkgs.nixlore.dev>
 In-Reply-To: <142517@nixpkgs.nixlore.dev>
 References: <142517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142517/commits/0d94eb0a0534a8348821cf64d7b48cb7b347695d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142517/commits/76445df05b0bcf133ce69a265b60cd86e2091ab4
 X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Download sources from GitHub since PyPI package doesn't contain tests.
 ---
- .../py-synologydsm-api/default.nix            | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-index 3aa0fe76fff0..ffdd24efe49b 100644
---- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
-+++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, pytestCheckHook
-+, poetry-core
- , urllib3
- , requests
- }:
-@@ -8,18 +10,25 @@
- buildPythonPackage rec {
-   pname = "py-synologydsm-api";
-   version = "1.0.2";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    pname = "synologydsm-api";
--    inherit version;
--    sha256 = "42ea453ef5734dd5b8163e3d18ef309658f0298411720e6b834bededd28c5d53";
-+  src = fetchFromGitHub {
-+    owner = "hacf-fr";
-+    repo = "synologydsm-api";
-+    rev = "v${version}";
-+    sha256 = "sha256-UQdPwvRdv7SCOTxkA1bfskQ9oL/DB0j1TdJE04ODyj8=";
-   };
- 
-+  nativeBuildInputs = [ poetry-core ];
-   propagatedBuildInputs = [ urllib3 requests ];
-+  pythonImportsCheck = [ "synology_dsm" ];
-+  checkInputs = [ pytestCheckHook ];
- 
--  pythonImportsCheck = [
--    "synology_dsm"
--  ];
-+  postPatch = ''
-+    # was fixed upstream but not released, remove after upgrade to version > 1.0.2
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
- 
-   meta = with lib; {
-     description = "Python API for Synology DSM";
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index ef1ce97ae74c..8bc4a292d8bd 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -640,6 +640,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "switcher_kis"
+     "syncthing"
+     "syncthru"
++    "synology_dsm"
+     "system_health"
+     "system_log"
+     "tado"
