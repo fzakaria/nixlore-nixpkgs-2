@@ -1,12 +1,12 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
-Date: Thu, 21 Oct 2021 19:52:38 +0000
-Message-ID: <141959.rc734000421@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 19:56:05 +0000
+Message-ID: <141959.rc734002505@nixpkgs.nixlore.dev>
 In-Reply-To: <141959.rc733938794@nixpkgs.nixlore.dev>
 References: <141959@nixpkgs.nixlore.dev> <141959.rc733938794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#discussion_r734000421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#discussion_r734002505
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ++ (lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "SHELL_PATH=${stdenv.shell}")
 >    ++ (if perlSupport then ["PERL_PATH=${perlPackages.perl}/bin/perl"] else ["NO_PERL=1"])
 
-Yes, Git will use SHELL_PATH during build as well on the target.
+The target shell can be access via `targetPacages.bash`.
