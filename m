@@ -1,27 +1,27 @@
 From: "Jakobu5" <Jakobu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nzyme: init at 1.1.1
-Date: Thu, 21 Oct 2021 13:41:25 +0000
-Message-ID: <141480.rc733690308@nixpkgs.nixlore.dev>
-In-Reply-To: <141480.rc731846422@nixpkgs.nixlore.dev>
-References: <141480@nixpkgs.nixlore.dev> <141480.rc731846422@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 13:43:30 +0000
+Message-ID: <141480.rc733692545@nixpkgs.nixlore.dev>
+In-Reply-To: <141480.rc731846981@nixpkgs.nixlore.dev>
+References: <141480@nixpkgs.nixlore.dev> <141480.rc731846981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r733690308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r733692545
 X-GitHub-Login: Jakobu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/nzyme/builder.sh b/pkgs/servers/web-apps/nzyme/builder.sh
-> @@ -0,0 +1,13 @@
+> diff --git a/pkgs/servers/web-apps/nzyme/default.nix b/pkgs/servers/web-apps/nzyme/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +cp $jar $out/share/java/nzyme.jar
+> +    src = fetchurl {
+> +        url = "https://assets.nzyme.org/releases/${pname}-${version}.jar";
+> +        sha256 = "1ygbblgqqwad389g2szabdacc218b4bvm240fk4l73x7w8halr9b";
+> +    };
 > +
-> +mkdir -p $out/bin
-> +cat > $out/bin/nzyme <<EOF
-> +#! $SHELL -e
-> +exec $jre/bin/java -jar $out/share/java/nzyme.jar --config-file \$1
-> +EOF
-> +chmod +x $out/bin/nzyme
+> +    buildInputs = [ ];
+> +    dontUnpack = true;
+> +    inherit jre;
 
-done with 7afe546.
+It's needed for the nix-store path in `$out/bin/nzyme`.
