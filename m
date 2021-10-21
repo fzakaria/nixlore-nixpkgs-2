@@ -1,27 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.alectryon: 1.3.1 -> 1.4.0
-Date: Thu, 21 Oct 2021 12:36:23 +0000
-Message-ID: <141740.rc733630191@nixpkgs.nixlore.dev>
-In-Reply-To: <141740.rc733483453@nixpkgs.nixlore.dev>
-References: <141740@nixpkgs.nixlore.dev> <141740.rc733483453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 1.11.2 -> 1.12.2
+Date: Thu, 21 Oct 2021 13:37:05 +0000
+Message-ID: <141651.rc733685879@nixpkgs.nixlore.dev>
+In-Reply-To: <141651.patch.a76b8b330b13@nixpkgs.nixlore.dev>
+References: <141651@nixpkgs.nixlore.dev> <141651.patch.a76b8b330b13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740#discussion_r733630191
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141651#discussion_r733685879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
-> @@ -4,20 +4,13 @@
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -2,24 +2,27 @@
 > [...]
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "sha256:0mca25jv917myb4n91ccpl5fz058aiqsn8cniflwfw5pp6lqnfg7";
-> +    sha256 = "00cxzfifvgcf3d3s8lsj1yxcwyf3a1964p86fj7b42q8pa0b4r3i";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
+> +            "x86_64-linux" = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
+> +            "aarch64-linux" = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_arm_v${version}.zip";
+> +          }.${stdenv.hostPlatform.system};
+> +          sha256 = {
+> +            "i686-linux" = "tCm/vDBASPN9FBSVRJ6BrFc7hdtZWPEAgvokJhjazPg=";
+> +            "x86_64-linux" = "3VkVMuTAfeEowkguJi2fd1kG7GwO1VN5GBPgNaH3Zv4=";
+> +            "aarch64-linux" = "vWoA/0ZfdwVniHmxC4nH1QIc6bjdb00+SwlkIWc9BPs=";
+> +          }.${stdenv.hostPlatform.system};
 
-Thanks for spotting this. Fixed.
+Missing or throw.
