@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.7.20 -> 0.7.21
-Date: Thu, 21 Oct 2021 20:32:48 +0000
-Message-ID: <142505.c948981741@nixpkgs.nixlore.dev>
-In-Reply-To: <142505@nixpkgs.nixlore.dev>
-References: <142505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyatome: init at 0.1.1
+Date: Thu, 21 Oct 2021 20:32:49 +0000
+Message-ID: <142334.merged.1634848369@nixpkgs.nixlore.dev>
+In-Reply-To: <142334@nixpkgs.nixlore.dev>
+References: <142334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142505#issuecomment-948981741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 142505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-3 packages built:
-
-- home-assistant
-- python38Packages.bimmer-connected
-- python39Packages.bimmer-connected
+Merged into master as ec0535d0c1ce8c71439ba8375c4f5976a7406faa.
