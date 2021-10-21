@@ -1,8 +1,8 @@
 From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv: replace youtube-dl with yt-dlp
-Date: Thu, 21 Oct 2021 17:41:42 +0000
-Message-ID: <142033.closed.1634838102@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 17:41:44 +0000
+Message-ID: <142033.reopened.1634838104@nixpkgs.nixlore.dev>
 In-Reply-To: <142033@nixpkgs.nixlore.dev>
 References: <142033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
