@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.dash: 1.21.0 -> 2.0.0
-Date: Thu, 21 Oct 2021 21:52:58 +0000
-Message-ID: <142324.rc734071245@nixpkgs.nixlore.dev>
-In-Reply-To: <142324.rc732654699@nixpkgs.nixlore.dev>
-References: <142324@nixpkgs.nixlore.dev> <142324.rc732654699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.55.0 -> 1.56.0
+Date: Thu, 21 Oct 2021 22:01:37 +0000
+Message-ID: <142515.rc734075446@nixpkgs.nixlore.dev>
+In-Reply-To: <142515.rc734031134@nixpkgs.nixlore.dev>
+References: <142515@nixpkgs.nixlore.dev> <142515.rc734031134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142324#discussion_r734071245
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142515#discussion_r734075446
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-> @@ -12,43 +12,40 @@
-> [...]
->    ];
->  
-> -  checkPhase = ''
-> -    pytest tests/unit/test_{configs,fingerprint,resources}.py \
-> -      tests/unit/dash/
-> -  '';
-> -
-> -  pythonImportsCheck = [
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12578,19 +12578,19 @@ with pkgs;
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+>      llvm_10 = llvmPackages_10.libllvm;
+>    };
+> -  rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
+> +  rust_1_56 = callPackage ../development/compilers/rust/1_56.nix {
+>      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+> -    llvm_12 = llvmPackages_12.libllvm;
+> +    llvm_12 = llvmPackages_13.libllvm;
 
-If we always add it, it is just easier because we don't need to check if the tests actual import the package without any potential hacks.
+Whoops, no. Fixed.
