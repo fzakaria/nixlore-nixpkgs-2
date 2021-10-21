@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: use yt-dlp instead of youtube-dl
-Date: Thu, 21 Oct 2021 19:26:15 +0000
-Message-ID: <142493.c948933252@nixpkgs.nixlore.dev>
-In-Reply-To: <142493@nixpkgs.nixlore.dev>
-References: <142493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.9.2 -> 0.10.5
+Date: Thu, 21 Oct 2021 19:26:37 +0000
+Message-ID: <142479.merged.1634844397@nixpkgs.nixlore.dev>
+In-Reply-To: <142479@nixpkgs.nixlore.dev>
+References: <142479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142493#issuecomment-948933252
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142479
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I felt the discussion over in https://github.com/NixOS/nixpkgs/pull/142033 wasn't yet finished.
+Merged into master as c55128173219f08c4eb7ab2689387474413ab7de.
