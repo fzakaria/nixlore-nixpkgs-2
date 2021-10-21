@@ -1,17 +1,21 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: 1.0.0 -> 1.0.1
-Date: Thu, 21 Oct 2021 20:34:09 +0000
-Message-ID: <142377.c948982568@nixpkgs.nixlore.dev>
-In-Reply-To: <142377@nixpkgs.nixlore.dev>
-References: <142377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bimmer-connected: 0.7.20 -> 0.7.21
+Date: Thu, 21 Oct 2021 20:35:04 +0000
+Message-ID: <142505.c948983202@nixpkgs.nixlore.dev>
+In-Reply-To: <142505@nixpkgs.nixlore.dev>
+References: <142505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142377#issuecomment-948982568
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142505#issuecomment-948983202
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a patch handling the codec2 update for gnuradio-3.8 (either directly or from another distribution)?
+Result of `nixpkgs-review pr 142505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It looks like this is due to SWIG being unable to handle the `_Complex` type in `freedv_api.h`. I’ll try to find a solution for this.
+  3 packages built:
+
+- home-assistant
+- python38Packages.bimmer-connected
+- python39Packages.bimmer-connected
