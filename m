@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_blackfire:_1.49.4_=E2=86=92_2.5.1?=
-Date: Thu, 21 Oct 2021 16:04:55 +0000
-Message-ID: <141443.r785908791@nixpkgs.nixlore.dev>
-In-Reply-To: <141443@nixpkgs.nixlore.dev>
-References: <141443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: disable MemoryDenyWriteExecute for pkgs.openresty
+Date: Thu, 21 Oct 2021 16:38:36 +0000
+Message-ID: <141408.c948788444@nixpkgs.nixlore.dev>
+In-Reply-To: <141408@nixpkgs.nixlore.dev>
+References: <141408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141443#pullrequestreview-785908791
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141408#issuecomment-948788444
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/612
