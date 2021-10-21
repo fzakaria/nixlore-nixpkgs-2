@@ -1,25 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lispPackages CI?
-Date: Thu, 21 Oct 2021 10:27:30 +0000
-Message-ID: <142457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-vis: Disable library profiling
+Date: Thu, 21 Oct 2021 10:35:35 +0000
+Message-ID: <142425.c948479037@nixpkgs.nixlore.dev>
+In-Reply-To: <142425@nixpkgs.nixlore.dev>
+References: <142425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142457
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142425#issuecomment-948479037
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we have a well-defined Continuous Integration setup for the Lisp libraries (`lispPackages`) in nixpkgs? If so then how might that work? Or do we already have one?
+Ah right, it doesn't have a binary, I misunderstood. I'm against using `propagatedBuildInputs` because that means relying on nixpkgs' build environment and setup hook architecture — applications using `ghc-vis` won't work outside of a `nix-shell`.
 
-I ask for a couple of reasons:
-
-- I've been contributing updates to the Lisp package collection lately and I'm only testing them on Linux-SBCL-x86. I'm wondering if there is an easy way to detect further effects after merge e.g. breakages/unbreakages with other platforms and compilers.
-- The peculiar way that nixpkgs builds Lisp libraries seems to be effective for uncovering bugs in upstream projects. If we can easily browse a matrix of project-compiler-platform build failures this could be a valuable source of bug reports for those projects.
-
-Maybe a Hydra jobset that builds `map lispPackagesFor [ sbcl ccl abcl clisp gcl ecl ]` on multiple platforms would fit the bill? (Or maybe that's not how things are done these days?)
-
-cc @7c6f434c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142457
+The correct way forward is probably sadly patching in an absolute path at build time (e. g. using a patch file in nixpkgs and `substituteAll` to inject the path to the `dot` binary) or convincing upstream to add the ability to pass a path at configure time somehow (preprocessor flags?).
