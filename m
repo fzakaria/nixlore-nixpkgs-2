@@ -1,62 +1,27 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 94.0.4606.81 -> 95.0.4638.54
-Date: Thu, 21 Oct 2021 07:18:09 +0000
-Message-ID: <142450.patch.a8f426754737@nixpkgs.nixlore.dev>
-In-Reply-To: <142450@nixpkgs.nixlore.dev>
-References: <142450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.extructures: init at 0.3.0
+Date: Thu, 21 Oct 2021 07:18:42 +0000
+Message-ID: <142247.rc733385561@nixpkgs.nixlore.dev>
+In-Reply-To: <142247.patch.04cdf3f5e892@nixpkgs.nixlore.dev>
+References: <142247@nixpkgs.nixlore.dev> <142247.patch.04cdf3f5e892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142450/commits/a8f4267547377cbd3abaf816ca6a6cf805bd0c01
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142247#discussion_r733385561
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/common.nix            |  4 +---
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 2 files changed, 6 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/coq-modules/deriving/default.nix b/pkgs/development/coq-modules/deriving/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  inherit version;
+> +  defaultVersion = with versions; switch coq.coq-version [
+> +    { case = range "8.11" "8.14"; out = "0.1.0"; }
+> +  ] null;
+> +
+> +  releaseRev = v: "v${v}";
+> +
+> +  release."0.1.0".sha256 = "sha256:11crnjm8hyis1qllkks3d7r07s1rfzwvyvpijya3s6iqfh8c7xwh";
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index a9331041ddde..e88c1fa1b94a 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -87,9 +87,7 @@ let
-     in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
- 
-   # https://source.chromium.org/chromium/chromium/src/+/master:build/linux/unbundle/replace_gn_files.py
--  gnSystemLibraries = lib.optionals (!chromiumVersionAtLeast "95") [
--    "zlib"
--  ] ++ [
-+  gnSystemLibraries = [
-     # TODO:
-     # "ffmpeg"
-     # "snappy"
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 6e890ccb6c37..ac13edac16e5 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "94.0.4606.81",
--    "sha256": "16755mfqxxmvslm9ix060safrnml91ckj5p85960jj5g5hmslwbh",
--    "sha256bin64": "1d3z5np6b6jax7afak7f0yh76kmmdggdjlrzwyhy8hgrv7c7rsdz",
-+    "version": "95.0.4638.54",
-+    "sha256": "1zb1009gg9962axn2l1krycz7ml20i8z2n3ka2psxpg68pbqivry",
-+    "sha256bin64": "0mf9jfzwz6nkz1yg8lndz1gmsvmdh1rxhqkv0vd9nr04h5x9b41a",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
-@@ -55,8 +55,8 @@
-         "sha256": "031znmkbm504iim5jvg3gmazj4qnkfc7zg8aymjsij18fhf7piz0"
-       },
-       "ungoogled-patches": {
--        "rev": "94.0.4606.81-1",
--        "sha256": "113abybh8kkw9a92lj6jww6dl6rc1sv5x7a7a1gjwsihzd2r0cik"
-+        "rev": "95.0.4638.54-1",
-+        "sha256": "01jkkz5224aaj5cgdmqknf8v73fyaw4q8bzbqa520a0lvl7hwbg5"
-       }
-     }
-   }
+FYI, some people do not like these `sha256:` prefixes, so I've personally stopped adding them (#139171).
