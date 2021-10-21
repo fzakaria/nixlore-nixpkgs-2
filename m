@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.sphinxcontrib-tikz: add import check and fix patching
-Date: Thu, 21 Oct 2021 19:07:31 +0000
-Message-ID: <142496.merged.1634843251@nixpkgs.nixlore.dev>
-In-Reply-To: <142496@nixpkgs.nixlore.dev>
-References: <142496@nixpkgs.nixlore.dev>
+Subject: Re: compiler-rt-5.0.2: failed to build on x86_64-darwin
+Date: Thu, 21 Oct 2021 19:08:46 +0000
+Message-ID: <142309.c948920704@nixpkgs.nixlore.dev>
+In-Reply-To: <142309@nixpkgs.nixlore.dev>
+References: <142309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142309#issuecomment-948920704
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b566786cc1426b290a9fb1faf83e1fad4045263.
+Builds now: https://hydra.nixos.org/build/156428182
