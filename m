@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `enableDebugging` does not work anymore: `error: attribute 'override' missing`
-Date: Thu, 21 Oct 2021 14:48:58 +0000
-Message-ID: <136756.c948694408@nixpkgs.nixlore.dev>
-In-Reply-To: <136756@nixpkgs.nixlore.dev>
-References: <136756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atkinson-hyperlegible: init at unstable-2021-04-29
+Date: Thu, 21 Oct 2021 15:01:46 +0000
+Message-ID: <136742.c948706424@nixpkgs.nixlore.dev>
+In-Reply-To: <136742@nixpkgs.nixlore.dev>
+References: <136742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136756#issuecomment-948694408
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136742#issuecomment-948706424
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump, ran into this while updating the Nixpkgs pin on a project of mine.
+Result of `nixpkgs-review pr 136742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- atkinson-hyperlegible
