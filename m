@@ -1,19 +1,35 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various cross improvements
-Date: Thu, 21 Oct 2021 00:18:29 +0000
-Message-ID: <142415.c948130146@nixpkgs.nixlore.dev>
-In-Reply-To: <142415@nixpkgs.nixlore.dev>
-References: <142415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flirc: init at 3.24.3
+Date: Thu, 21 Oct 2021 00:22:37 +0000
+Message-ID: <142433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#issuecomment-948130146
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142433
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for deleting my comment a second before you replied, I just figured out what you were trying to do...
-> 
-> Are the tinycss and libotf changes related to my work? I'm not seeing the link between them sweat_smile
+###### Motivation for this change
+I bought one of [these](https://flirc.tv/more/flirc-usb). You use the app once to write configuration to the device, then probably never again.
 
-not related to yours but they're related to cross-compiling. we can keep them separate and apply the cairo fixes to your pr
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142433
+base-commit: ea15d93aa7428ae2c12d4ff5c154795eecce9460
