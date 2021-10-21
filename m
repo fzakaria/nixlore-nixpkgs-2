@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geek-life: init at 0.1.2
-Date: Thu, 21 Oct 2021 11:38:13 +0000
-Message-ID: <142438.rc733587780@nixpkgs.nixlore.dev>
-In-Reply-To: <142438.patch.11064e51076c@nixpkgs.nixlore.dev>
-References: <142438@nixpkgs.nixlore.dev> <142438.patch.11064e51076c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] source-serif-pro: 3.000 -> 4.004, source-sans-pro: 3.006 -> 3.046, source-code-pro: 2.030 -> 2.038
+Date: Thu, 21 Oct 2021 11:39:10 +0000
+Message-ID: <142434.merged.1634816350@nixpkgs.nixlore.dev>
+In-Reply-To: <142434@nixpkgs.nixlore.dev>
+References: <142434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142438#discussion_r733587780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142434
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/geek-life/default.nix b/pkgs/applications/misc/geek-life/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +buildGoModule rec{
-> +  pname = "geek-life";
-> +  version = "0.1.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ajaxray";
-> +    repo = "geek-life";
-> +    rev = "0.1.2";
-
-```suggestion
-    rev = version;
-```
+Merged into master as f91b7862ddb105a6dd998132d8628308b0a3e06d.
