@@ -1,32 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lispPackages CI?
-Date: Thu, 21 Oct 2021 11:22:48 +0000
-Message-ID: <142457.c948513731@nixpkgs.nixlore.dev>
-In-Reply-To: <142457@nixpkgs.nixlore.dev>
-References: <142457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.xmlschema: 1.8.0 -> 1.8.1
+Date: Thu, 21 Oct 2021 11:30:37 +0000
+Message-ID: <142448.merged.1634815837@nixpkgs.nixlore.dev>
+In-Reply-To: <142448@nixpkgs.nixlore.dev>
+References: <142448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142457#issuecomment-948513731
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142448
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Should we have a well-defined Continuous Integration setup for the Lisp libraries (`lispPackages`) in nixpkgs? If so then how might that work? Or do we already have one?
->
->I ask for a couple of reasons:
->
->- I've been contributing updates to the Lisp package collection lately and I'm only testing them on Linux-SBCL-x86. I'm wondering if there is an easy way to detect further effects after merge e.g. breakages/unbreakages with other platforms and compilers.
->- The peculiar way that nixpkgs builds Lisp libraries seems to be effective for uncovering bugs in upstream projects. If we can easily browse a matrix of project-compiler-platform build failures this could be a valuable source of bug reports for those projects.
-
-I would say it uncovers more questionable packaging choices than outright bugs, as some people somehow think that having a circular dependence between .asd files is fine as long as single systems can be loaded…
-
-I think architecture and implementation compatibility was checked reasonably well by cl-test-grid
-
->Maybe a Hydra jobset that builds `map lispPackagesFor [ sbcl ccl abcl clisp gcl ecl ]` on multiple platforms would fit the bill? (Or maybe that's not how things are done these days?)
->
->cc @7c6f434c 
-
-We could quietly make those findable by the Nixpkgs packageset walker as well, I guess…
-
-Presumably, for clisp with need to use some relatively-fresh unreleased snapshot, and gcl… nobody expects too many packages to work there.
+Merged into master as f9c6a017a3ffdf5a88b6b8db4724b8c90e53923c.
