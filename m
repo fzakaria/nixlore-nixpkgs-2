@@ -1,73 +1,72 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] source-serif-pro: 3.000 -> 4.004
-Date: Thu, 21 Oct 2021 00:39:19 +0000
-Message-ID: <142434.patch.0c2168346777@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] source-sans-pro: 3.006 -> 3.046
+Date: Thu, 21 Oct 2021 00:39:20 +0000
+Message-ID: <142434.patch.d76a91b1ba07@nixpkgs.nixlore.dev>
 In-Reply-To: <142434@nixpkgs.nixlore.dev>
 References: <142434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142434/commits/0c21683467775b1bd5e7a7e3c50c03abbcd3ca46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142434/commits/d76a91b1ba07288f25db65144ac89f3032b02d82
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/source-serif-pro/default.nix | 27 --------------------
- pkgs/data/fonts/source-serif/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/aliases.nix                   |  1 +
- pkgs/top-level/all-packages.nix              |  2 +-
- 4 files changed, 28 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/data/fonts/source-serif-pro/default.nix
- create mode 100644 pkgs/data/fonts/source-serif/default.nix
+ pkgs/data/fonts/source-sans-pro/default.nix | 26 ---------------------
+ pkgs/data/fonts/source-sans/default.nix     | 26 +++++++++++++++++++++
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 4 files changed, 28 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/data/fonts/source-sans-pro/default.nix
+ create mode 100644 pkgs/data/fonts/source-sans/default.nix
 
-diff --git a/pkgs/data/fonts/source-serif-pro/default.nix b/pkgs/data/fonts/source-serif-pro/default.nix
+diff --git a/pkgs/data/fonts/source-sans-pro/default.nix b/pkgs/data/fonts/source-sans-pro/default.nix
 deleted file mode 100644
-index 86a45b80efd7..000000000000
---- a/pkgs/data/fonts/source-serif-pro/default.nix
+index 7d5c7679ad8c..000000000000
+--- a/pkgs/data/fonts/source-sans-pro/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,26 +0,0 @@
 -{ lib, fetchzip }:
 -
 -let
--  version = "3.000";
+-  version = "3.006";
 -in fetchzip {
--  name = "source-serif-pro-${version}";
+-  name = "source-sans-pro-${version}";
 -
--  url = "https://github.com/adobe-fonts/source-serif-pro/releases/download/${version}R/source-serif-pro-${version}R.zip";
+-  url = "https://github.com/adobe-fonts/source-sans-pro/releases/download/${version}R/source-sans-pro-${version}R.zip";
 -
 -  postFetch = ''
 -    mkdir -p $out/share/fonts/{opentype,truetype,variable}
--    unzip -j $downloadedFile "OTF/*.otf" -d $out/share/fonts/opentype
--    unzip -j $downloadedFile "TTF/*.ttf" -d $out/share/fonts/truetype
--    unzip -j $downloadedFile "VAR/*.otf" -d $out/share/fonts/variable
+-    unzip -j $downloadedFile "*/OTF/*.otf" -d $out/share/fonts/opentype
+-    unzip -j $downloadedFile "*/TTF/*.ttf" -d $out/share/fonts/truetype
+-    unzip -j $downloadedFile "*/VAR/*.otf" -d $out/share/fonts/variable
 -  '';
 -
--  sha256 = "06yp8y79mqk02qzp81h8zkmzqqlhicgrkwmzkd0bm338xh8grsiz";
+-  sha256 = "11jd50cqiq2s0z39rclg73iiw2j5yzgs1glfs9psw5wbbisgysmr";
 -
 -  meta = with lib; {
--    homepage = "https://adobe-fonts.github.io/source-serif-pro/";
--    description = "A set of OpenType fonts to complement Source Sans Pro";
+-    homepage = "https://adobe-fonts.github.io/source-sans-pro/";
+-    description = "A set of OpenType fonts designed by Adobe for UIs";
 -    license = licenses.ofl;
 -    platforms = platforms.all;
 -    maintainers = with maintainers; [ ttuegel ];
 -  };
 -}
--
-diff --git a/pkgs/data/fonts/source-serif/default.nix b/pkgs/data/fonts/source-serif/default.nix
+diff --git a/pkgs/data/fonts/source-sans/default.nix b/pkgs/data/fonts/source-sans/default.nix
 new file mode 100644
-index 000000000000..855fe7e6e9e9
+index 000000000000..c16d0d2b8b4f
 --- /dev/null
-+++ b/pkgs/data/fonts/source-serif/default.nix
++++ b/pkgs/data/fonts/source-sans/default.nix
 @@ -0,0 +1,26 @@
 +{ lib, fetchzip }:
 +
 +let
-+  version = "4.004";
++  version = "3.046";
 +in fetchzip {
-+  name = "source-serif-${version}";
++  name = "source-sans-${version}";
 +
-+  url = "https://github.com/adobe-fonts/source-serif/releases/download/${version}R/source-serif-${version}.zip";
++  url = "https://github.com/adobe-fonts/source-sans/archive/${version}R.zip";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/{opentype,truetype,variable}
@@ -76,38 +75,38 @@ index 000000000000..855fe7e6e9e9
 +    unzip -j $downloadedFile "*/VAR/*.otf" -d $out/share/fonts/variable
 +  '';
 +
-+  sha256 = "06814hcp20abca6p0ii61f23g6h1ibqyhq30lsva59wbwx5iha0h";
++  sha256 = "1wxdinnliq0xqbjrs0sqykwaggkmyqawfq862d9xn05g1pnxda94";
 +
 +  meta = with lib; {
-+    homepage = "https://adobe-fonts.github.io/source-serif/";
-+    description = "Typeface for setting text in many sizes, weights, and languages. Designed to complement Source Sans";
++    homepage = "https://adobe-fonts.github.io/source-sans/";
++    description = "Sans serif font family for user interface environments";
 +    license = licenses.ofl;
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ ttuegel ];
 +  };
 +}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index e28d75c84211..535612e1d356 100644
+index 535612e1d356..73fff60ff456 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
 @@ -885,6 +885,7 @@ mapAliases ({
    source-han-serif-korean = source-han-serif;
    source-han-serif-simplified-chinese = source-han-serif;
    source-han-serif-traditional-chinese = source-han-serif;
-+  source-serif-pro = source-serif; # added 2021-10-20
++  source-sans-pro = source-sans; # added 2021-10-20
+   source-serif-pro = source-serif; # added 2021-10-20
  
    net_snmp = net-snmp; # added 2019-12-21
-   oracleXE = throw "oracleXE has been removed, as it's heavily outdated and unmaintained."; # added 2020-10-09
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df62c73b133b..b653a58e6927 100644
+index b653a58e6927..304b740b51fc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23355,7 +23355,7 @@ with pkgs;
+@@ -23353,7 +23353,7 @@ with pkgs;
  
-   source-sans-pro = callPackage ../data/fonts/source-sans-pro { };
+   source-code-pro = callPackage ../data/fonts/source-code-pro {};
  
--  source-serif-pro = callPackage ../data/fonts/source-serif-pro { };
-+  source-serif = callPackage ../data/fonts/source-serif { };
+-  source-sans-pro = callPackage ../data/fonts/source-sans-pro { };
++  source-sans = callPackage ../data/fonts/source-sans { };
  
-   source-han-code-jp = callPackage ../data/fonts/source-han-code-jp { };
+   source-serif = callPackage ../data/fonts/source-serif { };
  
