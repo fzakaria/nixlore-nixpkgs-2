@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovide: only enable wayland on linux
-Date: Thu, 21 Oct 2021 17:52:21 +0000
-Message-ID: <142488.c948865619@nixpkgs.nixlore.dev>
-In-Reply-To: <142488@nixpkgs.nixlore.dev>
-References: <142488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saleae-logic-2: 2.3.37 -> 2.3.38
+Date: Thu, 21 Oct 2021 17:57:47 +0000
+Message-ID: <142278.r786033401@nixpkgs.nixlore.dev>
+In-Reply-To: <142278@nixpkgs.nixlore.dev>
+References: <142278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488#issuecomment-948865619
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142278#pullrequestreview-786033401
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't have a darwin machine so someone with a mac please review
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
