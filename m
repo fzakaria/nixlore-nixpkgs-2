@@ -1,20 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 00:46:57 +0000
-Message-ID: <142371.rc733242166@nixpkgs.nixlore.dev>
-In-Reply-To: <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev> <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
+Subject: Re: [cargo-binutils] Failed to execute tool: xxx, No such file or directory.
+Date: Thu, 21 Oct 2021 00:47:57 +0000
+Message-ID: <142304.c948143818@nixpkgs.nixlore.dev>
+In-Reply-To: <142304@nixpkgs.nixlore.dev>
+References: <142304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733242166
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142304#issuecomment-948143818
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, fetchFromGitHub, stdenv, pkgs }:
-
-It may be inconvenient, but you have to specify all the dependencies here too.
-Importing the whole `pkgs` in package is a bad practice.
+Thanks for helping! I do this to solve the issues: https://github.com/VergeDX/config-nixpkgs/commit/4b5aa960b2724d6c83d353955f8aef6abd0c82cc.
