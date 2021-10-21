@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] use buildcatrust to generate trust stores
-Date: Wed, 20 Oct 2021 18:16:45 +0000
-Message-ID: <136777.c947919710@nixpkgs.nixlore.dev>
-In-Reply-To: <136777@nixpkgs.nixlore.dev>
-References: <136777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fntsample: init at 5.4
+Date: Thu, 21 Oct 2021 14:17:53 +0000
+Message-ID: <136798.c948664632@nixpkgs.nixlore.dev>
+In-Reply-To: <136798@nixpkgs.nixlore.dev>
+References: <136798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136777#issuecomment-947919710
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136798#issuecomment-948664632
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel like there should also be a release note that this occurred.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/610
