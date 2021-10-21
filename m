@@ -1,40 +1,39 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_xanmod: 5.14.14-1 -> 5.14.14-2
-Date: Thu, 21 Oct 2021 17:20:45 +0000
-Message-ID: <142489.patch.617d94d7da7c@nixpkgs.nixlore.dev>
-In-Reply-To: <142489@nixpkgs.nixlore.dev>
-References: <142489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: 1.2.1 -> 1.3.0
+Date: Thu, 21 Oct 2021 17:25:47 +0000
+Message-ID: <142490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142489/commits/617d94d7da7c750332ffb383b474490c5d6880d5
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142490
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-xanmod.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-index 52e5b861330f..c3ab1e6cb41c 100644
---- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
-@@ -2,7 +2,7 @@
- 
- let
-   version = "5.14.14";
--  release = "1";
-+  release = "2";
-   suffix = "xanmod${release}-cacule";
- in
- buildLinux (args // rec {
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
-     owner = "xanmod";
-     repo = "linux";
-     rev = modDirVersion;
--    sha256 = "sha256-/cbTByyV+hYjn9PHSIb6FeKcl6ejbaVG6hj0VXgaHDg=";
-+    sha256 = "sha256-zjFfxb/Q4fc7gE4+ZPErc2hoPXb1rGVftc9fy76BE/8=";
-   };
- 
-   structuredExtraConfig = with lib.kernel; {
+###### Motivation for this change
+
+https://github.com/hifi/heisenbridge/releases/tag/v1.3.0
+
+###### Things done
+
+running on my server and it's working
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142490
+base-commit: 92b0e341801fa894f456d32d63ccee69ac800202
