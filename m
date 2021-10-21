@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission: add extraFlags configuration option
-Date: Thu, 21 Oct 2021 18:22:16 +0000
-Message-ID: <141869.c948887833@nixpkgs.nixlore.dev>
-In-Reply-To: <141869@nixpkgs.nixlore.dev>
-References: <141869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ventoy-bin: 1.0.51 -> 1.0.56
+Date: Thu, 21 Oct 2021 18:51:50 +0000
+Message-ID: <141616.rc733961082@nixpkgs.nixlore.dev>
+In-Reply-To: <141616.patch.a5a890e252f2@nixpkgs.nixlore.dev>
+References: <141616@nixpkgs.nixlore.dev> <141616.patch.a5a890e252f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141869#issuecomment-948887833
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141616#discussion_r733961082
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"This branch has conflicts..."
+> diff --git a/pkgs/tools/cd-dvd/ventoy-bin/default.nix b/pkgs/tools/cd-dvd/ventoy-bin/default.nix
+> @@ -1,24 +1,37 @@
+> [...]
+> +, withGtk3 ? true, gtk3
+> +, withQt5 ? false, qt5
+>  }:
+>  
+> +assert withGtk3 -> gtk3 != null;
+> +assert withQt5 -> qt5 != null;
+> +
+> +with lib;
+
+Please dont use `with lib;` as it makes it harder to keep track of whats using what
