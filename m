@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "rkitover" <rkitover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-tui: init at unstable-2021-10-20
-Date: Thu, 21 Oct 2021 17:05:44 +0000
-Message-ID: <142391.c948818612@nixpkgs.nixlore.dev>
-In-Reply-To: <142391@nixpkgs.nixlore.dev>
-References: <142391@nixpkgs.nixlore.dev>
+Subject: Re: Need guidance for fixing dict network dictionary lookup for users properly.
+Date: Thu, 21 Oct 2021 17:14:41 +0000
+Message-ID: <142363.c948832804@nixpkgs.nixlore.dev>
+In-Reply-To: <142363@nixpkgs.nixlore.dev>
+References: <142363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142391#issuecomment-948818612
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142363#issuecomment-948832804
+X-GitHub-Login: rkitover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `fetchCrate`. example: [cargo-license](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/package-management/cargo-license/default.nix)
+> we have a module for it `services.dictd.enable`
+
+Yes but that's the server, I'm interested in being able to just install the client and use the internet server.
