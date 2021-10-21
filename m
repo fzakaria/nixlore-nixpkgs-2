@@ -1,15 +1,16 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Tue, 19 Oct 2021 21:46:19 +0000
-Message-ID: <100057.c947130364@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 09:32:24 +0000
+Message-ID: <100057.c948430196@nixpkgs.nixlore.dev>
 In-Reply-To: <100057@nixpkgs.nixlore.dev>
 References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-947130364
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-948430196
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the only issue remaining is the missing clock on wayland with bash for me. That's probably not a regression though. Would be nice to get a fix as then I may even try wayland for my non-critical stuff. Any idea how to fix that. Home managers bash.enable didn't seem to work.
+@mohe2015 
+Could you try running `kwriteconfig5 --file startkderc --group General --key systemdBoot true` and relogin? This enables "run with systemd mode" for plasma. Maybe it can fix environment variables.
