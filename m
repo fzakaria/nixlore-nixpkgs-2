@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 1.11.2 -> 1.12.2
-Date: Thu, 21 Oct 2021 13:37:22 +0000
-Message-ID: <141651.rc733686168@nixpkgs.nixlore.dev>
-In-Reply-To: <141651.patch.a76b8b330b13@nixpkgs.nixlore.dev>
-References: <141651@nixpkgs.nixlore.dev> <141651.patch.a76b8b330b13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: 1.4.00.13653 -> 1.4.00.26453
+Date: Thu, 21 Oct 2021 14:09:59 +0000
+Message-ID: <141565.c948656891@nixpkgs.nixlore.dev>
+In-Reply-To: <141565@nixpkgs.nixlore.dev>
+References: <141565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141651#discussion_r733686168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141565#issuecomment-948656891
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-> @@ -2,24 +2,27 @@
-> [...]
-> +          }.${stdenv.hostPlatform.system};
-> +          sha256 = {
-> +            "i686-linux" = "tCm/vDBASPN9FBSVRJ6BrFc7hdtZWPEAgvokJhjazPg=";
-> +            "x86_64-linux" = "3VkVMuTAfeEowkguJi2fd1kG7GwO1VN5GBPgNaH3Zv4=";
-> +            "aarch64-linux" = "vWoA/0ZfdwVniHmxC4nH1QIc6bjdb00+SwlkIWc9BPs=";
-> +          }.${stdenv.hostPlatform.system};
-> +          stripRoot = false;
-> +        } else
+Result of `nixpkgs-review pr 141565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-!stdenv.isLinux is not equal to darwin.
+  1 package built:
+
+- teams
