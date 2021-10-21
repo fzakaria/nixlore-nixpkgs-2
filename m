@@ -1,17 +1,26 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 5.3.5 -> 5.4.1
-Date: Thu, 21 Oct 2021 12:56:38 +0000
-Message-ID: <142280.r785654741@nixpkgs.nixlore.dev>
-In-Reply-To: <142280@nixpkgs.nixlore.dev>
-References: <142280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Thu, 21 Oct 2021 12:57:47 +0000
+Message-ID: <142301.rc733648787@nixpkgs.nixlore.dev>
+In-Reply-To: <142301.rc733585734@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev> <142301.rc733585734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142280#pullrequestreview-785654741
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#discussion_r733648787
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cairocffi/generic.nix b/pkgs/development/python-modules/cairocffi/generic.nix
+> @@ -23,8 +23,20 @@ buildPythonPackage rec {
+>      fontDirectories = [ freefont_ttf ];
+>    };
+>  
+> -  checkInputs = [ numpy pytest pytest-runner glibcLocales ];
+>    propagatedBuildInputs = [ cairo cffi ] ++ lib.optional withXcffib xcffib;
+> +  propagatedNativeBuildInputs = [ cffi ];
+> +
+> +  # pytestCheckHook does not work
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+What do you mean?
