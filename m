@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-git: 0.32.2 -> 0.33.0
-Date: Thu, 21 Oct 2021 08:07:55 +0000
-Message-ID: <142452.c948364071@nixpkgs.nixlore.dev>
-In-Reply-To: <142452@nixpkgs.nixlore.dev>
-References: <142452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodePackages.node2nix: backport patch to reduce derivation sizes
+Date: Thu, 21 Oct 2021 08:08:20 +0000
+Message-ID: <142319.c948364384@nixpkgs.nixlore.dev>
+In-Reply-To: <142319@nixpkgs.nixlore.dev>
+References: <142319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142452#issuecomment-948364071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142319#issuecomment-948364384
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #142432
-
-```bash
-  ERROR: Could not find a version that satisfies the requirement jupyter-server-mathjax>=0.2.2 (from nbdime) (from versions: none)
-  ERROR: No matching distribution found for jupyter-server-mathjax>=0.2.2
-```
+It's without an update script as the best available version is a long-standing pull-request… Fix trivial, output path unchanged as far as I can see, created a PR against your PR. Thanks for the notification!
