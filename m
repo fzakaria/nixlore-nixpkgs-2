@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-runner: Make less flakey
-Date: Thu, 21 Oct 2021 19:03:35 +0000
-Message-ID: <142498.c948916845@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 19:04:42 +0000
+Message-ID: <142498.c948917647@nixpkgs.nixlore.dev>
 In-Reply-To: <142498@nixpkgs.nixlore.dev>
 References: <142498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142498#issuecomment-948916845
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142498#issuecomment-948917647
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do we have some tests where this triggered regularly/more often?
+It only happens infrequently but it triggers it on our Hydra multiple times per week
