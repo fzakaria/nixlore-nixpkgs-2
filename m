@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Thu, 21 Oct 2021 12:44:30 +0000
-Message-ID: <135789.c948578554@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-controller-tools: init at 0.6.2
+Date: Thu, 21 Oct 2021 13:40:54 +0000
+Message-ID: <135614.c948629169@nixpkgs.nixlore.dev>
+In-Reply-To: <135614@nixpkgs.nixlore.dev>
+References: <135614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-948578554
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135614#issuecomment-948629169
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 135614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+  1 package built:
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+- kubernetes-controller-tools
