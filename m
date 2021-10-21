@@ -1,17 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.mkDerivation: default meta.mainProgram to pname
-Date: Thu, 21 Oct 2021 18:57:02 +0000
-Message-ID: <142474.c948912245@nixpkgs.nixlore.dev>
-In-Reply-To: <142474@nixpkgs.nixlore.dev>
-References: <142474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.496 -> 2.0.505
+Date: Thu, 21 Oct 2021 18:58:55 +0000
+Message-ID: <142504.c948913481@nixpkgs.nixlore.dev>
+In-Reply-To: <142504@nixpkgs.nixlore.dev>
+References: <142504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142474#issuecomment-948912245
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142504#issuecomment-948913481
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `drv.pname` is a way better default than `builtins.parseDrvName drv.name`
+Result of `nixpkgs-review pr 142504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Agreed, but if that's the case shouldn't this be done in Nix rather than Nixpkgs? This isn't quite setting the default, it's setting it explicitly for every package with a pname
+  1 package built:
+
+- checkov
