@@ -1,17 +1,19 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] graalvm-ce: add graalvm17-ce
-Date: Thu, 21 Oct 2021 21:01:31 +0000
-Message-ID: <142388.r786195997@nixpkgs.nixlore.dev>
-In-Reply-To: <142388@nixpkgs.nixlore.dev>
-References: <142388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rtorrent update to master
+Date: Thu, 21 Oct 2021 21:08:47 +0000
+Message-ID: <142518.r786202013@nixpkgs.nixlore.dev>
+In-Reply-To: <142518@nixpkgs.nixlore.dev>
+References: <142518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388#pullrequestreview-786195997
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142518#pullrequestreview-786202013
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: glittershark <glittershark@users.noreply.github.com>
+If tests pass, and you don't mind applying the patches from https://github.com/NixOS/nixpkgs/pull/141936 to bring jesec's fork up-to-date, then LGTM.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
