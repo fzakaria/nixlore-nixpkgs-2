@@ -1,27 +1,15 @@
-From: "noisersup" <noisersup@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] geek-life: init at 0.1.2
-Date: Thu, 21 Oct 2021 02:58:07 +0000
-Message-ID: <142438.rc733282911@nixpkgs.nixlore.dev>
-In-Reply-To: <142438.rc733272140@nixpkgs.nixlore.dev>
-References: <142438@nixpkgs.nixlore.dev> <142438.rc733272140@nixpkgs.nixlore.dev>
+Subject: Re: Plasma hard-kills Brave browser on session end
+Date: Thu, 21 Oct 2021 03:00:09 +0000
+Message-ID: <142263.c948210336@nixpkgs.nixlore.dev>
+In-Reply-To: <142263@nixpkgs.nixlore.dev>
+References: <142263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142438#discussion_r733282911
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142263#issuecomment-948210336
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/geek-life/default.nix b/pkgs/applications/misc/geek-life/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ajaxray/geek-life";
-> +    description = "The Todo List / Task Manager for Geeks in command line";
-> +    maintainers = with maintainers; [ "noisersup" ];
-> +    license = licenses.mit;
-> +    platforms = platforms.linux ++ platforms.darwin;
-
-Sure! I sent the commits.
+Any info you can get from `dmesg`? (See https://stackoverflow.com/a/20672691)
