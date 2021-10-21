@@ -1,31 +1,15 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.30.89 -> 1.31.87
-Date: Thu, 21 Oct 2021 07:00:08 +0000
-Message-ID: <142302.r785279475@nixpkgs.nixlore.dev>
-In-Reply-To: <142302@nixpkgs.nixlore.dev>
-References: <142302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] checkov: 1.0.674 -> 2.0.496
+Date: Thu, 21 Oct 2021 07:05:31 +0000
+Message-ID: <142264.merged.1634799931@nixpkgs.nixlore.dev>
+In-Reply-To: <142264@nixpkgs.nixlore.dev>
+References: <142264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142302#pullrequestreview-785279475
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142264
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64
-- [x] executables tested on x86_64
-
-
-##### Possible improvements
-
-##### Comments
-
-Looks good to me
-
-Reviewed-by: Alexnortung <Alexnortung@users.noreply.github.com>
+Merged into master as 5801e0c5f74f81d802eb14427c0b8e9306a3b37d.
