@@ -1,26 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.55.0 -> 1.56.0
-Date: Thu, 21 Oct 2021 20:41:49 +0000
-Message-ID: <142515.rc734031134@nixpkgs.nixlore.dev>
-In-Reply-To: <142515.patch.6594da569b74@nixpkgs.nixlore.dev>
-References: <142515@nixpkgs.nixlore.dev> <142515.patch.6594da569b74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pspg: 5.3.5 -> 5.4.1
+Date: Thu, 21 Oct 2021 20:42:11 +0000
+Message-ID: <142280.rc734031376@nixpkgs.nixlore.dev>
+In-Reply-To: <142280.patch.b5780d4d3919@nixpkgs.nixlore.dev>
+References: <142280@nixpkgs.nixlore.dev> <142280.patch.b5780d4d3919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142515#discussion_r734031134
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142280#discussion_r734031376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12578,19 +12578,19 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
->      llvm_10 = llvmPackages_10.libllvm;
->    };
-> -  rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
-> +  rust_1_56 = callPackage ../development/compilers/rust/1_56.nix {
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
-> -    llvm_12 = llvmPackages_12.libllvm;
-> +    llvm_12 = llvmPackages_13.libllvm;
+> diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
+> @@ -26,5 +26,6 @@ stdenv.mkDerivation rec {
+>      license = licenses.bsd2;
+>      platforms = platforms.unix;
+>      maintainers = [ maintainers.jlesquembre ];
+> +    mainProgram = "pspg";
 
-is this intended?
+This should be the default.
