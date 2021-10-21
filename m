@@ -1,28 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 00:50:23 +0000
-Message-ID: <142371.rc733243209@nixpkgs.nixlore.dev>
-In-Reply-To: <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev> <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various cross improvements
+Date: Thu, 21 Oct 2021 00:50:47 +0000
+Message-ID: <142415.c948145328@nixpkgs.nixlore.dev>
+In-Reply-To: <142415@nixpkgs.nixlore.dev>
+References: <142415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733243209
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#issuecomment-948145328
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "sha256-aAu3BrGcz3FyLLlt4f87EeAbmZ3W20p/oSn5syHdvbM=";
-> +  };
-> +  installPhase = ''
-> +    install -Dm755 -t "$out/bin" quickemu quickget macrecovery
-> +  '';
-> + postInstall = ''
-> +    wrapProgram ${lib.makeBinPath [ "qemu" "bash" "coreutils" "jq" "lsb-release" "procps" "python3" "opencore-amr" "mkisofs" "usbutils" "util-linux" "sed" "spicy" "swtpm" "Wget" "xdg-user-dirs" "xrandr" "zsync" ]} --prefix PATH : "${pkgs.qemu}/bin" "${pkgs.bash}/bin" "${pkgs.coreutils}/bin" "${pkgs.jq}/bin" "${pkgs.lsb-release}/bin" "${pkgs.procps}/bin" "${pkgs.python3}/bin" "${pkgs.opencore-amr}/bin" "${pkgs.cdrtools}/bin" "${pkgs.usbutils}/bin" "${pkgs.util-linux}/bin" "${pkgs.spicy}/bin" "${pkgs.spicy}/bin" "${pkgs.swtpm}/bin" "${pkgs.wget}/bin" "${pkgs.xdg-user-dirs}/bin" "${pkgs.zsync}/bin";
+ > git apply - <<< $(curl https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/142415.patch)
 
-Please, break this line into some sensible length, like 80 character.
-Also, this is wrong: you need to pass the package, not its name to `makeBinPath`. So, remove the quotes.
+Done, both build fine after my final touches. But it seems the other two, at first glance unrelated, patches are also needed, how am i supposed to commit them one?
+
+If I were to commit them as well, wouldn't that result in doubled commits?
