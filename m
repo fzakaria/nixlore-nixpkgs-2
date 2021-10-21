@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirv-cross: 2021-01-15 -> MoltenVK-1.1.5
-Date: Thu, 21 Oct 2021 15:36:04 +0000
-Message-ID: <136193.c948734651@nixpkgs.nixlore.dev>
-In-Reply-To: <136193@nixpkgs.nixlore.dev>
-References: <136193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngn-k: init at unstable-2021-08-30
+Date: Thu, 21 Oct 2021 15:36:06 +0000
+Message-ID: <136302.c948734669@nixpkgs.nixlore.dev>
+In-Reply-To: <136302@nixpkgs.nixlore.dev>
+References: <136302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136193#issuecomment-948734651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136302#issuecomment-948734669
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
