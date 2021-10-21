@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
-Date: Thu, 21 Oct 2021 18:02:45 +0000
-Message-ID: <118650.reopened.1634839365@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 18:02:48 +0000
+Message-ID: <118650.closed.1634839368@nixpkgs.nixlore.dev>
 In-Reply-To: <118650@nixpkgs.nixlore.dev>
 References: <118650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
