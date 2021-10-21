@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] graalvm-ce: add graalvm17-ce
-Date: Thu, 21 Oct 2021 17:44:27 +0000
-Message-ID: <142388.c948859498@nixpkgs.nixlore.dev>
-In-Reply-To: <142388@nixpkgs.nixlore.dev>
-References: <142388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: only enable wayland on linux
+Date: Thu, 21 Oct 2021 17:46:45 +0000
+Message-ID: <142488.rc733915383@nixpkgs.nixlore.dev>
+In-Reply-To: <142488.rc733912506@nixpkgs.nixlore.dev>
+References: <142488@nixpkgs.nixlore.dev> <142488.rc733912506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388#issuecomment-948859498
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488#discussion_r733915383
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can we have this merged? I also fixed the issues you found in PR #142243.
+> diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+> @@ -17,6 +17,8 @@
+>  , makeFontsConf
+>  , libglvnd
+>  , libxkbcommon
+> +, stdenv
+> +, enableWayland ? stdenv.isLinux
+
+https://github.com/NixOS/nixpkgs/issues/141788 but i did not notice the platforms was linux only.
+
+i searched the neovide repo and found that it should work on macos so i'll try to get that wroking
