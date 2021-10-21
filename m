@@ -1,27 +1,36 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
-Date: Thu, 21 Oct 2021 06:02:55 +0000
-Message-ID: <142412.rc733343803@nixpkgs.nixlore.dev>
-In-Reply-To: <142412.rc733166974@nixpkgs.nixlore.dev>
-References: <142412@nixpkgs.nixlore.dev> <142412.rc733166974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.cppo:_1.6.7_=E2=86=92_1.6.8?=
+Date: Thu, 21 Oct 2021 06:04:10 +0000
+Message-ID: <142443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#discussion_r733343803
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142443
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -62,10 +62,7 @@ chown -f 0:30000 /nix/store
->  chmod -f 1775 /nix/store
->  if [ -n "@readOnlyStore@" ]; then
->      if ! [[ "$(findmnt --noheadings --output OPTIONS /nix/store)" =~ ro(,|$) ]]; then
-> -        # FIXME when linux < 4.5 is EOL, switch to atomic bind mounts
-> -        #mount /nix/store /nix/store -o bind,remount,ro
-> -        mount --bind /nix/store /nix/store
-> -        mount -o remount,ro,bind /nix/store
-> +        mount /nix/store /nix/store -o bind,remount,ro
+###### Motivation for this change
 
-I tried with just `bind,ro`, but that didn't work. It fails on https://github.com/pennae/nixpkgs/blob/master/nixos/modules/system/boot/stage-2-init.sh#L74 for some reason.
-I'll leave this open for other people to discuss that hopefully know more about filesystems than me.
+New feature: https://github.com/ocaml-community/cppo/releases/tag/v1.6.8
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142443
+base-commit: 3897b34444c325967e4da83033539fc7f37cc489
