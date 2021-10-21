@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.496 -> 2.0.505
-Date: Thu, 21 Oct 2021 18:58:55 +0000
-Message-ID: <142504.c948913481@nixpkgs.nixlore.dev>
-In-Reply-To: <142504@nixpkgs.nixlore.dev>
-References: <142504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: only enable wayland on linux
+Date: Thu, 21 Oct 2021 19:00:17 +0000
+Message-ID: <142488.c948914369@nixpkgs.nixlore.dev>
+In-Reply-To: <142488@nixpkgs.nixlore.dev>
+References: <142488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142504#issuecomment-948913481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142488#issuecomment-948914369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  1 package built:
+Result of `nixpkgs-review pr 142488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- checkov
+1 package built:
+
+- neovide
