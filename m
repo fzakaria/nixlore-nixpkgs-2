@@ -1,118 +1,71 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterlab-git: 0.32.2 -> 0.33.0
-Date: Thu, 21 Oct 2021 07:59:55 +0000
-Message-ID: <142452.patch.602317c4e9e4@nixpkgs.nixlore.dev>
-In-Reply-To: <142452@nixpkgs.nixlore.dev>
-References: <142452@nixpkgs.nixlore.dev>
+Subject: [element-desktop] "Cannot reach homeserver"
+Date: Thu, 21 Oct 2021 08:02:18 +0000
+Message-ID: <142453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142452/commits/602317c4e9e485374b877ba42e1140da4ea87fb0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142453
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyterlab-git/default.nix | 74 ++++++++++++++-----
- 1 file changed, 55 insertions(+), 19 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
-index dbff1660b1cc..cd0ace249495 100644
---- a/pkgs/development/python-modules/jupyterlab-git/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -1,40 +1,76 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
--, pythonOlder
--, notebook
--, nbdime
- , git
--, pytest
-+, jupyter_server
-+, jupyter-packaging
-+, jupyterlab
-+, nbdime
-+, nbformat
-+, pexpect
-+, pytest-asyncio
-+, pytest-tornasync
-+, pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
--  pname = "jupyterlab_git";
--  version = "0.32.2";
--  disabled = pythonOlder "3.5";
-+  pname = "jupyterlab-git";
-+  version = "0.33.0";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "4c5743a05150ed7736e028aac15787a66735f160e9ae198dacc5a4bd1a727ce2";
-+    pname = "jupyterlab_git";
-+    inherit version;
-+    sha256 = "0rbl472k66asfq9n9xqd2zpw8z7yrk6ka411vhvlvvszzb7g6w13";
-   };
- 
--  propagatedBuildInputs = [ notebook nbdime git ];
-+  nativeBuildInputs = [
-+    jupyter-packaging
-+  ];
- 
--  # all Tests on darwin fail or are skipped due to sandbox
-+  propagatedBuildInputs = [
-+    jupyter_server
-+    nbdime
-+    git
-+    nbformat
-+    pexpect
-+  ];
-+
-+  checkInputs = [
-+    jupyterlab
-+    pytest-asyncio
-+    pytest-tornasync
-+    pytestCheckHook
-+  ];
-+
-+  # All Tests on darwin fail or are skipped due to sandbox
-   doCheck = !stdenv.isDarwin;
- 
--  checkInputs = [ pytest ];
-+  disabledTestPaths = [
-+    "jupyterlab_git/tests/test_handlers.py"
-+    # PyPI doesn't ship all required files for the tests
-+    "jupyterlab_git/tests/test_config.py"
-+    "jupyterlab_git/tests/test_integrations.py"
-+    "jupyterlab_git/tests/test_remote.py"
-+    "jupyterlab_git/tests/test_settings.py"
-+  ];
- 
--  checkPhase = ''
--    pytest jupyterlab_git/ --ignore=jupyterlab_git/tests/test_handlers.py
--  '';
-+  disabledTests = [
-+    "test_Git_get_nbdiff_file"
-+    "test_Git_get_nbdiff_dict"
-+  ];
- 
--  pythonImportsCheck = [ "jupyterlab_git" ];
-+  pythonImportsCheck = [
-+    "jupyterlab_git"
-+  ];
- 
-   meta = with lib; {
--    description = "Jupyter lab extension for version control with Git.";
--    license = with licenses; [ bsd3 ];
-+    description = "Jupyter lab extension for version control with Git";
-     homepage = "https://github.com/jupyterlab/jupyterlab-git";
-+    license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ chiroptical ];
-   };
- }
+When I start `element-desktop` and click on `Sign In` I get the error message saying
+
+> There was a problem communicating with the homeserver, please try again later.
+
+and
+
+> Cannot reach homeserver
+> Ensure you have a stable internet connection, or get in touch with the server admin
+
+![Element-desktop-cannot reach homeserver](https://user-images.githubusercontent.com/38804798/138234648-a3bd3e59-4673-450a-94ca-a917ac622b73.png)
+
+I've tested with both my VPN turned on and off, both before and after deleting the `$XDG_CONFIG_HOME/Element` directory.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `element-desktop`.
+2. Start `element-desktop`
+3. Click on `Sign In`
+
+### Expected behavior
+
+When I click on `Sign In` I should see something similar to this (taken from the website)
+
+![Screenshot 2021-10-21 at 09-52-42 Element](https://user-images.githubusercontent.com/38804798/138235010-9480ae35-7b8a-4071-8113-bcd071a75db2.png)
+
+### Additional context
+
+No additional context what I know off.
+
+### Notify maintainers
+
+@yu-re-ka @Ma27 @sumnerevans @happysalada @Kloenk @petabyteboy 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.12-100.fc33.x86_64, Fedora, 33 (KDE Plasma)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(ao): `"home-manager-21.05, nixpkgs-21.11pre323695.9aeeb7574fb, nixos-20.09-20.09.3827.389249fa9b3"`
+ - nixpkgs: `/home/ao/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: element-desktop
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142453
