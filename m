@@ -1,37 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pymazda: 0.2.1 -> 0.2.2
-Date: Thu, 21 Oct 2021 02:22:53 +0000
-Message-ID: <142440.patch.8196a2ff6fce@nixpkgs.nixlore.dev>
-In-Reply-To: <142440@nixpkgs.nixlore.dev>
-References: <142440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geek-life: init at 0.1.2
+Date: Thu, 21 Oct 2021 02:25:09 +0000
+Message-ID: <142438.rc733272095@nixpkgs.nixlore.dev>
+In-Reply-To: <142438.patch.11064e51076c@nixpkgs.nixlore.dev>
+References: <142438@nixpkgs.nixlore.dev> <142438.patch.11064e51076c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142440/commits/8196a2ff6fcebd01cf7c9d545a7b151e883fab57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142438#discussion_r733272095
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymazda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/geek-life/default.nix b/pkgs/applications/misc/geek-life/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  postInstall = ''
+> +    mv $out/bin/app $out/bin/geek-life
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ajaxray/geek-life";
+> +    description = "The Todo List / Task Manager for Geeks in command line";
+> +    maintainers = with maintainers; [ "noisersup" ];
 
-diff --git a/pkgs/development/python-modules/pymazda/default.nix b/pkgs/development/python-modules/pymazda/default.nix
-index 3065fbc14587..610b9cc7a630 100644
---- a/pkgs/development/python-modules/pymazda/default.nix
-+++ b/pkgs/development/python-modules/pymazda/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pymazda";
--  version = "0.2.1";
-+  version = "0.2.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Dg7oVNEjKZB6zksm1We2JGBW+cGkOOQOP3bS4CNL4q8=";
-+    sha256 = "9e7818768558deb5dfb33a02a54585b49d14d118dccf18b1ff02433990fed8ee";
-   };
- 
-   propagatedBuildInputs = [
+Also add yourself to `maintainers/maintainer-list.nix` in a separate commit: `maintainer: add noisersup`
+```suggestion
+    maintainers = with maintainers; [ noisersup ];
+```
