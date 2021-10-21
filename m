@@ -1,25 +1,15 @@
-From: "osintowl" <osintowl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rust-motd
-Date: Thu, 21 Oct 2021 18:33:44 +0000
-Message-ID: <142502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helvum: 0.3.0 -> 0.3.1
+Date: Thu, 21 Oct 2021 18:34:07 +0000
+Message-ID: <142495.merged.1634841247@nixpkgs.nixlore.dev>
+In-Reply-To: <142495@nixpkgs.nixlore.dev>
+References: <142495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142502
-X-GitHub-Login: osintowl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A rust program that can do dynamic motd generation with no dependencies
-
-**Metadata**
-
-* homepage URL:  https://github.com/rust-motd/rust-motd
-* 
-* source URL: https://github.com/rust-motd/rust-motd
-* license: mit, bsd, gpl2+ , ... MIT
-* platforms: unix, linux, darwin, ... linux, UNIX, darwin. I would love to learn to package something like this if you all are willing to teach me. I would love to contribute more packages when I understand the process a bit better.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142502
+Merged into master as 49dc2d2c34808ac92164ec7725a32be5a285e674.
