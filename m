@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] ungoogled-chromium: 94.0.4606.81 -> 95.0.4638.54
-Date: Thu, 21 Oct 2021 19:45:48 +0000
-Message-ID: <142514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 94.0.4606.81 -> 95.0.4638.54
+Date: Thu, 21 Oct 2021 19:45:49 +0000
+Message-ID: <142450.c948949097@nixpkgs.nixlore.dev>
+In-Reply-To: <142450@nixpkgs.nixlore.dev>
+References: <142450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142450#issuecomment-948949097
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-21.05`, triggered by a label in #142450.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/142514
-base-commit: 55e93ae9eb9a26c3fd2505b3c33b42abb43f2e6d
+Successfully created backport PR #142514 for `release-21.05`.
