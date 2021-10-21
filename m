@@ -1,27 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
-Date: Thu, 21 Oct 2021 20:21:32 +0000
-Message-ID: <141794.rc734018550@nixpkgs.nixlore.dev>
-In-Reply-To: <141794.rc734011652@nixpkgs.nixlore.dev>
-References: <141794@nixpkgs.nixlore.dev> <141794.rc734011652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alectryon: 1.3.1 -> 1.4.0
+Date: Thu, 21 Oct 2021 20:51:30 +0000
+Message-ID: <141740.rc734036977@nixpkgs.nixlore.dev>
+In-Reply-To: <141740.patch.536c98518720@nixpkgs.nixlore.dev>
+References: <141740@nixpkgs.nixlore.dev> <141740.patch.536c98518720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734018550
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740#discussion_r734036977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plover/default.nix b/pkgs/applications/misc/plover/default.nix
-> @@ -43,13 +19,33 @@
-> [...]
-> +      wcwidth
-> +      setuptools
-> +    ];
+> diff --git a/pkgs/development/python-modules/alectryon/default.nix b/pkgs/development/python-modules/alectryon/default.nix
+> @@ -1,23 +1,16 @@
+> -{ lib, buildPythonPackage, fetchPypi, fetchpatch
+> +{ lib, buildPythonPackage, fetchPypi
+>  , pygments, dominate, beautifulsoup4, docutils, sphinx }:
 >  
->      dontWrapQtApps = true;
->  
-> +    checkInputs = [
-> +      pytest
+>  buildPythonPackage rec {
+>    pname = "alectryon";
+>    owner = "cpitclaudel";
 
-Done
+```suggestion
+```
+I don't think that is used anywhere.
