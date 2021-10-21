@@ -1,17 +1,15 @@
-From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 19:35:38 +0000
-Message-ID: <142371.c948940391@nixpkgs.nixlore.dev>
-In-Reply-To: <142371@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gcsfs: 2021.10.0 -> 2021.10.1, python3Packages.gcsfs: 2021.10.0 -> 2021.10.1
+Date: Thu, 21 Oct 2021 19:35:54 +0000
+Message-ID: <142475.merged.1634844954@nixpkgs.nixlore.dev>
+In-Reply-To: <142475@nixpkgs.nixlore.dev>
+References: <142475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#issuecomment-948940391
-X-GitHub-Login: FedX-sudo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the blender stuff supposed to be there? It looks like a bad merge.
-
-No, that is a work in progress I accidentally squashed.
+Merged into master as 68baba39c70ad212f2e7ab7f4e125b7f39ddc585.
