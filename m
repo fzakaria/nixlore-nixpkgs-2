@@ -1,21 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] graalvm-ce: add graalvm17-ce
-Date: Thu, 21 Oct 2021 18:44:54 +0000
-Message-ID: <142388.rc733956357@nixpkgs.nixlore.dev>
-In-Reply-To: <142388.patch.60e61073917c@nixpkgs.nixlore.dev>
-References: <142388@nixpkgs.nixlore.dev> <142388.patch.60e61073917c@nixpkgs.nixlore.dev>
+Subject: Re: GNURadio gr_modtool is broken
+Date: Thu, 21 Oct 2021 18:46:52 +0000
+Message-ID: <142428.c948905178@nixpkgs.nixlore.dev>
+In-Reply-To: <142428@nixpkgs.nixlore.dev>
+References: <142428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142388#discussion_r733956357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142428#issuecomment-948905178
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/community-edition/update.sh b/pkgs/development/compilers/graalvm/community-edition/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -p curl -i bash coreutils nix common-updater-scripts curl jq
-> +#!nix-shell -p curl -i bash coreutils nix curl jq
+Thanks for the report.
 
-Missing gnused.
+Regarding `setuptools`, that'll be fixed in an upcoming PR. In the meantime you can use the `extraPythonPackages` argument in an overlay decoratively like this:
+
+```nix
+self: super: {
+  gnuradio = super.gnuradio.override {
+    extraPythonPackages = super.lib.attrVals [
+      "setuptools"
+      # Add more python packages here if you need any.
+    ] super.gnuradio.unwrapped.python.pkgs;
+  };
+}
+```
+
+Regarding the permissions issue, I'd consider this an upstream issue no one in NixOS noticed yet. I suggested a fix for it in https://github.com/gnuradio/gnuradio/pull/5227 but it is being discussed at the moment.
