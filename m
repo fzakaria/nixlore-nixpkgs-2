@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.18.1 -> 0.19.0
-Date: Thu, 21 Oct 2021 07:32:23 +0000
-Message-ID: <142387.c948336820@nixpkgs.nixlore.dev>
-In-Reply-To: <142387@nixpkgs.nixlore.dev>
-References: <142387@nixpkgs.nixlore.dev>
+Subject: Re: postgresqlPackages.age fails to build: error: void value not ignored as it ought to be
+Date: Thu, 21 Oct 2021 07:33:49 +0000
+Message-ID: <142427.c948337784@nixpkgs.nixlore.dev>
+In-Reply-To: <142427@nixpkgs.nixlore.dev>
+References: <142427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142387#issuecomment-948336820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142427#issuecomment-948337784
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bisected regression down to 5870dfba88f173dc1e5487483ba0477dedc0ca45 `postgresql: use postgresql_13 instead of postgresql_11`..
 
-  1 package built:
-
-- zellij
+- postgresql11Packages.age: succeeds
+- postgresql12Packages.age: fails
+- postgresql13Packages.age: fails
