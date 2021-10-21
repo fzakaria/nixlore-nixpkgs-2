@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.12 -> 5.14.14
-Date: Thu, 21 Oct 2021 01:52:53 +0000
-Message-ID: <142436.merged.1634781173@nixpkgs.nixlore.dev>
-In-Reply-To: <142436@nixpkgs.nixlore.dev>
-References: <142436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.54 -> 1.0.0-alpha.55
+Date: Thu, 21 Oct 2021 01:54:32 +0000
+Message-ID: <142402.c948185336@nixpkgs.nixlore.dev>
+In-Reply-To: <142402@nixpkgs.nixlore.dev>
+References: <142402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142436
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142402#issuecomment-948185336
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 362ff9452e8f1657f2817f2e448c1b8e3b8cd333.
+Result of `nixpkgs-review pr 142402` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pijul
