@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgsStatic.llvmPackages=5F{5,6,7}.compiler-rt:_?= =?utf-8?q?fix_musl_patches_after_c=E2=80=A6?=
-Date: Thu, 21 Oct 2021 18:29:06 +0000
-Message-ID: <141397.c948892790@nixpkgs.nixlore.dev>
-In-Reply-To: <141397@nixpkgs.nixlore.dev>
-References: <141397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Thu, 21 Oct 2021 19:35:31 +0000
+Message-ID: <141296.rc733989839@nixpkgs.nixlore.dev>
+In-Reply-To: <141296.patch.659e4b7457a7@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev> <141296.patch.659e4b7457a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141397#issuecomment-948892790
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r733989839
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR turned out to be quite the adventure, thanks for following it through :)
+> diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+>    version = "${majorVersion}-${gitVersion}";
+>  
+>    src = fetchFromGitHub {
+>      owner = "RPCS3";
+>      repo = "rpcs3";
+> -    rev = "a4f4b81e6b0c00f4c30f9f5f182e5fe56f9fb03c";
+> +    rev = "479150b214c9a5b8bd5cefb997b58cd7ef3eaf27";
+>      fetchSubmodules = true;
+
+Do we even use any of the libraries now?
