@@ -1,15 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: uxn
-Date: Sun, 17 Oct 2021 20:41:23 +0000
-Message-ID: <134541.c945191421@nixpkgs.nixlore.dev>
-In-Reply-To: <134541@nixpkgs.nixlore.dev>
-References: <134541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-backgrounds: stable image paths
+Date: Thu, 21 Oct 2021 00:57:49 +0000
+Message-ID: <134509.merged.1634777869@nixpkgs.nixlore.dev>
+In-Reply-To: <134509@nixpkgs.nixlore.dev>
+References: <134509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134541#issuecomment-945191421
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/134509
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh cool. I guess this is the PR that got merged in the end: #135944
+Merged into master as cae929fadd2fafce37b8896403fb9c5f4748e0e0.
