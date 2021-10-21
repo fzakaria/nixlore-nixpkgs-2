@@ -1,25 +1,21 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "dalpd" <dalpd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedv: init at 1.6.1
-Date: Thu, 21 Oct 2021 10:04:52 +0000
-Message-ID: <142368.rc733521641@nixpkgs.nixlore.dev>
-In-Reply-To: <142368.rc733142192@nixpkgs.nixlore.dev>
-References: <142368@nixpkgs.nixlore.dev> <142368.rc733142192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-vis: Disable library profiling
+Date: Thu, 21 Oct 2021 10:13:47 +0000
+Message-ID: <142425.c948462745@nixpkgs.nixlore.dev>
+In-Reply-To: <142425@nixpkgs.nixlore.dev>
+References: <142425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142368#discussion_r733521641
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142425#issuecomment-948462745
+X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lpcnetfreedv/default.nix b/pkgs/development/libraries/lpcnetfreedv/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, fetchFromGitHub, fetchurl, cmake, codec2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "lpcnetfreedv";
-> +  version = "0dc5935bbf49ff3ba3c9654cc2f802838ebbaead";
+> That’s good to hear!
+> 
+> `ghc-vis` is a library, but typically used in GHCi, so adding `graphviz` to the `propagatedBuildInputs` should work at least in most cases, shouldn’t it?
 
-Thanks. I’ll correct it.
+I believe I also tried that before but I don't think that was the case.
 
-FreeDV does unfortunately not build with the latest release.
+I think the reason why `dot` should be present in the shell is because `ghc-vis` is [calling](https://github.com/def-/ghc-vis/blob/7b93f3aa80c8e5dad356f62babec861a67e20948/src/GHC/Vis/View/Graph/Parser.hs#L126) [`Data.GraphViz.Commands.graphvizWithHandle`](https://hackage.haskell.org/package/graphviz-2999.20.1.0/docs/src/Data.GraphViz.Commands.html#graphvizWithHandle) which in turn calls [`System.Process.runInteractiveProcess`](https://hackage.haskell.org/package/process-1.6.13.2/docs/src/System.Process.html#runInteractiveProcess) and that's where everything goes wrong if you don't have `dot` available.
