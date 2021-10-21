@@ -1,38 +1,86 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pantheon.file-roller: init
-Date: Thu, 21 Oct 2021 09:13:30 +0000
-Message-ID: <142455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gnome.file-roller: format
+Date: Thu, 21 Oct 2021 09:13:31 +0000
+Message-ID: <142455.patch.9f1bf3168f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <142455@nixpkgs.nixlore.dev>
+References: <142455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142455/commits/9f1bf3168f9ce301ad8cf2fc81cdd3b001a55b35
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This is not tested and related upstream PR hasn't merged yet.~~
-
-- https://github.com/elementary/fileroller/pull/8
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142455
-base-commit: 718895c14907b60069520b6394b4dbb6e3aa9c33
+ .../gnome/apps/file-roller/default.nix        | 52 +++++++++++++++++--
+ 1 file changed, 47 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index a26428652007..fce36e23bba6 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -1,6 +1,27 @@
+-{ lib, stdenv, fetchurl, glib, gtk3, meson, ninja, pkg-config, gnome, gettext, itstool, libxml2, libarchive
+-, file, json-glib, python3, wrapGAppsHook, desktop-file-utils, libnotify, nautilus, glibcLocales
+-, unzip, cpio }:
++{ lib
++, stdenv
++, fetchurl
++, desktop-file-utils
++, gettext
++, glibcLocales
++, itstool
++, libxml2
++, meson
++, ninja
++, pkg-config
++, python3
++, wrapGAppsHook
++, cpio
++, file
++, glib
++, gnome
++, gtk3
++, json-glib
++, libarchive
++, libnotify
++, nautilus
++, unzip
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "file-roller";
+@@ -13,9 +34,30 @@ stdenv.mkDerivation rec {
+ 
+   LANG = "en_US.UTF-8"; # postinstall.py
+ 
+-  nativeBuildInputs = [ meson ninja gettext itstool pkg-config libxml2 python3 wrapGAppsHook glibcLocales desktop-file-utils ];
++  nativeBuildInputs = [
++    desktop-file-utils
++    gettext
++    glibcLocales
++    itstool
++    libxml2
++    meson
++    ninja
++    pkg-config
++    python3
++    wrapGAppsHook
++  ];
+ 
+-  buildInputs = [ glib gtk3 json-glib libarchive file gnome.adwaita-icon-theme libnotify nautilus cpio ];
++  buildInputs = [
++    cpio
++    file
++    glib
++    gnome.adwaita-icon-theme
++    gtk3
++    json-glib
++    libarchive
++    libnotify
++    nautilus
++  ];
+ 
+   PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
+ 
