@@ -1,40 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deezer-python: 4.0.0 -> 4.1.0
-Date: Thu, 21 Oct 2021 11:32:24 +0000
-Message-ID: <142463.patch.e29cfac53ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <142463@nixpkgs.nixlore.dev>
-References: <142463@nixpkgs.nixlore.dev>
+Subject: Re: lispPackages CI?
+Date: Thu, 21 Oct 2021 11:32:51 +0000
+Message-ID: <142457.c948521367@nixpkgs.nixlore.dev>
+In-Reply-To: <142457@nixpkgs.nixlore.dev>
+References: <142457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142463/commits/e29cfac53ff8e518e6f86d948be4a18eb2cc3e9a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142457#issuecomment-948521367
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deezer-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I would say it uncovers more questionable packaging choices than outright bugs
+[...]
+> I think architecture and implementation compatibility was checked reasonably well by cl-test-grid
 
-diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
-index bbbf813557b5..bece30159537 100644
---- a/pkgs/development/python-modules/deezer-python/default.nix
-+++ b/pkgs/development/python-modules/deezer-python/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "deezer-python";
--  version = "4.0.0";
-+  version = "4.1.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "browniebroke";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-eza0bu4CcKvDMEq/8y6fW5qXtEFbeB5zk0w75+3Hx4Q=";
-+    sha256 = "sha256-E1xXtvAcYIi2xxaX+3yMkkvRz+Gt6Nx0JRqV1nI/Ldo=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for this steer. I didn't know about cl-test-grid. I'll check it out.
+
+Closing this issue for now and thanks for the feedback.
