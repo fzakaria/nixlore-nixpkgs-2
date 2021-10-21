@@ -1,26 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Thu, 21 Oct 2021 12:57:47 +0000
-Message-ID: <142301.rc733648787@nixpkgs.nixlore.dev>
-In-Reply-To: <142301.rc733585734@nixpkgs.nixlore.dev>
-References: <142301@nixpkgs.nixlore.dev> <142301.rc733585734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
+Date: Thu, 21 Oct 2021 12:59:39 +0000
+Message-ID: <142412.c948590953@nixpkgs.nixlore.dev>
+In-Reply-To: <142412@nixpkgs.nixlore.dev>
+References: <142412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#discussion_r733648787
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#issuecomment-948590953
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cairocffi/generic.nix b/pkgs/development/python-modules/cairocffi/generic.nix
-> @@ -23,8 +23,20 @@ buildPythonPackage rec {
->      fontDirectories = [ freefont_ttf ];
->    };
->  
-> -  checkInputs = [ numpy pytest pytest-runner glibcLocales ];
->    propagatedBuildInputs = [ cairo cffi ] ++ lib.optional withXcffib xcffib;
-> +  propagatedNativeBuildInputs = [ cffi ];
-> +
-> +  # pytestCheckHook does not work
-
-What do you mean?
+Btw nspawn instances without full access to the host's /nix/store is something I hacked together within https://github.com/NixOS/nixpkgs/pull/140669
