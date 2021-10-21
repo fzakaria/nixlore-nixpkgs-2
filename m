@@ -1,19 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: 1.0.0 -> 1.0.1
-Date: Thu, 21 Oct 2021 22:58:55 +0000
-Message-ID: <142377.c949062155@nixpkgs.nixlore.dev>
-In-Reply-To: <142377@nixpkgs.nixlore.dev>
-References: <142377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use tzdata from Nix on Darwin
+Date: Thu, 21 Oct 2021 23:04:13 +0000
+Message-ID: <142494.merged.1634857453@nixpkgs.nixlore.dev>
+In-Reply-To: <142494@nixpkgs.nixlore.dev>
+References: <142494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142377#issuecomment-949062155
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142494
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a patch handling the codec2 update for gnuradio-3.8 (either directly or from another distribution)?
-> 
-> It looks like this is due to SWIG being unable to handle the `_Complex` type in `freedv_api.h`. I’ll try to find a solution for this.
-
-I think this problem should ultimately be fixed in SWIG itself, but swapping the `_Complex` and `float` keywords solves the issue for now.
+Merged into master as 9a0676dc4866128463c4cd83a20ad10384d6824f.
