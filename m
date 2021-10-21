@@ -1,15 +1,37 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "genofire" <genofire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: Rename binary to cs
-Date: Thu, 21 Oct 2021 12:11:47 +0000
-Message-ID: <142254.merged.1634818307@nixpkgs.nixlore.dev>
-In-Reply-To: <142254@nixpkgs.nixlore.dev>
-References: <142254@nixpkgs.nixlore.dev>
+Subject: ejabberd 21.12
+Date: Thu, 21 Oct 2021 12:13:23 +0000
+Message-ID: <142465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142254
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142465
+X-GitHub-Login: genofire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06ec20277fae4919406a9f80bd80f51e6293e3b8.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `nixpkgs.ejabberd`
+
+current version: 21.04 (in unstable)
+desired version: 21.12
+
+###### Notify maintainers
+
+maintainers:
+
+@svanderburg
+@abbradar
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142465
