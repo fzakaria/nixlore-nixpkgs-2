@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "msimberg" <msimberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hpx: 1.6.0 -> 1.7.1
-Date: Thu, 21 Oct 2021 11:14:23 +0000
-Message-ID: <140622.rc733571149@nixpkgs.nixlore.dev>
+Date: Thu, 21 Oct 2021 12:18:24 +0000
+Message-ID: <140622.rc733616158@nixpkgs.nixlore.dev>
 In-Reply-To: <140622.rc731855744@nixpkgs.nixlore.dev>
 References: <140622@nixpkgs.nixlore.dev> <140622.rc731855744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140622#discussion_r733571149
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140622#discussion_r733616158
+X-GitHub-Login: msimberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  asio_override = asio.override { boost = boost175; };
 > +  buildInputs = [ asio_override boost hwloc gperftools ];
 
-oh well, I thought that worked. Just replace ``inherit boost;`` with ``boost = boost17x;``.
+Updated. Hopefully it looks better now.
