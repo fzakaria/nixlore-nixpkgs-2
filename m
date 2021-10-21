@@ -1,21 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discount: enable parallel builds
-Date: Thu, 21 Oct 2021 19:58:51 +0000
-Message-ID: <142491.c948957882@nixpkgs.nixlore.dev>
-In-Reply-To: <142491@nixpkgs.nixlore.dev>
-References: <142491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Thu, 21 Oct 2021 19:59:18 +0000
+Message-ID: <142301.rc734004641@nixpkgs.nixlore.dev>
+In-Reply-To: <142301.rc733584553@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev> <142301.rc733584553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142491#issuecomment-948957882
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#discussion_r734004641
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-ld: cannot find -lmarkdown
-collect2: error: ld returned 1 exit status
-```
-Aha, this one was fixed upstream as https://github.com/Orc/discount/commit/e42188e6c4c30d9de668cf98d98dd0c13ecce7cf.patch. Merged it into this patch as well as it changes the same line. Should be better now.
+> diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
+> @@ -29,8 +29,8 @@ buildPythonPackage rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> -    six
+> -  ];
+> +    cffi
+> +  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ six ];
 
-@ofborg build discount
+Yeah i'm not sure about why that is - but it works 😅 
+Without it fails like this:
+```
+ERROR: Could not find a version that satisfies the requirement six (from pynacl) (from versions: none)
+ERROR: No matching distribution found for six
+```
