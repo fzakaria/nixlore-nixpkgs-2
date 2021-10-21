@@ -1,36 +1,33 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] displaylink: 5.4.0-55.153 -> 5.4.1-55.174
-Date: Thu, 21 Oct 2021 23:17:40 +0000
-Message-ID: <142527.patch.b510dad7a898@nixpkgs.nixlore.dev>
-In-Reply-To: <142527@nixpkgs.nixlore.dev>
-References: <142527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddosify: init at 0.4.1
+Date: Thu, 21 Oct 2021 23:21:10 +0000
+Message-ID: <142469.rc734107995@nixpkgs.nixlore.dev>
+In-Reply-To: <142469.rc733723154@nixpkgs.nixlore.dev>
+References: <142469@nixpkgs.nixlore.dev> <142469.rc733723154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142527/commits/b510dad7a898dcf0066b6907d4b51bbbae8baf91
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142469#discussion_r734107995
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/displaylink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/ddosify/default.nix b/pkgs/development/tools/ddosify/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-z7jYnEZSHh/Omg5DMNFzuPhV1d8lZSy8I+8tM86O43s=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-VWWik7oovVJq0J/tj/2Mm5QtvRkJLtMROJhRC2JFZdw=";
+> +
+> +  # triggers a different set of tests that seems to be interactive and fail (no url target defined)
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index ca3e38c2e707..7a353f3b9090 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -20,11 +20,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "displaylink";
--  version = "5.4.0-55.153";
-+  version = "5.4.1-55.174";
- 
-   src = requireFile rec {
-     name = "displaylink.zip";
--    sha256 = "1m2l3bnlfwfp94w7khr05npsbysg9mcyi7hi85n78xkd0xdcxml8";
-+    sha256 = "1biswvjz91gmx7xf9g05h3ra463hf2yv9mr2nkxclyrd283iiiqc";
-     message = ''
-       In order to install the DisplayLink drivers, you must first
-       comply with DisplayLink's EULA and download the binaries and
+"Doh!" Moment!
+
+I need to stop doing sleepy PRs.
+
+Thanks @mkg20001, the problem was really installCheck (I forgot the "-" in the version") and reading the log quickly, I confused it with the last stages of testing.
+
+Gonna push with in a few minutes...
