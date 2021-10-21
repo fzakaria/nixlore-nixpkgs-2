@@ -1,35 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.sqlalchemy: 1.4.25 -> 1.4.27
-Date: Thu, 21 Oct 2021 19:17:17 +0000
-Message-ID: <142507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.sqlalchemy: 1.4.25 -> 1.4.26
+Date: Thu, 21 Oct 2021 19:17:18 +0000
+Message-ID: <142507.patch.5332488c8492@nixpkgs.nixlore.dev>
+In-Reply-To: <142507@nixpkgs.nixlore.dev>
+References: <142507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142507/commits/5332488c849275c39cc1e7e96b5faf69221a032e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_26
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142507
-base-commit: 9e0b3e9715a116756ffbf6d9debf3e160da66752
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 54f21c49f771..4e6c607f4ef5 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -13,11 +13,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.4.25";
++  version = "1.4.26";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Gt89JeLjOvvNSM+tgHb5N4eTvkPn/sPkM0MGysa+wTg=";
++    sha256 = "sha256-a8f519kO9V6MbbEwioYZzY9A4ko091kRm5XnKE3KNRo=";
+   };
+ 
+   propagatedBuildInputs = [
