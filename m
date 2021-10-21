@@ -1,33 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 00:57:43 +0000
-Message-ID: <142371.rc733245499@nixpkgs.nixlore.dev>
-In-Reply-To: <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev> <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.12 -> 5.14.14
+Date: Thu, 21 Oct 2021 00:57:50 +0000
+Message-ID: <142436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733245499
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142436
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "wimpysworld";
-> +    repo = "quickemu";
-> +    rev = "${version}";
-> +    sha256 = "sha256-aAu3BrGcz3FyLLlt4f87EeAbmZ3W20p/oSn5syHdvbM=";
-> +  };
-> +  installPhase = ''
-> +    install -Dm755 -t "$out/bin" quickemu quickget macrecovery
+###### Motivation for this change
 
-```suggestion
-    runHook preInstall
-    install -Dm755 -t "$out/bin" quickemu quickget macrecovery
-    runHook postInstall
-```
+###### Things done
 
-You have to make sure you run the pre/post hook when overriding a whole phase, otherwise you will break the workflow of a user that overrides the package by adding a `preInstall` or `postInstall` phase.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142436
+base-commit: cae929fadd2fafce37b8896403fb9c5f4748e0e0
