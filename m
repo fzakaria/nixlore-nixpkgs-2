@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.py-synologydsm-api: enable tests
-Date: Thu, 21 Oct 2021 22:21:54 +0000
-Message-ID: <142517.c949046624@nixpkgs.nixlore.dev>
-In-Reply-To: <142517@nixpkgs.nixlore.dev>
-References: <142517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rtorrent update to master
+Date: Thu, 21 Oct 2021 22:33:54 +0000
+Message-ID: <142518.rc734090075@nixpkgs.nixlore.dev>
+In-Reply-To: <142518.rc734070893@nixpkgs.nixlore.dev>
+References: <142518@nixpkgs.nixlore.dev> <142518.rc734070893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142517#issuecomment-949046624
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142518#discussion_r734090075
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, sneaked in the home-assistant component tests as well, which have succeeded in my local build.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7164,9 +7164,17 @@ with pkgs;
+>  
+>    libnids = callPackage ../tools/networking/libnids { };
+>  
+> -  libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
+
+My apologies, when I was reviewing these changes, I forgot that there were libtorrents. I agree with your original changes, would you mind reverting the aliasing? My sincere apologies again.
