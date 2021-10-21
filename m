@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dalpd" <dalpd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.vispy: 0.9.0 -> 0.9.1
-Date: Thu, 21 Oct 2021 06:22:35 +0000
-Message-ID: <142446.patch.977266b85d80@nixpkgs.nixlore.dev>
-In-Reply-To: <142446@nixpkgs.nixlore.dev>
-References: <142446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc-vis: Disable library profiling
+Date: Thu, 21 Oct 2021 06:24:52 +0000
+Message-ID: <142425.c948296347@nixpkgs.nixlore.dev>
+In-Reply-To: <142425@nixpkgs.nixlore.dev>
+References: <142425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142446/commits/977266b85d80184cc96bf8d096e70882481edb62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142425#issuecomment-948296347
+X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vispy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Probably doing `wrapProgram "$out/bin/ghc-vis" --prefix ":" "${lib.getBin graphviz}/bin"` in `postInstall`.
+> 
+> That'll have to be done in whatever executable uses ghc-vis, it doesn't itself produce any executables.
+> 
+> @dalpd If you do have an executable in haskellPackages depending on ghc-vis you could do something like this: https://github.com/nixos/nixpkgs/blob/524d665f4d2b9446f9b67cfed60515b0070bb79c/pkgs/development/haskell-modules/configuration-common.nix#L1395-L1399 as suggested above
 
-diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-index fd52f141ff84..666fcd8dbb8d 100644
---- a/pkgs/development/python-modules/vispy/default.nix
-+++ b/pkgs/development/python-modules/vispy/default.nix
-@@ -16,11 +16,11 @@
- 
- buildPythonPackage rec {
-   pname = "vispy";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "41a6836aa78462370fe15efaade94cbe3344586412f8d7f12689c49c299ff41b";
-+    sha256 = "75e2923792b937fbb0eb817716430613b6a2b37331cffb13bf623913a76b1da1";
-   };
- 
-   patches = [
+Thanks for the suggestions!
+
+I actually tried using `wrapProgram` before but since the package should have something it can wrap under */bin it didn't work, then I had the idea of adding a hollow binary just to be able to wrap it but I dropped it after not making much progress with that as well and it's probably making this more complicated than it should be so I think having to add `graphviz` at my development shell is fine for now.
