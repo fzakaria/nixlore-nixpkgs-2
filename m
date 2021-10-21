@@ -1,31 +1,23 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Thu, 21 Oct 2021 03:09:02 +0000
-Message-ID: <142371.rc733286371@nixpkgs.nixlore.dev>
-In-Reply-To: <142371.rc733243209@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev> <142371.rc733243209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Thu, 21 Oct 2021 03:15:37 +0000
+Message-ID: <142301.c948222093@nixpkgs.nixlore.dev>
+In-Reply-To: <142301@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733286371
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-948222093
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    rev = "${version}";
-> +    sha256 = "sha256-aAu3BrGcz3FyLLlt4f87EeAbmZ3W20p/oSn5syHdvbM=";
-> +  };
-> +  installPhase = ''
-> +    install -Dm755 -t "$out/bin" quickemu quickget macrecovery
-> +  '';
-> + postInstall = ''
-> +    wrapProgram ${lib.makeBinPath [ "qemu" "bash" "coreutils" "jq" "lsb-release" "procps" "python3" "opencore-amr" "mkisofs" "usbutils" "util-linux" "sed" "spicy" "swtpm" "Wget" "xdg-user-dirs" "xrandr" "zsync" ]} --prefix PATH : "${pkgs.qemu}/bin" "${pkgs.bash}/bin" "${pkgs.coreutils}/bin" "${pkgs.jq}/bin" "${pkgs.lsb-release}/bin" "${pkgs.procps}/bin" "${pkgs.python3}/bin" "${pkgs.opencore-amr}/bin" "${pkgs.cdrtools}/bin" "${pkgs.usbutils}/bin" "${pkgs.util-linux}/bin" "${pkgs.spicy}/bin" "${pkgs.spicy}/bin" "${pkgs.swtpm}/bin" "${pkgs.wget}/bin" "${pkgs.xdg-user-dirs}/bin" "${pkgs.zsync}/bin";
+> Now that the dependencies failing errors also pop up, argon2_cffi is failing: `armv6l-unknown-linux-gnueabihf-gcc: error: unrecognized command-line option ‘-msse2’`
 
-Also, I think it should be `wrapProgram $out/bin/quickemu --prefix PATH : "${lib.makeBinPath [ ]}` with the packages.
-
-But since `runHook postInstall` is missing, `wrapProgram` didn't run at all when I tested this PR and was able to start installing a Windows 10 vm. So I think that not all those pkgs needs to be included in the wrap.
-
-quickget does need `wget` though.
+I wrote a patch to not build with that flag when cross-compiling, but now it's failing with this:
+```
+> extras/libargon2/src/blake2/blamka-round-opt.h:23:10: fatal error: emmintrin.h: No such file or directory
+       >    23 | #include <emmintrin.h>
+       >       |          ^~~~~~~~~~~~~
+```
+I'm pretty clueless, anyone got an idea?
