@@ -1,79 +1,95 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] jesec-rtorrent.libtorrent: 0.13.8-r2 -> 0.13.8-r3
-Date: Thu, 21 Oct 2021 20:38:43 +0000
-Message-ID: <142518.patch.24414aeca863@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] jesec-rtorrent.rtorrent: 0.9.8-r14 -> 0.9.8-r15
+Date: Thu, 21 Oct 2021 20:38:44 +0000
+Message-ID: <142518.patch.335dbeb95c78@nixpkgs.nixlore.dev>
 In-Reply-To: <142518@nixpkgs.nixlore.dev>
 References: <142518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142518/commits/24414aeca8631657f409a072ec7f614ae72045c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142518/commits/335dbeb95c786a88e661dff9756e02af58e1c92e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../p2p/jesec-rtorrent/libtorrent.nix         | 36 +++++++++++--------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ .../p2p/jesec-rtorrent/rtorrent.nix           | 46 +++++++++++--------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/jesec-rtorrent/libtorrent.nix b/pkgs/tools/networking/p2p/jesec-rtorrent/libtorrent.nix
-index 15fa7616e9ba..08b646421b88 100644
---- a/pkgs/tools/networking/p2p/jesec-rtorrent/libtorrent.nix
-+++ b/pkgs/tools/networking/p2p/jesec-rtorrent/libtorrent.nix
-@@ -1,38 +1,44 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, gtest, openssl, zlib }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, gtest
-+, openssl
-+, zlib
-+}:
- 
+diff --git a/pkgs/tools/networking/p2p/jesec-rtorrent/rtorrent.nix b/pkgs/tools/networking/p2p/jesec-rtorrent/rtorrent.nix
+index 26eb390440d2..3e69e64de35b 100644
+--- a/pkgs/tools/networking/p2p/jesec-rtorrent/rtorrent.nix
++++ b/pkgs/tools/networking/p2p/jesec-rtorrent/rtorrent.nix
+@@ -2,40 +2,48 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
++, curl
+ , gtest
+ , libtorrent
+-, curl
+ , ncurses
+-, xmlrpc_c
+-, nlohmann_json
+-, xmlRpcSupport ? true
+-, jsonRpcSupport ? true
++, jsonRpcSupport ? true, nlohmann_json
++, xmlRpcSupport ? true, xmlrpc_c
+ }:
+-let
+-  inherit (lib) optional;
+-in
++
  stdenv.mkDerivation rec {
-   pname = "jesec-libtorrent";
--  version = "0.13.8-r2";
-+  version = "0.13.8-r3";
+   pname = "jesec-rtorrent";
+-  version = "0.9.8-r14";
++  version = "0.9.8-r15";
  
    src = fetchFromGitHub {
      owner = "jesec";
-     repo = "libtorrent";
+     repo = "rtorrent";
      rev = "v${version}";
--    sha256 = "sha256-eIXVTbVOCRHcxSsLPvIm9F60t2upk5ORpDSOOYqTCJ4=";
-+    hash = "sha256-S3DOKzXkvU+ZJxfrxwLXCVBnepzmiZ+3iiQqz084BEk=";
+-    sha256 = "sha256-AbjzNIha3MkCZi6MuyUfPx9r3zeXeTUzkbD7uHB85lo=";
++    hash = "sha256-yYOw8wsiQd478JijLgPtEWsw2/ewd46re+t9D705rmk=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "test-fallback";
--      url = "https://github.com/jesec/libtorrent/commit/a38205ce06aadc9908478ec3a9c8aefd9be06344.patch";
--      sha256 = "sha256-2TyQ9zYWZw6bzAfVZzTOQSkfIZnDU8ykgpRAFXscEH0=";
--    })
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ libtorrent curl ncurses ]
+-    ++ optional xmlRpcSupport xmlrpc_c
+-    ++ optional jsonRpcSupport nlohmann_json;
 +  nativeBuildInputs = [
 +    cmake
 +  ];
++
 +  buildInputs = [
-+    openssl
-+    zlib
-   ];
--
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ openssl zlib ];
++    curl
++    libtorrent
++    ncurses
++  ]
++  ++ lib.optional jsonRpcSupport nlohmann_json
++  ++ lib.optional xmlRpcSupport xmlrpc_c;
++
++  cmakeFlags = [
++    "-DUSE_RUNTIME_CA_DETECTION=NO"
++  ]
++  ++ lib.optional (!jsonRpcSupport) "-DUSE_JSONRPC=NO"
++  ++ lib.optional (!xmlRpcSupport) "-DUSE_XMLRPC=NO";
+ 
+-  cmakeFlags = [ "-DUSE_RUNTIME_CA_DETECTION=NO" ]
+-    ++ optional (!xmlRpcSupport) "-DUSE_XMLRPC=NO"
+-    ++ optional (!jsonRpcSupport) "-DUSE_JSONRPC=NO";
  
    doCheck = true;
-   preCheck = ''
-     export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD
-   '';
 -  checkInputs = [ gtest ];
 +  checkInputs = [
 +    gtest
 +  ];
  
-   meta = with lib; {
--    description = "A BitTorrent library written in C++ for *nix, with focus on high performance and good code (jesec's fork)";
-     homepage = "https://github.com/jesec/libtorrent";
-+    description = "A BitTorrent library written in C++ for *nix, with focus on high performance and good code (jesec's fork)";
+   prePatch = ''
+     substituteInPlace src/main.cc \
+@@ -51,7 +59,7 @@ stdenv.mkDerivation rec {
+     description = "An ncurses client for libtorrent, ideal for use with screen, tmux, or dtach (jesec's fork)";
+     homepage = "https://github.com/jesec/rtorrent";
      license = licenses.gpl2Plus;
 -    maintainers = with maintainers; [ winterqt ];
 +    maintainers = with maintainers; [ winterqt AndersonTorres ];
