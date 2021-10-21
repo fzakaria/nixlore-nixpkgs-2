@@ -1,36 +1,37 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] brave: 1.30.87 -> 1.31.87
-Date: Thu, 21 Oct 2021 12:15:25 +0000
-Message-ID: <142466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brave: 1.30.87 -> 1.31.87
+Date: Thu, 21 Oct 2021 12:15:26 +0000
+Message-ID: <142466.patch.c76d1938cf31@nixpkgs.nixlore.dev>
+In-Reply-To: <142466@nixpkgs.nixlore.dev>
+References: <142466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142466/commits/c76d1938cf31848727d65fd8525c87c8c50be600
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit d63404e9609dff30e2c4b7d5e38f4dedcd9a669e)
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142466
-base-commit: 55e93ae9eb9a26c3fd2505b3c33b42abb43f2e6d
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index fe336fac7116..996bf26abeee 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -90,11 +90,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.30.87";
++  version = "1.31.87";
+ 
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "0mx1vnrip1y87g6zj9sdcf5siihwn0b6v1q106d9kz89znpzd64s";
++    sha256 = "lfkTB8oXxZqgbO7d8cdktSd6ivQc3g5kiAYZKyrrLpw=";
+   };
+ 
+   dontConfigure = true;
