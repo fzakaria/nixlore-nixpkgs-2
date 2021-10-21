@@ -1,21 +1,25 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add gnome41Extensions
-Date: Thu, 21 Oct 2021 18:46:40 +0000
-Message-ID: <142215.c948905039@nixpkgs.nixlore.dev>
-In-Reply-To: <142215@nixpkgs.nixlore.dev>
-References: <142215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/test-driver: clean up threads correctly
+Date: Thu, 21 Oct 2021 18:57:24 +0000
+Message-ID: <142207.c948912473@nixpkgs.nixlore.dev>
+In-Reply-To: <142207@nixpkgs.nixlore.dev>
+References: <142207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142215#issuecomment-948905039
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142207#issuecomment-948912473
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to split it into multiple commits (and I'm not against that):
+Not sure if this made it all better. It now hangs at the end on Hydra. Dump:
 
-- The changes to the `update-extensions.py` must come first. They are followed by the extensions update. Those should be in a commit together IMO because of consistency.
-- The changes to `default.nix` can come later
-- The changes to `extensionRenames.nix` can (and maybe should) be split into multiple commits, although it won't be trivial.
-
-Depending on how perfectionist you are about this, I suggest recreating those changes from scratch.
+```
+Thread 0x7FFFF77EB340 (active)
+    _shutdown (threading.py:1448)
+Thread 0x7FFFF6191640 (active)
+    process_serial_output (.nixos-test-driver-wrapped:930)
+    run (threading.py:910)
+    _bootstrap_inner (threading.py:973)
+    _bootstrap (threading.py:930)
+```
