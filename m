@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-controller-tools: init at 0.6.2
-Date: Thu, 21 Oct 2021 13:56:27 +0000
-Message-ID: <135614.c948643583@nixpkgs.nixlore.dev>
-In-Reply-To: <135614@nixpkgs.nixlore.dev>
-References: <135614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde-gruvbox: init at unstable-2015-08-09
+Date: Thu, 21 Oct 2021 13:56:28 +0000
+Message-ID: <135647.c948643593@nixpkgs.nixlore.dev>
+In-Reply-To: <135647@nixpkgs.nixlore.dev>
+References: <135647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135614#issuecomment-948643583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135647#issuecomment-948643593
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
