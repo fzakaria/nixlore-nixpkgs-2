@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake: init at 1.1.0
-Date: Thu, 21 Oct 2021 21:51:04 +0000
-Message-ID: <142367.rc734070335@nixpkgs.nixlore.dev>
-In-Reply-To: <142367.patch.cc73b42c4fcf@nixpkgs.nixlore.dev>
-References: <142367@nixpkgs.nixlore.dev> <142367.patch.cc73b42c4fcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rtorrent update to master
+Date: Thu, 21 Oct 2021 21:52:12 +0000
+Message-ID: <142518.rc734070893@nixpkgs.nixlore.dev>
+In-Reply-To: <142518.patch.3199dc10b71f@nixpkgs.nixlore.dev>
+References: <142518@nixpkgs.nixlore.dev> <142518.patch.3199dc10b71f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142367#discussion_r734070335
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142518#discussion_r734070893
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/snowflake/default.nix b/pkgs/tools/networking/snowflake/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    url = meta.repositories.git;
-> +    rev = "refs/tags/v${version}";
-> +    sha256 = "0d5ddhg2p0mbcj1cmklwn04za2x1khxgm5x9qlsg1ywkn6ngnxad";
-> +  };
-> +
-> +  vendorSha256 = "15nzqibrymbbn6cwz3267jxk60xr5f6v3akwplhjzcc16bgrcx57";
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7164,9 +7164,17 @@ with pkgs;
+>  
+>    libnids = callPackage ../tools/networking/libnids { };
+>  
+> -  libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
 
-Please add a comment why.
+On second thought, I don't agree with the removal of the libtorrent packages, honestly. This would stop people from including these libraries in new applications that may exist in the future; in my opinion, they're separate libraries for a reason.
