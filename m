@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: changes for #140281
-Date: Wed, 20 Oct 2021 23:52:03 +0000
-Message-ID: <141100.merged.1634773923@nixpkgs.nixlore.dev>
-In-Reply-To: <141100@nixpkgs.nixlore.dev>
-References: <141100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-enter: Add IN_NIXOS_ENTER variable
+Date: Thu, 21 Oct 2021 00:07:41 +0000
+Message-ID: <141487.merged.1634774861@nixpkgs.nixlore.dev>
+In-Reply-To: <141487@nixpkgs.nixlore.dev>
+References: <141487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141100
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141487
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd7d2ee6d38df5fba41f84b62792ed6bc9db8c74.
+Merged into master as c57f96274f4d48149f9b043c3297bd55683b9795.
