@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: update musl patches
-Date: Thu, 21 Oct 2021 07:03:23 +0000
-Message-ID: <141970.r785282086@nixpkgs.nixlore.dev>
-In-Reply-To: <141970@nixpkgs.nixlore.dev>
-References: <141970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: enable parallel builds and tests
+Date: Thu, 21 Oct 2021 09:07:46 +0000
+Message-ID: <142026.merged.1634807266@nixpkgs.nixlore.dev>
+In-Reply-To: <142026@nixpkgs.nixlore.dev>
+References: <142026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141970#pullrequestreview-785282086
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142026
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-build mesa successfully with these changes. So I would guess this is good to go for staging?
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Merged into staging as 9e0b3e9715a116756ffbf6d9debf3e160da66752.
