@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puppet-bolt: 3.17.0 -> 3.19.0
-Date: Thu, 21 Oct 2021 19:36:36 +0000
-Message-ID: <142327.merged.1634844996@nixpkgs.nixlore.dev>
-In-Reply-To: <142327@nixpkgs.nixlore.dev>
-References: <142327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.greeclimate: 0.11.9 -> 0.12.1
+Date: Thu, 21 Oct 2021 19:37:03 +0000
+Message-ID: <142477.merged.1634845023@nixpkgs.nixlore.dev>
+In-Reply-To: <142477@nixpkgs.nixlore.dev>
+References: <142477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3094228f3e781023003aa43675f9bb3af2194d12.
+Merged into master as cef1dc55a66323e9a3af44e9baac8a0ad7e5cfd4.
