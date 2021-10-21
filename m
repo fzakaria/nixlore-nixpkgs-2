@@ -1,27 +1,33 @@
-From: "daiyam" <daiyam@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [discussion] VSCodium Release Number
-Date: Thu, 21 Oct 2021 02:34:24 +0000
-Message-ID: <142361.c948200725@nixpkgs.nixlore.dev>
-In-Reply-To: <142361@nixpkgs.nixlore.dev>
-References: <142361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
+Date: Thu, 21 Oct 2021 02:35:38 +0000
+Message-ID: <142371.rc733275473@nixpkgs.nixlore.dev>
+In-Reply-To: <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
+References: <142371@nixpkgs.nixlore.dev> <142371.patch.3efb07b9cca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142361#issuecomment-948200725
-X-GitHub-Login: daiyam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r733275473
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-update fails if + is used
+> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> + postInstall = ''
+> +    wrapProgram ${lib.makeBinPath [ "qemu" "bash" "coreutils" "jq" "lsb-release" "procps" "python3" "opencore-amr" "mkisofs" "usbutils" "util-linux" "sed" "spicy" "swtpm" "Wget" "xdg-user-dirs" "xrandr" "zsync" ]} --prefix PATH : "${pkgs.qemu}/bin" "${pkgs.bash}/bin" "${pkgs.coreutils}/bin" "${pkgs.jq}/bin" "${pkgs.lsb-release}/bin" "${pkgs.procps}/bin" "${pkgs.python3}/bin" "${pkgs.opencore-amr}/bin" "${pkgs.cdrtools}/bin" "${pkgs.usbutils}/bin" "${pkgs.util-linux}/bin" "${pkgs.spicy}/bin" "${pkgs.spicy}/bin" "${pkgs.swtpm}/bin" "${pkgs.wget}/bin" "${pkgs.xdg-user-dirs}/bin" "${pkgs.zsync}/bin";
+> +
+> + '';
+> +
+> +
+> +  meta = with lib; {
+> +    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines.";
 
-Same issue with rpm, the spec don't allow `+`.
+```suggestion
+    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines";
+```
 
-> There's also an RFC re. version normalisation here: NixOS/rfcs#107
+> Don’t include a period at the end.
 
-So the version `1.61.2.21293` should be ok.
-If the tag name is still `1.61.2+21293` would it be fine? (VSCode is using semver)
-
-> What would be a situation in which we would need a release number? Eg has this been an issue in the past?
-
-In July, we had the issue that VSCodium wasn't able to connect to the OpenVSX due to some changes in VSCode source code. It was found out after the release...
-I'm preparing just in case.
+https://nixos.org/manual/nixpkgs/stable/#var-meta-description
