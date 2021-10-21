@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.sphinxcontrib-tikz: 0.4.14 -> 0.4.15
-Date: Thu, 21 Oct 2021 18:05:33 +0000
-Message-ID: <138499.merged.1634839533@nixpkgs.nixlore.dev>
-In-Reply-To: <138499@nixpkgs.nixlore.dev>
-References: <138499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ventoy-bin:_1.0.51_=E2=86=92_1.0.52?=
+Date: Thu, 21 Oct 2021 18:52:05 +0000
+Message-ID: <138094.closed.1634842325@nixpkgs.nixlore.dev>
+In-Reply-To: <138094@nixpkgs.nixlore.dev>
+References: <138094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138094
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755a08f805835a690bf391655db1ab3fee3439bc.
+Closed without merging.
