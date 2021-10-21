@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codec2: 1.0.0 -> 1.0.1
-Date: Thu, 21 Oct 2021 19:38:18 +0000
-Message-ID: <142377.c948944129@nixpkgs.nixlore.dev>
-In-Reply-To: <142377@nixpkgs.nixlore.dev>
-References: <142377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update Electron
+Date: Thu, 21 Oct 2021 19:42:32 +0000
+Message-ID: <142512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142377#issuecomment-948944129
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142512
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a patch handling the codec2 update for gnuradio-3.8 (either directly or from another distribution)?
+###### Motivation for this change
+https://github.com/electron/electron/releases/tag/v13.6.0
+
+https://github.com/electron/electron/releases/tag/v14.2.0
+
+https://github.com/electron/electron/releases/tag/v15.3.0
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142512
+base-commit: cef1dc55a66323e9a3af44e9baac8a0ad7e5cfd4
