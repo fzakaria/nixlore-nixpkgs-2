@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
-Date: Thu, 21 Oct 2021 01:00:00 +0000
-Message-ID: <141210.c948149642@nixpkgs.nixlore.dev>
-In-Reply-To: <141210@nixpkgs.nixlore.dev>
-References: <141210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
+Date: Thu, 21 Oct 2021 01:12:56 +0000
+Message-ID: <141229.c948159906@nixpkgs.nixlore.dev>
+In-Reply-To: <141229@nixpkgs.nixlore.dev>
+References: <141229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#issuecomment-948149642
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-948159906
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than that, have managed to build `thrift` `mono` `flasm` `sdcc` `glslang` `bisonc++` `php74` `php80` `tmux` `binutils` `libbfd` `swig1` `swig2` `swig3` `swig4` on macos 10.15 & nixos x86_64. `bisonc++` `gecode` on just nixos.
+I like your proposal, but for building/marking as broken I propose an alternative: introducing package maintainers to the rPackages tree. Merge criteria can then be as simple as all maintained packages are either building or marked as broken. Marking as broken could be done with a grace period of 7 days after notifying the maintainer to allow for regular merges.
