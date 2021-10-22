@@ -1,73 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.colorcet: switch to pytestCheckHook
-Date: Fri, 22 Oct 2021 08:42:36 +0000
-Message-ID: <142547.patch.76638545c8e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.hvplot: remove unused inputs
+Date: Fri, 22 Oct 2021 08:42:37 +0000
+Message-ID: <142547.patch.f78568d24a17@nixpkgs.nixlore.dev>
 In-Reply-To: <142547@nixpkgs.nixlore.dev>
 References: <142547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547/commits/76638545c8e9af9cac48f7bc16f97ef3eabf3ede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547/commits/f78568d24a17accc07059d869068f44d86d88d54
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/colorcet/default.nix       | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ .../python-modules/hvplot/default.nix         | 21 ++++---------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colorcet/default.nix b/pkgs/development/python-modules/colorcet/default.nix
-index 207653375144..6135730beb00 100644
---- a/pkgs/development/python-modules/colorcet/default.nix
-+++ b/pkgs/development/python-modules/colorcet/default.nix
-@@ -1,12 +1,11 @@
+diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
+index 271b3923033c..22be0ff75c9f 100644
+--- a/pkgs/development/python-modules/hvplot/default.nix
++++ b/pkgs/development/python-modules/hvplot/default.nix
+@@ -1,18 +1,10 @@
  { lib
++, bokeh
  , buildPythonPackage
++, colorcet
  , fetchPypi
-+, nbsmoke
- , param
- , pyct
+-, bokeh
+ , holoviews
+ , pandas
+-, pytest
+-, parameterized
 -, nbsmoke
 -, flake8
--, pytest
- , pytest-mpl
-+, pytestCheckHook
+-, coveralls
+-, xarray
+-, networkx
+-, streamz
+-, colorcet
+ , pythonImportsCheckHook
  }:
  
- buildPythonPackage rec {
-@@ -24,25 +23,29 @@ buildPythonPackage rec {
+@@ -29,7 +21,6 @@ buildPythonPackage rec {
+     pythonImportsCheckHook
    ];
  
-   checkInputs = [
--    pytest
--    flake8
-     pytest-mpl
-+    pytestCheckHook
+-  checkInputs = [ pytest parameterized nbsmoke flake8 coveralls xarray networkx streamz ];
+   propagatedBuildInputs = [
+     bokeh
+     colorcet
+@@ -37,11 +28,7 @@ buildPythonPackage rec {
+     pandas
    ];
  
--  checkPhase = ''
-+  preCheck = ''
-     export HOME=$(mktemp -d)
-     mkdir -p $HOME/.config/matplotlib
-     echo "backend: ps" > $HOME/.config/matplotlib/matplotlibrc
-     ln -s $HOME/.config/matplotlib $HOME/.matplotlib
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
 -
--    # requires other backends to be available
--    pytest colorcet -k 'not matplotlib_default_colormap_plot'
-   '';
+-  # many tests require a network connection
++  # Many tests require a network connection
+   doCheck = false;
  
-+  disabledTests = [
-+    "matplotlib_default_colormap_plot"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "colorcet"
-+  ];
-+
-   meta = with lib; {
-     description = "Collection of perceptually uniform colormaps";
-     homepage = "https://colorcet.pyviz.org";
-     license = licenses.cc-by-40;
+   pythonImportsCheck = [
+@@ -52,6 +39,6 @@ buildPythonPackage rec {
+     description = "A high-level plotting API for the PyData ecosystem built on HoloViews";
+     homepage = "https://hvplot.pyviz.org";
+     license = licenses.bsd3;
 -    maintainers = [ maintainers.costrouc ];
 +    maintainers = with maintainers; [ costrouc ];
    };
