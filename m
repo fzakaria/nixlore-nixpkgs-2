@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
-Date: Fri, 22 Oct 2021 03:32:51 +0000
-Message-ID: <138821.c949258302@nixpkgs.nixlore.dev>
-In-Reply-To: <138821@nixpkgs.nixlore.dev>
-References: <138821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rr-zen_workaround: init at 2020-09-22
+Date: Fri, 22 Oct 2021 09:09:14 +0000
+Message-ID: <138716.c949432748@nixpkgs.nixlore.dev>
+In-Reply-To: <138716@nixpkgs.nixlore.dev>
+References: <138716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-949258302
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138716#issuecomment-949432748
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure but probably not.
-
-try garbage collecting `nix-collect-garbage --delete-older-than 1m`
+I don't expect I'll get more feedback anytime soon, and perhaps this will be useful also to someone else...
