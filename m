@@ -1,15 +1,15 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set a proper default value for `services.resolved.fallbackDns`
-Date: Tue, 19 Oct 2021 09:16:30 +0000
-Message-ID: <114114.closed.1634634990@nixpkgs.nixlore.dev>
-In-Reply-To: <114114@nixpkgs.nixlore.dev>
-References: <114114@nixpkgs.nixlore.dev>
+Subject: Re: resolved don't use default dns server
+Date: Fri, 22 Oct 2021 10:07:55 +0000
+Message-ID: <114118.c949479820@nixpkgs.nixlore.dev>
+In-Reply-To: <114118@nixpkgs.nixlore.dev>
+References: <114118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114114
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114118#issuecomment-949479820
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
