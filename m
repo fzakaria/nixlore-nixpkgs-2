@@ -1,58 +1,40 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: comctl32.dll fails to initialize after enabling virtual desktop
-Date: Fri, 22 Oct 2021 09:51:56 +0000
-Message-ID: <142555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.param: 1.11.1 -> 1.12.0, python3Packages.intake: 0.6.3 -> 0.6.4
+Date: Fri, 22 Oct 2021 10:18:21 +0000
+Message-ID: <142547.c949487727@nixpkgs.nixlore.dev>
+In-Reply-To: <142547@nixpkgs.nixlore.dev>
+References: <142547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142555
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547#issuecomment-949487727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`winecfg` crashes after enabling virtual desktop, with an error related to comctl32.dll:
+Result of `nixpkgs-review pr 142547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ winecfg 
-021c:err:module:LdrInitializeThunk "comctl32.dll" failed to initialize, aborting
-021c:err:module:LdrInitializeThunk Initializing dlls for L"C:\\windows\\system32\\winecfg.exe" failed, status c0000005
-```
+  22 packages built:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `wineWowPackages.stable` and `(winetricks.override { wine = wineWowPackages.stable; })` in NixOS 21.05.
-1. Remove ~/.wine
-2. Run `winecfg`
-3. Check "Emulate a virtual desktop"
-4. Click "OK"
-5. Run `winecfg`
-
-### Expected behavior
-
-`winecfg` should not crash.
-
-### Additional info
-
-There are various forum threads from people experiencing this years ago on other OSes, suggesting things like [recompiling fontconfig and freetype](https://forums.gentoo.org/viewtopic-t-1068556-start-0.html) and other rather technical solutions probably not applicable to NixOS.
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.71, NixOS, 21.05.3892.70904d4a992 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.05.3892.70904d4a992, home-manager-21.05"`
- - channels(victor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142555
+- python38Packages.colorcet
+- python38Packages.datashader
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.intake
+- python38Packages.nbsmoke
+- python38Packages.panel
+- python38Packages.param
+- python38Packages.pyct
+- python38Packages.pyviz-comms
+- python38Packages.runway-python
+- python39Packages.colorcet
+- python39Packages.datashader
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.intake
+- python39Packages.nbsmoke
+- python39Packages.panel
+- python39Packages.param
+- python39Packages.pyct
+- python39Packages.pyviz-comms
+- python39Packages.runway-python
