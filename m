@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hadoop: package rewrite and module improvements
-Date: Fri, 22 Oct 2021 11:27:42 +0000
-Message-ID: <141143.rc734457555@nixpkgs.nixlore.dev>
-In-Reply-To: <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
-References: <141143@nixpkgs.nixlore.dev> <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
+Date: Fri, 22 Oct 2021 11:44:58 +0000
+Message-ID: <141477.rc734468415@nixpkgs.nixlore.dev>
+In-Reply-To: <141477.rc734447124@nixpkgs.nixlore.dev>
+References: <141477@nixpkgs.nixlore.dev> <141477.rc734447124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r734457555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r734468415
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-> @@ -1,180 +1,95 @@
+> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+> @@ -9,27 +12,56 @@
 > [...]
->    };
-> -  hadoop_3_1 = common {
-> -    version = "3.1.1";
-> -    sha256 = "04hhdbyd4x1hy0fpy537f8mi0864hww97zap29x7dk1smrffwabd";
-> -    dependencies-sha256 = "1q63jsxg3d31x0p8hvhpvbly2b07almyzsbhwphbczl3fhlqgiwn";
-> -    tomcat = null;
-> -    maven = maven-jdk8;
-> +  hadoop_2_10 = common rec {
+> +    configurePhase = ''
+> +      ln -s ${codemirrorNode.nodeDependencies}/lib/node_modules node_modules
+> +    '';
+> +    buildPhase = ''
+> +      PUBLIC_URL=. npm run build
+> +    '';
+> +    installPhase = "mkdir -p $out && mv lib dist $out";
+> +    distPhase = "true";
 
-```suggestion
-  hadoop_2 = common rec {
-```
+Sometimes I really don't understand the intent of these kinds of reviews, especially `:` vs `true` oO
