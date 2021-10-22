@@ -1,41 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "aplavin" <aplavin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pth: disable parallel building
-Date: Fri, 22 Oct 2021 10:45:29 +0000
-Message-ID: <142558.patch.622c2826d14e@nixpkgs.nixlore.dev>
-In-Reply-To: <142558@nixpkgs.nixlore.dev>
-References: <142558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite tools: fix version to match sqlite itself
+Date: Fri, 22 Oct 2021 10:48:00 +0000
+Message-ID: <142559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142558/commits/622c2826d14e65d3f9d9885b1bf73f9c94f76626
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142559
+X-GitHub-Login: aplavin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually written makefile relies on correct dependencies specificed
-explicitly in the Makefile. Unfortunately they at least lack dependency
-on common pre-generated 'pth_p.h' file.
+###### Motivation for this change
 
-Let's disable parallel build explicitly.
+sqlite tools didn't build due to version mismatch
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [v] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/pth/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/pth/default.nix b/pkgs/development/libraries/pth/default.nix
-index 240c903a8a77..16235176d038 100644
---- a/pkgs/development/libraries/pth/default.nix
-+++ b/pkgs/development/libraries/pth/default.nix
-@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
-     configureFlagsArray+=("ac_cv_check_sjlj=ssjlj")
-   '';
- 
-+  # Fails parallel build due to missing dependency on autogenrated
-+  # 'pth_p.h' file:
-+  #     ./shtool scpp -o pth_p.h ...
-+  #     ./libtool --mode=compile --quiet gcc -c -I. -O2 -pipe pth_uctx.c
-+  #     pth_uctx.c:31:10: fatal error: pth_p.h: No such file
-+  enableParallelBuilding = false;
-+
-   meta = with lib; {
-     description = "The GNU Portable Threads library";
-     homepage = "https://www.gnu.org/software/pth";
+GitHub: https://github.com/NixOS/nixpkgs/pull/142559
+base-commit: 6f0b0bb7028cf612298673bf6b5d453bcc7af965
