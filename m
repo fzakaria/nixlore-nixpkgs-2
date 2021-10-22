@@ -1,58 +1,40 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delve: 1.7.1 -> 1.7.2, add SuperSandro2000 as maintainer, add symlink for vscode golang extension
-Date: Fri, 22 Oct 2021 15:50:37 +0000
-Message-ID: <142580.patch.026fad5fa957@nixpkgs.nixlore.dev>
-In-Reply-To: <142580@nixpkgs.nixlore.dev>
-References: <142580@nixpkgs.nixlore.dev>
+Subject: Google compute engine fails to run google-startup-scripts.service
+Date: Fri, 22 Oct 2021 15:56:38 +0000
+Message-ID: <142581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142580/commits/026fad5fa957fb52615a91781b54c9382f2f5536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142581
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/delve/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-index 3ee608d4bb7f..bf0391fd755f 100644
---- a/pkgs/development/tools/delve/default.nix
-+++ b/pkgs/development/tools/delve/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "delve";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   goPackagePath = "github.com/go-delve/delve";
-   excludedPackages = "\\(_fixtures\\|scripts\\|service/test\\)";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "go-delve";
-     repo = "delve";
-     rev = "v${version}";
--    sha256 = "sha256-dnmV7LZjq86AwLWXfWBGm1pmFM0uipv1FwR6EhV8CZQ=";
-+    sha256 = "sha256-Mye8Gh73yQ1fhjVpEOKBQGjdOzgMUqzdNiBjRRTteTg=";
-   };
- 
-   subPackages = [ "cmd/dlv" ];
-@@ -22,12 +22,16 @@ buildGoPackage rec {
-     # fortify source breaks build since delve compiles with -O0
-     wrapProgram $out/bin/dlv \
-       --prefix disableHardening " " fortify
-+
-+    # add symlink for vscode golang extension
-+    # https://github.com/golang/vscode-go/blob/master/docs/debugging.md#manually-installing-dlv-dap
-+    ln $out/bin/dlv $out/bin/dlv-dap
-   '';
- 
-   meta = with lib; {
-     description = "debugger for the Go programming language";
-     homepage = "https://github.com/derekparker/delve";
--    maintainers = with maintainers; [ vdemeester ];
-+    maintainers = with maintainers; [ SuperSandro2000 vdemeester ];
-     license = licenses.mit;
-     platforms = [ "x86_64-linux" ] ++ platforms.darwin;
-   };
+With current nixpkgs, commit `34ad3ffe08adfca17fcb4e4a47bb5f3b113687be`, Google compute engine uses this systemd service to run startup scripts (metadata startup script and such):
+
+https://github.com/NixOS/nixpkgs/blob/f442ae9fc1a1f5a08d503dcedd490823a034af19/nixos/modules/virtualisation/google-compute-config.nix#L154-L170
+
+As you can see it expects `${gce}/bin/google_metadata_script_runner` to exist, which used to be the case, but for some reason, it's not there anymore:
+
+```
+$ ls /nix/store/y3nxrn3z6q6afqqhmrfdgwx2w56sqvj9-python3.9-google-compute-engine-20200113.0
+lib  nix-support
+```
+
+The `bin/` subdirectory is not there.
+
+This means, that `google-startup-scripts.service` is going to always fail now and whatever setup it performed is not performed anymore. Which means nothing works anymore.
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.52, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210707_02dd6bb`
+ - nixpkgs: `/home/mark/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142581
