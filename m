@@ -1,62 +1,45 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] libnotify: enable strictDeps
-Date: Fri, 22 Oct 2021 20:11:28 +0000
-Message-ID: <142602.patch.a57efdec05bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] apparmor: enable strictDeps for apparmor-utils
+Date: Fri, 22 Oct 2021 20:11:29 +0000
+Message-ID: <142602.patch.7782153abb15@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/a57efdec05bdf12dfd8d13ff7e97f2cee19be963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/7782153abb15274b4fd432f88e942485b9cf278d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-checked output with diffoscope
-
-libnotify: make gobject-introspection conditional to fix binfmt cross-compile
+checked with diffoscope
 ---
- pkgs/development/libraries/libnotify/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/apparmor/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
-index b108a5c5eea5..40089e3d7e9e 100644
---- a/pkgs/development/libraries/libnotify/default.nix
-+++ b/pkgs/development/libraries/libnotify/default.nix
-@@ -7,8 +7,9 @@
- , docbook-xsl-ns
- , glib
- , gdk-pixbuf
--, gobject-introspection
- , gnome
-+, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
-+, gobject-introspection
- }:
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 1e4dcc93f29e..d5d533c3fc5f 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -11,6 +11,7 @@
+ , libnotify
+ , buildPackages
+ , coreutils
++, bash
+ , gnugrep
+ , gnused
+ , kmod
+@@ -122,9 +123,12 @@ let
+     name = "apparmor-utils-${apparmor-version}";
+     src = apparmor-sources;
  
- stdenv.mkDerivation rec {
-@@ -27,15 +28,24 @@ stdenv.mkDerivation rec {
-     "-Dtests=false"
-     "-Ddocbook_docs=disabled"
-     "-Dgtk_doc=false"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-   ];
- 
-+  strictDeps = true;
+-    nativeBuildInputs = [ makeWrapper which ];
++    strictDeps = true;
 +
-   nativeBuildInputs = [
--    gobject-introspection
-     meson
-     ninja
-     pkg-config
-     libxslt
-     docbook-xsl-ns
-+    glib # for glib-mkenums needed during the build
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = lib.optionals withIntrospection [
-+    gobject-introspection
-   ];
++    nativeBuildInputs = [ makeWrapper which python3 ];
  
-   propagatedBuildInputs = [
+     buildInputs = [
++      bash
+       perl
+       python3
+       libapparmor
