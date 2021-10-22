@@ -1,49 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-python: 4.1.2 -> 4.1.3
-Date: Fri, 22 Oct 2021 23:48:36 +0000
-Message-ID: <142613.c950017293@nixpkgs.nixlore.dev>
-In-Reply-To: <142613@nixpkgs.nixlore.dev>
-References: <142613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtxclient: fix compilation with olm-3.2.6
+Date: Fri, 22 Oct 2021 23:49:35 +0000
+Message-ID: <142587.rc734893186@nixpkgs.nixlore.dev>
+In-Reply-To: <142587.patch.b964c5da83ec@nixpkgs.nixlore.dev>
+References: <142587@nixpkgs.nixlore.dev> <142587.patch.b964c5da83ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142613#issuecomment-950017293
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142587#discussion_r734893186
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142613` at 5be11d92 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+> @@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-UKroV1p7jYuNzCAFMsuUsYC/C9AZ1D4rhwpwuER39vc=";
+>    };
+>  
+> +  patches = [ ./fix-compilation-with-olm-3.2.5.patch ];
 
-  12 packages built successfully:
-
-- apkid
-- python38Packages.karton-autoit-ripper
-- python38Packages.karton-config-extractor
-- python38Packages.karton-yaramatcher
-- python38Packages.malduck
-- python38Packages.yara-python
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-config-extractor
-- python39Packages.karton-yaramatcher
-- python39Packages.malduck
-- python39Packages.yara-python
-- volatility3
-
---------
-
-Result of `nixpkgs-review pr 142613` at 5be11d92 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built successfully:
-
-- apkid
-- python38Packages.karton-autoit-ripper
-- python38Packages.karton-config-extractor
-- python38Packages.karton-yaramatcher
-- python38Packages.malduck
-- python38Packages.yara-python
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-config-extractor
-- python39Packages.karton-yaramatcher
-- python39Packages.malduck
-- python39Packages.yara-python
-- volatility3
+there should be a comment that tells us when to remove this patch
