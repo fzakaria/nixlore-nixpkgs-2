@@ -1,36 +1,79 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/27] itstool: enable strictDeps
-Date: Fri, 22 Oct 2021 20:11:26 +0000
-Message-ID: <142602.patch.0a5f2516bcaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/27] gdk-pixbuf: enable strictDeps
+Date: Fri, 22 Oct 2021 20:11:27 +0000
+Message-ID: <142602.patch.bf05ab56cfd9@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/0a5f2516bcaab1c32248b852b390540144219f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/bf05ab56cfd9709c96685c618a0dc8e22181150f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gdk-pixbuf: make gobject-introspection conditional to fix binfmt cross-compile
 ---
- pkgs/development/tools/misc/itstool/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../libraries/gdk-pixbuf/default.nix          | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
-index 01a0fab369e2..2c189cbf5a61 100644
---- a/pkgs/development/tools/misc/itstool/default.nix
-+++ b/pkgs/development/tools/misc/itstool/default.nix
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1acjgf8zlyk7qckdk19iqaca4jcmywd7vxjbcs1mm6kaf8icqcv2";
-   };
+diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+index 7f63d5f67e78..3182a4b39988 100644
+--- a/pkgs/development/libraries/gdk-pixbuf/default.nix
++++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
+@@ -16,10 +16,11 @@
+ , libjpeg
+ , libpng
+ , gnome
+-, gobject-introspection
+ , doCheck ? false
+ , makeWrapper
+ , lib
++, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
++, gobject-introspection
+ }:
  
--  pythonPath = [ python3.pkgs.libxml2 ];
+ let
+@@ -43,13 +44,19 @@ stdenv.mkDerivation rec {
+     ./installed-tests-path.patch
+   ];
+ 
++  # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [ python3 python3.pkgs.wrapPython ];
-   buildInputs = [ python3 python3.pkgs.libxml2 ];
--  nativeBuildInputs = [ python3.pkgs.wrapPython ];
-+  pythonPath = [ python3.pkgs.libxml2 ];
++  depsBuildBuild = [
++    pkg-config
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+     gettext
+     python3
+-    gobject-introspection
+     makeWrapper
+     glib
+     gi-docgen
+@@ -58,7 +65,11 @@ stdenv.mkDerivation rec {
+     libxslt
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+-  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
++  ] ++ lib.optionals stdenv.isDarwin [
++    fixDarwinDylibNames
++  ] ++ lib.optionals withIntrospection [
++    gobject-introspection
++  ];
  
-   postFixup = ''
-     wrapPythonPrograms
+   propagatedBuildInputs = [
+     glib
+@@ -69,7 +80,7 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dgtk_doc=${lib.boolToString withGtkDoc}"
+-    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
++    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+     "-Dgio_sniffing=false"
+   ];
+ 
