@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: Fix thread cleanup and execute
-Date: Fri, 22 Oct 2021 12:38:39 +0000
-Message-ID: <142560.rc734502940@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 12:41:06 +0000
+Message-ID: <142560.rc734504694@nixpkgs.nixlore.dev>
 In-Reply-To: <142560.rc734499382@nixpkgs.nixlore.dev>
 References: <142560@nixpkgs.nixlore.dev> <142560.rc734499382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142560#discussion_r734502940
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142560#discussion_r734504694
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            chunk = self.shell.recv(4096)
 >              output += chunk
 
-As a "solution" we could split this into two commands:
-```python
-f"( set -euo pipefail; {command} ); echo "$?" > /.nixos-test-runner-exit-code\n"
-"cat /.nixos-test-runner-exit-code"
-```
-
-This way we can get rid of the entire matching stuff
+If we do that, we could just use `echo $?` as the second command.
