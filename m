@@ -1,65 +1,33 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/27] libgudev: enable strictDeps
-Date: Fri, 22 Oct 2021 20:11:40 +0000
-Message-ID: <142602.patch.6e08facfa0fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/27] dconf: fix build with strictDeps
+Date: Fri, 22 Oct 2021 20:11:41 +0000
+Message-ID: <142602.patch.c61af8ad4444@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/6e08facfa0fb7c644fa49310da9d86a5e01c5bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/c61af8ad4444cc9991b3d1031a29eb1d06fe444b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libgudev: make gobject-introspection conditional to fix binfmt cross-compile
 ---
- pkgs/development/libraries/libgudev/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/dconf/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index 87061ae6559a..6a63947c8a57 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -5,9 +5,10 @@
- , ninja
- , udev
- , glib
--, gobject-introspection
- , gnome
- , vala
-+, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
-+, gobject-introspection
- }:
+diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
+index 550940f5a1e7..a5879011697b 100644
+--- a/pkgs/development/libraries/dconf/default.nix
++++ b/pkgs/development/libraries/dconf/default.nix
+@@ -52,6 +52,10 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=${lib.boolToString (!isCross)}" # gtk-doc does do some gobject introspection, which doesn't yet cross-compile.
+   ] ++ lib.optional isCross "-Dvapi=false";
  
- stdenv.mkDerivation rec {
-@@ -21,12 +22,18 @@ stdenv.mkDerivation rec {
-     sha256 = "1al6nr492nzbm8ql02xhzwci2kwb1advnkaky3j9636jf08v41hd";
-   };
- 
-+  strictDeps = true;
++  checkInputs = [
++    dbus # for dbus-daemon
++  ];
 +
-+  depsBuildBuild = [ pkg-config ];
-+
-   nativeBuildInputs = [
-     pkg-config
--    gobject-introspection
-     meson
-     ninja
-     vala
-+    glib # for glib-mkenums needed during the build
-+  ] ++ lib.optionals withIntrospection [
-+    gobject-introspection
-   ];
+   doCheck = !stdenv.isAarch32 && !stdenv.isAarch64 && !stdenv.isDarwin;
  
-   buildInputs = [
-@@ -37,8 +44,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway
-     "-Dtests=disabled"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dintrospection=disabled"
-     "-Dvapi=disabled"
-   ];
- 
+   postPatch = ''
