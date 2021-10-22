@@ -1,34 +1,57 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hilbish: 0.6.0 -> 0.6.1
-Date: Fri, 22 Oct 2021 04:24:33 +0000
-Message-ID: <142533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hilbish: 0.6.0 -> 0.6.1
+Date: Fri, 22 Oct 2021 04:24:34 +0000
+Message-ID: <142533.patch.72fb35ebfbc4@nixpkgs.nixlore.dev>
+In-Reply-To: <142533@nixpkgs.nixlore.dev>
+References: <142533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142533/commits/72fb35ebfbc48b092732ddaf89b6bbb0041c32db
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142533
-base-commit: 4e83abb0cbb325c2b72ec1da634b00bd26ef91f4
+ pkgs/shells/hilbish/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
+index a4a54e45c636..f7e33b88cecc 100644
+--- a/pkgs/shells/hilbish/default.nix
++++ b/pkgs/shells/hilbish/default.nix
+@@ -2,26 +2,25 @@
+ 
+ buildGoModule rec {
+   pname = "hilbish";
+-  version = "0.6.0";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Rosettea";
+     repo = "Hilbish";
+     rev = "v${version}";
+-    sha256 = "sha256-ACHHHGT3VGnvZVi1UZb57+g/slcld5e3bh+DDhUVVpQ=";
++    sha256 = "sha256-3qU1gQSWxyKgQcHgT61Q+n6u0rGU0vqTdT/VwMN20yw=";
+     fetchSubmodules = true;
+   };
+ 
+-  vendorSha256 = "sha256-SVGPMFpQjVOWCfiPpEmqhp6MEO0wqeyAZVyeNmTuXl0=";
++  vendorSha256 = "sha256-xnq0CEfz9uVpDkqY5/Sw9O5uMTHV74vQBXrav3bbH7E=";
+ 
+   buildInputs = [ readline ];
+ 
+-  ldflags = [ "-s" "-w" ];
+-
+-  postPatch = ''
+-    substituteInPlace vars_linux.go \
+-      --replace "/usr/share" "${placeholder "out"}/share/"
+-  '';
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.dataDir=${placeholder "out"}/share/hilbish"
++  ];
+ 
+   postInstall = ''
+     mkdir -p "$out/share/hilbish"
