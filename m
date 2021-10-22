@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: fix build
-Date: Fri, 22 Oct 2021 08:00:58 +0000
-Message-ID: <142544.c949383280@nixpkgs.nixlore.dev>
-In-Reply-To: <142544@nixpkgs.nixlore.dev>
-References: <142544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby_2_6, rubyPackages_2_6: drop unused package
+Date: Fri, 22 Oct 2021 08:01:46 +0000
+Message-ID: <142414.r786541794@nixpkgs.nixlore.dev>
+In-Reply-To: <142414@nixpkgs.nixlore.dev>
+References: <142414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142544#issuecomment-949383280
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142414#pullrequestreview-786541794
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- swift
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
