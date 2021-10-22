@@ -1,37 +1,37 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: binance
-Date: Fri, 22 Oct 2021 22:11:47 +0000
-Message-ID: <142603.c949987506@nixpkgs.nixlore.dev>
-In-Reply-To: <142603@nixpkgs.nixlore.dev>
-References: <142603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.teslajsonpy: 1.2.0 -> 1.2.1
+Date: Fri, 22 Oct 2021 22:12:01 +0000
+Message-ID: <142610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142603#issuecomment-949987506
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142610
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I am trying to package this one, but I'm still stuck at finding what might cause this:
+###### Motivation for this change
+Update to latest upstream release 1.2.1
 
-```
-·> ./result/bin/binance
-┌─────────────────────┬───────────────────────────────────────────────────┐
-│       (index)       │                      Values                       │
-├─────────────────────┼───────────────────────────────────────────────────┤
-│      UserData       │           '/home/bjorn/.config/Binance'           │
-│     Store.json      │   '/home/bjorn/.config/Binance/app-store.json'    │
-│ simple-storage.json │ '/home/bjorn/.config/Binance/simple-storage.json' │
-│   Micro app store   │   '/home/bjorn/.config/Binance/MicroAppStorage'   │
-│         Log         │        '/home/bjorn/.config/Binance/logs'         │
-└─────────────────────┴───────────────────────────────────────────────────┘
-(node:898737) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 web-contents-created listeners added to [App]. Use emitter.setMaxListeners() to increase limit
-(Use `electron --trace-warnings ...` to show where the warning was created)
-[898784:1022/172645.588251:ERROR:sandbox_linux.cc(374)] InitializeSandbox() called with multiple threads in process gpu-process.
-(node:898737) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 did-stop-loading listeners added to [EventEmitter]. Use emitter.setMaxListeners() to increase limit
-```
+Change log: https://github.com/zabuldon/teslajsonpy/releases/tag/v1.2.1
 
-A window is showing on the dock, but there is nothing.
-![Screenshot from 2021-10-22 17-28-03](https://user-images.githubusercontent.com/8378365/138533225-83e5a162-7881-4304-b1c5-0d159c7e757b.png)
+###### Things done
 
-EDIT: Found it is an Electron application. Still not working, but at least it's not a core dumped error.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142610
+base-commit: f554a35bb9c72ac839a1d1f7bb377a075b06b95d
