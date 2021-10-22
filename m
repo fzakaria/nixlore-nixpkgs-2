@@ -1,24 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby_2_6, rubyPackages_2_6: drop unused package
-Date: Fri, 22 Oct 2021 07:50:16 +0000
-Message-ID: <142414.rc734312607@nixpkgs.nixlore.dev>
-In-Reply-To: <142414.rc734064370@nixpkgs.nixlore.dev>
-References: <142414@nixpkgs.nixlore.dev> <142414.rc734064370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.55.0 -> 1.56.0
+Date: Fri, 22 Oct 2021 07:51:59 +0000
+Message-ID: <142515.rc734313752@nixpkgs.nixlore.dev>
+In-Reply-To: <142515.patch.6594da569b74@nixpkgs.nixlore.dev>
+References: <142515@nixpkgs.nixlore.dev> <142515.patch.6594da569b74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142414#discussion_r734312607
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142515#discussion_r734313752
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -802,7 +802,9 @@ mapAliases ({
->    ruby_2_5_0 = throw "ruby_2_5_0 was deprecated on 2018-02-13: use a newer version of ruby";
->    rubyPackages_2_4 = throw "rubyPackages_2_4 was deprecated in 2019-12: use a newer version of rubyPackages instead";
->    ruby_2_5 = throw "ruby_2_5 was deprecated in 2021-02: use a newer version of ruby";
-> +  ruby_2_6 = throw "ruby_2_6 was deprecated in 2021-10: use a newer version of ruby";
->    rubyPackages_2_5 = throw "rubyPackages_2_5 was deprecated in 2021-02: use a newer version of rubyPackages instead";
-> +  rubyPackages_2_6 = throw "rubyPackages_2_6 was deprecated in 2021-10: use a newer version of rubyPackages instead";
+> diff --git a/pkgs/development/compilers/rust/1_56.nix b/pkgs/development/compilers/rust/1_56.nix
+> @@ -20,12 +20,12 @@
+>  } @ args:
+>  
+>  import ./default.nix {
+> -  rustcVersion = "1.55.0";
+> -  rustcSha256 = "07l28f7grdmi65naq71pbmvdd61hwcpi40ry7kp7dy7m233rldxj";
+> +  rustcVersion = "1.56.0";
+> +  rustcSha256 = "sha256-zQ/XLWmN6zABwY4PS/gmHY+GQgCX7vlMo6H+BH8t9D8=";
 
-Sounds good. I initially followed presence of existing aliases. Dropped new aliases in the first commit, dropped existing versioned aliases in this commit.
+Can we please keep the base32 hash, please?
+
+It is `0gzl5mzh9zm1ld6gkvlp0118d3qx4vw4n3wfq40k1swdd4nxf3yd` in https://github.com/NixOS/nixpkgs/pull/142521 and https://github.com/NixOS/nixpkgs/pull/142542
