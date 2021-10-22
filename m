@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: qemu-5.1.0: 3 advisories [6.0]
-Date: Thu, 21 Oct 2021 23:24:05 +0000
-Message-ID: <120411.closed.1634858645@nixpkgs.nixlore.dev>
-In-Reply-To: <120411@nixpkgs.nixlore.dev>
-References: <120411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: darwin support
+Date: Fri, 22 Oct 2021 09:07:16 +0000
+Message-ID: <120527.c949431146@nixpkgs.nixlore.dev>
+In-Reply-To: <120527@nixpkgs.nixlore.dev>
+References: <120527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120411
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120527#issuecomment-949431146
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
