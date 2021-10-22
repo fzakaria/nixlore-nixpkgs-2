@@ -1,38 +1,35 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/27] sway: fix binfmt cross-compilation
-Date: Fri, 22 Oct 2021 20:11:45 +0000
-Message-ID: <142602.patch.5186e88eb343@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] gi-docgen: fix cross by adding python3 to depsBuildBuild
+Date: Fri, 22 Oct 2021 20:11:46 +0000
+Message-ID: <142602.patch.e83600ad021e@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/5186e88eb34310fd066bc29683bbb50ee8b004a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/e83600ad021e7f4dd1f805aebdb0cd60c92c706e
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+adding python3 to nativeBuildInputs is not enough as it still uses the
+aarch64 python for the build
 ---
- pkgs/applications/window-managers/sway/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/tools/documentation/gi-docgen/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index fb0cb31fad57..8267c0573ea5 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -35,8 +35,14 @@ stdenv.mkDerivation rec {
-     echo -e '\ninclude /etc/sway/config.d/*' >> config.in
-   '';
- 
-+  strictDeps = true;
-+
-+  # Pkg-config binary for machine MachineChoice.BUILD not found. Giving up.
-+  # has to be in both depsBuildBuild and nativeBuildInputs
-+  depsBuildBuild = [ pkg-config scdoc ];
-+
-   nativeBuildInputs = [
--    meson ninja pkg-config wayland-scanner scdoc
-+    meson ninja pkg-config wayland-scanner
+diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
+index ac715147dc3f..05b7aac82c17 100644
+--- a/pkgs/development/tools/documentation/gi-docgen/default.nix
++++ b/pkgs/development/tools/documentation/gi-docgen/default.nix
+@@ -29,6 +29,10 @@ python3.pkgs.buildPythonApplication rec {
+     })
    ];
  
-   buildInputs = [
++  depsBuildBuild = [
++    python3
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
