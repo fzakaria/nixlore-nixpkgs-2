@@ -1,33 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Thu, 21 Oct 2021 22:21:03 +0000
-Message-ID: <141240.rc734084344@nixpkgs.nixlore.dev>
-In-Reply-To: <141240.rc734027742@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev> <141240.rc734027742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nzyme: init at 1.1.1
+Date: Fri, 22 Oct 2021 05:04:31 +0000
+Message-ID: <141480.rc734236715@nixpkgs.nixlore.dev>
+In-Reply-To: <141480.rc731846826@nixpkgs.nixlore.dev>
+References: <141480@nixpkgs.nixlore.dev> <141480.rc731846826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#discussion_r734084344
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141480#discussion_r734236715
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-> @@ -273,41 +288,34 @@ in {
+> diff --git a/pkgs/servers/web-apps/nzyme/default.nix b/pkgs/servers/web-apps/nzyme/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
->          ExecStart = lib.escapeShellArgs ([
-> -          "${openldap}/libexec/slapd" "-u" cfg.user "-g" cfg.group "-F" configDir
-> +          "${openldap}/libexec/slapd" "-d" "0" "-F" configDir
->            "-h" (lib.concatStringsSep " " cfg.urlList)
->          ]);
-> -        Type = "forking";
-> -        PIDFile = cfg.settings.attrs.olcPidFile;
-> +        StateDirectory = [ "openldap/slapd.d" ] ++ additionalStateDirectories;
+> +stdenv.mkDerivation rec {
+> +    pname = "nzyme";
+> +    version = "1.1.1";
+> +
+> +    builder = ./builder.sh;
+> +
+> +    src = fetchurl {
+> +        url = "https://assets.nzyme.org/releases/${pname}-${version}.jar";
 
-It depends... when an application manages its own configuration we often call that "state" in NixOS land.
-
-This module allows either the application or NixOS to manage the configuration (and maybe both?)
-
-One argument for using `StateDirectory` is that the ownership allows you to run the application as non root entirely - `ConfigurationDirectory` does not allow this.
-
-Good points on both side.
+This is my mistake. so please follow @SuperSandro2000 's suggestion.
