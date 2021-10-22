@@ -1,42 +1,55 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] docbook2x: fix building with strictDeps
-Date: Fri, 22 Oct 2021 20:11:35 +0000
-Message-ID: <142602.patch.49ec8f97457d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] git: fix build with strictDeps
+Date: Fri, 22 Oct 2021 20:11:36 +0000
+Message-ID: <142602.patch.e7dbe3bd2017@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/49ec8f97457d6f253b85350380686465c823479f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/e7dbe3bd201795aeea8ceb09e49d678ab83fe0a0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-output checked with diffoscope
 ---
- pkgs/tools/typesetting/docbook2x/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/git/default.nix     | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/docbook2x/default.nix b/pkgs/tools/typesetting/docbook2x/default.nix
-index aac992552d31..42ac92698b0d 100644
---- a/pkgs/tools/typesetting/docbook2x/default.nix
-+++ b/pkgs/tools/typesetting/docbook2x/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, lib, stdenv, texinfo, perlPackages
- , groff, libxml2, libxslt, gnused, libiconv, opensp
--, docbook_xml_dtd_43
-+, docbook_xml_dtd_43, bash
- , makeWrapper }:
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 156bf1fb3cd5..61d5225621b2 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -1,7 +1,7 @@
+ { fetchurl, lib, stdenv, buildPackages
+ , curl, openssl, zlib, expat, perlPackages, python3, gettext, cpio
+ , gnugrep, gnused, gawk, coreutils # needed at runtime by git-filter-branch etc
+-, openssh, pcre2
++, openssh, pcre2, bash
+ , asciidoc, texinfo, xmlto, docbook2x, docbook_xsl, docbook_xml_dtd_45
+ , libxslt, tcl, tk, makeWrapper, libiconv
+ , svnSupport, subversionClient, perlLibs, smtpPerlLibs
+@@ -73,7 +73,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ gettext perlPackages.perl makeWrapper ]
+     ++ lib.optionals withManual [ asciidoc texinfo xmlto docbook2x
+          docbook_xsl docbook_xml_dtd_45 libxslt ];
+-  buildInputs = [curl openssl zlib expat cpio libiconv]
++  buildInputs = [ curl openssl zlib expat cpio libiconv bash ]
+     ++ lib.optionals perlSupport [ perlPackages.perl ]
+     ++ lib.optionals guiSupport [tcl tk]
+     ++ lib.optionals withpcre2 [ pcre2 ]
+@@ -84,11 +84,12 @@ stdenv.mkDerivation {
+   NIX_LDFLAGS = lib.optionalString (stdenv.cc.isGNU && stdenv.hostPlatform.libc == "glibc") "-lgcc_s"
+               + lib.optionalString (stdenv.isFreeBSD) "-lthr";
  
- stdenv.mkDerivation rec {
-@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
-   # writes its output to stdout instead of creating a file.
-   patches = [ ./db2x_texixml-to-stdout.patch ];
+-  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++  configureFlags = [
++    "ac_cv_prog_CURL_CONFIG=${lib.getDev curl}/bin/curl-config"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "ac_cv_fread_reads_directories=yes"
+     "ac_cv_snprintf_returns_bogus=no"
+     "ac_cv_iconv_omits_bom=no"
+-    "ac_cv_prog_CURL_CONFIG=${curl.dev}/bin/curl-config"
+   ];
  
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ texinfo groff libxml2 libxslt opensp libiconv ]
-+  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt ];
-+  buildInputs = [ groff libxml2 opensp libiconv bash ]
-     ++ (with perlPackages; [ perl XMLSAX XMLParser XMLNamespaceSupport ]);
- 
-   postConfigure = ''
+   preBuild = ''
