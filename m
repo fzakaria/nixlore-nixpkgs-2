@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.age: use latest bison
-Date: Fri, 22 Oct 2021 22:00:49 +0000
-Message-ID: <142451.c949982866@nixpkgs.nixlore.dev>
-In-Reply-To: <142451@nixpkgs.nixlore.dev>
-References: <142451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: add OpenGL to runpath
+Date: Fri, 22 Oct 2021 22:58:43 +0000
+Message-ID: <142524.merged.1634943523@nixpkgs.nixlore.dev>
+In-Reply-To: <142524@nixpkgs.nixlore.dev>
+References: <142524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142451#issuecomment-949982866
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142524
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me on macos 10.15 and nixos x86_64. Can't really test it though.
+Merged into master as 8a4a0a7669e16ea8b7fde0b2b00ff6ad8cf0ca45.
