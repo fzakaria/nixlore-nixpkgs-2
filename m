@@ -1,31 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anewer: init at 0.1.6
-Date: Fri, 22 Oct 2021 17:10:17 +0000
-Message-ID: <142592.rc734713308@nixpkgs.nixlore.dev>
-In-Reply-To: <142592.patch.7db7784f5176@nixpkgs.nixlore.dev>
-References: <142592@nixpkgs.nixlore.dev> <142592.patch.7db7784f5176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Linux bump default LLVM to 11
+Date: Fri, 22 Oct 2021 17:22:49 +0000
+Message-ID: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142592#discussion_r734713308
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/anewer/default.nix b/pkgs/tools/text/anewer/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "sha256-LJ0l5CZM5NqdbCZe4ELkYf9EkKyBxL/LrNmFy+JS6gM=";
-> +
-> +  meta = with lib; {
-> +    description = "Append lines from stdin to a file if they don't already exist in the file";
-> +    homepage = "https://github.com/ysf/anewer";
-> +    license = licenses.gpl3Only;
+###### Motivation for this change
 
-License seems to be `GPLv3+` according to [README](https://github.com/ysf/anewer/blob/main/README.md#license).
+#126411 bumps the default version of LLVM for x86_64 Darwin, which is tied to the stdenv. This brings it in line with aarch64-darwin but takes it out of sync with the default LLVM for Linux. This is not ideal because fixes for one LLVM version could introduce failures for another version, which would require introducing branching on the LLVM version to resolve.
 
-```suggestion
-    license = licenses.gpl3Plus;
-```
+This PR builds on #126411 and is currently mostly to get a Hydra evaluation for Linux to see how much work bumping would take.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142593
+base-commit: 1359b15b13705748b2d70c7ee5323d85d5fee87e
