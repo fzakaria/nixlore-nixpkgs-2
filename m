@@ -1,83 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] oggvideotools: init at 0.9.1
-Date: Fri, 22 Oct 2021 22:26:13 +0000
-Message-ID: <142612.patch.6fdc3e6a7c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] enjarify: init at 1.0.3
+Date: Fri, 22 Oct 2021 22:26:14 +0000
+Message-ID: <142612.patch.bc4417cdca64@nixpkgs.nixlore.dev>
 In-Reply-To: <142612@nixpkgs.nixlore.dev>
 References: <142612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142612/commits/6fdc3e6a7c04865b59f7c3e28d4eb16818cb7da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142612/commits/bc4417cdca640090bc55e9b7b9b7e7f72c92d764
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/oggvideotools/default.nix     | 26 +++++++++++++++++++
- .../misc/oggvideotools/fix-compile.patch      | 10 +++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/misc/oggvideotools/default.nix
- create mode 100644 pkgs/tools/misc/oggvideotools/fix-compile.patch
+ pkgs/tools/misc/enjarify/default.nix | 35 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/enjarify/default.nix
 
-diff --git a/pkgs/tools/misc/oggvideotools/default.nix b/pkgs/tools/misc/oggvideotools/default.nix
+diff --git a/pkgs/tools/misc/enjarify/default.nix b/pkgs/tools/misc/enjarify/default.nix
 new file mode 100644
-index 000000000000..2780354aa0e6
+index 000000000000..13808b91d051
 --- /dev/null
-+++ b/pkgs/tools/misc/oggvideotools/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchurl, cmake, pkg-config, boost, gd, libogg, libtheora, libvorbis }:
++++ b/pkgs/tools/misc/enjarify/default.nix
+@@ -0,0 +1,35 @@
++{ lib, stdenv, fetchFromGitHub, python3, runtimeShell }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "oggvideotools";
-+  version = "0.9.1";
++  pname = "enjarify";
++  version = "1.0.3";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/oggvideotools/oggvideotools/oggvideotools-${version}/oggvideotools-${version}.tar.bz2";
-+    sha256 = "sha256-2dv3iXt86phhIgnYC5EnRzyX1u5ssNzPwrOP4+jilSM=";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-VDBC5n2jWLNJsilX+PV1smL5JeBDj23jYFRwdObXwYs=";
 +  };
 +
-+  patches = [
-+    ./fix-compile.patch
-+  ];
++  installPhase = ''
++    pypath="$out/${python3.sitePackages}"
++    mkdir -p $out/bin $pypath
++    mv enjarify $pypath
 +
-+  nativeBuildInputs = [ cmake pkg-config ];
++    cat << EOF > $out/bin/enjarify
++    #!${runtimeShell}
++    export PYTHONPATH=$pypath
++    exec ${python3.interpreter} -O -m enjarify.main "\$@"
++    EOF
++    chmod +x $out/bin/enjarify
++  '';
 +
-+  buildInputs = [ boost gd libogg libtheora libvorbis ];
++  buildInputs = [ ];
 +
 +  meta = with lib; {
-+    description = "Toolbox for manipulating and creating Ogg video files";
-+    homepage = "http://www.streamnik.de/oggvideotools.html";
-+    license = licenses.gpl2Only;
++    description = "Tool for translating Dalvik bytecode to equivalent Java bytecode";
++    homepage = "https://github.com/google/enjarify/";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/oggvideotools/fix-compile.patch b/pkgs/tools/misc/oggvideotools/fix-compile.patch
-new file mode 100644
-index 000000000000..65c3dd6a2351
---- /dev/null
-+++ b/pkgs/tools/misc/oggvideotools/fix-compile.patch
-@@ -0,0 +1,10 @@
-+--- oggvideotools-0.9.1/src/base/test/decoderTest.cpp	2016-09-05 10:35:14.000000000 +0200
-++++ oggvideotools-0.9.1/src/base/test/decoderTest.cpp	2021-10-22 22:42:48.980473419 +0200
-+@@ -5,6 +5,7 @@
-+ #include "oggDecoder.h"
-+ #include <vector>
-+ #include <iostream>
-++#include <cstring>
-+ 
-+ int main(int argc, char* argv[])
-+ {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aa996e5adfb0..53f44d0a32cb 100644
+index 53f44d0a32cb..f47f3b389d0c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1269,6 +1269,8 @@ with pkgs;
+@@ -1626,6 +1626,8 @@ with pkgs;
  
-   artyFX = callPackage ../applications/audio/artyFX {};
+   enchive = callPackage ../tools/security/enchive { };
  
-+  oggvideotools = callPackage ../tools/misc/oggvideotools { };
++  enjarify = callPackage ../tools/misc/enjarify { };
 +
-   owl-lisp = callPackage ../development/compilers/owl-lisp {};
+   enpass = callPackage ../tools/security/enpass { };
  
-   ascii = callPackage ../tools/text/ascii { };
+   esbuild = callPackage ../development/tools/esbuild { };
