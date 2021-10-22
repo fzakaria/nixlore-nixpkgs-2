@@ -1,49 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_2_7, ruby_3_0: use latest bison, not outdated bison_3_5
-Date: Fri, 22 Oct 2021 19:03:06 +0000
-Message-ID: <142598.patch.281f0f457602@nixpkgs.nixlore.dev>
-In-Reply-To: <142598@nixpkgs.nixlore.dev>
-References: <142598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtxclient: fix compilation with olm-3.2.6
+Date: Fri, 22 Oct 2021 19:05:33 +0000
+Message-ID: <142587.r787185350@nixpkgs.nixlore.dev>
+In-Reply-To: <142587@nixpkgs.nixlore.dev>
+References: <142587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142598/commits/281f0f457602b4087cf38d8c3ff15728919fb10f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142587#pullrequestreview-787185350
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream ported to latest bison starting frun ruby-2.7.
-While at it use latest autoconf-2.70 as well.
----
- pkgs/top-level/all-packages.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc6fa973a14f..29f38e5448ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13503,8 +13503,6 @@ with pkgs;
-   inherit (callPackage ../development/interpreters/ruby {
-     inherit (darwin) libiconv libobjc libunwind;
-     inherit (darwin.apple_sdk.frameworks) Foundation;
--    autoreconfHook = buildPackages.autoreconfHook269;
--    bison = buildPackages.bison_3_5;
-   })
-     ruby_2_7
-     ruby_3_0;
-@@ -13950,15 +13948,6 @@ with pkgs;
- 
-   bison = callPackage ../development/tools/parsing/bison { };
- 
--  # Ruby fails to build with current bison
--  bison_3_5 = bison.overrideAttrs (oldAttrs: rec {
--    version = "3.5.4";
--    src = fetchurl {
--      url = "mirror://gnu/${oldAttrs.pname}/${oldAttrs.pname}-${version}.tar.gz";
--      sha256 = "0a2cbrqh7mgx2dwf5qm10v68iakv1i0dqh9di4x5aqxsz96ibpf0";
--    };
--  });
--
-   bisoncpp = callPackage ../development/tools/parsing/bisonc++ { };
- 
-   black = with python3Packages; toPythonApplication black;
+On master with sandboxing enabled with x86_64:
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/142587
+
+2 packages built:
+mtxclient nheko
+```
+
+lgtm :+1:
+
+Reviewed-by: pstn <pstn@users.noreply.github.com>
