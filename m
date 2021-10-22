@@ -1,17 +1,23 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r-documentation: discuss hydra builds
-Date: Fri, 22 Oct 2021 06:07:07 +0000
-Message-ID: <141229.c949313810@nixpkgs.nixlore.dev>
-In-Reply-To: <141229@nixpkgs.nixlore.dev>
-References: <141229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
+Date: Fri, 22 Oct 2021 08:41:33 +0000
+Message-ID: <141240.rc734348654@nixpkgs.nixlore.dev>
+In-Reply-To: <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
+References: <141240@nixpkgs.nixlore.dev> <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141229#issuecomment-949313810
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#discussion_r734348654
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the maintainer approach. Then we don't argue about "core"/"non-core". There is either a maintainer for a package, and they are responsible for either fixing it or marking it broken, or the package is unmaintained, and users can go through the matrix chat/github issues if they need an unmaintained package that isn't building. On a really good day, they might even become the maintainer of that package. I would be happy to be a maintainer of packages I am using anyway.
+> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+> @@ -102,7 +109,7 @@ in {
+>            # objectClass is case-insensitive, so don't need to capitalize ${database}
+>            objectClass = [ "olcdatabaseconfig" "olc${database}config" ];
+>            olcDatabase = "{1}${database}";
+> -          olcDbDirectory = lib.mkDefault "/var/db/openldap";
+> +          olcDbDirectory = lib.mkDefault "/var/lib/openldap/slapd.d";
 
-@jbedo, is it much work to set up maintainers?
+I would use `stateVersion` here to keep the old default for old nixos installations.
