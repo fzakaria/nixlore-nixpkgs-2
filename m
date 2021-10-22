@@ -1,27 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
-Date: Fri, 22 Oct 2021 13:06:24 +0000
-Message-ID: <141794.rc734523793@nixpkgs.nixlore.dev>
-In-Reply-To: <141794.rc734459374@nixpkgs.nixlore.dev>
-References: <141794@nixpkgs.nixlore.dev> <141794.rc734459374@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 13:07:36 +0000
+Message-ID: <141794.c949615260@nixpkgs.nixlore.dev>
+In-Reply-To: <141794@nixpkgs.nixlore.dev>
+References: <141794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734523793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#issuecomment-949615260
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-> @@ -87,22 +108,60 @@ stdenv.mkDerivation rec {
-> [...]
-> +    #vecLib # Missing: https://pypi.org/project/vecLib/
-> +    zstandard
-> +    zstd
-> +  ]);
-> +
->    postInstall = ''
-> -    wrapProgram $out/bin/grass76 \
-> +    wrapProgram $out/bin/grass78 \
+> Please don't remove displaycal. It works fine and I need it to color calibrate my display.
 
-Done
+@peti I have restored `displaycal`, `wxPython_3`, `pillow`.
+
+This ideally should be solved on upstream. If this application is important to you, consider fixing it on upstream. (Forking, crowdsourcing, etc.)
