@@ -1,31 +1,21 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] gnss-sdr: mention update issue
-Date: Fri, 22 Oct 2021 10:23:10 +0000
-Message-ID: <142557.patch.e038cc7ff177@nixpkgs.nixlore.dev>
-In-Reply-To: <142557@nixpkgs.nixlore.dev>
-References: <142557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pth: disable parallel building
+Date: Fri, 22 Oct 2021 10:45:28 +0000
+Message-ID: <142558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557/commits/e038cc7ff1778211d7c6ca247ac142b4f389233b
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142558
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnss-sdr/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Manually written makefile relies on correct dependencies specificed
+explicitly in the Makefile. Unfortunately they at least lack dependency
+on common pre-generated 'pth_p.h' file.
 
-diff --git a/pkgs/applications/radio/gnss-sdr/default.nix b/pkgs/applications/radio/gnss-sdr/default.nix
-index 894b23eb6145..479b3b641cd3 100644
---- a/pkgs/applications/radio/gnss-sdr/default.nix
-+++ b/pkgs/applications/radio/gnss-sdr/default.nix
-@@ -22,6 +22,8 @@
- 
- gnuradio3_8.pkgs.mkDerivation rec {
-   pname = "gnss-sdr";
-+  # There's an issue with cpufeatures on 0.0.15, see:
-+  # https://github.com/NixOS/nixpkgs/pull/142557#issuecomment-950217925
-   version = "0.0.13";
- 
-   src = fetchFromGitHub {
+Let's disable parallel build explicitly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142558
+base-commit: 992ecc024f8eb68ee59eed8e347b738e43f5ebf0
