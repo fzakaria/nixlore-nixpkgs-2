@@ -1,72 +1,34 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/27] ghostscript: fix cross-compile
-Date: Fri, 22 Oct 2021 20:11:48 +0000
-Message-ID: <142602.patch.75fd86fb25a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] perlPackages.ExtUtilsPkgConfig: fix cross-compiling
+Date: Fri, 22 Oct 2021 20:11:49 +0000
+Message-ID: <142602.patch.04e17c10b8aa@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/75fd86fb25a09c14806e5642dcd293a8fdaf0f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/04e17c10b8aac65db4a77c192f1a7377db5ddc37
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zlib has to be in nativeBuildInputs too because its run during the
-build, i think.
 ---
- pkgs/misc/ghostscript/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/top-level/perl-packages.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 676c24b3f7d0..92223d30f95e 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -1,6 +1,6 @@
- { config, stdenv, lib, fetchurl, pkg-config, zlib, expat, openssl, autoconf
- , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
--, libiconv, ijs, lcms2, fetchpatch, callPackage
-+, libiconv, ijs, lcms2, fetchpatch, callPackage, bash, buildPackages
- , cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups ? null
- , x11Support ? cupsSupport, xlibsWrapper ? null # with CUPS, X11 only adds very little
- }:
-@@ -58,17 +58,27 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  nativeBuildInputs = [ pkg-config autoconf ];
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config autoconf zlib ]
-+    ++ lib.optional cupsSupport cups;
-+
-   buildInputs =
-     [ zlib expat openssl
-       libjpeg libpng libtiff freetype fontconfig libpaper jbig2dec
--      libiconv ijs lcms2
-+      libiconv ijs lcms2 bash
-     ]
-     ++ lib.optional x11Support xlibsWrapper
-     ++ lib.optional cupsSupport cups
-     ;
- 
-   preConfigure = ''
-+    # https://ghostscript.com/doc/current/Make.htm
-+    export CCAUX=$CC_FOR_BUILD
-+    ${lib.optionalString cupsSupport ''export CUPSCONFIG="${cups.dev}/bin/cups-config"''}
-+
-     # requires in-tree (heavily patched) openjpeg
-     rm -rf jpeg libpng zlib jasper expat tiff lcms2mt jbig2dec freetype cups/libs ijs
- 
-@@ -85,9 +95,6 @@ stdenv.mkDerivation rec {
-   ++ lib.optional x11Support "--with-x"
-   ++ lib.optionals cupsSupport [
-     "--enable-cups"
--    "--with-cups-serverbin=$(out)/lib/cups"
--    "--with-cups-serverroot=$(out)/etc/cups"
--    "--with-cups-datadir=$(out)/share/cups"
-   ];
- 
-   # make check does nothing useful
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index b5bd77cd156f..4a2e2dedcc43 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8032,6 +8032,11 @@ let
+     };
+     nativeBuildInputs = [ buildPackages.pkg-config ];
+     propagatedBuildInputs = [ pkgs.pkg-config ];
++    postPatch = ''
++      # no pkg-config binary when cross-compiling so the check fails
++      substituteInPlace Makefile.PL \
++        --replace "pkg-config" "$PKG_CONFIG"
++    '';
+     doCheck = false; # expects test_glib-2.0.pc in PKG_CONFIG_PATH
+     meta = {
+       homepage = "http://gtk2-perl.sourceforge.net";
