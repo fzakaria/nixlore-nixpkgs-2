@@ -1,42 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kona: 3.21 -> 20201009
-Date: Fri, 22 Oct 2021 07:39:13 +0000
-Message-ID: <142541.patch.a70f26a28a87@nixpkgs.nixlore.dev>
-In-Reply-To: <142541@nixpkgs.nixlore.dev>
-References: <142541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.55.0 -> 1.56.0
+Date: Fri, 22 Oct 2021 07:41:26 +0000
+Message-ID: <142542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142541/commits/a70f26a28a8724d195c4929778ab6449e362cb6d
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142542
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/kona/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/kona/default.nix b/pkgs/development/interpreters/kona/default.nix
-index 15ce9321a8d7..ff5929745baa 100644
---- a/pkgs/development/interpreters/kona/default.nix
-+++ b/pkgs/development/interpreters/kona/default.nix
-@@ -1,11 +1,14 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "kona";
--  version = "3.21";
--  src = fetchurl {
--    url = "https://github.com/kevinlawler/kona/archive/Win.${version}-64.tar.gz";
--    sha256 = "0c1yf3idqkfq593xgqb25r2ykmfmp83zzh3q7kb8095a069gvri3";
-+  version = "20201009";
-+
-+  src = fetchFromGitHub {
-+    owner = "kevinlawler";
-+    repo = "kona";
-+    rev = "Win64-${version}";
-+    sha256 = "0v252zds61y01cf29hxznz1zc1724vxmzy059k9jiri4r73k679v";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+###### Motivation for this change
+
++ version update (rust 2021 \o/)
++ use llvm_13 as this is the default now: https://github.com/rust-lang/rust/pull/87570
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142542
+base-commit: 22e732d03cc5b76dfd4c81f7dc523ad65a795d2b
