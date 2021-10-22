@@ -1,28 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Fri, 22 Oct 2021 11:12:18 +0000
-Message-ID: <141477.rc734448398@nixpkgs.nixlore.dev>
-In-Reply-To: <141477.patch.c319107a930f@nixpkgs.nixlore.dev>
-References: <141477@nixpkgs.nixlore.dev> <141477.patch.c319107a930f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hadoop: package rewrite and module improvements
+Date: Fri, 22 Oct 2021 11:25:34 +0000
+Message-ID: <141143.rc734456301@nixpkgs.nixlore.dev>
+In-Reply-To: <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
+References: <141143@nixpkgs.nixlore.dev> <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r734448398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r734456301
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/webui/update-web-deps.sh b/pkgs/servers/monitoring/prometheus/webui/update-web-deps.sh
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+> @@ -1,180 +1,95 @@
 > [...]
-> +
-> +    mkdir -p $OUTPUT_PATH
-> +    mv default.nix node-packages.nix package.json package-lock.json $OUTPUT_PATH
-> +}
-> +
-> +update $1 "web/ui/module/codemirror-promql" "codemirror-promql" ../../../../../development/node-packages/node-env.nix
-> +update $1 "web/ui/react-app" "webui" ../../../../../development/node-packages/node-env.nix
-> +
+> -          mvn package --offline -Dmaven.repo.local=$(cp -dpR ${fetched-maven-deps}/.m2 ./ && chmod +w -R .m2 && pwd)/.m2 ${mavenFlags}
+> -          # remove runtime dependency on $jdk/jre/lib/amd64/server/libjvm.so
+> -          patchelf --set-rpath ${lib.makeLibraryPath [glibc]} hadoop-dist/target/hadoop-${version}/lib/native/libhadoop.so.1.0.0
+> -          patchelf --set-rpath ${lib.makeLibraryPath [glibc]} hadoop-dist/target/hadoop-${version}/lib/native/libhdfs.so.0.0.0
+> -        '';
+> -        installPhase = "mv hadoop-dist/target/hadoop-${version} $out";
+> +let
+> +  common = {pname, version, untarDir? "${pname}-${version}", sha256, jdk, openssl, nativeLibs ? [ ], libPatches ? ""}:
 
 ```suggestion
+  common = { pname, version, untarDir ? "${pname}-${version}", sha256, jdk, openssl, nativeLibs ? [ ], libPatches ? "" }:
 ```
