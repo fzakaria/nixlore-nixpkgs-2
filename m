@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.55.0 -> 1.56.0
-Date: Fri, 22 Oct 2021 09:13:39 +0000
-Message-ID: <142515.c949438160@nixpkgs.nixlore.dev>
-In-Reply-To: <142515@nixpkgs.nixlore.dev>
-References: <142515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligo: 0.26.0 -> 0.27.0
+Date: Fri, 22 Oct 2021 09:22:54 +0000
+Message-ID: <142551.merged.1634894574@nixpkgs.nixlore.dev>
+In-Reply-To: <142551@nixpkgs.nixlore.dev>
+References: <142551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142515#issuecomment-949438160
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `fd` on `x86_64-darwin`.
+Merged into master as 6f0b0bb7028cf612298673bf6b5d453bcc7af965.
