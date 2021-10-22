@@ -1,39 +1,29 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Fri, 22 Oct 2021 04:07:07 +0000
-Message-ID: <142301.c949269207@nixpkgs.nixlore.dev>
-In-Reply-To: <142301@nixpkgs.nixlore.dev>
-References: <142301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.svgcairo: Add darwin-specific cpp flag back, re-organize patch locations
+Date: Fri, 22 Oct 2021 04:07:17 +0000
+Message-ID: <142492.rc734220634@nixpkgs.nixlore.dev>
+In-Reply-To: <142492.patch.9120d6ee6bfd@nixpkgs.nixlore.dev>
+References: <142492@nixpkgs.nixlore.dev> <142492.patch.9120d6ee6bfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-949269207
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142492#discussion_r734220634
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Now that the dependencies failing errors also pop up, argon2_cffi is failing: `armv6l-unknown-linux-gnueabihf-gcc: error: unrecognized command-line option ‘-msse2’`
-> >
-> >
-> > I wrote a patch to not build with that flag when cross-compiling, but now it's failing with this:
-> > ```
-> > > extras/libargon2/src/blake2/blamka-round-opt.h:23:10: fatal error: emmintrin.h: No such file or directory
-> >        >    23 | #include <emmintrin.h>
-> >        >       |          ^~~~~~~~~~~~~
-> > ```
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> >
-> > I'm pretty clueless, anyone got an idea?
->
-> this is useful for finding out what package a file is in https://github.com/bennofs/nix-index
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1273,21 +1273,14 @@ self: super: {
+> [...]
+> +  # This upstream MR fixes the linux build
+> +  # > https://github.com/gtk2hs/svgcairo/pull/10
+> +  # but removing `-D__attribute__(A)=` breaks darwin so we incorporate
+> +  # the changes there with another fix made necessary by `librsvg` update here:
+> +  # > https://github.com/NixOS/nixpkgs/commit/08fcd73d9dc9a28aa901210b259d9bfb3c228018
+> +  svgcairo = appendPatch super.svgcairo (pkgs.fetchpatch {
+> +    url = "https://github.com/dalpd/svgcairo/commit/92957713bfd6a9aa44bc4f9bc46f38e26ced1a79.patch";
+> +    sha256 = "10c5nqaray38xiqlckgfdr7ls657ib3s89b4ik20mszyq92pp9xh";
 
-I've tried, even after compiling `cmake` from scratch, and trying various packaging it still fails with that
+I'm not sure I follow exactly why all of this is necessary, but can you report this all upstream (or, even better, open a PR fixing this upstream)?  If any of this is Nixpkgs-specific (and doesn't make sense to report upstream), could you make that clear in this comment?
+
+It would be nice to have an upstream issue tracking all the changes that need to be made here, so that we know when we can remove this patch.
