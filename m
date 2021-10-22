@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Fri, 22 Oct 2021 11:11:55 +0000
-Message-ID: <141477.rc734448165@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 11:12:07 +0000
+Message-ID: <141477.rc734448287@nixpkgs.nixlore.dev>
 In-Reply-To: <141477.patch.c319107a930f@nixpkgs.nixlore.dev>
 References: <141477@nixpkgs.nixlore.dev> <141477.patch.c319107a930f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r734448165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r734448287
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,7 @@ Content-Transfer-Encoding: 8bit
 > +set -euo pipefail
 > +
 > +if [ "$#" -ne 1 ] || [[ "$1" == -* ]]; then
-> +        echo "Regenerates the npm dependency lock files for the prometheus package."
-> +        echo "Usage: $0 <git release tag>"
-> +        exit 1
 
 ```suggestion
-    echo "Regenerates the npm dependency lock files for the prometheus package."
-    echo "Usage: $0 <git release tag>"
-    exit 1
+if [[ "$#" -ne 1 || "$1" == -* ]]; then
 ```
