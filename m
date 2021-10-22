@@ -1,31 +1,69 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.svgcairo: Add darwin-specific cpp flag back, re-organize patch locations
-Date: Fri, 22 Oct 2021 12:20:17 +0000
-Message-ID: <142492.rc734490194@nixpkgs.nixlore.dev>
-In-Reply-To: <142492.rc734321726@nixpkgs.nixlore.dev>
-References: <142492@nixpkgs.nixlore.dev> <142492.rc734321726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Fri, 22 Oct 2021 13:01:56 +0000
+Message-ID: <142301.rc734520479@nixpkgs.nixlore.dev>
+In-Reply-To: <142301.rc733584257@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev> <142301.rc733584257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142492#discussion_r734490194
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#discussion_r734520479
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1273,22 +1273,21 @@ self: super: {
-> [...]
-> +    # `librsvg` version 2.51.0 renames a header and it recently got upgraded to 2.52.0 here:
-> +    # > https://github.com/NixOS/nixpkgs/commit/08fcd73d9dc9a28aa901210b259d9bfb3c228018
-> +    # which breaks the build, so we're putting a lower bound on 2.51.0 and renaming the
-> +    # said header with a patch.
-> +    (pkgs.fetchpatch {
-> +      url = "https://github.com/dalpd/svgcairo/commit/d1e0d7ae04c1edca83d5b782e464524cdda6ae85.patch";
-> +      sha256 = "1pq9ld9z67zsxj8vqjf82qwckcp69lvvnrjb7wsyb5jc6jaj3q0a";
-> +    })
+> diff --git a/pkgs/development/python-modules/reflink/default.nix b/pkgs/development/python-modules/reflink/default.nix
+> @@ -15,7 +15,9 @@ buildPythonPackage rec {
+>      sha256 = "sha256-ySU1gtskQTv9cDq/wbKkneePMbSQcjnyhumhkpoebjo=";
+>    };
+>  
+> -  propagatedBuildInputs = [ cffi pytest-runner ];
+> +  propagatedBuildInputs = [ pytest-runner cffi ];
 
-Yeah, sure; the way it currently is the bounds should be defined as:
-``` 
-pkgconfig-depends: librsvg-2.0 >= 2.16.0 && < 2.51.0
+I undid the patch for now
+
+This broke it:
 ```
-but that would break the build on nixpkgs so I'm opening a PR with the patch I used here and it's up to the maintainers if they want to upgrade.
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Executing setuptoolsBuildPhase
+WARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. I>
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5b776d0>: F>
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5b77100>: F>
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5b77f70>: F>
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5b98160>: F>
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x7ffff5b98310>: F>
+ERROR: Could not find a version that satisfies the requirement pytest-runner (from versions: none)
+ERROR: No matching distribution found for pytest-runner
+Traceback (most recent call last):
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/installer.py", line 75, in fetch_build_egg
+    subprocess.check_call(cmd)
+  File "/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/lib/python3.9/subprocess.py", line 373, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/bin/python3.9', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmpqw1j5fa0', '->
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/build/reflink-0.2.1/nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 34, in <module>
+    setup(
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/__init__.py", line 152, in setup
+    _install_setup_requires(attrs)
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/__init__.py", line 147, in _install_setup_requires
+    dist.fetch_build_eggs(dist.setup_requires)
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/dist.py", line 785, in fetch_build_eggs
+    resolved_dists = pkg_resources.working_set.resolve(
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/pkg_resources/__init__.py", line 766, in resolve
+    dist = best[req.key] = env.best_match(
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/pkg_resources/__init__.py", line 1051, in best_match
+    return self.obtain(req, installer)
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/pkg_resources/__init__.py", line 1063, in obtain
+    return installer(requirement)
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/dist.py", line 844, in fetch_build_egg
+    return fetch_build_egg(self, req)
+  File "/nix/store/lx1idldwxl3cayjp18qcfrngkj74zlka-python3.9-setuptools-57.2.0/lib/python3.9/site-packages/setuptools/installer.py", line 77, in fetch_build_egg
+    raise DistutilsError(str(e)) from e
+distutils.errors.DistutilsError: Command '['/nix/store/97w52ckcjnfiz89h3lh7zf1kysgfm2s8-python3-3.9.6/bin/python3.9', '-m', 'pip', '--disable-pip-version-check', 'wheel', '--no-deps', '-w', '/build/tmpqw1j5fa0', >
+```
