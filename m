@@ -1,43 +1,27 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligo: 0.26.0 -> 0.27.0
-Date: Fri, 22 Oct 2021 08:58:58 +0000
-Message-ID: <142551.patch.fd13396e16ea@nixpkgs.nixlore.dev>
-In-Reply-To: <142551@nixpkgs.nixlore.dev>
-References: <142551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-runner: Make less flakey
+Date: Fri, 22 Oct 2021 09:00:52 +0000
+Message-ID: <142498.rc734363041@nixpkgs.nixlore.dev>
+In-Reply-To: <142498.rc734360417@nixpkgs.nixlore.dev>
+References: <142498@nixpkgs.nixlore.dev> <142498.rc734360417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142551/commits/fd13396e16eaf700ef1746b968dcd2036c850785
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142498#discussion_r734363041
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -590,13 +590,13 @@ def execute(self, command: str) -> Tuple[int, str]:
+> [...]
+>          output = ""
+> -        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)")
+> +        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)", flags=re.DOTALL)
+>  
+>          while True:
+>              chunk = self.shell.recv(4096).decode(errors="ignore")
+> -            match = status_code_pattern.match(chunk)
+> +            match = status_code_pattern.match(output + chunk)
 
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index f9b8020c924c..9a6764191d63 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -6,16 +6,16 @@
- 
- coq.ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.26.0";
-+  version = "0.27.0";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
--    rev = "d48098c6724bc0a62170c2f9ff73c792c71c8452";
--    sha256 = "sha256-uu5985llYsi/9ExKZetk48FqU0sJQB1EirdT/pUw0DA=";
-+    rev = version;
-+    sha256 = "sha256-OUrjMlAWxTPs56ltMt0I/XR9GScD6upXU2arT99u8hk=";
-   };
- 
-   # The build picks this up for ligo --version
--  LIGO_VERSION=version;
-+  LIGO_VERSION = version;
- 
-   useDune2 = true;
- 
+It will if you have a lot of output
