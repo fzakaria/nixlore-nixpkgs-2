@@ -1,72 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.hvplot: remove unused inputs
-Date: Fri, 22 Oct 2021 08:42:37 +0000
-Message-ID: <142547.patch.f78568d24a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.param: enable tests
+Date: Fri, 22 Oct 2021 08:42:38 +0000
+Message-ID: <142547.patch.840f7a226938@nixpkgs.nixlore.dev>
 In-Reply-To: <142547@nixpkgs.nixlore.dev>
 References: <142547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547/commits/f78568d24a17accc07059d869068f44d86d88d54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547/commits/840f7a226938c33b443da6cb57cacb1d9e623454
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hvplot/default.nix         | 21 ++++---------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+ .../python-modules/param/default.nix          | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hvplot/default.nix b/pkgs/development/python-modules/hvplot/default.nix
-index 271b3923033c..22be0ff75c9f 100644
---- a/pkgs/development/python-modules/hvplot/default.nix
-+++ b/pkgs/development/python-modules/hvplot/default.nix
-@@ -1,18 +1,10 @@
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+index 3a812f17fe3b..23c9bc9c3933 100644
+--- a/pkgs/development/python-modules/param/default.nix
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -1,23 +1,29 @@
  { lib
-+, bokeh
  , buildPythonPackage
-+, colorcet
- , fetchPypi
--, bokeh
- , holoviews
- , pandas
--, pytest
--, parameterized
--, nbsmoke
+-, fetchPypi
 -, flake8
--, coveralls
--, xarray
--, networkx
--, streamz
--, colorcet
- , pythonImportsCheckHook
+-, nose
++, fetchFromGitHub
++, pytestCheckHook
  }:
  
-@@ -29,7 +21,6 @@ buildPythonPackage rec {
-     pythonImportsCheckHook
-   ];
+ buildPythonPackage rec {
+   pname = "param";
+   version = "1.12.0";
  
--  checkInputs = [ pytest parameterized nbsmoke flake8 coveralls xarray networkx streamz ];
-   propagatedBuildInputs = [
-     bokeh
-     colorcet
-@@ -37,11 +28,7 @@ buildPythonPackage rec {
-     pandas
-   ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-NdAoHI47623UafRv8LkXdSpUvtlNGwxWc0bHbQ/1nEo=";
++  src = fetchFromGitHub {
++    owner = "holoviz";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "02zmd4bwyn8b4q1l9jgddc70ii1i7bmynacanl1cvbr6la4v9b2c";
+   };
  
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
--
--  # many tests require a network connection
-+  # Many tests require a network connection
-   doCheck = false;
+-  checkInputs = [ flake8 nose ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # tests not included with pypi release
+-  doCheck = false;
++  postPatch = ''
++    # Version is not set properly
++    substituteInPlace setup.py \
++      --replace 'version=get_setup_version("param"),' 'version="${version}",'
++  '';
  
    pythonImportsCheck = [
-@@ -52,6 +39,6 @@ buildPythonPackage rec {
-     description = "A high-level plotting API for the PyData ecosystem built on HoloViews";
-     homepage = "https://hvplot.pyviz.org";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc ];
-   };
- }
+     "param"
