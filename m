@@ -1,29 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-manual: init at 5.14.14
-Date: Fri, 22 Oct 2021 13:42:30 +0000
-Message-ID: <139672.rc734553210@nixpkgs.nixlore.dev>
-In-Reply-To: <139672.patch.fb4c3dec25de@nixpkgs.nixlore.dev>
-References: <139672@nixpkgs.nixlore.dev> <139672.patch.fb4c3dec25de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pyvcd: 0.2.4 -> 0.3.0
+Date: Fri, 22 Oct 2021 14:02:58 +0000
+Message-ID: <139773.c949661449@nixpkgs.nixlore.dev>
+In-Reply-To: <139773@nixpkgs.nixlore.dev>
+References: <139773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139672#discussion_r734553210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139773#issuecomment-949661449
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/documentation/linux-manual/default.nix b/pkgs/data/documentation/linux-manual/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  src = linuxPackages_latest.kernel.src;
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  patchPhase = ''
+Result of `nixpkgs-review pr 139773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  postPatch = ''
-```
+  8 packages failed to build:
+
+- glasgow (python39Packages.glasgow)
+- python38Packages.glasgow
+- python38Packages.nmigen
+- python38Packages.nmigen-boards
+- python38Packages.nmigen-soc
+- python39Packages.nmigen
+- python39Packages.nmigen-boards
+- python39Packages.nmigen-soc
+
+  2 packages built:
+
+- python38Packages.pyvcd
+- python39Packages.pyvcd
