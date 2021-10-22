@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] controller-tools: init at 0.5.0
-Date: Fri, 22 Oct 2021 09:07:36 +0000
-Message-ID: <120042.c949431406@nixpkgs.nixlore.dev>
-In-Reply-To: <120042@nixpkgs.nixlore.dev>
-References: <120042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: make kernel assertion lenient
+Date: Fri, 22 Oct 2021 09:07:37 +0000
+Message-ID: <119595.c949431424@nixpkgs.nixlore.dev>
+In-Reply-To: <119595@nixpkgs.nixlore.dev>
+References: <119595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120042#issuecomment-949431406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119595#issuecomment-949431424
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
