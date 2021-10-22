@@ -1,36 +1,38 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fceux: 2.4.0 -> 2.5.0
-Date: Fri, 22 Oct 2021 19:34:09 +0000
-Message-ID: <142601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fceux: 2.4.0 -> 2.5.0
+Date: Fri, 22 Oct 2021 19:34:10 +0000
+Message-ID: <142601.patch.31de5f9419bd@nixpkgs.nixlore.dev>
+In-Reply-To: <142601@nixpkgs.nixlore.dev>
+References: <142601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142601/commits/31de5f9419bd10c8e050e0fed914e1604997d088
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Keeping packages up-to-date.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142601
-base-commit: b2e576d359b1fa13c45f609604215a939cec2acd
+ pkgs/misc/emulators/fceux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/emulators/fceux/default.nix b/pkgs/misc/emulators/fceux/default.nix
+index 50e9c447f2fc..73426401eca9 100644
+--- a/pkgs/misc/emulators/fceux/default.nix
++++ b/pkgs/misc/emulators/fceux/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fceux";
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TASVideos";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-i0mb0vy46D97oOpAjMw3CPbG4w/LWP9YRVEMWjdYgs0=";
++    sha256 = "sha256-k9GkG+HLscSv9Ar58gdj4+WvXRchGqeDcvgiKyxEMHs=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
