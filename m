@@ -1,27 +1,15 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord,discord-ptb,discord-canary: added variant with Wayland support
-Date: Fri, 22 Oct 2021 11:56:56 +0000
-Message-ID: <142031.rc734475576@nixpkgs.nixlore.dev>
-In-Reply-To: <142031.rc734049598@nixpkgs.nixlore.dev>
-References: <142031@nixpkgs.nixlore.dev> <142031.rc734049598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: Refactor update.py
+Date: Fri, 22 Oct 2021 14:12:51 +0000
+Message-ID: <142027.c949670151@nixpkgs.nixlore.dev>
+In-Reply-To: <142027@nixpkgs.nixlore.dev>
+References: <142027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142031#discussion_r734475576
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142027#issuecomment-949670151
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -33007,16 +33007,34 @@ with pkgs;
-> [...]
-> +  };
-> +
->    discord-canary = import ../applications/networking/instant-messengers/discord {
->      branch = "canary";
->      inherit pkgs;
->    };
->  
-> +  discord-canary-wayland = import ../applications/networking/instant-messengers/discord {
-
-Would the approach suggested [here](https://github.com/NixOS/nixpkgs/pull/142042#discussion_r731316394) be preferable?
+@nbraud I would be happy to see that. Also you can check out my PR, which is a bit older: https://github.com/NixOS/nixpkgs/pull/140273
