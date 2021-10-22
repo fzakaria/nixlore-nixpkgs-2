@@ -1,74 +1,70 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] enjarify: init at 1.0.3
-Date: Fri, 22 Oct 2021 22:26:14 +0000
-Message-ID: <142612.patch.bc4417cdca64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] procyon: init at 0.6-prerelease
+Date: Fri, 22 Oct 2021 22:26:15 +0000
+Message-ID: <142612.patch.c6172d382cda@nixpkgs.nixlore.dev>
 In-Reply-To: <142612@nixpkgs.nixlore.dev>
 References: <142612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142612/commits/bc4417cdca640090bc55e9b7b9b7e7f72c92d764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142612/commits/c6172d382cdab1beb686a43875616a747f59643f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/enjarify/default.nix | 35 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/enjarify/default.nix
+ pkgs/tools/misc/procyon/default.nix | 31 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/procyon/default.nix
 
-diff --git a/pkgs/tools/misc/enjarify/default.nix b/pkgs/tools/misc/enjarify/default.nix
+diff --git a/pkgs/tools/misc/procyon/default.nix b/pkgs/tools/misc/procyon/default.nix
 new file mode 100644
-index 000000000000..13808b91d051
+index 000000000000..c217f25c1e19
 --- /dev/null
-+++ b/pkgs/tools/misc/enjarify/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenv, fetchFromGitHub, python3, runtimeShell }:
++++ b/pkgs/tools/misc/procyon/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchurl, runtimeShell, jre_headless }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "enjarify";
-+  version = "1.0.3";
++  pname = "procyon";
++  version = "0.6-prerelease";
 +
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-VDBC5n2jWLNJsilX+PV1smL5JeBDj23jYFRwdObXwYs=";
++  src = fetchurl {
++    url = "https://github.com/mstrobel/procyon/releases/download/${version}/procyon-decompiler-${version}.jar";
++    sha256 = "sha256-eBVWKCo8ccAT/T9HgjxUCNFzGyzofc9Mbyp0ldUmrdk=";
 +  };
 +
-+  installPhase = ''
-+    pypath="$out/${python3.sitePackages}"
-+    mkdir -p $out/bin $pypath
-+    mv enjarify $pypath
++  dontUnpack = true;
 +
-+    cat << EOF > $out/bin/enjarify
++  installPhase = ''
++    mkdir -p $out/bin $out/share/procyon
++    cp $src $out/share/procyon/procyon-decompiler.jar
++
++    cat << EOF > $out/bin/procyon
 +    #!${runtimeShell}
-+    export PYTHONPATH=$pypath
-+    exec ${python3.interpreter} -O -m enjarify.main "\$@"
++    exec ${jre_headless}/bin/java -jar $out/share/procyon/procyon-decompiler.jar "\$@"
 +    EOF
-+    chmod +x $out/bin/enjarify
++    chmod +x $out/bin/procyon
 +  '';
 +
-+  buildInputs = [ ];
-+
 +  meta = with lib; {
-+    description = "Tool for translating Dalvik bytecode to equivalent Java bytecode";
-+    homepage = "https://github.com/google/enjarify/";
++    description = "Procyon is a suite of Java metaprogramming tools including a Java decompiler";
++    homepage = "https://github.com/mstrobel/procyon/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 53f44d0a32cb..f47f3b389d0c 100644
+index f47f3b389d0c..784370fbb9b0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1626,6 +1626,8 @@ with pkgs;
+@@ -3420,6 +3420,8 @@ with pkgs;
+     inherit (darwin) libiconv;
+   };
  
-   enchive = callPackage ../tools/security/enchive { };
- 
-+  enjarify = callPackage ../tools/misc/enjarify { };
++  procyon = callPackage ../tools/misc/procyon { };
 +
-   enpass = callPackage ../tools/security/enpass { };
+   profetch = callPackage ../tools/misc/profetch { };
  
-   esbuild = callPackage ../development/tools/esbuild { };
+   psrecord = python3Packages.callPackage ../tools/misc/psrecord {};
