@@ -1,44 +1,37 @@
-From: "1000101" <b1000101@pm.me>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgbouncer: 1.15.0 -> 1.16.0
-Date: Fri, 22 Oct 2021 15:27:40 +0000
-Message-ID: <142576.patch.8940308c80c0@nixpkgs.nixlore.dev>
-In-Reply-To: <142576@nixpkgs.nixlore.dev>
-References: <142576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmTools: Make msize larger to silence warning
+Date: Fri, 22 Oct 2021 15:28:18 +0000
+Message-ID: <142577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142576/commits/8940308c80c0f0e78718f83ab72bf7219c6489ee
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142577
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/pgbouncer/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/pgbouncer/default.nix b/pkgs/servers/sql/pgbouncer/default.nix
-index 9fa596292a6e..e91fa775ddbe 100644
---- a/pkgs/servers/sql/pgbouncer/default.nix
-+++ b/pkgs/servers/sql/pgbouncer/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgbouncer";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchurl {
-     url = "https://pgbouncer.github.io/downloads/files/${version}/${pname}-${version}.tar.gz";
--    sha256 = "100ksf2wcdrsscaiq78s030mb48hscjr3kfbm9h6y9d6i8arwnp0";
-+    sha256 = "0li66jk1v07bpfmmqzcqjn5vkhglfhwnbncc5bpalg5qidhr38x4";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://pgbouncer.github.io";
-     description = "Lightweight connection pooler for PostgreSQL";
-     license = licenses.isc;
-+    maintainers = with maintainers; [ _1000101 ];
-     platforms = platforms.all;
-   };
- }
+###### Motivation for this change
+
+See https://issues.guix.gnu.org/47225
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142577
+base-commit: e4a4f3ba55f0f9d379760b6541cec093635526e8
