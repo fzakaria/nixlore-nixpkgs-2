@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcompare: add darwin support
-Date: Fri, 22 Oct 2021 09:40:47 +0000
-Message-ID: <141413.rc734391065@nixpkgs.nixlore.dev>
-In-Reply-To: <141413.patch.af48cf2b806f@nixpkgs.nixlore.dev>
-References: <141413@nixpkgs.nixlore.dev> <141413.patch.af48cf2b806f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
+Date: Fri, 22 Oct 2021 10:29:12 +0000
+Message-ID: <141477.c949495626@nixpkgs.nixlore.dev>
+In-Reply-To: <141477@nixpkgs.nixlore.dev>
+References: <141477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141413#discussion_r734391065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#issuecomment-949495626
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
-> @@ -59,8 +31,67 @@ stdenv.mkDerivation rec {
-> [...]
-> +      tar xfz data.tar.gz
-> +    '';
-> +
-> +    installPhase = ''
-> +      mkdir -p $out/bin $out/lib $out/share
-> +      cp -R usr/share $out/
-> +      cp -R usr/lib $out/
-> +      cp -R usr/bin $out/
+> It works great for me.
+> 
+> One thing missing that I know is the option `services.prometheus.scrapeConfigs.http_sd_configs` it's been added since.
 
-```suggestion
-      cp -r usr/{bin,lib,share} $out/
-```
+Think that should be added in a separate PR, if you have the time you could make one? :)
