@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.alectryon: 1.3.1 -> 1.4.0
-Date: Fri, 22 Oct 2021 13:16:12 +0000
-Message-ID: <141740.merged.1634908572@nixpkgs.nixlore.dev>
-In-Reply-To: <141740@nixpkgs.nixlore.dev>
-References: <141740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ventoy-bin: 1.0.51 -> 1.0.56
+Date: Fri, 22 Oct 2021 13:18:50 +0000
+Message-ID: <141616.c949624880@nixpkgs.nixlore.dev>
+In-Reply-To: <141616@nixpkgs.nixlore.dev>
+References: <141616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141616#issuecomment-949624880
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24f6bfa6b7ac4a7347841c1cdf61009b1cf6478d.
+Update to latest version on this PR, 100%
