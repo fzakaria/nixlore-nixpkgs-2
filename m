@@ -1,133 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.intake: 0.6.3 -> 0.6.4
-Date: Fri, 22 Oct 2021 08:42:39 +0000
-Message-ID: <142547.patch.5c46d745d5a5@nixpkgs.nixlore.dev>
-In-Reply-To: <142547@nixpkgs.nixlore.dev>
-References: <142547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duckdb: 0.2.9 -> 0.3.0
+Date: Fri, 22 Oct 2021 08:43:50 +0000
+Message-ID: <142548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142547/commits/5c46d745d5a55c8b2741cb6bf2e90287d766f8b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142548
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/intake/default.nix         | 48 +++++++++++--------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index 361469f540e1..26448f3a21d2 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -1,67 +1,71 @@
- { lib
--, buildPythonPackage
--, fetchPypi
- , appdirs
-+, bokeh
-+, buildPythonPackage
- , dask
-+, entrypoints
-+, fetchFromGitHub
-+, fsspec
- , holoviews
- , hvplot
--, fsspec
-+, intake-parquet
- , jinja2
- , msgpack
- , msgpack-numpy
- , numpy
- , pandas
- , panel
--, intake-parquet
- , pyarrow
- , pytestCheckHook
--, pythonOlder
- , python-snappy
-+, pythonOlder
-+, pyyaml
- , requests
--, ruamel_yaml
--, six
- , tornado
- }:
- 
- buildPythonPackage rec {
-   pname = "intake";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f64543353f30d9440b953984f78b7a0954e5756d70c64243609d307ba488014f";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "194cdd6lx92zcpkn3wgm490kxvw0c58ziix8hcihsr5ayfr1wdsl";
-   };
- 
-   propagatedBuildInputs = [
-     appdirs
-+    bokeh
-     dask
-+    entrypoints
-+    fsspec
-     holoviews
-     hvplot
-     jinja2
--    msgpack-numpy
-     msgpack
-+    msgpack-numpy
-     numpy
-     pandas
-     panel
-+    pyarrow
-     python-snappy
-+    pyyaml
-     requests
--    ruamel_yaml
--    six
-     tornado
-   ];
- 
-   checkInputs = [
--    fsspec
-     intake-parquet
--    pyarrow
-     pytestCheckHook
-   ];
- 
-   postPatch = ''
--    # Is in setup_requires but not used in setup.py...
--    substituteInPlace setup.py --replace "'pytest-runner'" ""
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'" ""
-   '';
- 
-   # test_discover requires driver_with_entrypoints-0.1.dist-info, which is not included in tarball
-@@ -72,7 +76,7 @@ buildPythonPackage rec {
-   '';
- 
-   disabledTests = [
--    # disable tests which touch network and are broken
-+    # Disable tests which touch network and are broken
-     "test_discover"
-     "test_filtered_compressed_cache"
-     "test_get_dir"
-@@ -82,6 +86,10 @@ buildPythonPackage rec {
-     "test_remote_arr"
-   ];
- 
-+  pythonImportsCheck = [
-+    "intake"
-+  ];
-+
-   meta = with lib; {
-     description = "Data load and catalog system";
-     homepage = "https://github.com/ContinuumIO/intake";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142548
+base-commit: 2810c8a6cc133600f90e5c67c42d5dd495ec7837
