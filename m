@@ -1,32 +1,34 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: fix build
-Date: Fri, 22 Oct 2021 07:43:45 +0000
-Message-ID: <142544.patch.cac89e150105@nixpkgs.nixlore.dev>
-In-Reply-To: <142544@nixpkgs.nixlore.dev>
-References: <142544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbs2: 0.3.0 -> 0.4.0
+Date: Fri, 22 Oct 2021 07:44:22 +0000
+Message-ID: <142545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142544/commits/cac89e15010502c68382973f36a72ca4472dca5b
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142545
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the linuxHeaders bump to 5.14,
-we need to patch out cyclades.h includes
----
- pkgs/development/compilers/swift/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 7fc2485da019..764c2c93daef 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -252,6 +252,7 @@ stdenv.mkDerivation {
-     # LLVM toolchain patches.
-     patch -p1 -d llvm-project/clang -i ${./patches/0005-clang-toolchain-dir.patch}
-     patch -p1 -d llvm-project/clang -i ${./patches/0006-clang-purity.patch}
-+    patch -p1 -d llvm-project/compiler-rt -i ${../llvm/common/compiler-rt/libsanitizer-no-cyclades-11.patch}
-     substituteInPlace llvm-project/clang/lib/Driver/ToolChains/Linux.cpp \
-       --replace 'SysRoot + "/lib' '"${glibc}/lib" "' \
-       --replace 'SysRoot + "/usr/lib' '"${glibc}/lib" "' \
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142545
+base-commit: 22e732d03cc5b76dfd4c81f7dc523ad65a795d2b
