@@ -1,79 +1,62 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] gdk-pixbuf: enable strictDeps
-Date: Fri, 22 Oct 2021 20:11:27 +0000
-Message-ID: <142602.patch.bf05ab56cfd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] libnotify: enable strictDeps
+Date: Fri, 22 Oct 2021 20:11:28 +0000
+Message-ID: <142602.patch.a57efdec05bd@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/bf05ab56cfd9709c96685c618a0dc8e22181150f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/a57efdec05bdf12dfd8d13ff7e97f2cee19be963
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gdk-pixbuf: make gobject-introspection conditional to fix binfmt cross-compile
----
- .../libraries/gdk-pixbuf/default.nix          | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+checked output with diffoscope
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 7f63d5f67e78..3182a4b39988 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -16,10 +16,11 @@
- , libjpeg
- , libpng
- , gnome
+libnotify: make gobject-introspection conditional to fix binfmt cross-compile
+---
+ pkgs/development/libraries/libnotify/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnotify/default.nix b/pkgs/development/libraries/libnotify/default.nix
+index b108a5c5eea5..40089e3d7e9e 100644
+--- a/pkgs/development/libraries/libnotify/default.nix
++++ b/pkgs/development/libraries/libnotify/default.nix
+@@ -7,8 +7,9 @@
+ , docbook-xsl-ns
+ , glib
+ , gdk-pixbuf
 -, gobject-introspection
- , doCheck ? false
- , makeWrapper
- , lib
+ , gnome
 +, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
 +, gobject-introspection
  }:
  
- let
-@@ -43,13 +44,19 @@ stdenv.mkDerivation rec {
-     ./installed-tests-path.patch
+ stdenv.mkDerivation rec {
+@@ -27,15 +28,24 @@ stdenv.mkDerivation rec {
+     "-Dtests=false"
+     "-Ddocbook_docs=disabled"
+     "-Dgtk_doc=false"
++    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
    ];
  
-+  # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
 +  strictDeps = true;
 +
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
    nativeBuildInputs = [
+-    gobject-introspection
      meson
      ninja
      pkg-config
-     gettext
-     python3
--    gobject-introspection
-     makeWrapper
-     glib
-     gi-docgen
-@@ -58,7 +65,11 @@ stdenv.mkDerivation rec {
      libxslt
-     docbook-xsl-nons
-     docbook_xml_dtd_43
--  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    fixDarwinDylibNames
+     docbook-xsl-ns
++    glib # for glib-mkenums needed during the build
 +  ] ++ lib.optionals withIntrospection [
 +    gobject-introspection
 +  ];
- 
-   propagatedBuildInputs = [
-     glib
-@@ -69,7 +80,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dgtk_doc=${lib.boolToString withGtkDoc}"
--    "-Dintrospection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "enabled" else "disabled"}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-     "-Dgio_sniffing=false"
++
++  buildInputs = lib.optionals withIntrospection [
++    gobject-introspection
    ];
  
+   propagatedBuildInputs = [
