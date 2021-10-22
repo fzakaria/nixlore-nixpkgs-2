@@ -1,43 +1,31 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/27] python3Packages.xpybutil: disable tests
-Date: Fri, 22 Oct 2021 20:11:38 +0000
-Message-ID: <142602.patch.9da4dbc72a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/27] i3: fix build with strictDeps
+Date: Fri, 22 Oct 2021 20:11:39 +0000
+Message-ID: <142602.patch.c36938b9ff75@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/9da4dbc72a31fccc74b0473eb7dd06b523f73c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/c36938b9ff753e36cecc5ddae6c537e6efa6f874
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are no tests
 ---
- pkgs/development/python-modules/xpybutil/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/applications/window-managers/i3/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/xpybutil/default.nix b/pkgs/development/python-modules/xpybutil/default.nix
-index af8fda8a7d2c..cc574c582418 100644
---- a/pkgs/development/python-modules/xpybutil/default.nix
-+++ b/pkgs/development/python-modules/xpybutil/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchFromGitHub, xcffib, pillow, nose }:
-+{ lib, buildPythonPackage, fetchFromGitHub, xcffib, pillow }:
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index 0d07ce4e8d1a..0617e8572398 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   };
  
- buildPythonPackage rec {
-   pname = "xpybutil";
-@@ -17,7 +17,12 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+-    pkg-config makeWrapper meson ninja installShellFiles
++    pkg-config makeWrapper meson ninja installShellFiles perl
+     asciidoc xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
+   ];
  
-   propagatedNativeBuildInputs = [ xcffib ];
- 
--  checkInputs = [ nose ];
-+  # no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "xpybutil"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/BurntSushi/xpybutil";
