@@ -1,24 +1,20 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various cross improvements
-Date: Fri, 22 Oct 2021 05:41:53 +0000
-Message-ID: <142415.rc734248625@nixpkgs.nixlore.dev>
-In-Reply-To: <142415@nixpkgs.nixlore.dev>
-References: <142415@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-21.05]_tamarin-prover:_1.6.0_?= =?utf-8?q?=E2=86=92_1.6.1?=
+Date: Fri, 22 Oct 2021 05:43:23 +0000
+Message-ID: <142534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#discussion_r734248625
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142534
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -106,6 +106,9 @@ stdenv.mkDerivation rec {
->      # Fix thumbnailer path
->      sed -e "s#@bindir@\(/gdk-pixbuf-thumbnailer\)#${gdk-pixbuf}/bin\1#g" \
->          -i gdk-pixbuf-loader/librsvg.thumbnailer.in
-> +
-> +    # 'error: linker `cc` not found' when cross-compiling
-> +    export RUSTFLAGS="-Clinker=$CC"
+Bot-based backport to `release-21.05`, triggered by a label in #141839.
 
-Nice find!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142534
+base-commit: 55e93ae9eb9a26c3fd2505b3c33b42abb43f2e6d
