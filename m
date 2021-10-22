@@ -1,37 +1,33 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] bear: Darwin stdenv is now LLVM 11 by default
-Date: Fri, 22 Oct 2021 17:22:52 +0000
-Message-ID: <142593.patch.a0283ba0cbe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] c3c: llvmPackages defaults to LLVM 11 on the main platforms
+Date: Fri, 22 Oct 2021 17:22:53 +0000
+Message-ID: <142593.patch.54ac4a7ff2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <142593@nixpkgs.nixlore.dev>
 References: <142593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593/commits/a0283ba0cbe8cc411bdaa130e8d9f9af122ac207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142593/commits/54ac4a7ff2b997fe96e61279857f51e08523bc39
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 037140ac51c3..b1b7ba4059e7 100644
+index b1b7ba4059e7..795cac11b7d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14198,13 +14198,7 @@ with pkgs;
+@@ -15477,9 +15477,7 @@ with pkgs;
  
-   buildBazelPackage = callPackage ../build-support/build-bazel-package { };
+   c2ffi = callPackage ../development/tools/misc/c2ffi { };
  
--  bear = callPackage ../development/tools/build-managers/bear {
--    # error: no viable constructor or deduction guide for deduction of template arguments of 'map'
--    stdenv = if stdenv.hostPlatform.system == "x86_64-darwin" then
--        llvmPackages_11.stdenv
--      else
--        stdenv;
+-  c3c = callPackage ../development/compilers/c3c {
+-    llvmPackages = llvmPackages_11;
 -  };
-+  bear = callPackage ../development/tools/build-managers/bear { };
++  c3c = callPackage ../development/compilers/c3c { };
  
-   bingrep = callPackage ../development/tools/analysis/bingrep { };
+   swfmill = callPackage ../tools/video/swfmill { };
  
