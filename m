@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtorrent-jesec: 0.9.8-r14 -> 0.9.8-r15
-Date: Fri, 22 Oct 2021 03:07:16 +0000
-Message-ID: <141936.closed.1634872036@nixpkgs.nixlore.dev>
-In-Reply-To: <141936@nixpkgs.nixlore.dev>
-References: <141936@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tamarin-prover:_1.6.0_=E2=86=92_1.6.1?=
+Date: Fri, 22 Oct 2021 05:38:30 +0000
+Message-ID: <141839.merged.1634881110@nixpkgs.nixlore.dev>
+In-Reply-To: <141839@nixpkgs.nixlore.dev>
+References: <141839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141936
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141839
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 22e732d03cc5b76dfd4c81f7dc523ad65a795d2b.
