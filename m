@@ -1,26 +1,36 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: Fix test
-Date: Fri, 22 Oct 2021 14:12:04 +0000
-Message-ID: <142573.patch.8ecfaf354341@nixpkgs.nixlore.dev>
-In-Reply-To: <142573@nixpkgs.nixlore.dev>
-References: <142573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.certbot-dns-google: init at 1.20.0
+Date: Fri, 22 Oct 2021 14:23:47 +0000
+Message-ID: <142574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142573/commits/8ecfaf3543413c49f1e938032c7a30ac80ebd05d
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142574
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/test-dummy/hello.txt | 1 +
- 1 file changed, 1 insertion(+)
- create mode 100644 pkgs/build-support/docker/test-dummy/hello.txt
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/test-dummy/hello.txt b/pkgs/build-support/docker/test-dummy/hello.txt
-new file mode 100644
-index 000000000000..495cc9fa8f9c
---- /dev/null
-+++ b/pkgs/build-support/docker/test-dummy/hello.txt
-@@ -0,0 +1 @@
-+Hello there!
+I would like to be able to use the GCP DNS plugin for Certbot to provision new LetsEncrypt certificates!
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142574
+base-commit: 71d0e49b24ce41dffe5b6d492cb122ccd084536f
