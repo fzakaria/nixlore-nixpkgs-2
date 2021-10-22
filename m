@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
-Date: Fri, 22 Oct 2021 11:30:13 +0000
-Message-ID: <141794.rc734459081@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 11:30:19 +0000
+Message-ID: <141794.rc734459147@nixpkgs.nixlore.dev>
 In-Reply-To: <141794.patch.aa7fb0931346@nixpkgs.nixlore.dev>
 References: <141794@nixpkgs.nixlore.dev> <141794.patch.aa7fb0931346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734459081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734459147
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
 > @@ -1,42 +1,62 @@
 > [...]
-> -    ++ (with python2Packages; [ python python-dateutil wxPython30 numpy ]);
-> -
 >    # On Darwin the installer tries to symlink the help files into a system
 >    # directory
 >    patches = [ ./no_symbolic_links.patch ];
 >  
 >    # Correct mysql_config query
 >    patchPhase = ''
+> -      substituteInPlace configure --replace "--libmysqld-libs" "--libs"
+> +    substituteInPlace configure --replace "--libmysqld-libs" "--libs"
 
 ```suggestion
-  postPatch = ''
+    # Correct mysql_config query
+    substituteInPlace configure --replace "--libmysqld-libs" "--libs"
 ```
