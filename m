@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
-Date: Fri, 22 Oct 2021 11:30:39 +0000
-Message-ID: <141794.rc734459374@nixpkgs.nixlore.dev>
-In-Reply-To: <141794.patch.aa7fb0931346@nixpkgs.nixlore.dev>
-References: <141794@nixpkgs.nixlore.dev> <141794.patch.aa7fb0931346@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 11:32:19 +0000
+Message-ID: <141794.rc734460375@nixpkgs.nixlore.dev>
+In-Reply-To: <141794.rc734459374@nixpkgs.nixlore.dev>
+References: <141794@nixpkgs.nixlore.dev> <141794.rc734459374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734459374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734460375
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    wrapProgram $out/bin/grass76 \
 > +    wrapProgram $out/bin/grass78 \
 
-Please use lib.versions here.
+Grass is not working. I could not make it work. I have improved only a few things. I'm not saying this is the right thing. I think it is not!
