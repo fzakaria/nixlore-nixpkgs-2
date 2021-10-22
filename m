@@ -1,49 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 187 -> 188
-Date: Fri, 22 Oct 2021 16:56:03 +0000
-Message-ID: <142578.rc734704605@nixpkgs.nixlore.dev>
-In-Reply-To: <142578.rc734694714@nixpkgs.nixlore.dev>
-References: <142578@nixpkgs.nixlore.dev> <142578.rc734694714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools: Make msize larger to silence warning
+Date: Fri, 22 Oct 2021 16:56:17 +0000
+Message-ID: <142577.c949806258@nixpkgs.nixlore.dev>
+In-Reply-To: <142577@nixpkgs.nixlore.dev>
+References: <142577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142578#discussion_r734704605
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142577#issuecomment-949806258
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -9,11 +9,11 @@
->  # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
-
-```
-$ git checkout master
-Already on 'master'
-Your branch is up to date with 'origin/master'.
-$ ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-docx2txt
-dumpimage
-dumppdf
-dumpxsb
-enjarify
-lipo
-ocamlobjinfo
-oggDump
-otool
-procyon
-$ git checkout baloo/diffoscope/188
-Switched to branch 'baloo/diffoscope/188'
-$ ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-docx2txt
-dumpimage
-dumppdf
-dumpxsb
-enjarify
-lipo
-ocamlobjinfo
-oggDump
-otool
-procyon
-```
-
-Yes this is what I mean
+I think we should set the default of [virtualisation.msize](https://github.com/NixOS/nixpkgs/blob/2526c085bf0328c297fe304b574d4c1183f6e78b/nixos/modules/virtualisation/qemu-vm.nix#L290) to the same value.
+The msize also determines `/nix/store` VM read performance, so this is also relevant for VM guests which don't write via `9p` (like `runInLinuxVM` does).
