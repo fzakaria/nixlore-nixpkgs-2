@@ -1,32 +1,15 @@
-From: "figsoda" <figsoda@pm.me>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anewer: fix license
-Date: Fri, 22 Oct 2021 17:05:21 +0000
-Message-ID: <142592.patch.7db7784f5176@nixpkgs.nixlore.dev>
-In-Reply-To: <142592@nixpkgs.nixlore.dev>
-References: <142592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools: Make msize larger to silence warning
+Date: Fri, 22 Oct 2021 17:08:52 +0000
+Message-ID: <142577.c949815701@nixpkgs.nixlore.dev>
+In-Reply-To: <142577@nixpkgs.nixlore.dev>
+References: <142577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142592/commits/7db7784f5176fa1e9f94d16b01689f823441d58e
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142577#issuecomment-949815701
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
----
- pkgs/tools/text/anewer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/text/anewer/default.nix b/pkgs/tools/text/anewer/default.nix
-index 49113a64d5bf..e41b12cee447 100644
---- a/pkgs/tools/text/anewer/default.nix
-+++ b/pkgs/tools/text/anewer/default.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Append lines from stdin to a file if they don't already exist in the file";
-     homepage = "https://github.com/ysf/anewer";
--    license = licenses.gpl3Only;
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ figsoda ];
-   };
- }
+[Implemented here](https://github.com/erikarvstedt/nixpkgs/commits/feat/larger-p9-msize-ea).
