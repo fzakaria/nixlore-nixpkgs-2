@@ -1,22 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] pythonPackages: removes Python2 broken packages
-Date: Fri, 22 Oct 2021 19:00:04 +0000
-Message-ID: <141794.rc734778848@nixpkgs.nixlore.dev>
-In-Reply-To: <141794.rc734774845@nixpkgs.nixlore.dev>
-References: <141794@nixpkgs.nixlore.dev> <141794.rc734774845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sacc: 1.03 -> 1.04
+Date: Fri, 22 Oct 2021 20:26:00 +0000
+Message-ID: <141563.c949938350@nixpkgs.nixlore.dev>
+In-Reply-To: <141563@nixpkgs.nixlore.dev>
+References: <141563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141794#discussion_r734778848
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141563#issuecomment-949938350
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29642,8 +29583,6 @@ with pkgs;
->  
->    digikam = libsForQt5.callPackage ../applications/graphics/digikam {};
->  
-> -  displaycal = callPackage ../applications/graphics/displaycal {};
+Result of `nixpkgs-review pr 141563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I expect it to be fixed by now.
+  1 package built:
+
+- sacc
