@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara: 4.1.2 -> 4.1.3
-Date: Fri, 22 Oct 2021 11:42:38 +0000
-Message-ID: <142543.merged.1634902958@nixpkgs.nixlore.dev>
-In-Reply-To: <142543@nixpkgs.nixlore.dev>
-References: <142543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy-boto3-s3: 1.19.0 -> 1.19.1
+Date: Fri, 22 Oct 2021 11:53:51 +0000
+Message-ID: <142536.merged.1634903631@nixpkgs.nixlore.dev>
+In-Reply-To: <142536@nixpkgs.nixlore.dev>
+References: <142536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142543
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142536
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b8d4d5bcf44bab6dc5591111da20cd8b6aaea9.
+Merged into master as 597142636790ba96f08fec8cb818e4039785bab9.
