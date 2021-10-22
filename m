@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Test whether all agda packages build on CI
-Date: Tue, 19 Oct 2021 07:56:54 +0000
-Message-ID: <98209.closed.1634630214@nixpkgs.nixlore.dev>
-In-Reply-To: <98209@nixpkgs.nixlore.dev>
-References: <98209@nixpkgs.nixlore.dev>
+Subject: Re: k3s: package k3s-killall.sh script
+Date: Fri, 22 Oct 2021 10:30:54 +0000
+Message-ID: <98090.c949496824@nixpkgs.nixlore.dev>
+In-Reply-To: <98090@nixpkgs.nixlore.dev>
+References: <98090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98209
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98090#issuecomment-949496824
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is somewhat hard, as it's generated (and contained in) the `install.sh` script.
+
+Could we move parts of this into an `ExecStopPost` phase of the `k3s` unit to replicate the behaviour?
