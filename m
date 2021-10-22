@@ -1,51 +1,41 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] graphviz: fix build with strictDeps
-Date: Fri, 22 Oct 2021 20:11:33 +0000
-Message-ID: <142602.patch.74dbb75ea436@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] opensp: enable strictDeps and remove unneeded deps
+Date: Fri, 22 Oct 2021 20:11:34 +0000
+Message-ID: <142602.patch.c3bda5819e65@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/74dbb75ea436e5b73c4d2d2a6010bff047f53f7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/c3bda5819e65fe641fd7b1ddd2f7f95c990aada7
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+neither gentoo or arch list them
+checked with diffoscope and there were no changes
 ---
- pkgs/tools/graphics/graphviz/base.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/tools/text/sgml/opensp/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-index f225f2196cc8..b98c55384996 100644
---- a/pkgs/tools/graphics/graphviz/base.nix
-+++ b/pkgs/tools/graphics/graphviz/base.nix
-@@ -1,7 +1,7 @@
- { rev, sha256, version }:
+diff --git a/pkgs/tools/text/sgml/opensp/default.nix b/pkgs/tools/text/sgml/opensp/default.nix
+index 6924c8953eef..a2ad5e4993bb 100644
+--- a/pkgs/tools/text/sgml/opensp/default.nix
++++ b/pkgs/tools/text/sgml/opensp/default.nix
+@@ -32,10 +32,13 @@ stdenv.mkDerivation rec {
  
- { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, cairo, expat, flex
--, fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango
-+, fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango, bash
- , bison, fetchpatch, xorg, ApplicationServices, python3 }:
+   preConfigure = if stdenv.isCygwin then "autoreconf -fi" else null;
  
- let
-@@ -41,11 +41,16 @@ stdenv.mkDerivation {
-     inherit sha256 rev;
-   };
+-  # need autoconf, automake, gettext, and libtool for reconfigure
+-  nativeBuildInputs = lib.optionals stdenv.isCygwin [ autoconf automake libtool ];
++  strictDeps = true;
  
--  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
+-  buildInputs = [ xmlto docbook_xml_dtd_412 libxslt docbook_xsl gettext libiconv ];
 +  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+    python3
-+    bison
-+    flex
-+  ];
++    xmlto
++    docbook_xml_dtd_412
++    docbook_xsl
++  ] ++ lib.optionals stdenv.isCygwin [ autoconf automake libtool ];
  
-   buildInputs = [
--    libpng libjpeg expat bison libtool fontconfig gd gts libdevil flex pango
--    gettext
-+    libpng libjpeg expat fontconfig gd gts libdevil pango bash
-   ] ++ optionals (xorg != null) (with xorg; [ libXrender libXaw libXpm ])
-     ++ optionals (stdenv.isDarwin) [ ApplicationServices ];
+   doCheck = false; # fails
  
