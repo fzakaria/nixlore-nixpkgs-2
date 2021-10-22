@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gnomeExtensions.system-monitor:_unstable-2021-0?= =?utf-8?q?6-19_=E2=86=92_unstable-2021-09-07,_support_GNOME_41?=
-Date: Fri, 22 Oct 2021 11:13:52 +0000
-Message-ID: <142156.merged.1634901232@nixpkgs.nixlore.dev>
-In-Reply-To: <142156@nixpkgs.nixlore.dev>
-References: <142156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] barman: 2.12 -> 2.15
+Date: Fri, 22 Oct 2021 11:45:07 +0000
+Message-ID: <142098.rc734468494@nixpkgs.nixlore.dev>
+In-Reply-To: <142098.rc731252522@nixpkgs.nixlore.dev>
+References: <142098@nixpkgs.nixlore.dev> <142098.rc731252522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142098#discussion_r734468494
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11c76c639d5cfc36a91b38e7fc4002f0883f047a.
+> diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
+> @@ -1,29 +1,50 @@
+> [...]
+> +    sha256 = "127cqndg0405rad9jzba1mfhpqmyfa3kx16w345kd4n822w17ak9";
+>    };
+>  
+> -  propagatedBuildInputs = [ python-dateutil argh psycopg2 boto3 argcomplete ];
+> +  checkInputs = [
+> +    mock
+> +    pytest
+> +    pytest-runner
+
+mock is used in the tests https://github.com/EnterpriseDB/barman/search?q=mock
