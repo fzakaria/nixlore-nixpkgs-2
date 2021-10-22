@@ -1,28 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] znapzend: 0.20.0 -> 0.21.0
-Date: Fri, 22 Oct 2021 17:02:31 +0000
-Message-ID: <141042.rc734708775@nixpkgs.nixlore.dev>
-In-Reply-To: <141042.patch.1d596c439e5d@nixpkgs.nixlore.dev>
-References: <141042@nixpkgs.nixlore.dev> <141042.patch.1d596c439e5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nextcloud.nix to change log type
+Date: Fri, 22 Oct 2021 17:42:11 +0000
+Message-ID: <141018.rc734732847@nixpkgs.nixlore.dev>
+In-Reply-To: <141018.patch.e5e21d765251@nixpkgs.nixlore.dev>
+References: <141018@nixpkgs.nixlore.dev> <141018.patch.e5e21d765251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141042#discussion_r734708775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141018#discussion_r734732847
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/znapzend/default.nix b/pkgs/tools/backup/znapzend/default.nix
-> @@ -2,13 +2,13 @@
->  
->  let
->    # when upgrade znapzend, check versions of Perl libs here: https://github.com/oetiker/znapzend/blob/master/cpanfile
-> -  # pinned versions are listed at https://github.com/oetiker/znapzend/blob/master/thirdparty/cpanfile-5.26.1.snapshot
-> -  Mojolicious-8-35 = perlPackages.buildPerlPackage rec {
-> +  # pinned versions are listed at https://github.com/oetiker/znapzend/blob/master/thirdparty/cpanfile-5.30.snapshot
-> +  Mojolicious-8-73 = perlPackages.buildPerlPackage rec {
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -84,6 +84,11 @@ in {
+>        default = 2;
+>        description = "Log level value between 0 (DEBUG) and 4 (FATAL).";
+>      };
+> +    logType = mkOption {
+> +      type = types.str;
 
-```suggestion
-  Mojolicious' = perlPackages.buildPerlPackage rec {
-```
-Less changes for future updates.
+Please use `types.enum` with all possible options.
