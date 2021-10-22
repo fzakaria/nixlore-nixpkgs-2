@@ -1,13 +1,13 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: Fix thread cleanup and execute
-Date: Fri, 22 Oct 2021 12:33:42 +0000
-Message-ID: <142560.rc734499382@nixpkgs.nixlore.dev>
-In-Reply-To: <142560.patch.5ff307939be8@nixpkgs.nixlore.dev>
-References: <142560@nixpkgs.nixlore.dev> <142560.patch.5ff307939be8@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 12:35:58 +0000
+Message-ID: <142560.rc734500980@nixpkgs.nixlore.dev>
+In-Reply-To: <142560.rc734499382@nixpkgs.nixlore.dev>
+References: <142560@nixpkgs.nixlore.dev> <142560.rc734499382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142560#discussion_r734499382
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142560#discussion_r734500980
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            chunk = self.shell.recv(4096)
 >              output += chunk
 
-Oof, we may also want to do something about the quadratic complexity here
+Ideally we'd want some sort of an incremental matcher, but in my limited testing, it seems like it's not really an issue - outputs don't generally exceed 4k, and even when they do, they don't exceed 8k.
