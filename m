@@ -1,36 +1,44 @@
-From: "dalpd" <dalpd@users.noreply.github.com>
+From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.eventlog2html: Remove package from the broken list
-Date: Fri, 22 Oct 2021 16:55:01 +0000
-Message-ID: <142590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.eventlog2html: Remove package from the broken list
+Date: Fri, 22 Oct 2021 16:55:02 +0000
+Message-ID: <142590.patch.4fabb789bdcc@nixpkgs.nixlore.dev>
+In-Reply-To: <142590@nixpkgs.nixlore.dev>
+References: <142590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142590/commits/4fabb789bdccc7b1a63306eca02af46f8a48defc
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed to use `eventlog2html` earlier at work and seeing that it's broken on nixpkgs I thought I'd see what the problem was so I tried building with `allowBroken=true` and it built and worked fine. That was a Mac so I thought maybe something was wrong on Linux but trying again on my PC that's not the case either. I'm not sure if I'm supposed to try anything else but it looks to me like this package isn't broken right now.
-
-###### Things done
-Remove `eventlog2html` from the list of broken packages and run `regenerate-hackage-packages.sh`
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142590
-base-commit: 6e27bc72cd5a98317d2904211e199d7b8efcdd85
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 875265689ad9..9b3cd508171a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1299,7 +1299,6 @@ broken-packages:
+   - event-driven
+   - eventful-dynamodb
+   - eventful-sql-common
+-  - eventlog2html
+   - eventloop
+   - eventstore
+   - ewe
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 9cf612c48b31..463fe8995b6e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -88740,8 +88740,6 @@ self: {
+        executableHaskellDepends = [ aeson base filepath text ];
+        description = "Visualise an eventlog";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "eventloop" = callPackage
