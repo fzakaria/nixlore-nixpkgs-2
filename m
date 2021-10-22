@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nextcloud: add option to set datadir and extensions
-Date: Wed, 13 Oct 2021 12:31:41 +0000
-Message-ID: <119638.c942255499@nixpkgs.nixlore.dev>
-In-Reply-To: <119638@nixpkgs.nixlore.dev>
-References: <119638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] controller-tools: init at 0.5.0
+Date: Fri, 22 Oct 2021 09:07:36 +0000
+Message-ID: <120042.c949431406@nixpkgs.nixlore.dev>
+In-Reply-To: <120042@nixpkgs.nixlore.dev>
+References: <120042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119638#issuecomment-942255499
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120042#issuecomment-949431406
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huge thanks to everyone who contributed to this PR! :tada:
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
