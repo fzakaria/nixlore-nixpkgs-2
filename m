@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dupeguru-4.0.4 fails with `ModuleNotFoundError: No module named 'PyQt5.sip'`
+Subject: Re: StarUML: Update to 4.0.1
 Date: Fri, 22 Oct 2021 10:07:43 +0000
-Message-ID: <120203.c949479646@nixpkgs.nixlore.dev>
-In-Reply-To: <120203@nixpkgs.nixlore.dev>
-References: <120203@nixpkgs.nixlore.dev>
+Message-ID: <120432.c949479645@nixpkgs.nixlore.dev>
+In-Reply-To: <120432@nixpkgs.nixlore.dev>
+References: <120432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120203#issuecomment-949479646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120432#issuecomment-949479645
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
