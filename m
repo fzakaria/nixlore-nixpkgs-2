@@ -1,28 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: 0.5.1 -> 0.6.0
-Date: Fri, 22 Oct 2021 04:34:05 +0000
-Message-ID: <142044.rc734227749@nixpkgs.nixlore.dev>
-In-Reply-To: <142044.rc730512545@nixpkgs.nixlore.dev>
-References: <142044@nixpkgs.nixlore.dev> <142044.rc730512545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord,discord-ptb,discord-canary: added variant with Wayland support
+Date: Fri, 22 Oct 2021 11:56:56 +0000
+Message-ID: <142031.rc734475576@nixpkgs.nixlore.dev>
+In-Reply-To: <142031.rc734049598@nixpkgs.nixlore.dev>
+References: <142031@nixpkgs.nixlore.dev> <142031.rc734049598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142044#discussion_r734227749
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142031#discussion_r734475576
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
-> @@ -2,25 +2,24 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33007,16 +33007,34 @@ with pkgs;
 > [...]
->    buildInputs = [ readline ];
+> +  };
+> +
+>    discord-canary = import ../applications/networking/instant-messengers/discord {
+>      branch = "canary";
+>      inherit pkgs;
+>    };
 >  
->    ldflags = [ "-s" "-w" ];
->  
->    postPatch = ''
-> -    # in master vars.go is called vars_linux.go
-> -    substituteInPlace vars.go \
-> +    substituteInPlace vars_linux.go \
+> +  discord-canary-wayland = import ../applications/networking/instant-messengers/discord {
 
-It's kinda been fixed upstream, you can specify the base directory with the -X flag to the go compiler
-New update with the change: https://github.com/NixOS/nixpkgs/pull/142533
+Would the approach suggested [here](https://github.com/NixOS/nixpkgs/pull/142042#discussion_r731316394) be preferable?
