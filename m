@@ -1,19 +1,15 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] polkadot: 0.9.11 -> 0.9.12
-Date: Fri, 22 Oct 2021 13:08:47 +0000
-Message-ID: <142561.c949616242@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 13:12:10 +0000
+Message-ID: <142561.merged.1634908330@nixpkgs.nixlore.dev>
 In-Reply-To: <142561@nixpkgs.nixlore.dev>
 References: <142561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142561#issuecomment-949616242
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142561
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- polkadot
+Merged into master as f4818efb2b93fdd1e1b615cae798f9d52963a505.
