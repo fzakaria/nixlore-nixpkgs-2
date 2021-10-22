@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename fetchPypi -> fetchFromPyPI
-Date: Fri, 22 Oct 2021 09:07:38 +0000
-Message-ID: <119896.c949431441@nixpkgs.nixlore.dev>
-In-Reply-To: <119896@nixpkgs.nixlore.dev>
-References: <119896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix: move the systems variable into lib.systems
+Date: Fri, 22 Oct 2021 09:07:39 +0000
+Message-ID: <119913.c949431459@nixpkgs.nixlore.dev>
+In-Reply-To: <119913@nixpkgs.nixlore.dev>
+References: <119913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119896#issuecomment-949431441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119913#issuecomment-949431459
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
