@@ -1,44 +1,49 @@
-From: "Deniz Alp" <denizalpd@ogr.iu.edu.tr>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.eventlog2html: Remove package from the broken list
-Date: Fri, 22 Oct 2021 16:55:02 +0000
-Message-ID: <142590.patch.4fabb789bdcc@nixpkgs.nixlore.dev>
-In-Reply-To: <142590@nixpkgs.nixlore.dev>
-References: <142590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 187 -> 188
+Date: Fri, 22 Oct 2021 16:56:03 +0000
+Message-ID: <142578.rc734704605@nixpkgs.nixlore.dev>
+In-Reply-To: <142578.rc734694714@nixpkgs.nixlore.dev>
+References: <142578@nixpkgs.nixlore.dev> <142578.rc734694714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142590/commits/4fabb789bdccc7b1a63306eca02af46f8a48defc
-X-GitHub-Login: dalpd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142578#discussion_r734704605
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -9,11 +9,11 @@
+>  # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 875265689ad9..9b3cd508171a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1299,7 +1299,6 @@ broken-packages:
-   - event-driven
-   - eventful-dynamodb
-   - eventful-sql-common
--  - eventlog2html
-   - eventloop
-   - eventstore
-   - ewe
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9cf612c48b31..463fe8995b6e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -88740,8 +88740,6 @@ self: {
-        executableHaskellDepends = [ aeson base filepath text ];
-        description = "Visualise an eventlog";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "eventloop" = callPackage
+```
+$ git checkout master
+Already on 'master'
+Your branch is up to date with 'origin/master'.
+$ ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
+docx2txt
+dumpimage
+dumppdf
+dumpxsb
+enjarify
+lipo
+ocamlobjinfo
+oggDump
+otool
+procyon
+$ git checkout baloo/diffoscope/188
+Switched to branch 'baloo/diffoscope/188'
+$ ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
+docx2txt
+dumpimage
+dumppdf
+dumpxsb
+enjarify
+lipo
+ocamlobjinfo
+oggDump
+otool
+procyon
+```
+
+Yes this is what I mean
