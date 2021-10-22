@@ -1,31 +1,65 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] i3: fix build with strictDeps
-Date: Fri, 22 Oct 2021 20:11:39 +0000
-Message-ID: <142602.patch.c36938b9ff75@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] libgudev: enable strictDeps
+Date: Fri, 22 Oct 2021 20:11:40 +0000
+Message-ID: <142602.patch.6e08facfa0fb@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/c36938b9ff753e36cecc5ddae6c537e6efa6f874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/6e08facfa0fb7c644fa49310da9d86a5e01c5bba
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+libgudev: make gobject-introspection conditional to fix binfmt cross-compile
 ---
- pkgs/applications/window-managers/i3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libgudev/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 0d07ce4e8d1a..0617e8572398 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+index 87061ae6559a..6a63947c8a57 100644
+--- a/pkgs/development/libraries/libgudev/default.nix
++++ b/pkgs/development/libraries/libgudev/default.nix
+@@ -5,9 +5,10 @@
+ , ninja
+ , udev
+ , glib
+-, gobject-introspection
+ , gnome
+ , vala
++, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
++, gobject-introspection
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,12 +22,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1al6nr492nzbm8ql02xhzwci2kwb1advnkaky3j9636jf08v41hd";
    };
  
++  strictDeps = true;
++
++  depsBuildBuild = [ pkg-config ];
++
    nativeBuildInputs = [
--    pkg-config makeWrapper meson ninja installShellFiles
-+    pkg-config makeWrapper meson ninja installShellFiles perl
-     asciidoc xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
+     pkg-config
+-    gobject-introspection
+     meson
+     ninja
+     vala
++    glib # for glib-mkenums needed during the build
++  ] ++ lib.optionals withIntrospection [
++    gobject-introspection
+   ];
+ 
+   buildInputs = [
+@@ -37,8 +44,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway
+     "-Dtests=disabled"
++    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    "-Dintrospection=disabled"
+     "-Dvapi=disabled"
    ];
  
