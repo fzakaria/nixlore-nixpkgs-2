@@ -1,35 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adb-shell: 0.4.1 -> 0.4.2
-Date: Fri, 22 Oct 2021 16:25:16 +0000
-Message-ID: <142584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adb-shell: 0.4.1 -> 0.4.2
+Date: Fri, 22 Oct 2021 16:25:17 +0000
+Message-ID: <142584.patch.d923a443dcab@nixpkgs.nixlore.dev>
+In-Reply-To: <142584@nixpkgs.nixlore.dev>
+References: <142584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142584/commits/d923a443dcabde7e74198eac5803f06b77f2f7d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.4.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142584
-base-commit: 1cab3e231b41f38f2d2cbf5617eb7b88e433428a
+ pkgs/development/python-modules/adb-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+index 9094b1c780cf..bc71e3721288 100644
+--- a/pkgs/development/python-modules/adb-shell/default.nix
++++ b/pkgs/development/python-modules/adb-shell/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "adb-shell";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   disabled = !isPy3k;
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "JeffLIrion";
+     repo = "adb_shell";
+     rev = "v${version}";
+-    sha256 = "sha256-E7sX+N6d5Otwp1AbdPCnQJ2YT/k89+6kMJDLt8U2Dsg=";
++    sha256 = "sha256-8tclSjmLlTAIeq6t7YPGtJwvSwtlzQ7sRAQatcQRzeY=";
+   };
+ 
+   propagatedBuildInputs = [
