@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/samba: Add a wants=network-online.target to the target.
-Date: Fri, 22 Oct 2021 09:07:24 +0000
-Message-ID: <114393.c949431258@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 13:14:45 +0000
+Message-ID: <114393.c949621385@nixpkgs.nixlore.dev>
 In-Reply-To: <114393@nixpkgs.nixlore.dev>
 References: <114393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114393#issuecomment-949431258
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114393#issuecomment-949621385
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+FWIW I've been running the functional equivilent to this since the PR was first made, and I've not since had issues where samba wouldn't be appearing on the network correctly for my windows machines.
