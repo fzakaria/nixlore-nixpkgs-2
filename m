@@ -1,37 +1,38 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] librsvg: fix binfmt cross-compiling
-Date: Fri, 22 Oct 2021 20:11:44 +0000
-Message-ID: <142602.patch.6d3ae933f42f@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] sway: fix binfmt cross-compilation
+Date: Fri, 22 Oct 2021 20:11:45 +0000
+Message-ID: <142602.patch.5186e88eb343@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/6d3ae933f42fc3508cb9098212dd0149c7e1b8d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/5186e88eb34310fd066bc29683bbb50ee8b004a9
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-librsvg-aarch64-unknown-linux-gnu> error: linker `cc` not found
-librsvg-aarch64-unknown-linux-gnu>   |
-librsvg-aarch64-unknown-linux-gnu>   = note: No such file or directory (os error 2)
-librsvg-aarch64-unknown-linux-gnu> error: could not compile `librsvg` due to previous error
-librsvg-aarch64-unknown-linux-gnu> make[2]: *** [Makefile:1572: /build/librsvg-2.52.0/target/aarch64-unknown-linux-gnu/release/rsvg-convert] Error 101
 ---
- pkgs/development/libraries/librsvg/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/window-managers/sway/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index c59a80c0e0f6..25f8209dd3d1 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -105,6 +105,9 @@ stdenv.mkDerivation rec {
-     # Fix thumbnailer path
-     sed -e "s#@bindir@\(/gdk-pixbuf-thumbnailer\)#${gdk-pixbuf}/bin\1#g" \
-         -i gdk-pixbuf-loader/librsvg.thumbnailer.in
-+
-+    # 'error: linker `cc` not found' when cross-compiling
-+    export RUSTFLAGS="-Clinker=$CC"
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index fb0cb31fad57..8267c0573ea5 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -35,8 +35,14 @@ stdenv.mkDerivation rec {
+     echo -e '\ninclude /etc/sway/config.d/*' >> config.in
    '';
  
-   # Not generated when cross compiling.
++  strictDeps = true;
++
++  # Pkg-config binary for machine MachineChoice.BUILD not found. Giving up.
++  # has to be in both depsBuildBuild and nativeBuildInputs
++  depsBuildBuild = [ pkg-config scdoc ];
++
+   nativeBuildInputs = [
+-    meson ninja pkg-config wayland-scanner scdoc
++    meson ninja pkg-config wayland-scanner
+   ];
+ 
+   buildInputs = [
