@@ -1,63 +1,62 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flashtext: init at 2.7
-Date: Fri, 22 Oct 2021 12:10:42 +0000
-Message-ID: <142563.patch.0757207f3302@nixpkgs.nixlore.dev>
-In-Reply-To: <142563@nixpkgs.nixlore.dev>
-References: <142563@nixpkgs.nixlore.dev>
+Subject: teck-programmer broken in master
+Date: Fri, 22 Oct 2021 12:28:39 +0000
+Message-ID: <142564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142563/commits/0757207f330252d2882934d0ecb0fb65a399eafd
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142564
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flashtext/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/flashtext/default.nix
+### Describe the bug
+teck-programmer fails at installPhase with
+```
+node-gyp-build: command not found
+```
 
-diff --git a/pkgs/development/python-modules/flashtext/default.nix b/pkgs/development/python-modules/flashtext/default.nix
-new file mode 100644
-index 000000000000..52b54f4dceac
---- /dev/null
-+++ b/pkgs/development/python-modules/flashtext/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flashtext";
-+  version = "2.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1kq5idfp9skqkjdcld40igxn2yqjly8jpmxawkp0skwxw29jpgm1";
-+  };
-+
-+  # json files that tests look for don't exist in the pypi dist
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "http://github.com/vi3k6i5/flashtext";
-+    description = "Python package to replace keywords in sentences or extract keywords from sentences";
-+    maintainers = with maintainers; [ aanderse ];
-+    license = with licenses; [ mit ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56120f408a1c..fe170984334a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2663,6 +2663,8 @@ in {
- 
-   flammkuchen = callPackage ../development/python-modules/flammkuchen { };
- 
-+  flashtext = callPackage ../development/python-modules/flashtext { };
-+
-   flask-admin = callPackage ../development/python-modules/flask-admin { };
- 
-   flask-api = callPackage ../development/python-modules/flask-api { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#teck-programmer`
+2. ...
+3. ...
+
+### Expected behavior
+Should build
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional contexts
+confirmed on hydra on all 3 architectures
+
+I will do a bisect asap
+
+### Notify maintainers
+@lourkeur
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.75, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre-rc1`
+ - nixpkgs: `/nix/store/p53cz6rh27q40g9i0q98k3vfrz6lm12w-source`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142564
