@@ -1,15 +1,23 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
-Date: Fri, 22 Oct 2021 19:16:11 +0000
-Message-ID: <139657.c949900029@nixpkgs.nixlore.dev>
-In-Reply-To: <139657@nixpkgs.nixlore.dev>
-References: <139657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: Move staging patches to prePatch
+Date: Fri, 22 Oct 2021 19:43:16 +0000
+Message-ID: <139641.rc734802323@nixpkgs.nixlore.dev>
+In-Reply-To: <139641.rc724658924@nixpkgs.nixlore.dev>
+References: <139641@nixpkgs.nixlore.dev> <139641.rc724658924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-949900029
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139641#discussion_r734802323
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that Plasma is an important part of the NixOS ISO, and the release feature freeze is looming, would you be willing to rebase on the latest Plasma as @oxalica has suggested? We really should have the latest version at release time if at all feasible.
+> diff --git a/pkgs/misc/emulators/wine/staging.nix b/pkgs/misc/emulators/wine/staging.nix
+> @@ -12,7 +12,7 @@ in assert lib.getVersion wineUnstable == patch.version;
+>  
+>    name = "${self.name}-staging";
+>  
+> -  postPatch = self.postPatch or "" + ''
+> +  prePatch = self.postPatch or "" + ''
+
+Yeah, that makes more sense like this.
