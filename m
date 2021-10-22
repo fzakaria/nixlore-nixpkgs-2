@@ -1,62 +1,40 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discourse: Fix the public directory path reported by Discourse
-Date: Fri, 22 Oct 2021 23:29:56 +0000
-Message-ID: <142615.patch.23e841c5b724@nixpkgs.nixlore.dev>
-In-Reply-To: <142615@nixpkgs.nixlore.dev>
-References: <142615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytm: init at 1.2.0
+Date: Fri, 22 Oct 2021 23:38:23 +0000
+Message-ID: <142609.c950015070@nixpkgs.nixlore.dev>
+In-Reply-To: <142609@nixpkgs.nixlore.dev>
+References: <142609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142615/commits/23e841c5b724169f90d507f851f6bc3bc01315b1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142609#issuecomment-950015070
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the path to the public directory reported by Discourse
-to its real path instead of the symlink in the store, since
-the store path won't be matched by any nginx rules.
+Result of `nixpkgs-review pr 142609` at 0c107743 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes #142528.
+  2 packages built successfully:
 
-(cherry picked from commit 1fb77e822b87b0ca729c007e63166c7d2d38e947)
----
- pkgs/servers/web-apps/discourse/default.nix         |  5 +++++
- .../web-apps/discourse/public_dir_path.patch        | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/servers/web-apps/discourse/public_dir_path.patch
+- python38Packages.pytm
+- python39Packages.pytm
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 91ec15f15573..c032c79b1cce 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -265,6 +265,11 @@ let
- 
-       # Make sure the notification email setting applies
-       ./notification_email.patch
-+
-+      # Change the path to the public directory reported by Discourse
-+      # to its real path instead of the symlink in the store, since
-+      # the store path won't be matched by any nginx rules
-+      ./public_dir_path.patch
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/servers/web-apps/discourse/public_dir_path.patch b/pkgs/servers/web-apps/discourse/public_dir_path.patch
-new file mode 100644
-index 000000000000..0c6579736e22
---- /dev/null
-+++ b/pkgs/servers/web-apps/discourse/public_dir_path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/file_store/local_store.rb b/lib/file_store/local_store.rb
-+index 25649532c0..614e062dc1 100644
-+--- a/lib/file_store/local_store.rb
-++++ b/lib/file_store/local_store.rb
-+@@ -88,7 +88,7 @@ module FileStore
-+     end
-+ 
-+     def public_dir
-+-      File.join(Rails.root, "public")
-++      "/run/discourse/public"
-+     end
-+ 
-+     def tombstone_dir
+  1 suggestion:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/pytm/default.nix:41:0:
+```
+   |
+41 |     description = "A Pythonic framework for threat modeling";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 142609` at 0c107743 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pytm
+- python39Packages.pytm
