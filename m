@@ -1,57 +1,75 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hilbish: 0.6.0 -> 0.6.1
-Date: Fri, 22 Oct 2021 04:24:34 +0000
-Message-ID: <142533.patch.72fb35ebfbc4@nixpkgs.nixlore.dev>
-In-Reply-To: <142533@nixpkgs.nixlore.dev>
-References: <142533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Fri, 22 Oct 2021 04:27:19 +0000
+Message-ID: <142301.c949277316@nixpkgs.nixlore.dev>
+In-Reply-To: <142301@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142533/commits/72fb35ebfbc48b092732ddaf89b6bbb0041c32db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-949277316
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/hilbish/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
-index a4a54e45c636..f7e33b88cecc 100644
---- a/pkgs/shells/hilbish/default.nix
-+++ b/pkgs/shells/hilbish/default.nix
-@@ -2,26 +2,25 @@
+I'm sorry, I should've expressed myself more clearly. I get the same error without my patches:
+The llvm line is my attempt at fixing the library error :smile:
+```diff
+diff --git a/pkgs/development/python-modules/argon2_cffi/default.nix b/pkgs/development/python-modules/argon2_cffi/default.nix
+index eec01adfebc..75afc3b4769 100644
+--- a/pkgs/development/python-modules/argon2_cffi/default.nix
++++ b/pkgs/development/python-modules/argon2_cffi/default.nix
+@@ -8,19 +8,31 @@
+ , fetchPypi
+ , isPy3k
+ , lib
++, stdenv
++, llvmPackages_12
+ }:
  
- buildGoModule rec {
-   pname = "hilbish";
--  version = "0.6.0";
-+  version = "0.6.1";
+ buildPythonPackage rec {
+   pname = "argon2_cffi";
+-  version = "20.1.0";
++  version = "21.1.0";
  
-   src = fetchFromGitHub {
-     owner = "Rosettea";
-     repo = "Hilbish";
-     rev = "v${version}";
--    sha256 = "sha256-ACHHHGT3VGnvZVi1UZb57+g/slcld5e3bh+DDhUVVpQ=";
-+    sha256 = "sha256-3qU1gQSWxyKgQcHgT61Q+n6u0rGU0vqTdT/VwMN20yw=";
-     fetchSubmodules = true;
+   src = fetchPypi {
+     pname = "argon2-cffi";
+     inherit version;
+-    sha256 = "0zgr4mnnm0p4i99023safb0qb8cgvl202nly1rvylk2b7qnrn0nq";
++    sha256 = "sha256-9xC2EQPRofaSyj7L0Tc+KKpeVFrGJboGf/L+yhsruHA=";
    };
  
--  vendorSha256 = "sha256-SVGPMFpQjVOWCfiPpEmqhp6MEO0wqeyAZVyeNmTuXl0=";
-+  vendorSha256 = "sha256-xnq0CEfz9uVpDkqY5/Sw9O5uMTHV74vQBXrav3bbH7E=";
- 
-   buildInputs = [ readline ];
- 
--  ldflags = [ "-s" "-w" ];
--
--  postPatch = ''
--    substituteInPlace vars_linux.go \
--      --replace "/usr/share" "${placeholder "out"}/share/"
--  '';
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.dataDir=${placeholder "out"}/share/hilbish"
+   propagatedBuildInputs = [ cffi six ] ++ lib.optional (!isPy3k) enum34;
++
++  propagatedNativeBuildInputs = [ cffi ];
++
++  buildInputs = [ llvmPackages_12.libclang.lib ];
++
++  # fix cross-compilation
++  patches = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    ./disable-msse2-cross-compiling.patch
 +  ];
- 
-   postInstall = ''
-     mkdir -p "$out/share/hilbish"
++
+   checkInputs = [ hypothesis pytest wheel ];
+   checkPhase = ''
+     pytest tests
+diff --git a/pkgs/development/python-modules/argon2_cffi/disable-msse2-cross-compiling.patch b/pkgs/development/python-modules/argon2_cffi/disable-msse2-cross-compiling.patch
+new file mode 100644
+index 00000000000..0da5f82bb91
+--- /dev/null
++++ b/pkgs/development/python-modules/argon2_cffi/disable-msse2-cross-compiling.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index 6ca2549..09dc941 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -311,7 +311,7 @@ class BuildCLibWithCompilerFlags(build_clib):
++             include_dirs = build_info.get("include_dirs")
++             objects = self.compiler.compile(
++                 sources,
++-                extra_preargs=["-msse2"] if optimized and not windows else [],
+++                extra_preargs=[],
++                 output_dir=self.build_temp,
++                 macros=macros,
++                 include_dirs=include_dirs,
+```
