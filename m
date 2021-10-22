@@ -1,36 +1,37 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update intel-compute-runtime
-Date: Fri, 22 Oct 2021 13:14:24 +0000
-Message-ID: <142566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neomutt: 20211015 -> 20211022
+Date: Fri, 22 Oct 2021 13:25:27 +0000
+Message-ID: <142567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142566
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142567
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-###### Project name
-`intel-compute-runtime`,
+###### Motivation for this change
 
-current version: 20.34.17727
-desired version: 21.42.21270
+ChangeLog: https://github.com/neomutt/neomutt/releases/tag/20211022
 
-###### Notify maintainers
-maintainers: @gloaming 
+###### Things done
 
-###### Note for maintainers
-The packages version is quite old and doesn't work properly on 11th gen cpus. There are also other PR which are interwoven with this such as: https://github.com/NixOS/nixpkgs/pull/130127
-
-And also an issue that might be related https://github.com/NixOS/nixpkgs/issues/131817.
-
-To update this properly I think we need to update at least the following packages:
-
-`spirv-llvm-translator`, `opencl-clang`, `intel-graphics-compiler` and `intel-compute-runtime`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142566
+GitHub: https://github.com/NixOS/nixpkgs/pull/142567
+base-commit: 24f6bfa6b7ac4a7347841c1cdf61009b1cf6478d
