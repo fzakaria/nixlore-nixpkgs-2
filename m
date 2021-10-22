@@ -1,50 +1,28 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: phpstorm: Doesnt uses Jetbrains JRE
-Date: Fri, 22 Oct 2021 08:56:55 +0000
-Message-ID: <142550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-runner: Make less flakey
+Date: Fri, 22 Oct 2021 08:57:23 +0000
+Message-ID: <142498.rc734360417@nixpkgs.nixlore.dev>
+In-Reply-To: <142498.patch.70ac98ab5d6a@nixpkgs.nixlore.dev>
+References: <142498@nixpkgs.nixlore.dev> <142498.patch.70ac98ab5d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142550
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142498#discussion_r734360417
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-PhpStorm warns about that the Jetbrains JRE is not used
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -590,13 +590,13 @@ def execute(self, command: str) -> Tuple[int, str]:
+> [...]
+>          output = ""
+> -        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)")
+> +        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)", flags=re.DOTALL)
+>  
+>          while True:
+>              chunk = self.shell.recv(4096).decode(errors="ignore")
+> -            match = status_code_pattern.match(chunk)
+> +            match = status_code_pattern.match(output + chunk)
 
-### Steps To Reproduce
-- Install jetbrains.phpstorm
-- Open it
-- See the warning
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/6224096/138425158-9110a12b-635c-43bf-b70b-e46352d1f11b.png)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.12, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11pre323790.5f0194220f2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: jetbrains.phpstorm
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142550
+Will `output` grow big?
+A sliding window would be good, though same needs to be said about `output += chunk`.
