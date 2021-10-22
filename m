@@ -1,90 +1,36 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/27] apparmor: disable strictDeps explicitly for libapparmor
-Date: Fri, 22 Oct 2021 20:11:25 +0000
-Message-ID: <142602.patch.bef48d172a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/27] itstool: enable strictDeps
+Date: Fri, 22 Oct 2021 20:11:26 +0000
+Message-ID: <142602.patch.0a5f2516bcaa@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/bef48d172a6b03a72aef4141b976e057ebd4079f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/0a5f2516bcaab1c32248b852b390540144219f6f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do not override python to python3 in all-packages
 ---
- pkgs/os-specific/linux/apparmor/default.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix             |  2 +-
- 2 files changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/tools/misc/itstool/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 344913888d57..1e4dcc93f29e 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -4,7 +4,7 @@
- , linuxHeaders ? stdenv.cc.libc.linuxHeaders
- , gawk
- , withPerl ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform perl, perl
--, withPython ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform python, python
-+, withPython ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform python3, python3
- , swig
- , ncurses
- , pam
-@@ -68,6 +68,11 @@ let
-     name = "libapparmor-${apparmor-version}";
-     src = apparmor-sources;
+diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
+index 01a0fab369e2..2c189cbf5a61 100644
+--- a/pkgs/development/tools/misc/itstool/default.nix
++++ b/pkgs/development/tools/misc/itstool/default.nix
+@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1acjgf8zlyk7qckdk19iqaca4jcmywd7vxjbcs1mm6kaf8icqcv2";
+   };
  
-+   # checking whether python bindings are enabled... yes
-+   # checking for python3... no
-+   # configure: error: python is required when enabling python bindings
-+    strictDeps = false;
+-  pythonPath = [ python3.pkgs.libxml2 ];
++  strictDeps = true;
 +
-     nativeBuildInputs = [
-       autoreconfHook
-       bison
-@@ -77,11 +82,11 @@ let
-       ncurses
-       which
-       perl
--    ];
-+    ] ++ lib.optional withPython python3;
++  nativeBuildInputs = [ python3 python3.pkgs.wrapPython ];
+   buildInputs = [ python3 python3.pkgs.libxml2 ];
+-  nativeBuildInputs = [ python3.pkgs.wrapPython ];
++  pythonPath = [ python3.pkgs.libxml2 ];
  
-     buildInputs = []
-       ++ lib.optional withPerl perl
--      ++ lib.optional withPython python;
-+      ++ lib.optional withPython python3;
- 
-     # required to build apparmor-parser
-     dontDisableStatic = true;
-@@ -121,7 +126,7 @@ let
- 
-     buildInputs = [
-       perl
--      python
-+      python3
-       libapparmor
-       libapparmor.python
-     ];
-@@ -143,7 +148,7 @@ let
-     postInstall = ''
-       sed -i $out/bin/aa-unconfined -e "/my_env\['PATH'\]/d"
-       for prog in aa-audit aa-autodep aa-cleanprof aa-complain aa-disable aa-enforce aa-genprof aa-logprof aa-mergeprof aa-unconfined ; do
--        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
-+        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
-       done
- 
-       substituteInPlace $out/bin/aa-notify \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1494d0b20d32..4cb640ada3a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21586,7 +21586,7 @@ with pkgs;
- 
-   iucode-tool = callPackage ../os-specific/linux/microcode/iucode-tool.nix { };
- 
--  inherit (callPackages ../os-specific/linux/apparmor { python = python3; })
-+  inherit (callPackages ../os-specific/linux/apparmor { })
-     libapparmor apparmor-utils apparmor-bin-utils apparmor-parser apparmor-pam
-     apparmor-profiles apparmor-kernel-patches apparmorRulesFromClosure;
- 
+   postFixup = ''
+     wrapPythonPrograms
