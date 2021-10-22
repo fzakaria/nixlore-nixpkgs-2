@@ -1,37 +1,107 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hash-slinger: 2.7 -> 3.1
-Date: Fri, 22 Oct 2021 15:45:46 +0000
-Message-ID: <142579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hash-slinger: 2.7 -> 3.1
+Date: Fri, 22 Oct 2021 15:45:47 +0000
+Message-ID: <142579.patch.750f9aaac938@nixpkgs.nixlore.dev>
+In-Reply-To: <142579@nixpkgs.nixlore.dev>
+References: <142579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142579/commits/750f9aaac938d50e2c93d57f197cc9968fa9b577
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.1
-
-Change log: https://github.com/letoams/hash-slinger/releases/tag/3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142579
-base-commit: a7b43a222b87585fb166662460d3cef875370e5c
+ pkgs/tools/security/hash-slinger/default.nix | 60 +++++++++++++-------
+ 1 file changed, 39 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/security/hash-slinger/default.nix b/pkgs/tools/security/hash-slinger/default.nix
+index ee06c112481b..e51d93e9d7fa 100644
+--- a/pkgs/tools/security/hash-slinger/default.nix
++++ b/pkgs/tools/security/hash-slinger/default.nix
+@@ -1,45 +1,63 @@
+-{ lib, stdenv, fetchFromGitHub, python2Packages, unbound, libreswan }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++, unbound
++, libreswan
++}:
+ 
+-let
+-  pythonPackages = python2Packages;
+-in stdenv.mkDerivation rec {
+-  pname    = "hash-slinger";
+-  version = "2.7";
++stdenv.mkDerivation rec {
++  pname = "hash-slinger";
++  version = "3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "letoams";
+     repo = pname;
+     rev = version;
+-    sha256 = "05wn744ydclpnpyah6yfjqlfjlasrrhzj48lqmm5a91nyps5yqyn";
++    sha256 = "sha256-mhMUdZt846QjwRIh2m/4EE+93fUcCKc2FFeoFpzKYvk=";
+   };
+ 
+-  pythonPath = with pythonPackages; [ dnspython m2crypto ipaddr python-gnupg
+-                                      pyunbound ];
++  pythonPath = with python3.pkgs; [
++    dnspython
++    m2crypto
++    python-gnupg
++    pyunbound
++  ];
+ 
+-  buildInputs = [ pythonPackages.wrapPython ];
+-  propagatedBuildInputs = [ unbound libreswan ] ++ pythonPath;
+-  propagatedUserEnvPkgs = [ unbound libreswan ];
++  buildInputs = [
++    python3.pkgs.wrapPython
++  ];
+ 
+-  patchPhase = ''
++  propagatedBuildInputs = [
++    unbound
++    libreswan
++  ] ++ pythonPath;
++
++  propagatedUserEnvPkgs = [
++    unbound
++    libreswan
++  ];
++
++  postPatch = ''
+     substituteInPlace Makefile \
+       --replace "$(DESTDIR)/usr" "$out"
+     substituteInPlace ipseckey \
+       --replace "/usr/sbin/ipsec" "${libreswan}/sbin/ipsec"
+     substituteInPlace tlsa \
+-      --replace "/var/lib/unbound/root" "${pythonPackages.pyunbound}/etc/pyunbound/root"
++      --replace "/var/lib/unbound/root" "${python3.pkgs.pyunbound}/etc/pyunbound/root"
+     patchShebangs *
+-    '';
++  '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin $out/man $out/${pythonPackages.python.sitePackages}/
++    mkdir -p $out/bin $out/man $out/lib/${python3.libPrefix}/site-packages
+     make install
+     wrapPythonPrograms
+-   '';
++  '';
+ 
+-   meta = {
++  meta = with lib; {
+     description = "Various tools to generate special DNS records";
+-    homepage    = "https://github.com/letoams/hash-slinger";
+-    license     = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.leenaars ];
++    homepage = "https://github.com/letoams/hash-slinger";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ leenaars ];
+   };
+ }
