@@ -1,16 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: QA 21.11 Gnome installation iso
-Date: Fri, 22 Oct 2021 16:50:51 +0000
-Message-ID: <142589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 187 -> 188
+Date: Fri, 22 Oct 2021 16:51:27 +0000
+Message-ID: <142578.rc734701501@nixpkgs.nixlore.dev>
+In-Reply-To: <142578.rc734694714@nixpkgs.nixlore.dev>
+References: <142578@nixpkgs.nixlore.dev> <142578.rc734694714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142589
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142578#discussion_r734701501
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminder for 21.11 release to ensure that the gnome installation iso works correctly.
+> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+> @@ -9,11 +9,11 @@
+>  # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142589
+Means you ran it and it produced no changes? Great, thanks.
