@@ -1,15 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: fix cross-compiling
-Date: Fri, 22 Oct 2021 20:04:56 +0000
-Message-ID: <142272.c949926832@nixpkgs.nixlore.dev>
-In-Reply-To: <142272@nixpkgs.nixlore.dev>
-References: <142272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vmware-guest: fix headless option
+Date: Fri, 22 Oct 2021 20:16:04 +0000
+Message-ID: <142408.c949932974@nixpkgs.nixlore.dev>
+In-Reply-To: <142408@nixpkgs.nixlore.dev>
+References: <142408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142272#issuecomment-949926832
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142408#issuecomment-949932974
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, PR are surely welcome and I'll try to be more careful, at least in my own modules.
+There could be tests that try to build a VM configuration with
+
+```
+virtualisation.vmware.guest = {
+  enable = true;
+};
+```
+and 
+```
+virtualisation.vmware.guest = {
+  enable = true;
+  headless = true;
+};
+```
+which would have caught this thanks to that specific new existance check.
+
+Though they would not catch most other config errors which we would only see when we run those VMs, so I don't know if that  kind of thing would be worth doing.
