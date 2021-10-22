@@ -1,34 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: 0.2.9 -> 0.3.0
-Date: Fri, 22 Oct 2021 08:43:50 +0000
-Message-ID: <142548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: 0.2.9 -> 0.3.0
+Date: Fri, 22 Oct 2021 08:43:51 +0000
+Message-ID: <142548.patch.aa4bd9aacde6@nixpkgs.nixlore.dev>
+In-Reply-To: <142548@nixpkgs.nixlore.dev>
+References: <142548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142548/commits/aa4bd9aacde6ac2a1d5c97125ba7c2b1d4eaf9b6
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142548
-base-commit: 2810c8a6cc133600f90e5c67c42d5dd495ec7837
+ pkgs/development/libraries/duckdb/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/duckdb/default.nix b/pkgs/development/libraries/duckdb/default.nix
+index 71a466067ad6..5f62acf2dc0f 100644
+--- a/pkgs/development/libraries/duckdb/default.nix
++++ b/pkgs/development/libraries/duckdb/default.nix
+@@ -5,19 +5,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "duckdb";
+-  version = "0.2.9";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "cwida";
+-    repo = "duckdb";
++    owner = pname;
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ID65xpNSDyi19OcOs9Gdf5xpK++UVWclp8pVggIWQNU=";
++    sha256 = "sha256-SvihG6PdHQ+03JAXdkuzvGug4lw0ngcxYigS7R7yK9g=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/cwida/duckdb";
++    homepage = "https://github.com/duckdb/duckdb";
+     description = "Embeddable SQL OLAP Database Management System";
+     license = licenses.mit;
+     platforms = platforms.all;
