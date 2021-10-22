@@ -1,42 +1,90 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] groff: fix strictDeps by moving defining perl path out of the cross-compile conditional
-Date: Fri, 22 Oct 2021 20:11:24 +0000
-Message-ID: <142602.patch.d8df341832eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] apparmor: disable strictDeps explicitly for libapparmor
+Date: Fri, 22 Oct 2021 20:11:25 +0000
+Message-ID: <142602.patch.bef48d172a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/d8df341832ebe4756706c71391510ea4085cb884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/bef48d172a6b03a72aef4141b976e057ebd4079f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+do not override python to python3 in all-packages
 ---
- pkgs/tools/text/groff/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/linux/apparmor/default.nix | 15 ++++++++++-----
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 5b158f2cbb0e..cb57fb2bb07f 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -55,10 +55,10 @@ stdenv.mkDerivation rec {
-   # have to pass "--with-appresdir", too.
-   configureFlags = [
-     "--without-x"
-+    "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
-   ] ++ lib.optionals (ghostscript != null) [
-     "--with-gs=${ghostscript}/bin/gs"
-   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "ac_cv_path_PERL=${buildPackages.perl}/bin/perl"
-     "gl_cv_func_signbit=yes"
-   ];
+diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
+index 344913888d57..1e4dcc93f29e 100644
+--- a/pkgs/os-specific/linux/apparmor/default.nix
++++ b/pkgs/os-specific/linux/apparmor/default.nix
+@@ -4,7 +4,7 @@
+ , linuxHeaders ? stdenv.cc.libc.linuxHeaders
+ , gawk
+ , withPerl ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform perl, perl
+-, withPython ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform python, python
++, withPython ? stdenv.hostPlatform == stdenv.buildPlatform && lib.meta.availableOn stdenv.hostPlatform python3, python3
+ , swig
+ , ncurses
+ , pam
+@@ -68,6 +68,11 @@ let
+     name = "libapparmor-${apparmor-version}";
+     src = apparmor-sources;
  
-@@ -106,7 +106,6 @@ stdenv.mkDerivation rec {
-     substituteInPlace $perl/bin/grog \
-       --replace $out/lib/groff/grog $perl/lib/groff/grog
++   # checking whether python bindings are enabled... yes
++   # checking for python3... no
++   # configure: error: python is required when enabling python bindings
++    strictDeps = false;
++
+     nativeBuildInputs = [
+       autoreconfHook
+       bison
+@@ -77,11 +82,11 @@ let
+       ncurses
+       which
+       perl
+-    ];
++    ] ++ lib.optional withPython python3;
  
--  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-     find $perl/ -type f -print0 | xargs --null sed -i 's|${buildPackages.perl}|${perl}|'
-   '';
+     buildInputs = []
+       ++ lib.optional withPerl perl
+-      ++ lib.optional withPython python;
++      ++ lib.optional withPython python3;
+ 
+     # required to build apparmor-parser
+     dontDisableStatic = true;
+@@ -121,7 +126,7 @@ let
+ 
+     buildInputs = [
+       perl
+-      python
++      python3
+       libapparmor
+       libapparmor.python
+     ];
+@@ -143,7 +148,7 @@ let
+     postInstall = ''
+       sed -i $out/bin/aa-unconfined -e "/my_env\['PATH'\]/d"
+       for prog in aa-audit aa-autodep aa-cleanprof aa-complain aa-disable aa-enforce aa-genprof aa-logprof aa-mergeprof aa-unconfined ; do
+-        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
++        wrapProgram $out/bin/$prog --prefix PYTHONPATH : "$out/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
+       done
+ 
+       substituteInPlace $out/bin/aa-notify \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1494d0b20d32..4cb640ada3a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21586,7 +21586,7 @@ with pkgs;
+ 
+   iucode-tool = callPackage ../os-specific/linux/microcode/iucode-tool.nix { };
+ 
+-  inherit (callPackages ../os-specific/linux/apparmor { python = python3; })
++  inherit (callPackages ../os-specific/linux/apparmor { })
+     libapparmor apparmor-utils apparmor-bin-utils apparmor-parser apparmor-pam
+     apparmor-profiles apparmor-kernel-patches apparmorRulesFromClosure;
  
