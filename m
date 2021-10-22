@@ -1,54 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mypy-boto3-s3: 1.19.0 -> 1.19.1
-Date: Fri, 22 Oct 2021 06:51:28 +0000
-Message-ID: <142536.patch.efa15563bee8@nixpkgs.nixlore.dev>
-In-Reply-To: <142536@nixpkgs.nixlore.dev>
-References: <142536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.15.4 -> 1.15.5
+Date: Fri, 22 Oct 2021 06:51:33 +0000
+Message-ID: <142537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142536/commits/efa15563bee8877abdd53d60f459e6927b0cc865
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142537
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mypy-boto3-s3/default.nix         | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/go-gitea/gitea/releases/tag/v1.15.5
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index 884e9865c6bf..df4c9b43a73a 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,23 +8,27 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.19.0";
-+  version = "1.19.1";
-+
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-VCQmtpoemK91+tkPE6HrdFt3wPYrlPcR0CVn7uo2vp0=";
-+    sha256 = "sha256-Ov3JVCYa+3VU26VYtPYcqwSUMdDowSk8GWGt4PX/DKk=";
-   };
- 
-   propagatedBuildInputs = [
-     boto3
--  ] ++ lib.optionals (pythonOlder "3.8") [
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-     typing-extensions
-   ];
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "mypy_boto3_s3" ];
-+
-+  pythonImportsCheck = [
-+    "mypy_boto3_s3"
-+  ];
- 
-   meta = with lib; {
-     description = "Type annotations for boto3";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142537
+base-commit: 22e732d03cc5b76dfd4c81f7dc523ad65a795d2b
