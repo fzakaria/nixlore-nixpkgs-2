@@ -1,82 +1,51 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] pango: disable strictDeps when building with introspection
-Date: Fri, 22 Oct 2021 20:11:32 +0000
-Message-ID: <142602.patch.077ceba2c18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] graphviz: fix build with strictDeps
+Date: Fri, 22 Oct 2021 20:11:33 +0000
+Message-ID: <142602.patch.74dbb75ea436@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/077ceba2c18d17619d70785a0197d7307ed58593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/74dbb75ea436e5b73c4d2d2a6010bff047f53f7a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pango: fix binfmt cross-compile
 ---
- pkgs/development/libraries/pango/default.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/tools/graphics/graphviz/base.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 513bfe2d17e6..c298ca8c17da 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -6,7 +6,6 @@
- , harfbuzz
- , libintl
- , libthai
--, gobject-introspection
- , darwin
- , fribidi
- , gnome
-@@ -16,12 +15,13 @@
- , meson
- , ninja
- , glib
-+, python3
- , x11Support? !stdenv.isDarwin, libXft
-+, withIntrospection ? (stdenv.buildPlatform == stdenv.hostPlatform)
-+, gobject-introspection
-+, withDocs ? (stdenv.buildPlatform == stdenv.hostPlatform)
- }:
+diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
+index f225f2196cc8..b98c55384996 100644
+--- a/pkgs/tools/graphics/graphviz/base.nix
++++ b/pkgs/tools/graphics/graphviz/base.nix
+@@ -1,7 +1,7 @@
+ { rev, sha256, version }:
  
--let
--  withDocs = stdenv.buildPlatform == stdenv.hostPlatform;
--in
- stdenv.mkDerivation rec {
-   pname = "pango";
-   version = "1.48.10";
-@@ -34,12 +34,21 @@ stdenv.mkDerivation rec {
-     sha256 = "IeH1eYvN/adeq8QoBRSwiWq1b2VtTn5mAwuaJTXs3Jg=";
+ { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, cairo, expat, flex
+-, fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango
++, fontconfig, gd, gettext, gts, libdevil, libjpeg, libpng, libtool, pango, bash
+ , bison, fetchpatch, xorg, ApplicationServices, python3 }:
+ 
+ let
+@@ -41,11 +41,16 @@ stdenv.mkDerivation {
+     inherit sha256 rev;
    };
  
-+  strictDeps = !withIntrospection;
-+
-+  depsBuildBuild = [
+-  nativeBuildInputs = [ autoreconfHook pkg-config python3 ];
++  nativeBuildInputs = [
++    autoreconfHook
 +    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson ninja
-     glib # for glib-mkenum
-     pkg-config
-+  ] ++ lib.optionals withIntrospection [
-     gobject-introspection
-+  ] ++ lib.optionals withDocs [
-     gi-docgen
 +    python3
-   ];
++    bison
++    flex
++  ];
  
    buildInputs = [
-@@ -63,10 +72,9 @@ stdenv.mkDerivation rec {
+-    libpng libjpeg expat bison libtool fontconfig gd gts libdevil flex pango
+-    gettext
++    libpng libjpeg expat fontconfig gd gts libdevil pango bash
+   ] ++ optionals (xorg != null) (with xorg; [ libXrender libXaw libXpm ])
+     ++ optionals (stdenv.isDarwin) [ ApplicationServices ];
  
-   mesonFlags = [
-     "-Dgtk_doc=${lib.boolToString withDocs}"
-+    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
-   ] ++ lib.optionals (!x11Support) [
-     "-Dxft=disabled" # only works with x11
--  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
--    "-Dintrospection=disabled"
-   ];
- 
-   # Fontconfig error: Cannot load default config file
