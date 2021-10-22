@@ -1,45 +1,37 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Fri, 22 Oct 2021 22:08:15 +0000
-Message-ID: <142609.patch.9d03ddeca9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <142609@nixpkgs.nixlore.dev>
-References: <142609@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: binance
+Date: Fri, 22 Oct 2021 22:11:47 +0000
+Message-ID: <142603.c949987506@nixpkgs.nixlore.dev>
+In-Reply-To: <142603@nixpkgs.nixlore.dev>
+References: <142603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142609/commits/9d03ddeca9a4b3bd02e6e651de00c3380d18acd4
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142603#issuecomment-949987506
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+FYI, I am trying to package this one, but I'm still stuck at finding what might cause this:
 
-diff --git a/pkgs/development/python-modules/pytm/default.nix b/pkgs/development/python-modules/pytm/default.nix
-index 9c70b9669a38..abae39aff062 100644
---- a/pkgs/development/python-modules/pytm/default.nix
-+++ b/pkgs/development/python-modules/pytm/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "izar";
--    repo = "${pname}";
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "1bx4s9a5kdyr2xvpw0smmh7zi9w38891yfqzdj1bmnsjl57x6qrg";
-   };
-@@ -25,10 +25,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pytm" ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "A Pythonic framework for threat modeling";
-     homepage = "https://owasp.org/www-project-pytm/";
--    license = with lib.licenses; [ capec mit ];
--    maintainers = with lib.maintainers; [ wamserma ];
-+    license = with licenses; [ capec mit ];
-+    maintainers = with maintainers; [ wamserma ];
-   };
- }
+```
+·> ./result/bin/binance
+┌─────────────────────┬───────────────────────────────────────────────────┐
+│       (index)       │                      Values                       │
+├─────────────────────┼───────────────────────────────────────────────────┤
+│      UserData       │           '/home/bjorn/.config/Binance'           │
+│     Store.json      │   '/home/bjorn/.config/Binance/app-store.json'    │
+│ simple-storage.json │ '/home/bjorn/.config/Binance/simple-storage.json' │
+│   Micro app store   │   '/home/bjorn/.config/Binance/MicroAppStorage'   │
+│         Log         │        '/home/bjorn/.config/Binance/logs'         │
+└─────────────────────┴───────────────────────────────────────────────────┘
+(node:898737) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 web-contents-created listeners added to [App]. Use emitter.setMaxListeners() to increase limit
+(Use `electron --trace-warnings ...` to show where the warning was created)
+[898784:1022/172645.588251:ERROR:sandbox_linux.cc(374)] InitializeSandbox() called with multiple threads in process gpu-process.
+(node:898737) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 did-stop-loading listeners added to [EventEmitter]. Use emitter.setMaxListeners() to increase limit
+```
+
+A window is showing on the dock, but there is nothing.
+![Screenshot from 2021-10-22 17-28-03](https://user-images.githubusercontent.com/8378365/138533225-83e5a162-7881-4304-b1c5-0d159c7e757b.png)
+
+EDIT: Found it is an Electron application. Still not working, but at least it's not a core dumped error.
