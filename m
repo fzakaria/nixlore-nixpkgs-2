@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_tamarin-prover:_1.6.0_?= =?utf-8?q?=E2=86=92_1.6.1?=
-Date: Fri, 22 Oct 2021 06:13:56 +0000
-Message-ID: <142534.merged.1634883236@nixpkgs.nixlore.dev>
-In-Reply-To: <142534@nixpkgs.nixlore.dev>
-References: <142534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: 5.4.0-55.153 -> 5.4.1-55.174
+Date: Fri, 22 Oct 2021 06:23:36 +0000
+Message-ID: <142527.c949321885@nixpkgs.nixlore.dev>
+In-Reply-To: <142527@nixpkgs.nixlore.dev>
+References: <142527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142534
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142527#issuecomment-949321885
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as b0274abf85097e9a2da868b28a5532918dc14380.
+We already have a PR open for this, please look at https://github.com/NixOS/nixpkgs/pull/140506 :)
+
+The reason for display not working, might be because EVDI needs a update as well.
