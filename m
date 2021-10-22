@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayerd: add OpenGL to runpath
-Date: Fri, 22 Oct 2021 22:58:43 +0000
-Message-ID: <142524.merged.1634943523@nixpkgs.nixlore.dev>
-In-Reply-To: <142524@nixpkgs.nixlore.dev>
-References: <142524@nixpkgs.nixlore.dev>
+Subject: Re: NixOS/Discourse: can't download PDF
+Date: Fri, 22 Oct 2021 23:25:34 +0000
+Message-ID: <142528.closed.1634945134@nixpkgs.nixlore.dev>
+In-Reply-To: <142528@nixpkgs.nixlore.dev>
+References: <142528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142524
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142528
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a4a0a7669e16ea8b7fde0b2b00ff6ad8cf0ca45.
+Closed.
