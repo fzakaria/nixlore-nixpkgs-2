@@ -1,45 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Fri, 22 Oct 2021 04:18:24 +0000
-Message-ID: <142301.c949273891@nixpkgs.nixlore.dev>
-In-Reply-To: <142301@nixpkgs.nixlore.dev>
-References: <142301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hilbish: 0.6.0 -> 0.6.1
+Date: Fri, 22 Oct 2021 04:24:33 +0000
+Message-ID: <142533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-949273891
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142533
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > Now that the dependencies failing errors also pop up, argon2_cffi is failing: `armv6l-unknown-linux-gnueabihf-gcc: error: unrecognized command-line option ‘-msse2’`
-> > >
-> > >
-> > > I wrote a patch to not build with that flag when cross-compiling, but now it's failing with this:
-> > > ```
-> > > > extras/libargon2/src/blake2/blamka-round-opt.h:23:10: fatal error: emmintrin.h: No such file or directory
-> > >        >    23 | #include <emmintrin.h>
-> > >        >       |          ^~~~~~~~~~~~~
-> > > ```
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > >
-> > > I'm pretty clueless, anyone got an idea?
-> >
-> >
-> > this is useful for finding out what package a file is in [bennofs/nix-index](https://github.com/bennofs/nix-index)
->
-> I've tried, even after compiling `cmake` from scratch, and trying various packaging it still fails with that
+###### Motivation for this change
 
-i cant repro that with either `nix build ".#pkgsCross.aarch64-multiplatform.python3Packages.argon2_cffi"` or `nix build ".#pkgsCross.raspberryPi.python3Packages.argon2_cffi"`
+###### Things done
 
-i just get `python3.9-argon2_cffi> ModuleNotFoundError: No module named '_cffi_backend'`
-@commit 2167c1b1148b854da4bc9111b8b9148b64b9ee45
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142533
+base-commit: 4e83abb0cbb325c2b72ec1da634b00bd26ef91f4
