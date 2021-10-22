@@ -1,27 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hadoop: package rewrite and module improvements
-Date: Fri, 22 Oct 2021 12:43:51 +0000
-Message-ID: <141143.rc734506819@nixpkgs.nixlore.dev>
-In-Reply-To: <141143.rc734456520@nixpkgs.nixlore.dev>
-References: <141143@nixpkgs.nixlore.dev> <141143.rc734456520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] help2man: 1.48.1 -> 1.48.5
+Date: Fri, 22 Oct 2021 13:14:35 +0000
+Message-ID: <141217.merged.1634908475@nixpkgs.nixlore.dev>
+In-Reply-To: <141217@nixpkgs.nixlore.dev>
+References: <141217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r734506819
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141217
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-> @@ -1,180 +1,95 @@
-> [...]
-> -          '';
-> -          # keep only *.{pom,jar,xml,sha1,so,dll,dylib} and delete all ephemeral files with lastModified timestamps inside
-> -          installPhase = ''find $out/.m2 -type f -regex '.+\(\.lastUpdated\|resolver-status\.properties\|_remote\.repositories\)' -delete'';
-> -          outputHashAlgo = "sha256";
-> -          outputHashMode = "recursive";
-> -          outputHash = dependencies-sha256;
-> -        };
-> +with lib;
-
-Adding it at the top level is better than adding `with lib` for both `common` and `hadoop_3_3`
+Merged into staging as 91a669f67f8f479ca7cb7efbb4dd8693983beba4.
