@@ -1,37 +1,37 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: remove toplevel `system` attr
-Date: Fri, 22 Oct 2021 23:42:55 +0000
-Message-ID: <142616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] navidrome: remove toplevel system attr
+Date: Fri, 22 Oct 2021 23:42:56 +0000
+Message-ID: <142616.patch.2be1c9eae1fa@nixpkgs.nixlore.dev>
+In-Reply-To: <142616@nixpkgs.nixlore.dev>
+References: <142616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142616/commits/2be1c9eae1fa33cc1e4c8c6b9ccee44a8d3f474d
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This is motivated by https://github.com/NixOS/nixpkgs/issues/27069, but intentionally avoids any of the sticky deprecation questions which have caused that issue to stall out. The alias is still going to be there for the foreseeable future - this PR just fixes the few remaining uses in nixpkgs, and guards it behind allowAliases so we don't have to worry about it reappearing.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142616
-base-commit: 119e5986abdf35676982dffc08b990220c268cc8
+ pkgs/servers/misc/navidrome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+index f81a2c4d9ab6..19a89bbbf1cb 100644
+--- a/pkgs/servers/misc/navidrome/default.nix
++++ b/pkgs/servers/misc/navidrome/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgs, fetchurl, ffmpeg, ffmpegSupport ? true, makeWrapper, nixosTests }:
++{ lib, stdenv, fetchurl, ffmpeg, ffmpegSupport ? true, makeWrapper, nixosTests }:
+ 
+ with lib;
+ 
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "0.45.1";
+ 
+ 
+-  src = fetchurl (if pkgs.system == "x86_64-linux"
++  src = fetchurl (if stdenv.hostPlatform.system == "x86_64-linux"
+   then {
+     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_x86_64.tar.gz";
+     sha256 = "sha256-TZcXq51sKoeLPmcRpv4VILDmS6dsS7lxlJzTDH0tEWM=";
