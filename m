@@ -1,38 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.restfly: 1.4.2 -> 1.4.3
-Date: Fri, 22 Oct 2021 22:01:32 +0000
-Message-ID: <142608.patch.5c2879d8854e@nixpkgs.nixlore.dev>
-In-Reply-To: <142608@nixpkgs.nixlore.dev>
-References: <142608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytm: init at 1.2.0
+Date: Fri, 22 Oct 2021 22:08:13 +0000
+Message-ID: <142609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142608/commits/5c2879d8854ec35f5bd79807b27d1fcc4d9e51bf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142609
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/restfly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/restfly/default.nix b/pkgs/development/python-modules/restfly/default.nix
-index 2eef8cdba604..30db5c663813 100644
---- a/pkgs/development/python-modules/restfly/default.nix
-+++ b/pkgs/development/python-modules/restfly/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "restfly";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "stevemcgrath";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-1sLkjM6hRAbfrZEXP97N9ZDqpL255LC7JS1r2yOXG5E=";
-+    sha256 = "sha256-F+1Z+VAJkfqD345ZLE/DMyDW0ZqdV+wIA9N6ohl2rbY=";
-   };
- 
-   propagatedBuildInputs = [
+I want to use pytm on my favourite distro. ;)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142609
+base-commit: 4956a145e1b6b704174a2db218e00efb6692feb4
