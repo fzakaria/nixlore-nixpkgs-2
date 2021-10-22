@@ -1,31 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv.mkDerivation: be less strict about check execution for cross
-Date: Fri, 22 Oct 2021 09:55:42 +0000
-Message-ID: <140271.rc734401659@nixpkgs.nixlore.dev>
-In-Reply-To: <140271.rc734324183@nixpkgs.nixlore.dev>
-References: <140271@nixpkgs.nixlore.dev> <140271.rc734324183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] urbackup-client: init at 2.4.11
+Date: Fri, 22 Oct 2021 13:48:40 +0000
+Message-ID: <140504.c949649126@nixpkgs.nixlore.dev>
+In-Reply-To: <140504@nixpkgs.nixlore.dev>
+References: <140504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140271#discussion_r734401659
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140504#issuecomment-949649126
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -100,8 +100,8 @@ in
->  let
->    # TODO(@oxij, @Ericson2314): This is here to keep the old semantics, remove when
->    # no package has `doCheck = true`.
-> -  doCheck' = doCheck && stdenv.hostPlatform == stdenv.buildPlatform;
-> -  doInstallCheck' = doInstallCheck && stdenv.hostPlatform == stdenv.buildPlatform;
-> +  doCheck' = doCheck && stdenv.hostPlatform.isCompatible stdenv.buildPlatform;
-> +  doInstallCheck' = doInstallCheck && stdenv.hostPlatform.isCompatible stdenv.buildPlatform;
+Result of `nixpkgs-review pr 140504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hmm, what's more, isCompatible seems to only care about CPU, so you have to check the kernel as well to see if you can execute:
+  1 package built:
 
-https://github.com/NixOS/nixpkgs/blob/6f0b0bb7028cf612298673bf6b5d453bcc7af965/lib/systems/default.nix#L160-L162
-
-(again, incorrect because of mode switching)
-
-So yeah, a canExecute predicate sounds much more correct, and would actually supplant all current usage of this goofy isCompatible predicate.
+- urbackup-client
