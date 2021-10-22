@@ -1,19 +1,21 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "andre-krueger" <andre-krueger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add --with-versioned-syms to ncurses' configure.
-Date: Fri, 22 Oct 2021 04:52:31 +0000
-Message-ID: <138555.c949285659@nixpkgs.nixlore.dev>
-In-Reply-To: <138555@nixpkgs.nixlore.dev>
-References: <138555@nixpkgs.nixlore.dev>
+Subject: Re: Popups are broken in Jetbrains applications
+Date: Fri, 22 Oct 2021 22:53:15 +0000
+Message-ID: <138310.c950001580@nixpkgs.nixlore.dev>
+In-Reply-To: <138310@nixpkgs.nixlore.dev>
+References: <138310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138555#issuecomment-949285659
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138310#issuecomment-950001580
+X-GitHub-Login: andre-krueger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 138555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Is it also possible to get Markdown preview working?
+I get this when I have a Markdown file open in any Jetbrains product.
+```
+WARN - #com.intellij.ui.jcef.JBCefApp - JCEF runtime library is not a JBR module (Use JBR bundled with the IDE)
+```
 
-  1 package built:
-
-- rogue
+Linked issue: https://github.com/NixOS/nixpkgs/issues/143122
