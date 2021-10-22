@@ -1,23 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Fri, 22 Oct 2021 08:41:33 +0000
-Message-ID: <141240.rc734348654@nixpkgs.nixlore.dev>
-In-Reply-To: <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev> <141240.patch.bcac8b045cac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligo: init at 0.26
+Date: Fri, 22 Oct 2021 08:49:20 +0000
+Message-ID: <141471.rc734354443@nixpkgs.nixlore.dev>
+In-Reply-To: <141471.rc730937167@nixpkgs.nixlore.dev>
+References: <141471@nixpkgs.nixlore.dev> <141471.rc730937167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#discussion_r734348654
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141471#discussion_r734354443
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
-> @@ -102,7 +109,7 @@ in {
->            # objectClass is case-insensitive, so don't need to capitalize ${database}
->            objectClass = [ "olcdatabaseconfig" "olc${database}config" ];
->            olcDatabase = "{1}${database}";
-> -          olcDbDirectory = lib.mkDefault "/var/db/openldap";
-> +          olcDbDirectory = lib.mkDefault "/var/lib/openldap/slapd.d";
+> diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    data-encoding
+> +    bisect_ppx
+> +    cmdliner
+> +  ];
+> +
+> +  checkInputs = [
+> +    cacert
+> +    coq.ocamlPackages.ca-certs
 
-I would use `stateVersion` here to keep the old default for old nixos installations.
+It's in checkInputs for `ca-certs` for some reason
