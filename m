@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.11 -> 0.9.12
-Date: Fri, 22 Oct 2021 13:12:10 +0000
-Message-ID: <142561.merged.1634908330@nixpkgs.nixlore.dev>
-In-Reply-To: <142561@nixpkgs.nixlore.dev>
-References: <142561@nixpkgs.nixlore.dev>
+Subject: update intel-compute-runtime
+Date: Fri, 22 Oct 2021 13:14:24 +0000
+Message-ID: <142566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142566
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4818efb2b93fdd1e1b615cae798f9d52963a505.
+###### Checklist
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`intel-compute-runtime`,
+
+current version: 20.34.17727
+desired version: 21.42.21270
+
+###### Notify maintainers
+maintainers: @gloaming 
+
+###### Note for maintainers
+The packages version is quite old and doesn't work properly on 11th gen cpus. There are also other PR which are interwoven with this such as: https://github.com/NixOS/nixpkgs/pull/130127
+
+And also an issue that might be related https://github.com/NixOS/nixpkgs/issues/131817.
+
+To update this properly I think we need to update at least the following packages:
+
+`spirv-llvm-translator`, `opencl-clang`, `intel-graphics-compiler` and `intel-compute-runtime`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142566
