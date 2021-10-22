@@ -1,33 +1,40 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] dconf: fix build with strictDeps
-Date: Fri, 22 Oct 2021 20:11:41 +0000
-Message-ID: <142602.patch.c61af8ad4444@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] autogen: fix build with strictDeps
+Date: Fri, 22 Oct 2021 20:11:42 +0000
+Message-ID: <142602.patch.66ee13595f76@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/c61af8ad4444cc9991b3d1031a29eb1d06fe444b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/66ee13595f76c97b27a02cead86dbcf5d8ca0094
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dconf/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/tools/misc/autogen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-index 550940f5a1e7..a5879011697b 100644
---- a/pkgs/development/libraries/dconf/default.nix
-+++ b/pkgs/development/libraries/dconf/default.nix
-@@ -52,6 +52,10 @@ stdenv.mkDerivation rec {
-     "-Dgtk_doc=${lib.boolToString (!isCross)}" # gtk-doc does do some gobject introspection, which doesn't yet cross-compile.
-   ] ++ lib.optional isCross "-Dvapi=false";
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index 8f2121c25992..9ce5b525e524 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
  
-+  checkInputs = [
-+    dbus # for dbus-daemon
-+  ];
-+
-   doCheck = !stdenv.isAarch32 && !stdenv.isAarch64 && !stdenv.isDarwin;
- 
-   postPatch = ''
+   configureFlags =
+     [
++      "--with-libxml2=${libxml2.dev}"
++      "--with-libxml2-cflags=-I${libxml2.dev}/include/libxml2"
+       # Make sure to use a static value for the timeout. If we do not set a value
+       # here autogen will select one based on the execution time of the configure
+       # phase which is not really reproducible.
+@@ -64,8 +66,6 @@ stdenv.mkDerivation rec {
+       "--enable-timeout=78"
+     ]
+     ++ (lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-      "--with-libxml2=${libxml2.dev}"
+-      "--with-libxml2-cflags=-I${libxml2.dev}/include/libxml2"
+       # the configure check for regcomp wants to run a host program
+       "libopts_cv_with_libregex=yes"
+       #"MAKEINFO=${buildPackages.texinfo}/bin/makeinfo"
