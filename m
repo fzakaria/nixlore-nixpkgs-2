@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crater: init at 4.2.0
-Date: Thu, 21 Oct 2021 21:54:14 +0000
-Message-ID: <141822.rc734071842@nixpkgs.nixlore.dev>
-In-Reply-To: <141822.patch.e04fe1426161@nixpkgs.nixlore.dev>
-References: <141822@nixpkgs.nixlore.dev> <141822.patch.e04fe1426161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent-jesec: 0.9.8-r14 -> 0.9.8-r15
+Date: Fri, 22 Oct 2021 03:07:09 +0000
+Message-ID: <141936.c949249507@nixpkgs.nixlore.dev>
+In-Reply-To: <141936@nixpkgs.nixlore.dev>
+References: <141936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141822#discussion_r734071842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141936#issuecomment-949249507
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/crater/default.nix b/pkgs/servers/web-apps/crater/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    -            } else {
-> +    -                return $logo->getFullUrl();
-> +    -            }
-> +    +            return $logo->getFullUrl();
-> +             }
-> +     
-> +             return null;
-> + ''));
-
-Please put that into an actual file.
+Superseded by https://github.com/NixOS/nixpkgs/pull/142518.
