@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Various cross improvements
-Date: Fri, 22 Oct 2021 05:56:29 +0000
-Message-ID: <142415.rc734253887@nixpkgs.nixlore.dev>
+Date: Fri, 22 Oct 2021 05:58:48 +0000
+Message-ID: <142415.rc734254789@nixpkgs.nixlore.dev>
 In-Reply-To: <142415.rc734248625@nixpkgs.nixlore.dev>
 References: <142415@nixpkgs.nixlore.dev> <142415.rc734248625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#discussion_r734253887
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#discussion_r734254789
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # 'error: linker `cc` not found' when cross-compiling
 > +    export RUSTFLAGS="-Clinker=$CC"
 
-Oh! That option also looks quite new-ish. Not sure I know about that already.
+https://gitlab.gnome.org/GNOME/tracker/-/commit/dc85742039f478dde9274983db7fb830cd44d061
