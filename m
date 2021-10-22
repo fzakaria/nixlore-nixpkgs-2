@@ -1,38 +1,74 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lucky-commit: init at 2.1.0
-Date: Fri, 22 Oct 2021 15:59:52 +0000
-Message-ID: <142582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lucky-commit: init at 2.1.0
+Date: Fri, 22 Oct 2021 15:59:53 +0000
+Message-ID: <142582.patch.7f1866e127a3@nixpkgs.nixlore.dev>
+In-Reply-To: <142582@nixpkgs.nixlore.dev>
+References: <142582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142582/commits/7f1866e127a30f123af95ae6786bef22f65e81e8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With lucky-commit, you can change the start of your git commit hashes to whatever you want
-
-https://github.com/not-an-aardvark/lucky-commit
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142582
-base-commit: f442ae9fc1a1f5a08d503dcedd490823a034af19
+ .../git-and-tools/lucky-commit/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+new file mode 100644
+index 000000000000..71c40e86aa97
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, withOpenCL ? true
++, ocl-icd
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "lucky-commit";
++  version = "2.1.0";
++
++  src = fetchFromGitHub {
++    owner = "not-an-aardvark";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0vs668i1yglfcqs94jhwdk90v0lja2w5kr5gakz082wykilms0zg";
++  };
++
++  cargoSha256 = "sha256-MvopLKhovwXaEmRgXnAzJeuhPgqnMjt0EtKUGSWFpaY=";
++
++  buildInputs = lib.optional withOpenCL [ ocl-icd ];
++
++  cargoBuildFlags = lib.optional (!withOpenCL) "--no-default-features";
++
++  # disable tests that require gpu
++  cargoTestFlags = [ "--no-default-features" ];
++
++  meta = with lib; {
++    description = "Change the start of your git commit hashes to whatever you want";
++    homepage = "https://github.com/not-an-aardvark/lucky-commit";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "lucky_commit";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b022361f2752..508bfbc81590 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26207,6 +26207,8 @@ with pkgs;
+ 
+   lscolors = callPackage ../applications/misc/lscolors { };
+ 
++  lucky-commit = callPackage ../applications/version-management/git-and-tools/lucky-commit { };
++
+   luddite = with python3Packages; toPythonApplication luddite;
+ 
+   lumail = callPackage ../applications/networking/mailreaders/lumail {
