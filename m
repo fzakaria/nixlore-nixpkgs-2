@@ -1,26 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.55.0 -> 1.56.0
-Date: Fri, 22 Oct 2021 07:44:50 +0000
-Message-ID: <142515.rc734308973@nixpkgs.nixlore.dev>
-In-Reply-To: <142515.rc734031134@nixpkgs.nixlore.dev>
-References: <142515@nixpkgs.nixlore.dev> <142515.rc734031134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.55.0 -> 1.56.0
+Date: Fri, 22 Oct 2021 07:47:46 +0000
+Message-ID: <142542.c949374417@nixpkgs.nixlore.dev>
+In-Reply-To: <142542@nixpkgs.nixlore.dev>
+References: <142542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142515#discussion_r734308973
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142542#issuecomment-949374417
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12578,19 +12578,19 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
->      llvm_10 = llvmPackages_10.libllvm;
->    };
-> -  rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
-> +  rust_1_56 = callPackage ../development/compilers/rust/1_56.nix {
->      inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
-> -    llvm_12 = llvmPackages_12.libllvm;
-> +    llvm_12 = llvmPackages_13.libllvm;
-
-Yeah, changed it locally but didn't commit properly
+Thanks, I was using the search for `in:title rust` but it did not find the PRs with `rustc` in title. :-(
