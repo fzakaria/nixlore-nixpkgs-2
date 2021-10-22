@@ -1,34 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] perlPackages.ExtUtilsPkgConfig: fix cross-compiling
-Date: Fri, 22 Oct 2021 20:11:49 +0000
-Message-ID: <142602.patch.04e17c10b8aa@nixpkgs.nixlore.dev>
-In-Reply-To: <142602@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slides: 0.5.0 -> 0.6.1
+Date: Fri, 22 Oct 2021 20:12:53 +0000
+Message-ID: <142596.c949931256@nixpkgs.nixlore.dev>
+In-Reply-To: <142596@nixpkgs.nixlore.dev>
+References: <142596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602/commits/04e17c10b8aac65db4a77c192f1a7377db5ddc37
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142596#issuecomment-949931256
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b5bd77cd156f..4a2e2dedcc43 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8032,6 +8032,11 @@ let
-     };
-     nativeBuildInputs = [ buildPackages.pkg-config ];
-     propagatedBuildInputs = [ pkgs.pkg-config ];
-+    postPatch = ''
-+      # no pkg-config binary when cross-compiling so the check fails
-+      substituteInPlace Makefile.PL \
-+        --replace "pkg-config" "$PKG_CONFIG"
-+    '';
-     doCheck = false; # expects test_glib-2.0.pc in PKG_CONFIG_PATH
-     meta = {
-       homepage = "http://gtk2-perl.sourceforge.net";
+`meta.platforms` seems omitted. Is there a reason to prevent it from entering the binary cache?
