@@ -1,67 +1,36 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flameshot: fix desktop Exec path and autostart directory location
-Date: Sat, 23 Oct 2021 14:58:35 +0000
-Message-ID: <142669.patch.ccb84b735be8@nixpkgs.nixlore.dev>
-In-Reply-To: <142669@nixpkgs.nixlore.dev>
-References: <142669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-casts: init at 0.5.0
+Date: Sat, 23 Oct 2021 15:29:13 +0000
+Message-ID: <142670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142669/commits/ccb84b735be81e6e7f4360c9d3eb4b9fe512c8d5
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142670
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/flameshot/default.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
-index e2e066fd8903..7605c92bf438 100644
---- a/pkgs/tools/misc/flameshot/default.nix
-+++ b/pkgs/tools/misc/flameshot/default.nix
-@@ -1,6 +1,7 @@
- { mkDerivation
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , qtbase
- , cmake
- , qttools
-@@ -19,6 +20,21 @@ mkDerivation rec {
-     sha256 = "1ncknjayl6am740f49g0lc28z1zsifbicxz1j1kwps3ksj15nl7a";
-   };
- 
-+  patches = [
-+    # Support for USE_LAUNCHER_ABSOLUTE_PATH.
-+    # Should be removed when the next release comes out.
-+    (fetchpatch {
-+      url = "https://github.com/flameshot-org/flameshot/commit/1031980ed1e62d24d7f719998b7951d48801e3fa.patch";
-+      sha256 = "sha256-o8Zz/bBvitXMDFt5rAfubiUPOx+EQ+ITgrfnFM3dFjE=";
-+    })
-+    # Fix autostart write path.
-+    # Should be removed when the next release comes out.
-+    (fetchpatch {
-+      url = "https://github.com/flameshot-org/flameshot/commit/7977cbb52c2d785abd0d85d9df5991e8f7cae441.patch";
-+      sha256 = "sha256-wWa9Y+4flBiggOMuX7KQyL+q3f2cALGeQBGusX2x6sk=";
-+    })
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script {
-       attrPath = pname;
-@@ -28,10 +44,13 @@ mkDerivation rec {
-   nativeBuildInputs = [ cmake qttools qtsvg ];
-   buildInputs = [ qtbase ];
- 
-+  # Use relative path for the .desktop file.
-+  cmakeFlags = [ "-DUSE_LAUNCHER_ABSOLUTE_PATH=OFF" ];
-+
-   meta = with lib; {
-     description = "Powerful yet simple to use screenshot software";
-     homepage = "https://github.com/flameshot-org/flameshot";
--    maintainers = with maintainers; [ scode ];
-+    maintainers = with maintainers; [ scode oxalica ];
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+#133530
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142670
+base-commit: ccb59f86d85dbca072c64cd5e065b7334fbbed5f
