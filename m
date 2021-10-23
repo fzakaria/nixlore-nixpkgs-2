@@ -1,15 +1,15 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sat, 23 Oct 2021 08:17:45 +0000
-Message-ID: <119110.c950115592@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 09:28:08 +0000
+Message-ID: <119110.c950123564@nixpkgs.nixlore.dev>
 In-Reply-To: <119110@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-950115592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-950123564
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added release notes.
+Added `passthru.tests`.
