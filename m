@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GLFW_CURSOR_DISABLED does not hide cursor on X11
-Date: Sat, 23 Oct 2021 07:31:40 +0000
-Message-ID: <142583.c950110442@nixpkgs.nixlore.dev>
-In-Reply-To: <142583@nixpkgs.nixlore.dev>
-References: <142583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.X11XCB: pull upstream fix for parallel build
+Date: Sat, 23 Oct 2021 07:42:31 +0000
+Message-ID: <142642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142583#issuecomment-950110442
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142642
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you send a strace of you running the example?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142642
+base-commit: f79dcf6535a9e126eae9a431a80ae341ebfe5438
