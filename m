@@ -1,30 +1,36 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add missing clang_13 alias
-Date: Sat, 23 Oct 2021 01:15:39 +0000
-Message-ID: <142622.patch.7ea973bf19e5@nixpkgs.nixlore.dev>
-In-Reply-To: <142622@nixpkgs.nixlore.dev>
-References: <142622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.watchdog: remove argh dependency
+Date: Sat, 23 Oct 2021 01:27:49 +0000
+Message-ID: <142623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142622/commits/7ea973bf19e58153b59e6ee69eb1d50716633f36
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142623
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b94c4ab10bd0..cdb6590a341a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11297,6 +11297,7 @@ with pkgs;
-     };
-   };
- 
-+  clang_13 = llvmPackages_13.clang;
-   clang_12 = llvmPackages_12.clang;
-   clang_11 = llvmPackages_11.clang;
-   clang_10 = llvmPackages_10.clang;
+`argh` was removed [in 2.1.6](https://github.com/gorakhargosh/watchdog/releases/tag/v2.1.6).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142623
+base-commit: cd69ba563d1d94be7d930aad2c9c7d930a861d4c
