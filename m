@@ -1,89 +1,86 @@
 From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python38Packages.proton-client: init at 0.7.0
-Date: Sat, 23 Oct 2021 04:35:58 +0000
-Message-ID: <142637.patch.2a6622d704ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python38Packages.protonvpn-nm-lib: init at 3.5.0
+Date: Sat, 23 Oct 2021 04:35:59 +0000
+Message-ID: <142637.patch.a26ebd9835c9@nixpkgs.nixlore.dev>
 In-Reply-To: <142637@nixpkgs.nixlore.dev>
 References: <142637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637/commits/2a6622d704aba479f61744a472e26e0ec8075132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637/commits/a26ebd9835c9df9fbe392ad4f041161a0942f3f4
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proton-client/default.nix  | 50 +++++++++++++++++++
+ .../protonvpn-nm-lib/default.nix              | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/proton-client/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protonvpn-nm-lib/default.nix
 
-diff --git a/pkgs/development/python-modules/proton-client/default.nix b/pkgs/development/python-modules/proton-client/default.nix
+diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
 new file mode 100644
-index 000000000000..c5560b3ef97c
+index 000000000000..3a5a7695c8e6
 --- /dev/null
-+++ b/pkgs/development/python-modules/proton-client/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
-+, bcrypt
-+, pyopenssl
-+, python-gnupg
-+, requests
-+, openssl
++, distro
++, jinja2
++, keyring
++, proton-client
++, pygobject3
++, pyxdg
++, systemd
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "proton-client";
-+  version = "0.7.0";
++  pname = "protonvpn-nm-lib";
++  version = "3.5.0";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "ProtonMail";
-+    repo = "proton-python-client";
++    owner = "ProtonVPN";
++    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-98tEL3DUYtx27JcI6pPFS2iDJXS8K3yyvCU9UVrg1EM=";
++    sha256 = "sha256-E75toza++l5UFdOLGgolH8pL5xvoUkLE7u+8L5RDFbI=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    bcrypt
-+    pyopenssl
-+    python-gnupg
-+    requests
++    distro
++    jinja2
++    keyring
++    proton-client
++    pygobject3
++    pyxdg
++    systemd
 +  ];
 +
-+  buildInputs = [ openssl ];
-+
-+  # This patch is supposed to indicate where to load OpenSSL library,
-+  # but it is not working as intended.
-+  #patchPhase = ''
-+  #  substituteInPlace proton/srp/_ctsrp.py --replace \
-+  #    "ctypes.cdll.LoadLibrary('libssl.so.10')" "'${openssl.out}/lib/libssl.so'"
-+  #'';
-+  # Regarding the issue above, I'm disabling tests for now
++  # Project has a dummy test.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "proton" ];
++  pythonImportsCheck = [ "protonvpn_nm_lib" ];
 +
 +  meta = with lib; {
-+    description = "Python Proton client module";
-+    homepage = "https://github.com/ProtonMail/proton-python-client";
++    description = "ProtonVPN NetworkManager Library intended for every ProtonVPN service user";
++    homepage = "https://github.com/ProtonVPN/protonvpn-nm-lib";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ wolfangaukang ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fafa812eb6ea..3536145b8532 100644
+index 3536145b8532..594444fcb35f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5935,6 +5935,8 @@ in {
+@@ -5939,6 +5939,8 @@ in {
  
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
- 
-+  proton-client = callPackage ../development/python-modules/proton-client { };
-+
    protonup = callPackage ../development/python-modules/protonup { };
  
++  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib { };
++
    prov = callPackage ../development/python-modules/prov { };
+ 
+   prox-tv = callPackage ../development/python-modules/prox-tv { };
