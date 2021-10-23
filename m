@@ -1,89 +1,35 @@
-From: "P. R. d. O" <d.ol.rod@protonmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morgen: init at 2.3.2
-Date: Sat, 23 Oct 2021 23:13:37 +0000
-Message-ID: <142697.patch.ac512df2b654@nixpkgs.nixlore.dev>
-In-Reply-To: <142697@nixpkgs.nixlore.dev>
-References: <142697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
+Date: Sat, 23 Oct 2021 23:33:31 +0000
+Message-ID: <142698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697/commits/ac512df2b654e5de35081553d20efc0908591746
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/morgen/default.nix | 50 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/applications/office/morgen/default.nix
+###### Motivation for this change
+Packaging of [pyautogui](https://github.com/asweigart/pyautogui) for simpler access to the library on utility scripts.
 
-diff --git a/pkgs/applications/office/morgen/default.nix b/pkgs/applications/office/morgen/default.nix
-new file mode 100644
-index 000000000000..068035b63852
---- /dev/null
-+++ b/pkgs/applications/office/morgen/default.nix
-@@ -0,0 +1,50 @@
-+{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron
-+, alsa-lib, gtk3, libxshmfence, mesa, nss }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "morgen";
-+  version = "2.3.2";
-+
-+  src = fetchurl {
-+    url = "https://download.todesktop.com/210203cqcj00tw1/morgen-${version}.deb";
-+    sha256 = "sha256-rlXCZtIw0kkI2rxn41yW1dTAwwDgcqD/FET5fOP4DJg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [ alsa-lib gtk3 libxshmfence mesa nss ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  unpackPhase = ''
-+    dpkg-deb -x ${src} ./
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mv usr $out
-+    mv opt $out
-+
-+    substituteInPlace $out/share/applications/morgen.desktop \
-+      --replace '/opt/Morgen' $out/bin
-+
-+    makeWrapper ${electron}/bin/electron $out/bin/morgen \
-+      --add-flags $out/opt/Morgen/resources/app.asar
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "All-in-one Calendars, Tasks and Scheduler";
-+    homepage = "https://morgen.so/download";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ wolfangaukang ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cfdcf014b2c..19bee4580541 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7549,6 +7549,8 @@ with pkgs;
- 
-   mole = callPackage ../tools/networking/mole { };
- 
-+  morgen = callPackage ../applications/office/morgen { };
-+
-   mosh = callPackage ../tools/networking/mosh { };
- 
-   mpage = callPackage ../tools/text/mpage { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142698
+base-commit: 1657d58122490d139f884c5abd08a7ff87f7eaee
