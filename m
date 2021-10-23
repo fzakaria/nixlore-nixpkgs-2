@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hole: 0.5.1 -> 0.6.0
-Date: Sat, 23 Oct 2021 09:48:21 +0000
-Message-ID: <142614.c950125804@nixpkgs.nixlore.dev>
-In-Reply-To: <142614@nixpkgs.nixlore.dev>
-References: <142614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directfb: explicitly disable parallel building
+Date: Sat, 23 Oct 2021 10:29:03 +0000
+Message-ID: <142646.r787379622@nixpkgs.nixlore.dev>
+In-Reply-To: <142646@nixpkgs.nixlore.dev>
+References: <142646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142614#issuecomment-950125804
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142646#pullrequestreview-787379622
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.hole
-- python39Packages.hole
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
