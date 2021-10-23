@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sat, 23 Oct 2021 03:58:00 +0000
-Message-ID: <119110.rc734920974@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 04:04:15 +0000
+Message-ID: <119110.rc734921455@nixpkgs.nixlore.dev>
 In-Reply-To: <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev> <119110.patch.1bdb503184ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r734920974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r734921455
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,444 @@
 > [...]
 > +
-> +let
-> +  cfg = config.services.peertube;
+> +      environment = env;
 > +
-> +  settingsFormat = pkgs.formats.json {};
-> +  configFile = settingsFormat.generate "production.json" cfg.settings;
+> +      path = with pkgs; [ bashInteractive ffmpeg nodejs-16_x openssl yarn youtube-dl ];
 > +
-> +  env = {
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        ExecStartPre = let preStartScript = pkgs.writeScript "peertube-pre-start.sh" ''
 
-Why is this not just part of the `environment` (part of systemd). Not sure why there are several intermediates.
+This should really part of the `script` and all the secrets should use `LoadCredential`.
+Here is an example https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/lemmy.nix#L172
