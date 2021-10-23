@@ -1,91 +1,36 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] build2: enable on all platforms
-Date: Sat, 23 Oct 2021 02:51:22 +0000
-Message-ID: <142627.patch.1f6d7365a978@nixpkgs.nixlore.dev>
-In-Reply-To: <142627@nixpkgs.nixlore.dev>
-References: <142627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rqbit: init at 2.0.0
+Date: Sat, 23 Oct 2021 02:51:36 +0000
+Message-ID: <142628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142627/commits/1f6d7365a9789d9cefb7871b4d998e71a09e0b9d
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142628
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are working on darwin, and the upstream developers
-even use them on windows.
----
- pkgs/development/libraries/libbpkg/default.nix        | 1 +
- pkgs/development/libraries/libbutl/default.nix        | 1 +
- pkgs/development/libraries/libodb-sqlite/default.nix  | 1 +
- pkgs/development/libraries/libodb/default.nix         | 1 +
- pkgs/development/tools/build-managers/build2/bdep.nix | 1 +
- pkgs/development/tools/build-managers/build2/bpkg.nix | 1 +
- 6 files changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libbpkg/default.nix b/pkgs/development/libraries/libbpkg/default.nix
-index af505e600d9b..925b22effea2 100644
---- a/pkgs/development/libraries/libbpkg/default.nix
-+++ b/pkgs/development/libraries/libbpkg/default.nix
-@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.build2.org/cgit/libbpkg/log";
-     license = licenses.mit;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/libraries/libbutl/default.nix b/pkgs/development/libraries/libbutl/default.nix
-index 5bb6be030a4b..55aacf160f37 100644
---- a/pkgs/development/libraries/libbutl/default.nix
-+++ b/pkgs/development/libraries/libbutl/default.nix
-@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.build2.org/cgit/libbutl/log";
-     license = licenses.mit;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/libraries/libodb-sqlite/default.nix b/pkgs/development/libraries/libodb-sqlite/default.nix
-index c534e903ca1c..467ae914087f 100644
---- a/pkgs/development/libraries/libodb-sqlite/default.nix
-+++ b/pkgs/development/libraries/libodb-sqlite/default.nix
-@@ -52,5 +52,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.codesynthesis.com/cgit/odb/libodb-sqlite/tree/NEWS";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/libraries/libodb/default.nix b/pkgs/development/libraries/libodb/default.nix
-index 66887d46dcf2..17f316b2cefb 100644
---- a/pkgs/development/libraries/libodb/default.nix
-+++ b/pkgs/development/libraries/libodb/default.nix
-@@ -41,5 +41,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.codesynthesis.com/cgit/odb/libodb/tree/NEWS";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/tools/build-managers/build2/bdep.nix b/pkgs/development/tools/build-managers/build2/bdep.nix
-index a752b7101971..adfaaf5da71b 100644
---- a/pkgs/development/tools/build-managers/build2/bdep.nix
-+++ b/pkgs/development/tools/build-managers/build2/bdep.nix
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.build2.org/cgit/bdep/tree/NEWS";
-     license = licenses.mit;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
-diff --git a/pkgs/development/tools/build-managers/build2/bpkg.nix b/pkgs/development/tools/build-managers/build2/bpkg.nix
-index bbfea6c6c69d..95199e74294d 100644
---- a/pkgs/development/tools/build-managers/build2/bpkg.nix
-+++ b/pkgs/development/tools/build-managers/build2/bpkg.nix
-@@ -59,5 +59,6 @@ stdenv.mkDerivation rec {
-     changelog = "https://git.build2.org/cgit/bpkg/tree/NEWS";
-     license = licenses.mit;
-     maintainers = with maintainers; [ r-burns ];
-+    platforms = platforms.all;
-   };
- }
+Add https://github.com/ikatson/rqbit
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142628
+base-commit: 663a0f328ff5388c98ebe58715b72cf4b0f546ac
