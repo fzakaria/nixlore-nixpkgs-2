@@ -1,40 +1,89 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] protonvpn-gui: build new official client
-Date: Sat, 23 Oct 2021 04:35:57 +0000
-Message-ID: <142637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python38Packages.proton-client: init at 0.7.0
+Date: Sat, 23 Oct 2021 04:35:58 +0000
+Message-ID: <142637.patch.2a6622d704ab@nixpkgs.nixlore.dev>
+In-Reply-To: <142637@nixpkgs.nixlore.dev>
+References: <142637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637/commits/2a6622d704aba479f61744a472e26e0ec8075132
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#140367
-
-###### Things done
-
-Ported two necessary libraries and tested the new GUI client, which works as intended.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-The only issue is that the executable is called `protonvpn`, and this might collide with the `protonvpn-cli` which has the same name.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142637
-base-commit: cc4c5cab797b4d9c85175c4ffc755b972df029e2
+ .../python-modules/proton-client/default.nix  | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/proton-client/default.nix
+
+diff --git a/pkgs/development/python-modules/proton-client/default.nix b/pkgs/development/python-modules/proton-client/default.nix
+new file mode 100644
+index 000000000000..c5560b3ef97c
+--- /dev/null
++++ b/pkgs/development/python-modules/proton-client/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, bcrypt
++, pyopenssl
++, python-gnupg
++, requests
++, openssl
++}:
++
++buildPythonPackage rec {
++  pname = "proton-client";
++  version = "0.7.0";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "ProtonMail";
++    repo = "proton-python-client";
++    rev = version;
++    sha256 = "sha256-98tEL3DUYtx27JcI6pPFS2iDJXS8K3yyvCU9UVrg1EM=";
++  };
++
++  propagatedBuildInputs = [
++    bcrypt
++    pyopenssl
++    python-gnupg
++    requests
++  ];
++
++  buildInputs = [ openssl ];
++
++  # This patch is supposed to indicate where to load OpenSSL library,
++  # but it is not working as intended.
++  #patchPhase = ''
++  #  substituteInPlace proton/srp/_ctsrp.py --replace \
++  #    "ctypes.cdll.LoadLibrary('libssl.so.10')" "'${openssl.out}/lib/libssl.so'"
++  #'';
++  # Regarding the issue above, I'm disabling tests for now
++  doCheck = false;
++
++  pythonImportsCheck = [ "proton" ];
++
++  meta = with lib; {
++    description = "Python Proton client module";
++    homepage = "https://github.com/ProtonMail/proton-python-client";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fafa812eb6ea..3536145b8532 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5935,6 +5935,8 @@ in {
+ 
+   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+ 
++  proton-client = callPackage ../development/python-modules/proton-client { };
++
+   protonup = callPackage ../development/python-modules/protonup { };
+ 
+   prov = callPackage ../development/python-modules/prov { };
