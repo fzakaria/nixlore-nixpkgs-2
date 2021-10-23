@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.diagrams-canvas: unbreak
-Date: Sat, 23 Oct 2021 18:11:14 +0000
-Message-ID: <142681.patch.595b25ed53a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.hw-prim-bits: unbreak
+Date: Sat, 23 Oct 2021 18:11:15 +0000
+Message-ID: <142681.patch.46a23e81f3d2@nixpkgs.nixlore.dev>
 In-Reply-To: <142681@nixpkgs.nixlore.dev>
 References: <142681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681/commits/595b25ed53a824633a0159da98e4b0137baec705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681/commits/46a23e81f3d2cc95f32c2527739d063eb218a595
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +18,27 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b681232afde1..fb0782fa63cd 100644
+index fb0782fa63cd..c912e3522478 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1049,7 +1049,6 @@ broken-packages:
-   - dia-base
-   - diagrams-boolean
-   - diagrams-builder
--  - diagrams-canvas
-   - diagrams-graphviz
-   - diagrams-gtk
-   - diagrams-pdf
+@@ -2467,7 +2467,6 @@ broken-packages:
+   - hw-json-simd
+   - hw-mquery
+   - hworker
+-  - hw-prim-bits
+   - hw-simd
+   - hwsl2
+   - hx
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 7edb79da4720..9ef72b253f28 100644
+index 9ef72b253f28..5af69d43763b 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -76633,8 +76633,6 @@ self: {
-        ];
-        description = "HTML5 canvas backend for diagrams drawing EDSL";
+@@ -147035,8 +147035,6 @@ self: {
+        benchmarkHaskellDepends = [ base criterion vector ];
+        description = "Primitive support for bit manipulation";
         license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "diagrams-contrib" = callPackage
+   "hw-rankselect" = callPackage
