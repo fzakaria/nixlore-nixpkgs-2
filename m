@@ -1,15 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: remove mic92 as maintainer
-Date: Sat, 23 Oct 2021 18:40:30 +0000
-Message-ID: <142644.c950195176@nixpkgs.nixlore.dev>
-In-Reply-To: <142644@nixpkgs.nixlore.dev>
-References: <142644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.vim-reasonl: init at 2020-07-16
+Date: Sat, 23 Oct 2021 18:45:42 +0000
+Message-ID: <142682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142644#issuecomment-950195176
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142682
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as far as I can see, the package still has 1 maintainer.
+Add `jordwalke-vim-reason` to vimPlugins.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142682
+base-commit: 477e740ce53ac35a1147ed8916fdba63280a8bb3
