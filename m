@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-disk-utility: set meta.mainProgram to "gnome-disks"
-Date: Sat, 23 Oct 2021 22:48:43 +0000
-Message-ID: <142696.merged.1635029323@nixpkgs.nixlore.dev>
-In-Reply-To: <142696@nixpkgs.nixlore.dev>
-References: <142696@nixpkgs.nixlore.dev>
+Subject: Re: wrapProgram: move the wrapped binary to `$out/libexec` instead of leaving it in place (usually `$out/bin`)
+Date: Sat, 23 Oct 2021 23:12:38 +0000
+Message-ID: <142674.c950230418@nixpkgs.nixlore.dev>
+In-Reply-To: <142674@nixpkgs.nixlore.dev>
+References: <142674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142696
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142674#issuecomment-950230418
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 266bf728850a67ec18d08df57701b32fc9592284.
+Could this also allow the name to not be changed? The `.script-wrapped` name e.g. shows up in top needs to be passed to e.g. `killall` which is unintuitive. I also had a situation a while ago where a program read its own binary name and could not find resources because it had changed.
