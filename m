@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellPackages.aeson-via: unbreak
-Date: Sat, 23 Oct 2021 18:11:13 +0000
-Message-ID: <142681.patch.4b7c62ffc328@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.diagrams-canvas: unbreak
+Date: Sat, 23 Oct 2021 18:11:14 +0000
+Message-ID: <142681.patch.595b25ed53a8@nixpkgs.nixlore.dev>
 In-Reply-To: <142681@nixpkgs.nixlore.dev>
 References: <142681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681/commits/4b7c62ffc328fc683b31963a97ceaf9c462c2307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681/commits/595b25ed53a824633a0159da98e4b0137baec705
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +18,27 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 97ffc1407def..b681232afde1 100644
+index b681232afde1..fb0782fa63cd 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -88,7 +88,6 @@ broken-packages:
-   - aeson-tiled
-   - aeson-typescript
-   - aeson-utils
--  - aeson-via
-   - affection
-   - affine-invariant-ensemble-mcmc
-   - Agata
+@@ -1049,7 +1049,6 @@ broken-packages:
+   - dia-base
+   - diagrams-boolean
+   - diagrams-builder
+-  - diagrams-canvas
+   - diagrams-graphviz
+   - diagrams-gtk
+   - diagrams-pdf
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a5945d11480d..7edb79da4720 100644
+index 7edb79da4720..9ef72b253f28 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -25596,8 +25596,6 @@ self: {
+@@ -76633,8 +76633,6 @@ self: {
         ];
-        description = "Wrappers to derive-via Aeson ToJSON/FromJSON typeclasses";
+        description = "HTML5 canvas backend for diagrams drawing EDSL";
         license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "aeson-with" = callPackage
+   "diagrams-contrib" = callPackage
