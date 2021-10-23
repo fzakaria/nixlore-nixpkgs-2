@@ -1,19 +1,18 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: 0.3.6 -> 0.3.7
-Date: Sat, 23 Oct 2021 13:23:01 +0000
-Message-ID: <142658.c950152223@nixpkgs.nixlore.dev>
-In-Reply-To: <142658@nixpkgs.nixlore.dev>
-References: <142658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k3s: 1.21.4+k3s1 -> 1.22.2+k3s2
+Date: Sat, 23 Oct 2021 13:35:09 +0000
+Message-ID: <142659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142658#issuecomment-950152223
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142659
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* k3s: 1.21.4+k3s1 -> 1.22.2+k3s2
+* k3s: updateScript 6th fix
 
-  1 package built:
-
-- git-branchless
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142659
+base-commit: 4a2cb3738db4c00e2fbbd0eee316952b1f210ece
