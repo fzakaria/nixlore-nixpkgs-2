@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Allow overriding fetchFromGitLab protocol.
-Date: Thu, 21 Oct 2021 18:20:58 +0000
-Message-ID: <138033.rc733939515@nixpkgs.nixlore.dev>
-In-Reply-To: <138033.patch.04b8e12ec768@nixpkgs.nixlore.dev>
-References: <138033@nixpkgs.nixlore.dev> <138033.patch.04b8e12ec768@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 92 on Sway - Menus are invisible and freeze the whole UI
+Date: Sat, 23 Oct 2021 09:12:37 +0000
+Message-ID: <137649.c950121878@nixpkgs.nixlore.dev>
+In-Reply-To: <137649@nixpkgs.nixlore.dev>
+References: <137649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138033#discussion_r733939515
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137649#issuecomment-950121878
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-> @@ -1,7 +1,7 @@
->  { fetchgit, fetchzip, lib }:
->  
->  # gitlab example
-> -{ owner, repo, rev, domain ? "gitlab.com", name ? "source", group ? null
-> +{ owner, repo, rev, protocol ? "https", domain ? "gitlab.com", name ? "source", group ? null
-
-This should assert that protocol is either https or http. Everything else will not work, or did I miss a protocol? Also if there are only two options we could also rename the option to something like useTLS or useHTTPS.
+I haven't experienced this issue anymore since Firefox 93; both the Bugzilla issue and the GTK merge request report this issue as fixed, does anyone else still have this problem?
