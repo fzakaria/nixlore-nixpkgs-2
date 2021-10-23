@@ -1,67 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.piccata: enable tests
-Date: Sat, 23 Oct 2021 12:57:38 +0000
-Message-ID: <142657.patch.aa37d8940547@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyspinel: unstable-2020-06-19 -> unstable-2021-08-19
+Date: Sat, 23 Oct 2021 12:57:39 +0000
+Message-ID: <142657.patch.2d0ff634f1f2@nixpkgs.nixlore.dev>
 In-Reply-To: <142657@nixpkgs.nixlore.dev>
 References: <142657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142657/commits/aa37d8940547dd706734431d7ae0da128b9de6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142657/commits/2d0ff634f1f2c52622d3371231fb47dcbcb2189d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/piccata/default.nix        | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ .../python-modules/pyspinel/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/piccata/default.nix b/pkgs/development/python-modules/piccata/default.nix
-index bbb4fcf19934..d041ecc3ec70 100644
---- a/pkgs/development/python-modules/piccata/default.nix
-+++ b/pkgs/development/python-modules/piccata/default.nix
-@@ -1,8 +1,14 @@
--{ buildPythonPackage, isPy27, fetchFromGitHub, lib, ipaddress }:
+diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
+index dcd35132c2ed..69c06b8876d2 100644
+--- a/pkgs/development/python-modules/pyspinel/default.nix
++++ b/pkgs/development/python-modules/pyspinel/default.nix
+@@ -1,27 +1,33 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27
+-, future, pyserial, ipaddress
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, isPy27
-+, pytestCheckHook
-+}:
++, pyserial
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "piccata";
-   version = "2.0.0";
+   pname = "pyspinel";
+-  version = "unstable-2020-06-19";  # no versioned release since 2018
+-  disabled = isPy27;
++  version = "unstable-2021-08-19";
 +
-   disabled = isPy27;
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-@@ -12,15 +18,23 @@ buildPythonPackage rec {
-     sha256 = "0pn842jcf2czjks5dphivgp1s7wiifqiv93s0a89h0wxafd6pbsr";
+     owner = "openthread";
+     repo = pname;
+-    rev = "e0bb3f8e6f49b593ab248a75de04a71626ae8101";
+-    sha256 = "0nfmdkgbhmkl82dfxjpwiiarxngm6a3fvdrzpaqp60a4b17pipqg";
++    rev = "50d104e29eacd92d229f0b7179ec1067f5851c17";
++    sha256 = "0s2r00zb909cq3dd28i91qbl0nz8cga3g98z84gq5jqkjpiy8269";
    };
  
--  propagatedBuildInputs = [
+   propagatedBuildInputs = [
+-    future
 -    ipaddress
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # No communication possible in the sandbox
-+    "test_client_server_communication"
+     pyserial
    ];
  
--  pythonImportsCheck = [ "piccata" ];
++  # Tests are out-dated
+   doCheck = false;
+-  pythonImportsCheck = [ "spinel" ];
++
 +  pythonImportsCheck = [
-+    "piccata"
++    "spinel"
 +  ];
  
--  meta = {
-+  meta = with lib; {
-     description = "Simple CoAP (RFC7252) toolkit";
-     homepage = "https://github.com/NordicSemiconductor/piccata";
--    maintainers = with lib.maintainers; [ gebner ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ gebner ];
-   };
- }
+   meta = with lib; {
+     description = "Interface to the OpenThread Network Co-Processor (NCP)";
