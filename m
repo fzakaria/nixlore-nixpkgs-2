@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "BentonEdmondson" <BentonEdmondson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.8.1 -> 5.9.0
-Date: Sat, 23 Oct 2021 16:24:58 +0000
-Message-ID: <142648.r787405120@nixpkgs.nixlore.dev>
-In-Reply-To: <142648@nixpkgs.nixlore.dev>
-References: <142648@nixpkgs.nixlore.dev>
+Subject: wrapProgram: move the wrapped binary to `$out/libexec` instead of leaving it in place (usually `$out/bin`)
+Date: Sat, 23 Oct 2021 16:28:59 +0000
+Message-ID: <142674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142648#pullrequestreview-787405120
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142674
+X-GitHub-Login: BentonEdmondson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Right now if you run `wrapProgram` on a binary in `$out/bin`, it will wrap the script and move the script to `$out/bin/.script-wrapped`. Because the wrapped script shouldn't be facing the people calling it, it would make more sense to put it in ~~`$out/libexec/.script-wrapped`~~ [`$out/libexec/script`](https://github.com/NixOS/nixpkgs/issues/142674#issuecomment-950230418).
 
-Builds, works, nixos x86_64 & macos 10.15
+I think this would allow this to be removed: https://github.com/NixOS/nixpkgs/blob/663a0f328ff5388c98ebe58715b72cf4b0f546ac/nixos/modules/config/system-path.nix#L167-L168
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+I don't know the cleanest way to make `wrapProgram` aware of the location of `$out/libexec` though.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142674
