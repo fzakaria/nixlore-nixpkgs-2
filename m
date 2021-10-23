@@ -1,38 +1,29 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-10-20 -> 2021-10-23
-Date: Sat, 23 Oct 2021 14:20:23 +0000
-Message-ID: <142667.patch.ca8b3fcbe4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <142667@nixpkgs.nixlore.dev>
-References: <142667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnuradio: various updates
+Date: Sat, 23 Oct 2021 14:21:44 +0000
+Message-ID: <142557.c950160041@nixpkgs.nixlore.dev>
+In-Reply-To: <142557@nixpkgs.nixlore.dev>
+References: <142557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142667/commits/ca8b3fcbe4fc388de7451afe16198dec2c0257e1
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557#issuecomment-950160041
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I get a lot of failures on nixos x86_64 along the lines of:
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 472e7c915948..82c6e8316367 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-10-20";
-+  version = "2021-10-23";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-IHZpfUJA0h1dDkq3pp+x+gT9RSTMq9egHyXGi6ZmBP8=";
-+    sha256 = "sha256-gNvpNs+fYETB3zKMX7pJbMEW79vH6yTX8LxvLHw9X3I=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+```
+builder for '/nix/store/0jgv4a8klxaaq34n8wakfi11vyywvk2a-gr-limesdr-3.0.1.drv' failed with exit code 1; last 10 log lines:
+    be NOT FOUND.  Reason given by package:
+  
+    The following imported targets are referenced, but are missing:
+    gnuradio::gnuradio-runtime
+  
+  
+  
+  -- Configuring incomplete, errors occurred!
+  See also "/build/source/build/CMakeFiles/CMakeOutput.log".
+  See also "/build/source/build/CMakeFiles/CMakeError.log".
+```
