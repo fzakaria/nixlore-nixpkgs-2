@@ -1,13 +1,13 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Sat, 23 Oct 2021 19:13:46 +0000
-Message-ID: <141477.rc735004294@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 19:21:10 +0000
+Message-ID: <141477.rc735004993@nixpkgs.nixlore.dev>
 In-Reply-To: <141477.rc734998942@nixpkgs.nixlore.dev>
 References: <141477@nixpkgs.nixlore.dev> <141477.rc734998942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r735004294
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r735004993
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  webui = mkYarnPackage {
 > +  codemirrorNode = import ./webui/codemirror-promql {
 
-If we were to go this route, shouldn't we create a yarn.lock from the upstream lockfile? Seems like it wouldn't be a good idea, to run different versions than upstream are
+Seems to be possible with https://classic.yarnpkg.com/blog/2018/06/04/yarn-import-package-lock/
