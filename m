@@ -1,23 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/borgbackup: Borgbackup retry
-Date: Wed, 20 Oct 2021 12:18:45 +0000
-Message-ID: <99196.r784402858@nixpkgs.nixlore.dev>
-In-Reply-To: <99196@nixpkgs.nixlore.dev>
-References: <99196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: init at 1.8.0
+Date: Sat, 23 Oct 2021 07:56:02 +0000
+Message-ID: <99330.rc734939633@nixpkgs.nixlore.dev>
+In-Reply-To: <99330.rc559244847@nixpkgs.nixlore.dev>
+References: <99330@nixpkgs.nixlore.dev> <99330.rc559244847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99196#pullrequestreview-784402858
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99330#discussion_r734939633
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/jdt-language-server/default.nix b/pkgs/development/tools/jdt-language-server/default.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +      # The wrapper script will create a directory in the user's cache, copy in the config
+> +      # files since this dir can't be read-only, and by default use this as the runtime dir.
+> +      #
+> +      # The following options are required as per the upstream documentation:
+> +      #
+> +      #   -Declipse.application=org.eclipse.jdt.ls.core.id1
+> +      #   -Dosgi.bundles.defaultStartLevel=4
+> +      #   -Declipse.product=org.eclipse.jdt.ls.core.product
 
-From a high level this change LGTM... but I don't have `borgbackup` experience. What do we need to do to get this merged?
-
-ping @Lassulus @mweinelt
-
-:heart: @toonn
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+I'd leave this as is unless you can point to somewhere documenting that this isn't needed. The README has been updated again and again, and no one has suggested simplifying this (e.g. [Pull #1887](https://github.com/eclipse/eclipse.jdt.ls/pull/1887)
