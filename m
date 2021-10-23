@@ -1,21 +1,28 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "t-chab" <t-chab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: do not allow underscores in hostname
-Date: Sat, 23 Oct 2021 08:22:14 +0000
-Message-ID: <138978.c950116085@nixpkgs.nixlore.dev>
-In-Reply-To: <138978@nixpkgs.nixlore.dev>
-References: <138978@nixpkgs.nixlore.dev>
+Subject: Re: libstdc++.so.6 from GCC requires GLIBC_2.33 but gets linked with glibc-2.32
+Date: Sat, 23 Oct 2021 15:39:16 +0000
+Message-ID: <138821.c950169974@nixpkgs.nixlore.dev>
+In-Reply-To: <138821@nixpkgs.nixlore.dev>
+References: <138821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138978#issuecomment-950116085
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138821#issuecomment-950169974
+X-GitHub-Login: t-chab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also in favor of not allowing underscore in hostname. For people having `_` in their hostname, the migration should be easy since they should not have to update domain name (because `_` is not allowed in domain name).
+@Artturin : I now have a slighty different message, and I wonder if the problem is not related to an ubuntu package ?
+```bash
+Traceback (most recent call last):
+  File "/usr/lib/command-not-found", line 28, in <module>
+    from CommandNotFound import CommandNotFound
+  File "/usr/lib/python3/dist-packages/CommandNotFound/CommandNotFound.py", line 19, in <module>
+    from CommandNotFound.db.db import SqliteDatabase
+  File "/usr/lib/python3/dist-packages/CommandNotFound/db/db.py", line 5, in <module>
+    import apt_pkg
+ImportError: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.33' not found (required by /nix/store/7fv9v6mnlkb4ddf9kz1snknbvbfbcbx0-gcc-10.3.0-lib/lib/libstdc++.so.6)
+```
+because after purging ubuntu package _command-not-found_ I no longer have the issue.
 
-I think we could
-- replace `_` by `-` in all tests hostnames
-- the test driver could then replace `-` by `_` to expose valid Python identifiers (this transformation is also done by the argparse library, so we can consider this is a common Python transformation).
-
-WDYT?
+Thanks a lot for your help.
