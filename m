@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (vimPlugins.vim-plug, potentially others) buildVimPluginFrom2Nix installs files to root
-Date: Fri, 22 Oct 2021 23:11:23 +0000
-Message-ID: <138644.closed.1634944283@nixpkgs.nixlore.dev>
-In-Reply-To: <138644@nixpkgs.nixlore.dev>
-References: <138644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: propagate important meta attrs to FHSEnv wrapper
+Date: Sat, 23 Oct 2021 04:20:54 +0000
+Message-ID: <139004.c950056246@nixpkgs.nixlore.dev>
+In-Reply-To: <139004@nixpkgs.nixlore.dev>
+References: <139004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138644
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139004#issuecomment-950056246
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR #142636 for `release-21.05`.
