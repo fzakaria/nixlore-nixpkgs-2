@@ -1,40 +1,46 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] recursive: 1.079 -> 1.082
-Date: Sat, 23 Oct 2021 05:22:16 +0000
-Message-ID: <142640.patch.84f1b1101e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pgmetrics: 1.11.0 -> 1.12.0
+Date: Sat, 23 Oct 2021 05:22:17 +0000
+Message-ID: <142640.patch.90da4105ce05@nixpkgs.nixlore.dev>
 In-Reply-To: <142640@nixpkgs.nixlore.dev>
 References: <142640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142640/commits/84f1b1101e1b886517896d0a1f8a345c37ec2e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142640/commits/90da4105ce057be396e73a7c0ddae88d6262e286
 X-GitHub-Login: remexre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rapidloop/pgmetrics/releases/tag/v1.12.0
 ---
- pkgs/data/fonts/recursive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/pgmetrics/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/data/fonts/recursive/default.nix b/pkgs/data/fonts/recursive/default.nix
-index caff63da8c7c..a1d99c33b85b 100644
---- a/pkgs/data/fonts/recursive/default.nix
-+++ b/pkgs/data/fonts/recursive/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
+diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
+index c5a240f714ea..b6cc6e4acc35 100644
+--- a/pkgs/tools/misc/pgmetrics/default.nix
++++ b/pkgs/tools/misc/pgmetrics/default.nix
+@@ -2,16 +2,16 @@
  
- let
--  version = "1.079";
-+  version = "1.082";
- in
- fetchzip {
-   name = "recursive-${version}";
-@@ -14,7 +14,7 @@ fetchzip {
-     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-   '';
+ buildGoModule rec {
+   pname = "pgmetrics";
+-  version = "1.11.0";
++  version = "1.12.0";
  
--  sha256 = "sha256-nRFjfbbZG9wDHGbGfS+wzViKF/ogWs8i/6OG0rkDHDg=";
-+  sha256 = "1hjyjvzhfgqw58py4gk58fwyp5pxr3j8j76ppj6apg4dndfhs0lp";
+   src = fetchFromGitHub {
+-    owner  = "rapidloop";
+-    repo   = pname;
+-    rev    = "v${version}";
+-    sha256 = "sha256-8E4rciuoZrj8Oz2EXqtFgrPxvb8GJO3n1s2FpXrR0Q0=";
++    owner = "rapidloop";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1fwc4qc17fqmzx08kiyfx5iwgzr14dxk9i8zjd9bq5gk281v0ybd";
+   };
  
-   meta = with lib; {
-     homepage = "https://recursive.design/";
+-  vendorSha256 = "sha256-scaaRjaDE/RG6Ei83CJBkfQCd1e5pH/Cs2vEbdl9Oyg=";
++  vendorSha256 = "18da45axjl8l3qb6f3w5v2c7clz4bjhdz2bck20j729k7693hpsl";
+ 
+   doCheck = false;
+ 
