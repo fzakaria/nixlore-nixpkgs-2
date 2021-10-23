@@ -1,15 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 5.13-rc6 -> 5.14-rc1
-Date: Thu, 21 Oct 2021 19:33:43 +0000
-Message-ID: <130572.closed.1634844823@nixpkgs.nixlore.dev>
-In-Reply-To: <130572@nixpkgs.nixlore.dev>
-References: <130572@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't launch anymore: libGL errors
+Date: Sat, 23 Oct 2021 19:37:38 +0000
+Message-ID: <130861.c950202535@nixpkgs.nixlore.dev>
+In-Reply-To: <130861@nixpkgs.nixlore.dev>
+References: <130861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130572
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/130861#issuecomment-950202535
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I fixed this issue by using `program.steam.enable = true;` in my `configuration.nix` instead of having `steam` as a home/system package.
