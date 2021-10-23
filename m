@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sat, 23 Oct 2021 13:12:30 +0000
-Message-ID: <119110.c950150926@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 13:21:59 +0000
+Message-ID: <119110.c950152098@nixpkgs.nixlore.dev>
 In-Reply-To: <119110@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-950150926
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-950152098
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 119110` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- peertube
+It remains to fix the wrtc module.
