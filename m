@@ -1,17 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.vim-reasonl: init at 2020-07-16
-Date: Sat, 23 Oct 2021 18:50:46 +0000
-Message-ID: <142682.c950196525@nixpkgs.nixlore.dev>
-In-Reply-To: <142682@nixpkgs.nixlore.dev>
-References: <142682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnuradio: various updates
+Date: Sat, 23 Oct 2021 18:52:30 +0000
+Message-ID: <142557.c950196774@nixpkgs.nixlore.dev>
+In-Reply-To: <142557@nixpkgs.nixlore.dev>
+References: <142557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142682#issuecomment-950196525
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557#issuecomment-950196774
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this needs to be added to `generated.nix` too
+> I get a lot of failures on nixos x86_64 along the lines of:
 
-running `pkgs/misc/vim-plugins/update.py --add jordwalke/vim-reasonml` does the job and creates git commits for you
+Thanks for the report, I added thrift to the inputs of the plugins and that fixed it.
