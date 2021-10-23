@@ -1,66 +1,59 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pktd: init at 1.4.0
-Date: Sat, 23 Oct 2021 11:55:53 +0000
-Message-ID: <142653.patch.c3c907cd333e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] packetcrytp: init at 0.4.4
+Date: Sat, 23 Oct 2021 11:55:54 +0000
+Message-ID: <142653.patch.8dcb3ba96595@nixpkgs.nixlore.dev>
 In-Reply-To: <142653@nixpkgs.nixlore.dev>
 References: <142653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142653/commits/c3c907cd333ec0f7ac4ee40973f7cc67c101082e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142653/commits/8dcb3ba96595842c7e68c6dfcbe0f98a0ccf77cb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pkt.cash/
 ---
- .../applications/blockchains/pktd/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/blockchains/pktd/default.nix
+ .../blockchains/packetcrypt/default.nix       | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/packetcrypt/default.nix
 
-diff --git a/pkgs/applications/blockchains/pktd/default.nix b/pkgs/applications/blockchains/pktd/default.nix
+diff --git a/pkgs/applications/blockchains/packetcrypt/default.nix b/pkgs/applications/blockchains/packetcrypt/default.nix
 new file mode 100644
-index 000000000000..0b697dac3f76
+index 000000000000..70ad10d2c52c
 --- /dev/null
-+++ b/pkgs/applications/blockchains/pktd/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, fetchFromGitHub, buildGoModule }:
++++ b/pkgs/applications/blockchains/packetcrypt/default.nix
+@@ -0,0 +1,21 @@
++{ lib, rustPlatform, fetchFromGitHub }:
 +
-+buildGoModule rec {
-+  pname = "pktd";
-+  version = "1.4.0";
-+
-+  # goPackagePath = "github.com/jpmorganchase/quorum";
++rustPlatform.buildRustPackage rec {
++  pname = "packetcrypt";
++  version = "0.4.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "pkt-cash";
-+    repo = pname;
-+    rev = "pktd-v${version}";
-+    sha256 = "sha256-6tlRPxTgwSE4aUQx1ehd7DgM0pWHwkFibXZHhCcTxlI=";
++    owner = "cjdelisle";
++    repo = "${pname}_rs";
++    rev = "${pname}-v${version}";
++    hash = "sha256-mfFqha8Z+xC6FW5w9z+EC1f9ZvV6XADUW7XOU1i1p+8=";
 +  };
 +
-+  vendorSha256 = "sha256-Hbn7C74L6WEJS9OIcAeJD+VK/GfvGEO33cUK1yvDyZA=";
++  cargoSha256 = "sha256-gLgh5rgEL480EGnn6lsfsfeHKm23LugZcuT26kNv1ss=";
 +
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "PKT full node and wallet";
-+    homepage = "https://pkt.cash/";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ ehmry ];
++  meta = with lib; src.meta // {
++    description = "PacketCrypt miner implementation in Rust";
++    license = licenses.lgpl21Plus;
++    maintainers = [ maintainers.ehmry ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a85d84501faf..1680647d4b7b 100644
+index 1680647d4b7b..5c61d4e57ca9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -29441,6 +29441,8 @@ with pkgs;
+@@ -29441,6 +29441,7 @@ with pkgs;
  
    nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
  
-+  pktd = callPackage ../applications/blockchains/pktd { };
-+
++  packetcrypt = callPackage ../applications/blockchains/packetcrypt { };
+   pktd = callPackage ../applications/blockchains/pktd { };
+ 
    pivx = libsForQt5.callPackage ../applications/blockchains/pivx { withGui = true; };
-   pivxd = callPackage ../applications/blockchains/pivx {
-     withGui = false;
