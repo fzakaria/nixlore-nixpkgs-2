@@ -1,23 +1,27 @@
 From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
-Date: Sat, 23 Oct 2021 00:05:41 +0000
-Message-ID: <142371.rc734896185@nixpkgs.nixlore.dev>
-In-Reply-To: <142371.rc733243561@nixpkgs.nixlore.dev>
-References: <142371@nixpkgs.nixlore.dev> <142371.rc733243561@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 00:05:53 +0000
+Message-ID: <142371.rc734896212@nixpkgs.nixlore.dev>
+In-Reply-To: <142371.rc733275473@nixpkgs.nixlore.dev>
+References: <142371@nixpkgs.nixlore.dev> <142371.rc733275473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r734896185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#discussion_r734896212
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -162,7 +162,9 @@ with pkgs;
->        }
->      '');
->  
-> -  addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
-> +    addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
+> diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> + postInstall = ''
+> +    wrapProgram ${lib.makeBinPath [ "qemu" "bash" "coreutils" "jq" "lsb-release" "procps" "python3" "opencore-amr" "mkisofs" "usbutils" "util-linux" "sed" "spicy" "swtpm" "Wget" "xdg-user-dirs" "xrandr" "zsync" ]} --prefix PATH : "${pkgs.qemu}/bin" "${pkgs.bash}/bin" "${pkgs.coreutils}/bin" "${pkgs.jq}/bin" "${pkgs.lsb-release}/bin" "${pkgs.procps}/bin" "${pkgs.python3}/bin" "${pkgs.opencore-amr}/bin" "${pkgs.cdrtools}/bin" "${pkgs.usbutils}/bin" "${pkgs.util-linux}/bin" "${pkgs.spicy}/bin" "${pkgs.spicy}/bin" "${pkgs.swtpm}/bin" "${pkgs.wget}/bin" "${pkgs.xdg-user-dirs}/bin" "${pkgs.zsync}/bin";
+> +
+> + '';
+> +
+> +
+> +  meta = with lib; {
+> +    description = "Quickly create and run optimised Windows, macOS and Linux desktop virtual machines.";
 
 This isn't fixed yet.
