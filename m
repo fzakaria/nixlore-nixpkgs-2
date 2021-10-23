@@ -1,36 +1,40 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vopono: 0.8.6 -> 0.8.7
-Date: Sat, 23 Oct 2021 19:52:41 +0000
-Message-ID: <142687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vopono: 0.8.6 -> 0.8.7
+Date: Sat, 23 Oct 2021 19:52:42 +0000
+Message-ID: <142687.patch.5aa760189355@nixpkgs.nixlore.dev>
+In-Reply-To: <142687@nixpkgs.nixlore.dev>
+References: <142687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142687/commits/5aa760189355bbc1b9b72ef2925b46e252748016
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.8.7](https://github.com/jamesmcm/vopono/releases/tag/0.8.7)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142687
-base-commit: 879a68d25d9a18367b927b738a377402058b8298
+ pkgs/tools/networking/vopono/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/vopono/default.nix b/pkgs/tools/networking/vopono/default.nix
+index b90f405ec684..46fbb1a084f2 100644
+--- a/pkgs/tools/networking/vopono/default.nix
++++ b/pkgs/tools/networking/vopono/default.nix
+@@ -5,14 +5,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vopono";
+-  version = "0.8.6";
++  version = "0.8.7";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "0dsyav755mggnsybj7iwvdqbqzz0gfd3j9vh0hmg5b7pbffanzvy";
++    sha256 = "0kpkvnw12cvcswsx2p8xicyn57i5fd7p5d7n1dqq9x18q6am181p";
+   };
+ 
+-  cargoHash = "sha256:187mi36dgr2f1klqclci175zqgyrm0b6awrcnav63vira7hqz076";
++  cargoHash = "sha256:1y07iazb7rwgs0viwn81qmwbcnxza9n89w2jh0r4fq98rr337081";
+ 
+   meta = with lib; {
+     description = "Run applications through VPN connections in network namespaces";
