@@ -1,21 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "datakurre" <datakurre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging: Move staging patches to prePatch
-Date: Sat, 23 Oct 2021 08:44:08 +0000
-Message-ID: <139641.c950118544@nixpkgs.nixlore.dev>
-In-Reply-To: <139641@nixpkgs.nixlore.dev>
-References: <139641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.7 -> 2.0.9
+Date: Sat, 23 Oct 2021 21:26:03 +0000
+Message-ID: <139621.c950218050@nixpkgs.nixlore.dev>
+In-Reply-To: <139621@nixpkgs.nixlore.dev>
+References: <139621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139641#issuecomment-950118544
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139621#issuecomment-950218050
+X-GitHub-Login: datakurre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the current push:
-```
-nixpkgs-review pr 139641
-[...]
-11 packages built:
-lutris lutris-free lutris-unwrapped pipelight winbox wine-staging wine64Packages.staging winePackages.staging wineWowPackages.staging yabridge yabridgectl
-```
+@Lassulus Is it intentional that `graphql-server` reports its version as `-` and `hasura` cli reports its version as `dev`?
