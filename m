@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
-Date: Sat, 23 Oct 2021 15:22:55 +0000
-Message-ID: <141264.rc734981781@nixpkgs.nixlore.dev>
-In-Reply-To: <141264.rc732497047@nixpkgs.nixlore.dev>
-References: <141264@nixpkgs.nixlore.dev> <141264.rc732497047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
+Date: Sat, 23 Oct 2021 17:00:03 +0000
+Message-ID: <141210.c950181267@nixpkgs.nixlore.dev>
+In-Reply-To: <141210@nixpkgs.nixlore.dev>
+References: <141210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r734981781
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210#issuecomment-950181267
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/client-gnome.nix b/pkgs/applications/networking/instant-messengers/jami/client-gnome.nix
-> @@ -31,11 +32,15 @@ stdenv.mkDerivation {
-> [...]
->      cmake
-> -    wrapQtAppsHook
->      wrapGAppsHook
->    ];
-> +  # Needed because jami-libclient propagates qtbase which is also needed here
-> +  # from some reason. Eventually qt wrapping is not needed for this package and
-> +  # it does not depend on qt.
-> +  dontWrapQtApps = true;
-
-Works for me. Thanks! What else do I need to do?
+All `bison_3_5` dependencies are gone. Dropped last commit forking `bison.nix` in two from the queue. The rest are unchanged.
