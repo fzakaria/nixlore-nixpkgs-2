@@ -1,21 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ismartgate: 4.0.3 -> 4.0.4
-Date: Sat, 23 Oct 2021 12:12:49 +0000
-Message-ID: <142649.c950143514@nixpkgs.nixlore.dev>
-In-Reply-To: <142649@nixpkgs.nixlore.dev>
-References: <142649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resvg: 0.18.0 -> 0.19.0
+Date: Sat, 23 Oct 2021 12:17:32 +0000
+Message-ID: <142634.r787387160@nixpkgs.nixlore.dev>
+In-Reply-To: <142634@nixpkgs.nixlore.dev>
+References: <142634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142649#issuecomment-950143514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142634#pullrequestreview-787387160
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Builds, runs, nixos x86_64 & macos 10.15
 
-- home-assistant
-- python38Packages.ismartgate
-- python39Packages.ismartgate
+Reviewed-by: risicle <risicle@users.noreply.github.com>
