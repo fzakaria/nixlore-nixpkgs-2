@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: update musl patches
-Date: Sat, 23 Oct 2021 11:32:39 +0000
-Message-ID: <141970.merged.1634988759@nixpkgs.nixlore.dev>
-In-Reply-To: <141970@nixpkgs.nixlore.dev>
-References: <141970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add more Matrix IDs
+Date: Sat, 23 Oct 2021 12:11:45 +0000
+Message-ID: <141965.c950143372@nixpkgs.nixlore.dev>
+In-Reply-To: <141965@nixpkgs.nixlore.dev>
+References: <141965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141970
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141965#issuecomment-950143372
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8daecb33b9061ae6a51daac7adaea4ffecc916c9.
+ping @roosemberth
