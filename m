@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
-Date: Sat, 23 Oct 2021 19:21:10 +0000
-Message-ID: <141477.rc735004993@nixpkgs.nixlore.dev>
-In-Reply-To: <141477.rc734998942@nixpkgs.nixlore.dev>
-References: <141477@nixpkgs.nixlore.dev> <141477.rc734998942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.sonnet: make the build deterministic
+Date: Sat, 23 Oct 2021 19:37:45 +0000
+Message-ID: <141463.c950202548@nixpkgs.nixlore.dev>
+In-Reply-To: <141463@nixpkgs.nixlore.dev>
+References: <141463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r735004993
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141463#issuecomment-950202548
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-> @@ -9,27 +12,59 @@
-> [...]
-> -    sha256 = "0836ygyvld5skjycd7366i6vyf451s6cay5ng6c2fwq0skvp2gj2";
-> +    sha256 = "1as6x5bsp7mxa4rp7jhyjlpcvzqm1zngnwvp73rc4rwhz8w8vm3k";
->    };
->  
->    goPackagePath = "github.com/prometheus/prometheus";
->  
-> -  webui = mkYarnPackage {
-> +  codemirrorNode = import ./webui/codemirror-promql {
-
-Seems to be possible with https://classic.yarnpkg.com/blog/2018/06/04/yarn-import-package-lock/
+Upstream patch was accepted. Pulled it as is instead of setting environment variable.
