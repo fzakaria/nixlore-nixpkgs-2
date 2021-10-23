@@ -1,39 +1,47 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stb: 20180211 -> unstable-2021-09-10
-Date: Sat, 23 Oct 2021 14:49:31 +0000
-Message-ID: <142668.patch.8cbe7f556415@nixpkgs.nixlore.dev>
-In-Reply-To: <142668@nixpkgs.nixlore.dev>
-References: <142668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flameshot: fix desktop Exec path and autostart directory location
+Date: Sat, 23 Oct 2021 14:58:34 +0000
+Message-ID: <142669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142668/commits/8cbe7f556415f2ff7b10d4deb74103444a493b55
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142669
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/stb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/stb/default.nix b/pkgs/development/libraries/stb/default.nix
-index a3020e14d3e1..22a97d890e56 100644
---- a/pkgs/development/libraries/stb/default.nix
-+++ b/pkgs/development/libraries/stb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "stb";
--  version = "20180211";
-+  version = "unstable-2021-09-10";
- 
-   src = fetchFromGitHub {
-     owner = "nothings";
-     repo = "stb";
--    rev = "e6afb9cbae4064da8c3e69af3ff5c4629579c1d2";
--    sha256 = "079nsn9bnb8c0vfq26g5l53q6gzx19a5x9q2nb55mpcljxsgxnmf";
-+    rev = "af1a5bc352164740c1cc1354942b1c6b72eacb8a";
-+    sha256 = "0qq35cd747lll4s7bmnxb3pqvyp2hgcr9kyf758fax9lx76iwjhr";
-   };
- 
-   dontBuild = true;
+Fix #141873 without upgrading to unstable git version, since it's not required and we need to port this to stable.
+
+Override #141976
+
+cc @rycee @YizhePKU
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+1 package updated:
+flameshot
+
+1 package built:
+flameshot
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142669
+base-commit: 663a0f328ff5388c98ebe58715b72cf4b0f546ac
