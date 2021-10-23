@@ -1,41 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 21.05] patchelf: 0.12 -> 0.13
-Date: Sat, 23 Oct 2021 16:55:45 +0000
-Message-ID: <142458.c950180755@nixpkgs.nixlore.dev>
-In-Reply-To: <142458@nixpkgs.nixlore.dev>
-References: <142458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage2: use atomic bind mounts
+Date: Sat, 23 Oct 2021 17:27:40 +0000
+Message-ID: <142412.r787409674@nixpkgs.nixlore.dev>
+In-Reply-To: <142412@nixpkgs.nixlore.dev>
+References: <142412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142458#issuecomment-950180755
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142412#pullrequestreview-787409674
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't seem there were any regressions since 1.3 was released besides an
-annoyance in the tests.
+Approved.
 
-👍 For backporting
+I'm using this change on a few servers for several months now and as part of my nixos container work I also wrote some tests against it (see the linked PR above), so if it also solves your problem, then :+1: :)
 
-On Sat, Oct 23, 2021, 11:16 Robert Scott ***@***.***> wrote:
-
-> Quite a big diff of Other Stuff in the 0.12 -> 0.13 release:
-> ***@***.***
-> <https://github.com/NixOS/patchelf/compare/0.12...0.13>
->
-> Other options involve just adding the patch or asking "upstream" (heh) for
-> a 0.12.1 release?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/142458#issuecomment-950175486>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAA63AZD3Y2LTB24CSAIII3UILNW5ANCNFSM5GNZ7NDA>
-> .
-> Triage notifications on the go with GitHub Mobile for iOS
-> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
-> or Android
-> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
->
->
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
