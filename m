@@ -1,86 +1,144 @@
 From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python38Packages.protonvpn-nm-lib: init at 3.5.0
-Date: Sat, 23 Oct 2021 04:35:59 +0000
-Message-ID: <142637.patch.a26ebd9835c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] protonvpn-gui: build new official client
+Date: Sat, 23 Oct 2021 04:36:00 +0000
+Message-ID: <142637.patch.352785051db9@nixpkgs.nixlore.dev>
 In-Reply-To: <142637@nixpkgs.nixlore.dev>
 References: <142637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637/commits/a26ebd9835c9df9fbe392ad4f041161a0942f3f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637/commits/352785051db92287d13222db57ae2e8a342535bb
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../protonvpn-nm-lib/default.nix              | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/protonvpn-nm-lib/default.nix
+ .../networking/protonvpn-gui/default.nix      | 98 ++++++-------------
+ 1 file changed, 31 insertions(+), 67 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-new file mode 100644
-index 000000000000..3a5a7695c8e6
---- /dev/null
-+++ b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, distro
-+, jinja2
-+, keyring
-+, proton-client
-+, pygobject3
-+, pyxdg
-+, systemd
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "protonvpn-nm-lib";
-+  version = "3.5.0";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index ee92f4727c70..1bbf3d6554fc 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -1,90 +1,54 @@
+-{ lib, fetchFromGitHub, makeDesktopItem, makeWrapper, imagemagick
+-, python3Packages, wrapGAppsHook, protonvpn-cli, gtk3, pango
+-, gobject-introspection, libnotify, libappindicator-gtk3
+-, procps, openvpn }:
++{ lib, fetchFromGitHub, gobject-introspection, imagemagick,
++wrapGAppsHook, python3Packages, gtk3, networkmanager, webkitgtk }:
+ 
+-let
+-  extraPath = lib.makeBinPath [ procps openvpn ];
+-
+-in python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "protonvpn-linux-gui";
+-  version = "2.1.1";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "protonvpn";
+-    repo = "linux-gui";
+-    rev = "v${version}";
+-    sha256 = "avo5/2eq53HSHCnnjtxrsmpURtHvxmLZn2BxActImGY=";
+-  };
+-
+-  desktopItem = makeDesktopItem {
+-    name = "ProtonVPN";
+-    desktopName = "ProtonVPN GUI";
+-    type = "Application";
+-    exec = "protonvpn-gui";
+-    icon = "protonvpn";
+-    categories = "Network;";
+-    terminal = "false";
+-  };
+-
+-  trayDesktopItem = makeDesktopItem {
+-    name = "ProtonVPN Tray";
+-    desktopName = "ProtonVPN Tray";
+-    type = "Application";
+-    exec = "protonvpn-tray";
+-    icon = "protonvpn";
+-    categories = "Network;";
+-    terminal = "false";
 +    owner = "ProtonVPN";
-+    repo = pname;
++    repo = "linux-app";
 +    rev = version;
-+    sha256 = "sha256-E75toza++l5UFdOLGgolH8pL5xvoUkLE7u+8L5RDFbI=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    distro
-+    jinja2
-+    keyring
-+    proton-client
-+    pygobject3
-+    pyxdg
-+    systemd
++    sha256 = "sha256-08gXEKm8udgNltRdqvAMFL0pDCWZu/kfl1xGQtZPBCc=";
+   };
+ 
+-  nativeBuildInputs = [ wrapGAppsHook makeWrapper imagemagick ];
+-
+-  propagatedBuildInputs = (with python3Packages; [
+-      pygobject3
+-      pycairo
+-      requests
+-      configparser
+-    ]) ++ [
+-      protonvpn-cli
+-      gtk3
+-      gobject-introspection
+-      libnotify
+-      libappindicator-gtk3
+-    ];
++  strictDeps = false;
+ 
+-  prePatch = ''
+-    # if pkexec is used, we want to have more time to enter password
+-    substituteInPlace linux_gui/services/login_service.py --replace 'timeout=8' 'timeout=30'
+-  '';
++  nativeBuildInputs = [
++    gobject-introspection imagemagick wrapGAppsHook
 +  ];
-+
-+  # Project has a dummy test.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "protonvpn_nm_lib" ];
-+
-+  meta = with lib; {
-+    description = "ProtonVPN NetworkManager Library intended for every ProtonVPN service user";
-+    homepage = "https://github.com/ProtonVPN/protonvpn-nm-lib";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ wolfangaukang ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3536145b8532..594444fcb35f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5939,6 +5939,8 @@ in {
  
-   protonup = callPackage ../development/python-modules/protonup { };
+-  postInstall = ''
+-    # wrap binaries with extra required path
+-    wrapProgram "$out/bin/protonvpn-tray" --prefix PATH ":" ${extraPath}
+-    wrapProgram "$out/bin/protonvpn-gui" --prefix PATH ":" ${extraPath}
++  propagatedBuildInputs = with python3Packages; [
++    protonvpn-nm-lib
++    psutil
++  ];
  
-+  protonvpn-nm-lib = callPackage ../development/python-modules/protonvpn-nm-lib { };
+-    # install desktop files
+-    mkdir -p $out/share/applications
+-    cp "$desktopItem/share/applications/ProtonVPN.desktop" $out/share/applications/protonvpn-gui.desktop
+-    cp "$trayDesktopItem/share/applications/ProtonVPN Tray.desktop" $out/share/applications/protonvpn-tray.desktop
++  buildInputs = [
++    gtk3 networkmanager webkitgtk
++  ];
+ 
+-    # create icons
++  postFixup = ''
++    # Setting icons
+     for size in 16 32 48 64 72 96 128 192 512 1024; do
+       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-      convert -resize "$size"x"$size" \
+-        linux_gui/resources/img/logo/protonvpn_logo.png \
+-        $out/share/icons/hicolor/"$size"x"$size"/apps/protonvpn.png
++      convert -resize $size'x'$size \
++        protonvpn_gui/assets/icons/protonvpn-logo.png \
++        $out/share/icons/hicolor/$size'x'$size/apps/protonvpn.png
+     done
 +
-   prov = callPackage ../development/python-modules/prov { };
++    install -Dm644 protonvpn.desktop -t $out/share/applications/
++    substituteInPlace $out/share/applications/protonvpn.desktop \
++      --replace 'protonvpn-logo' protonvpn
+   '';
  
-   prox-tv = callPackage ../development/python-modules/prox-tv { };
+-  # no tests
++  # Project has a dummy test
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "Linux GUI for ProtonVPN, written in Python";
+-    homepage = "https://github.com/ProtonVPN/linux-gui";
+-    maintainers = with maintainers; [ offline ];
++    homepage = "https://github.com/ProtonVPN/linux-app";
++    maintainers = with maintainers; [ offline wolfangaukang ];
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    mainProgram = "protonvpn-gui";
+   };
+ }
