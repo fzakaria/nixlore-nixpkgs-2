@@ -1,44 +1,18 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskellPackages.hw-prim-bits: unbreak
-Date: Sat, 23 Oct 2021 18:11:15 +0000
-Message-ID: <142681.patch.46a23e81f3d2@nixpkgs.nixlore.dev>
-In-Reply-To: <142681@nixpkgs.nixlore.dev>
-References: <142681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
+Date: Sat, 23 Oct 2021 18:39:05 +0000
+Message-ID: <142602.c950195003@nixpkgs.nixlore.dev>
+In-Reply-To: <142602@nixpkgs.nixlore.dev>
+References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681/commits/46a23e81f3d2cc95f32c2527739d063eb218a595
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-950195003
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index fb0782fa63cd..c912e3522478 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2467,7 +2467,6 @@ broken-packages:
-   - hw-json-simd
-   - hw-mquery
-   - hworker
--  - hw-prim-bits
-   - hw-simd
-   - hwsl2
-   - hx
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9ef72b253f28..5af69d43763b 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -147035,8 +147035,6 @@ self: {
-        benchmarkHaskellDepends = [ base criterion vector ];
-        description = "Primitive support for bit manipulation";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "hw-rankselect" = callPackage
+Weird, with `  strictDeps = false;` in pango/default.nix `nix build ".#pkgsCross.aarch64-multiplatform.pango"` fails with 
+```
+pango-aarch64-unknown-linux-gnu> /nix/store/v63md8fjcf0cslrnfgxzp1fc1qfdaaxr-aarch64-unknown-linux-gnu-binutils-2.35.2/bin/aarch64-unknown-linux-gnu-ld: /nix/store/vrb86j51yj8rkmk4q882pxr123w048sk-glib-2.70.0/lib/libglib-2.0.so: error adding symbols: file in wrong format
+```
