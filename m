@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/peertube: init service
-Date: Sat, 23 Oct 2021 07:00:20 +0000
-Message-ID: <119110.rc734935051@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 07:42:07 +0000
+Message-ID: <119110.rc734938454@nixpkgs.nixlore.dev>
 In-Reply-To: <119110.rc734921626@nixpkgs.nixlore.dev>
 References: <119110@nixpkgs.nixlore.dev> <119110.rc734921626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r734935051
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#discussion_r734938454
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.tmpfiles.rules = [
 
-The peertube-pre-start.sh script runs without root rights. An error will occur when changing the directory permissions.
+Why do you need to change the permissions, can you not just mkdir ?
