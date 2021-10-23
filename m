@@ -1,33 +1,37 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linkerd_edge: 21.9.3 -> 21.10.3
-Date: Sat, 23 Oct 2021 12:55:38 +0000
-Message-ID: <142656.patch.c8b7aacc200c@nixpkgs.nixlore.dev>
-In-Reply-To: <142656@nixpkgs.nixlore.dev>
-References: <142656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nrfutil: 6.1 -> 6.1.3
+Date: Sat, 23 Oct 2021 12:57:37 +0000
+Message-ID: <142657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142656/commits/c8b7aacc200cac8611be05fe525cb552a931b596
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/linkerd/edge.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 6.1.3
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/edge.nix b/pkgs/applications/networking/cluster/linkerd/edge.nix
-index 8f2b9cda0b9d..8744c0f1744e 100644
---- a/pkgs/applications/networking/cluster/linkerd/edge.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/edge.nix
-@@ -2,7 +2,7 @@
- 
- (callPackage ./generic.nix { }) {
-   channel = "edge";
--  version = "21.9.3";
--  sha256 = "0swqx4myvr24visj39icg8g90kj325pvf22bq447rnm0whq3cnyz";
--  vendorSha256 = "sha256-fMtAR66TwMNR/HCVQ9Jg3sJ0XBx2jUKDG7/ts0lEZM4=";
-+  version = "21.10.3";
-+  sha256 = "09k4c0dgn9vvgp6xb20x0vylk6bbd03srk3sra8vnpywwi591mcv";
-+  vendorSha256 = "sha256-uGj1sMEa791ZKA7hpJ1A9vtwsmrZDGAYp6HQo6QNAYY=";
- }
+Change log: https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v6.1.3
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142657
+base-commit: 4a2cb3738db4c00e2fbbd0eee316952b1f210ece
