@@ -1,30 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gnuradio: various updates
-Date: Sat, 23 Oct 2021 21:25:00 +0000
-Message-ID: <142557.c950217925@nixpkgs.nixlore.dev>
-In-Reply-To: <142557@nixpkgs.nixlore.dev>
-References: <142557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glusterfs: 9.3 -> 9.4
+Date: Sat, 23 Oct 2021 21:25:34 +0000
+Message-ID: <142693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557#issuecomment-950217925
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142693
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most packages seem to build now. `gnss-sdr` update to 0.0.15 caused a failure after 99% of it was built:
-```
-include/boost/detail/iterator.hpp:13: note: '#pragma message: This header is deprecated. Use <iterator> instead.'
-[ 99%] Linking CXX static library libcore_receiver.a
-[ 99%] Built target core_receiver
-make[2]: *** No rule to make target 'volk_gnsssdr_module/install//nix/store/b7vrczjb4cj792i8jffsn1ggsh4xn3hp-gnss-sdr-0.0.15/lib/libcpu_features.a', needed by 'src/main/gnss-sdr'.  Stop.
-make[2]: *** Waiting for unfinished jobs....
-[ 99%] Building CXX object src/main/CMakeFiles/gnss-sdr.dir/main.cc.o
-[ 99%] Building CXX object src/utils/front-end-cal/CMakeFiles/front_end_cal_lib.dir/front_end_cal.cc.o
-make[1]: *** [CMakeFiles/Makefile2:2257: src/main/CMakeFiles/gnss-sdr.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[100%] Linking CXX static library libfront_end_cal_lib.a
-[100%] Built target front_end_cal_lib
-make: *** [Makefile:146: all] Error 2
-```
-Perhaps this should be reported upstream..
+###### Motivation for this change
+Update to latest release.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142693
+base-commit: 477e740ce53ac35a1147ed8916fdba63280a8bb3
