@@ -1,19 +1,20 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stdenv: bootstrap riscv64-linux (Step 1)
-Date: Sat, 23 Oct 2021 07:08:55 +0000
-Message-ID: <115406.c950107972@nixpkgs.nixlore.dev>
+Date: Sat, 23 Oct 2021 07:18:31 +0000
+Message-ID: <115406.c950109021@nixpkgs.nixlore.dev>
 In-Reply-To: <115406@nixpkgs.nixlore.dev>
 References: <115406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115406#issuecomment-950107972
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115406#issuecomment-950109021
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and re-bootstrapped with QEMU VM now. PR description is also updated.
+I left a comment in https://github.com/NixOS/nixpkgs/pull/141448#issuecomment-941894052 about this, basically I think non-reproducible bootstrap tools might be a no-go, and we're best off trying to generate bootstrap tools on hydra so there's no leap of faith for the tarball uploader.
 
-I hope bootstrap tools can be uploaded and this PR can be merged soon to make fundamental `stdenv` available. It makes everything, including fixing other packages, way much easier for native platform.
+This could mean either: 
 
-PS: I'm not sure who is the right person to ask for uploading bootstrap tools. Please cc them if anyone knows.
+* Build exotic platforms' native bootstrap tools on hydra using an emulator
+* Fix or work around #113977 so we can use the existing cross-compiled bootstrap tools
