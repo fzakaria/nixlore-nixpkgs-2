@@ -1,17 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qgis:_3.16.10_=E2=86=92_3.16.12?=
-Date: Sat, 23 Oct 2021 19:57:59 +0000
-Message-ID: <142685.r787420455@nixpkgs.nixlore.dev>
-In-Reply-To: <142685@nixpkgs.nixlore.dev>
-References: <142685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendkim: fix darwin
+Date: Sat, 23 Oct 2021 20:06:42 +0000
+Message-ID: <142677.c950206125@nixpkgs.nixlore.dev>
+In-Reply-To: <142677@nixpkgs.nixlore.dev>
+References: <142677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142685#pullrequestreview-787420455
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142677#issuecomment-950206125
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think you meant `opendkim:` in the commit message?
 
-Please remove `patches` and `fetchpatch`.
+Result of `nixpkgs-review pr 142677` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opendkim
