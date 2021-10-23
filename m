@@ -1,65 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pyspinel: unstable-2020-06-19 -> unstable-2021-08-19
-Date: Sat, 23 Oct 2021 12:57:39 +0000
-Message-ID: <142657.patch.2d0ff634f1f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pc-ble-driver-py: 0.15.0 -> 0.16.1
+Date: Sat, 23 Oct 2021 12:57:40 +0000
+Message-ID: <142657.patch.7d3bb3928df8@nixpkgs.nixlore.dev>
 In-Reply-To: <142657@nixpkgs.nixlore.dev>
 References: <142657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142657/commits/2d0ff634f1f2c52622d3371231fb47dcbcb2189d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142657/commits/7d3bb3928df85fcfb44933c555d9722780c802f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyspinel/default.nix       | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ .../pc-ble-driver-py/default.nix              | 55 +++++++++++++++----
+ 1 file changed, 44 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
-index dcd35132c2ed..69c06b8876d2 100644
---- a/pkgs/development/python-modules/pyspinel/default.nix
-+++ b/pkgs/development/python-modules/pyspinel/default.nix
-@@ -1,27 +1,33 @@
--{ lib, buildPythonPackage, fetchFromGitHub, isPy27
--, future, pyserial, ipaddress
+diff --git a/pkgs/development/python-modules/pc-ble-driver-py/default.nix b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
+index 058fb8638830..53fbed59dc18 100644
+--- a/pkgs/development/python-modules/pc-ble-driver-py/default.nix
++++ b/pkgs/development/python-modules/pc-ble-driver-py/default.nix
+@@ -1,27 +1,60 @@
+-{ lib, fetchFromGitHub, cmake, git, swig, boost, udev, pc-ble-driver, pythonOlder
+-, buildPythonPackage, enum34, wrapt, future, setuptools, scikit-build, pythonAtLeast }:
 +{ lib
++, boost
 +, buildPythonPackage
++, cmake
++, cryptography
 +, fetchFromGitHub
-+, pyserial
++, git
++, pc-ble-driver
++, pythonAtLeast
 +, pythonOlder
- }:
++, scikit-build
++, setuptools
++, swig
++, udev
++, wrapt
++}:
  
  buildPythonPackage rec {
-   pname = "pyspinel";
--  version = "unstable-2020-06-19";  # no versioned release since 2018
--  disabled = isPy27;
-+  version = "unstable-2021-08-19";
+   pname = "pc-ble-driver-py";
+-  version = "0.15.0";
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.9";
++  version = "0.16.1";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.7" || pythonAtLeast "3.10";
  
    src = fetchFromGitHub {
-     owner = "openthread";
-     repo = pname;
--    rev = "e0bb3f8e6f49b593ab248a75de04a71626ae8101";
--    sha256 = "0nfmdkgbhmkl82dfxjpwiiarxngm6a3fvdrzpaqp60a4b17pipqg";
-+    rev = "50d104e29eacd92d229f0b7179ec1067f5851c17";
-+    sha256 = "0s2r00zb909cq3dd28i91qbl0nz8cga3g98z84gq5jqkjpiy8269";
+     owner = "NordicSemiconductor";
+     repo = "pc-ble-driver-py";
+-    rev = version;
+-    sha256 = "1ckbsq9dwca8hpx9frf9xd80b4z4kn9j7jx94hza9bwzrh26x5ji";
++    rev = "v${version}";
++    sha256 = "0q2zag77drcjkjm0cbvy2sf6fq2a4yl5li1zv1xfwmy53ami9b5l";
    };
  
-   propagatedBuildInputs = [
--    future
--    ipaddress
-     pyserial
-   ];
- 
-+  # Tests are out-dated
-   doCheck = false;
--  pythonImportsCheck = [ "spinel" ];
+-  # doCheck tries to write to the global python directory to install things
+-  doCheck = false;
++  nativeBuildInputs = [
++    cmake
++    swig
++    git
++    setuptools
++    scikit-build
++  ];
 +
-+  pythonImportsCheck = [
-+    "spinel"
++  buildInputs = [
++    boost
++    pc-ble-driver
 +  ];
  
+-  nativeBuildInputs = [ cmake swig git setuptools scikit-build ];
+-  buildInputs = [ boost pc-ble-driver ];
+-  propagatedBuildInputs = [ enum34 wrapt future ];
++  propagatedBuildInputs = [
++    cryptography
++    wrapt
++  ];
+ 
+   dontUseCmakeConfigure = true;
+ 
++  # doCheck tries to write to the global python directory to install things
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pc_ble_driver_py"
++  ];
++
    meta = with lib; {
-     description = "Interface to the OpenThread Network Co-Processor (NCP)";
+     description = "Bluetooth Low Energy nRF5 SoftDevice serialization";
+     homepage = "https://github.com/NordicSemiconductor/pc-ble-driver-py";
