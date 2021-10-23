@@ -1,44 +1,67 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rust: find nested packages in git repositories
-Date: Sat, 23 Oct 2021 23:43:39 +0000
-Message-ID: <142699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rust: find nested packages in git repositories
+Date: Sat, 23 Oct 2021 23:43:40 +0000
+Message-ID: <142699.patch.b2aa19efe7ff@nixpkgs.nixlore.dev>
+In-Reply-To: <142699@nixpkgs.nixlore.dev>
+References: <142699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699/commits/b2aa19efe7ffacd5ba9642354ee51f2eb6a10d07
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust: find nested packages in git repositories
-
 this mimics the heuristic cargo uses for finding crates in their git
 repositories ([cargo-issue-1462]).
 
 [cargo-issue-1462]: https://github.com/rust-lang/cargo/issues/1462
-
-###### Motivation for this change
-`buildRustPackage` fails when used with the `cargoLock` argument and the package in the git dependency is not found in the top-level _Cargo.toml_. An example would this dependency specification:
-```toml
-cargo-test-support = { git = "https://github.com/rust-lang/cargo", branch = "rust-1.53.0" }
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142699
-base-commit: 47a8fe3ac247726f76b4eee5d76205388e11b95b
+ pkgs/build-support/rust/import-cargo-lock.nix | 29 +++++++++++++------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index fe070e9638d4..fd3608741ea3 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -125,20 +125,31 @@ let
+         };
+       in runCommand "${pkg.name}-${pkg.version}" {} ''
+         tree=${tree}
+-        if grep --quiet '\[workspace\]' "$tree/Cargo.toml"; then
+-          # If the target package is in a workspace, find the crate path
+-          # using `cargo metadata`.
+-          crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
+-            ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path')
+ 
++        # If the target package is in a workspace, or if it's the top-level
++        # crate, we should find the crate path using `cargo metadata`.
++        crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
++          ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path')
++
++        # If the repository is not a workspace the package might be in a subdirectory.
++        if [[ -z $crateCargoTOML ]]; then
++          for manifest in $(find $tree -name "Cargo.toml"); do
++            echo Looking at $manifest
++            crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path "$manifest" | ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path' || :)
+             if [[ ! -z $crateCargoTOML ]]; then
+-              tree=$(dirname $crateCargoTOML)
+-            else
+-              >&2 echo "Cannot find path for crate '${pkg.name}-${pkg.version}' in the Cargo workspace in: $tree"
+-              exit 1
++              break
+             fi
++          done
++
++          if [[ -z $crateCargoTOML ]]; then
++            >&2 echo "Cannot find path for crate '${pkg.name}-${pkg.version}' in the tree in: $tree"
++            exit 1
++          fi
+         fi
+ 
++        echo Found crate ${pkg.name} at $crateCargoTOML
++        tree=$(dirname $crateCargoTOML)
++
+         cp -prvd "$tree/" $out
+         chmod u+w $out
+ 
