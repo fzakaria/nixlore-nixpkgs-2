@@ -1,44 +1,36 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/41] haskellPackages.tasty-checklist: unbreak
-Date: Sat, 23 Oct 2021 05:44:06 +0000
-Message-ID: <142641.patch.e3bca38518f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/41] haskellPackages.matterhorn: provide up to date brick
+Date: Sat, 23 Oct 2021 05:44:07 +0000
+Message-ID: <142641.patch.a561e73b9e64@nixpkgs.nixlore.dev>
 In-Reply-To: <142641@nixpkgs.nixlore.dev>
 References: <142641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641/commits/e3bca38518f3a962f94ed7caa6af8d77801cbf0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641/commits/a561e73b9e64752f87c328a561f3ba08540494ac
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fails to compile with stackage's brick version and additionally depends
+on packages depending on brick, so overrideScope is necessary. Should be
+fine as this is a leaf package.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index c912e3522478..ba3202705b00 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4806,7 +4806,6 @@ broken-packages:
-   - tapioca
-   - TaskMonad
-   - tasty-auto
--  - tasty-checklist
-   - tasty-fail-fast
-   - tasty-grading-system
-   - tasty-hedgehog-coverage
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 5af69d43763b..ba91f9b5fd63 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -263929,8 +263929,6 @@ self: {
-        ];
-        description = "Check multiple items during a tasty test";
-        license = lib.licenses.isc;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "tasty-dejafu" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8b19deda5db9..871fc9189714 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -281,7 +281,9 @@ self: super: {
+   lvmrun = disableHardening (dontCheck super.lvmrun) ["format"];
+   matplotlib = dontCheck super.matplotlib;
+   # https://github.com/matterhorn-chat/matterhorn/issues/679 they do not want to be on stackage
+-  matterhorn = doJailbreak super.matterhorn; # this is needed until the end of time :')
++  matterhorn = doJailbreak (super.matterhorn.overrideScope (self: super: {
++    brick = self.brick_0_64_2;
++  }));
+   memcache = dontCheck super.memcache;
+   metrics = dontCheck super.metrics;
+   milena = dontCheck super.milena;
