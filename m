@@ -1,38 +1,51 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.0.2 -> 2.0.5
-Date: Sat, 23 Oct 2021 03:27:50 +0000
-Message-ID: <142632.patch.73acbabd3281@nixpkgs.nixlore.dev>
-In-Reply-To: <142632@nixpkgs.nixlore.dev>
-References: <142632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Pantheon updates 2021-10-22
+Date: Sat, 23 Oct 2021 03:28:39 +0000
+Message-ID: <142633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142632/commits/73acbabd328169113533250ecd6960fc9ee5d3c9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142633
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index 89573ed75423..4de703ccded8 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plpgsql_check";
--  version = "2.0.2";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0a3p0hqya0g87rdc0ka024als07xa7xgpv6fs0q3mj80v6416r3v";
-+    sha256 = "1n5csi0lxghlrhyk1wz45a95ikzblkvc5r7pb7jqq3cpk110biy4";
-   };
- 
-   buildInputs = [ postgresql ];
+Part of Pantheon **6.0.3** updates.
+
+For upcoming package updates, see https://github.com/orgs/elementary/projects/90#column-16173879
+
+---
+
+pantheon.elementary-gtk-theme 6.1.0
+
+https://github.com/elementary/stylesheet/releases/tag/6.1.0
+https://github.com/elementary/stylesheet/compare/6.0.0...6.1.0
+
+> - Support for Hdy.Tabbar
+> - Fix accent class for Gtk.Scale
+> - Flat titlebars inherit background color for views and sidebars
+
+This PR also adds two patches which fix build with vala 0.54.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142633
+base-commit: 568b8a5021a0e9a8adc1e0446da6e966f9e4cab5
