@@ -1,17 +1,15 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma: 3.2.0 -> 3.3.0
-Date: Sat, 23 Oct 2021 12:16:56 +0000
-Message-ID: <142224.c950143979@nixpkgs.nixlore.dev>
-In-Reply-To: <142224@nixpkgs.nixlore.dev>
-References: <142224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtiff: fix cross by switching back to autoconf (21.05 backport)
+Date: Sat, 23 Oct 2021 12:58:18 +0000
+Message-ID: <142525.c950148961@nixpkgs.nixlore.dev>
+In-Reply-To: <142525@nixpkgs.nixlore.dev>
+References: <142525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142224#issuecomment-950143979
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142525#issuecomment-950148961
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could we maybe merge this?
-
-We do a release every two weeks. Do you think it's maybe a bit much for this repo as work? We could also have the flake in our own repo, if needed...
+Seems like quite a significant change for stable.
