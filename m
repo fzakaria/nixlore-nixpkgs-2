@@ -1,19 +1,17 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 11.0.0 -> 11.0.1
-Date: Sat, 23 Oct 2021 20:46:44 +0000
-Message-ID: <142048.c950212960@nixpkgs.nixlore.dev>
-In-Reply-To: <142048@nixpkgs.nixlore.dev>
-References: <142048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
+Date: Sat, 23 Oct 2021 21:51:30 +0000
+Message-ID: <141959.c950222610@nixpkgs.nixlore.dev>
+In-Reply-To: <141959@nixpkgs.nixlore.dev>
+References: <141959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142048#issuecomment-950212960
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#issuecomment-950222610
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142048` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+setting the SHELL_PATH is a variable that has been there since at least 2007 and is not needed anymore.
 
-  1 package built:
-
-- kak-lsp (kakounePlugins.kak-lsp)
+[`80e42ed` (#142602)](https://github.com/NixOS/nixpkgs/pull/142602/commits/80e42edb24b165007e07726a450adccda38206fe) fixes the build shell reference by adding bash to buildInputs
