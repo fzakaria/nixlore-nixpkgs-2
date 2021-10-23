@@ -1,55 +1,36 @@
-From: "Daniel Smith" <danielspencersmith@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghcjs: remove duplicate vector patch
-Date: Sat, 23 Oct 2021 20:58:24 +0000
-Message-ID: <142689.patch.742d75c5bcd5@nixpkgs.nixlore.dev>
-In-Reply-To: <142689@nixpkgs.nixlore.dev>
-References: <142689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lima: 0.7.1 -> 0.7.2
+Date: Sat, 23 Oct 2021 21:01:49 +0000
+Message-ID: <142690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142689/commits/742d75c5bcd587ba0ac2a4c01e16b0872b743b89
-X-GitHub-Login: tysonzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142690
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows vector to be built with ghcjs
----
- .../ghcjs/patches/vector-ghcjs-storable-set.patch  | 14 --------------
- .../haskell-modules/configuration-ghcjs.nix        |  3 ---
- 2 files changed, 17 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghcjs/patches/vector-ghcjs-storable-set.patch
+https://github.com/lima-vm/lima/releases/tag/v0.7.2
 
-diff --git a/pkgs/development/compilers/ghcjs/patches/vector-ghcjs-storable-set.patch b/pkgs/development/compilers/ghcjs/patches/vector-ghcjs-storable-set.patch
-deleted file mode 100644
-index 20e19d8bf863..000000000000
---- a/pkgs/development/compilers/ghcjs/patches/vector-ghcjs-storable-set.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/Data/Vector/Storable/Mutable.hs b/Data/Vector/Storable/Mutable.hs
--index 8b538bc..2b74fce 100644
----- a/Data/Vector/Storable/Mutable.hs
--+++ b/Data/Vector/Storable/Mutable.hs
--@@ -197,7 +197,9 @@ storableSet (MVector n fp) x
--                   1 -> storableSetAsPrim n fp x (undefined :: Word8)
--                   2 -> storableSetAsPrim n fp x (undefined :: Word16)
--                   4 -> storableSetAsPrim n fp x (undefined :: Word32)
--+#if !defined(ghcjs_HOST_OS)
--                   8 -> storableSetAsPrim n fp x (undefined :: Word64)
--+#endif
--                   _ -> unsafeWithForeignPtr fp $ \p -> do
--                        poke p x
-- 
-diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-index d4e443d6beaf..953695e7b6cc 100644
---- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
-@@ -101,9 +101,6 @@ self: super:
-   # still present here https://github.com/glguy/th-abstraction/issues/53
-   th-abstraction = dontCheck super.th-abstraction;
- 
--  # https://github.com/haskell/vector/issues/410
--  vector = appendPatch super.vector (../compilers/ghcjs/patches/vector-ghcjs-storable-set.patch) ;
--
-   # Need hedgehog for tests, which fails to compile due to dep on concurrent-output
-   zenc = dontCheck super.zenc;
- }
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142690
+base-commit: 8dd1b6f151b516a6906d4b71325f0a1ee73e76e2
