@@ -1,39 +1,73 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-runner: Fix thread cleanup
-Date: Sat, 23 Oct 2021 16:49:00 +0000
-Message-ID: <142675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-runner: Fix thread cleanup
+Date: Sat, 23 Oct 2021 16:49:01 +0000
+Message-ID: <142675.patch.1ed5606d8a65@nixpkgs.nixlore.dev>
+In-Reply-To: <142675@nixpkgs.nixlore.dev>
+References: <142675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142675/commits/1ed5606d8a65c45f9f24229202be6c60c019c01f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is half of #142560 but only the thing that fixes the hanging tests and not the `execute()` cleanup which was debated in review.
-Hopefully we can unblock the unstable channel sooner and we can discuss the `execute()` cleanup later.
-
-Again, this is not my code but rather code by @K900
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142675
-base-commit: e83a6a94fae214005e1e84551fe06e2b375ae56d
+ nixos/lib/test-driver/test-driver.py | 32 ++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 3ee8b3227c61..e4d93418a22f 100755
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -8,7 +8,6 @@ import queue
+ import io
+ import threading
+ import argparse
+-import atexit
+ import base64
+ import codecs
+ import os
+@@ -1128,11 +1127,13 @@ class Driver:
+             for cmd in cmd(start_scripts)
+         ]
+ 
+-        @atexit.register
+-        def clean_up() -> None:
+-            with rootlog.nested("clean up"):
+-                for machine in self.machines:
+-                    machine.release()
++    def __enter__(self) -> "Driver":
++        return self
++
++    def __exit__(self, *_: Any) -> None:
++        with rootlog.nested("cleanup"):
++            for machine in self.machines:
++                machine.release()
+ 
+     def subtest(self, name: str) -> Iterator[None]:
+         """Group logs under a given test name"""
+@@ -1307,14 +1308,13 @@ if __name__ == "__main__":
+     if not args.keep_vm_state:
+         rootlog.info("Machine state will be reset. To keep it, pass --keep-vm-state")
+ 
+-    driver = Driver(
++    with Driver(
+         args.start_scripts, args.vlans, args.testscript.read_text(), args.keep_vm_state
+-    )
+-
+-    if args.interactive:
+-        ptpython.repl.embed(driver.test_symbols(), {})
+-    else:
+-        tic = time.time()
+-        driver.run_tests()
+-        toc = time.time()
+-        rootlog.info(f"test script finished in {(toc-tic):.2f}s")
++    ) as driver:
++        if args.interactive:
++            ptpython.repl.embed(driver.test_symbols(), {})
++        else:
++            tic = time.time()
++            driver.run_tests()
++            toc = time.time()
++            rootlog.info(f"test script finished in {(toc-tic):.2f}s")
