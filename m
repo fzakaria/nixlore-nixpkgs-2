@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sentry: init at 0.6.0
-Date: Sat, 23 Oct 2021 04:48:10 +0000
-Message-ID: <141482.c950061507@nixpkgs.nixlore.dev>
-In-Reply-To: <141482@nixpkgs.nixlore.dev>
-References: <141482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.extractcode: 21.7.23 -> 30.0.0
+Date: Sat, 23 Oct 2021 04:48:11 +0000
+Message-ID: <141341.c950061534@nixpkgs.nixlore.dev>
+In-Reply-To: <141341@nixpkgs.nixlore.dev>
+References: <141341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141482#issuecomment-950061507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141341#issuecomment-950061534
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
