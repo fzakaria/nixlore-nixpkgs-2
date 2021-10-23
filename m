@@ -1,44 +1,38 @@
-From: "Nathan Ringo" <nathan@remexre.xyz>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] haskellPackages.bytestring-trie: unbreak
-Date: Sat, 23 Oct 2021 05:22:23 +0000
-Message-ID: <142640.patch.bd0e2e52e44a@nixpkgs.nixlore.dev>
-In-Reply-To: <142640@nixpkgs.nixlore.dev>
-References: <142640@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] haskellPackages: update stackage and hackage
+Date: Sat, 23 Oct 2021 05:43:50 +0000
+Message-ID: <142641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142640/commits/bd0e2e52e44ae07a3f470d0fda72476c0adc5613
-X-GitHub-Login: remexre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+### This Merge
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index ff2210d031ed..97ffc1407def 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -499,7 +499,6 @@ broken-packages:
-   - bytestring-show
-   - bytestring-substring
-   - bytestring-time
--  - bytestring-trie
-   - bytestring-typenats
-   - c0parser
-   - c10k
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 41aa5edcdd06..1e10325c430e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -48843,8 +48843,6 @@ self: {
-        libraryHaskellDepends = [ base binary bytestring ];
-        description = "An efficient finite map from (byte)strings to values";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "bytestring-typenats" = callPackage
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/Mw5WLnzsP7fC4Zky) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #142094. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142641
+base-commit: 8aba57cfc977d2fc4a2a1764aa26d6fc8f279267
