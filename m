@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: add darwin support
-Date: Sat, 23 Oct 2021 07:56:23 +0000
-Message-ID: <141434.merged.1634975783@nixpkgs.nixlore.dev>
-In-Reply-To: <141434@nixpkgs.nixlore.dev>
-References: <141434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix systemd unit
+Date: Sat, 23 Oct 2021 11:26:35 +0000
+Message-ID: <141187.c950138148@nixpkgs.nixlore.dev>
+In-Reply-To: <141187@nixpkgs.nixlore.dev>
+References: <141187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141434
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141187#issuecomment-950138148
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dba0602cf86f794b0efa7942655881176e76f5e.
+Any reason why you didn't remove the `SystemCallFilter` settings even though these were removed upstream @erdnaxe ? :)
