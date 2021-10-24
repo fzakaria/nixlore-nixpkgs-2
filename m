@@ -1,36 +1,35 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cryptpad 4.11.0
-Date: Sun, 24 Oct 2021 09:22:47 +0000
-Message-ID: <142725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bidict: 0.21.3 -> 0.21.4
+Date: Sun, 24 Oct 2021 09:24:18 +0000
+Message-ID: <142721.c950290802@nixpkgs.nixlore.dev>
+In-Reply-To: <142721@nixpkgs.nixlore.dev>
+References: <142721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142725
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142721#issuecomment-950290802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 142721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  17 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: cryptpad
-
-current version: 4.9.0
-desired version: 4.11.0
-
-###### Notify maintainers
-
-maintainers:
-
-@davhau
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142725
+- appdaemon
+- gdbgui
+- home-assistant
+- onionshare
+- onionshare-gui
+- python38Packages.aioambient
+- python38Packages.audio-metadata
+- python38Packages.bidict
+- python38Packages.flask-socketio
+- python38Packages.pyatv
+- python38Packages.python-socketio
+- python39Packages.aioambient
+- python39Packages.audio-metadata
+- python39Packages.bidict
+- python39Packages.flask-socketio
+- python39Packages.pyatv
+- python39Packages.python-socketio
