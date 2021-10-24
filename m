@@ -1,24 +1,38 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.pkgs.ihatemoney: 4.2 -> 5.1.1
-Date: Sun, 24 Oct 2021 15:01:17 +0000
-Message-ID: <142743.rc735131280@nixpkgs.nixlore.dev>
-In-Reply-To: <142743.rc735125901@nixpkgs.nixlore.dev>
-References: <142743@nixpkgs.nixlore.dev> <142743.rc735125901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: 0.22.11 -> 0.23.2
+Date: Sun, 24 Oct 2021 15:06:34 +0000
+Message-ID: <142755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142743#discussion_r735131280
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142755
+X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ihatemoney/server.crt b/nixos/tests/ihatemoney/server.crt
-> @@ -0,0 +1,28 @@
-> +-----BEGIN CERTIFICATE-----
+###### Motivation for this change
 
-No, security.pki.certificateFiles requires the certificate at build time: 
-```
-building '/nix/store/pynwhwdqkhj4n4858dc7wibs6cp5vpbf-ca-certificates.crt.drv'...
-awk: fatal: cannot open file `/tmp/server.crt' for reading: No such file or directory
-builder for '/nix/store/pynwhwdqkhj4n4858dc7wibs6cp5vpbf-ca-certificates.crt.drv' failed with exit code 2
-```
+[Changelog](https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.23.2/NEWS)
+
+As of version 0.23, `libfmt` is an additional dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142755
+base-commit: a3f85aedb1d66266b82d9f8c0a80457b4db5850c
