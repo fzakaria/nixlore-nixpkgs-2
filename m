@@ -1,27 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc 0.26.1 -> 0.30.0
-Date: Sun, 24 Oct 2021 14:15:14 +0000
-Message-ID: <141189.rc735125257@nixpkgs.nixlore.dev>
-In-Reply-To: <141189.patch.03857732e941@nixpkgs.nixlore.dev>
-References: <141189@nixpkgs.nixlore.dev> <141189.patch.03857732e941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Sun, 24 Oct 2021 14:15:16 +0000
+Message-ID: <141296.rc735125260@nixpkgs.nixlore.dev>
+In-Reply-To: <141296.rc735124110@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev> <141296.rc735124110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141189#discussion_r735125257
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r735125260
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix-appservice-irc.nix b/nixos/tests/matrix-appservice-irc.nix
-> @@ -85,52 +85,74 @@ import ./make-test-python.nix ({ pkgs, ... }:
+> diff --git a/pkgs/misc/emulators/rpcs3/update.sh b/pkgs/misc/emulators/rpcs3/update.sh
+> @@ -0,0 +1,34 @@
 > [...]
-> +                    )))
-> +                irc.send(b"PRIVMSG #test :hi from irc \r\n")
+> +    echo "ERROR: Not in the rpcs3 folder"
+> +    exit 1
+> +fi
 > +
-> +                print("Waiting for irc message...")
-> +                while True:
-> +                    buf = irc.recv(10000)
-> +                    if b"hi from matrix" in buf:
-> +                        print("emrd")
+> +export TMPDIR=$(mktemp -d)
+> +cd "$TMPDIR"
+> +
+> +# Can't use the GH API because rate limits, do it from the actual repo.
 
-?
+I'd *really* rather not use the GitHub API for this. There's are few things that you can't get with it nicely, e.g. commit count
