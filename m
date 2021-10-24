@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.powerlineMemSegment: kebab-case
-Date: Sun, 24 Oct 2021 21:21:40 +0000
-Message-ID: <141010.r787554261@nixpkgs.nixlore.dev>
-In-Reply-To: <141010@nixpkgs.nixlore.dev>
-References: <141010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.20 -> 2.0.22
+Date: Sun, 24 Oct 2021 22:16:31 +0000
+Message-ID: <141025.c950404451@nixpkgs.nixlore.dev>
+In-Reply-To: <141025@nixpkgs.nixlore.dev>
+References: <141025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010#pullrequestreview-787554261
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141025#issuecomment-950404451
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 141010 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.powerline-mem-segment
-- python39Packages.powerline-mem-segment
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Fixed the kexec test and pushed to this branch. Change LGTM. Will merge as soon as eval has finished.
