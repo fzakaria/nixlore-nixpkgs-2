@@ -1,23 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.casbin: 1.9.2 -> 1.9.3
-Date: Sun, 24 Oct 2021 17:50:02 +0000
-Message-ID: <142766.c950365695@nixpkgs.nixlore.dev>
-In-Reply-To: <142766@nixpkgs.nixlore.dev>
-References: <142766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yabridge: 3.5.2 -> 3.6.0 and fix for wine 6.20
+Date: Sun, 24 Oct 2021 17:52:29 +0000
+Message-ID: <142762.r787537483@nixpkgs.nixlore.dev>
+In-Reply-To: <142762@nixpkgs.nixlore.dev>
+References: <142762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142766#issuecomment-950365695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142762#pullrequestreview-787537483
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+NixOS (x86_64)
 
-- python38Packages.casbin
-- python38Packages.simpleeval
-- python39Packages.casbin
-- python39Packages.simpleeval
-- rotate-backups
+2 packages built:
+yabridge yabridgectl
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
