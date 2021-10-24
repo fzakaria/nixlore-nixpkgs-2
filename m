@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] validatePkgConfig: fix cross-compilation
-Date: Sun, 24 Oct 2021 03:09:42 +0000
-Message-ID: <141072.merged.1635044982@nixpkgs.nixlore.dev>
-In-Reply-To: <141072@nixpkgs.nixlore.dev>
-References: <141072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Sun, 24 Oct 2021 08:48:17 +0000
+Message-ID: <141189.c950285763@nixpkgs.nixlore.dev>
+In-Reply-To: <141189@nixpkgs.nixlore.dev>
+References: <141189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141072
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141189#issuecomment-950285763
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e2eccfc521324b8aebf5f0574e9800420eb44ce2.
+Turns out: I can simply make the callback `async` :facepalm:. Everything should be working fine now.
