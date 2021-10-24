@@ -1,19 +1,21 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: k3s: package k3s-killall.sh script
-Date: Sun, 24 Oct 2021 01:20:20 +0000
-Message-ID: <98090.c950242315@nixpkgs.nixlore.dev>
+Date: Sun, 24 Oct 2021 10:42:42 +0000
+Message-ID: <98090.c950300815@nixpkgs.nixlore.dev>
 In-Reply-To: <98090@nixpkgs.nixlore.dev>
 References: <98090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98090#issuecomment-950242315
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98090#issuecomment-950300815
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure that putting it in ExecStop gives us the right result.
+@euank you're right, thanks. I forgot about the containers usually left running, which makes sense. We should provide these scripts on NixOS.
 
-It's sometimes desirable for resources to keep running when k3s is stopped, most notably it's usually desirable for kubernetes pods and networking to keep working during a k3s upgrade, during which the service is stopped and started.
+It's a bit annoying they're generated and only contained in the `install.sh` script.
 
-The killall script expresses the intent that it's desired for all that stuff to go away, but `systemctl stop k3s` doesn't by itself.
+I'd be a bit hesitant to copy them over, and manually keep them in sync. It'll drift over time (which can even be seen in their own repository, if you diff `install.sh` and `package/rpm/install.sh`).
+
+Maybe we can PR something into their repository, extend the `install.sh` script to provide more `INSTALL_K3S_SKIP_*` flags, so that we can effectively only run `create_killall` - and add this into our packaging process.
