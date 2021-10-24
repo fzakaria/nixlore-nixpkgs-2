@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
-Date: Sun, 24 Oct 2021 14:08:25 +0000
-Message-ID: <141296.rc735124302@nixpkgs.nixlore.dev>
-In-Reply-To: <141296.patch.659e4b7457a7@nixpkgs.nixlore.dev>
-References: <141296@nixpkgs.nixlore.dev> <141296.patch.659e4b7457a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-appservice-irc 0.26.1 -> 0.30.0
+Date: Sun, 24 Oct 2021 14:14:07 +0000
+Message-ID: <141189.rc735125115@nixpkgs.nixlore.dev>
+In-Reply-To: <141189.patch.03857732e941@nixpkgs.nixlore.dev>
+References: <141189@nixpkgs.nixlore.dev> <141189.patch.03857732e941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#discussion_r735124302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141189#discussion_r735125115
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/rpcs3/update.sh b/pkgs/misc/emulators/rpcs3/update.sh
-> @@ -0,0 +1,34 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p gnused jq nix-prefetch-git git
+> diff --git a/nixos/tests/matrix-appservice-irc.nix b/nixos/tests/matrix-appservice-irc.nix
+> @@ -85,52 +85,74 @@ import ./make-test-python.nix ({ pkgs, ... }:
+> [...]
+> +                irc.send(b"JOIN #test\n")
 > +
-> +set -eou pipefail
+> +                # plenty of time for the joins to happen
+> +                sleep(10)
 > +
-> +ROOT="$(dirname "$(readlink -f "$0")")"
-> +if [ ! "$(basename $ROOT)" = "rpcs3" ] || [ ! -f "$ROOT/default.nix" ]; then
+> +                # Exchange messages
+> +                print("xpcv")
+> +                print("sdfk " + str(await matrix.room_send(
 
-```suggestion
-if [[ ! "$(basename $ROOT)" == "rpcs3" || ! -f "$ROOT/default.nix" ]]; then
-```
-
-Also I am not sure if this works for r-ryantm.
+Can you split this in multiple statements? This is rather ugly.
