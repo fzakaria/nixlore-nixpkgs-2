@@ -1,19 +1,17 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "TTTPOB" <TTTPOB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: find nested packages in git repositories
-Date: Sun, 24 Oct 2021 23:12:30 +0000
-Message-ID: <142699.c950412475@nixpkgs.nixlore.dev>
-In-Reply-To: <142699@nixpkgs.nixlore.dev>
-References: <142699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.httpgd: fix build time dependency cairo
+Date: Sun, 24 Oct 2021 23:19:32 +0000
+Message-ID: <142752.c950414060@nixpkgs.nixlore.dev>
+In-Reply-To: <142752@nixpkgs.nixlore.dev>
+References: <142752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699#issuecomment-950412475
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142752#issuecomment-950414060
+X-GitHub-Login: TTTPOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle 
+> Hmm that didn't work cleanly, can you make a new branch off r-updates and cherry pick it across?
 
-> +1 FWIW it works with just `Security`
-
-cool, i took the liberty to amend and force-push to the macos fix.
+sure, infact i am doing this but based on the wrong branch(master)
