@@ -1,44 +1,23 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tasty-checklist: unbreak
-Date: Sun, 24 Oct 2021 17:42:58 +0000
-Message-ID: <142767.patch.e3bca38518f3@nixpkgs.nixlore.dev>
-In-Reply-To: <142767@nixpkgs.nixlore.dev>
-References: <142767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.casbin: 1.9.2 -> 1.9.3
+Date: Sun, 24 Oct 2021 17:50:02 +0000
+Message-ID: <142766.c950365695@nixpkgs.nixlore.dev>
+In-Reply-To: <142766@nixpkgs.nixlore.dev>
+References: <142766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142767/commits/e3bca38518f3a962f94ed7caa6af8d77801cbf0e
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142766#issuecomment-950365695
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+Result of `nixpkgs-review pr 142766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index c912e3522478..ba3202705b00 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4806,7 +4806,6 @@ broken-packages:
-   - tapioca
-   - TaskMonad
-   - tasty-auto
--  - tasty-checklist
-   - tasty-fail-fast
-   - tasty-grading-system
-   - tasty-hedgehog-coverage
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 5af69d43763b..ba91f9b5fd63 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -263929,8 +263929,6 @@ self: {
-        ];
-        description = "Check multiple items during a tasty test";
-        license = lib.licenses.isc;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "tasty-dejafu" = callPackage
+  5 packages built:
+
+- python38Packages.casbin
+- python38Packages.simpleeval
+- python39Packages.casbin
+- python39Packages.simpleeval
+- rotate-backups
