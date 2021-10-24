@@ -1,34 +1,136 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hg-git: init at 0.10.2
-Date: Sun, 24 Oct 2021 21:30:56 +0000
-Message-ID: <142789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hg-git: init at 0.10.2
+Date: Sun, 24 Oct 2021 21:30:57 +0000
+Message-ID: <142789.patch.412d5729429c@nixpkgs.nixlore.dev>
+In-Reply-To: <142789@nixpkgs.nixlore.dev>
+References: <142789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142789/commits/412d5729429c8413dc26f9eea2dd2e8e21002ba1
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142789
-base-commit: fc8b762f1b0a3fd686588fc8314e501b121e910a
+ .../development/python-modules/hg-git/0.8.nix | 36 +++++++++++++++++++
+ .../python-modules/hg-git/default.nix         | 22 ++++--------
+ pkgs/top-level/python-packages.nix            |  2 ++
+ pkgs/top-level/python2-packages.nix           |  2 +-
+ 4 files changed, 45 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/hg-git/0.8.nix
+
+diff --git a/pkgs/development/python-modules/hg-git/0.8.nix b/pkgs/development/python-modules/hg-git/0.8.nix
+new file mode 100644
+index 000000000000..b3bfdf708244
+--- /dev/null
++++ b/pkgs/development/python-modules/hg-git/0.8.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, dulwich
++, isPy3k
++, fetchpatch
++}:
++
++buildPythonPackage rec {
++  pname = "hg-git";
++  version = "0.8.12";
++  disabled = isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "13hbm0ki6s88r6p65ibvrbxnskinzdz0m9gsshb8s571p91ymfjn";
++  };
++
++  propagatedBuildInputs = [ dulwich ];
++
++  # Needs patch to work with Mercurial 4.8
++  # https://foss.heptapod.net/mercurial/hg-git/-/issues/264
++  patches = [
++    (fetchpatch {
++      url = "https://foss.heptapod.net/mercurial/hg-git/-/commit/186b37af1ff61e8141e9eea5c75a03b3c82f1ab9.diff";
++      sha256 = "sha256-KS6fUJOVzCYX/r5sdRXuFDKtlgxz80bGDFb71ISnRgc=";
++    })
++  ];
++
++  meta = with lib; {
++    description = "Push and pull from a Git server using Mercurial";
++    homepage = "https://hg-git.github.io/";
++    maintainers = with maintainers; [ koral ];
++    license = licenses.gpl2Only;
++  };
++}
+diff --git a/pkgs/development/python-modules/hg-git/default.nix b/pkgs/development/python-modules/hg-git/default.nix
+index 1d8e1ec1e29f..69756083e5d8 100644
+--- a/pkgs/development/python-modules/hg-git/default.nix
++++ b/pkgs/development/python-modules/hg-git/default.nix
+@@ -2,35 +2,25 @@
+ , buildPythonPackage
+ , fetchPypi
+ , dulwich
+-, isPy3k
+-, fetchpatch
++, mercurial
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hg-git";
+-  version = "0.8.12";
+-  disabled = isPy3k;
++  version = "0.10.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "13hbm0ki6s88r6p65ibvrbxnskinzdz0m9gsshb8s571p91ymfjn";
++    sha256 = "aae1c47328bb7f928778712654c3d5f100445190e2891f175dac66d743fdb2e8";
+   };
+ 
+-  propagatedBuildInputs = [ dulwich ];
+-
+-  # Needs patch to work with Mercurial 4.8
+-  # https://bitbucket.org/durin42/hg-git/issues/264/unexpected-keyword-argument-createopts-hg
+-  patches =
+-    fetchpatch {
+-      url = "https://bitbucket.org/rsalmaso/hg-git/commits/a778506fd4be0bf1afa75755f6ee9260fa234a0f/raw";
+-      sha256 = "12r4qzbc5xcqwv0kvf8g4wjji7n45421zkbf6i75vyi4nl6n4j15";
+-    };
++  propagatedBuildInputs = [ dulwich mercurial ];
+ 
+   meta = with lib; {
+     description = "Push and pull from a Git server using Mercurial";
+-    homepage = "http://hg-git.github.com/";
++    homepage = "https://hg-git.github.io/";
+     maintainers = with maintainers; [ koral ];
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+   };
+ 
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4d9c1ffc0d4a..5c9081589814 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3434,6 +3434,8 @@ in {
+ 
+   hg-evolve = callPackage ../development/python-modules/hg-evolve { };
+ 
++  hg-git = callPackage ../development/python-modules/hg-git { };
++
+   hglib = callPackage ../development/python-modules/hglib { };
+ 
+   hickle = callPackage ../development/python-modules/hickle { };
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index 334e86a9d5b2..927827b66e50 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -170,7 +170,7 @@ with self; with super; {
+     pythonPackages = self;
+   });
+ 
+-  hg-git = callPackage ../development/python-modules/hg-git { };
++  hg-git = callPackage ../development/python-modules/hg-git/0.8.nix { };
+ 
+   hgsvn = callPackage ../development/python-modules/hgsvn { };
+ 
