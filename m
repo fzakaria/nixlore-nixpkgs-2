@@ -1,27 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
-Date: Sun, 24 Oct 2021 15:00:12 +0000
-Message-ID: <142747.rc735131140@nixpkgs.nixlore.dev>
-In-Reply-To: <142747.patch.1640359f333d@nixpkgs.nixlore.dev>
-References: <142747@nixpkgs.nixlore.dev> <142747.patch.1640359f333d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unison-ucm: M2g -> M2j
+Date: Sun, 24 Oct 2021 15:00:59 +0000
+Message-ID: <142751.rc735131244@nixpkgs.nixlore.dev>
+In-Reply-To: <142751.patch.b63554651444@nixpkgs.nixlore.dev>
+References: <142751@nixpkgs.nixlore.dev> <142751.patch.b63554651444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#discussion_r735131140
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142751#discussion_r735131244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -583,23 +583,44 @@ def require_unit_state(self, unit: str, require_state: str = "active") -> None:
-> [...]
-> +                # from the status code on the right of the status code magic.
-> +                output2, status_code_b = chunk_to_check.rsplit(
-> +                    status_code_magic_b, maxsplit=1
-> +                )
-> +                status_code = int(status_code_b.strip())
-> +                return (status_code, (output + output2).decode())
-> +
-> +            output += prev_chunk
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -31,7 +31,8 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      mkdir -p $out/bin
+>      mv ucm $out/bin
+> -    wrapProgram $out/bin/ucm --prefix PATH ":" "${lib.makeBinPath [ less ]}";
+> +    mv ui $out/ui
+> +    wrapProgram $out/bin/ucm --prefix PATH ":" "${lib.makeBinPath [ less ]}" --set UCM_WEB_UI "$out/ui";
 
-You could create a queue of chunks instead, joining them in one go before `.decode()`. That avoids quadratic complexity.
+```suggestion
+    wrapProgram $out/bin/ucm \
+    	 --prefix PATH ":" "${lib.makeBinPath [ less ]}" \
+    	 --set UCM_WEB_UI "$out/ui"
+```
