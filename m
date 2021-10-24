@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] barman: 2.12 -> 2.15
-Date: Sun, 24 Oct 2021 15:41:17 +0000
-Message-ID: <142098.rc735135934@nixpkgs.nixlore.dev>
-In-Reply-To: <142098.patch.08d0011f0b3c@nixpkgs.nixlore.dev>
-References: <142098@nixpkgs.nixlore.dev> <142098.patch.08d0011f0b3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build Perl with GDBM
+Date: Sun, 24 Oct 2021 16:04:05 +0000
+Message-ID: <142105.c950350284@nixpkgs.nixlore.dev>
+In-Reply-To: <142105@nixpkgs.nixlore.dev>
+References: <142105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142098#discussion_r735135934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142105#issuecomment-950350284
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
-> @@ -1,29 +1,38 @@
-> [...]
-> -, python-dateutil, argcomplete, argh, psycopg2, boto3
-> +{ fetchFromGitHub
-> +, lib
-> +, python3Packages
->  }:
-> -
-> -buildPythonApplication rec {
-> +pythonPackages.buildPythonApplication rec {
-
-```suggestion
-python3Packages.buildPythonApplication rec {
-```
+Btw I can confirm that static perl _did_ build before this commit, so it's not like it was broken before. I don't really know where to start with fixing it, but I'll take a look next week
