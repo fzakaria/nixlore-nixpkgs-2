@@ -1,21 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Th3Whit3Wolf" <Th3Whit3Wolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] build2: 0.13.0 -> 0.14.0
-Date: Sun, 24 Oct 2021 11:25:55 +0000
-Message-ID: <142627.r787499992@nixpkgs.nixlore.dev>
-In-Reply-To: <142627@nixpkgs.nixlore.dev>
-References: <142627@nixpkgs.nixlore.dev>
+Subject: Packaging Request: Dim
+Date: Sun, 24 Oct 2021 11:30:18 +0000
+Message-ID: <142736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142627#pullrequestreview-787499992
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142736
+X-GitHub-Login: Th3Whit3Wolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Confirmed all working now, nixos x86_64 & macos 10.15.
+Dim is a self-hosted media manager. With minimal setup, Dim will organize and beautify your media collections, letting you access and play them anytime from anywhere.
 
-LGTM.
+**Metadata**
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+* homepage URL: https://github.com/Dusk-Labs/dim
+* source URL: https://github.com/Dusk-Labs/dim
+* license: GNU General Public License v2.0
+* platforms: Unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142736
