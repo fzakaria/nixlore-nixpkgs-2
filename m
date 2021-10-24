@@ -1,38 +1,67 @@
-From: "joachimschmidt557" <joachimschmidt557@users.noreply.github.com>
+From: "joachimschmidt557" <joachim.schmidt557@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd: 0.22.11 -> 0.23.2
-Date: Sun, 24 Oct 2021 15:06:34 +0000
-Message-ID: <142755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd: 0.22.11 -> 0.23.2, activate pipewire
+Date: Sun, 24 Oct 2021 15:06:35 +0000
+Message-ID: <142755.patch.86d572c86a58@nixpkgs.nixlore.dev>
+In-Reply-To: <142755@nixpkgs.nixlore.dev>
+References: <142755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142755/commits/86d572c86a58b96b70b0f82c49278d6339c7500c
 X-GitHub-Login: joachimschmidt557
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Changelog](https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.23.2/NEWS)
-
-As of version 0.23, `libfmt` is an additional dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142755
-base-commit: a3f85aedb1d66266b82d9f8c0a80457b4db5850c
+ pkgs/servers/mpd/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index f4fa1320c944..95ac59cec2ba 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, glib, systemd, boost
++{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, glib, systemd, boost, fmt
+ # Darwin inputs
+ , AudioToolbox, AudioUnit
+ # Inputs
+@@ -11,7 +11,7 @@
+ # Filters
+ , libsamplerate
+ # Outputs
+-, alsa-lib, libjack2, libpulseaudio, libshout
++, alsa-lib, libjack2, libpulseaudio, libshout, pipewire
+ # Misc
+ , icu, sqlite, avahi, dbus, pcre, libgcrypt, expat
+ # Services
+@@ -65,6 +65,7 @@ let
+     # Output plugins
+     alsa          = [ alsa-lib ];
+     jack          = [ libjack2 ];
++    pipewire      = [ pipewire ];
+     pulse         = [ libpulseaudio ];
+     shout         = [ libshout ];
+     # Commercial services
+@@ -116,18 +117,19 @@ let
+ 
+     in stdenv.mkDerivation rec {
+       pname = "mpd";
+-      version = "0.22.11";
++      version = "0.23.2";
+ 
+       src = fetchFromGitHub {
+         owner  = "MusicPlayerDaemon";
+         repo   = "MPD";
+         rev    = "v${version}";
+-        sha256 = "sha256-X+FnZ5W1p9GuOSIxTSp1Yok+kKsLjNPOKZkJSCYk8kM=";
++        sha256 = "sha256-gn06t8S0hh5xe5V1vnXVHSb0FwxY40onUV+Bt7oL9ic=";
+       };
+ 
+       buildInputs = [
+         glib
+         boost
++        fmt
+         # According to the configurePhase of meson, gtest is considered a
+         # runtime dependency. Quoting:
+         #
