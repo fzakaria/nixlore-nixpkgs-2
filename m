@@ -1,34 +1,88 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] More GNOME updates (staging)
-Date: Sun, 24 Oct 2021 11:11:45 +0000
-Message-ID: <142733@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_json-glib:_1.6.2_=E2=86=92_1.6.6?=
+Date: Sun, 24 Oct 2021 11:11:46 +0000
+Message-ID: <142733.patch.8cc5bdf807d6@nixpkgs.nixlore.dev>
+In-Reply-To: <142733@nixpkgs.nixlore.dev>
+References: <142733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142733/commits/8cc5bdf807d63a0aadeabca17e4a449a2dbab60b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142733
-base-commit: 93de7f2421d69071780b3b15cedcf0678c48e1bb
+ .../libraries/json-glib/default.nix           | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/json-glib/default.nix b/pkgs/development/libraries/json-glib/default.nix
+index 9ef66fd2ce69..e041908f3f48 100644
+--- a/pkgs/development/libraries/json-glib/default.nix
++++ b/pkgs/development/libraries/json-glib/default.nix
+@@ -9,22 +9,20 @@
+ , withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+ , gobject-introspection
+ , fixDarwinDylibNames
+-, gtk-doc
+-, docbook-xsl-nons
+-, docbook_xml_dtd_43
++, gi-docgen
+ , gnome
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "json-glib";
+-  version = "1.6.2";
++  version = "1.6.6";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "092g2dyy1hhl0ix9kp33wcab0pg1qicnsv0cj5ms9g9qs336cgd3";
++    sha256 = "luyYvnqR9t3jNjZyDj2i/27LuQ52zKpJSX8xpoVaSQ4=";
+   };
+ 
+   strictDeps = true;
+@@ -39,13 +37,11 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gettext
+     glib
+-    docbook-xsl-nons
+-    docbook_xml_dtd_43
+   ] ++ lib.optional stdenv.hostPlatform.isDarwin [
+     fixDarwinDylibNames
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
+-    gtk-doc
++    gi-docgen
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -54,12 +50,23 @@ stdenv.mkDerivation rec {
+ 
+   mesonFlags = lib.optionals (!withIntrospection) [
+     "-Dintrospection=disabled"
+-    # doc gen uses introspection, doesn't work properly
++    # gi-docgen relies on introspection data
+     "-Dgtk_doc=disabled"
+   ];
+ 
+   doCheck = true;
+ 
++  postFixup = ''
++    # Move developer documentation to devdoc output.
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    if [[ -d "$out/share/doc" ]]; then
++        find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \
++          | while IFS= read -r -d ''' file; do
++            moveToOutput "$(dirname "''${file/"$out/"/}")" "$devdoc"
++        done
++    fi
++  '';
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
