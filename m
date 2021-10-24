@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 0.21.1 -> 0.23.1
-Date: Sun, 24 Oct 2021 03:57:33 +0000
-Message-ID: <142297.c950255578@nixpkgs.nixlore.dev>
-In-Reply-To: <142297@nixpkgs.nixlore.dev>
-References: <142297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quickemu: Init at 2.2.6
+Date: Sun, 24 Oct 2021 08:57:35 +0000
+Message-ID: <142371.c950287000@nixpkgs.nixlore.dev>
+In-Reply-To: <142371@nixpkgs.nixlore.dev>
+References: <142371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142297#issuecomment-950255578
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142371#issuecomment-950287000
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing ci says passing on linux.
-I'm waiting 24 hours just in case you have more feedback.
+Looks good, can you squash the commits?
