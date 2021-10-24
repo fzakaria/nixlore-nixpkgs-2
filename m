@@ -1,40 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zeroconf: 0.36.8 -> 0.36.9
-Date: Sun, 24 Oct 2021 16:55:25 +0000
-Message-ID: <142761.patch.587af88ec245@nixpkgs.nixlore.dev>
-In-Reply-To: <142761@nixpkgs.nixlore.dev>
-References: <142761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yabridge: 3.5.2 -> 3.6.0 and fix for wine 6.20
+Date: Sun, 24 Oct 2021 16:56:35 +0000
+Message-ID: <142762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142761/commits/587af88ec2456c116f47dc17dc2fbe588d0e0f36
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142762
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 650f09558cbc..84e424cd3b08 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.36.8";
-+  version = "0.36.9";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = version;
--    sha256 = "sha256-lsvrttfyUtQneUkQlWFpmQ99BSJp/YiVYUKY7AWh0rs=";
-+    sha256 = "sha256-V2AiKmL3laA6Kd2lOXZ7f+7L08zMtDfvhLxayylp1CQ=";
-   };
- 
-   propagatedBuildInputs = [
+The recent wine update to 6.20 #142694 broke this package. Upstream has a patch already, so this PR includes both a version bump and the necessary patch. Line numbers in `meson.build` are changed by that patch, so the `sed` insertions also need to move down.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142762
+base-commit: 5d517bc079f75fb400d6e9d6432938820c3013cf
