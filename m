@@ -1,27 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
-Date: Sun, 24 Oct 2021 15:20:02 +0000
-Message-ID: <141264.rc735133634@nixpkgs.nixlore.dev>
-In-Reply-To: <141264.rc735130469@nixpkgs.nixlore.dev>
-References: <141264@nixpkgs.nixlore.dev> <141264.rc735130469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
+Date: Sun, 24 Oct 2021 15:22:11 +0000
+Message-ID: <141240.c950343821@nixpkgs.nixlore.dev>
+In-Reply-To: <141240@nixpkgs.nixlore.dev>
+References: <141240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r735133634
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#issuecomment-950343821
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/update.sh b/pkgs/applications/networking/instant-messengers/jami/update.sh
-> @@ -0,0 +1,47 @@
-> [...]
-> +echo -e "Common args for FFmpeg:\n${ffmpeg_args_common}\n"
-> +printf "%s\n" ${ffmpeg_args_common} > "$config_dir/ffmpeg_args_common"
-> +
-> +ffmpeg_args_linux1=$(sed -n '/ifdef HAVE_LINUX/,/ifdef HAVE_ANDROID/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
-> +ffmpeg_args_linux2=$(sed -n '/# Desktop Linux/,/i386 x86_64/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
-> +echo -e "Linux args for FFmpeg:\n${ffmpeg_args_linux1}\n${ffmpeg_args_linux2}\n"
-> +printf "%s\n" ${ffmpeg_args_linux1} > "$config_dir/ffmpeg_args_linux"
-> +printf "%s\n" ${ffmpeg_args_linux2} >> "$config_dir/ffmpeg_args_linux"
+I think OLC doesn't fit well with the general NIxOS philosophy, of having declarative configuration entirely controlled by NixOS modules, because the actual system configuration might diverge over time from what is configured through the modules. However, it is a powerful feature, and might be necessary for some people, and we don't want to block them from using NixOS.
 
-echo writes everything in a line.
+IMO, the best solution would be to have this depend on the `enableStatefulConfiguration` option (of whatever it should be called). If `false` (the default), state is read-only (i.e. in `/etc`), managed entirely by NixOS. If `true`, state is writable by OpenLDAP, and only initialized from the Nix configuration, and therefore must live in `/var`. I realize this is a bit more work to implement, but this seems like it would be the best long term. What do you think?
