@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lambdasoup:_0.7.2_=E2=86=92_0.7.3?=
-Date: Sun, 24 Oct 2021 19:27:47 +0000
-Message-ID: <142720.merged.1635103667@nixpkgs.nixlore.dev>
-In-Reply-To: <142720@nixpkgs.nixlore.dev>
-References: <142720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: 0.22.11 -> 0.23.2
+Date: Sun, 24 Oct 2021 19:28:56 +0000
+Message-ID: <142755.c950381052@nixpkgs.nixlore.dev>
+In-Reply-To: <142755@nixpkgs.nixlore.dev>
+References: <142755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142755#issuecomment-950381052
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee7512518510ae1ba2d36a5dbd65e8deb13b23af.
+> I think the mesonFlag `"-Dpipewire=enabled"` is still missing.
+
+no, it is not. There is a function around it in line 68 that does it.
