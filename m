@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphor
-Date: Sun, 24 Oct 2021 02:57:17 +0000
-Message-ID: <142459.reopened.1635044237@nixpkgs.nixlore.dev>
-In-Reply-To: <142459@nixpkgs.nixlore.dev>
-References: <142459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 0.21.1 -> 0.23.1
+Date: Sun, 24 Oct 2021 03:36:04 +0000
+Message-ID: <142297.c950253993@nixpkgs.nixlore.dev>
+In-Reply-To: <142297@nixpkgs.nixlore.dev>
+References: <142297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142459
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142297#issuecomment-950253993
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Ok I've tried disabling that feature with a patch. Let's see what the ci says.
