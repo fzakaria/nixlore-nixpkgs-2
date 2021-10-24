@@ -1,23 +1,59 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: find nested packages in git repositories
-Date: Sun, 24 Oct 2021 22:51:01 +0000
-Message-ID: <142699.c950409115@nixpkgs.nixlore.dev>
-In-Reply-To: <142699@nixpkgs.nixlore.dev>
-References: <142699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtrace: init at 2.33-50
+Date: Sun, 24 Oct 2021 23:03:42 +0000
+Message-ID: <142799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699#issuecomment-950409115
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142799
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test fails on macos 10.15:
-```
-running: "/nix/store/s5yid9p7xgdn2bnh6yys2817y1a71jpr-clang-wrapper-7.1.0/bin/cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-arch" "x86_64" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libgit2-sys-0daeab34138c53c0/out/include" "-I" "libgit2/src" "-I" "libgit2/deps/http-parser" "-I" "libgit2/deps/pcre" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libssh2-sys-23ff351112efb397/out/include" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libz-sys-b4adeaa667061859/out/include" "-fvisibility=hidden" "-DGIT_REGEX_BUILTIN=1" "-DHAVE_STDINT_H=1" "-DHAVE_MEMMOVE=1" "-DNO_RECURSE=1" "-DNEWLINE=10" "-DPOSIX_MALLOC_THRESHOLD=10" "-DLINK_SIZE=2" "-DPARENS_NEST_LIMIT=250" "-DMATCH_LIMIT=10000000" "-DMATCH_LIMIT_RECURSION=MATCH_LIMIT" "-DMAX_NAME_SIZE=32" "-DMAX_NAME_COUNT=10000" "-DSHA1DC_NO_STANDARD_INCLUDES=1" "-DSHA1DC_CUSTOM_INCLUDE_SHA1_C=\"common.h\"" "-DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C=\"common.h\"" "-o" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libgit2-sys-0daeab34138c53c0/out/build/libgit2/src/streams/stransport.o" "-c" "libgit2/src/streams/stransport.c"
-  cargo:warning=libgit2/src/streams/stransport.c:13:10: fatal error: 'Security/SecureTransport.h' file not found
-  cargo:warning=#include <Security/SecureTransport.h>
-  cargo:warning=         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  cargo:warning=1 error generated.
-  exit status: 1
-```
+
+###### Motivation for this change
+`mtrace(1)` is a small Perl script that interprets and provides
+human-readable output for `malloc(3)` traces.
+
+Even though this is actually part of `glibc` itself I decided to place
+this into its own package. The main reason for this is that this script
+has a runtime dependency on Perl which would complicate `stdenv`
+bootstrapping since we'd have to compile another Perl that doesn't depend on
+the bootstrap tools that is used as runtime dependency for the
+stage2 glibc.
+
+Since this is only a dev/debugging tool, splitting this up seemed like a
+reasonable choice to me.
+
+On a leaking C program, this can be used like this:
+
+    $ env MALLOC_TRACE=$(pwd)/trace ./a.out
+    $ ./result/bin/mtrace ./trace
+
+    Memory not freed:
+    -----------------
+               Address     Size     Caller
+    0x0000000001875690      0x4  at 0x401151
+
+Closes #141924
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142799
+base-commit: 6b23e8fc7820366e489377b5b00890f088f36a01
