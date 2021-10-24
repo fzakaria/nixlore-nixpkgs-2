@@ -1,35 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mypy-boto3-s3: 1.19.1 -> 1.19.2
-Date: Sun, 24 Oct 2021 07:47:39 +0000
-Message-ID: <142718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mypy-boto3-s3: 1.19.1 -> 1.19.2
+Date: Sun, 24 Oct 2021 07:47:40 +0000
+Message-ID: <142718.patch.d49f61442e52@nixpkgs.nixlore.dev>
+In-Reply-To: <142718@nixpkgs.nixlore.dev>
+References: <142718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142718/commits/d49f61442e52fd2a077c29315d009948f5340683
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.19.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142718
-base-commit: 910e1eab7161b60f8e18e2df984e115c0b28fa33
+ pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
+index df4c9b43a73a..64c4874fe480 100644
+--- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "mypy-boto3-s3";
+-  version = "1.19.1";
++  version = "1.19.2";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Ov3JVCYa+3VU26VYtPYcqwSUMdDowSk8GWGt4PX/DKk=";
++    sha256 = "sha256-wRJ5pY3zrWDEAm30xvBfiMpCxQKHWgcEemNiQ+v0+9o=";
+   };
+ 
+   propagatedBuildInputs = [
