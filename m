@@ -1,13 +1,13 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Add support for Plasma Mobile
-Date: Sun, 24 Oct 2021 08:01:09 +0000
-Message-ID: <121345.rc735080331@nixpkgs.nixlore.dev>
-In-Reply-To: <121345.patch.3ed0e42e0f8e@nixpkgs.nixlore.dev>
-References: <121345@nixpkgs.nixlore.dev> <121345.patch.3ed0e42e0f8e@nixpkgs.nixlore.dev>
+Date: Sun, 24 Oct 2021 17:43:32 +0000
+Message-ID: <121345.rc735149268@nixpkgs.nixlore.dev>
+In-Reply-To: <121345.rc735080331@nixpkgs.nixlore.dev>
+References: <121345@nixpkgs.nixlore.dev> <121345.rc735080331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#discussion_r735080331
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#discussion_r735149268
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  cmakeFlags = [
 > +    "-DNIXPKGS_MKDIR=${getBin coreutils}/bin/mkdir"
 
-I'm having a hard time figuring out where these nixpkgs-specific cmakeFlags are coming from. Could you give me a hint?
+I can't exactly.
+
+I've found these in other derivations. I *assume* there is some magic somewhere in either our `cmake` or packaging of Qt things for `cmake` that intrinsically makes binaries available through magic variables.
+
+Sorry I can't answer :/.
