@@ -1,24 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Sun, 24 Oct 2021 02:43:51 +0000
-Message-ID: <141684.c950250071@nixpkgs.nixlore.dev>
-In-Reply-To: <141684@nixpkgs.nixlore.dev>
-References: <141684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
+Date: Sun, 24 Oct 2021 05:52:44 +0000
+Message-ID: <141883.rc735067194@nixpkgs.nixlore.dev>
+In-Reply-To: <141883.rc735035041@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev> <141883.rc735035041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-950250071
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r735067194
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit https://github.com/NixOS/nixpkgs/pull/141684/commits/77e346f6eda9811cbd33ce0ff9fcce6b47364fea appears to be working fine
-(some earlier commits had unrelated problems).
-Latest commit is definitely not working.
-adf4e67 failing
-https://github.com/NixOS/nixpkgs/pull/141684/commits/517b471539df74c472bad54eb709028cd7b0e6db failing
+> diff --git a/pkgs/development/libraries/qt-6/6.2/default.nix b/pkgs/development/libraries/qt-6/6.2/default.nix
+> @@ -0,0 +1,251 @@
+> [...]
+> +        sha256 = "0x8rng96h19xirn7qkz3lydal6v4vn00bcl0s3brz36dfs0z8wpg";
+> +      };
+> +      version = "5.212.0-alpha4";
+> +    };
+> +    qtwebengine =
+> +      let
+> +        branchName = "6.2.6";
+> +        rev = "v${branchName}-lts";
 
-From commit 361dd22 I get an icu build failure (and not the cargo build problem).
-I should probably try to have a look at that one first.
-
-my best guess though is that this is either related to the glibc update or the curl update.
+yes ... in 8cafeed, i simply replaced the version 5.15.6 with 6.2.0
+https://github.com/qt/qtwebkit/tags for example does not-yet exist for qt6
+currently im still fighting with qtbase ^^
