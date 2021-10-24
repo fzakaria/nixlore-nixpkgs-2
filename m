@@ -1,37 +1,38 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intel-gmmlib: 21.3.1 -> 21.3.2
-Date: Sun, 24 Oct 2021 18:02:57 +0000
-Message-ID: <142768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intel-gmmlib: 21.3.1 -> 21.3.2
+Date: Sun, 24 Oct 2021 18:02:58 +0000
+Message-ID: <142768.patch.0c2f2c746fde@nixpkgs.nixlore.dev>
+In-Reply-To: <142768@nixpkgs.nixlore.dev>
+References: <142768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142768/commits/0c2f2c746fdeb0e6168d42cab335231e2d21d0e6
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-3 packages built:
-intel-compute-runtime intel-gmmlib intel-media-driver
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142768
-base-commit: 69b01e3a22323098cf3b000f1d706e559fc8ecb6
+ pkgs/development/libraries/intel-gmmlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/intel-gmmlib/default.nix b/pkgs/development/libraries/intel-gmmlib/default.nix
+index de9bf8d97292..1304607b3175 100644
+--- a/pkgs/development/libraries/intel-gmmlib/default.nix
++++ b/pkgs/development/libraries/intel-gmmlib/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "intel-gmmlib";
+-  version = "21.3.1";
++  version = "21.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "gmmlib";
+     rev = "intel-gmmlib-${version}";
+-    sha256 = "0dzqfgbd0fxl8rxgf5nmj1jd4izzaqfb0s53l96qwz1j57q5ybj5";
++    sha256 = "0whi7dmdv36d5l90yhjyv2raj2j165q82h7df9a6wf2abvsaqvdh";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
