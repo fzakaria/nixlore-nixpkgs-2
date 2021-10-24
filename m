@@ -1,48 +1,54 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] haskell-language-server: remove ghc8107 from the wrapper
-Date: Sun, 24 Oct 2021 09:53:19 +0000
-Message-ID: <142728.patch.849fed9f9636@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] lowdown-0-9: init at 0.9.0
+Date: Sun, 24 Oct 2021 09:53:20 +0000
+Message-ID: <142728.patch.fe5e97cd74ba@nixpkgs.nixlore.dev>
 In-Reply-To: <142728@nixpkgs.nixlore.dev>
 References: <142728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142728/commits/849fed9f963638871ba3d548480a5e93d77f7449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142728/commits/fe5e97cd74ba488030b2a07c4e58f4a4a3d65b6e
 X-GitHub-Login: kreativmonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 8.10.7 is only in 21.05 for bootstrapping GHCJS, so it shouldn't be
-included in the hls wrapper. This change was a result of an overeager
-backport and we'll revert it here.
-
-Also rollback some unnecessary change to release-haskell.nix, so it can
-be used for testing evaluation still.
+Backport 6ea6a232cc62269866b5690094015fcab2184e18 as a separate
+attribute to save us from a breaking change (newer version needed
+by nixUnstable).
 ---
- .../tools/haskell/haskell-language-server/withWrapper.nix       | 2 +-
- pkgs/top-level/release-haskell.nix                              | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/lowdown/0.9.x.nix | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/tools/typesetting/lowdown/0.9.x.nix
 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 729edf44a4f2..23bd3dd3267f 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -1,4 +1,4 @@
--{ lib, supportedGhcVersions ? [ "884" "8104" "8107" ], stdenv, haskellPackages
-+{ lib, supportedGhcVersions ? [ "884" "8104" ], stdenv, haskellPackages
- , haskell }:
- #
- # The recommended way to override this package is
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 9a57989430eb..48128489bbd8 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -207,7 +207,7 @@ let
-       # package sets (like Cabal, jailbreak-cabal) are
-       # working as expected.
-       cabal-install = all;
--      Cabal_3_6_0_0 = with compilerNames; [ ghc884 ghc8104 ghc8107 ];
-+      Cabal_3_4_0_0 = with compilerNames; [ ghc884 ghc8104 ghc8107 ];
-       funcmp = all;
-       # Doesn't currently work on ghc-9.0:
-       # https://github.com/haskell/haskell-language-server/issues/297
+diff --git a/pkgs/tools/typesetting/lowdown/0.9.x.nix b/pkgs/tools/typesetting/lowdown/0.9.x.nix
+new file mode 100644
+index 000000000000..1e1b4aad1819
+--- /dev/null
++++ b/pkgs/tools/typesetting/lowdown/0.9.x.nix
+@@ -0,0 +1,12 @@
++# Latest version of lowdown, backported from unstable separately due to breaking changes
++{ lowdown
++, fetchurl
++}:
++
++lowdown.overrideAttrs (_: rec {
++  version = "0.9.0";
++  src = fetchurl {
++    url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
++    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3470d482a8ce..cd7b710e3b14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2858,6 +2858,8 @@ in
+ 
+   lowdown = callPackage ../tools/typesetting/lowdown { };
+ 
++  lowdown-0-9 = lowPrio (callPackage ../tools/typesetting/lowdown/0.9.x.nix { });
++
+   numatop = callPackage ../os-specific/linux/numatop { };
+ 
+   numworks-udev-rules = callPackage ../os-specific/linux/numworks-udev-rules { };
