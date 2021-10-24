@@ -1,8 +1,8 @@
 From: "Th3Whit3Wolf" <Th3Whit3Wolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Packaging Request: Dim
-Date: Sun, 24 Oct 2021 11:33:29 +0000
-Message-ID: <142736.closed.1635075209@nixpkgs.nixlore.dev>
+Date: Sun, 24 Oct 2021 11:33:46 +0000
+Message-ID: <142736.reopened.1635075226@nixpkgs.nixlore.dev>
 In-Reply-To: <142736@nixpkgs.nixlore.dev>
 References: <142736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
