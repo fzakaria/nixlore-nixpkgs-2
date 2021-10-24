@@ -1,84 +1,105 @@
 From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python38Packages.gaphas: init at 3.1.9
-Date: Sun, 24 Oct 2021 02:56:57 +0000
-Message-ID: <142708.patch.c3cd0c0a74c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gaphor: init at 2.6.5
+Date: Sun, 24 Oct 2021 02:56:58 +0000
+Message-ID: <142708.patch.992b117aae76@nixpkgs.nixlore.dev>
 In-Reply-To: <142708@nixpkgs.nixlore.dev>
 References: <142708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708/commits/c3cd0c0a74c8f684b08ba048e226cc720e903a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708/commits/992b117aae76a3f187d78bf2710a8cf611a02e77
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gaphas/default.nix         | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/gaphas/default.nix
+ pkgs/tools/misc/gaphor/default.nix | 66 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/tools/misc/gaphor/default.nix
 
-diff --git a/pkgs/development/python-modules/gaphas/default.nix b/pkgs/development/python-modules/gaphas/default.nix
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
 new file mode 100644
-index 000000000000..a6351aeeadd7
+index 000000000000..6105b07c3450
 --- /dev/null
-+++ b/pkgs/development/python-modules/gaphas/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/tools/misc/gaphor/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
++, buildPythonApplication
 +, fetchPypi
 +, poetry-core
 +, gobject-introspection
-+, gtk3
++, pango
++, gtksourceview4
++, wrapGAppsHook
++, makeDesktopItem
++, copyDesktopItems
++, gaphas
++, generic
 +, pycairo
 +, pygobject3
-+, typing-extensions
++, python
++, tinycss2
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "gaphas";
-+  version = "3.1.9";
-+  disabled = pythonOlder "3.7";
++buildPythonApplication rec {
++  pname = "gaphor";
++  version = "2.6.5";
 +
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-S6cRsfqXYM4mSVSs2M8fET5ShFClKkGkod2w2y6F2gc=";
++    sha256 = "sha256-IFsbWx5lblKsnEibVihM6ZPRoydXC+JM1gdZEUUTKxw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    poetry-core copyDesktopItems gobject-introspection wrapGAppsHook
 +  ];
 +
-+  buildInputs = [ gobject-introspection gtk3 ];
++  # Setting gobject-introspection on booth nativeBuildInputs and
++  # buildInputs because of #56943. This recognizes pango, avoiding
++  # a "ValueError: Namespace PangoCairo not available".
++  buildInputs = [ gobject-introspection gtksourceview4 pango ];
 +
 +  propagatedBuildInputs = [
++    gaphas
++    generic
 +    pycairo
 +    pygobject3
-+    typing-extensions
++    tinycss2
 +  ];
 +
-+  pythonImportsCheck = [ "gaphas" ];
++  desktopItems = makeDesktopItem {
++    name = pname;
++    exec = "gaphor";
++    icon = "gaphor";
++    comment = meta.description;
++    desktopName = "Gaphor";
++  };
++
++  postInstall = ''
++    install -Dm644 $out/${python.sitePackages}/gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg $out/share/pixmaps/gaphor.svg
++  '';
 +
 +  meta = with lib; {
-+    description = "GTK+ based diagramming widget";
++    description = "Simple modeling tool written in Python";
 +    maintainers = with maintainers; [ wolfangaukang ];
-+    homepage = "https://github.com/gaphor/gaphas";
++    homepage = "https://github.com/gaphor/gaphor";
 +    license = licenses.asl20;
++    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b15459dec7e8..18c4d6628050 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2920,6 +2920,8 @@ in {
-     pythonPackages = self;
-   });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28d1fd6d800d..a669438a488f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5336,6 +5336,8 @@ with pkgs;
  
-+  gaphas = callPackage ../development/python-modules/gaphas { };
+   gandom-fonts = callPackage ../data/fonts/gandom-fonts { };
+ 
++  gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
 +
-   garminconnect-aio = callPackage ../development/python-modules/garminconnect-aio { };
+   garmin-plugin = callPackage ../applications/misc/garmin-plugin {};
  
-   garminconnect-ha = callPackage ../development/python-modules/garminconnect-ha { };
+   garmintools = callPackage ../development/libraries/garmintools {};
