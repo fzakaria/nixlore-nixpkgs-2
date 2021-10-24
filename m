@@ -1,38 +1,36 @@
-From: "Payas Relekar" <relekarpayas@gmail.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carp: 0.5.0 -> 0.5.3
-Date: Sun, 24 Oct 2021 05:44:44 +0000
-Message-ID: <142712.patch.483fc795203f@nixpkgs.nixlore.dev>
-In-Reply-To: <142712@nixpkgs.nixlore.dev>
-References: <142712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fclones: 0.16.1 -> 0.17.0
+Date: Sun, 24 Oct 2021 05:58:21 +0000
+Message-ID: <142713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142712/commits/483fc795203fdfdb2630008b4853c4faa36bb901
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142713
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/carp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/carp/default.nix b/pkgs/development/compilers/carp/default.nix
-index d83e70a703aa..202a61085d9c 100644
---- a/pkgs/development/compilers/carp/default.nix
-+++ b/pkgs/development/compilers/carp/default.nix
-@@ -3,13 +3,13 @@
- haskellPackages.mkDerivation rec {
- 
-   pname = "carp";
--  version = "0.5.0";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "carp-lang";
-     repo = "Carp";
-     rev = "v${version}";
--    sha256 = "sha256-nTSMY8bq0b/JvE/XQGDC4St2sqdni12E5WQU5FXnuCg=";
-+    sha256 = "sha256-qSDAXXcoK3Bs2uwK/1G2aVtvAIl4Hdxu05iIGMGYPiM=";
-   };
- 
-   buildTools = [ makeWrapper ];
+Upgrades fclones to the v0.17.0 release
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142713
+base-commit: a37334b1ddb367e728267fe1e24a18d8920d6f36
