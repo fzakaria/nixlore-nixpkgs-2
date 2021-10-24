@@ -1,32 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/altair-graphql-client/default.nix
-Date: Sun, 24 Oct 2021 14:34:28 +0000
-Message-ID: <142753.patch.32f40e7c0f92@nixpkgs.nixlore.dev>
-In-Reply-To: <142753@nixpkgs.nixlore.dev>
-References: <142753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bees: 0.6.5 -> 0.7
+Date: Sun, 24 Oct 2021 14:34:35 +0000
+Message-ID: <142748.c950335974@nixpkgs.nixlore.dev>
+In-Reply-To: <142748@nixpkgs.nixlore.dev>
+References: <142748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142753/commits/32f40e7c0f928061208e0465a6f402b07f180413
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142748#issuecomment-950335974
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/altair-graphql-client/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Result of `nixpkgs-review pr 142748` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/altair-graphql-client/default.nix b/pkgs/development/tools/altair-graphql-client/default.nix
-index 9c21744ac435..febd5515f7c1 100644
---- a/pkgs/development/tools/altair-graphql-client/default.nix
-+++ b/pkgs/development/tools/altair-graphql-client/default.nix
-@@ -6,8 +6,7 @@ let
-   name = "${pname}-v${version}";
- 
-   src = fetchurl {
--    url =
--      "https://github.com/imolorhe/altair/releases/download/v${version}/altair_${version}_x86_64_linux.AppImage";
-+    url = "https://github.com/imolorhe/altair/releases/download/v${version}/altair_${version}_x86_64_linux.AppImage";
-     sha256 = "sha256-YuG7H+7FXYGbNNhM5vxps72dqltcj3bA325e7ZbW8aI=";
-   };
- 
+  1 package built:
+
+- bees
