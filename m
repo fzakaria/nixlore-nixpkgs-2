@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_earthly:_0.5.22_=E2=86=92_0.5.24?=
-Date: Sun, 24 Oct 2021 18:59:49 +0000
-Message-ID: <142756.c950376376@nixpkgs.nixlore.dev>
-In-Reply-To: <142756@nixpkgs.nixlore.dev>
-References: <142756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: 31.0.2 -> 31.0.3
+Date: Sun, 24 Oct 2021 19:00:51 +0000
+Message-ID: <142771.r787543228@nixpkgs.nixlore.dev>
+In-Reply-To: <142771@nixpkgs.nixlore.dev>
+References: <142771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142756#issuecomment-950376376
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142771#pullrequestreview-787543228
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With which error do the tests fail?
+Approved.
+
+It looks like Google removed all of `aftltool` related files from `avb` repository. There is nothing we can do to keep the tool. Again `aftltool` is not a common thing.
+
+
+Tested `adb`. Lgtm
+
+Reviewed-by: musfay <musfay@users.noreply.github.com>
