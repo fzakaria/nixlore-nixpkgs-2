@@ -1,47 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sherpa: 2.2.10 -> 2.2.11
-Date: Sun, 24 Oct 2021 22:23:39 +0000
-Message-ID: <142798.patch.b6ef9916e411@nixpkgs.nixlore.dev>
-In-Reply-To: <142798@nixpkgs.nixlore.dev>
-References: <142798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: find nested packages in git repositories
+Date: Sun, 24 Oct 2021 22:51:01 +0000
+Message-ID: <142699.c950409115@nixpkgs.nixlore.dev>
+In-Reply-To: <142699@nixpkgs.nixlore.dev>
+References: <142699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142798/commits/b6ef9916e411bd4c19cec842656c8a80a0a69b5b
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699#issuecomment-950409115
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/physics/sherpa/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
-index 1c1bc22b0ffc..dd726c96606e 100644
---- a/pkgs/applications/science/physics/sherpa/default.nix
-+++ b/pkgs/applications/science/physics/sherpa/default.nix
-@@ -1,20 +1,19 @@
--{ lib, stdenv, fetchurl, gfortran, hepmc2, fastjet, lhapdf, rivet, sqlite }:
-+{ lib, stdenv, fetchurl, autoconf, gfortran, hepmc2, fastjet, lhapdf, rivet, sqlite }:
- 
- stdenv.mkDerivation rec {
-   pname = "sherpa";
--  version = "2.2.10";
-+  version = "2.2.11";
- 
-   src = fetchurl {
-     url = "https://www.hepforge.org/archive/sherpa/SHERPA-MC-${version}.tar.gz";
--    sha256 = "1iwa17s8ipj6a2b8zss5csb1k5y9s5js38syvq932rxcinbyjsl4";
-+    sha256 = "sha256-DrA/h/f/MjGylKxAtVMq6OLvEdb6yB7pRt8UJXNmwi0=";
-   };
- 
-   postPatch = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-     sed -ie '/sys\/sysctl.h/d' ATOOLS/Org/Run_Parameter.C
-   '';
- 
--
--  nativeBuildInputs = [ gfortran ];
-+  nativeBuildInputs = [ autoconf gfortran ];
- 
-   buildInputs = [ sqlite lhapdf rivet ];
- 
+Test fails on macos 10.15:
+```
+running: "/nix/store/s5yid9p7xgdn2bnh6yys2817y1a71jpr-clang-wrapper-7.1.0/bin/cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-arch" "x86_64" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libgit2-sys-0daeab34138c53c0/out/include" "-I" "libgit2/src" "-I" "libgit2/deps/http-parser" "-I" "libgit2/deps/pcre" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libssh2-sys-23ff351112efb397/out/include" "-I" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libz-sys-b4adeaa667061859/out/include" "-fvisibility=hidden" "-DGIT_REGEX_BUILTIN=1" "-DHAVE_STDINT_H=1" "-DHAVE_MEMMOVE=1" "-DNO_RECURSE=1" "-DNEWLINE=10" "-DPOSIX_MALLOC_THRESHOLD=10" "-DLINK_SIZE=2" "-DPARENS_NEST_LIMIT=250" "-DMATCH_LIMIT=10000000" "-DMATCH_LIMIT_RECURSION=MATCH_LIMIT" "-DMAX_NAME_SIZE=32" "-DMAX_NAME_COUNT=10000" "-DSHA1DC_NO_STANDARD_INCLUDES=1" "-DSHA1DC_CUSTOM_INCLUDE_SHA1_C=\"common.h\"" "-DSHA1DC_CUSTOM_INCLUDE_UBC_CHECK_C=\"common.h\"" "-o" "/private/tmp/nix-build-git-dependency-rev-non-workspace-nested-crate-0.1.0.drv-0/git-dependency-rev-non-workspace-nested-crate/target/x86_64-apple-darwin/release/build/libgit2-sys-0daeab34138c53c0/out/build/libgit2/src/streams/stransport.o" "-c" "libgit2/src/streams/stransport.c"
+  cargo:warning=libgit2/src/streams/stransport.c:13:10: fatal error: 'Security/SecureTransport.h' file not found
+  cargo:warning=#include <Security/SecureTransport.h>
+  cargo:warning=         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  cargo:warning=1 error generated.
+  exit status: 1
+```
