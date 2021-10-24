@@ -1,31 +1,54 @@
-From: "ajs124" <git@ajs124.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma5: fix evaluation with aliases disabled and thunderbolt enabled
-Date: Sun, 24 Oct 2021 21:13:21 +0000
-Message-ID: <142786.patch.76a77c0bfb04@nixpkgs.nixlore.dev>
-In-Reply-To: <142786@nixpkgs.nixlore.dev>
-References: <142786@nixpkgs.nixlore.dev>
+Subject: caddy: allow disabling default tlsConfig
+Date: Sun, 24 Oct 2021 21:24:36 +0000
+Message-ID: <142787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142786/commits/76a77c0bfb0424ef67702c81fdc87bf76e2c99b3
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142787
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+[caddy.nix](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/services/web-servers/caddy.nix) Adds a tlsConfig block to Caddyfile by default. If you now want to use `tls internal` Caddy will fail, as there will then be two different TLS configurations at the same time.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index e67c71d5a704..e8a62ea7576a 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -346,7 +346,7 @@ in
-         ++ lib.optional config.services.pipewire.pulse.enable plasma-pa
-         ++ lib.optional config.powerManagement.enable powerdevil
-         ++ lib.optional config.services.colord.enable pkgs.colord-kde
--        ++ lib.optional config.services.hardware.bolt.enable pkgs.plasma-thunderbolt
-+        ++ lib.optional config.services.hardware.bolt.enable pkgs.plasma5Packages.plasma-thunderbolt
-         ++ lib.optionals config.services.samba.enable [ kdenetwork-filesharing pkgs.samba ]
-         ++ lib.optional config.services.xserver.wacom.enable pkgs.wacomtablet;
- 
+It should be possible to disable this default tlsConfig for local setups, which might not use ACME to generate certificates.
+
+### Steps To Reproduce
+```
+services.caddy = {
+  enable = true;
+  config = ''
+  :8443 {
+    tls internal
+  }
+  '';
+};
+```
+```
+Oct 24 21:03:29 cosmos caddy[1571913]: run: loading initial config: loading new config: loading http app module: provision http: getting tls app: loading tls app module: tls: invalid configuration: automation policy 1 is the second policy that acts as default/catch-all, but will never be used
+```
+### Expected behavior
+No errors
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.10.17, NixOS, 21.05.3892.70904d4a992 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.05.3892.70904d4a992"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+services.caddy
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142787
