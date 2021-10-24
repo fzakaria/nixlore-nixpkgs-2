@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: 91.2.0 -> 91.2.1, thunderbird-bin: 91.1.2 -> 91.2.1
-Date: Sun, 24 Oct 2021 08:10:34 +0000
-Message-ID: <142638.r787482062@nixpkgs.nixlore.dev>
-In-Reply-To: <142638@nixpkgs.nixlore.dev>
-References: <142638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-runner: Fix thread cleanup
+Date: Sun, 24 Oct 2021 08:15:15 +0000
+Message-ID: <142675.c950281397@nixpkgs.nixlore.dev>
+In-Reply-To: <142675@nixpkgs.nixlore.dev>
+References: <142675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142638#pullrequestreview-787482062
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142675#issuecomment-950281397
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-They work well for me.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+I did remove it in #142560, we should probably move that part here as well.
