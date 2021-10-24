@@ -1,82 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.logfury: 0.1.2 -> 1.0.1
-Date: Sun, 24 Oct 2021 18:03:55 +0000
-Message-ID: <142769.patch.1b783a6f04f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.b2sdk: 1.12.0 -> 1.13.0
+Date: Sun, 24 Oct 2021 18:03:56 +0000
+Message-ID: <142769.patch.d769983d5a35@nixpkgs.nixlore.dev>
 In-Reply-To: <142769@nixpkgs.nixlore.dev>
 References: <142769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142769/commits/1b783a6f04f7c8f7f0ce5fa3344a8167379a7ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142769/commits/d769983d5a353fcaa5d485f26a5aa1afd23ae6f7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logfury/default.nix        | 39 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/b2sdk/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/logfury/default.nix b/pkgs/development/python-modules/logfury/default.nix
-index 5f83c8633dc1..64766c232cdb 100644
---- a/pkgs/development/python-modules/logfury/default.nix
-+++ b/pkgs/development/python-modules/logfury/default.nix
-@@ -2,30 +2,49 @@
- , buildPythonPackage
- , fetchPypi
- , funcsigs
--, six
-+, setuptools-scm
-+, pytestCheckHook
-+, pythonOlder
-+, testfixtures
- }:
+diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
+index d81c374670fd..ea745dba369c 100644
+--- a/pkgs/development/python-modules/b2sdk/default.nix
++++ b/pkgs/development/python-modules/b2sdk/default.nix
+@@ -16,12 +16,12 @@
  
  buildPythonPackage rec {
-   pname = "logfury";
--  version = "0.1.2";
-+  version = "1.0.1";
-+
-+  disabled = pythonOlder "3.5";
+   pname = "b2sdk";
+-  version = "1.12.0";
++  version = "1.13.0";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1lywirv3d1lw691mc4mfpz7ak6r49klri43bbfgdnvsfppxminj2";
-+    sha256 = "sha256-EwpdrOq5rVNJJCUt33BIKqLJZmKzo4JafTCYHQO3aiY=";
+-    sha256 = "sha256-PsImSuK0IVY9EwpLKlP5ZFS6A7j2iJOtUg/GUcQTJR0=";
++    sha256 = "sha256-Q9B85c+WhazDeXsMR2S0aId32xLY8BAuYRj4QD21x1k=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     funcsigs
--    six
+   nativeBuildInputs = [
+@@ -57,7 +57,9 @@ buildPythonPackage rec {
+     "test_large_file"
    ];
  
--  # No tests
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+    testfixtures
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'setuptools_scm<6.0'" "'setuptools_scm'"
-+  '';
-+
+-  pythonImportsCheck = [ "b2sdk" ];
 +  pythonImportsCheck = [
-+    "logfury"
++    "b2sdk"
 +  ];
  
--  meta = {
--    description = "Logfury is for python library maintainers. It allows for responsible, low-boilerplate logging of method calls.";
-+  meta = with lib; {
-+    description = "Python module that allows for responsible, low-boilerplate logging of method calls";
-     homepage = "https://github.com/ppolewicz/logfury";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ jwiegley ];
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ jwiegley ];
-   };
- }
+   meta = with lib; {
+     description = "Client library and utilities for access to B2 Cloud Storage (backblaze)";
