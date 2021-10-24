@@ -1,77 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/10]_gupnp-dlna:_0.10.5_=E2=86=92_0.12.0?=
-Date: Sun, 24 Oct 2021 09:01:26 +0000
-Message-ID: <142724.patch.2e6cb043da26@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/10]_gupnp-tools:_0.10.0_=E2=86=92_0.10.1?=
+Date: Sun, 24 Oct 2021 09:01:27 +0000
+Message-ID: <142724.patch.d7ec4b30f792@nixpkgs.nixlore.dev>
 In-Reply-To: <142724@nixpkgs.nixlore.dev>
 References: <142724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142724/commits/2e6cb043da269ac041ab3f49ac960003f7b9dd8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142724/commits/d7ec4b30f792c6c3acd97c38606a99c04d1827ad
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gupnp-dlna/-/blob/gupnp-dlna-0.12.0/NEWS
 ---
- .../libraries/gupnp-dlna/default.nix          | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/tools/networking/gupnp-tools/default.nix | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/gupnp-dlna/default.nix b/pkgs/development/libraries/gupnp-dlna/default.nix
-index f9efe352a84b..bd8e313cde2d 100644
---- a/pkgs/development/libraries/gupnp-dlna/default.nix
-+++ b/pkgs/development/libraries/gupnp-dlna/default.nix
-@@ -1,10 +1,13 @@
+diff --git a/pkgs/tools/networking/gupnp-tools/default.nix b/pkgs/tools/networking/gupnp-tools/default.nix
+index c1861e33c081..cc547cfb7df9 100644
+--- a/pkgs/tools/networking/gupnp-tools/default.nix
++++ b/pkgs/tools/networking/gupnp-tools/default.nix
+@@ -1,5 +1,7 @@
 -{ lib, stdenv
 +{ stdenv
 +, lib
  , fetchurl
-+, meson
-+, ninja
- , pkg-config
- , gobject-introspection
- , vala
- , gtk-doc
--, docbook_xsl
-+, docbook-xsl-nons
- , docbook_xml_dtd_412
- , libxml2
- , gst_all_1
-@@ -13,21 +16,23 @@
++, fetchpatch
+ , meson
+ , ninja
+ , gupnp
+@@ -16,13 +18,26 @@
  
  stdenv.mkDerivation rec {
-   pname = "gupnp-dlna";
--  version = "0.10.5";
-+  version = "0.12.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gupnp-tools";
+-  version = "0.10.0";
++  version = "0.10.1";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0spzd2saax7w776p5laixdam6d7smyynr9qszhbmq7f14y13cghj";
-+    sha256 = "PVO5b4W8VijTPjZ+yb8q2zjvKzTXrQQ0proM9K2QSOY=";
+-    sha256 = "13d1qr1avz9r76989nvgxhhclmqzr025xjk4rfnja94fpbspznj1";
++    sha256 = "TqltFnRis6VI78T8TqCJ/lGNfSm+NJ0czomCuf+1O0o=";
    };
  
++  patches = [
++    # Fix compilation with -Werror=format-security.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gupnp-tools/commit/d738baae3bffaf6a8dfc12f5fe1ea13168fe2e48.patch";
++      sha256 = "wrORH4y9Yb0YGAsjzoeN2MM07y9o+91kx078RH0G76w=";
++    })
++    # Fix missing variable reference caused by the previous patch.
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gupnp-tools/commit/9b852d91175bc7607ad845459ba29d07a16fcbce.patch";
++      sha256 = "WjEBN/+snJSIg4SUP5iChdj2auIyzePI0TH3Ilks7fk=";
++    })
++  ];
++
    nativeBuildInputs = [
-+    meson
-+    ninja
-     pkg-config
-     gobject-introspection
-     vala
-     gtk-doc
--    docbook_xsl
-+    docbook-xsl-nons
-     docbook_xml_dtd_412
-   ];
- 
-@@ -36,8 +41,8 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-base
-   ];
- 
--  configureFlags = [
--    "--enable-gtk-doc"
-+  mesonFlags = [
-+    "-Dgtk_doc=true"
-   ];
- 
-   doCheck = true;
+     meson
+     ninja
