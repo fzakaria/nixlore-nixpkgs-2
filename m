@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
-Date: Sun, 24 Oct 2021 15:27:51 +0000
-Message-ID: <142698.rc735134457@nixpkgs.nixlore.dev>
-In-Reply-To: <142698.rc735128857@nixpkgs.nixlore.dev>
-References: <142698@nixpkgs.nixlore.dev> <142698.rc735128857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.19 -> 6.20
+Date: Sun, 24 Oct 2021 15:28:19 +0000
+Message-ID: <142694.merged.1635089299@nixpkgs.nixlore.dev>
+In-Reply-To: <142694@nixpkgs.nixlore.dev>
+References: <142694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#discussion_r735134457
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyautogui/default.nix b/pkgs/development/python-modules/pyautogui/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "PyAutoGUI";
-> +  version = "0.9.53";
-> +  disabled = isPyPy;
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-
-I squashed the changes in the commit
+Merged into master as f5dd325694ba35bd8fa8298aedd13a337373b597.
