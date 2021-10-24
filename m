@@ -1,25 +1,20 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.7 -> 2.0.9
-Date: Sun, 24 Oct 2021 12:16:16 +0000
-Message-ID: <139621.c950314352@nixpkgs.nixlore.dev>
-In-Reply-To: <139621@nixpkgs.nixlore.dev>
-References: <139621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
+Date: Sun, 24 Oct 2021 13:26:48 +0000
+Message-ID: <139657.c950325378@nixpkgs.nixlore.dev>
+In-Reply-To: <139657@nixpkgs.nixlore.dev>
+References: <139657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139621#issuecomment-950314352
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-950325378
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus Really good to know! I'll try to compose new issues, once I've figure things out.
+I tried this PR and it works almost fine on X11 and no critical issues on wayland. Here are some issues I met,
+1. Both analog and digital clock widgets are broken under wayland, as mentioned in https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-945215533. But on X11, they are fine.
+2. Cannot use systemd boot anymore by setting `systemdBoot=true` or the option `runUsingSystemd` implemented in #117102 . It work before this PR for both X11 and wayland, but after this PR, neither of them works. You can check that plasma systemd user units are not even started and `plasmashell` is running out of control of systemd.
+3. The [wayland crash issue I mentioned](https://bugs.kde.org/show_bug.cgi?id=438839) is still not resolved after the patch applied. This is an upstream bug and I already reported it in that bug tracking thread.
 
-So far, I can confirm, that graphql-engine server itself seems to work as expected, but the web console has broken UI asset CDN url due to invalid `-` version. I worked around by extracting assets from docker image and configuring the server to use them as in https://hasura.io/docs/latest/graphql/core/deployment/graphql-engine-flags/config-examples.html#run-console-offline-i-e-load-console-assets-from-server-instead-of-cdn The right thing to do is probably build the assets in nixpkgs and wrap the executable. So far, I have never built them myself :see_no_evil:
-
-hasura-cli will be more complex beast. It is not only a go application, but also contains nodejs-based `cli-ext`. That used to be a separately released binary, but now it is somehow bundled with the go-binary and extracted on first launch. Luckily there is now a runtime flag for using it from predefined path, so we might be able to build also that into nixpkgs separately.
-
-To summarize, we'll need to more thing to package:
-
-* build console-assets and wrap hasura-graphql-engine and hasura-cli with path to those assets
-
-* build cli-ext and wrap hasura-cli with the flag pointing to it
+Note that (2) can be the cause of (1) since @mohe2015 in https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-948531832 reported that without `systemdBoot`, clock widget is also broken under wayland on current plasma 5.22.0
