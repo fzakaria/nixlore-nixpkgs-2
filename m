@@ -1,16 +1,25 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.19 -> 6.20
-Date: Sun, 24 Oct 2021 13:47:43 +0000
-Message-ID: <142694.c950328449@nixpkgs.nixlore.dev>
-In-Reply-To: <142694@nixpkgs.nixlore.dev>
-References: <142694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icesl: 2.1.10 -> 2.4.1
+Date: Sun, 24 Oct 2021 13:48:37 +0000
+Message-ID: <142739.rc735121849@nixpkgs.nixlore.dev>
+In-Reply-To: <142739.patch.2987b10cc5dc@nixpkgs.nixlore.dev>
+References: <142739@nixpkgs.nixlore.dev> <142739.patch.2987b10cc5dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142694#issuecomment-950328449
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142739#discussion_r735121849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My Windows applications seem to work well with the new wineStaging, but I'm also seeing a build failure for `yabridge`.
-I think we need to update that package and include https://github.com/robbert-vdh/yabridge/commit/5be149cb525a638f7fc3adf84918c8239ee50ecf
+> diff --git a/pkgs/applications/misc/icesl/default.nix b/pkgs/applications/misc/icesl/default.nix
+> @@ -1,22 +1,25 @@
+> -{ stdenv, lib, fetchzip, freeglut, libXmu, libXi, libX11, libICE, libGLU, libGL, libSM, libXext, dialog, makeWrapper }:
+> +{ stdenv, lib, fetchzip, freeglut, libXmu, libXi, libX11, libICE, libGLU, libGL, libSM, libXext, glibc, lua, luabind, glfw, libgccjit, dialog, makeWrapper }:
+>  let
+> -  lpath = lib.makeLibraryPath [ libXmu libXi libX11 freeglut libICE libGLU libGL libSM libXext ];
+> +  lpath = lib.makeLibraryPath [ libXmu libXi libX11 freeglut libICE libGLU libGL libSM libXext  glibc lua glfw luabind libgccjit];
+
+```suggestion
+  lpath = lib.makeLibraryPath [ libXmu libXi libX11 freeglut libICE libGLU libGL libSM libXext  glibc lua glfw luabind libgccjit ];
+```
