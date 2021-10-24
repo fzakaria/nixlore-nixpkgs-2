@@ -1,36 +1,27 @@
-From: "Cedric Staniewski" <cedric@gmx.ca>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zim: 0.73.5 -> 0.74.2
-Date: Sun, 24 Oct 2021 19:55:36 +0000
-Message-ID: <142776.patch.a76673ee06e1@nixpkgs.nixlore.dev>
-In-Reply-To: <142776@nixpkgs.nixlore.dev>
-References: <142776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build2: 0.13.0 -> 0.14.0
+Date: Sun, 24 Oct 2021 20:04:39 +0000
+Message-ID: <142627.rc735163955@nixpkgs.nixlore.dev>
+In-Reply-To: <142627.rc735135012@nixpkgs.nixlore.dev>
+References: <142627@nixpkgs.nixlore.dev> <142627.rc735135012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142776/commits/a76673ee06e1026cd7f1f48182b8a5a140f60ee3
-X-GitHub-Login: xduugu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142627#discussion_r735163955
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/zim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/build2/default.nix b/pkgs/development/tools/build-managers/build2/default.nix
+> @@ -17,27 +17,22 @@ let
+> [...]
+>  
+>    patches = [
+>      # Remove any build/host config entries which refer to nix store paths
+>      ./remove-config-store-paths.patch
+>      # Pick up sysdirs from NIX_LDFLAGS
+>      ./nix-ldflags-sysdirs.patch
+> -    # Fix stray '-l' linker flags in pkg-config files (remove in next release)
+> -    (fetchpatch {
 
-diff --git a/pkgs/applications/office/zim/default.nix b/pkgs/applications/office/zim/default.nix
-index c0bca4c90432..269bc1931b30 100644
---- a/pkgs/applications/office/zim/default.nix
-+++ b/pkgs/applications/office/zim/default.nix
-@@ -7,11 +7,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "zim";
--  version = "0.73.5";
-+  version = "0.74.2";
- 
-   src = fetchurl {
-     url = "https://zim-wiki.org/downloads/zim-${version}.tar.gz";
--    sha256 = "sha256-o28V2Sw5lMDVWwf4MlOz2LgmvrNxSGXturwU8cyR1jo=";
-+    sha256 = "sha256-tZxBlpps2nLThSOq3WJ42iUQ4NG1Lb463bvDQ+djZJA=";
-   };
- 
-   buildInputs = [ gtk3 gobject-introspection wrapGAppsHook gnome.adwaita-icon-theme ];
+Done
