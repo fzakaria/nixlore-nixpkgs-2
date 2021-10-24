@@ -1,15 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: disable MemoryDenyWriteExecute for pkgs.openresty
-Date: Sun, 24 Oct 2021 17:39:27 +0000
-Message-ID: <141408.merged.1635097167@nixpkgs.nixlore.dev>
-In-Reply-To: <141408@nixpkgs.nixlore.dev>
-References: <141408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
+Date: Sun, 24 Oct 2021 18:43:58 +0000
+Message-ID: <141264.c950374112@nixpkgs.nixlore.dev>
+In-Reply-To: <141264@nixpkgs.nixlore.dev>
+References: <141264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141408
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#issuecomment-950374112
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69b01e3a22323098cf3b000f1d706e559fc8ecb6.
+> Hello, I have install the nix package manager. How can i install jami ? because nix-env -i linsui:jami_ did not work
+> 
+> Thx
+
+@mika-nl I can see you are a bit new to Nix. I'd wait until this is merged in the `master` git branch here and a few more days afterwards you'll see it the `nixos-unstable` channel. If you'll need help with that, you can ask for help [in the forums](https://discourse.nixos.org/).
