@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.powerlineMemSegment: kebab-case
-Date: Sun, 24 Oct 2021 17:06:01 +0000
-Message-ID: <141010.r787533740@nixpkgs.nixlore.dev>
-In-Reply-To: <141010@nixpkgs.nixlore.dev>
-References: <141010@nixpkgs.nixlore.dev>
+Subject: Re: nginx: lua can't run with the current hardening
+Date: Sun, 24 Oct 2021 17:39:31 +0000
+Message-ID: <140655.closed.1635097171@nixpkgs.nixlore.dev>
+In-Reply-To: <140655@nixpkgs.nixlore.dev>
+References: <140655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010#pullrequestreview-787533740
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140655
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Closed.
