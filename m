@@ -1,37 +1,40 @@
-From: "dcbaker" <dcbaker@users.noreply.github.com>
+From: "Dylan Baker" <dylan@pnwbakers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update manuskript to 0.12, add desktop file
-Date: Sun, 24 Oct 2021 05:04:13 +0000
-Message-ID: <142710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manuskript: 0.11.0 -> 0.12.0
+Date: Sun, 24 Oct 2021 05:04:14 +0000
+Message-ID: <142710.patch.140ca5ebadc2@nixpkgs.nixlore.dev>
+In-Reply-To: <142710@nixpkgs.nixlore.dev>
+References: <142710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142710/commits/140ca5ebadc2d4f13b57762475428be069c42c50
 X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to latest version
-- Add desktop file for Linux desktops
--
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142710
-base-commit: df3adb039808ce0af1406dbacda23ae2033033f1
+ pkgs/applications/editors/manuskript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
+index 3d3fa196117f..2ab89296fd01 100644
+--- a/pkgs/applications/editors/manuskript/default.nix
++++ b/pkgs/applications/editors/manuskript/default.nix
+@@ -2,7 +2,7 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "manuskript";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   format = "other";
+ 
+@@ -10,7 +10,7 @@ python3Packages.buildPythonApplication rec {
+     repo = pname;
+     owner = "olivierkes";
+     rev = version;
+-    sha256 = "1l6l9k6k69yv8xqpll0zv9cwdqqg4zvxy90l6sx5nv2yywh5crla";
++    sha256 = "0gfwwnpjslb0g8y3v9ha4sd8in6bpy6bhi4rn4hmfd2vmq2flpbd";
+   };
+ 
+   nativeBuildInputs = [ wrapQtAppsHook ];
