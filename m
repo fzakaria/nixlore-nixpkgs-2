@@ -1,17 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmid: init at 1.7.5
-Date: Sun, 24 Oct 2021 17:19:15 +0000
-Message-ID: <141659.r787534874@nixpkgs.nixlore.dev>
-In-Reply-To: <141659@nixpkgs.nixlore.dev>
-References: <141659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth_1: remove at 1.1.11
+Date: Sun, 24 Oct 2021 18:14:28 +0000
+Message-ID: <141918.r787539513@nixpkgs.nixlore.dev>
+In-Reply-To: <141918@nixpkgs.nixlore.dev>
+References: <141918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141659#pullrequestreview-787534874
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141918#pullrequestreview-787539513
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+LGTM
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
