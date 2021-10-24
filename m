@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: rename perlPackages.libintl_perl -> perlPackages.libintl-perl
-Date: Sun, 24 Oct 2021 01:55:36 +0000
-Message-ID: <142707.c950246145@nixpkgs.nixlore.dev>
-In-Reply-To: <142707@nixpkgs.nixlore.dev>
-References: <142707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unbreak packages: aeson-via, diagrams-canvas and hw-prim-bits
+Date: Sun, 24 Oct 2021 01:56:18 +0000
+Message-ID: <142681.c950246203@nixpkgs.nixlore.dev>
+In-Reply-To: <142681@nixpkgs.nixlore.dev>
+References: <142681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142707#issuecomment-950246145
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142681#issuecomment-950246203
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not hyper-rebuild
+Looks like ofborg was able to build these packages.  Thanks!
