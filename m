@@ -1,35 +1,35 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bidict: 0.21.3 -> 0.21.4
-Date: Sun, 24 Oct 2021 09:34:05 +0000
-Message-ID: <142721.c950292107@nixpkgs.nixlore.dev>
-In-Reply-To: <142721@nixpkgs.nixlore.dev>
-References: <142721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioymaps: 1.2.0 -> 1.2.1
+Date: Sun, 24 Oct 2021 09:35:40 +0000
+Message-ID: <142726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142721#issuecomment-950292107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142726
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstraem release 1.2.1
 
-  17 packages built:
+###### Things done
 
-- appdaemon
-- gdbgui
-- home-assistant
-- onionshare
-- onionshare-gui
-- python38Packages.aioambient
-- python38Packages.audio-metadata
-- python38Packages.bidict
-- python38Packages.flask-socketio
-- python38Packages.pyatv
-- python38Packages.python-socketio
-- python39Packages.aioambient
-- python39Packages.audio-metadata
-- python39Packages.bidict
-- python39Packages.flask-socketio
-- python39Packages.pyatv
-- python39Packages.python-socketio
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142726
+base-commit: da675ab0ef8ac399a2c022bbfaf7931b18b86831
