@@ -1,34 +1,27 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update latexindent to 3.13.2
-Date: Sun, 24 Oct 2021 14:54:13 +0000
-Message-ID: <142754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
+Date: Sun, 24 Oct 2021 14:57:02 +0000
+Message-ID: <142747.rc735130747@nixpkgs.nixlore.dev>
+In-Reply-To: <142747.patch.1640359f333d@nixpkgs.nixlore.dev>
+References: <142747@nixpkgs.nixlore.dev> <142747.patch.1640359f333d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142754
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#discussion_r735130747
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -583,23 +583,44 @@ def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+> [...]
+> +                output2, status_code_b = chunk_to_check.rsplit(
+> +                    status_code_magic_b, maxsplit=1
+> +                )
+> +                status_code = int(status_code_b.strip())
+> +                return (status_code, (output + output2).decode())
+> +
+> +            output += prev_chunk
+> +            prev_chunk = chunk
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: latexindent part of: nixpkgs.texlive.combined.scheme-medium
-
-current version: 3.9.2
-desired version: 3.13.2
-
-###### Notify maintainers
-
-maintainers: @veprbl
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142754
+This could avoid the minimum chunk size assumption by taking something like `chunk_to_check[-max_match_size:]` instead of `chunk`. Also, `prev_chunk` should probably be renamed to something like `search_buffer`.
