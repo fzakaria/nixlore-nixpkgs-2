@@ -1,56 +1,40 @@
-From: "Dylan Baker" <dylan@pnwbakers.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] manuskript: Add a .desktop file
-Date: Sun, 24 Oct 2021 05:04:15 +0000
-Message-ID: <142710.patch.4fe974795d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <142710@nixpkgs.nixlore.dev>
-References: <142710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soupault: 3.1.0 -> 3.2.0
+Date: Sun, 24 Oct 2021 05:44:01 +0000
+Message-ID: <142711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142710/commits/4fe974795d6ab04428d6ef3e71cdd5e8f75130c8
-X-GitHub-Login: dcbaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142711
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/manuskript/default.nix            | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
-index 2ab89296fd01..2c27ff3b3723 100644
---- a/pkgs/applications/editors/manuskript/default.nix
-+++ b/pkgs/applications/editors/manuskript/default.nix
-@@ -1,4 +1,4 @@
--{ lib, zlib, fetchFromGitHub, python3Packages, wrapQtAppsHook }:
-+{ lib, zlib, fetchFromGitHub, python3Packages, wrapQtAppsHook, makeDesktopItem }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "manuskript";
-@@ -28,11 +28,22 @@ python3Packages.buildPythonApplication rec {
- 
-   buildPhase = "";
- 
--  installPhase = ''
--    mkdir -p $out/share/${pname}
--    cp -av  bin/ i18n/ libs/ manuskript/ resources/ icons/ $out
--    cp -r sample-projects/ $out/share/${pname}
--  '';
-+  installPhase = (
-+    let
-+      desktopItem = makeDesktopItem {
-+        name = "Manuskript";
-+        exec = "manuskript";
-+        desktopName = "Manuskript";
-+        genericName = "Manuskript";
-+        categories = "Office;";
-+      };
-+    in
-+      ''
-+        mkdir -p $out/share/${pname}
-+        cp -av  bin/ i18n/ libs/ manuskript/ resources/ icons/ $out
-+        cp -a ${desktopItem}/share/applications $out/share
-+        cp -r sample-projects/ $out/share/${pname}
-+      '');
- 
-   postFixup = ''
-     wrapQtApp $out/bin/manuskript
+https://github.com/dmbaturin/soupault/releases/tag/3.2.0
+
+~~Currently this appears to be blocked by [lambdasoup](https://github.com/NixOS/nixpkgs/blob/a0dbe47318bbab7559ffbfa7c4872a517833409f/pkgs/development/ocaml-modules/lambdasoup/default.nix) upgrading to `0.7.3` ([this](https://github.com/dmbaturin/soupault/commit/9a60b5aa22b562f721ba151dbcff918eb383bb7b#diff-efdd5172f3ea4161150198b9ae6eeb6034285f937a4b8e6a02c46ca8adbc7869) commit) though. @vbgl what does upgrading that library entail? I can only assume this could possibly break things downstream and I'm not well-versed in the OCaml community.~~
+
+Depends on: #142720
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142711
+base-commit: a37334b1ddb367e728267fe1e24a18d8920d6f36
