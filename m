@@ -1,20 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove toplevel `system` attr
-Date: Sun, 24 Oct 2021 20:25:48 +0000
-Message-ID: <142616.rc735166037@nixpkgs.nixlore.dev>
-In-Reply-To: <142616.rc735131068@nixpkgs.nixlore.dev>
-References: <142616@nixpkgs.nixlore.dev> <142616.rc735131068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.httpgd: fix build time dependency cairo
+Date: Sun, 24 Oct 2021 20:26:14 +0000
+Message-ID: <142752.c950389474@nixpkgs.nixlore.dev>
+In-Reply-To: <142752@nixpkgs.nixlore.dev>
+References: <142752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142616#discussion_r735166037
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142752#issuecomment-950389474
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchurl, fetchzip, system ? stdenv.targetPlatform }:
-> +{ lib, stdenv, fetchurl, fetchzip, system ? stdenv.targetPlatform.system }:
-
-And should be host too, I bet.
+Hmm that didn't work cleanly, can you make a new branch off r-updates and cherry pick it across?
