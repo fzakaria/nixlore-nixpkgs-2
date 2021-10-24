@@ -1,8 +1,8 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [21.05] nixos/bookstack: fix error message output
-Date: Sun, 24 Oct 2021 09:58:46 +0000
-Message-ID: <142722.closed.1635069526@nixpkgs.nixlore.dev>
+Date: Sun, 24 Oct 2021 09:58:49 +0000
+Message-ID: <142722.reopened.1635069529@nixpkgs.nixlore.dev>
 In-Reply-To: <142722@nixpkgs.nixlore.dev>
 References: <142722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
