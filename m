@@ -1,34 +1,37 @@
 From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/lib: add utility to check for referenced shells in a nixos config
-Date: Sun, 24 Oct 2021 12:02:34 +0000
-Message-ID: <142737.patch.3b0f110c5d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/fish: enable by default if used as users.users.<name>.shell
+Date: Sun, 24 Oct 2021 12:02:35 +0000
+Message-ID: <142737.patch.57ed0e4758ed@nixpkgs.nixlore.dev>
 In-Reply-To: <142737@nixpkgs.nixlore.dev>
 References: <142737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142737/commits/3b0f110c5d22224f0c55bff78e3ff3fa55f3b8e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142737/commits/57ed0e4758ed6a1a9565519afb025a969d21ce8d
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/utils.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/programs/fish.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 439b627dc385..9fa01733b287 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -54,6 +54,11 @@ rec {
-     else
-       shell;
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 8dd7101947fa..e29ef646abcc 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
  
-+  # Check if the shellName appears as pname of a shell set in users.users of the given config
-+  usedAsShell = shellName: config:
-+    any (s: shellName == (s.pname or null))
-+      (mapAttrsToList (_: getAttr "shell") config.users.users);
-+
-   /* Recurse into a list or an attrset, searching for attrs named like
-      the value of the "attr" parameter, and return an attrset where the
-      names are the corresponding jq path where the attrs were found and
+ with lib;
+ 
+@@ -48,7 +48,7 @@ in
+     programs.fish = {
+ 
+       enable = mkOption {
+-        default = false;
++        default = utils.usedAsShell "fish" config;
+         description = ''
+           Whether to configure fish as an interactive shell.
+         '';
