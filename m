@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-collect-garbage -d fails when the disk is full (disk is out of free space)
-Date: Fri, 22 Oct 2021 10:07:53 +0000
-Message-ID: <107688.c949479794@nixpkgs.nixlore.dev>
-In-Reply-To: <107688@nixpkgs.nixlore.dev>
-References: <107688@nixpkgs.nixlore.dev>
+Subject: Re: Add a basic network connectivity test for systemd-resolved to prevent bugs like #107537 from being merged into the unstable channel
+Date: Sun, 24 Oct 2021 12:20:43 +0000
+Message-ID: <107608.c950315158@nixpkgs.nixlore.dev>
+In-Reply-To: <107608@nixpkgs.nixlore.dev>
+References: <107608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107688#issuecomment-949479794
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107608#issuecomment-950315158
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Still exists
