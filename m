@@ -1,27 +1,21 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
-Date: Sun, 24 Oct 2021 16:25:46 +0000
-Message-ID: <141264.rc735141009@nixpkgs.nixlore.dev>
-In-Reply-To: <141264.rc735130469@nixpkgs.nixlore.dev>
-References: <141264@nixpkgs.nixlore.dev> <141264.rc735130469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: disable MemoryDenyWriteExecute for pkgs.openresty
+Date: Sun, 24 Oct 2021 17:01:09 +0000
+Message-ID: <141408.c950358534@nixpkgs.nixlore.dev>
+In-Reply-To: <141408@nixpkgs.nixlore.dev>
+References: <141408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r735141009
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141408#issuecomment-950358534
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/update.sh b/pkgs/applications/networking/instant-messengers/jami/update.sh
-> @@ -0,0 +1,47 @@
-> [...]
-> +echo -e "Common args for FFmpeg:\n${ffmpeg_args_common}\n"
-> +printf "%s\n" ${ffmpeg_args_common} > "$config_dir/ffmpeg_args_common"
-> +
-> +ffmpeg_args_linux1=$(sed -n '/ifdef HAVE_LINUX/,/ifdef HAVE_ANDROID/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
-> +ffmpeg_args_linux2=$(sed -n '/# Desktop Linux/,/i386 x86_64/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
-> +echo -e "Linux args for FFmpeg:\n${ffmpeg_args_linux1}\n${ffmpeg_args_linux2}\n"
-> +printf "%s\n" ${ffmpeg_args_linux1} > "$config_dir/ffmpeg_args_linux"
-> +printf "%s\n" ${ffmpeg_args_linux2} >> "$config_dir/ffmpeg_args_linux"
+**Reminder: Please review!**
 
-Done. Thanks!
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
