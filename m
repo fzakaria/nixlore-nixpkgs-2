@@ -1,25 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: init moosefs module and test
-Date: Sat, 23 Oct 2021 12:24:43 +0000
-Message-ID: <140891.rc734964615@nixpkgs.nixlore.dev>
-In-Reply-To: <140891.rc734961579@nixpkgs.nixlore.dev>
-References: <140891@nixpkgs.nixlore.dev> <140891.rc734961579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.powerlineMemSegment: kebab-case
+Date: Sun, 24 Oct 2021 17:05:56 +0000
+Message-ID: <141010.c950359215@nixpkgs.nixlore.dev>
+In-Reply-To: <141010@nixpkgs.nixlore.dev>
+References: <141010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140891#discussion_r734964615
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141010#issuecomment-950359215
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-> @@ -222,6 +222,13 @@
->            <link linkend="opt-services.moonraker.enable">moonraker</link>.
->          </para>
->        </listitem>
-> +      <listitem>
-> +        <para>
-> +          <link xlink:href="https://moosefs.com">moosefs</link>, fault
-> +          tolerant petabyte distributed file system Available ass
+Result of `nixpkgs-review pr 141010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Haha, yes. Good catch.
+  2 packages built:
+
+- python38Packages.powerline-mem-segment
+- python39Packages.powerline-mem-segment
