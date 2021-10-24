@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reimeri" <reimeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dunst: 1.6.1 -> 1.7.0
-Date: Sun, 24 Oct 2021 14:27:00 +0000
-Message-ID: <142716.rc735126665@nixpkgs.nixlore.dev>
-In-Reply-To: <142716.patch.99cfa6cff8ef@nixpkgs.nixlore.dev>
-References: <142716@nixpkgs.nixlore.dev> <142716.patch.99cfa6cff8ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] unison-ucm: M2g -> M2j
+Date: Sun, 24 Oct 2021 14:29:06 +0000
+Message-ID: <142751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142716#discussion_r735126665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142751
+X-GitHub-Login: reimeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
-> @@ -7,13 +7,13 @@
-> [...]
->      owner = "dunst-project";
->      repo = "dunst";
->      rev = "v${version}";
-> -    sha256 = "0lga1kj2vjbj9g9rl93nivngjmk5fkxdxwal8w96x9whwk9jvdga";
-> +    sha256 = "sha256-BWbvGetXXCXbfPRY+u6gEfzBmX8PLSnI6a5vfCByiC0=";
->    };
->  
->    nativeBuildInputs = [ perl pkg-config which systemd makeWrapper ];
+###### Motivation for this change
+Version update and small changes to make included documentation explorer work.
 
-please remove gtk3
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142751
+base-commit: 204478139070268b35604f1475e5138a31f5aae9
