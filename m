@@ -1,24 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc11: 11.1.0 -> 11.2.0
-Date: Sun, 24 Oct 2021 16:42:44 +0000
-Message-ID: <142684.rc735142771@nixpkgs.nixlore.dev>
-In-Reply-To: <142684.rc735141422@nixpkgs.nixlore.dev>
-References: <142684@nixpkgs.nixlore.dev> <142684.rc735141422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] altair-graphql-client: 4.0.2 -> 4.1.0
+Date: Sun, 24 Oct 2021 16:42:57 +0000
+Message-ID: <142753.c950355972@nixpkgs.nixlore.dev>
+In-Reply-To: <142753@nixpkgs.nixlore.dev>
+References: <142753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142684#discussion_r735142771
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142753#issuecomment-950355972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-> @@ -78,9 +78,7 @@ let majorVersion = "11";
->        })
->  
->        # Obtain latest patch with ../update-mcfgthread-patches.sh
-> -      ++ optional (!crossStageStatic && targetPlatform.isMinGW) ./Added-mcf-thread-model-support-from-mcfgthread.patch
-> -
-> -      ++ [ ../libsanitizer-no-cyclades.patch ];
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-The file is still referenced from `gcc/10/default.nix`.  (I think that's what was meant by the question.)
+Result of `nixpkgs-review pr 142753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- altair
