@@ -1,31 +1,39 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Apply suggestions from code review
-Date: Sun, 24 Oct 2021 20:08:19 +0000
-Message-ID: <142778.patch.18f515bee79e@nixpkgs.nixlore.dev>
-In-Reply-To: <142778@nixpkgs.nixlore.dev>
-References: <142778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pylgnetcast: init at 0.3.4
+Date: Sun, 24 Oct 2021 20:10:01 +0000
+Message-ID: <142779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778/commits/18f515bee79e3145f75b8a8831e3ce674dad93ad
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142779
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: markuskowa <markus.kowalewski@gmail.com>
----
- nixos/modules/system/boot/binfmt.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+A Python 3 library and command line tool to control LG Smart TV running NetCast 3.0 (LG Smart TV models released in 2012) and NetCast 4.0 (LG Smart TV models released in 2013) via TCP/IP.
 
-diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index fe6a4e071605..fdb4d0e4c7fb 100644
---- a/nixos/modules/system/boot/binfmt.nix
-+++ b/nixos/modules/system/boot/binfmt.nix
-@@ -249,7 +249,6 @@ in {
-           List of systems to emulate. Will also configure Nix to
-           support your new systems.
-           Warning: the builder can execute all emulated systems within the same build, which introduces impurities in the case of cross compilation.
--          In case of cross compilation this introduces impurity.
-         '';
-         type = types.listOf types.str;
-       };
+https://github.com/Drafteed/python-lgnetcast
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142779
+base-commit: 1f896854526d3e89ae5f413c930bcd3db7db35b4
