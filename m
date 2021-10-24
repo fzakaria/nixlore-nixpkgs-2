@@ -1,36 +1,80 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/mosquitto: restore checkPasswords=false from old module, add module doc chapter
-Date: Sun, 24 Oct 2021 17:40:45 +0000
-Message-ID: <142765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/mosquitto: refactor test a little
+Date: Sun, 24 Oct 2021 17:40:46 +0000
+Message-ID: <142765.patch.81175b442f4e@nixpkgs.nixlore.dev>
+In-Reply-To: <142765@nixpkgs.nixlore.dev>
+References: <142765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142765/commits/81175b442f4e4e3c9c8aa807b92047f73647458e
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the old module allowed omission of password checks (by not setting a password_file), the new module accidentally lost that feature. restore it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142765
-base-commit: 69b01e3a22323098cf3b000f1d706e559fc8ecb6
+ nixos/tests/mosquitto.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/tests/mosquitto.nix b/nixos/tests/mosquitto.nix
+index eb47e97ba04b..bcca5372eaef 100644
+--- a/nixos/tests/mosquitto.nix
++++ b/nixos/tests/mosquitto.nix
+@@ -136,9 +136,8 @@ in {
+     def publish(args, user, topic="${topic}", port=${toString port}):
+         return "{} {}".format(mosquitto_cmd("pub", user, topic, port), args)
+ 
+-
+     def subscribe(args, user, topic="${topic}", port=${toString port}):
+-        return "{} -C 1 {}".format(mosquitto_cmd("sub", user, topic, port), args)
++        return "{} -W 5 -C 1 {}".format(mosquitto_cmd("sub", user, topic, port), args)
+ 
+     def parallel(*fns):
+         from threading import Thread
+@@ -150,17 +149,15 @@ in {
+     start_all()
+     server.wait_for_unit("mosquitto.service")
+ 
+-    def check_passwords():
++    with subtest("check passwords"):
+         client1.succeed(publish("-m test", "password_store"))
+         client1.succeed(publish("-m test", "password_file"))
+         client1.succeed(publish("-m test", "hashed_store"))
+         client1.succeed(publish("-m test", "hashed_file"))
+ 
+-    check_passwords()
+-
+-    def check_acl():
++    with subtest("check acl"):
+         client1.succeed(subscribe("", "reader", topic="$SYS/#"))
+-        client1.fail(subscribe("-W 5", "writer", topic="$SYS/#"))
++        client1.fail(subscribe("", "writer", topic="$SYS/#"))
+ 
+         parallel(
+             lambda: client1.succeed(subscribe("-i 3688cdd7-aa07-42a4-be22-cb9352917e40", "reader")),
+@@ -170,15 +167,13 @@ in {
+             ])
+ 
+         parallel(
+-            lambda: client1.fail(subscribe("-W 5 -i 24ff16a2-ae33-4a51-9098-1b417153c712", "reader")),
++            lambda: client1.fail(subscribe("-i 24ff16a2-ae33-4a51-9098-1b417153c712", "reader")),
+             lambda: [
+                 server.wait_for_console_text("24ff16a2-ae33-4a51-9098-1b417153c712"),
+                 client2.succeed(publish("-m test", "reader"))
+             ])
+ 
+-    check_acl()
+-
+-    def check_tls():
++    with subtest("check tls"):
+         client1.succeed(
+             subscribe(
+                 "--cafile ${snakeOil}/ca.crt "
+@@ -187,7 +182,5 @@ in {
+                 topic="$SYS/#",
+                 port=${toString tlsPort},
+                 user="no_such_user"))
+-
+-    check_tls()
+   '';
+ })
