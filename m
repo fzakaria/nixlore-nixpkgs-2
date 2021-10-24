@@ -1,24 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciiidoctor-web-pdf: init at 1.0.0-alpha.14
-Date: Sun, 24 Oct 2021 15:59:22 +0000
-Message-ID: <142727.rc735137904@nixpkgs.nixlore.dev>
-In-Reply-To: <142727.patch.aa6d2df82f34@nixpkgs.nixlore.dev>
-References: <142727@nixpkgs.nixlore.dev> <142727.patch.aa6d2df82f34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: 0.22.11 -> 0.23.2
+Date: Sun, 24 Oct 2021 16:11:21 +0000
+Message-ID: <142755.c950351428@nixpkgs.nixlore.dev>
+In-Reply-To: <142755@nixpkgs.nixlore.dev>
+References: <142755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142727#discussion_r735137904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142755#issuecomment-950351428
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/asciidoctor-web-pdf/default.nix b/pkgs/tools/typesetting/asciidoctor-web-pdf/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, fetchFromGitHub, makeWrapper, mkYarnPackage, chromium }:
-> +mkYarnPackage rec {
+Result of `nixpkgs-review pr 142755` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-{ lib, fetchFromGitHub, makeWrapper, mkYarnPackage, chromium }:
+  2 packages built:
 
-mkYarnPackage rec {
-```
+- mpd
+- mpd-small
