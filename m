@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bison: 3.7.6 -> 3.8.2
-Date: Sun, 24 Oct 2021 16:15:57 +0000
-Message-ID: <141210.merged.1635092157@nixpkgs.nixlore.dev>
-In-Reply-To: <141210@nixpkgs.nixlore.dev>
-References: <141210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: init 20211005.2.251ac7d
+Date: Sun, 24 Oct 2021 16:25:46 +0000
+Message-ID: <141264.rc735141009@nixpkgs.nixlore.dev>
+In-Reply-To: <141264.rc735130469@nixpkgs.nixlore.dev>
+References: <141264@nixpkgs.nixlore.dev> <141264.rc735130469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141264#discussion_r735141009
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3f4e74e04cfe645c10d3423fa3e642491f16982a.
+> diff --git a/pkgs/applications/networking/instant-messengers/jami/update.sh b/pkgs/applications/networking/instant-messengers/jami/update.sh
+> @@ -0,0 +1,47 @@
+> [...]
+> +echo -e "Common args for FFmpeg:\n${ffmpeg_args_common}\n"
+> +printf "%s\n" ${ffmpeg_args_common} > "$config_dir/ffmpeg_args_common"
+> +
+> +ffmpeg_args_linux1=$(sed -n '/ifdef HAVE_LINUX/,/ifdef HAVE_ANDROID/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
+> +ffmpeg_args_linux2=$(sed -n '/# Desktop Linux/,/i386 x86_64/p' ${ffmpeg_rules} | sed -n -E 's/.*(--[0-9a-z=_-]+).*/\1/p')
+> +echo -e "Linux args for FFmpeg:\n${ffmpeg_args_linux1}\n${ffmpeg_args_linux2}\n"
+> +printf "%s\n" ${ffmpeg_args_linux1} > "$config_dir/ffmpeg_args_linux"
+> +printf "%s\n" ${ffmpeg_args_linux2} >> "$config_dir/ffmpeg_args_linux"
+
+Done. Thanks!
