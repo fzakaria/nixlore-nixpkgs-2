@@ -1,35 +1,34 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Shells autoenable
-Date: Sun, 24 Oct 2021 12:02:33 +0000
-Message-ID: <142737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/lib: add utility to check for referenced shells in a nixos config
+Date: Sun, 24 Oct 2021 12:02:34 +0000
+Message-ID: <142737.patch.3b0f110c5d22@nixpkgs.nixlore.dev>
+In-Reply-To: <142737@nixpkgs.nixlore.dev>
+References: <142737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142737/commits/3b0f110c5d22224f0c55bff78e3ff3fa55f3b8e6
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix #127924 and generally improve user experience in this regard
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142737
-base-commit: e83a6a94fae214005e1e84551fe06e2b375ae56d
+ nixos/lib/utils.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index 439b627dc385..9fa01733b287 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -54,6 +54,11 @@ rec {
+     else
+       shell;
+ 
++  # Check if the shellName appears as pname of a shell set in users.users of the given config
++  usedAsShell = shellName: config:
++    any (s: shellName == (s.pname or null))
++      (mapAttrsToList (_: getAttr "shell") config.users.users);
++
+   /* Recurse into a list or an attrset, searching for attrs named like
+      the value of the "attr" parameter, and return an attrset where the
+      names are the corresponding jq path where the attrs were found and
