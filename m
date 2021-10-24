@@ -1,27 +1,30 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: init at 0.5.5
-Date: Sun, 24 Oct 2021 23:25:52 +0000
-Message-ID: <142772.rc735186382@nixpkgs.nixlore.dev>
-In-Reply-To: <142772.patch.f640192affef@nixpkgs.nixlore.dev>
-References: <142772@nixpkgs.nixlore.dev> <142772.patch.f640192affef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 4.5 -> 4.7
+Date: Sun, 24 Oct 2021 23:29:23 +0000
+Message-ID: <142788.rc735186807@nixpkgs.nixlore.dev>
+In-Reply-To: <142788.patch.0a0795ee9ed9@nixpkgs.nixlore.dev>
+References: <142788@nixpkgs.nixlore.dev> <142788.patch.0a0795ee9ed9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142772#discussion_r735186382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142788#discussion_r735186807
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+> @@ -9,13 +9,13 @@ let
 > [...]
-> +    ++ lib.optional enableOpenMp "-DZFP_WITH_OPENMP=ON"
-> +    ++ lib.optional enablePython "-DBUILD_ZFPY=ON"
-> +    ++ (if enableUtilities then [ "-DBUILD_UTILITIES=ON" ] else [ "-DBUILD_UTILITIES=OFF" ]);
-> +
-> +  # makeFlags = lib.optional stdenv.isDarwin "LDFLAGS=-Wl,-install_name,$(out)/lib/libzfp.${version}.dylib";
-> +
-> +  preConfigure = ''
-> +    export cmakeFlags="-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=$out/bin -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=$out/lib -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$out/lib $cmakeFlags"
+> +  version = "4.7";
+>  
+>    src = fetchFromGitHub {
+>      owner = "spaam";
+>      repo = "svtplay-dl";
+>      rev = version;
+> -    sha256 = "sha256-TiJWy5WU1VsseodfgfemAsUc5/hDwSlM03ITRYTvJbg=";
+> +    sha256 = "19ajm4bf7knnchggfbajx0c29q4sj8ffsvqmgizgsjdz48ppx2yf";
 
-cmakeFlags should be put outside preConfigure
+Use SRI format.
+```suggestion
+    sha256 = "sha256-zot+LyK/Sf1+fBVv7RySmuAkGOhSLfceZNbO4xapUqU=";
+```
