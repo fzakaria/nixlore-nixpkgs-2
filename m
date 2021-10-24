@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Indigenous-desktop : an IndieWeb sites reader
-Date: Sat, 23 Oct 2021 23:45:37 +0000
-Message-ID: <133505.c950232962@nixpkgs.nixlore.dev>
-In-Reply-To: <133505@nixpkgs.nixlore.dev>
-References: <133505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebot: 4.9.3 -> 4.9.4
+Date: Sun, 24 Oct 2021 12:03:30 +0000
+Message-ID: <133067.c950312162@nixpkgs.nixlore.dev>
+In-Reply-To: <133067@nixpkgs.nixlore.dev>
+References: <133067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133505#issuecomment-950232962
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133067#issuecomment-950312162
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the [gist](https://gist.github.com/WolfangAukang/bb46618865a270a487ba296732ddf33e) with what has been done so far.
+Successfully created backport PR #142738 for `release-21.05`.
