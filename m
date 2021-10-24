@@ -1,37 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.casbin: 1.9.2 -> 1.9.3
-Date: Sun, 24 Oct 2021 17:41:14 +0000
-Message-ID: <142766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.simpleeval: 0.9.10 -> 0.9.11
+Date: Sun, 24 Oct 2021 17:41:15 +0000
+Message-ID: <142766.patch.96df36bb1f08@nixpkgs.nixlore.dev>
+In-Reply-To: <142766@nixpkgs.nixlore.dev>
+References: <142766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142766/commits/96df36bb1f08e1d6598d9f1edf4d1959a79802ee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.9.3
-
-Change log: https://github.com/casbin/pycasbin/releases/tag/v1.9.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142766
-base-commit: 69b01e3a22323098cf3b000f1d706e559fc8ecb6
+ .../python-modules/simpleeval/default.nix     | 39 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/simpleeval/default.nix b/pkgs/development/python-modules/simpleeval/default.nix
+index cb6f50fdd287..6467dc964ef3 100644
+--- a/pkgs/development/python-modules/simpleeval/default.nix
++++ b/pkgs/development/python-modules/simpleeval/default.nix
+@@ -1,16 +1,37 @@
+-{ lib, fetchPypi, buildPythonPackage }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "simpleeval";
+-  version = "0.9.10";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1skvl467kj83rzkhk01i0wm8m5vmh6j5znrfdizn6r18ii45a839";
++  version = "0.9.11";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "danthedeckie";
++    repo = pname;
++    rev = version;
++    sha256 = "111w76mahbf3lm2p72dkqp5fhwg7nvnwm4l078dgsgkixssjazi7";
+   };
+-  meta = {
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pytestFlagsArray = [
++    "test_simpleeval.py"
++  ];
++
++  pythonImportsCheck = [
++    "simpleeval"
++  ];
++
++  meta = with lib; {
++    description = "Simple, safe single expression evaluator library";
+     homepage = "https://github.com/danthedeckie/simpleeval";
+-    description = "A simple, safe single expression evaluator library";
+-    maintainers = with lib.maintainers; [ johbo ];
+-    license = lib.licenses.mit;
++    license = licenses.mit;
++    maintainers = with maintainers; [ johbo ];
+   };
+ }
