@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] evscript: git-47f86f0 -> unstable-2021-06-16
-Date: Tue, 19 Oct 2021 08:45:57 +0000
-Message-ID: <127621.merged.1634633157@nixpkgs.nixlore.dev>
-In-Reply-To: <127621@nixpkgs.nixlore.dev>
-References: <127621@nixpkgs.nixlore.dev>
+Subject: Re: Shells installed via Nix are not included in `/etc/shells`
+Date: Sun, 24 Oct 2021 11:27:41 +0000
+Message-ID: <127924.c950306937@nixpkgs.nixlore.dev>
+In-Reply-To: <127924@nixpkgs.nixlore.dev>
+References: <127924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-950306937
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4c2aaab6f116a876e89c88b2bd024da0a5a6763.
+> I guess we should somehow make sure that if we set a shell for an user the corresponding `programs.${shell}.enable` is `true` also which seems like a better solution than just adding the package to `systemPackages`. However, this is probably not easy to solve in a clean fashion.
+
+Can't the nixos modules for shells just look at the `shell` attribute of all users, and then default to true if a user has the shell set?
