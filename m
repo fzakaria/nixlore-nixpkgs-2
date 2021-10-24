@@ -1,31 +1,19 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphor
-Date: Sun, 24 Oct 2021 01:16:52 +0000
-Message-ID: <142459.c950241970@nixpkgs.nixlore.dev>
-In-Reply-To: <142459@nixpkgs.nixlore.dev>
-References: <142459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 0.21.1 -> 0.23.1
+Date: Sun, 24 Oct 2021 02:25:00 +0000
+Message-ID: <142297.c950248795@nixpkgs.nixlore.dev>
+In-Reply-To: <142297@nixpkgs.nixlore.dev>
+References: <142297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142459#issuecomment-950241970
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142297#issuecomment-950248795
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, my issue building this application is getting the correct GTK libraries to make it work. The issue I get is:
-```
-Traceback (most recent call last):
-  File "/nix/store/1vx6ahfiv5l1q2p5p8nls4fgmicm9jnc-gaphor-2.6.5/bin/..gaphor-wrapped-wrapped", line 6, in <module>
-    from gaphor.ui import main
-  File "/nix/store/1vx6ahfiv5l1q2p5p8nls4fgmicm9jnc-gaphor-2.6.5/lib/python3.9/site-packages/gaphor/__init__.py", line 13, in <module>
-    gi.require_version("GtkSource", gtk_source_version)
-  File "/nix/store/x0wvq97rkzlcflzhmny0b4y762154jn7-python3.9-pygobject-3.42.0/lib/python3.9/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace GtkSource not available
-```
-Right now I'm using:
-- NativeBuildInputs: gobject-introspection and wrapGAppsHook
-- BuildInputs: gtk3 and webkitgtk
-- strictDeps = false (avoids asking for PangoCairo)
-
-EDIT: Felt stupid. Was missing gtksourceview4
+Thanks for reporting!
+I've only got a darwin machine, I should have tested on linux.
+Checking for the build file, it is a matter of downloading the mini-dashboard before hand and including it in the build.
+https://github.com/meilisearch/MeiliSearch/blob/main/meilisearch-http/build.rs#L43
+I've added this to my to-do list.
