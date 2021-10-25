@@ -1,25 +1,27 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coqeal: master, add dependency
-Date: Mon, 25 Oct 2021 13:28:45 +0000
-Message-ID: <142858.rc735599304@nixpkgs.nixlore.dev>
-In-Reply-To: <142858.patch.488137e4926f@nixpkgs.nixlore.dev>
-References: <142858@nixpkgs.nixlore.dev> <142858.patch.488137e4926f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
+Date: Mon, 25 Oct 2021 13:29:47 +0000
+Message-ID: <142835.rc735600301@nixpkgs.nixlore.dev>
+In-Reply-To: <142835.rc735545531@nixpkgs.nixlore.dev>
+References: <142835@nixpkgs.nixlore.dev> <142835.rc735545531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142858#discussion_r735599304
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#discussion_r735600301
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
-> @@ -19,7 +20,9 @@ with lib; mkCoqDerivation {
->    release."1.0.3".sha256 = "0hc63ny7phzbihy8l7wxjvn3haxx8jfnhi91iw8hkq8n29i23v24";
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -23,10 +23,11 @@ let
+> [...]
+>        rev = "v${version}";
+> -      sha256 = "0pbc2j928jyffhdp4x5bkw68mqmx610qqhnb223vdzr0n2yj5y19";
+> +      sha256 = "5nSeyT1DhFsA76Dt3dqYfhfBYD+iTl34O3lVeH6+OVw=";
+>      };
 >  
->    extraBuildInputs = [ which ];
-> -  propagatedBuildInputs = [ mathcomp.algebra bignums paramcoq multinomials ];
-> +  propagatedBuildInputs =
-> +    [ mathcomp.algebra bignums paramcoq multinomials ]
-> +    ++ (if version == "master" then [ mathcomp-real-closed ] else []);
+> -    patches = [ ./fix-paths.patch ];
+> +    # Hardcoded /bin/rm instead of a simple rm
+> +    patches = [ ./autotools.patch ];
 
-please add `real-closed` no matter what
+patches are preferred for complex changes which take complex sed commands but here we are just replacing /bin/rm with rm which can be done with a simple command.
