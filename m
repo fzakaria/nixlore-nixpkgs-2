@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtile doesn't restart because the patch was removed
-Date: Mon, 25 Oct 2021 02:59:48 +0000
-Message-ID: <139568.c950481942@nixpkgs.nixlore.dev>
-In-Reply-To: <139568@nixpkgs.nixlore.dev>
-References: <139568@nixpkgs.nixlore.dev>
+Subject: Re: hadoop doesn't build: can't find file to patch at input line 16
+Date: Mon, 25 Oct 2021 05:45:59 +0000
+Message-ID: <139690.c950549888@nixpkgs.nixlore.dev>
+In-Reply-To: <139690@nixpkgs.nixlore.dev>
+References: <139690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139568#issuecomment-950481942
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139690#issuecomment-950549888
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm okay with doing minor patches like that. It was just before were were modifying the entry point significantly.
-
-But I'm also not a qtile user, was just trying to get qtile to a more recent version.
-
-If you want to create a PR, I'll be happy to review it.
+The patch is out of date, I fix this issues in: https://github.com/VergeDX/config-nixpkgs/commit/dfd6f027f886dbb94252e31dc586b05fbd59337e.
