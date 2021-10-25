@@ -1,19 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "kibana update nodejs 10 -> 14"
-Date: Mon, 25 Oct 2021 10:10:31 +0000
-Message-ID: <142828.c950757016@nixpkgs.nixlore.dev>
-In-Reply-To: <142828@nixpkgs.nixlore.dev>
-References: <142828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
+Date: Mon, 25 Oct 2021 10:11:02 +0000
+Message-ID: <142747.rc735453728@nixpkgs.nixlore.dev>
+In-Reply-To: <142747.rc735420921@nixpkgs.nixlore.dev>
+References: <142747@nixpkgs.nixlore.dev> <142747.rc735420921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142828#issuecomment-950757016
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#discussion_r735453728
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You're right actually. No logs whatsoever on start.
-> I guess, I had the logs from before the upgrade and confused them with the logs from after the upgrade.
-> Thank you for catching this!
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -582,24 +582,35 @@ def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+> [...]
+> +        while True:
+> +            # This receives up to 4096 bytes from the socket
+> +            chunk = self.shell.recv(4096)
+> +
+> +            decoded = chunk.decode()
+> +            print(f"c={decoded}")
+> +            output_buffer += [decoded]
+> +            if decoded[-1] == "\n":
 
-Thanks for the sanity check and the quick merge!
+Also, the exit code is won't be printed before this method returns, so lgtm.
