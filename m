@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Conduit
-Date: Sun, 24 Oct 2021 18:06:15 +0000
-Message-ID: <124435.rc735151385@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 17:03:16 +0000
+Message-ID: <124435.rc735795527@nixpkgs.nixlore.dev>
 In-Reply-To: <124435.rc701223074@nixpkgs.nixlore.dev>
 References: <124435@nixpkgs.nixlore.dev> <124435.rc701223074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r735151385
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r735795527
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        enable = mkDefault true;
 > +        virtualHosts.${cfg.settings.global.server_name} = {
 
-@ptsn I've discussed with some more people, and came to the conclusion that the nginx setup is not a good fit here, not in its current form and probably also not in any other. I think such a code would be better located as part of the documentation (as done for the Synapse module).
+Removing the support would also mean rewriting the tests and implementing the exact same functionality only there since conduit will **not** function without a tls terminator.
+
+Furthermore the place to discuss arguments pro ant contra of including elements in the module is here. If people want to chime in, they are more than welcome to do so but just mentioning the result of a conversation without any arguments is not basis for a technical discussion.
