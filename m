@@ -1,41 +1,53 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] matomo: add vendor/matomo/matomo-php-tracker/run_tests.sh to filesToFIx
-Date: Mon, 25 Oct 2021 00:49:39 +0000
-Message-ID: <142803.patch.69a54df996d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] matomo: 4.4.1 -> 4.5.0
+Date: Mon, 25 Oct 2021 00:49:40 +0000
+Message-ID: <142803.patch.951e9002edd8@nixpkgs.nixlore.dev>
 In-Reply-To: <142803@nixpkgs.nixlore.dev>
 References: <142803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142803/commits/69a54df996d11498a86458780ca08917ab112d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142803/commits/951e9002edd8bc53018fa46d52ddfca9e3a8f7f0
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add log message about missing files
 ---
- pkgs/servers/web-apps/matomo/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/web-apps/matomo/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 673b5bbc3b2d..c0d5b27e0e2c 100644
+index c0d5b27e0e2c..ad8dc85f70fa 100644
 --- a/pkgs/servers/web-apps/matomo/default.nix
 +++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -77,7 +77,7 @@ let
-           "vendor/leafo/lessphp/package.sh"
+@@ -3,16 +3,16 @@
+ let
+   versions = {
+     matomo = {
+-      version = "4.4.1";
+-      sha256 = "0y8ljdj97znvd3hkkr7s6s9k8m93agw3z9cfw1azzaxgc46akfcl";
++      version = "4.5.0";
++      sha256 = "sha256-OyjdzY+ENYxOTVjDLjj2unJbpaGODIH2I5Acmt45HDA=";
+     };
+ 
+     matomo-beta = {
+-      version = "4.4.1";
++      version = "4.6.0";
+       # `beta` examples: "b1", "rc1", null
+-      # TOOD when updating: use null if stable version is >= latest beta or release candidate
+-      beta = null;
+-      sha256 = "0y8ljdj97znvd3hkkr7s6s9k8m93agw3z9cfw1azzaxgc46akfcl";
++      # when updating: use null if stable version is >= latest beta or release candidate
++      beta = "b2";
++      sha256 = "sha256-7p/ZPtr5a/tBjrM27ILF3rNfxDIWuzWKCXNom3HlyL8=";
+     };
+   };
+   common = pname: { version, sha256, beta ? null }:
+@@ -74,7 +74,6 @@ let
+           "misc/composer/clean-xhprof.sh"
+           "misc/cron/archive.sh"
+           "plugins/Installation/FormDatabaseSetup.php"
+-          "vendor/leafo/lessphp/package.sh"
            "vendor/pear/archive_tar/sync-php4"
            "vendor/szymach/c-pchart/coverage.sh"
--          # drupal_test.sh does not exist in 3.12.0-b3; added for 3.13.0
-+          "vendor/matomo/matomo-php-tracker/run_tests.sh"
-           "vendor/twig/twig/drupal_test.sh"
-         ];
- 
-@@ -92,6 +92,8 @@ let
-               length="$(wc -c "$f" | cut -d' ' -f1)"
-               hash="$(md5sum "$f" | cut -d' ' -f1)"
-               sed -i "s:\\(\"$f\"[^(]*(\\).*:\\1\"$length\", \"$hash\"),:g" config/manifest.inc.php
-+            else
-+              echo "INFO(files-to-fix): $f does not exist in this version"
-             fi
-           done
-           popd > /dev/null
+           "vendor/matomo/matomo-php-tracker/run_tests.sh"
