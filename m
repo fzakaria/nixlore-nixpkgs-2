@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "coreutils: 8.32 -> 9.0" for darwin only
-Date: Mon, 25 Oct 2021 13:33:59 +0000
-Message-ID: <142836.merged.1635168839@nixpkgs.nixlore.dev>
-In-Reply-To: <142836@nixpkgs.nixlore.dev>
-References: <142836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openfortivpn: fix on darwin
+Date: Mon, 25 Oct 2021 13:36:22 +0000
+Message-ID: <142854.rc735606534@nixpkgs.nixlore.dev>
+In-Reply-To: <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
+References: <142854@nixpkgs.nixlore.dev> <142854.patch.d087b87ace5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142836
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142854#discussion_r735606534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 3db31260169ae2dfa3ac971f3f72c5aebfe784ad.
+> diff --git a/pkgs/tools/networking/openfortivpn/default.nix b/pkgs/tools/networking/openfortivpn/default.nix
+> @@ -1,9 +1,11 @@
+>  { stdenv, lib, fetchFromGitHub, autoreconfHook, pkg-config
+> -, openssl, ppp
+> +, openssl
+> +, ppp     ? null
+>  , systemd ? null }:
+
+```suggestion
+, ppp
+, systemd
+}:
+```
