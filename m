@@ -1,35 +1,38 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/35] vpnc: remove failglob
-Date: Mon, 25 Oct 2021 13:45:10 +0000
-Message-ID: <142860.patch.27a0c79a776d@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/35] stdenv: unpackPhase: add nullglob
+Date: Mon, 25 Oct 2021 13:45:11 +0000
+Message-ID: <142860.patch.c25a24ac2a75@nixpkgs.nixlore.dev>
 In-Reply-To: <142860@nixpkgs.nixlore.dev>
 References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/27a0c79a776d6b16f26bf38fffc9d6f5807786ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/c25a24ac2a759cc1a57b210ff7dc2c7fc668cab2
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/vpnc/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
-index f67d29f09d49..446fcb0c90f1 100644
---- a/pkgs/tools/networking/vpnc/default.nix
-+++ b/pkgs/tools/networking/vpnc/default.nix
-@@ -46,12 +46,6 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 1534bb5be3d2..f019dcee59ca 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -902,11 +902,15 @@ unpackPhase() {
+     # directory, then look below which directory got added.  Yeah,
+     # it's rather hacky.
+     local dirsBefore=""
++    shopt -u failglob
++    shopt -s nullglob
+     for i in *; do
+         if [ -d "$i" ]; then
+             dirsBefore="$dirsBefore $i "
+         fi
+     done
++    shopt -u nullglob
++    shopt -s failglob
  
-   postInstall = ''
--    for i in "$out/{bin,sbin}/"*
--    do
--      wrapProgram $i --prefix PATH :  \
--        "${nettools}/bin:${nettools}/sbin"
--    done
--
-     mkdir -p $out/share/doc/vpnc
-     cp README nortel.txt ChangeLog $out/share/doc/vpnc/
-   '';
+     # Unpack all source archives.
+     for i in $srcs; do
