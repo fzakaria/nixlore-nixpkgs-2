@@ -1,41 +1,64 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-petname: 1.1.1 -> 1.1.2
-Date: Mon, 25 Oct 2021 12:12:26 +0000
-Message-ID: <142849.patch.ce6a14f9d02d@nixpkgs.nixlore.dev>
-In-Reply-To: <142849@nixpkgs.nixlore.dev>
-References: <142849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.8 -> 0.36.9
+Date: Mon, 25 Oct 2021 12:14:48 +0000
+Message-ID: <142761.c950864152@nixpkgs.nixlore.dev>
+In-Reply-To: <142761@nixpkgs.nixlore.dev>
+References: <142761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142849/commits/ce6a14f9d02d326582a637855e5a79ee774e35b0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142761#issuecomment-950864152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/rust-petname/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 142761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/rust-petname/default.nix b/pkgs/tools/text/rust-petname/default.nix
-index 4a3c0f596cfb..f20a9e519de9 100644
---- a/pkgs/tools/text/rust-petname/default.nix
-+++ b/pkgs/tools/text/rust-petname/default.nix
-@@ -2,15 +2,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-petname";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "petname";
--    sha256 = "sha256-X1p9W+N0Nhh7CSh776ofzHmG0ayi5COLJjBncxmL8CM=";
-+    sha256 = "sha256-DfRWGwnWVJBcbW7aPEzgPd+gfldP+ypZlk8FcPZzp8g=";
-   };
- 
--  cargoSha256 = "sha256-jxN2EKLjf9yKkhZ4wsH72sNdk6UYAcCUrg4+qx75bWs=";
-+  cargoSha256 = "sha256-tCVJX8NcbT+6t2kDeCMfcSDaq3O89ycj08bxTmp3JHs=";
- 
-   meta = with lib; {
-     description = "Generate human readable random names";
+  46 packages built:
+
+- calibre
+- cinnamon.warpinator
+- cura
+- dpt-rp1-py
+- esphome
+- expliot
+- gnomecast
+- home-assistant
+- home-assistant-cli
+- mkchromecast
+- octoprint
+- platformio
+- python38Packages.PyChromecast
+- python38Packages.aioesphomeapi
+- python38Packages.aiohomekit
+- python38Packages.boschshcpy
+- python38Packages.devolo-home-control-api
+- python38Packages.envoy-reader
+- python38Packages.envoy-utils
+- python38Packages.hap-python
+- python38Packages.libpurecool
+- python38Packages.libsoundtouch
+- python38Packages.netdisco
+- python38Packages.openwebifpy
+- python38Packages.pyatv
+- python38Packages.python-miio
+- python38Packages.pyvizio
+- python38Packages.webthing
+- python38Packages.zeroconf
+- python39Packages.PyChromecast
+- python39Packages.aioesphomeapi
+- python39Packages.aiohomekit
+- python39Packages.boschshcpy
+- python39Packages.devolo-home-control-api
+- python39Packages.envoy-reader
+- python39Packages.envoy-utils
+- python39Packages.hap-python
+- python39Packages.libpurecool
+- python39Packages.libsoundtouch
+- python39Packages.netdisco
+- python39Packages.openwebifpy
+- python39Packages.pyatv
+- python39Packages.python-miio
+- python39Packages.pyvizio
+- python39Packages.webthing
+- python39Packages.zeroconf
