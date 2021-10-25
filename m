@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hadoop: package rewrite and module improvements
-Date: Mon, 25 Oct 2021 04:45:36 +0000
-Message-ID: <141143.rc735253201@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 04:46:15 +0000
+Message-ID: <141143.rc735253386@nixpkgs.nixlore.dev>
 In-Reply-To: <141143.rc735250919@nixpkgs.nixlore.dev>
 References: <141143@nixpkgs.nixlore.dev> <141143.rc735250919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r735253201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r735253386
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -          mv $out/*.txt $out/share/doc/hadoop/
 > +        for n in $(find $out/lib/${untarDir}/bin -type f ! -name "*.*"); do
 
-How about extended globing then https://www.linuxjournal.com/content/bash-extended-globbing
-`!(*.*)`
+You need to set (` shopt -s extglob`) before the expression.
