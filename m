@@ -1,56 +1,72 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: MTG Arena Tool
-Date: Mon, 25 Oct 2021 16:44:25 +0000
-Message-ID: <142257.c951109863@nixpkgs.nixlore.dev>
-In-Reply-To: <142257@nixpkgs.nixlore.dev>
-References: <142257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various cross improvements
+Date: Mon, 25 Oct 2021 16:50:12 +0000
+Message-ID: <142415.c951114161@nixpkgs.nixlore.dev>
+In-Reply-To: <142415@nixpkgs.nixlore.dev>
+References: <142415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142257#issuecomment-951109863
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#issuecomment-951114161
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case someone wants to tackle this one, this is what I've done so far:
+Result of `nixpkgs-review pr 142415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-{ lib, fetchurl, appimageTools }:
+  2 packages marked as broken and skipped:
 
-let
-  pname = "mtgatool-desktop";
-  version = "6.0.13";
-  name = "mtgatool-desktop-${version}";
-  src = fetchurl {
-    url = "https://github.com/mtgatool/mtgatool-desktop/releases/download/v${version}/${pname}-${version}.AppImage";
-    name = "mtgatool-desktop-${version}.AppImage";
-    sha256 = "sha256-LXP3wNxtdVsn4pzEd7ikzSN0nwLyl4xXPTPk2/fzqqg=";
-  };
+- cedille
+- octavePackages.vrml
 
-  appimageContents = appimageTools.extractType2 {
-    inherit name src;
-  };
+  1 package failed to build:
 
-in appimageTools.wrapType2 {
-  inherit name src;
+- gcl_2_6_13_pre
 
-  extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
+  45 packages built:
 
-  extraInstallCommands = ''
-    mv $out/bin/${name} $out/bin/${pname}
-    install -m 444 -D ${appimageContents}/mtgatool-desktop.desktop -t $out/share/applications
-    substituteInPlace $out/share/applications/mtgatool-desktop.desktop \
-      --replace 'Exec=AppRun' 'Exec=${pname}'
-    cp -r ${appimageContents}/usr/share/icons $out/share
-  '';
-
-
-  meta = with lib; {
-    description = "Collection browser, a deck tracker and a statistics manager for MTG Arena";
-    homepage = "mtgatool.com";
-    license = licenses.gpl3Only;
-    maintainers = with maintainers; [ wolfangaukang ];
-    platforms = [ "x86_64-linux" ];
-  };
-}
-```
+- aerc
+- afew
+- agda
+- alot
+- astroid
+- auctex
+- cask
+- cflow
+- cscope
+- emacs
+- fcitx-engines.m17n
+- fcitx5-m17n
+- framac
+- gcl
+- lieer (gmailieer)
+- i3status-rust
+- ibus-engines.m17n
+- ibus-engines.typing-booster
+- ibus-engines.typing-booster-unwrapped
+- idutils
+- libotf
+- m17n_db
+- m17n_lib
+- meli
+- mlterm
+- mozart (mozart-binary ,mozart2-binary)
+- mu
+- muchsync
+- neomutt
+- notmuch
+- notmuch-addrlookup
+- octavePackages.miscellaneous
+- pycflow2dot
+- pydb
+- python38Packages.alot
+- python38Packages.notmuch
+- python38Packages.notmuch2
+- python38Packages.pycflow2dot
+- python39Packages.notmuch
+- python39Packages.notmuch2
+- python39Packages.pycflow2dot
+- rtags
+- supercollider_scel
+- uim
+- why3
