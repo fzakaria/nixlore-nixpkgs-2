@@ -1,31 +1,45 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vscode-lldb: pin vsce version to fix build
-Date: Mon, 25 Oct 2021 12:31:10 +0000
-Message-ID: <142851.patch.1d1dd5ddfd30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] {timedoctor,hyperspace-cli}: mark as broken
+Date: Mon, 25 Oct 2021 12:31:11 +0000
+Message-ID: <142851.patch.55226a0d9e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <142851@nixpkgs.nixlore.dev>
 References: <142851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142851/commits/1d1dd5ddfd30049acb94a71689a5861addcf4e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142851/commits/55226a0d9e1c9ddb30114cbccb4ce96c045e2ff8
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/timedoctor/default.nix | 2 ++
+ pkgs/development/node-packages/default.nix      | 3 +++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json b/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
-index 1998d1e46a36..2e5670d3039d 100644
---- a/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
-+++ b/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
-@@ -15,7 +15,7 @@
-     "memory-streams": "^0.1.3",
-     "vscode-debugprotocol": "^1.47.0",
-     "vscode-debugadapter-testsupport": "^1.47.0",
--    "vsce": "^1.88.0",
-+    "vsce": "=1.88.0",
-     "webpack": "^5.37.1",
-     "webpack-cli": "^4.7.0",
-     "ts-loader": "^8.0.0"
+diff --git a/pkgs/applications/office/timedoctor/default.nix b/pkgs/applications/office/timedoctor/default.nix
+index 4b97f7b3dcd9..41273b7780e3 100644
+--- a/pkgs/applications/office/timedoctor/default.nix
++++ b/pkgs/applications/office/timedoctor/default.nix
+@@ -119,5 +119,7 @@ appimageTools.wrapType2 {
+     license = licenses.unfree;
+     maintainers = with maintainers; [ kamadorueda ];
+     platforms = [ "x86_64-linux" ];
++    # gpgme for i686-linux failed to build.
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+index 63f909b5d646..5a4107f3c27f 100644
+--- a/pkgs/development/node-packages/default.nix
++++ b/pkgs/development/node-packages/default.nix
+@@ -89,6 +89,9 @@ let
+           pkgs.lib.makeBinPath [ pkgs.nodejs ]
+         }
+       '';
++      # See: https://github.com/NixOS/nixpkgs/issues/142196
++      # [...]/@hyperspace/cli/node_modules/.bin/node-gyp-build: /usr/bin/env: bad interpreter: No such file or directory
++      meta.broken = true;
+     };
+ 
+     mdctl-cli = super."@medable/mdctl-cli".override {
