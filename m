@@ -1,19 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hqplayerd: 4.26.0-67 -> 4.26.2-69
-Date: Mon, 25 Oct 2021 18:49:44 +0000
-Message-ID: <142883.c951209219@nixpkgs.nixlore.dev>
-In-Reply-To: <142883@nixpkgs.nixlore.dev>
-References: <142883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-notes: fix 21.11 release name
+Date: Mon, 25 Oct 2021 19:02:26 +0000
+Message-ID: <142869.rc735880340@nixpkgs.nixlore.dev>
+In-Reply-To: <142869.rc735825271@nixpkgs.nixlore.dev>
+References: <142869@nixpkgs.nixlore.dev> <142869.rc735825271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142883#issuecomment-951209219
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142869#discussion_r735880340
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -1,5 +1,5 @@
+>  <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-release-21.11">
+> -  <title>Release 21.11 (“?”, 2021.11/??)</title>
+> +  <title>Release 21.11 (“Porcupine”, 2021.11/??)</title>
 
-  1 package built:
-
-- hqplayerd
+That will be replaced after-the-fact on the exact date
