@@ -1,15 +1,17 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vde2: explicitly disable parallel building
-Date: Mon, 25 Oct 2021 19:00:49 +0000
-Message-ID: <142384.merged.1635188449@nixpkgs.nixlore.dev>
-In-Reply-To: <142384@nixpkgs.nixlore.dev>
-References: <142384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various cross improvements
+Date: Mon, 25 Oct 2021 19:15:43 +0000
+Message-ID: <142415.r788516231@nixpkgs.nixlore.dev>
+In-Reply-To: <142415@nixpkgs.nixlore.dev>
+References: <142415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142415#pullrequestreview-788516231
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f790fcd0bea2ef09f436e9d8088cfe2fea2c4c12.
+Approved.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
