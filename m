@@ -1,37 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release-notes: fix 21.11 release name
-Date: Mon, 25 Oct 2021 16:22:23 +0000
-Message-ID: <142869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release-notes: fix 21.11 release name
+Date: Mon, 25 Oct 2021 16:22:24 +0000
+Message-ID: <142869.patch.7d22ae193736@nixpkgs.nixlore.dev>
+In-Reply-To: <142869@nixpkgs.nixlore.dev>
+References: <142869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142869/commits/7d22ae1937364a483d2dd405cb1795c5c8c3ceea
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was missing the release name.
-
-cc @nrdxp @tomberek
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142869
-base-commit: 587ea4f6e5dbc393cf8c0887f54735e7ff724bf7
+ nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2111.section.md          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index afe509027316..7636aa25e364 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -1,5 +1,5 @@
+ <section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-release-21.11">
+-  <title>Release 21.11 (“?”, 2021.11/??)</title>
++  <title>Release 21.11 (“Porcupine”, 2021.11/??)</title>
+   <para>
+     In addition to numerous new and upgraded packages, this release has
+     the following highlights:
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index bda2c40ef1ae..e7cd4b3a3d61 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -1,4 +1,4 @@
+-# Release 21.11 (“?”, 2021.11/??) {#sec-release-21.11}
++# Release 21.11 (“Porcupine”, 2021.11/??) {#sec-release-21.11}
+ 
+ In addition to numerous new and upgraded packages, this release has the following highlights:
+ 
