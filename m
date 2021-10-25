@@ -1,15 +1,15 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Add NordVPN Package and Module
-Date: Mon, 18 Oct 2021 19:07:27 +0000
-Message-ID: <132082.c946078629@nixpkgs.nixlore.dev>
-In-Reply-To: <132082@nixpkgs.nixlore.dev>
-References: <132082@nixpkgs.nixlore.dev>
+Subject: Re: Session messenger (previously known as LOKI, Signal messenger fork)
+Date: Mon, 25 Oct 2021 00:28:12 +0000
+Message-ID: <132439.c950428483@nixpkgs.nixlore.dev>
+In-Reply-To: <132439@nixpkgs.nixlore.dev>
+References: <132439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132082#issuecomment-946078629
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132439#issuecomment-950428483
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just dropping by to say I'm looking forward to this getting merged in! I've been using the nordvpn cli for years and i'm jumping to nixos soon.
+This has been packaged [recently](https://github.com/NixOS/nixpkgs/blob/a0dbe47318bbab7559ffbfa7c4872a517833409f/pkgs/applications/networking/instant-messengers/session-desktop-appimage/default.nix)
