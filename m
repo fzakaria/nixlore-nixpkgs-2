@@ -1,27 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "tdemin" <tdemin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
-Date: Mon, 25 Oct 2021 13:06:57 +0000
-Message-ID: <142835.rc735579947@nixpkgs.nixlore.dev>
-In-Reply-To: <142835.rc735545531@nixpkgs.nixlore.dev>
-References: <142835@nixpkgs.nixlore.dev> <142835.rc735545531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librespot: 0.3.0 -> 0.3.1
+Date: Mon, 25 Oct 2021 13:07:07 +0000
+Message-ID: <142855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#discussion_r735579947
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142855
+X-GitHub-Login: tdemin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -23,10 +23,11 @@ let
-> [...]
->        rev = "v${version}";
-> -      sha256 = "0pbc2j928jyffhdp4x5bkw68mqmx610qqhnb223vdzr0n2yj5y19";
-> +      sha256 = "5nSeyT1DhFsA76Dt3dqYfhfBYD+iTl34O3lVeH6+OVw=";
->      };
->  
-> -    patches = [ ./fix-paths.patch ];
-> +    # Hardcoded /bin/rm instead of a simple rm
-> +    patches = [ ./autotools.patch ];
+###### Motivation for this change
 
-Isn't the argument usually the opposite, and patches are the preferred solutions instead?
+[New version](https://github.com/librespot-org/librespot/releases/tag/v0.3.1).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142855
+base-commit: 3c8e3635a58bd524d219f3415aa64e00714e27a2
