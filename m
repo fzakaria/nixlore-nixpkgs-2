@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins.cmp-pandoc-references: init at 2021-10-11
-Date: Mon, 25 Oct 2021 14:38:51 +0000
-Message-ID: <142862.patch.126dfe79c00f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins.cmp-under-comparator: init at 2021-10-22
+Date: Mon, 25 Oct 2021 14:38:52 +0000
+Message-ID: <142862.patch.f55446b5e386@nixpkgs.nixlore.dev>
 In-Reply-To: <142862@nixpkgs.nixlore.dev>
 References: <142862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/126dfe79c00f80f1a658192e6eea3cbffe9afd6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/f55446b5e386baa94238c665a1cab6fac0ddc183
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3595e142d534..aab93801caab 100644
+index aab93801caab..b56154cf3376 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -663,6 +663,18 @@ final: prev:
-     meta.homepage = "https://github.com/hrsh7th/cmp-omni/";
+@@ -723,6 +723,18 @@ final: prev:
+     meta.homepage = "https://github.com/ray-x/cmp-treesitter/";
    };
  
-+  cmp-pandoc-references = buildVimPluginFrom2Nix {
-+    pname = "cmp-pandoc-references";
-+    version = "2021-10-11";
++  cmp-under-comparator = buildVimPluginFrom2Nix {
++    pname = "cmp-under-comparator";
++    version = "2021-10-22";
 +    src = fetchFromGitHub {
-+      owner = "jc-doyle";
-+      repo = "cmp-pandoc-references";
-+      rev = "9f27411d118194fc9ee6e1f86574ad8077de54be";
-+      sha256 = "02g6rf2pzx1syhhbhrkxzygz27q2i1hsrymjcyj9q5h31wz0qzhq";
++      owner = "lukas-reineke";
++      repo = "cmp-under-comparator";
++      rev = "69e88636a3f7a1630a6e1199b4039a5f110caf81";
++      sha256 = "1af4l8vf66sz4vhyzlnkrg0hpwx2f7096g9rszralxq0nad1i12d";
 +    };
-+    meta.homepage = "https://github.com/jc-doyle/cmp-pandoc-references/";
++    meta.homepage = "https://github.com/lukas-reineke/cmp-under-comparator/";
 +  };
 +
-   cmp-path = buildVimPluginFrom2Nix {
-     pname = "cmp-path";
-     version = "2021-10-22";
+   cmp-vsnip = buildVimPluginFrom2Nix {
+     pname = "cmp-vsnip";
+     version = "2021-08-25";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 0c8e0138941f..4491b675d9dd 100644
+index 4491b675d9dd..cb68902a30db 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -266,6 +266,7 @@ jaredgorski/SpaceCamp
- jasonccox/vim-wayland-clipboard
- jaxbot/semantic-highlight.vim
- JazzCore/ctrlp-cmatcher
-+jc-doyle/cmp-pandoc-references
- jceb/vim-hier
- jceb/vim-orgmode
- jeetsukumaran/vim-buffergator
+@@ -395,6 +395,7 @@ LucHermitte/lh-brackets
+ LucHermitte/lh-vim-lib
+ ludovicchabant/vim-gutentags
+ ludovicchabant/vim-lawrencium
++lukas-reineke/cmp-under-comparator
+ lukas-reineke/indent-blankline.nvim
+ lukaszkorecki/workflowish
+ lumiliet/vim-twig
