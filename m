@@ -1,20 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.38 -> 0.3.39
-Date: Mon, 25 Oct 2021 17:31:05 +0000
-Message-ID: <142865.rc735816195@nixpkgs.nixlore.dev>
-In-Reply-To: <142865.patch.b65f74fd98b0@nixpkgs.nixlore.dev>
-References: <142865@nixpkgs.nixlore.dev> <142865.patch.b65f74fd98b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyjet: drop as deprecated
+Date: Mon, 25 Oct 2021 17:32:51 +0000
+Message-ID: <142805.c951148320@nixpkgs.nixlore.dev>
+In-Reply-To: <142805@nixpkgs.nixlore.dev>
+References: <142805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142865#discussion_r735816195
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142805#issuecomment-951148320
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/test-paths.nix b/pkgs/development/libraries/pipewire/test-paths.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, runCommand, pipewire, paths-out, paths-lib, paths-out-media-session }:
-> +{ lib, runCommand, package, paths-out, paths-lib, paths-nix-support }:
-
-`paths-nix-support` does not seem to be used.
+Actually, I've realized, I'm still using this package. Will submit a version bump in a separate PR.
