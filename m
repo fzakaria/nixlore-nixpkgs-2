@@ -1,17 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "kibana update nodejs 10 -> 14"
-Date: Mon, 25 Oct 2021 09:43:58 +0000
-Message-ID: <142828.c950731666@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 09:44:05 +0000
+Message-ID: <142828.merged.1635155045@nixpkgs.nixlore.dev>
 In-Reply-To: <142828@nixpkgs.nixlore.dev>
 References: <142828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142828#issuecomment-950731666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142828
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right actually. No logs whatsoever on start.
-I guess, I had the logs from before the upgrade and confused them with the logs from after the upgrade.
-Thank you for catching this!
+Merged into master as 5d025ae9aba771e14ff92ec0d2e039ffc4915c40.
