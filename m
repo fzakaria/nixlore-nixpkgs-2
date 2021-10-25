@@ -1,34 +1,76 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyjet: drop as deprecated
-Date: Mon, 25 Oct 2021 02:26:36 +0000
-Message-ID: <142805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyjet: drop as deprecated
+Date: Mon, 25 Oct 2021 02:26:37 +0000
+Message-ID: <142805.patch.61dbcdecf30d@nixpkgs.nixlore.dev>
+In-Reply-To: <142805@nixpkgs.nixlore.dev>
+References: <142805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142805/commits/61dbcdecf30d50fd5623b54e59c87613b90218a5
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142805
-base-commit: 33afbbd4afe427d0bcac3354382c33c0a358a06a
+ .../python-modules/pyjet/default.nix          | 37 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyjet/default.nix
+
+diff --git a/pkgs/development/python-modules/pyjet/default.nix b/pkgs/development/python-modules/pyjet/default.nix
+deleted file mode 100644
+index abf4beaada0d..000000000000
+--- a/pkgs/development/python-modules/pyjet/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, cython, pytest, numpy }:
+-
+-buildPythonPackage rec {
+-  pname = "pyjet";
+-  version = "1.6.0";
+-
+-  # tests not included in pypi tarball
+-  src = fetchFromGitHub {
+-    owner = "scikit-hep";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "0b68jnbfk2rw9i1nnwsrbrbgkj7r0w1nw0i9f8fah1wmn78k9csv";
+-  };
+-
+-  # fix for python37
+-  # https://github.com/scikit-hep/pyjet/issues/8
+-  nativeBuildInputs = [ cython ];
+-  preBuild = ''
+-    for f in pyjet/src/*.{pyx,pxd}; do
+-      cython --cplus "$f"
+-    done
+-  '';
+-
+-  propagatedBuildInputs = [ numpy ];
+-  checkInputs = [ pytest ];
+-  checkPhase = ''
+-    mv pyjet _pyjet
+-    pytest tests/
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/scikit-hep/pyjet";
+-    description = "The interface between FastJet and NumPy";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ veprbl ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4d9c1ffc0d4a..b1ce815561ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6457,8 +6457,6 @@ in {
+ 
+   pyiqvia = callPackage ../development/python-modules/pyiqvia { };
+ 
+-  pyjet = callPackage ../development/python-modules/pyjet { };
+-
+   pyjks = callPackage ../development/python-modules/pyjks { };
+ 
+   pyjson5 = callPackage ../development/python-modules/pyjson5 { };
