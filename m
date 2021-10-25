@@ -1,15 +1,19 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] prefetch-yarn-deps, fetchYarnDeps: init
-Date: Mon, 25 Oct 2021 15:22:13 +0000
-Message-ID: <140701.c951038785@nixpkgs.nixlore.dev>
-In-Reply-To: <140701@nixpkgs.nixlore.dev>
-References: <140701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] tor-browser-bundle-bin: 10.5.6 -> 10.5.10
+Date: Mon, 25 Oct 2021 16:01:11 +0000
+Message-ID: <140966.r788324392@nixpkgs.nixlore.dev>
+In-Reply-To: <140966@nixpkgs.nixlore.dev>
+References: <140966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140701#issuecomment-951038785
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140966#pullrequestreview-788324392
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible that an empty hash doesnt produce `error: fetchYarnDeps requires a hash` but instead produces a hash mismatch like many other fetchers?
+Approved.
+
+LGTM
+
+Reviewed-by: kurnevsky <kurnevsky@users.noreply.github.com>
