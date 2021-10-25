@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapProgram: move the wrapped binary to `$out/libexec` instead of leaving it in place (usually `$out/bin`)
-Date: Mon, 25 Oct 2021 02:40:22 +0000
-Message-ID: <142674.c950476020@nixpkgs.nixlore.dev>
-In-Reply-To: <142674@nixpkgs.nixlore.dev>
-References: <142674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
+Date: Mon, 25 Oct 2021 02:40:23 +0000
+Message-ID: <142602.c950476024@nixpkgs.nixlore.dev>
+In-Reply-To: <142602@nixpkgs.nixlore.dev>
+References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142674#issuecomment-950476020
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-950476024
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can cause problems for executables that try to detect their own directories.
+> with this PR sway successfully cross-compiles @Mindavi
+
+\* with aarch64-linux binfmt
