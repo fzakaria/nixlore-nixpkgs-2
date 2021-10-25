@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add 4 vim plugins
-Date: Mon, 25 Oct 2021 14:52:01 +0000
-Message-ID: <142862.merged.1635173521@nixpkgs.nixlore.dev>
-In-Reply-To: <142862@nixpkgs.nixlore.dev>
-References: <142862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
+Date: Mon, 25 Oct 2021 14:55:15 +0000
+Message-ID: <142850.rc735685533@nixpkgs.nixlore.dev>
+In-Reply-To: <142850.rc735602931@nixpkgs.nixlore.dev>
+References: <142850@nixpkgs.nixlore.dev> <142850.rc735602931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r735685533
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6badb26fc0d238fda2432c45b7dd4e782eb8200.
+> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      fetchurl {
+> +        url = "https://github.com/Virtuslab/scala-cli/releases/download/v${version}/${asset.asset}";
+> +        sha256 = asset.sha256;
+> +      };
+> +
+> +  unpackPhase = ''
+> +    cat $src | gzip -d > scala-cli
+> +  '';
+
+thanks!
