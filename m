@@ -1,30 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gss: Fix typo in enable/disable-kerberos5 flag
-Date: Mon, 25 Oct 2021 19:08:55 +0000
-Message-ID: <142880.rc735884558@nixpkgs.nixlore.dev>
-In-Reply-To: <142880.patch.4c67e16e41e2@nixpkgs.nixlore.dev>
-References: <142880@nixpkgs.nixlore.dev> <142880.patch.4c67e16e41e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet-cli: 0.5.0 -> metal-cli 0.6.0
+Date: Mon, 25 Oct 2021 19:09:30 +0000
+Message-ID: <142878.rc735884944@nixpkgs.nixlore.dev>
+In-Reply-To: <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
+References: <142878@nixpkgs.nixlore.dev> <142878.patch.36587c22b381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142880#discussion_r735884558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142878#discussion_r735884944
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gss/default.nix b/pkgs/development/libraries/gss/default.nix
-> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
->    buildInputs = lib.optional withShishi shishi;
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27146,7 +27146,7 @@ with pkgs;
 >  
->    configureFlags = [
-> -    "--${if withShishi != null then "enable" else "disable"}-kereberos5"
-> +    "--${if withShishi != null then "enable" else "disable"}-kerberos5"
+>    packet-sd = callPackage ../development/tools/packet-sd { };
+>  
+> -  packet-cli = callPackage ../development/tools/packet-cli { };
+> +  metal-cli = callPackage ../development/tools/metal-cli { };
 
-```suggestion
-    "--${if withShishi then "enable" else "disable"}-kerberos5"
-```
-also this is a boolean flag which is either true or false and only null when overwriten to that.
-
-Also the assert in line 5 with the ? null in the inputs can be removed.
-
-Also we should convert the package to pname + version.
+Please add an entry to aliases.nix.
