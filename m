@@ -1,72 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Mon, 25 Oct 2021 08:28:45 +0000
-Message-ID: <142602.c950661143@nixpkgs.nixlore.dev>
-In-Reply-To: <142602@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerd-font-patcher: init at 2.1.0
+Date: Mon, 25 Oct 2021 08:29:00 +0000
+Message-ID: <142695.rc735370759@nixpkgs.nixlore.dev>
+In-Reply-To: <142695.patch.f3b984bae54b@nixpkgs.nixlore.dev>
+References: <142695@nixpkgs.nixlore.dev> <142695.patch.f3b984bae54b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-950661143
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142695#discussion_r735370759
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-made a flake for easy diffing
-```nix
-{
-  inputs = {
-    nixpkgs.url = "/home/artturin/nixgits/my-nixpkgs";
-    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+> diff --git a/pkgs/applications/misc/nerd-font-patcher/default.nix b/pkgs/applications/misc/nerd-font-patcher/default.nix
+> @@ -0,0 +1,40 @@
+> +{ python3Packages, lib, fetchFromGitHub }:
+> +python3Packages.buildPythonApplication rec {
 
-  outputs = inputs@{ self, nixpkgs, flake-utils, nixpkgsUnstable }:
-    flake-utils.lib.eachSystem [ "x86_64-linux" ] (system:
-    let 
-      pkgs = import nixpkgs { inherit system; overlays = [ self.overlay ]; };
-    in rec {
-      packages = {
-        diffscript = pkgs.diffscript;
-        difffarm = pkgs.difffarm;
-      };
+```suggestion
+{ python3Packages, lib, fetchFromGitHub }:
 
-    }) // {
-
-      overlay = self: super: {
-        difffarm = let
-        in with self; linkFarmFromDrvs "difffarm" [
-          bash
-          coreutils
-        ];
-        crossdifffarm = let
-          crosspkgs = import nixpkgs { inherit (self) system; crossSystem = nixpkgs.lib.systems.examples.aarch64-multiplatform; };
-        in with crosspkgs; linkFarmFromDrvs "difffarm" [
-          bash
-          coreutils
-        ];
-        diffscript = let
-        in with self; stdenvNoCC.mkDerivation rec {
-          name = "diffscript";
-          nativeBuildInputs = [ nixpkgsUnstable.legacyPackages.x86_64-linux.diffoscope ];
-          installPhase = ''
-            mkdir $out
-            readlinkOrig=($(readlink ${difffarm}/*))
-            readlinkCross=($(readlink ${crossdifffarm}/*))
-            names=($(ls ${difffarm}))
-
-            for ((i=0;i<=''${#readlinkOrig[@]};i++)); do
-              diffoscope "''${readlinkOrig[i]}" "''${readlinkCross[i]}" > $out/''${names[i]} || true
-            done
-
-          '';
-          dontUnpack = true;
-          dontPatch = true;
-          dontConfigure = true;
-          dontBuild = true;
-          dontFixup = true;
-        };
-      };
-    };
-}
+python3Packages.buildPythonApplication rec {
 ```
