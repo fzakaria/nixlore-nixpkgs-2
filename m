@@ -1,77 +1,37 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiounittest: 1.4.0 -> 1.4.1
-Date: Mon, 25 Oct 2021 06:45:21 +0000
-Message-ID: <142775.c950580376@nixpkgs.nixlore.dev>
-In-Reply-To: <142775@nixpkgs.nixlore.dev>
-References: <142775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.httplib2: 0.19.1 -> 0.20.1
+Date: Mon, 25 Oct 2021 06:48:07 +0000
+Message-ID: <142829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142775#issuecomment-950580376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142829
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.20.1
 
-  59 packages built:
+Change log: https://github.com/httplib2/httplib2/blob/master/CHANGELOG
 
-- chia
-- dyndnsc
-- esphome
-- home-assistant
-- opsdroid
-- platformio
-- python38Packages.aiosqlite
-- python38Packages.aiounittest
-- python38Packages.airly
-- python38Packages.bellows
-- python38Packages.databases
-- python38Packages.dependency-injector
-- python38Packages.envoy-reader
-- python38Packages.fastapi
-- python38Packages.google-cloud-firestore
-- python38Packages.ha-philipsjs
-- python38Packages.ismartgate
-- python38Packages.json-logging
-- python38Packages.orm
-- python38Packages.respx
-- python38Packages.slack-sdk
-- python38Packages.slowapi
-- python38Packages.starlette
-- python38Packages.yalexs
-- python38Packages.zha-quirks
-- python38Packages.zigpy
-- python38Packages.zigpy-cc
-- python38Packages.zigpy-deconz
-- python38Packages.zigpy-xbee
-- python38Packages.zigpy-zigate
-- python38Packages.zigpy-znp
-- python39Packages.aiosqlite
-- python39Packages.aiounittest
-- python39Packages.airly
-- python39Packages.bellows
-- python39Packages.databases
-- python39Packages.dependency-injector
-- python39Packages.envoy-reader
-- python39Packages.fastapi
-- python39Packages.google-cloud-firestore
-- python39Packages.ha-philipsjs
-- python39Packages.ismartgate
-- python39Packages.json-logging
-- python39Packages.orm
-- python39Packages.respx
-- python39Packages.slack-sdk
-- python39Packages.slowapi
-- python39Packages.starlette
-- python39Packages.yalexs
-- python39Packages.zha-quirks
-- python39Packages.zigpy
-- python39Packages.zigpy-cc
-- python39Packages.zigpy-deconz
-- python39Packages.zigpy-xbee
-- python39Packages.zigpy-zigate
-- python39Packages.zigpy-znp
-- soco-cli
-- theharvester
-- wapiti
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142829
+base-commit: 71de656d73109d7b5bc9e50b32d33b88c0098a39
