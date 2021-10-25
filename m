@@ -1,27 +1,25 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/heisenbridge: Init
-Date: Mon, 25 Oct 2021 21:57:05 +0000
-Message-ID: <142758.rc735996320@nixpkgs.nixlore.dev>
-In-Reply-To: <142758.rc735177832@nixpkgs.nixlore.dev>
-References: <142758@nixpkgs.nixlore.dev> <142758.rc735177832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] espeak-ng: explicitly disable parallel building
+Date: Mon, 25 Oct 2021 21:58:31 +0000
+Message-ID: <142900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142758#discussion_r735996320
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142900
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
-> @@ -0,0 +1,185 @@
-> [...]
-> +            serviceConfig = rec {
-> +                Type = "simple";
-> +                ExecStart = lib.concatStringsSep " " (
-> +                    [
-> +                        bin
-> +                        (if cfg.debug then "-vvv" else "-v")
-> +                        "--config" registrationFile
-> +                        "--listen-address" (lib.escapeShellArg cfg.address)
+Current release lacks dependencies on local espeak-ng:
 
-not opposed, but also not sure how useful it'd be. :thinking: might be worth an attempt.
+    cd dictsource && ESPEAK_DATA_PATH=/build/espeak-ng LD_LIBRARY_PATH=../src: \
+        ../src/espeak-ng --compile=yue && cd ..
+    bash: line 1: ../src/espeak-ng: No such file or directory
+
+Should be fixed in next release: https://github.com/espeak-ng/espeak-ng/pull/1029
+Can't apply patch as is as Makefile.am diverged quite a bit since 1.50
+release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142900
+base-commit: 419f79491defe9fb16727454cf9b26a7c8c7415a
