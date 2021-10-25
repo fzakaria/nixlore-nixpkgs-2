@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keepalived: Add secrets support
-Date: Sun, 24 Oct 2021 16:13:37 +0000
-Message-ID: <128192.rc735139669@nixpkgs.nixlore.dev>
-In-Reply-To: <128192.rc684779937@nixpkgs.nixlore.dev>
-References: <128192@nixpkgs.nixlore.dev> <128192.rc684779937@nixpkgs.nixlore.dev>
+Subject: Re: Freezer, music player, package
+Date: Mon, 25 Oct 2021 04:57:51 +0000
+Message-ID: <128258.c950527608@nixpkgs.nixlore.dev>
+In-Reply-To: <128258@nixpkgs.nixlore.dev>
+References: <128258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128192#discussion_r735139669
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128258#issuecomment-950527608
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-> @@ -282,16 +295,25 @@ in
-> [...]
->          Type = "forking";
->          PIDFile = pidFile;
->          KillMode = "process";
-> +        RuntimeDirectory = "keepalived";
-> +        ExecStartPre = lib.optional (cfg.secretFile != null)
-> +        (pkgs.writeShellScript "pre-start" ''
-> +          umask 077
-> +          export $(xargs < ${cfg.secretFile})
+As this package is kind of against Deezer ToS, not sure if that's a good idea to publish on Nixpkgs.
 
-EnvironmentFile should read the file into the environment like export does.
+So, it is on my [NUR](https://nur.nix-community.org/repos/wolfangaukang/).
