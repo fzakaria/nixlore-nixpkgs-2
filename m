@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vimPlugins.cmp-omni: init at 2021-09-28
-Date: Mon, 25 Oct 2021 14:38:50 +0000
-Message-ID: <142862.patch.260af9121e45@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] vimPlugins.cmp-pandoc-references: init at 2021-10-11
+Date: Mon, 25 Oct 2021 14:38:51 +0000
+Message-ID: <142862.patch.126dfe79c00f@nixpkgs.nixlore.dev>
 In-Reply-To: <142862@nixpkgs.nixlore.dev>
 References: <142862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/260af9121e453c22b862ba57dbb13830711e22dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/126dfe79c00f80f1a658192e6eea3cbffe9afd6e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 19f7084e202a..3595e142d534 100644
+index 3595e142d534..aab93801caab 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -651,6 +651,18 @@ final: prev:
-     meta.homepage = "https://github.com/hrsh7th/cmp-nvim-lua/";
+@@ -663,6 +663,18 @@ final: prev:
+     meta.homepage = "https://github.com/hrsh7th/cmp-omni/";
    };
  
-+  cmp-omni = buildVimPluginFrom2Nix {
-+    pname = "cmp-omni";
-+    version = "2021-09-28";
++  cmp-pandoc-references = buildVimPluginFrom2Nix {
++    pname = "cmp-pandoc-references";
++    version = "2021-10-11";
 +    src = fetchFromGitHub {
-+      owner = "hrsh7th";
-+      repo = "cmp-omni";
-+      rev = "3fec8a57d6d230c81d24c03dd80e97c62d4eda63";
-+      sha256 = "018lzqxdcw78ckqm16jn0wh3pv9pjl6abcj1q2svfalmim0h6a87";
++      owner = "jc-doyle";
++      repo = "cmp-pandoc-references";
++      rev = "9f27411d118194fc9ee6e1f86574ad8077de54be";
++      sha256 = "02g6rf2pzx1syhhbhrkxzygz27q2i1hsrymjcyj9q5h31wz0qzhq";
 +    };
-+    meta.homepage = "https://github.com/hrsh7th/cmp-omni/";
++    meta.homepage = "https://github.com/jc-doyle/cmp-pandoc-references/";
 +  };
 +
    cmp-path = buildVimPluginFrom2Nix {
      pname = "cmp-path";
      version = "2021-10-22";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 60422f412513..0c8e0138941f 100644
+index 0c8e0138941f..4491b675d9dd 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -229,6 +229,7 @@ hrsh7th/cmp-calc@main
- hrsh7th/cmp-emoji@main
- hrsh7th/cmp-nvim-lsp@main
- hrsh7th/cmp-nvim-lua@main
-+hrsh7th/cmp-omni@main
- hrsh7th/cmp-path@main
- hrsh7th/cmp-vsnip@main
- hrsh7th/nvim-cmp@main
+@@ -266,6 +266,7 @@ jaredgorski/SpaceCamp
+ jasonccox/vim-wayland-clipboard
+ jaxbot/semantic-highlight.vim
+ JazzCore/ctrlp-cmatcher
++jc-doyle/cmp-pandoc-references
+ jceb/vim-hier
+ jceb/vim-orgmode
+ jeetsukumaran/vim-buffergator
