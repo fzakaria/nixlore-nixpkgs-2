@@ -1,15 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Fix test
-Date: Mon, 25 Oct 2021 11:33:23 +0000
-Message-ID: <142573.merged.1635161603@nixpkgs.nixlore.dev>
-In-Reply-To: <142573@nixpkgs.nixlore.dev>
-References: <142573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metasploit: 6.1.10 -> 6.1.11
+Date: Mon, 25 Oct 2021 11:34:31 +0000
+Message-ID: <142845.c950830675@nixpkgs.nixlore.dev>
+In-Reply-To: <142845@nixpkgs.nixlore.dev>
+References: <142845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142573
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142845#issuecomment-950830675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98b42c116cd0d005533814f23f59b7672643fbc8.
+Result of `nixpkgs-review pr 142845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- msf (metasploit)
