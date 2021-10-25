@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet-cli: 0.5.0 -> metal-cli 0.6.0
-Date: Mon, 25 Oct 2021 17:40:02 +0000
-Message-ID: <142878.c951153728@nixpkgs.nixlore.dev>
-In-Reply-To: <142878@nixpkgs.nixlore.dev>
-References: <142878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-notes: fix 21.11 release name
+Date: Mon, 25 Oct 2021 17:42:04 +0000
+Message-ID: <142869.r788429071@nixpkgs.nixlore.dev>
+In-Reply-To: <142869@nixpkgs.nixlore.dev>
+References: <142869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142878#issuecomment-951153728
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142869#pullrequestreview-788429071
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne @nshalman
+Approved.
+
+Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
