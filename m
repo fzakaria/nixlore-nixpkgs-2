@@ -1,15 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: mattermost-5.32.1: 1 advisory [6.1]
-Date: Mon, 25 Oct 2021 12:45:53 +0000
-Message-ID: <133963.closed.1635165953@nixpkgs.nixlore.dev>
-In-Reply-To: <133963@nixpkgs.nixlore.dev>
-References: <133963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchpatch: add "decoder" argument for gerrit
+Date: Mon, 25 Oct 2021 17:55:13 +0000
+Message-ID: <133604.rc735833887@nixpkgs.nixlore.dev>
+In-Reply-To: <133604.rc735546552@nixpkgs.nixlore.dev>
+References: <133604@nixpkgs.nixlore.dev> <133604.rc735546552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133963
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133604#discussion_r735833887
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
+> @@ -5,11 +5,20 @@
+> [...]
+>  let
+>    # 0.3.4 would change hashes: https://github.com/NixOS/nixpkgs/issues/25154
+>    patchutils = buildPackages.patchutils_0_3_3;
+>  in
+> -{ stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], revert ? false, ... }@args:
+> +
+> +{ stripLen ? 0
+> +, decode ? "cat" # custom command to decode patch e.g. base64 -d
+
+What do you mean by "cat does not like binary"?
