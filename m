@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc9: 9.3.0 -> 9.4.0
-Date: Mon, 25 Oct 2021 12:33:02 +0000
-Message-ID: <142792.closed.1635165182@nixpkgs.nixlore.dev>
-In-Reply-To: <142792@nixpkgs.nixlore.dev>
-References: <142792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytm: init at 1.2.0
+Date: Mon, 25 Oct 2021 12:33:15 +0000
+Message-ID: <142609.rc735552729@nixpkgs.nixlore.dev>
+In-Reply-To: <142609.patch.9d03ddeca9a4@nixpkgs.nixlore.dev>
+References: <142609@nixpkgs.nixlore.dev> <142609.patch.9d03ddeca9a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142792
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142609#discussion_r735552729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pytm/default.nix b/pkgs/development/python-modules/pytm/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    sed -i 's/rtn = IS_STRONG.es=True.."Abcd1234"./return/' tests/validators.py
+> +    '';
+> +  });
+> +in
+> +buildPythonPackage rec {
+> +  pname = "pytm";
+> +  version = "1.2.0";
+> +  disabled = !isPy3k;
+
+Please use pythonOlder.
