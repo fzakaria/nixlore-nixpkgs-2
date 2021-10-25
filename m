@@ -1,19 +1,27 @@
-From: "InternetUnexplorer" <InternetUnexplorer@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
-Date: Mon, 25 Oct 2021 23:49:30 +0000
-Message-ID: <139657.c951426061@nixpkgs.nixlore.dev>
-In-Reply-To: <139657@nixpkgs.nixlore.dev>
-References: <139657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Jibri module
+Date: Mon, 25 Oct 2021 23:54:32 +0000
+Message-ID: <139948.rc736045666@nixpkgs.nixlore.dev>
+In-Reply-To: <139948.patch.867000fbcee0@nixpkgs.nixlore.dev>
+References: <139948@nixpkgs.nixlore.dev> <139948.patch.867000fbcee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-951426061
-X-GitHub-Login: InternetUnexplorer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139948#discussion_r736045666
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> SDDM defaulted to the Plasma Wayland session for me, which gives a bad experience because Wayland is so broken. Is that an intentional effect of this pull request, or is it just some bad state left over state from my testing something else?
+> diff --git a/nixos/modules/services/networking/jibri/default.nix b/nixos/modules/services/networking/jibri/default.nix
+> @@ -0,0 +1,415 @@
+> [...]
+> +      extraModprobeConfig = ''
+> +        options snd-aloop enable=1,1,1,1,1,1,1,1
+> +      '';
+> +      kernelModules = [ "snd-aloop" ];
+> +    };
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [ ];
 
-This happened to me too. I think it's because the sessions are sorted alphabetically and it chooses the first one.
-
-There seems to be https://github.com/sddm/sddm/issues/326.
+add maintainer
