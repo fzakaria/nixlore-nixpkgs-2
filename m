@@ -1,69 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.nautilus-python: fix loading gi
-Date: Mon, 25 Oct 2021 06:04:11 +0000
-Message-ID: <142824.patch.6767e0ed8e79@nixpkgs.nixlore.dev>
-In-Reply-To: <142824@nixpkgs.nixlore.dev>
-References: <142824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] dhallPackages.buildDhallUrl: add function for easily building dhall remote imports
+Date: Mon, 25 Oct 2021 06:06:24 +0000
+Message-ID: <142825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142824/commits/6767e0ed8e79bcbe408cabfcb327295d90597cc2
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome/misc/nautilus-python/default.nix         | 14 +++++++++++++-
- .../gnome/misc/nautilus-python/fix-paths.patch     | 14 ++++++++++++++
- 2 files changed, 27 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/desktops/gnome/misc/nautilus-python/fix-paths.patch
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome/misc/nautilus-python/default.nix b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-index 40c1d4c767af..ed1fd365ebc6 100644
---- a/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-+++ b/pkgs/desktops/gnome/misc/nautilus-python/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
-+, substituteAll
- , fetchurl
- , pkg-config
- , which
-@@ -23,6 +25,16 @@ stdenv.mkDerivation rec {
-     sha256 = "161050sx3sdxqcpjkjcpf6wl4kx0jydihga7mcvrj9c2f8ly0g07";
-   };
- 
-+  patches = [
-+    # Make PyGObject’s gi library available.
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      pythonPaths = lib.concatMapStringsSep ", " (pkg: "'${pkg}/${python3.sitePackages}'") [
-+        python3.pkgs.pygobject3
-+      ];
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     which
-diff --git a/pkgs/desktops/gnome/misc/nautilus-python/fix-paths.patch b/pkgs/desktops/gnome/misc/nautilus-python/fix-paths.patch
-new file mode 100644
-index 000000000000..ba82937d6c9c
---- /dev/null
-+++ b/pkgs/desktops/gnome/misc/nautilus-python/fix-paths.patch
-@@ -0,0 +1,14 @@
-+diff --git a/src/nautilus-python.c b/src/nautilus-python.c
-+index 843e3c6..466a513 100644
-+--- a/src/nautilus-python.c
-++++ b/src/nautilus-python.c
-+@@ -184,6 +184,9 @@ nautilus_python_init_python (void) {
-+         return FALSE;
-+     }
-+ 
-++    debug("Add PyGObject to path");
-++    PyRun_SimpleString("import site;import functools; functools.reduce(lambda k, p: site.addsitedir(p, k), [@pythonPaths@], site._init_pathinfo())");
-++
-+     /* import gobject */
-+     debug("init_pygobject");
-+     if (!np_init_pygobject()) {
+This adds the `buildDhallUrl` function as discussed in https://github.com/dhall-lang/dhall-haskell/pull/2318.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142825
+base-commit: 38d21595b8fb0a744aa31c5794013bf42cf98fa9
