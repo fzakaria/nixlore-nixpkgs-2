@@ -1,76 +1,157 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] dhallPackages.buildDhallUrl: change argument from dhall-hash to dhallHash
-Date: Mon, 25 Oct 2021 06:06:29 +0000
-Message-ID: <142825.patch.10c5a4cca54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] dhall docs: change code block formatting to use ShellSession instead of bash
+Date: Mon, 25 Oct 2021 06:06:30 +0000
+Message-ID: <142825.patch.048939c593c8@nixpkgs.nixlore.dev>
 In-Reply-To: <142825@nixpkgs.nixlore.dev>
 References: <142825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825/commits/10c5a4cca54d21071ded19f553a466eb10567f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825/commits/048939c593c85df1a66b562af3c12c5ebb43e3c9
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/dhall.section.md               | 2 +-
- pkgs/development/interpreters/dhall/build-dhall-url.nix | 6 +++---
- pkgs/test/dhall/buildDhallUrl/default.nix               | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ doc/languages-frameworks/dhall.section.md | 30 +++++++++++------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
-index 4ea26682d56d..2e57392e083a 100644
+index 2e57392e083a..b4c013e9a7f9 100644
 --- a/doc/languages-frameworks/dhall.section.md
 +++ b/doc/languages-frameworks/dhall.section.md
-@@ -363,7 +363,7 @@ $ dhall-to-nixpkgs directory --fixed-output-derivations ~/proj/dhall-semver
-       (buildDhallUrl {
-         url = "https://prelude.dhall-lang.org/v17.0.0/package.dhall";
-         hash = "sha256-ENs8kZwl6QRoM9+Jeo/+JwHcOQ+giT2VjDQwUkvlpD4=";
--        dhall-hash = "sha256:10db3c919c25e9046833df897a8ffe2701dc390fa0893d958c3430524be5a43e";
-+        dhallHash = "sha256:10db3c919c25e9046833df897a8ffe2701dc390fa0893d958c3430524be5a43e";
-         })
-       ];
-     }
-diff --git a/pkgs/development/interpreters/dhall/build-dhall-url.nix b/pkgs/development/interpreters/dhall/build-dhall-url.nix
-index 5dce209a6b0f..766fe3c1c2e3 100644
---- a/pkgs/development/interpreters/dhall/build-dhall-url.nix
-+++ b/pkgs/development/interpreters/dhall/build-dhall-url.nix
-@@ -22,7 +22,7 @@
+@@ -50,7 +50,7 @@ expression does not protect the Prelude import with a semantic integrity
+ check, so the first step is to freeze the expression using `dhall freeze`,
+ like this:
  
-   # Dhall hash of the input Dhall file.
-   # example: "sha256:6534a24145e93db3df3ef4bc39e2ba743404ea3e8d6cfdbb868d5c83d61f10d2"
--, dhall-hash
-+, dhallHash
+-```bash
++```ShellSession
+ $ dhall freeze --inplace ./true.dhall
+ ```
  
-   # Name for this derivation.
- , name ? (baseNameOf url + "-cache")
-@@ -61,7 +61,7 @@ let
-         nativeBuildInputs = [ cacert ];
-       }
-       ''
--        echo "${url} ${dhall-hash}" > in-dhall-file
-+        echo "${url} ${dhallHash}" > in-dhall-file
-         ${dhall}/bin/dhall --alpha --plain --file in-dhall-file | ${dhallNoHTTP}/bin/dhall encode > $out
-       '';
+@@ -113,7 +113,7 @@ in
  
-@@ -83,7 +83,7 @@ in
+ … which we can then build using this command:
  
-     export XDG_CACHE_HOME=$PWD/${cache}
+-```bash
++```ShellSession
+ $ nix build --file ./example.nix dhallPackages.true
+ ```
  
--    SHA_HASH="${dhall-hash}"
-+    SHA_HASH="${dhallHash}"
+@@ -121,7 +121,7 @@ $ nix build --file ./example.nix dhallPackages.true
  
-     HASH_FILE="''${SHA_HASH/sha256:/1220}"
+ The above package produces the following directory tree:
  
-diff --git a/pkgs/test/dhall/buildDhallUrl/default.nix b/pkgs/test/dhall/buildDhallUrl/default.nix
-index 37992c4783b2..d2e214fb9770 100644
---- a/pkgs/test/dhall/buildDhallUrl/default.nix
-+++ b/pkgs/test/dhall/buildDhallUrl/default.nix
-@@ -9,6 +9,6 @@
- dhallPackages.buildDhallUrl {
-   url = "https://raw.githubusercontent.com/cdepillabout/example-dhall-nix/e6a675c72ecd4dd23d254a02aea8181fe875747f/mydhallfile.dhall";
-   hash = "sha256-434x+QjHRzuprBdw0h6wmwB1Zj6yZqQb533me8XdO4c=";
--  dhall-hash = "sha256:e37e31f908c7473ba9ac1770d21eb09b0075663eb266a41be77de67bc5dd3b87";
-+  dhallHash = "sha256:e37e31f908c7473ba9ac1770d21eb09b0075663eb266a41be77de67bc5dd3b87";
-   source = true;
- }
+-```bash
++```ShellSession
+ $ tree -a ./result
+ result
+ ├── .cache
+@@ -135,7 +135,7 @@ result
+ 
+ * `source.dhall` contains the result of interpreting our Dhall package:
+ 
+-  ```bash
++  ```ShellSession
+   $ cat ./result/source.dhall
+   True
+   ```
+@@ -143,7 +143,7 @@ result
+ * The `.cache` subdirectory contains one binary cache product encoding the
+   same result as `source.dhall`:
+ 
+-  ```bash
++  ```ShellSession
+   $ dhall decode < ./result/.cache/dhall/122027abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70
+   True
+   ```
+@@ -151,7 +151,7 @@ result
+ * `binary.dhall` contains a Dhall expression which handles fetching and decoding
+   the same cache product:
+ 
+-  ```bash
++  ```ShellSession
+   $ cat ./result/binary.dhall
+   missing sha256:27abdeddfe8503496adeb623466caa47da5f63abd2bc6fa19f6cfcb73ecfed70
+   $ cp -r ./result/.cache .cache
+@@ -168,7 +168,7 @@ to conserve disk space when they are used exclusively as dependencies.  For
+ example, if we build the Prelude package it will only contain the binary
+ encoding of the expression:
+ 
+-```bash
++```ShellSession
+ $ nix build --file ./example.nix dhallPackages.Prelude
+ 
+ $ tree -a result
+@@ -199,7 +199,7 @@ Dhall overlay like this:
+ … and now the Prelude will contain the fully decoded result of interpreting
+ the Prelude:
+ 
+-```bash
++```ShellSession
+ $ nix build --file ./example.nix dhallPackages.Prelude
+ 
+ $ tree -a result
+@@ -302,7 +302,7 @@ Additionally, `buildDhallGitHubPackage` accepts the same arguments as
+ You can use the `dhall-to-nixpkgs` command-line utility to automate
+ packaging Dhall code.  For example:
+ 
+-```bash
++```ShellSession
+ $ nix-env --install --attr haskellPackages.dhall-nixpkgs
+ 
+ $ nix-env --install --attr nix-prefetch-git  # Used by dhall-to-nixpkgs
+@@ -329,7 +329,7 @@ The utility takes care of automatically detecting remote imports and converting
+ them to package dependencies.  You can also use the utility on local
+ Dhall directories, too:
+ 
+-```bash
++```ShellSession
+ $ dhall-to-nixpkgs directory ~/proj/dhall-semver
+ { buildDhallDirectoryPackage, Prelude }:
+   buildDhallDirectoryPackage {
+@@ -350,7 +350,7 @@ sometimes easier than manually packaging all remote imports.
+ 
+ This can be used like the following:
+ 
+-```bash
++```ShellSession
+ $ dhall-to-nixpkgs directory --fixed-output-derivations ~/proj/dhall-semver
+ { buildDhallDirectoryPackage, buildDhallUrl }:
+   buildDhallDirectoryPackage {
+@@ -390,7 +390,7 @@ in  Prelude.Bool.not False
+ 
+ If we try to rebuild that expression the build will fail:
+ 
+-```
++```ShellSession
+ $ nix build --file ./example.nix dhallPackages.true
+ builder for '/nix/store/0f1hla7ff1wiaqyk1r2ky4wnhnw114fi-true.drv' failed with exit code 1; last 10 log lines:
+ 
+@@ -416,7 +416,7 @@ importing the URL.
+ However, we can override the default Prelude version by using `dhall-to-nixpkgs`
+ to create a Dhall package for our desired Prelude:
+ 
+-```bash
++```ShellSession
+ $ dhall-to-nixpkgs github https://github.com/dhall-lang/dhall-lang.git \
+     --name Prelude \
+     --directory Prelude \
+@@ -427,7 +427,7 @@ $ dhall-to-nixpkgs github https://github.com/dhall-lang/dhall-lang.git \
+ … and then referencing that package in our Dhall overlay, by either overriding
+ the Prelude globally for all packages, like this:
+ 
+-```bash
++```nix
+   dhallOverrides = self: super: {
+     true = self.callPackage ./true.nix { };
+ 
+@@ -438,7 +438,7 @@ the Prelude globally for all packages, like this:
+ … or selectively overriding the Prelude dependency for just the `true` package,
+ like this:
+ 
+-```bash
++```nix
+   dhallOverrides = self: super: {
+     true = self.callPackage ./true.nix {
+       Prelude = self.callPackage ./Prelude.nix { };
