@@ -1,64 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.8 -> 0.36.9
-Date: Mon, 25 Oct 2021 12:14:48 +0000
-Message-ID: <142761.c950864152@nixpkgs.nixlore.dev>
-In-Reply-To: <142761@nixpkgs.nixlore.dev>
-References: <142761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "coreutils: 8.32 -> 9.0" for darwin only
+Date: Mon, 25 Oct 2021 12:20:25 +0000
+Message-ID: <142836.c950868782@nixpkgs.nixlore.dev>
+In-Reply-To: <142836@nixpkgs.nixlore.dev>
+References: <142836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142761#issuecomment-950864152
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142836#issuecomment-950868782
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  46 packages built:
-
-- calibre
-- cinnamon.warpinator
-- cura
-- dpt-rp1-py
-- esphome
-- expliot
-- gnomecast
-- home-assistant
-- home-assistant-cli
-- mkchromecast
-- octoprint
-- platformio
-- python38Packages.PyChromecast
-- python38Packages.aioesphomeapi
-- python38Packages.aiohomekit
-- python38Packages.boschshcpy
-- python38Packages.devolo-home-control-api
-- python38Packages.envoy-reader
-- python38Packages.envoy-utils
-- python38Packages.hap-python
-- python38Packages.libpurecool
-- python38Packages.libsoundtouch
-- python38Packages.netdisco
-- python38Packages.openwebifpy
-- python38Packages.pyatv
-- python38Packages.python-miio
-- python38Packages.pyvizio
-- python38Packages.webthing
-- python38Packages.zeroconf
-- python39Packages.PyChromecast
-- python39Packages.aioesphomeapi
-- python39Packages.aiohomekit
-- python39Packages.boschshcpy
-- python39Packages.devolo-home-control-api
-- python39Packages.envoy-reader
-- python39Packages.envoy-utils
-- python39Packages.hap-python
-- python39Packages.libpurecool
-- python39Packages.libsoundtouch
-- python39Packages.netdisco
-- python39Packages.openwebifpy
-- python39Packages.pyatv
-- python39Packages.python-miio
-- python39Packages.pyvizio
-- python39Packages.webthing
-- python39Packages.zeroconf
+Please copy the coreutils file from version 8.32 and copy it into a separate file and then we give that darwin so that we can keep the 9.0 for linux.
