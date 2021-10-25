@@ -1,59 +1,43 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] pantheon.elementary-camera: 6.0.0 -> 6.0.1
-Date: Mon, 25 Oct 2021 02:59:54 +0000
-Message-ID: <142810.patch.04af89173e47@nixpkgs.nixlore.dev>
-In-Reply-To: <142810@nixpkgs.nixlore.dev>
-References: <142810@nixpkgs.nixlore.dev>
+Subject: shogun fails to build on master
+Date: Mon, 25 Oct 2021 03:01:40 +0000
+Message-ID: <142811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810/commits/04af89173e47902e853e42d616bbe5c8b70f2941
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142811
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/elementary-camera/default.nix  | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### Describe the bug
+shogun fails to build since the eigen 3.4.0 bump: https://hydra.nixos.org/build/155318500
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 432e5fdf00e7..c8e6e4da37d0 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "6.0.0";
-+  version = "6.0.1";
- 
-   repoName = "camera";
- 
-@@ -33,13 +33,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "1z5c6pkc7psglxwzby5idsdxvplpi28ckjxrwdngnr22knfdcgag";
--  };
--
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = "pantheon.${pname}";
--    };
-+    sha256 = "sha256-OdBinryF6XTcvtY4A1wdDVazjf/VritEGF97ts6d4RY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -75,6 +69,12 @@ stdenv.mkDerivation rec {
-     patchShebangs meson/post_install.py
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "pantheon.${pname}";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Camera app designed for elementary OS";
-     homepage = "https://github.com/elementary/camera";
+### Additional context
+The package is a likely candidate for removal. Upstream is unresponsive and development has halted. 
+
+Removed from debian: https://tracker.debian.org/news/1087653/removed-320-9-from-unstable/
+Removed from fedora: https://src.fedoraproject.org/rpms/shogun/c/fad4614ae86b308901a0e670ffbeaeb9267af569?branch=rawhide
+Blocking vcpkg update: https://github.com/microsoft/vcpkg/pull/19665#issuecomment-938021896 https://github.com/shogun-toolbox/shogun/issues/4870#issuecomment-936086582
+
+### Notify maintainers
+@edwtjo
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: shogun
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142811
