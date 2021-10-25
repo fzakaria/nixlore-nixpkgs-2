@@ -1,21 +1,15 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] languagetool: 5.4 -> 5.5
-Date: Mon, 25 Oct 2021 20:16:54 +0000
-Message-ID: <142889.c951277407@nixpkgs.nixlore.dev>
-In-Reply-To: <142889@nixpkgs.nixlore.dev>
-References: <142889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.505 -> 2.0.509
+Date: Mon, 25 Oct 2021 20:22:31 +0000
+Message-ID: <142757.merged.1635193351@nixpkgs.nixlore.dev>
+In-Reply-To: <142757@nixpkgs.nixlore.dev>
+References: <142757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142889#issuecomment-951277407
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- languagetool
-- vimPlugins.lens-vim
-- vimPlugins.vim-grammarous
+Merged into master as 62cc19887da14dc51dc6c21733cde2cff17ea429.
