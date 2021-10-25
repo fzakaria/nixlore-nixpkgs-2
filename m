@@ -1,28 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/hadoop: package rewrite and module improvements
-Date: Mon, 25 Oct 2021 04:37:13 +0000
-Message-ID: <141143.rc735250919@nixpkgs.nixlore.dev>
-In-Reply-To: <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
-References: <141143@nixpkgs.nixlore.dev> <141143.patch.bf845918d2be@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 04:40:05 +0000
+Message-ID: <141143.c950521839@nixpkgs.nixlore.dev>
+In-Reply-To: <141143@nixpkgs.nixlore.dev>
+References: <141143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#discussion_r735250919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141143#issuecomment-950521839
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-> @@ -1,180 +1,96 @@
-> [...]
-> +        mkdir -p $out/{lib/${untarDir}/conf,bin,lib}
-> +        mv * $out/lib/${untarDir}
->  
-> -        installPhase = ''
-> -          mkdir -p $out/share/doc/hadoop
-> -          cp -dpR * $out/
-> -          mv $out/*.txt $out/share/doc/hadoop/
-> +        for n in $(find $out/lib/${untarDir}/bin -type f ! -name "*.*"); do
-
-why not use the bash builtin glob `*.*` ?
-(subshells are generally frowned upon for added execution time and not so good error propagation).
+I have one minor nit, but otherwise it's looking good.
