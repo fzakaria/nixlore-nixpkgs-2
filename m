@@ -1,20 +1,21 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hg-git: init at 0.10.2
-Date: Mon, 25 Oct 2021 11:56:49 +0000
-Message-ID: <142789.c950848083@nixpkgs.nixlore.dev>
-In-Reply-To: <142789@nixpkgs.nixlore.dev>
-References: <142789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.8.5 -> 0.9.0
+Date: Mon, 25 Oct 2021 11:58:16 +0000
+Message-ID: <142784.c950849199@nixpkgs.nixlore.dev>
+In-Reply-To: <142784@nixpkgs.nixlore.dev>
+References: <142784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142789#issuecomment-950848083
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142784#issuecomment-950849199
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  2 packages built:
+Result of `nixpkgs-review pr 142784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python38Packages.hg-git
-- python39Packages.hg-git
+1 package built:
+
+- steampipe
