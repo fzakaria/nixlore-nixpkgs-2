@@ -1,37 +1,33 @@
-From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] languagetool: 5.4 -> 5.5
-Date: Mon, 25 Oct 2021 20:08:50 +0000
-Message-ID: <142889.patch.9ee66feaadb8@nixpkgs.nixlore.dev>
-In-Reply-To: <142889@nixpkgs.nixlore.dev>
-References: <142889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-sanic: 1.8.1 -> 1.9.1
+Date: Mon, 25 Oct 2021 20:12:03 +0000
+Message-ID: <142888.c951270931@nixpkgs.nixlore.dev>
+In-Reply-To: <142888@nixpkgs.nixlore.dev>
+References: <142888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142889/commits/9ee66feaadb82d660ea8e387725814a320abca8c
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142888#issuecomment-951270931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/languagetool-org/languagetool/blob/v5.5/languagetool-standalone/CHANGES.md
----
- pkgs/tools/text/languagetool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 142888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 791d779bf833..3c130162ca15 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "LanguageTool";
--  version = "5.4";
-+  version = "5.5";
- 
-   src = fetchzip {
-     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
--    sha256 = "sha256-2khadADfzwkW+J0uafPWJ6xUQRSQDm8seiBHueQGmKI=";
-+    sha256 = "sha256-v9p+G1aSzrvuoJLfRqWQXGVJ+2vysxdTgrD+ZUt6Yg4=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
+  15 packages built:
+
+- dyndnsc
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.json-logging
+- python38Packages.pytest-sanic
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.pytest-sanic
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
