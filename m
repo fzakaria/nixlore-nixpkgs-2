@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hg-git: init at 0.10.2
-Date: Mon, 25 Oct 2021 12:05:49 +0000
-Message-ID: <142789.rc735532455@nixpkgs.nixlore.dev>
-In-Reply-To: <142789.patch.412d5729429c@nixpkgs.nixlore.dev>
-References: <142789@nixpkgs.nixlore.dev> <142789.patch.412d5729429c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
+Date: Mon, 25 Oct 2021 12:06:06 +0000
+Message-ID: <142835.rc735532647@nixpkgs.nixlore.dev>
+In-Reply-To: <142835.rc735489815@nixpkgs.nixlore.dev>
+References: <142835@nixpkgs.nixlore.dev> <142835.rc735489815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142789#discussion_r735532455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#discussion_r735532647
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-> @@ -170,7 +170,7 @@ with self; with super; {
->      pythonPackages = self;
->    });
->  
-> -  hg-git = callPackage ../development/python-modules/hg-git { };
-> +  hg-git = callPackage ../development/python-modules/hg-git/0.8.12.nix { };
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -46,7 +47,7 @@ let
+>        "--enable-eri=2"
+>        "--enable-eri3=2"
+>        "--enable-eri2=2"
+> -      "--with-eri-max-am=7,5,4"
+> +      "--with-eri-max-am=3"
 
-```suggestion
-  hg-git = callPackage ../development/python-modules/hg-git/0.8.nix { };
-```
-
-Is this even used by something? If not just throw it out.
+Was 7,5,4. Was a leftover from my test builds and is changed back to the original now.
