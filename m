@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: fix musl build
-Date: Mon, 25 Oct 2021 20:52:04 +0000
-Message-ID: <142336.merged.1635195124@nixpkgs.nixlore.dev>
-In-Reply-To: <142336@nixpkgs.nixlore.dev>
-References: <142336@nixpkgs.nixlore.dev>
+Subject: Re: Enable parallel builds by default (at least `enableParallelBuilding = true`)
+Date: Mon, 25 Oct 2021 23:09:18 +0000
+Message-ID: <142338.c951403933@nixpkgs.nixlore.dev>
+In-Reply-To: <142338@nixpkgs.nixlore.dev>
+References: <142338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142336
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142338#issuecomment-951403933
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 419f79491defe9fb16727454cf9b26a7c8c7415a.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/rfc-make-stdenv-to-build-in-parallel-by-default/15684/1
