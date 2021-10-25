@@ -1,27 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Mon, 25 Oct 2021 15:25:54 +0000
-Message-ID: <142850.rc735714542@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc735670919@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc735670919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: remove alias reference to source-sans-pro
+Date: Mon, 25 Oct 2021 15:27:03 +0000
+Message-ID: <142864.c951043182@nixpkgs.nixlore.dev>
+In-Reply-To: <142864@nixpkgs.nixlore.dev>
+References: <142864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r735714542
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142864#issuecomment-951043182
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +      homepage = "https://scala-cli.virtuslab.com";
-> +      downloadPage = "https://github.com/VirtusLab/scala-cli/releases/v${version}";
-> +      license = licenses.asl20;
-> +      description = "Command-line tool to interact with the Scala language";
-> +      maintainers = [ maintainers.kubukoz ];
-> +      platforms = builtins.attrNames assets;
-> +    };
-> +}
-
-Done
+looks related to https://github.com/NixOS/nixpkgs/pull/142434
