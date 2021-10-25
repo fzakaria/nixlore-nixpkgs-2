@@ -1,19 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: add webroots to ReadWritePaths
-Date: Mon, 25 Oct 2021 17:35:08 +0000
-Message-ID: <139311.r788422251@nixpkgs.nixlore.dev>
-In-Reply-To: <139311@nixpkgs.nixlore.dev>
-References: <139311@nixpkgs.nixlore.dev>
+Subject: Re: ACME's systemd hardening conf make cert renewal fails for webroots outside of `/var/lib/acme`
+Date: Mon, 25 Oct 2021 18:27:30 +0000
+Message-ID: <139310.closed.1635186450@nixpkgs.nixlore.dev>
+In-Reply-To: <139310@nixpkgs.nixlore.dev>
+References: <139310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139311#pullrequestreview-788422251
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139310
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice job, the webroots resolver is really comprehensive
-
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Closed.
