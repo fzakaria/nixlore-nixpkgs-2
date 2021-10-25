@@ -1,49 +1,37 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME 41 starts in X11 by default
-Date: Mon, 25 Oct 2021 18:42:54 +0000
-Message-ID: <142882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hqplayerd: 4.26.0-67 -> 4.26.2-69
+Date: Mon, 25 Oct 2021 18:44:56 +0000
+Message-ID: <142883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142883
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When logging in from GDM, with "GNOME" selected in the WM dropdown menu, it still starts in X11. Only when logging out and back in does it start in Wayland mode as it normally should.
+- hqplayerd: 4.26.0-67 -> 4.26.2-69
+- hqplayerd: fix gupnp version mismatches with fc34
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start up computer
-2. Have "GNOME" selected in the cog menu
-3. Log in
-4. Check "Preferences > About"
+###### Motivation for this change
 
-### Expected behavior
-GNOME should start in Wayland mode, as it did back on GNOME 40.
+###### Things done
 
-### Notify maintainers
-@jtojnar 
-
-### Metadata
-```console
-[mihai@io:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-rc6, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: gnome
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142882
+GitHub: https://github.com/NixOS/nixpkgs/pull/142883
+base-commit: 1c20719373c2344eae6ddd34d9892780b4fb5fdb
