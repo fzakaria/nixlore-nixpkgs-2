@@ -1,54 +1,49 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add `removeAll` as alias to `subtractLists`
-Date: Mon, 25 Oct 2021 18:39:11 +0000
-Message-ID: <142881.patch.fa940161dee7@nixpkgs.nixlore.dev>
-In-Reply-To: <142881@nixpkgs.nixlore.dev>
-References: <142881@nixpkgs.nixlore.dev>
+Subject: GNOME 41 starts in X11 by default
+Date: Mon, 25 Oct 2021 18:42:54 +0000
+Message-ID: <142882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142881/commits/fa940161dee75644d049818ce930d03be825f21a
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I constantly find myself looking for a `remove` function that can take a
-list of elements to remove, only to not find it and then remember that
-`subtractLists` is what I'm looking for.
+### Describe the bug
+When logging in from GDM, with "GNOME" selected in the WM dropdown menu, it still starts in X11. Only when logging out and back in does it start in Wayland mode as it normally should.
 
-I figured we could introduce a `removeAll` as an alias to
-`subtractLists`, this way users simply grepping for `remove` would hit
-the correct function, and also usage when filtering `buildInputs` could
-read more naturally.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start up computer
+2. Have "GNOME" selected in the cog menu
+3. Log in
+4. Check "Preferences > About"
 
-Alternatively, we could just direct users to `subtractLists` in the
-documentation for `remove`.
+### Expected behavior
+GNOME should start in Wayland mode, as it did back on GNOME 40.
 
-Not sure what our policy on aliased functions are, hopefuly this is
-alright.
+### Notify maintainers
+@jtojnar 
+
+### Metadata
+```console
+[mihai@io:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-rc6, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: gnome
+```
+
 ---
- lib/lists.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/lib/lists.nix b/lib/lists.nix
-index e469f3ef2652..ced30da979ba 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -151,6 +151,17 @@ rec {
-     # Element to remove from the list
-     e: filter (x: x != e);
- 
-+
-+  /* Remove all elements in 'es' from a list. Useful for buildInputs.
-+
-+     Type: removeAll :: [a] -> [a] -> [a]
-+
-+     Example:
-+       removeAll [ 1 2 ] [ 1 2 3 2 1 ]
-+       => [ 3 ]
-+  */
-+  removeAll = subtractLists;
-+
-   /* Find the sole element in the list matching the specified
-      predicate, returns `default` if no such element exists, or
-      `multiple` if there are multiple matching elements.
+GitHub: https://github.com/NixOS/nixpkgs/issues/142882
