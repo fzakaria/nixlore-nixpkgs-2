@@ -1,58 +1,78 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pantheon.elementary-photos: 2.7.2 -> 2.7.3
-Date: Mon, 25 Oct 2021 02:59:52 +0000
-Message-ID: <142810.patch.acb17adef6be@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pantheon.wingpanel-applications-menu: 2.9.0 -> 2.9.1
+Date: Mon, 25 Oct 2021 02:59:53 +0000
+Message-ID: <142810.patch.2ce343951d90@nixpkgs.nixlore.dev>
 In-Reply-To: <142810@nixpkgs.nixlore.dev>
 References: <142810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810/commits/acb17adef6be1b1779dbbd2a6c9e9fda12698cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810/commits/2ce343951d90cfb8dc443b6f46dec73ee01a4ac8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-photos/default.nix    | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../applications-menu/default.nix             | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-index efd59f6ca0f7..0b51f6209ddc 100644
---- a/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-photos/default.nix
-@@ -1,6 +1,5 @@
- { lib, stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pantheon
- , meson
-@@ -35,7 +34,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index 6799887247d8..c2a4ad64ce95 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -26,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-photos";
--  version = "2.7.2";
-+  version = "2.7.3";
+   pname = "wingpanel-applications-menu";
+-  version = "2.9.0";
++  version = "2.9.1";
  
-   repoName = "photos";
+   repoName = "applications-menu";
  
-@@ -43,18 +42,9 @@ stdenv.mkDerivation rec {
+@@ -34,14 +34,15 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "1zq9zfsc987vvrzadw9xqi3rlbi4jv2s82axkgy7ijm3ibi58ddc";
-+    sha256 = "sha256-ja4ElW0FNm9oNyn+00SdI2Cxep6LyWTYM8Blc6bnuiY=";
+-    sha256 = "0mwjw2ghbdj336ax5srxbqnjprdhj1if7sm9k9idqkmifpzccs7i";
++    sha256 = "sha256-Q0ee8S8wWhK0Y16SWfE79Us6QD/oRE5Pxm3o//eb/po=";
    };
  
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = "pantheon.${pname}";
+-    };
+-  };
++  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      bc = "${bc}/bin/bc";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     gettext
+@@ -76,18 +77,17 @@ stdenv.mkDerivation rec {
+     "--sysconfdir=${placeholder "out"}/etc"
+   ];
+ 
 -  patches = [
--    # Fix build with vala 0.54
--    # https://github.com/elementary/photos/pull/650
--    (fetchpatch {
--      url = "https://github.com/elementary/photos/commit/bc7feca8caa4c8fc076a759a2d36e26e93c75596.patch";
--      sha256 = "sha256-iOHYKV7rSAuMm4ZhoJWjlpu96zlxwTosQe+z/iEVFR8=";
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      bc = "${bc}/bin/bc";
 -    })
 -  ];
 -
-   nativeBuildInputs = [
-     appstream
-     desktop-file-utils
+   postPatch = ''
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
++
+   meta = with lib; {
+     description = "Lightweight and stylish app launcher for Pantheon";
+     homepage = "https://github.com/elementary/applications-menu";
