@@ -1,24 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiomusiccast: 0.11.0 -> 0.12.0
-Date: Mon, 25 Oct 2021 07:31:04 +0000
-Message-ID: <142820.r787746734@nixpkgs.nixlore.dev>
-In-Reply-To: <142820@nixpkgs.nixlore.dev>
-References: <142820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "kibana update nodejs 10 -> 14"
+Date: Mon, 25 Oct 2021 07:32:19 +0000
+Message-ID: <142828.c950611389@nixpkgs.nixlore.dev>
+In-Reply-To: <142828@nixpkgs.nixlore.dev>
+References: <142828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142820#pullrequestreview-787746734
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142828#issuecomment-950611389
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 142820 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.aiomusiccast
-- python39Packages.aiomusiccast
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I only tested on linux-x86_64 but had no problem with the logs.
+If you have problems on darwin with the logs, then it's better to revert the node upgrade.
+Looks good to me.
