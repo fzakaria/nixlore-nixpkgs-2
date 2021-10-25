@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] nali: init at 0.3.1
-Date: Mon, 25 Oct 2021 08:31:01 +0000
-Message-ID: <142832.rc735372439@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 08:31:12 +0000
+Message-ID: <142832.rc735372645@nixpkgs.nixlore.dev>
 In-Reply-To: <142832@nixpkgs.nixlore.dev>
 References: <142832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142832#discussion_r735372439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142832#discussion_r735372645
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/nali-go/default.nix b/pkgs/tools/networking/nali-go/default.nix
 > @@ -0,0 +1,25 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "nali-go";
-> +  version = "0.3.1";
+> +  subPackages = [ "." ];
+> +  runVend = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "zu1k";
-> +    repo = "nali";
-> +    rev = "v" + version;
+> +  meta = with lib; {
+> +    description = "An offline tool for querying IP geographic information and CDN provider.";
+> +    homepage = "https://github.com/zu1k/nali";
+> +    license = licenses.mit;
+> +    platforms = with platforms; linux ++ darwin;
 
 ```suggestion
-    rev = "v${version}";
 ```
+That is the default.
