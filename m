@@ -1,20 +1,19 @@
 From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylgnetcast: init at 0.3.4
-Date: Mon, 25 Oct 2021 14:59:15 +0000
-Message-ID: <142779.c951015648@nixpkgs.nixlore.dev>
-In-Reply-To: <142779@nixpkgs.nixlore.dev>
-References: <142779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] NixOS: Document impurity issues with boot.binfmt.emulatedSystems
+Date: Mon, 25 Oct 2021 15:03:23 +0000
+Message-ID: <142778.c951019700@nixpkgs.nixlore.dev>
+In-Reply-To: <142778@nixpkgs.nixlore.dev>
+References: <142778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142779#issuecomment-951015648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778#issuecomment-951019700
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 142778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package failed to build:
 
-- python38Packages.pylgnetcast
-- python39Packages.pylgnetcast
+- nixos-install-tools
