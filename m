@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Diffumist" <Diffumist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Mon, 25 Oct 2021 08:37:37 +0000
-Message-ID: <142602.rc735377840@nixpkgs.nixlore.dev>
-In-Reply-To: <142602.patch.e7dbe3bd2017@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev> <142602.patch.e7dbe3bd2017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nali: init at 0.3.1
+Date: Mon, 25 Oct 2021 08:37:42 +0000
+Message-ID: <142832.rc735377908@nixpkgs.nixlore.dev>
+In-Reply-To: <142832.rc735372645@nixpkgs.nixlore.dev>
+References: <142832@nixpkgs.nixlore.dev> <142832.rc735372645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r735377840
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142832#discussion_r735377908
+X-GitHub-Login: Diffumist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-> @@ -84,11 +84,12 @@ stdenv.mkDerivation {
->    NIX_LDFLAGS = lib.optionalString (stdenv.cc.isGNU && stdenv.hostPlatform.libc == "glibc") "-lgcc_s"
->                + lib.optionalString (stdenv.isFreeBSD) "-lthr";
->  
-> -  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-> +  configureFlags = [
-> +    "ac_cv_prog_CURL_CONFIG=${lib.getDev curl.dev}/bin/curl-config"
+> diff --git a/pkgs/tools/networking/nali-go/default.nix b/pkgs/tools/networking/nali-go/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  subPackages = [ "." ];
+> +  runVend = true;
+> +
+> +  meta = with lib; {
+> +    description = "An offline tool for querying IP geographic information and CDN provider.";
+> +    homepage = "https://github.com/zu1k/nali";
+> +    license = licenses.mit;
+> +    platforms = with platforms; linux ++ darwin;
 
-```suggestion
-    "ac_cv_prog_CURL_CONFIG=${lib.getDev curl}/bin/curl-config"
-```
+Changes performed.
