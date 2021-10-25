@@ -1,28 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "shaunsingh" <shaunsingh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] your-editor: init at 1203
-Date: Mon, 25 Oct 2021 22:46:20 +0000
-Message-ID: <142895.rc736019690@nixpkgs.nixlore.dev>
-In-Reply-To: <142895.patch.ee6735ec2270@nixpkgs.nixlore.dev>
-References: <142895@nixpkgs.nixlore.dev> <142895.patch.ee6735ec2270@nixpkgs.nixlore.dev>
+Subject: Request: python39Packages.coderz
+Date: Mon, 25 Oct 2021 22:46:56 +0000
+Message-ID: <142903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142895#discussion_r736019690
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142903
+X-GitHub-Login: shaunsingh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  configurePhase = ''
-> +    '';
-> +
-> +  buildPhase = ''
-> +    '';
-> +
+**Project description**
+Python package to allow connecting CoderZ to external IDE's 
 
-```suggestion
-```
+**Metadata**
+* homepage URL: https://gocoderz.com, https://pypi.org/project/coderz/
+* source URL: 
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142903
