@@ -1,32 +1,31 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/35] tornado: add fixme for failglob
-Date: Mon, 25 Oct 2021 13:45:14 +0000
-Message-ID: <142860.patch.c49ebcdc3a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/35] adoptopenjdk: add fixme comment disable failglob
+Date: Mon, 25 Oct 2021 13:45:15 +0000
+Message-ID: <142860.patch.9ad5c0699c33@nixpkgs.nixlore.dev>
 In-Reply-To: <142860@nixpkgs.nixlore.dev>
 References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/c49ebcdc3a4443170773c11a1eabc14310641d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/9ad5c0699c33eb5ec0b0e9781195f62550021e43
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tornado/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index 1f07c9e5ac5d..8cb1a7446869 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -11,6 +11,9 @@ buildPythonPackage rec {
-   # We specify the name of the test files to prevent
-   # https://github.com/NixOS/nixpkgs/issues/14634
-   checkPhase = ''
-+    # FIXME the glob pattern fails. It should work removing the shopt line
-+    shopt -u failglob
-+    ${python.interpreter} -m unittest discover '*_test.py'
-   '';
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+index c6246ecb059b..475ec5ee671d 100644
+--- a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
++++ b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+@@ -67,6 +67,8 @@ let result = stdenv.mkDerivation rec {
+     mv $sourceRoot $out
  
-   src = fetchPypi {
+     # jni.h expects jni_md.h to be in the header search path.
++    # FIXME this glob pattern fails. It should pass without the shopt line
++    shopt -u failglob
+     ln -s $out/include/linux/*_md.h $out/include/
+ 
+     rm -rf $out/demo
