@@ -1,27 +1,17 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: create a service for jool
-Date: Mon, 25 Oct 2021 09:49:02 +0000
-Message-ID: <142840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: fix evaluation with aliases disabled and thunderbolt enabled
+Date: Mon, 25 Oct 2021 09:50:22 +0000
+Message-ID: <142786.r787896561@nixpkgs.nixlore.dev>
+In-Reply-To: <142786@nixpkgs.nixlore.dev>
+References: <142786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142840
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142786#pullrequestreview-787896561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-the package for the [jool-cli](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/os-specific/linux/jool/cli.nix#L23) and [kernel module](https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/os-specific/linux/jool/default.nix#L29) exists already.
+Approved.
 
-But a service and a config file management per nixos would be nice.
-(a plain json format)
-
-https://www.jool.mx/en/run-persistent.html
-
----
-
-maintainer:
-- @fpletz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142840
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
