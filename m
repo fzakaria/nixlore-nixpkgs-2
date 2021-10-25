@@ -1,21 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyatv: 0.8.2 -> 0.9.5
-Date: Mon, 25 Oct 2021 12:23:24 +0000
-Message-ID: <142821.c950871031@nixpkgs.nixlore.dev>
-In-Reply-To: <142821@nixpkgs.nixlore.dev>
-References: <142821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
+Date: Mon, 25 Oct 2021 12:23:44 +0000
+Message-ID: <142835.rc735545531@nixpkgs.nixlore.dev>
+In-Reply-To: <142835.patch.f808a2f58096@nixpkgs.nixlore.dev>
+References: <142835@nixpkgs.nixlore.dev> <142835.patch.f808a2f58096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142821#issuecomment-950871031
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#discussion_r735545531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -23,10 +23,11 @@ let
+> [...]
+>        rev = "v${version}";
+> -      sha256 = "0pbc2j928jyffhdp4x5bkw68mqmx610qqhnb223vdzr0n2yj5y19";
+> +      sha256 = "5nSeyT1DhFsA76Dt3dqYfhfBYD+iTl34O3lVeH6+OVw=";
+>      };
+>  
+> -    patches = [ ./fix-paths.patch ];
+> +    # Hardcoded /bin/rm instead of a simple rm
+> +    patches = [ ./autotools.patch ];
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.pyatv
-- python39Packages.pyatv
+Lets use substituteInPlace so that we don't need to maintain this patch.
