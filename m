@@ -1,44 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espeak-ng: explicitly disable parallel building
-Date: Mon, 25 Oct 2021 21:58:32 +0000
-Message-ID: <142900.patch.ed66694ebf16@nixpkgs.nixlore.dev>
-In-Reply-To: <142900@nixpkgs.nixlore.dev>
-References: <142900@nixpkgs.nixlore.dev>
+Subject: LLVM stdenvs with LLD outside of pkgsLLVM
+Date: Mon, 25 Oct 2021 22:06:27 +0000
+Message-ID: <142901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142900/commits/ed66694ebf16197195b3f9b4159ec7567b1c5508
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142901
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current release lacks dependencies on local espeak-ng:
+Ever since #122778 `llvmPackages_*.stdenv` and `llvmPackages_*.libcxxStdenv` respects `stdenv.hostPlatform.linker`. This means that it'll be using `ld.bfd` on Linux and `cctools` on macOS.
 
-    cd dictsource && ESPEAK_DATA_PATH=/build/espeak-ng LD_LIBRARY_PATH=../src: \
-        ../src/espeak-ng --compile=yue && cd ..
-    bash: line 1: ../src/espeak-ng: No such file or directory
+This has a big downside, namely it being virtually impossible to produce C++ binaries using these `stdenv`s. This seems to be caused by the fact that `ld.bfd` doesn't really understand the object files `clang` produces (`cctools` probably works fine? Haven't tested it on darwin so far). This is quite a shame especially with `libcxxStdenv`.
 
-Should be fixed in next release: https://github.com/espeak-ng/espeak-ng/pull/1029
-Can't apply patch as is as Makefile.am diverged quite a bit since 1.50
-release.
+Current workarounds for this are either using `pkgsLLVM.stdenv` (which cross-compiles, however) or using the following incantation: `overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override { inherit (llvmPackages) bintools; })`.
+
+I've been struggling to find a clear way forward and not opened a PR for this so far, but would really like to fix this in a satisfying way. The question is mostly if we a) want to preserve `llvmPackages_*.stdenv` using the default linker for the platforms and create a new clang+lld LLVM `stdenv` with a different name (which one?)  or b) revert the meaning of `llvmPackages_*.stdenv` to the pre 21.05 days and have it use LLD unconditionally.
+
+cc @Ericson2314
+
 ---
- pkgs/applications/audio/espeak-ng/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
-index 44d5a0aa15aa..e0f7822bcd71 100644
---- a/pkgs/applications/audio/espeak-ng/default.nix
-+++ b/pkgs/applications/audio/espeak-ng/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     "--with-mbrola=${if mbrolaSupport then "yes" else "no"}"
-   ];
- 
-+  # Current release lacks dependencies on local espeak-ng:
-+  #  cd dictsource && ESPEAK_DATA_PATH=/build/espeak-ng LD_LIBRARY_PATH=../src: ../src/espeak-ng --compile=yue && cd ..
-+  #  bash: line 1: ../src/espeak-ng: No such file or directory
-+  # Should be fixed in next release: https://github.com/espeak-ng/espeak-ng/pull/1029
-+  enableParallelBuilding = false;
-+
-   postInstall = lib.optionalString stdenv.isLinux ''
-     patchelf --set-rpath "$(patchelf --print-rpath $out/bin/espeak-ng)" $out/bin/speak-ng
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/issues/142901
