@@ -1,36 +1,37 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/35] openjdk: setup hook: add nullglob
-Date: Mon, 25 Oct 2021 13:45:04 +0000
-Message-ID: <142860.patch.ed328874971f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/35] luarocks: add nullglob
+Date: Mon, 25 Oct 2021 13:45:05 +0000
+Message-ID: <142860.patch.3913edc62d01@nixpkgs.nixlore.dev>
 In-Reply-To: <142860@nixpkgs.nixlore.dev>
 References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/ed328874971f06f3dbc5e95e45d0db0d5659ae33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/3913edc62d01c24295563cb755d64a22272e2dfa
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/set-java-classpath.sh | 4 ++++
+ pkgs/development/tools/misc/luarocks/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/build-support/setup-hooks/set-java-classpath.sh b/pkgs/build-support/setup-hooks/set-java-classpath.sh
-index 445fa56d61de..26f1aae47dab 100644
---- a/pkgs/build-support/setup-hooks/set-java-classpath.sh
-+++ b/pkgs/build-support/setup-hooks/set-java-classpath.sh
-@@ -5,9 +5,13 @@ export CLASSPATH
- 
- addPkgToClassPath () {
-     local jar
+diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+index c2449de5dd28..0547c9f24ae9 100644
+--- a/pkgs/development/tools/misc/luarocks/default.nix
++++ b/pkgs/development/tools/misc/luarocks/default.nix
+@@ -32,10 +32,14 @@ stdenv.mkDerivation rec {
+             configureFlags="$configureFlags --lua-suffix=$LUA_SUFFIX"
+         }
+     }
 +    shopt -u failglob
 +    shopt -s nullglob
-     for jar in $1/share/java/*.jar; do
-         export CLASSPATH=''${CLASSPATH-}''${CLASSPATH:+:}''${jar}
-     done
+     lua_inc="$(echo "${lua}/include"/*/)"
+     if test -n "$lua_inc"; then
+         configureFlags="$configureFlags --with-lua-include=$lua_inc"
+     fi
 +    shopt -u nullglob
 +    shopt -s failglob
- }
+   '';
  
- addEnvHooks "$targetOffset" addPkgToClassPath
+   nativeBuildInputs = [ makeWrapper installShellFiles ];
