@@ -1,21 +1,15 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sgx-sdk: init at 2.14
-Date: Wed, 20 Oct 2021 20:10:47 +0000
-Message-ID: <126990.c947999710@nixpkgs.nixlore.dev>
-In-Reply-To: <126990@nixpkgs.nixlore.dev>
-References: <126990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] autogen: fix patchelf invocation to remove generic build path from rpath
+Date: Mon, 25 Oct 2021 00:12:13 +0000
+Message-ID: <126557.c950424017@nixpkgs.nixlore.dev>
+In-Reply-To: <126557@nixpkgs.nixlore.dev>
+References: <126557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126990#issuecomment-947999710
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126557#issuecomment-950424017
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Simply applying the patch doesn't work as custom SGX headers are needed that are introduced with the patch.
-> 
-> If the headers come with the patch I don't understand the problem. Applying the patch to nixpkgs openmp would be the best solution to collect potential other patches.
-
-I did a poor job at explaining that. The dependency on headers (`#include ...`) is introduced with the patch, not the headers themselves. The patch relies on SGX buildenv which does a lot of things and openmp is built with a custom Makefile because of that. 
-
-If this is non-negotiable I can look how to hack the build on top of the current package but it will be non-trivial. It's also worth mentioning that we don't do any worse than the Intel build since openmp builds to a static lib and is shipped with the SDK.
+This is needed for unsandboxed builds so would be nice to have before 21.11 branchoff. It is basically inconceivable that this will cause failures given that it doesn't change the content-addressed hash. So I'm going to giddyup and merge this if no one requests changes.
