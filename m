@@ -1,22 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
-Date: Mon, 25 Oct 2021 17:05:15 +0000
-Message-ID: <139657.rc735796929@nixpkgs.nixlore.dev>
-In-Reply-To: <139657.rc735782666@nixpkgs.nixlore.dev>
-References: <139657@nixpkgs.nixlore.dev> <139657.rc735782666@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 22:51:59 +0000
+Message-ID: <139657.c951393788@nixpkgs.nixlore.dev>
+In-Reply-To: <139657@nixpkgs.nixlore.dev>
+References: <139657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#discussion_r735796929
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-951393788
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-> @@ -24,10 +24,6 @@ mkDerivation {
->      mobile-broadband-provider-info openconnect
->    ];
->    patches = [
-> -    (substituteAll {
-
-mobile-broadband path is now fetched from CMake, instead of being hardcoded; this makes it work ootb on nixos
+SDDM defaulted to the Plasma Wayland session for me, which gives a bad experience because Wayland is so broken. Is that an intentional effect of this pull request, or is it just some bad state left over state from my testing something else?
