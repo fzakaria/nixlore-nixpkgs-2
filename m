@@ -1,34 +1,38 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysz: 1.3.0 -> 1.4.3
-Date: Mon, 25 Oct 2021 05:58:39 +0000
-Message-ID: <142823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysz: 1.3.0 -> 1.4.3
+Date: Mon, 25 Oct 2021 05:58:40 +0000
+Message-ID: <142823.patch.090113970fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <142823@nixpkgs.nixlore.dev>
+References: <142823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142823/commits/090113970fd695a5715fb168d4b124516b501d50
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142823
-base-commit: 38d21595b8fb0a744aa31c5794013bf42cf98fa9
+ pkgs/tools/misc/sysz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/sysz/default.nix b/pkgs/tools/misc/sysz/default.nix
+index 4f5f90d04b0e..bf45983c106a 100644
+--- a/pkgs/tools/misc/sysz/default.nix
++++ b/pkgs/tools/misc/sysz/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "sysz";
+-  version = "1.3.0";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "joehillen";
+     repo = pname;
+     rev = version;
+-    sha256 = "HNwsYE1Cv90IDi3A5PmRv3uHANR3ya+VOGBQ3+zkBLM=";
++    sha256 = "sha256-X9vj6ILPUKFo/i50JNehM2GSDWfxTdroWGYJv765Cm4=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
