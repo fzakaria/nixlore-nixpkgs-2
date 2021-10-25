@@ -1,27 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Diffumist" <Diffumist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests/k3s: add a single-node docker test, tweak the existing test
-Date: Mon, 25 Oct 2021 14:21:42 +0000
-Message-ID: <142706.rc735651676@nixpkgs.nixlore.dev>
-In-Reply-To: <142706.patch.3c61779d5c15@nixpkgs.nixlore.dev>
-References: <142706@nixpkgs.nixlore.dev> <142706.patch.3c61779d5c15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nali: init at 0.3.1
+Date: Mon, 25 Oct 2021 14:28:32 +0000
+Message-ID: <142832.rc735658827@nixpkgs.nixlore.dev>
+In-Reply-To: <142832.rc735509509@nixpkgs.nixlore.dev>
+References: <142832@nixpkgs.nixlore.dev> <142832.rc735509509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142706#discussion_r735651676
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142832#discussion_r735658827
+X-GitHub-Login: Diffumist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s-docker.nix b/nixos/tests/k3s-docker.nix
-> @@ -0,0 +1,80 @@
-> [...]
+> diff --git a/pkgs/tools/networking/nali-go/default.nix b/pkgs/tools/networking/nali-go/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, fetchFromGitHub, buildGoModule }:
 > +
-> +    testScript = ''
-> +      start_all()
-> +
-> +      machine.wait_for_unit("k3s")
-> +      machine.succeed("k3s kubectl cluster-info")
-> +      machine.fail("sudo -u noprivs k3s kubectl cluster-info")
-> +      # machine.succeed("k3s check-config") # fails with the current nixos kernel config, uncomment once this passes
+> +buildGoModule rec {
+> +  pname = "nali-go";
 
-I'd add a `FIXME:` notation and move comment line to above to make it clearer.
+I'll explain that the package name is referenced from the [AUR](https://aur.archlinux.org/packages/nali-go/), and that this project was rewritten from [a JavaScript project of the same name](https://github.com/SukkaW/nali-cli), but given that the original JavaScript project is not available on nixos, I'll apply the change.
