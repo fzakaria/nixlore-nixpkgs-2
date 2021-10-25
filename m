@@ -1,35 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-synologydsm-api: 1.0.4 -> 1.0.5
-Date: Mon, 25 Oct 2021 03:53:14 +0000
-Message-ID: <142813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-synologydsm-api: 1.0.4 -> 1.0.5
+Date: Mon, 25 Oct 2021 03:53:15 +0000
+Message-ID: <142813.patch.a193eca4fb33@nixpkgs.nixlore.dev>
+In-Reply-To: <142813@nixpkgs.nixlore.dev>
+References: <142813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142813/commits/a193eca4fb33a97ea3c6760b5df195378fd0b63e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.5
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142813
-base-commit: 1f896854526d3e89ae5f413c930bcd3db7db35b4
+ .../py-synologydsm-api/default.nix            | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+index 73ac2fcc0191..e363cd412d66 100644
+--- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
++++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
+@@ -1,28 +1,40 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, pytestCheckHook
+ , poetry-core
+-, urllib3
++, pytestCheckHook
+ , requests
++, urllib3
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "py-synologydsm-api";
+-  version = "1.0.4";
++  version = "1.0.5";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "mib1185";
+     repo = "synologydsm-api";
+     rev = "v${version}";
+-    sha256 = "1f9fbcp6dbh1c7q1cpppwggnw4m89w14cjdgl64f1bzv72rggpn1";
++    sha256 = "sha256-mm5N2RKn2KP2dV7+dw0sNWlCDT5X/fRmH8POQqJIoZY=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
+-  propagatedBuildInputs = [ urllib3 requests ];
+-  pythonImportsCheck = [ "synology_dsm" ];
+-  checkInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    requests
++    urllib3
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "synology_dsm"
++  ];
+ 
+   meta = with lib; {
+     description = "Python API for Synology DSM";
