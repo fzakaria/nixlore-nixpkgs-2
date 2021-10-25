@@ -1,15 +1,19 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
-Date: Sun, 24 Oct 2021 23:54:41 +0000
-Message-ID: <139354.c950419831@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 02:23:41 +0000
+Message-ID: <139354.c950470572@nixpkgs.nixlore.dev>
 In-Reply-To: <139354@nixpkgs.nixlore.dev>
 References: <139354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-950419831
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#issuecomment-950470572
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the Mesa PR is not merged I'm using this PR and exporting `$GBM_BACKENDS_PATH` to point to `/run/opengl-driver/lib/gbm`. It's working very well, but some applications, like alacritty, are not working.
+> @tfmoraes as much as I'm interested in seeing it merge, I really want @jonringer to sign off on the location of the GBM backend SO file, since it currently doesn't perfectly align with their open draft Mesa PR.
+> 
+> I've been meaning to boot into an Ubuntu usb to install the driver and see exactly what directories it uses to confirm my assumptions... but who wants to do that.
+
+I don't really have a good use case to test gbm backends, I will defer to you as it seems you have taken on the challenge. :)
