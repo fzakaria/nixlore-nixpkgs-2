@@ -1,20 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rambip" <rambip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoda: 1.9.0 -> 1.9.1
-Date: Mon, 25 Oct 2021 19:26:18 +0000
-Message-ID: <142796.rc735895518@nixpkgs.nixlore.dev>
-In-Reply-To: <142796.rc735893767@nixpkgs.nixlore.dev>
-References: <142796@nixpkgs.nixlore.dev> <142796.rc735893767@nixpkgs.nixlore.dev>
+Subject: Re: GNOME 41 starts in X11 by default
+Date: Mon, 25 Oct 2021 19:26:34 +0000
+Message-ID: <142882.c951238258@nixpkgs.nixlore.dev>
+In-Reply-To: <142882@nixpkgs.nixlore.dev>
+References: <142882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142796#discussion_r735895518
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-951238258
+X-GitHub-Login: rambip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
-> @@ -1,39 +1,14 @@
-> -{ lib, stdenv, fetchurl, fetchpatch, python, root, makeWrapper, zlib, withRootSupport ? false }:
-> +{ lib, stdenv, fetchurl, python, root, makeWrapper, zlib, withRootSupport ? false }:
+I have a similar issue with gnome40:
+`loginctl show-session 2 -p type` gives me "x11" instead of wayland.
+I start my sesion with lightdm, I changed nothing in the config except activating gnome.
+I get a few errors in my gnome logs:
+```
+Condition check resulted in GNOME Shell on Wayland being skipped.
+Condition check resulted in GNOME Shell on Wayland being skipped.
+org.gnome. Shell@wayland.service: Skipped due to exec-condition'.
+org.gnome. Shell@wayland.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
+```
 
-It can be `python2` or `python3` with `python3` being used by default in all-packages
+When I start gnome-session --builtin with XDG_SESSION_TYPE=wayland, everything works except Xwayland.
+
+Here is my log:
+https://pastebin.com/bBiirgsF
