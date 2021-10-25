@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xmrig: init
-Date: Mon, 25 Oct 2021 00:28:32 +0000
-Message-ID: <141649.rc735194661@nixpkgs.nixlore.dev>
+Date: Mon, 25 Oct 2021 00:29:02 +0000
+Message-ID: <141649.rc735194728@nixpkgs.nixlore.dev>
 In-Reply-To: <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
 References: <141649@nixpkgs.nixlore.dev> <141649.patch.214f1d2e4a42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141649#discussion_r735194661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141649#discussion_r735194728
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
 > @@ -0,0 +1,68 @@
 > [...]
-> +        description = "Configuration that would go into config.json file";
-> +      };
-> +    };
-> +  };
+> +with lib;
 > +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.xmrig = {
-> +      wantedBy = [ "multi-target.target" ];
+> +{
+> +  options = {
+> +    services.xmrig = {
+> +      enable = mkEnableOption "XMRig Mining Software";
+> +
+> +      package = mkOption {
 
-```suggestion
-     wantedBy = [ "multi-user.target" ];
-```
+I don't think this option provides any value... does it?
