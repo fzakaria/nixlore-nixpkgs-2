@@ -1,30 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytm: init at 1.2.0
-Date: Mon, 25 Oct 2021 12:33:48 +0000
-Message-ID: <142609.rc735553136@nixpkgs.nixlore.dev>
-In-Reply-To: <142609.patch.9d03ddeca9a4@nixpkgs.nixlore.dev>
-References: <142609@nixpkgs.nixlore.dev> <142609.patch.9d03ddeca9a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.0-9 -> 7.1.0-11
+Date: Mon, 25 Oct 2021 12:36:04 +0000
+Message-ID: <142853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142609#discussion_r735553136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142853
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytm/default.nix b/pkgs/development/python-modules/pytm/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +      pname = "pydal";
-> +      version = "20200714.1";
-> +      sha256 = "0br4s5r52bd5hc3g692rz36vvsfj0w3s8wpsgv79q289n3nbhdfx";
-> +    };
-> +
-> +    postPatch = ''
-> +    # we can ignore test issues with the password strength checker when building for pytm
-> +    sed -i 's/rtn = IS_STRONG.es=True.."Abcd1234"./return/' tests/validators.py
 
-```suggestion
-      # we can ignore test issues with the password strength checker when building for pytm
-      sed -i 's/rtn = IS_STRONG.es=True.."Abcd1234"./return/' tests/validators.py
+###### Motivation for this change
+
+From [Changelog](https://github.com/ImageMagick/ImageMagick/blob/7.1.0-11/ChangeLog):
 ```
+  * fix stack overflow when parsing malicious tiff image file (report from
+    Muhammad Aldo Firmansyah).
+```
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142853
+base-commit: e4ec7d60597efdeb52a9f04f9cde7b72386ba1a5
