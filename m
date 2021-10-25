@@ -1,36 +1,46 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.coqeal: master, add dependency
-Date: Mon, 25 Oct 2021 13:23:46 +0000
-Message-ID: <142858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.coqeal: master, add dependency
+Date: Mon, 25 Oct 2021 13:23:47 +0000
+Message-ID: <142858.patch.488137e4926f@nixpkgs.nixlore.dev>
+In-Reply-To: <142858@nixpkgs.nixlore.dev>
+References: <142858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142858/commits/488137e4926ff1232ed347c7b941851a24bd633b
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to include matrix normal forms in CoqEAL (https://github.com/coq-community/coqeal/pull/54) we add a dependency on mathcomp-real-closed for master.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In order to include matrix normal forms in
+CoqEAL (https://github.com/coq-community/coqeal/pull/54)
+we add a dependency to mathcomp-real-closed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142858
-base-commit: b67e752c29f18a0ca5534a07661366d6a2c2e649
+ pkgs/development/coq-modules/coqeal/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/coqeal/default.nix b/pkgs/development/coq-modules/coqeal/default.nix
+index 7c3470fb4b72..44a90ebe792e 100644
+--- a/pkgs/development/coq-modules/coqeal/default.nix
++++ b/pkgs/development/coq-modules/coqeal/default.nix
+@@ -1,7 +1,10 @@
+ { coq, mkCoqDerivation, mathcomp, bignums, paramcoq, multinomials,
++  mathcomp-real-closed,
+   lib, which, version ? null }:
+ 
+-with lib; mkCoqDerivation {
++with lib;
++
++(mkCoqDerivation {
+ 
+   pname = "CoqEAL";
+   owner = "CoqEAL";
+@@ -25,4 +28,7 @@ with lib; mkCoqDerivation {
+     description = "CoqEAL - The Coq Effective Algebra Library";
+     license = licenses.mit;
+   };
+-}
++}).overrideAttrs (o: {
++  propagatedBuildInputs = o.propagatedBuildInputs
++  ++ optional (versions.isGe "1.1" o.version || o.version == "dev") mathcomp-real-closed;
++})
