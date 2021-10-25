@@ -1,15 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: 91.2.0 -> 91.2.1, thunderbird-bin: 91.1.2 -> 91.2.1
-Date: Mon, 25 Oct 2021 17:29:31 +0000
-Message-ID: <142638.merged.1635182971@nixpkgs.nixlore.dev>
-In-Reply-To: <142638@nixpkgs.nixlore.dev>
-References: <142638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.38 -> 0.3.39
+Date: Mon, 25 Oct 2021 17:31:05 +0000
+Message-ID: <142865.rc735816195@nixpkgs.nixlore.dev>
+In-Reply-To: <142865.patch.b65f74fd98b0@nixpkgs.nixlore.dev>
+References: <142865@nixpkgs.nixlore.dev> <142865.patch.b65f74fd98b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142638
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142865#discussion_r735816195
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc8b762f1b0a3fd686588fc8314e501b121e910a.
+> diff --git a/pkgs/development/libraries/pipewire/test-paths.nix b/pkgs/development/libraries/pipewire/test-paths.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, runCommand, pipewire, paths-out, paths-lib, paths-out-media-session }:
+> +{ lib, runCommand, package, paths-out, paths-lib, paths-nix-support }:
+
+`paths-nix-support` does not seem to be used.
