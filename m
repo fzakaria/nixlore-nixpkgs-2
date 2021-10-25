@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: fix locale selection
-Date: Mon, 25 Oct 2021 10:20:51 +0000
-Message-ID: <139701.c950766750@nixpkgs.nixlore.dev>
-In-Reply-To: <139701@nixpkgs.nixlore.dev>
-References: <139701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-manual: init at 5.14.14
+Date: Mon, 25 Oct 2021 10:36:52 +0000
+Message-ID: <139672.c950780465@nixpkgs.nixlore.dev>
+In-Reply-To: <139672@nixpkgs.nixlore.dev>
+References: <139672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139701#issuecomment-950766750
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139672#issuecomment-950780465
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taku0 That looks way more elegant.
+Thank you for all the edits. I squashed them into the main commit – I hope that you don’t mind.
