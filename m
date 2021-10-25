@@ -1,31 +1,38 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] source-han-serif: 1.001R -> 2.000R
-Date: Mon, 25 Oct 2021 13:16:07 +0000
-Message-ID: <142857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] source-han-serif: 1.001R -> 2.000R
+Date: Mon, 25 Oct 2021 13:16:08 +0000
+Message-ID: <142857.patch.9dfc47b0a16c@nixpkgs.nixlore.dev>
+In-Reply-To: <142857@nixpkgs.nixlore.dev>
+References: <142857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142857/commits/9dfc47b0a16c6b3a510399aa128182decacc4751
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142857
-base-commit: 3c8e3635a58bd524d219f3415aa64e00714e27a2
+ pkgs/data/fonts/source-han/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/source-han/default.nix b/pkgs/data/fonts/source-han/default.nix
+index e24bc8ae0dd3..1672af411c04 100644
+--- a/pkgs/data/fonts/source-han/default.nix
++++ b/pkgs/data/fonts/source-han/default.nix
+@@ -48,8 +48,13 @@ in
+   serif = makePackage {
+     family = "serif";
+     description = "serif";
+-    rev = "1.001R";
+-    sha256 = "0nnsb2w140ih0cnp1fh7s4csvzp9y0cavz9df2ryhv215mh9z4m0";
++    rev = "2.000R";
++    sha256 = "0x3n6s4khdd6l0crwd7g9sjaqp8lkvksglhc7kj3cv80hldab9wp";
++    postFetch = ''
++      mkdir -p $out/share/fonts/opentype/source-han-serif
++      unzip $downloadedFile -d $out/share/fonts/opentype/source-han-serif
++    '';
++    zip = ".zip";
+   };
+ 
+   mono = makePackage {
