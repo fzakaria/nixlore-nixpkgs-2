@@ -1,17 +1,30 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging requests: spotify-adblock
-Date: Sun, 24 Oct 2021 23:50:33 +0000
-Message-ID: <133080.c950419218@nixpkgs.nixlore.dev>
-In-Reply-To: <133080@nixpkgs.nixlore.dev>
-References: <133080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: simplify config guards
+Date: Mon, 25 Oct 2021 07:25:42 +0000
+Message-ID: <133220.rc735323138@nixpkgs.nixlore.dev>
+In-Reply-To: <133220.patch.e98be7a7ec2b@nixpkgs.nixlore.dev>
+References: <133220@nixpkgs.nixlore.dev> <133220.patch.e98be7a7ec2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133080#issuecomment-950419218
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133220#discussion_r735323138
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are interested, someone has set this one up on NUR #119367
+> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+> @@ -196,44 +196,28 @@ in
+>          etc."fish/config.fish".text = ''
+>          # /etc/fish/config.fish: DO NOT EDIT -- this file has been generated automatically.
+>  
+> -        # if we haven't sourced the general config, do it
+> -        if not set -q __fish_nixos_general_config_sourced
+> -          ${sourceEnv "shellInit"}
+> +        # Only execute this file once per shell.
+> +        set -q __fish_nixos_config_sourced; and exit
 
-Taking a look at the comments, it seems there wouldn't be intentions of porting this to Nixpkgs, so it's up to you if you want to keep the issue open.
+note for potential reviewers:
+```fish
+exit --help
+```
+```If exit is called while sourcing a file (using the source builtin) the rest of the file will be skipped, but the shell itself will not exit.```
