@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zeroconf: 0.36.8 -> 0.36.9
-Date: Mon, 25 Oct 2021 14:38:16 +0000
-Message-ID: <142761.merged.1635172696@nixpkgs.nixlore.dev>
-In-Reply-To: <142761@nixpkgs.nixlore.dev>
-References: <142761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] stdenv: enable failglob
+Date: Mon, 25 Oct 2021 14:38:44 +0000
+Message-ID: <142860.c950996754@nixpkgs.nixlore.dev>
+In-Reply-To: <142860@nixpkgs.nixlore.dev>
+References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#issuecomment-950996754
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ecaca43a34053d34a76d54d8e53a0e5a110be02.
+https://hydra.nixos.org/eval/1715978
+
+EDIT: to be clear, the jobset is https://hydra.nixos.org/jobset/nixpkgs/pr-142860-stdenv-failglob
