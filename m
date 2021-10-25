@@ -1,31 +1,34 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/35] tornado: fix failglob
-Date: Mon, 25 Oct 2021 13:44:57 +0000
-Message-ID: <142860.patch.8a0d7779f8e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/35] auto-patchelf: set nullglob
+Date: Mon, 25 Oct 2021 13:44:58 +0000
+Message-ID: <142860.patch.50ab8c8ff70a@nixpkgs.nixlore.dev>
 In-Reply-To: <142860@nixpkgs.nixlore.dev>
 References: <142860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/8a0d7779f8e762cdb60b3855db0ee14d3c588788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860/commits/50ab8c8ff70aa8dc56922c09669f93e4095c9322
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tornado/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index 893943cbc720..6f6af1383369 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
-   # We specify the name of the test files to prevent
-   # https://github.com/NixOS/nixpkgs/issues/14634
-   checkPhase = ''
--    ${python.interpreter} -m unittest discover *_test.py
-+    ${python.interpreter} -m unittest discover tornado/test/*_test.py
-   '';
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 4b3a1c5c3909..c6801d08e024 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -175,7 +175,11 @@ findDependency() {
  
-   src = fetchPypi {
+     if [ $depCacheInitialised -eq 0 ]; then
+         for lib in "${autoPatchelfLibs[@]}"; do
++            shopt -u failglob
++            shopt -s nullglob
+             for so in "$lib/"*.so*; do addToDepCache "$so"; done
++            shopt -u nullglob
++            shopt -s failglob
+         done
+         depCacheInitialised=1
+     fi
