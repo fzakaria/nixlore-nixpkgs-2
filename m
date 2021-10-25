@@ -1,34 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastjet-contrib: 1.045 -> 1.046
-Date: Mon, 25 Oct 2021 00:30:54 +0000
-Message-ID: <142802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastjet-contrib: 1.045 -> 1.046
+Date: Mon, 25 Oct 2021 00:30:55 +0000
+Message-ID: <142802.patch.5c80248ce4b7@nixpkgs.nixlore.dev>
+In-Reply-To: <142802@nixpkgs.nixlore.dev>
+References: <142802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142802/commits/5c80248ce4b7e9a5ba78ed56f04a2eb31492227b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142802
-base-commit: 47a8fe3ac247726f76b4eee5d76205388e11b95b
+ .../development/libraries/physics/fastjet-contrib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/fastjet-contrib/default.nix b/pkgs/development/libraries/physics/fastjet-contrib/default.nix
+index a09f031e7651..d87c9d68b715 100644
+--- a/pkgs/development/libraries/physics/fastjet-contrib/default.nix
++++ b/pkgs/development/libraries/physics/fastjet-contrib/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastjet-contrib";
+-  version = "1.045";
++  version = "1.046";
+ 
+   src = fetchurl {
+     url = "http://fastjet.hepforge.org/contrib/downloads/fjcontrib-${version}.tar.gz";
+-    sha256 = "1y45jx7i30ik2pjv33y16fi5i5jpmi0zp1jh32pwywd3diaiazv6";
++    sha256 = "sha256-cgavrH/rIHXZn7sDa7NRPTKy2sOvMDQQJjmGNUeT7s8=";
+   };
+ 
+   buildInputs = [ fastjet ];
