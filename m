@@ -1,35 +1,30 @@
 From: "Mika Naylor" <mail@autophagy.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add autophagy
-Date: Mon, 25 Oct 2021 10:29:40 +0000
-Message-ID: <142844.patch.b4d6ef1c9423@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] black: add autophagy as maintainer
+Date: Mon, 25 Oct 2021 10:29:41 +0000
+Message-ID: <142844.patch.40cc369f7560@nixpkgs.nixlore.dev>
 In-Reply-To: <142844@nixpkgs.nixlore.dev>
 References: <142844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142844/commits/b4d6ef1c9423686d9a8eebbf63bab47897f2f1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142844/commits/40cc369f756018a05b8c251825f2d7294b59ec8e
 X-GitHub-Login: autophagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/black/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6129cb475543..3f0fbd21b6f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1080,6 +1080,12 @@
-     githubId = 354741;
-     name = "Austin Butler";
+diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+index ece5707ae676..eef639fad1c6 100644
+--- a/pkgs/development/python-modules/black/default.nix
++++ b/pkgs/development/python-modules/black/default.nix
+@@ -80,6 +80,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/psf/black";
+     changelog = "https://github.com/psf/black/blob/${version}/CHANGES.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ sveitser ];
++    maintainers = with maintainers; [ sveitser autophagy ];
    };
-+  autophagy = {
-+    email = "mail@autophagy.io";
-+    github = "autophagy";
-+    githubId = 12958979;
-+    name = "Mika Naylor";
-+  };
-   avaq = {
-     email = "nixpkgs@account.avaq.it";
-     github = "avaq";
+ }
