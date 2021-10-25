@@ -1,65 +1,60 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] tests.dhall.buildDhallUrl: add test
-Date: Mon, 25 Oct 2021 06:06:26 +0000
-Message-ID: <142825.patch.9be3d05d7ce0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] doc: Add explanation of --fixed-output-derivations arg for dhall-nixpkgs to Dhall section
+Date: Mon, 25 Oct 2021 06:06:27 +0000
+Message-ID: <142825.patch.06a3718bc9d3@nixpkgs.nixlore.dev>
 In-Reply-To: <142825@nixpkgs.nixlore.dev>
 References: <142825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825/commits/9be3d05d7ce0b7681a9c5e0c1739959ba13d686e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825/commits/06a3718bc9d393727fbc7752fe9b6c094731dc8b
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/default.nix                     |  2 ++
- pkgs/test/dhall/buildDhallUrl/default.nix | 14 ++++++++++++++
- pkgs/test/dhall/default.nix               |  6 ++++++
- 3 files changed, 22 insertions(+)
- create mode 100644 pkgs/test/dhall/buildDhallUrl/default.nix
- create mode 100644 pkgs/test/dhall/default.nix
+ doc/languages-frameworks/dhall.section.md | 31 +++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index ebf732839cea..4523567a6a80 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -55,4 +55,6 @@ with pkgs;
-   trivial-overriding = callPackage ../build-support/trivial-builders/test-overriding.nix {};
+diff --git a/doc/languages-frameworks/dhall.section.md b/doc/languages-frameworks/dhall.section.md
+index d1adcbf736bf..20470e337c13 100644
+--- a/doc/languages-frameworks/dhall.section.md
++++ b/doc/languages-frameworks/dhall.section.md
+@@ -342,6 +342,37 @@ $ dhall-to-nixpkgs directory ~/proj/dhall-semver
+     }
+ ```
  
-   writers = callPackage ../build-support/writers/test.nix {};
++### Remote imports as fixed-output derivations {#ssec-dhall-remote-imports-as-fod}
 +
-+  dhall = callPackage ./dhall { };
- }
-diff --git a/pkgs/test/dhall/buildDhallUrl/default.nix b/pkgs/test/dhall/buildDhallUrl/default.nix
-new file mode 100644
-index 000000000000..37992c4783b2
---- /dev/null
-+++ b/pkgs/test/dhall/buildDhallUrl/default.nix
-@@ -0,0 +1,14 @@
-+{ dhallPackages, lib }:
++`dhall-to-nixpkgs` has the ability to fetch and build remote imports as
++fixed-output derivations by using their Dhall integrity check.  This is
++sometimes easier than manually packaging all remote imports.
 +
-+# This file tests that dhallPackages.buildDhallUrl is able to successfully
-+# build a Nix Dhall package for a given remote Dhall import.
-+#
-+# TODO: It would be nice to extend this test to make sure that the resulting
-+# Nix Dhall package is has the expected contents.
++This can be used like the following:
 +
-+dhallPackages.buildDhallUrl {
-+  url = "https://raw.githubusercontent.com/cdepillabout/example-dhall-nix/e6a675c72ecd4dd23d254a02aea8181fe875747f/mydhallfile.dhall";
-+  hash = "sha256-434x+QjHRzuprBdw0h6wmwB1Zj6yZqQb533me8XdO4c=";
-+  dhall-hash = "sha256:e37e31f908c7473ba9ac1770d21eb09b0075663eb266a41be77de67bc5dd3b87";
-+  source = true;
-+}
-diff --git a/pkgs/test/dhall/default.nix b/pkgs/test/dhall/default.nix
-new file mode 100644
-index 000000000000..487e045bab52
---- /dev/null
-+++ b/pkgs/test/dhall/default.nix
-@@ -0,0 +1,6 @@
-+{ lib, callPackage }:
++```bash
++$ dhall-to-nixpkgs directory --fixed-output-derivations ~/proj/dhall-semver
++{ buildDhallDirectoryPackage, buildDhallUrl }:
++  buildDhallDirectoryPackage {
++    name = "proj";
++    src = /Users/gabriel/proj/dhall-semver;
++    file = "package.dhall";
++    source = false;
++    document = false;
++    dependencies = [
++      (buildDhallUrl {
++        url = "https://prelude.dhall-lang.org/v17.0.0/package.dhall";
++        hash = "sha256-ENs8kZwl6QRoM9+Jeo/+JwHcOQ+giT2VjDQwUkvlpD4=";
++        dhall-hash = "sha256:10db3c919c25e9046833df897a8ffe2701dc390fa0893d958c3430524be5a43e";
++        })
++      ];
++    }
++```
 +
-+lib.recurseIntoAttrs {
-+  buildDhallUrl = callPackage ./buildDhallUrl { };
-+}
++Here, `dhall-semver`'s `Prelude` dependency is fetched and built with the
++`buildDhallUrl` helper function, instead of being passed in as a function
++argument.
 +
+ ## Overriding dependency versions {#ssec-dhall-overriding-dependency-versions}
+ 
+ Suppose that we change our `true.dhall` example expression to depend on an older
