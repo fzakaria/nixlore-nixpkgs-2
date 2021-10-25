@@ -1,67 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] pantheon.elementary-settings-daemon: 1.0.0 -> 1.1.0
-Date: Mon, 25 Oct 2021 02:59:43 +0000
-Message-ID: <142810.patch.4780b6df1a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] pantheon.granite: 6.1.1 -> 6.1.2
+Date: Mon, 25 Oct 2021 02:59:44 +0000
+Message-ID: <142810.patch.6ef3339cfb23@nixpkgs.nixlore.dev>
 In-Reply-To: <142810@nixpkgs.nixlore.dev>
 References: <142810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810/commits/4780b6df1a58ae0e210efd76de58f28309a07030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810/commits/6ef3339cfb2391355c24672cad1799959497f8c7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/pantheon.nix    | 1 +
- .../services/elementary-settings-daemon/default.nix         | 6 ++++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/granite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 2fd8255030ac..69b1f9879d9d 100644
---- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -228,6 +228,7 @@ in
- 
-       xdg.portal.extraPortals = with pkgs; [
-         pantheon.elementary-files
-+        pantheon.elementary-settings-daemon
-         xdg-desktop-portal-pantheon
-       ];
- 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index d1aaad42e2f3..3b47ca3dc8d8 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -15,12 +15,13 @@
- , gtk3
- , granite
- , libgee
-+, systemd
- , wrapGAppsHook
- }:
+diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
+index 0e6d14d2425a..b4476ef839da 100644
+--- a/pkgs/desktops/pantheon/granite/default.nix
++++ b/pkgs/desktops/pantheon/granite/default.nix
+@@ -18,7 +18,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-settings-daemon";
--  version = "1.0.0";
-+  version = "1.1.0";
+   pname = "granite";
+-  version = "6.1.1";
++  version = "6.1.2";
  
-   repoName = "settings-daemon";
+   outputs = [ "out" "dev" ];
  
-@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "1masvy1f9z2cp8w5ajnhy4k9bzvzgfziqlm59bf146pdd2567hiw";
-+    sha256 = "sha256-1Xp1uJzDFuGZlhJhKj00cYtb4Q1syMAm+82fTOtk0VI=";
+-    sha256 = "13c6xk014psvmll9qybdqviskllw4g150m2k4ikjbv59g0rfp7xq";
++    sha256 = "sha256-d48KQH8uwkSZWQEFSq1BD+TVUi9PWVVtMjKYmleRW58=";
    };
  
-   nativeBuildInputs = [
-@@ -50,6 +51,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     granite
-     libgee
-+    systemd
-   ];
- 
-   postPatch = ''
+   passthru = {
