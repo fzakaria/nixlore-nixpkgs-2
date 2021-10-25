@@ -1,69 +1,36 @@
-From: "ulysses4ever" <ulysses4ever@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VLC doesn't load under Sway / pure Wayland
-Date: Mon, 25 Oct 2021 14:55:47 +0000
-Message-ID: <142863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
+Date: Mon, 25 Oct 2021 14:55:55 +0000
+Message-ID: <142850.rc735686221@nixpkgs.nixlore.dev>
+In-Reply-To: <142850.rc735603437@nixpkgs.nixlore.dev>
+References: <142850@nixpkgs.nixlore.dev> <142850.rc735603437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142863
-X-GitHub-Login: ulysses4ever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r735686221
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  unpackPhase = ''
+> +    cat $src | gzip -d > scala-cli
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    zlib
+> +    stdenv.cc.cc
 
-When I try to open up VLC from command-line, it shows a number of errors and loads the CLI instead of graphical interface.
+In autopatchelf :) definitely in the Linux version, not sure about Mac (it works for me without any patching, but maybe it's because I already have these libraries in the system)
 
-### Steps To Reproduce
-1. Load Sway with XWayland disabled
-2. Open up a terminal
-3. Run `vlc`.
-
-### Expected behavior
-VLC loads the GUI, as it is the case with XWayland enabled or with any other window manager on XOrg.
-
-### Additional context
-Here are the errors I see.
+Skipping these two gives this result on Linux:
 
 ```
-❯ vlc
-VLC media player 3.0.16 Vetinari (revision 3.0.13-8-g41878ff4f2)
-[0000000001c67290] main interface error: no suitable interface module
-[0000000001b66610] main libvlc error: interface "globalhotkeys,none" initialization failed
-[0000000001b66610] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
-[0000000001c67290] skins2 interface error: cannot initialize OSFactory
-[0000000001bf5960] main playlist: playlist is empty
-[0000000001c67290] [cli] lua interface: Listening on host "*console".
-VLC media player 3.0.16 Vetinari
-Command Line Interface initialized. Type `help' for help.
+  libstdc++.so.6 -> not found!
+  libz.so.1 -> not found!
+autoPatchelfHook could not satisfy dependency libstdc++.so.6 wanted by /nix/store/8s21g0ppr4kzg32s8a4va1vsn0f7av9b-scala-cli-0.0.7/bin/scala-cli
+autoPatchelfHook could not satisfy dependency libz.so.1 wanted by /nix/store/8s21g0ppr4kzg32s8a4va1vsn0f7av9b-scala-cli-0.0.7/bin/scala-cli
 ```
-
-### Notify maintainers
-
-* Sway maintainers: @primeos @Synthetica9 @Ma27
-* Recent VLC module committers: @tu-maurice @lucasew 
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.14.10, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - channels(root): `"nixos-21.11pre324423.34ad3ffe08a"`
- - channels(artem): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142863
