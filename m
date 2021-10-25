@@ -1,27 +1,19 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Mon, 25 Oct 2021 15:18:17 +0000
-Message-ID: <142850.rc735707407@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc735602620@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc735602620@nixpkgs.nixlore.dev>
+Subject: Re: VLC doesn't load under Sway / pure Wayland
+Date: Mon, 25 Oct 2021 15:20:36 +0000
+Message-ID: <142863.c951037229@nixpkgs.nixlore.dev>
+In-Reply-To: <142863@nixpkgs.nixlore.dev>
+References: <142863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r735707407
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142863#issuecomment-951037229
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +      coreutils
-> +      autoPatchelfHook
-> +      completionsHook
-> +    ];
-> +  src =
-> +    let
-> +      asset = assets."${system}";
-> +    in
+This doesn't seems to be a skins bug
 
-I'm using it twice, thought I'd have a separate binding for the extracted value. Adding a throw though.
+BTW do you use xwayland?
+
+Idk neither if it's enabled by default nor if vlc supports Wayland, so xwayland make it possible to use X applications on Wayland.
