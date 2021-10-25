@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vimPlugins.cmp-under-comparator: init at 2021-10-22
-Date: Mon, 25 Oct 2021 14:38:52 +0000
-Message-ID: <142862.patch.f55446b5e386@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vimPlugins.marks-nvim: init at 2021-10-23
+Date: Mon, 25 Oct 2021 14:38:53 +0000
+Message-ID: <142862.patch.faba756358bb@nixpkgs.nixlore.dev>
 In-Reply-To: <142862@nixpkgs.nixlore.dev>
 References: <142862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/f55446b5e386baa94238c665a1cab6fac0ddc183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142862/commits/faba756358bb24a023789d35f01728a3bff89c83
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index aab93801caab..b56154cf3376 100644
+index b56154cf3376..72c03fc257c4 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -723,6 +723,18 @@ final: prev:
-     meta.homepage = "https://github.com/ray-x/cmp-treesitter/";
+@@ -3202,6 +3202,18 @@ final: prev:
+     meta.homepage = "https://github.com/iamcco/markdown-preview.nvim/";
    };
  
-+  cmp-under-comparator = buildVimPluginFrom2Nix {
-+    pname = "cmp-under-comparator";
-+    version = "2021-10-22";
++  marks-nvim = buildVimPluginFrom2Nix {
++    pname = "marks.nvim";
++    version = "2021-10-23";
 +    src = fetchFromGitHub {
-+      owner = "lukas-reineke";
-+      repo = "cmp-under-comparator";
-+      rev = "69e88636a3f7a1630a6e1199b4039a5f110caf81";
-+      sha256 = "1af4l8vf66sz4vhyzlnkrg0hpwx2f7096g9rszralxq0nad1i12d";
++      owner = "chentau";
++      repo = "marks.nvim";
++      rev = "15b6960d0ad9c578fd23b8caa5acfee0d09e4600";
++      sha256 = "0khw541h2x39q4a1cx96019gdfmy1m0xgkbbfqhagr02gkm8dzy4";
 +    };
-+    meta.homepage = "https://github.com/lukas-reineke/cmp-under-comparator/";
++    meta.homepage = "https://github.com/chentau/marks.nvim/";
 +  };
 +
-   cmp-vsnip = buildVimPluginFrom2Nix {
-     pname = "cmp-vsnip";
-     version = "2021-08-25";
+   matchit-zip = buildVimPluginFrom2Nix {
+     pname = "matchit.zip";
+     version = "2010-10-18";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4491b675d9dd..cb68902a30db 100644
+index cb68902a30db..a330f71c4fa0 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -395,6 +395,7 @@ LucHermitte/lh-brackets
- LucHermitte/lh-vim-lib
- ludovicchabant/vim-gutentags
- ludovicchabant/vim-lawrencium
-+lukas-reineke/cmp-under-comparator
- lukas-reineke/indent-blankline.nvim
- lukaszkorecki/workflowish
- lumiliet/vim-twig
+@@ -59,6 +59,7 @@ carlitux/deoplete-ternjs
+ ccarpita/rtorrent-syntax-file
+ cespare/vim-toml@main
+ chaoren/vim-wordmotion
++chentau/marks.nvim
+ chikatoike/concealedyank.vim
+ chikatoike/sourcemap.vim
+ chkno/vim-haskell-module-name
