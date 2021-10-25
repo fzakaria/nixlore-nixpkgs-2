@@ -1,23 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: init
-Date: Mon, 25 Oct 2021 00:32:15 +0000
-Message-ID: <141649.r787571868@nixpkgs.nixlore.dev>
-In-Reply-To: <141649@nixpkgs.nixlore.dev>
-References: <141649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2021-10-15
+Date: Mon, 25 Oct 2021 08:48:02 +0000
+Message-ID: <141684.c950678312@nixpkgs.nixlore.dev>
+In-Reply-To: <141684@nixpkgs.nixlore.dev>
+References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141649#pullrequestreview-787571868
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-950678312
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi there. :wave:
-
-I left a review on your module. I hope it helps! If you have any questions please don't hesitate to ask for clarification, help, etc...
-
-Additional to the review I left I have some concerns about the [`pass`](https://xmrig.com/docs/miner/config/pool) option which takes a secret. Users should not be storing secrets in the nix store, which this module seems to encourage. Did you have any thoughts on how to work around that? I had a few, if you did not...
-
-Let me know! Thanks :rocket:
+I've isolated the problem to the coreutils bump.
+I've reverted the first commit of this [PR](https://github.com/NixOS/nixpkgs/pull/139541/commits) on this PR and the problem of building rust binaries vanishes for me.
+I would suggest reverting that commit for now a888c0d0e4b7877dab3d4ddaaa7c79d192fa4713 unless anybody has an idea of what to fix.
+I'm available for testing if anybody has ideas.
+The test is relatively simple. Try to build `alacritty` on darwin-x86_64. It should fail "relatively" fast with the new coreutils.
+Open to suggestions if people have any.
+(PS: it's weird to me but I couldn't find this commit with the github interface, even though I know it's part of this PR, it made it a little harder to figure out the problem).
+I've made a PR https://github.com/NixOS/nixpkgs/pull/142836
