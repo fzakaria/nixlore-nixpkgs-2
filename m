@@ -1,34 +1,35 @@
-From: "cleeyv" <cleeyv@users.noreply.github.com>
+From: "Cleeyv" <cleeyv@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add cleeyv as nixpkgs maintainer
-Date: Tue, 26 Oct 2021 01:17:09 +0000
-Message-ID: <142912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add cleeyv to maintainers list
+Date: Tue, 26 Oct 2021 01:17:10 +0000
+Message-ID: <142912.patch.e8477708c9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <142912@nixpkgs.nixlore.dev>
+References: <142912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142912/commits/e8477708c9ce2238212322d6cbc959136e14c5e9
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142912
-base-commit: 40f260d1df7fff5e0f859e35027e2f29bc3b43ac
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d6a99ebb426..e9949afe417d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2143,6 +2143,12 @@
+     githubId = 199180;
+     name = "Claes Wallin";
+   };
++  cleeyv = {
++    email = "cleeyv@riseup.net";
++    github = "cleeyv";
++    githubId = 71959829;
++    name = "Cleeyv";
++  };
+   cleverca22 = {
+     email = "cleverca22@gmail.com";
+     matrix = "@cleverca22:matrix.org";
