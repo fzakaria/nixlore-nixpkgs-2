@@ -1,58 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: gitlab-14.3.3: 6 advisories [7.5]
-Date: Tue, 26 Oct 2021 12:03:23 +0000
-Message-ID: <142970@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: glibc-2.33-50: 1 advisory [7.5]
+Date: Tue, 26 Oct 2021 12:03:24 +0000
+Message-ID: <142971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142971
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=glibc&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=glibc+in%3Apath&type=Code)
 
-* [x] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
-* [x] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-22200
+### CVE-2021-38604
 
-An issue has been discovered in GitLab CE/EE affecting all versions starting with 12.6. Under a special condition it was possible to access data of an internal repository through a public project fork as an anonymous user.
-
-### CVE-2021-22201
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.9. A specially crafted import file could read files on the server.
-
-### CVE-2021-22196
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.4. It was possible to exploit a stored cross-site-scripting in merge request via a specifically crafted branch name.
-
-### CVE-2021-22197
-
-An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 where an infinite loop exist when an authenticated user with specific rights access a MR having source and target branch pointing to each other
-
-### CVE-2021-22198
-
-An issue has been discovered in GitLab CE/EE affecting all versions from 13.8 and above allowing an authenticated user to delete incident metric images of public projects.
-
-### CVE-2021-32823
-
-In the bindata RubyGem before version 2.4.10 there is a potential denial-of-service vulnerability. In affected versions it is very slow for certain classes in BinData to be created. For example BinData::Bit100000, BinData::Bit100001, BinData::Bit100002, BinData::Bit<N>. In combination with <user_input>.constantize there is a potential for a CPU-based DoS. In version 2.4.10 bindata improved the creation time of Bits and Integers.
+In librt in the GNU C Library (aka glibc) through 2.34, sysdeps/unix/sysv/linux/mq_notify.c mishandles certain NOTIFY_REMOVED data, leading to a NULL pointer dereference. NOTE: this vulnerability was introduced as a side effect of the CVE-2021-33574 fix.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-unstable: 34ad3ffe08a.
 
-Cc @fpletz
-Cc @globin
-Cc @krav
-Cc @talyz
-Cc @yu-re-ka
+Cc @edolstra
+Cc @ma27
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142970
+GitHub: https://github.com/NixOS/nixpkgs/issues/142971
