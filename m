@@ -1,86 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "NilsIrl" <NilsIrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappy: 1.1.8 -> 1.1.9 + add pkgconfig file
-Date: Tue, 26 Oct 2021 22:59:17 +0000
-Message-ID: <143058.patch.ededca048a93@nixpkgs.nixlore.dev>
-In-Reply-To: <143058@nixpkgs.nixlore.dev>
-References: <143058@nixpkgs.nixlore.dev>
+Subject: tesseract4 fails to build on M1 Mac (macos 11.6)
+Date: Tue, 26 Oct 2021 23:07:44 +0000
+Message-ID: <143059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143058/commits/ededca048a93974703a77b4bae84e4fc9f509580
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143059
+X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/snappy/default.nix | 22 ++++++++++++++-----
- .../libraries/snappy/disable-benchmark.patch  |  5 -----
- 2 files changed, 16 insertions(+), 11 deletions(-)
- delete mode 100644 pkgs/development/libraries/snappy/disable-benchmark.patch
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
-index ece425e85c41..f2b83136cb23 100644
---- a/pkgs/development/libraries/snappy/default.nix
-+++ b/pkgs/development/libraries/snappy/default.nix
-@@ -4,17 +4,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snappy";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "snappy";
-     rev = version;
--    sha256 = "1j0kslq2dvxgkcxl1gakhvsa731yrcvcaipcp5k8k7ayicvkv9jv";
-+    sha256 = "sha256-JXWl63KVP+CDNWIXYtz+EKqWLJbPKl3ifhr8dKAp/w8=";
-   };
- 
--  patches = [ ./disable-benchmark.patch ];
--
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ cmake ];
-@@ -22,16 +20,28 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-+    "-DSNAPPY_BUILD_TESTS=OFF"
-+    "-DSNAPPY_BUILD_BENCHMARKS=OFF"
-   ];
- 
-   postInstall = ''
-     substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
-       --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
-+
-+    mkdir -p $dev/lib/pkgconfig
-+    cat <<EOF > $dev/lib/pkgconfig/snappy.pc
-+      Name: snappy
-+      Description: Fast compressor/decompressor library.
-+      Version: ${version}
-+      Libs: -L$out/lib -lsnappy
-+      Cflags: -I$dev/include
-+    EOF
-   '';
- 
--  checkTarget = "test";
-+  #checkTarget = "test";
- 
--  doCheck = true;
-+  # requires gbenchmark and gtest but it also installs them out $dev
-+  doCheck = false;
- 
-   meta = with lib; {
-     homepage = "https://google.github.io/snappy/";
-diff --git a/pkgs/development/libraries/snappy/disable-benchmark.patch b/pkgs/development/libraries/snappy/disable-benchmark.patch
-deleted file mode 100644
-index c891c13fe74c..000000000000
---- a/pkgs/development/libraries/snappy/disable-benchmark.patch
-+++ /dev/null
-@@ -1,5 +0,0 @@
----- a/snappy-test.cc
--+++ b/snappy-test.cc
--@@ -46 +46 @@
---DEFINE_bool(run_microbenchmarks, true,
--+DEFINE_bool(run_microbenchmarks, false,
+Tesseract4 Fails to build on M1 Mac.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p tesseract4`
+
+### Notify maintainers
+
+@viric @earvstedt @erikarvstedt 
+
+### Metadata
+
+```console
+~ % nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 11.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4pre-rc1`
+ - channels(nils): `"nixos-unstable-21.11pre324423.34ad3ffe08a, nixpkgs-21.11pre325145.a3f85aedb1d"`
+ - nixpkgs: `/Users/nils/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143059
