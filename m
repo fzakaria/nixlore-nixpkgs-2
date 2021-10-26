@@ -1,28 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime: 20.34.17727 -> 21.42.21270
-Date: Tue, 26 Oct 2021 21:20:51 +0000
-Message-ID: <142688.rc736930956@nixpkgs.nixlore.dev>
-In-Reply-To: <142688.patch.58482b71b21f@nixpkgs.nixlore.dev>
-References: <142688@nixpkgs.nixlore.dev> <142688.patch.58482b71b21f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entangle: init at 3.0
+Date: Tue, 26 Oct 2021 21:21:17 +0000
+Message-ID: <142887.rc736931213@nixpkgs.nixlore.dev>
+In-Reply-To: <142887.patch.78709f61dad7@nixpkgs.nixlore.dev>
+References: <142887@nixpkgs.nixlore.dev> <142887.patch.78709f61dad7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142688#discussion_r736930956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142887#discussion_r736931213
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
-> @@ -43,14 +44,22 @@ let
->      patchesOut = stdenv.mkDerivation rec {
->        pname = "opencl-clang-patches";
->        inherit (library) version src patches;
-> +      # Clang patches assume the root is the llvm root dir
-> +      # but clang root in nixpkgs is the clang sub-directory
-> +      patchPhase = ''
-> +        for filename in patches/clang/*.patch
-> +        do
+> diff --git a/pkgs/applications/video/entangle/default.nix b/pkgs/applications/video/entangle/default.nix
+> @@ -0,0 +1,134 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitLab
+> +  # Native build inputs, alphabetically ordered
 
 ```suggestion
-        for filename in patches/clang/*.patch; do
 ```
