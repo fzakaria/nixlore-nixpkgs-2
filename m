@@ -1,27 +1,33 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests/k3s: add a single-node docker test, tweak the existing test
-Date: Tue, 26 Oct 2021 00:27:39 +0000
-Message-ID: <142706.rc736056512@nixpkgs.nixlore.dev>
-In-Reply-To: <142706.rc735113708@nixpkgs.nixlore.dev>
-References: <142706@nixpkgs.nixlore.dev> <142706.rc735113708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: init
+Date: Tue, 26 Oct 2021 00:27:40 +0000
+Message-ID: <142891.rc736056518@nixpkgs.nixlore.dev>
+In-Reply-To: <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
+References: <142891@nixpkgs.nixlore.dev> <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142706#discussion_r736056512
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142891#discussion_r736056518
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s.nix b/nixos/tests/k3s.nix
-> @@ -1,78 +1,78 @@
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +      maintainers = [ euank ];
-> +    };
->  
-> -  nodes = {
-> -    k3s =
-> -      { pkgs, ... }: {
-> -        environment.systemPackages = [ pkgs.k3s pkgs.gzip ];
-> +    machine = { pkgs, ... }: {
+> +                user = "your-wallet";
+> +                keepalive = true;
+> +                tls = true;
+> +              }
+> +            ]
+> +          }
+> +        '';
+> +        description = "Configuration that would go into config.json file.";
 
-Yup, the current intent is to put a multi-node test in a separate file. I'll rename them both to single node.
+```suggestion
+        description = ''
+          XMRig configuration. Refer to
+          <link xlink:href="https://xmrig.com/docs/miner/config"/>
+          for details on supported values.
+        '';
+```
