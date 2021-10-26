@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-sanic: 1.8.1 -> 1.9.1
-Date: Tue, 26 Oct 2021 13:03:57 +0000
-Message-ID: <142888.rc736515711@nixpkgs.nixlore.dev>
-In-Reply-To: <142888.rc736440064@nixpkgs.nixlore.dev>
-References: <142888@nixpkgs.nixlore.dev> <142888.rc736440064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whalebird: init at 4.4.5
+Date: Tue, 26 Oct 2021 13:05:18 +0000
+Message-ID: <142885.rc736516926@nixpkgs.nixlore.dev>
+In-Reply-To: <142885.rc736338520@nixpkgs.nixlore.dev>
+References: <142885@nixpkgs.nixlore.dev> <142885.rc736338520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142888#discussion_r736515711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142885#discussion_r736516926
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
-> @@ -18,7 +18,7 @@ buildPythonPackage rec {
->      owner = "yunstanford";
+> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    makeWrapper ${electron}/bin/electron \
+> +      $out/bin/whalebird \
+> +      --add-flags $out/opt/Whalebird/resources/app.asar
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Electron based Mastodon, Pleroma and Misskey client for Windows, Mac and Linux";
+> +    homepage = "whalebird.social";
 
-Thanks
+Solved
