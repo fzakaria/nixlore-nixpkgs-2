@@ -1,26 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add `eww` package
-Date: Tue, 26 Oct 2021 07:34:15 +0000
-Message-ID: <142926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mu: 1.6.7 -> 1.6.9
+Date: Tue, 26 Oct 2021 07:45:25 +0000
+Message-ID: <142647.merged.1635234325@nixpkgs.nixlore.dev>
+In-Reply-To: <142647@nixpkgs.nixlore.dev>
+References: <142647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142926
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142647
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Eww is a widget toolkit that works on all WM, mainly useful both for WM that don't include one out-of-the-box and for sharing one's configuration in a WM agnostic way.
-
-**Metadata**
-
-* source URL: [elkowar/eww](https://github.com/elkowar/eww)
-* license: mit
-* platforms: cross-platform
-
-**Additional Information**
-`eww` uses nix and flakes for its dependencies.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142926
+Merged into master as 56e6fd2bd1c6acb38aa07431536bea6896c22e84.
