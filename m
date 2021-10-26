@@ -1,15 +1,23 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] calibre: fix hash
-Date: Tue, 26 Oct 2021 12:09:45 +0000
-Message-ID: <142917.merged.1635250185@nixpkgs.nixlore.dev>
-In-Reply-To: <142917@nixpkgs.nixlore.dev>
-References: <142917@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 12:10:15 +0000
+Message-ID: <142917.rc736468959@nixpkgs.nixlore.dev>
+In-Reply-To: <142917.rc736468425@nixpkgs.nixlore.dev>
+References: <142917@nixpkgs.nixlore.dev> <142917.rc736468425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142917#discussion_r736468959
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b14f26aa4be8db49734599d451094c2f2309359.
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -31,7 +31,7 @@ mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-9ymHEpTHDUM3NAGoeSETzKRLKgJLRY4eEli6N5lbZug=";
+> +    sha256 = "058dqqxhc3pl4is1idlnc3pz80k4r681d5aj4a26v9acp8j7zy4f";
+
+Whatever. I will merge anyway.
