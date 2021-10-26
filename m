@@ -1,31 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: jitsi-meet-1.0.5415: 1 advisory [6.1]
-Date: Tue, 26 Oct 2021 12:03:34 +0000
-Message-ID: <142979@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: kubernetes-1.21.1: 1 advisory [8.1]
+Date: Tue, 26 Oct 2021 12:03:35 +0000
+Message-ID: <142980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142980
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jitsi-meet&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jitsi-meet+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=kubernetes&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=kubernetes+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39205](https://nvd.nist.gov/vuln/detail/CVE-2021-39205) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-25741](https://nvd.nist.gov/vuln/detail/CVE-2021-25741) CVSSv3=8.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-39205
+### CVE-2021-25741
 
-Jitsi Meet is an open source video conferencing application. Versions prior to 2.0.6173 are vulnerable to client-side cross-site scripting via injecting properties into JSON objects that were not properly escaped. There are no known incidents related to this vulnerability being exploited in the wild. This issue is fixed in Jitsi Meet version 2.0.6173. There are no known workarounds aside from upgrading.
+A security issue was discovered in Kubernetes where a user may be able to create a container with subpath volume mounts to access files & directories outside of the volume, including on the host filesystem.
 
 -----
-Scanned versions: nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-21.05: 3b1789322fc.
 
-Cc @petabyteboy
-Cc @ryantm
-Cc @yu-re-ka
+Cc @johanot
+Cc @offlinehacker
+Cc @saschagrunert
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142979
+GitHub: https://github.com/NixOS/nixpkgs/issues/142980
