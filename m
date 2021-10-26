@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: openssh-8.6p1: 2 advisories [7.0]
-Date: Tue, 26 Oct 2021 12:44:39 +0000
-Message-ID: <142999@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: openssh-8.7p1: 1 advisory [7.0]
+Date: Tue, 26 Oct 2021 12:44:40 +0000
+Message-ID: <143000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143000
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,8 +12,7 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=openssh&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openssh+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41617](https://nvd.nist.gov/vuln/detail/CVE-2021-41617) CVSSv3=7.0 (nixos-21.05)
-* [ ] [CVE-2016-20012](https://nvd.nist.gov/vuln/detail/CVE-2016-20012) CVSSv3=5.3 (nixos-21.05)
+* [ ] [CVE-2021-41617](https://nvd.nist.gov/vuln/detail/CVE-2021-41617) CVSSv3=7.0 (nixos-unstable)
 
 ## CVE details
 
@@ -21,15 +20,11 @@ Content-Transfer-Encoding: 8bit
 
 sshd in OpenSSH 6.2 through 8.x before 8.8, when certain non-default configurations are used, allows privilege escalation because supplemental groups are not initialized as expected. Helper programs for AuthorizedKeysCommand and AuthorizedPrincipalsCommand may run with privileges associated with group memberships of the sshd process, if the configuration specifies running the command as a different user.
 
-### CVE-2016-20012
-
-OpenSSH through 8.7 allows remote attackers, who have a suspicion that a certain combination of username and public key is known to an SSH server, to test whether this suspicion is correct. This occurs because a challenge is sent only when that combination could be valid for a login session.
-
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
+Scanned versions: nixos-unstable: 34ad3ffe08a.
 
 Cc @aneeshusa
 Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142999
+GitHub: https://github.com/NixOS/nixpkgs/issues/143000
