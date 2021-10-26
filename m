@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kumactl: init at 1.3.1
-Date: Tue, 26 Oct 2021 21:48:22 +0000
-Message-ID: <141858.rc736946984@nixpkgs.nixlore.dev>
-In-Reply-To: <141858.patch.ff37a1bca3d0@nixpkgs.nixlore.dev>
-References: <141858@nixpkgs.nixlore.dev> <141858.patch.ff37a1bca3d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmid: init at 1.7.5
+Date: Tue, 26 Oct 2021 21:51:36 +0000
+Message-ID: <141659.rc736948788@nixpkgs.nixlore.dev>
+In-Reply-To: <141659.rc736945215@nixpkgs.nixlore.dev>
+References: <141659@nixpkgs.nixlore.dev> <141659.rc736945215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141858#discussion_r736946984
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141659#discussion_r736948788
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26062,6 +26062,8 @@ with pkgs;
->    linkerd_edge = callPackage ../applications/networking/cluster/linkerd/edge.nix { };
->    linkerd_stable = linkerd;
->  
-> +  kumactl = callPackage ../applications/networking/cluster/kumactl/default.nix { };
+> diff --git a/pkgs/servers/gemini/gmid/default.nix b/pkgs/servers/gemini/gmid/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  buildInputs = [ libressl libevent ];
+> +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +    ./configure PREFIX=$out
+> +    runHook postConfigure
+> +  '';
 
-```suggestion
-  kumactl = callPackage ../applications/networking/cluster/kumactl { };
-```
+configureFlags will be appended, but there is no way to remove some default flag, in this case we should not pass `--prefix` flag, otherwise configure script will fail.
