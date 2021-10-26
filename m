@@ -1,46 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "superwhiskers" <superwhiskers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/systemd-binfmt: Add ldPreload test for LD_PRELOAD error messages
-Date: Tue, 26 Oct 2021 23:24:29 +0000
-Message-ID: <143060.patch.c8d137961d29@nixpkgs.nixlore.dev>
-In-Reply-To: <143060@nixpkgs.nixlore.dev>
-References: <143060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rakudo: 2021.07 -> 2021.10
+Date: Tue, 26 Oct 2021 23:30:09 +0000
+Message-ID: <143061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060/commits/c8d137961d29b7ad1e9470718802209b0e636776
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143061
+X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-binfmt.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### motivation
 
-diff --git a/nixos/tests/systemd-binfmt.nix b/nixos/tests/systemd-binfmt.nix
-index dc7ca6c88250..a3a6efac3e4d 100644
---- a/nixos/tests/systemd-binfmt.nix
-+++ b/nixos/tests/systemd-binfmt.nix
-@@ -68,4 +68,23 @@ in {
-       machine.succeed("exec -a meow ${testAarch64} meow")
-     '';
-   };
-+
-+  ldPreload = makeTest {
-+    name = "systemd-binfmt-ld-preload";
-+    machine = {
-+      boot.binfmt.emulatedSystems = [
-+        "aarch64-linux"
-+      ];
-+    };
-+    testScript = let
-+      helloAarch64 = pkgs.pkgsCross.aarch64-multiplatform.hello;
-+      libredirectAarch64 = pkgs.pkgsCross.aarch64-multiplatform.libredirect;
-+    in ''
-+      machine.start()
-+
-+      assert "error" not in machine.succeed(
-+          "LD_PRELOAD='${libredirectAarch64}/lib/libredirect.so' ${helloAarch64}/bin/hello 2>&1"
-+      ).lower()
-+    '';
-+  };
- }
+rakudo was out of date
+
+###### things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143061
+base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
