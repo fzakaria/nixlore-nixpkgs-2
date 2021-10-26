@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] intel-compute-runtime: 20.34.17727 -> 21.42.21270
-Date: Tue, 26 Oct 2021 21:20:00 +0000
-Message-ID: <142688.rc736930432@nixpkgs.nixlore.dev>
-In-Reply-To: <142688.patch.0eb2ab9fc730@nixpkgs.nixlore.dev>
-References: <142688@nixpkgs.nixlore.dev> <142688.patch.0eb2ab9fc730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] linuxPackages.nvidia_x11: 470.74 -> 495.44
+Date: Tue, 26 Oct 2021 21:20:14 +0000
+Message-ID: <143053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142688#discussion_r736930432
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143053
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
-> @@ -24,18 +25,25 @@ in
-> [...]
->      owner = "intel";
->      repo = "intel-graphics-compiler";
->      rev = "igc-${version}";
-> -    sha256 = "1jp3c67ppl1x4pazr5nzy52615cpx0kyckaridhc0fsmrkgilyxq";
-> +    sha256 = "G5+dYD8uZDPkRyn1sgXsRngdq4NJndiCJCYTRXyUgTA=";
-> +  };
-> +
-> +  vc_intrinsics_src = fetchFromGitHub {
+manual backport of #143028
 
-Please move that into a let in.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143053
+base-commit: 5ebb1dca9bb056649cbd023f953c0c4e7970bb72
