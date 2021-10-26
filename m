@@ -1,35 +1,34 @@
-From: "libjared" <libjared@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstdcxx5: fix build failure
-Date: Tue, 26 Oct 2021 03:31:12 +0000
-Message-ID: <142916.patch.da1c6c84ac5b@nixpkgs.nixlore.dev>
-In-Reply-To: <142916@nixpkgs.nixlore.dev>
-References: <142916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: fix hash
+Date: Tue, 26 Oct 2021 03:34:34 +0000
+Message-ID: <142917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142916/commits/da1c6c84ac5b0315c92ed7d094a7133a1569d3c1
-X-GitHub-Login: hypevhs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142917
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package began failing after #107596
+###### Motivation for this change
 
-The `nix-support/libc-ldflags-before` file is no longer guaranteed to
-exist, so this commit ensures the build continues without it.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gcc/libstdc++/5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gcc/libstdc++/5.nix b/pkgs/development/libraries/gcc/libstdc++/5.nix
-index f963ae31e5c1..24b3fbda1c7c 100644
---- a/pkgs/development/libraries/gcc/libstdc++/5.nix
-+++ b/pkgs/development/libraries/gcc/libstdc++/5.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     # being generated to make sure that they use our glibc.
-     EXTRA_FLAGS="-I$NIX_FIXINC_DUMMY $(cat $NIX_CC/nix-support/libc-crt1-cflags) $(cat $NIX_CC/nix-support/libc-cflags) -O2"
- 
--    extraLDFlags="-L$glibc_libdir -rpath $glibc_libdir $(cat $NIX_BINTOOLS/nix-support/libc-ldflags) $(cat $NIX_BINTOOLS/nix-support/libc-ldflags-before)"
-+    extraLDFlags="-L$glibc_libdir -rpath $glibc_libdir $(cat $NIX_BINTOOLS/nix-support/libc-ldflags) $(< "$NIX_BINTOOLS/nix-support/libc-ldflags-before" || true)"
-     for i in $extraLDFlags; do
-       EXTRA_FLAGS="$EXTRA_FLAGS -Wl,$i"
-     done
+GitHub: https://github.com/NixOS/nixpkgs/pull/142917
+base-commit: 30f73c6493b4877753da54bfafd1aef90f0eebdf
