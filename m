@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simple_di: init at 0.1.2
-Date: Tue, 26 Oct 2021 14:28:27 +0000
-Message-ID: <142910.rc736604985@nixpkgs.nixlore.dev>
-In-Reply-To: <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
-References: <142910@nixpkgs.nixlore.dev> <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zk: init at 0.7.0
+Date: Tue, 26 Oct 2021 14:28:35 +0000
+Message-ID: <143020.rc736605139@nixpkgs.nixlore.dev>
+In-Reply-To: <143020.rc736600787@nixpkgs.nixlore.dev>
+References: <143020@nixpkgs.nixlore.dev> <143020.rc736600787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142910#discussion_r736604985
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020#discussion_r736605139
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simple_di/default.nix b/pkgs/development/python-modules/simple_di/default.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +, typing-extensions
-> +, dataclasses
-> +}:
+> +    sha256 = "sha256-C3/V4v8lH4F3S51egEw5d51AI0n5xzBQjwhrI64FEGA=";
+> +  };
 > +
-> +buildPythonPackage rec {
-> +  version = "0.1.2";
-> +  pname = "simple_di";
-> +  disabled = pythonOlder "3.6.1";
+> +  buildInputs = [ icu ];
+> +
+> +  CGO_ENABLED = 1;
+> +
+> +  preBuild = ''buildFlagsArray+=("-tags" "fts5 icu")'';
 
-This should be version "3.6".
+Should be fixed.
