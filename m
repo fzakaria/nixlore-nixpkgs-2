@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
-Date: Tue, 26 Oct 2021 09:11:25 +0000
-Message-ID: <142835.c951739929@nixpkgs.nixlore.dev>
-In-Reply-To: <142835@nixpkgs.nixlore.dev>
-References: <142835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.19.2 -> 0.20.2
+Date: Tue, 26 Oct 2021 09:28:28 +0000
+Message-ID: <142932.merged.1635240508@nixpkgs.nixlore.dev>
+In-Reply-To: <142932@nixpkgs.nixlore.dev>
+References: <142932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#issuecomment-951739929
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as a768231a2f6bf12abcd44b1a6009324b13b1991e.
