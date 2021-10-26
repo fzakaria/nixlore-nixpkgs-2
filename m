@@ -1,27 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Tue, 26 Oct 2021 19:37:06 +0000
-Message-ID: <142850.rc736859801@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc735602620@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc735602620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
+Date: Tue, 26 Oct 2021 19:38:49 +0000
+Message-ID: <142950.c952258062@nixpkgs.nixlore.dev>
+In-Reply-To: <142950@nixpkgs.nixlore.dev>
+References: <142950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r736859801
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#issuecomment-952258062
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +      coreutils
-> +      autoPatchelfHook
-> +      completionsHook
-> +    ];
-> +  src =
-> +    let
-> +      asset = assets."${system}";
-> +    in
-
-I'm not sure what that would look like.
+Can you please sort the commits so as to add a package after all its dependencies.
