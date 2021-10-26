@@ -1,184 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.debugpy: 1.5.0 -> 1.5.1
-Date: Tue, 26 Oct 2021 00:34:15 +0000
-Message-ID: <142763.c951448539@nixpkgs.nixlore.dev>
-In-Reply-To: <142763@nixpkgs.nixlore.dev>
-References: <142763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tests/k3s: add a single-node docker test, tweak the existing test
+Date: Tue, 26 Oct 2021 00:44:11 +0000
+Message-ID: <142706.rc736061537@nixpkgs.nixlore.dev>
+In-Reply-To: <142706.rc735115078@nixpkgs.nixlore.dev>
+References: <142706@nixpkgs.nixlore.dev> <142706.rc735115078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142763#issuecomment-951448539
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142706#discussion_r736061537
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/k3s-docker.nix b/nixos/tests/k3s-docker.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    };
+> +
+> +    machine = { pkgs, ... }: {
+> +      environment.systemPackages = with pkgs; [ k3s gzip ];
+> +
+> +      # k3s uses enough resources the default vm fails.
+> +      virtualisation.memorySize = pkgs.lib.mkDefault 1536;
+> +      virtualisation.diskSize = pkgs.lib.mkDefault 4096;
 
-  2 packages marked as broken and skipped:
-
-- python38Packages.skein
-- python39Packages.skein
-
-  34 packages failed to build:
-
-- cq-editor
-- python38Packages.ansible-kernel
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.envisage
-- python38Packages.ipydatawidgets
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.mayavi
-- python38Packages.nbval
-- python38Packages.oauthenticator
-- python38Packages.onnx
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-- python38Packages.robotframework-tools
-- python38Packages.spyder
-- python39Packages.ansible-kernel
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.envisage
-- python39Packages.ipydatawidgets
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.mayavi
-- python39Packages.nbval
-- python39Packages.oauthenticator
-- python39Packages.onnx
-- python39Packages.qiskit
-- python39Packages.qiskit-aqua
-- python39Packages.robotframework-tools
-
-  124 packages built:
-
-- coconut (python39Packages.coconut)
-- home-assistant
-- ihaskell
-- inkcut
-- inkscape-extensions.inkcut
-- jupyter
-- opsdroid
-- python38Packages.Nikola
-- python38Packages.Pweave
-- python38Packages.bash_kernel
-- python38Packages.coconut
-- python38Packages.cufflinks
-- python38Packages.datashader
-- python38Packages.debugpy
-- python38Packages.einops
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.intake
-- python38Packages.ipykernel
-- python38Packages.ipympl
-- python38Packages.ipyparallel
-- python38Packages.ipyvue
-- python38Packages.ipyvuetify
-- python38Packages.ipywidgets
-- python38Packages.jupyter
-- python38Packages.jupyter-c-kernel
-- python38Packages.jupyter-server-mathjax
-- python38Packages.jupyter-sphinx
-- python38Packages.jupyter_console
-- python38Packages.jupyter_server
-- python38Packages.jupyterlab
-- python38Packages.jupyterlab-git
-- python38Packages.jupyterlab_launcher
-- python38Packages.jupyterlab_server
-- python38Packages.jupytext
-- python38Packages.kmapper
-- python38Packages.lightparam
-- python38Packages.livelossplot
-- python38Packages.metakernel
-- python38Packages.modeled
-- python38Packages.moretools
-- python38Packages.nbclassic
-- python38Packages.nbclient
-- python38Packages.nbconflux
-- python38Packages.nbconvert
-- python38Packages.nbdime
-- python38Packages.nbsmoke
-- python38Packages.nbsphinx
-- python38Packages.nix-kernel
-- python38Packages.notebook
-- python38Packages.notedown
-- python38Packages.papermill
-- python38Packages.phik
-- python38Packages.pygmo
-- python38Packages.qiskit-aer
-- python38Packages.qiskit-ibmq-provider
-- python38Packages.qiskit-ignis
-- python38Packages.qiskit-terra
-- python38Packages.qtconsole
-- python38Packages.scikit-tda
-- python38Packages.spyder-kernels
-- python38Packages.stytra
-- python38Packages.vega
-- python38Packages.widgetsnbextension
-- python38Packages.zetup
-- python39Packages.Nikola
-- python39Packages.Pweave
-- python39Packages.bash_kernel
-- python39Packages.cufflinks
-- python39Packages.datashader
-- python39Packages.debugpy
-- python39Packages.einops
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.intake
-- python39Packages.ipykernel
-- python39Packages.ipympl
-- python39Packages.ipyparallel
-- python39Packages.ipyvue
-- python39Packages.ipyvuetify
-- python39Packages.ipywidgets
-- python39Packages.jupyter
-- python39Packages.jupyter-c-kernel
-- python39Packages.jupyter-server-mathjax
-- python39Packages.jupyter-sphinx
-- python39Packages.jupyter_console
-- python39Packages.jupyter_server
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab_launcher
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.kmapper
-- python39Packages.lightparam
-- python39Packages.livelossplot
-- python39Packages.metakernel
-- python39Packages.modeled
-- python39Packages.moretools
-- python39Packages.nbclassic
-- python39Packages.nbclient
-- python39Packages.nbconflux
-- python39Packages.nbconvert
-- python39Packages.nbdime
-- python39Packages.nbsmoke
-- python39Packages.nbsphinx
-- python39Packages.nix-kernel
-- python39Packages.notebook
-- python39Packages.notedown
-- python39Packages.papermill
-- python39Packages.phik
-- python39Packages.pygmo
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-terra
-- python39Packages.qtconsole
-- python39Packages.scikit-tda
-- python39Packages.spyder-kernels
-- python39Packages.stytra
-- python39Packages.vega
-- python39Packages.widgetsnbextension
-- python39Packages.zetup
-- sage
-- sageWithDoc
+Yup, done. Maybe it was necessary when I first wrote this test, or maybe I copied it from somewhere :man_shrugging:
