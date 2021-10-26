@@ -1,38 +1,15 @@
-From: "storvik" <petterstorvik@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbcl: compile with linkable runtime
-Date: Tue, 26 Oct 2021 09:10:42 +0000
-Message-ID: <142934.patch.219130a2f03c@nixpkgs.nixlore.dev>
-In-Reply-To: <142934@nixpkgs.nixlore.dev>
-References: <142934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libint: 2.6.0 -> 2.7.1
+Date: Tue, 26 Oct 2021 09:11:25 +0000
+Message-ID: <142835.c951739929@nixpkgs.nixlore.dev>
+In-Reply-To: <142835@nixpkgs.nixlore.dev>
+References: <142835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142934/commits/219130a2f03c0f18a3f9976c319cc260eaf126c0
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142835#issuecomment-951739929
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/sbcl/common.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/compilers/sbcl/common.nix b/pkgs/development/compilers/sbcl/common.nix
-index d81d1bf8f630..d2450315eb59 100644
---- a/pkgs/development/compilers/sbcl/common.nix
-+++ b/pkgs/development/compilers/sbcl/common.nix
-@@ -3,6 +3,7 @@
- { lib, stdenv, fetchurl, fetchpatch, writeText, sbclBootstrap
- , sbclBootstrapHost ? "${sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit"
- , threadSupport ? (stdenv.isi686 || stdenv.isx86_64 || "aarch64-linux" == stdenv.hostPlatform.system || "aarch64-darwin" == stdenv.hostPlatform.system)
-+, linkableRuntime ? (stdenv.isi686 || stdenv.isx86_64)
- , disableImmobileSpace ? false
-   # Meant for sbcl used for creating binaries portable to non-NixOS via save-lisp-and-die.
-   # Note that the created binaries still need `patchelf --set-interpreter ...`
-@@ -74,6 +75,7 @@ stdenv.mkDerivation rec {
- 
-   enableFeatures = with lib;
-     optional threadSupport "sb-thread" ++
-+    optional linkableRuntime "sb-linkable-runtime" ++
-     optional stdenv.isAarch32 "arm";
- 
-   disableFeatures = with lib;
+@GrahamcOfBorg eval
