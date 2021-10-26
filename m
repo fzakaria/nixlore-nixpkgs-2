@@ -1,29 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: couchdb-3.1.1: 1 advisory [7.3]
-Date: Tue, 26 Oct 2021 11:56:23 +0000
-Message-ID: <142957@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: curl-7.76.1: 2 advisories [7.5]
+Date: Tue, 26 Oct 2021 11:56:24 +0000
+Message-ID: <142958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142958
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=couchdb&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=couchdb+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=curl&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=curl+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38295](https://nvd.nist.gov/vuln/detail/CVE-2021-38295) CVSSv3=7.3 (nixos-21.05)
+* [ ] [CVE-2021-22946](https://nvd.nist.gov/vuln/detail/CVE-2021-22946) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-22947](https://nvd.nist.gov/vuln/detail/CVE-2021-22947) CVSSv3=5.9 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-38295
+### CVE-2021-22946
 
-In Apache CouchDB, a malicious user with permission to create documents in a database is able to attach a HTML attachment to a document. If a CouchDB admin opens that attachment in a browser, e.g. via the CouchDB admin interface Fauxton, any JavaScript code embedded in that HTML attachment will be executed within the security context of that admin. A similar route is available with the already deprecated _show and _list functionality. This privilege escalation vulnerability allows an attacker to add or remove data in any database or make configuration changes. This issue affected Apache CouchDB prior to 3.1.2
+A user can tell curl >= 7.20.0 and <= 7.78.0 to require a successful upgrade to TLS when speaking to an IMAP, POP3 or FTP server (`--ssl-reqd` on the command line or`CURLOPT_USE_SSL` set to `CURLUSESSL_CONTROL` or `CURLUSESSL_ALL` withlibcurl). This requirement could be bypassed if the server would return a properly crafted but perfectly legitimate response.This flaw would then make curl silently continue its operations **withoutTLS** contrary to the instructions and expectations, exposing possibly sensitive data in clear text over the network.
+
+### CVE-2021-22947
+
+When curl >= 7.20.0 and <= 7.78.0 connects to an IMAP or POP3 server to retrieve data using STARTTLS to upgrade to TLS security, the server can respond and send back multiple responses at once that curl caches. curl would then upgrade to TLS but not flush the in-queue of cached responses but instead continue using and trustingthe responses it got *before* the TLS handshake as if they were authenticated.Using this flaw, it allows a Man-In-The-Middle attacker to first inject the fake responses, then pass-through the TLS traffic from the legitimate server and trick curl into sending data back to the user thinking the attacker's injected data comes from the TLS-protected server.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
+Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
 
-Cc @lostnet
+Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142957
+GitHub: https://github.com/NixOS/nixpkgs/issues/142958
