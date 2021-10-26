@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uniscribe: init at 1.7.0
-Date: Tue, 26 Oct 2021 19:12:43 +0000
-Message-ID: <142990.rc736843725@nixpkgs.nixlore.dev>
-In-Reply-To: <142990.patch.53a00ea51bbd@nixpkgs.nixlore.dev>
-References: <142990@nixpkgs.nixlore.dev> <142990.patch.53a00ea51bbd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_swaylock-fancy:_2020-02-22_=E2=86=92_2021-10-11?=
+Date: Tue, 26 Oct 2021 19:13:19 +0000
+Message-ID: <143030.rc736844118@nixpkgs.nixlore.dev>
+In-Reply-To: <143030.patch.6cff8008f3ac@nixpkgs.nixlore.dev>
+References: <143030@nixpkgs.nixlore.dev> <143030.patch.6cff8008f3ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142990#discussion_r736843725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143030#discussion_r736844118
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/uniscribe/default.nix b/pkgs/tools/text/uniscribe/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    makeWrapper ${rubyEnv}/bin/uniscribe $out/bin/uniscribe
-> +  '';
-> +
-> +  passthru.updateScript = bundlerUpdateScript "uniscribe";
-> +
-> +  meta = with lib; {
-> +    description = "Explains  Unicode characters/code points: Displays their name, category, and shows compositions";
+> diff --git a/pkgs/applications/window-managers/sway/lock-fancy.nix b/pkgs/applications/window-managers/sway/lock-fancy.nix
+> @@ -22,7 +22,7 @@ in stdenv.mkDerivation rec {
+>      owner = "Big-B";
+>      repo = "swaylock-fancy";
+>      rev = "265fbfb438392339bf676b0a9dbe294abe2a699e";
 
-```suggestion
-    description = "Explains Unicode characters/code points: Displays their name, category, and shows compositions";
-```
+This needs to be changed.
