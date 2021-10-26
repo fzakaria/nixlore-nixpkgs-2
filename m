@@ -1,24 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eww: init at 0.2.0
-Date: Tue, 26 Oct 2021 21:05:49 +0000
-Message-ID: <143037.rc736921699@nixpkgs.nixlore.dev>
-In-Reply-To: <143037.rc736870903@nixpkgs.nixlore.dev>
-References: <143037@nixpkgs.nixlore.dev> <143037.rc736870903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultenv: reduce closure size
+Date: Tue, 26 Oct 2021 21:06:30 +0000
+Message-ID: <142945.merged.1635282390@nixpkgs.nixlore.dev>
+In-Reply-To: <142945@nixpkgs.nixlore.dev>
+References: <142945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143037#discussion_r736921699
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
-> +, pkg-config
-> +, gtk3
-> +, withWayland ? false
-
-I tried having both backends, but it doesn't build
+Merged into master as f8a6b3eb8540cfda8d9500983e74c1c988c35bf8.
