@@ -1,30 +1,35 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: openssh-8.7p1: 1 advisory [7.0]
-Date: Tue, 26 Oct 2021 12:44:40 +0000
-Message-ID: <143000@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: pomerium-0.13.6: 2 advisories [8.6]
+Date: Tue, 26 Oct 2021 12:44:41 +0000
+Message-ID: <143001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143001
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=openssh&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=openssh+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41617](https://nvd.nist.gov/vuln/detail/CVE-2021-41617) CVSSv3=7.0 (nixos-unstable)
+* [ ] [CVE-2021-39206](https://nvd.nist.gov/vuln/detail/CVE-2021-39206) CVSSv3=8.6 (nixos-21.05)
+* [ ] [CVE-2021-39204](https://nvd.nist.gov/vuln/detail/CVE-2021-39204) CVSSv3=7.5 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-41617
+### CVE-2021-39206
 
-sshd in OpenSSH 6.2 through 8.x before 8.8, when certain non-default configurations are used, allows privilege escalation because supplemental groups are not initialized as expected. Helper programs for AuthorizedKeysCommand and AuthorizedPrincipalsCommand may run with privileges associated with group memberships of the sshd process, if the configuration specifies running the command as a different user.
+Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is based on, contains two authorization related vulnerabilities CVE-2021-32777 and CVE-2021-32779. This may lead to incorrect routing or authorization policy decisions. With specially crafted requests, incorrect authorization or routing decisions may be made by Pomerium. Pomerium v0.14.8 and v0.15.1 contain an upgraded envoy binary with these vulnerabilities patched. This issue can only be triggered when using path prefix based policy. Removing any such policies should provide mitigation.
+
+### CVE-2021-39204
+
+Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is based on, incorrectly handles resetting of HTTP/2 streams with excessive complexity. This can lead to high CPU utilization when a large number of streams are reset. This can result in a DoS condition. Pomerium versions 0.14.8 and 0.15.1 contain an upgraded envoy binary with this vulnerability patched.
 
 -----
-Scanned versions: nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-21.05: 3b1789322fc.
 
-Cc @aneeshusa
-Cc @edolstra
+Cc @kalbasit
+Cc @lukegb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143000
+GitHub: https://github.com/NixOS/nixpkgs/issues/143001
