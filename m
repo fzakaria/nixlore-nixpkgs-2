@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zigpy: 0.38.0 -> 0.39.0
-Date: Tue, 26 Oct 2021 18:50:10 +0000
-Message-ID: <143017.merged.1635274210@nixpkgs.nixlore.dev>
-In-Reply-To: <143017@nixpkgs.nixlore.dev>
-References: <143017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ELISP updates
+Date: Tue, 26 Oct 2021 18:55:45 +0000
+Message-ID: <142893.merged.1635274545@nixpkgs.nixlore.dev>
+In-Reply-To: <142893@nixpkgs.nixlore.dev>
+References: <142893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142893
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1263fbc8c2c1a67b7fcf14affbc2c3c27960ddc8.
+Merged into master as 2190ff6ea6ad9d4eaf7a19cd67d9d4ccbaf1093b.
