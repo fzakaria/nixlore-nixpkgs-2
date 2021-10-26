@@ -1,69 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: mediawiki-1.36.1: 9 advisories [8.8]
-Date: Tue, 26 Oct 2021 12:44:36 +0000
-Message-ID: <142996@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: mitmproxy-6.0.2: 1 advisory [9.8]
+Date: Tue, 26 Oct 2021 12:44:37 +0000
+Message-ID: <142997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142997
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mediawiki&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mediawiki+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=mitmproxy&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mitmproxy+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41801](https://nvd.nist.gov/vuln/detail/CVE-2021-41801) CVSSv3=8.8 (nixos-unstable)
-* [ ] [CVE-2021-41799](https://nvd.nist.gov/vuln/detail/CVE-2021-41799) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-42040](https://nvd.nist.gov/vuln/detail/CVE-2021-42040) CVSSv3=7.5 (nixos-unstable)
-* [ ] [CVE-2021-41798](https://nvd.nist.gov/vuln/detail/CVE-2021-41798) CVSSv3=6.1 (nixos-unstable)
-* [ ] [CVE-2021-42041](https://nvd.nist.gov/vuln/detail/CVE-2021-42041) CVSSv3=6.1 (nixos-unstable)
-* [ ] [CVE-2021-42043](https://nvd.nist.gov/vuln/detail/CVE-2021-42043) CVSSv3=6.1 (nixos-unstable)
-* [ ] [CVE-2021-41800](https://nvd.nist.gov/vuln/detail/CVE-2021-41800) CVSSv3=5.3 (nixos-unstable)
-* [ ] [CVE-2021-42042](https://nvd.nist.gov/vuln/detail/CVE-2021-42042) CVSSv3=4.8 (nixos-unstable)
-* [ ] [CVE-2021-42044](https://nvd.nist.gov/vuln/detail/CVE-2021-42044) CVSSv3=4.8 (nixos-unstable)
+* [ ] [CVE-2021-39214](https://nvd.nist.gov/vuln/detail/CVE-2021-39214) CVSSv3=9.8 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-41801
+### CVE-2021-39214
 
-The ReplaceText extension through 1.41 for MediaWiki has Incorrect Access Control. When a user is blocked after submitting a replace job, the job is still run, even if it may be run at a later time (due to the job queue backlog)
-
-### CVE-2021-41799
-
-MediaWiki before 1.36.2 allows a denial of service (resource consumption because of lengthy query processing time). ApiQueryBacklinks (action=query&list=backlinks) can cause a full table scan.
-
-### CVE-2021-42040
-
-An issue was discovered in MediaWiki through 1.36.2. A parser function related to loop control allowed for an infinite loop (and php-fpm hang) within the Loops extension because egLoopsCountLimit is mishandled. This could lead to memory exhaustion.
-
-### CVE-2021-41798
-
-MediaWiki before 1.36.2 allows XSS. Month related MediaWiki messages are not escaped before being used on the Special:Search results page.
-
-### CVE-2021-42041
-
-An issue was discovered in CentralAuth in MediaWiki through 1.36.2. The rightsnone MediaWiki message was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript via the setchange log.
-
-### CVE-2021-42043
-
-An issue was discovered in Special:MediaSearch in the MediaSearch extension in MediaWiki through 1.36.2. The suggestion text (a parameter to mediasearch-did-you-mean) was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript via the intitle: search operator within the query.
-
-### CVE-2021-41800
-
-MediaWiki before 1.36.2 allows a denial of service (resource consumption because of lengthy query processing time). Visiting Special:Contributions can sometimes result in a long running SQL query because PoolCounter protection is mishandled.
-
-### CVE-2021-42042
-
-An issue was discovered in SpecialEditGrowthConfig in the GrowthExperiments extension in MediaWiki through 1.36.2. The growthexperiments-edit-config-error-invalid-title MediaWiki message was not being properly sanitized and allowed for the injection and execution of HTML and JavaScript.
-
-### CVE-2021-42044
-
-An issue was discovered in the Mentor dashboard in the GrowthExperiments extension in MediaWiki through 1.36.2. The Growthexperiments-mentor-dashboard-mentee-overview-add-filter-total-edits-headline, growthexperiments-mentor-dashboard-mentee-overview-add-filter-starred-headline, growthexperiments-mentor-dashboard-mentee-overview-info-text, growthexperiments-mentor-dashboard-mentee-overview-info-legend-headline, and growthexperiments-mentor-dashboard-mentee-overview-active-ago MediaWiki messages were not being properly sanitized and allowed for the injection and execution of HTML and JavaScript.
+mitmproxy is an interactive, SSL/TLS-capable intercepting proxy. In mitmproxy 7.0.2 and below, a malicious client or server is able to perform HTTP request smuggling attacks through mitmproxy. This means that a malicious client/server could smuggle a request/response through mitmproxy as part of another request/response's HTTP message body. While a smuggled request is still captured as part of another request's body, it does not appear in the request list and does not go through the usual mitmproxy event hooks, where users may have implemented custom access control checks or input sanitization. Unless one uses mitmproxy to protect an HTTP/1 service, no action is required. The vulnerability has been fixed in mitmproxy 7.0.3 and above.
 
 -----
-Scanned versions: nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-21.05: 3b1789322fc.
 
-Cc @redvers
+Cc @fpletz
+Cc @kamilchm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142996
+GitHub: https://github.com/NixOS/nixpkgs/issues/142997
