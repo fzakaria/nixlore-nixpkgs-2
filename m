@@ -1,15 +1,34 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: vault-1.7.4: 1 advisory [5.4]
-Date: Tue, 26 Oct 2021 12:44:49 +0000
-Message-ID: <143008.c951902300@nixpkgs.nixlore.dev>
-In-Reply-To: <143008@nixpkgs.nixlore.dev>
-References: <143008@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: vault-1.8.4: 1 advisory [8.1]
+Date: Tue, 26 Oct 2021 12:44:50 +0000
+Message-ID: <143009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143008#issuecomment-951902300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143009
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #138697
+[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-42135](https://nvd.nist.gov/vuln/detail/CVE-2021-42135) CVSSv3=8.1 (nixos-unstable)
+
+## CVE details
+
+### CVE-2021-42135
+
+HashiCorp Vault and Vault Enterprise 1.8.x through 1.8.4 may have an unexpected interaction between glob-related policies and the Google Cloud secrets engine. Users may, in some situations, have more privileges than intended, e.g., a user with read permission for the /gcp/roleset/* path may be able to issue Google Cloud service account credentials.
+
+-----
+Scanned versions: nixos-unstable: 34ad3ffe08a.
+
+Cc @Chili-Man
+Cc @kalbasit
+Cc @lnl7
+Cc @offlinehacker
+Cc @pradeepchhetri
+Cc @rushmorem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143009
