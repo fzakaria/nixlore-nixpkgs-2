@@ -1,21 +1,17 @@
-From: "datakurre" <datakurre@users.noreply.github.com>
+From: "dereklhansen" <dereklhansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasura: 2.0.7 -> 2.0.9
-Date: Tue, 26 Oct 2021 20:17:18 +0000
-Message-ID: <139621.c952290647@nixpkgs.nixlore.dev>
-In-Reply-To: <139621@nixpkgs.nixlore.dev>
-References: <139621@nixpkgs.nixlore.dev>
+Subject: Re: insync-v3 server doesn't seem to start
+Date: Tue, 26 Oct 2021 21:45:14 +0000
+Message-ID: <139728.c952351935@nixpkgs.nixlore.dev>
+In-Reply-To: <139728@nixpkgs.nixlore.dev>
+References: <139728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139621#issuecomment-952290647
-X-GitHub-Login: datakurre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139728#issuecomment-952351935
+X-GitHub-Login: dereklhansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zarybnicky https://gist.github.com/datakurre/8ed08e74881b62ae92a393e6e34cebf5
+I believe this is caused by the Insync binaries expecting specific versions of some system libraries like glib. A similar problem has been reported on the Insync forums by a few Gentoo users. See https://forums.insynchq.com/t/segmentation-fault-core-dumped/16445 and https://forums.insynchq.com/t/segfault-libpython3-7m-so-1-0/16999. Since Insync releases are pegged to Ubuntu/Debian/Fedora releases, I'm not sure there's a good fix for this.
 
-CDN version fix is not necessary if assets are made available and HASURA_GRAPHQL_CONSOLE_ASSETS_DIR set for graphql-engine. Also hasura console command can serve local assets instead of CDN assets.
-
-Ugly part in building console assets is that even their own Makefile downloads "common" assets from their CDN. With Nix those should probably be downloaded file by file (the gist simply includes them as tarball).
-
-cli-ext is statically linked, because otherwise it would require special surgery similar to https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/development/web/now-cli/default.nix#L25
+Fortunately, I was able to get insync v3 working in a nix-shell environment that is pinned to an earlier commit of nixpkgs (b49473e6679c733f917254b786bfac42339875eb). I uploaded a reproducible flake here: https://gist.github.com/dereklhansen/c293fed56dd5d3a201effa16d03dc687. The system icon shows up as a red circle, and native Wayland support doesn't work, but it seems fully functional other than that.
