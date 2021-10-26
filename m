@@ -1,27 +1,34 @@
-From: "sauyon" <sauyon@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simple_di: init at 0.1.2
-Date: Tue, 26 Oct 2021 04:10:54 +0000
-Message-ID: <142910.rc736127817@nixpkgs.nixlore.dev>
-In-Reply-To: <142910.rc736091028@nixpkgs.nixlore.dev>
-References: <142910@nixpkgs.nixlore.dev> <142910.rc736091028@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable evaluation broken on Hydra (error: [json.exception.type_error.302] type must be string, but is null)
+Date: Tue, 26 Oct 2021 04:18:10 +0000
+Message-ID: <142918.c951544279@nixpkgs.nixlore.dev>
+In-Reply-To: <142918@nixpkgs.nixlore.dev>
+References: <142918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142910#discussion_r736127817
-X-GitHub-Login: sauyon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142918#issuecomment-951544279
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simple_di/default.nix b/pkgs/development/python-modules/simple_di/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    setuptools
-> +    typing-extensions
-> +  ] ++ lib.optional (pythonOlder "3.7") [
-> +    dataclasses
-> +  ];
-> +
-> +  meta = {
-> +    description = "simple dependency injection library";
+Confirmed that patching `hydra-eval-jobs` with NixOS/hydra#1025 would have revealed the real error much more quickly.
 
-Somehow I misread "should be capitalized" as "should not be capitalized."
+```
+nixos.tests.gnome-xorg.x86_64-linux: error: undefined variable 'source-sans-pro'
+
+       at /home/anders/nixpkgs/nixos/modules/services/x11/desktop-managers/gnome.nix:456:9:
+
+          455|         source-code-pro # Default monospace font in 3.32
+          456|         source-sans-pro
+             |         ^
+          457|       ];
+nixos.tests.gnome.x86_64-linux: error: undefined variable 'source-sans-pro'
+
+       at /home/anders/nixpkgs/nixos/modules/services/x11/desktop-managers/gnome.nix:456:9:
+
+          455|         source-code-pro # Default monospace font in 3.32
+          456|         source-sans-pro
+             |         ^
+          457|       ];
+```
