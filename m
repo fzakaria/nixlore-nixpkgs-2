@@ -1,22 +1,27 @@
-From: "dankamongmen" <dankamongmen@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notcurses: 2.4.2 -> 2.4.8
-Date: Tue, 26 Oct 2021 17:55:29 +0000
-Message-ID: <143031.c952175611@nixpkgs.nixlore.dev>
-In-Reply-To: <143031@nixpkgs.nixlore.dev>
-References: <143031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdzk: init at 0.4.2
+Date: Tue, 26 Oct 2021 17:56:32 +0000
+Message-ID: <143033.rc736790132@nixpkgs.nixlore.dev>
+In-Reply-To: <143033.patch.42efb2d484a2@nixpkgs.nixlore.dev>
+References: <143033@nixpkgs.nixlore.dev> <143033.patch.42efb2d484a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143031#issuecomment-952175611
-X-GitHub-Login: dankamongmen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143033#discussion_r736790132
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > readline is still referenced in code https://github.com/dankamongmen/notcurses/search?q=readline tough
-> > 
-> > 
-> > take a closer look at those matches
-> 
-> the `tools/builddefs.in` is a good one; i'm pruning that upstream now. but it's not going to have any effect on anything. the rest aren't uses of readline.
+> diff --git a/pkgs/applications/misc/mdzk/default.nix b/pkgs/applications/misc/mdzk/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+> +
+> +  meta = with lib; {
+> +    description = "Plain text Zettelkasten based on mdBook";
+> +    homepage = "https://github.com/mdzk-rs/mdzk/";
+> +    changelog = "https://github.com/mdzk-rs/mdzk/blob/main/CHANGELOG.md";
+> +    license = [ licenses.mpl20 ];
 
-https://github.com/dankamongmen/notcurses/commit/44ec1352cdf481e5a0c63186421795e57dd1b1f6. again, inconsequential to the subject at hand, but thanks for the heads-up! removed.
+Remove the unnecessary square brackets (`[]`) from license.
