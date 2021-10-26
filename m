@@ -1,21 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cleeyv" <cleeyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.20.0 -> 5.21.0
-Date: Tue, 26 Oct 2021 21:49:23 +0000
-Message-ID: <143044.c952354208@nixpkgs.nixlore.dev>
-In-Reply-To: <143044@nixpkgs.nixlore.dev>
-References: <143044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add cleeyv as nixpkgs maintainer
+Date: Tue, 26 Oct 2021 21:50:42 +0000
+Message-ID: <142912.rc736948266@nixpkgs.nixlore.dev>
+In-Reply-To: <142912.rc736928018@nixpkgs.nixlore.dev>
+References: <142912@nixpkgs.nixlore.dev> <142912.rc736928018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143044#issuecomment-952354208
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142912#discussion_r736948266
+X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2143,6 +2143,12 @@
+>      githubId = 199180;
+>      name = "Claes Wallin";
+>    };
+> +  cleeyv = {
 
-Result of `nixpkgs-review pr 143044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm not sure what you mean by unused. I made the PR for adding a maintainer entry for myself to go along with adding myself to the jitsi maintainers list https://github.com/NixOS/nixpkgs/commit/05fd40540589f92c9f0ce6d8100ce2a838c44d14 after my PR for jibri was merged https://github.com/NixOS/nixpkgs/pull/139948. 
 
-1 package built:
-
-- signal-desktop
+Thanks @happysalada for merging this quickly! By adding me to the jitsi maintainers team before I was on the maintainers list we had accidentally broken the master branch until this was merged.
