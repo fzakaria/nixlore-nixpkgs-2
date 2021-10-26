@@ -1,35 +1,40 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: pomerium-0.14.7: 2 advisories [8.6]
-Date: Tue, 26 Oct 2021 12:44:42 +0000
-Message-ID: <143002@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: qemu-6.1.0: 3 advisories [8.5]
+Date: Tue, 26 Oct 2021 12:44:43 +0000
+Message-ID: <143003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143003
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39206](https://nvd.nist.gov/vuln/detail/CVE-2021-39206) CVSSv3=8.6 (nixos-unstable)
-* [ ] [CVE-2021-39204](https://nvd.nist.gov/vuln/detail/CVE-2021-39204) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-3682](https://nvd.nist.gov/vuln/detail/CVE-2021-3682) CVSSv3=8.5 (nixos-unstable)
+* [ ] [CVE-2021-3713](https://nvd.nist.gov/vuln/detail/CVE-2021-3713) CVSSv3=7.4 (nixos-unstable)
+* [ ] [CVE-2021-3527](https://nvd.nist.gov/vuln/detail/CVE-2021-3527) CVSSv3=5.5 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-39206
+### CVE-2021-3682
 
-Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is based on, contains two authorization related vulnerabilities CVE-2021-32777 and CVE-2021-32779. This may lead to incorrect routing or authorization policy decisions. With specially crafted requests, incorrect authorization or routing decisions may be made by Pomerium. Pomerium v0.14.8 and v0.15.1 contain an upgraded envoy binary with these vulnerabilities patched. This issue can only be triggered when using path prefix based policy. Removing any such policies should provide mitigation.
+A flaw was found in the USB redirector device emulation of QEMU in versions prior to 6.1.0-rc2. It occurs when dropping packets during a bulk transfer from a SPICE client due to the packet queue being full. A malicious SPICE client could use this flaw to make QEMU call free() with faked heap chunk metadata, resulting in a crash of QEMU or potential code execution with the privileges of the QEMU process on the host.
 
-### CVE-2021-39204
+### CVE-2021-3713
 
-Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is based on, incorrectly handles resetting of HTTP/2 streams with excessive complexity. This can lead to high CPU utilization when a large number of streams are reset. This can result in a DoS condition. Pomerium versions 0.14.8 and 0.15.1 contain an upgraded envoy binary with this vulnerability patched.
+An out-of-bounds write flaw was found in the UAS (USB Attached SCSI) device emulation of QEMU in versions prior to 6.2.0-rc0. The device uses the guest supplied stream number unchecked, which can lead to out-of-bounds access to the UASDevice->data3 and UASDevice->status3 fields. A malicious guest user could use this flaw to crash QEMU or potentially achieve code execution with the privileges of the QEMU process on the host.
+
+### CVE-2021-3527
+
+A flaw was found in the USB redirector device (usb-redir) of QEMU. Small USB packets are combined into a single, large transfer request, to reduce the overhead and improve performance. The combined size of the bulk transfer is used to dynamically allocate a variable length array (VLA) on the stack without proper validation. Since the total size is not bounded, a malicious guest could use this flaw to influence the array length and cause the QEMU process to perform an excessive allocation on the stack, resulting in a denial of service.
 
 -----
 Scanned versions: nixos-unstable: 34ad3ffe08a.
 
-Cc @kalbasit
-Cc @lukegb
+Cc @alyssais
+Cc @edolstra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143002
+GitHub: https://github.com/NixOS/nixpkgs/issues/143003
