@@ -1,30 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: mitmproxy-6.0.2: 1 advisory [9.8]
-Date: Tue, 26 Oct 2021 12:44:37 +0000
-Message-ID: <142997@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: ncurses-6.2: 1 advisory [8.8]
+Date: Tue, 26 Oct 2021 12:44:38 +0000
+Message-ID: <142998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142998
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mitmproxy&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mitmproxy+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=ncurses&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ncurses+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39214](https://nvd.nist.gov/vuln/detail/CVE-2021-39214) CVSSv3=9.8 (nixos-21.05)
+* [ ] [CVE-2021-39537](https://nvd.nist.gov/vuln/detail/CVE-2021-39537) CVSSv3=8.8 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-39214
+### CVE-2021-39537
 
-mitmproxy is an interactive, SSL/TLS-capable intercepting proxy. In mitmproxy 7.0.2 and below, a malicious client or server is able to perform HTTP request smuggling attacks through mitmproxy. This means that a malicious client/server could smuggle a request/response through mitmproxy as part of another request/response's HTTP message body. While a smuggled request is still captured as part of another request's body, it does not appear in the request list and does not go through the usual mitmproxy event hooks, where users may have implemented custom access control checks or input sanitization. Unless one uses mitmproxy to protect an HTTP/1 service, no action is required. The vulnerability has been fixed in mitmproxy 7.0.3 and above.
+An issue was discovered in ncurses through v6.2-1. _nc_captoinfo in captoinfo.c has a heap-based buffer overflow.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
-
-Cc @fpletz
-Cc @kamilchm
+Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142997
+GitHub: https://github.com/NixOS/nixpkgs/issues/142998
