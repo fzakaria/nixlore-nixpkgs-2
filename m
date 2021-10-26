@@ -1,17 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Pantheon updates 2021-10-25, 2021-10-26
-Date: Tue, 26 Oct 2021 07:57:35 +0000
-Message-ID: <142810.c951659346@nixpkgs.nixlore.dev>
-In-Reply-To: <142810@nixpkgs.nixlore.dev>
-References: <142810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 14.3.2 -> 14.4.0
+Date: Tue, 26 Oct 2021 08:03:44 +0000
+Message-ID: <142928.c951664089@nixpkgs.nixlore.dev>
+In-Reply-To: <142928@nixpkgs.nixlore.dev>
+References: <142928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810#issuecomment-951659346
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142928#issuecomment-951664089
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just reverted https://github.com/elementary/granite/pull/529 otherwise wingpanel no longer shows in lightdm greeter.
+Tested on Linux x86_64:
 
-(I am looking into this, not sure what happens?)
+![image](https://user-images.githubusercontent.com/6639323/138834598-c3102109-e22f-4629-b812-3b92c48e4c62.png)
