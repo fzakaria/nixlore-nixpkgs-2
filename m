@@ -1,114 +1,38 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Pantheon updates 2021-10-25, 2021-10-26
-Date: Tue, 26 Oct 2021 04:50:41 +0000
-Message-ID: <142810.c951556278@nixpkgs.nixlore.dev>
-In-Reply-To: <142810@nixpkgs.nixlore.dev>
-References: <142810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alttpr-opentracker: init at 1.8.2
+Date: Tue, 26 Oct 2021 05:03:12 +0000
+Message-ID: <142919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810#issuecomment-951556278
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142919
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
+A pretty nice A Link to the Past Randomizer tracker. Previously packaged in #106789, but now build from source :)
 
-- tootle
+Sadly the UI library seems to be using some fetched SO's, so we still need to patchelf this.
 
-  92 packages built:
+###### Things done
 
-- agenda
-- akira-unstable
-- appeditor
-- bookworm
-- cipher
-- cozy
-- elementary-planner
-- ephemeral
-- fondo
-- formatter
-- gnonograms
-- hashit
-- ideogram
-- minder
-- monitor
-- nasc
-- notes-up
-- pantheon-tweaks
-- pantheon.appcenter
-- pantheon.elementary-calculator
-- pantheon.elementary-calendar
-- pantheon.elementary-camera
-- pantheon.elementary-capnet-assist
-- pantheon.elementary-code
-- pantheon.elementary-dock
-- pantheon.elementary-feedback
-- pantheon.elementary-files
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-music
-- pantheon.elementary-notifications
-- pantheon.elementary-onboarding
-- pantheon.elementary-photos
-- pantheon.elementary-screenshot
-- pantheon.elementary-session-settings
-- pantheon.elementary-settings-daemon
-- pantheon.elementary-shortcut-overlay
-- pantheon.elementary-tasks
-- pantheon.elementary-terminal
-- pantheon.elementary-videos
-- pantheon.epiphany
-- pantheon.evince
-- pantheon.gala
-- pantheon.granite
-- pantheon.notes-up
-- pantheon.pantheon-agent-polkit
-- pantheon.sideload
-- pantheon.switchboard
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-datetime
-- pantheon.switchboard-plug-display
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-plug-notifications
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-printers
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-plug-sharing
-- pantheon.switchboard-plug-sound
-- pantheon.switchboard-plug-wacom
-- pantheon.switchboard-with-plugs
-- pantheon.touchegg
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- ping
-- regextester
-- sequeler
-- snippetpixie
-- spice-up
-- taxi
-- torrential
-- touchegg
-- vocal
-- xdg-desktop-portal-pantheon
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142919
+base-commit: 4956a145e1b6b704174a2db218e00efb6692feb4
