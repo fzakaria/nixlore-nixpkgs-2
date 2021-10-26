@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docker: 20.10.8 -> 20.10.9
-Date: Tue, 26 Oct 2021 19:58:36 +0000
-Message-ID: <140520.c952272629@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 19:58:54 +0000
+Message-ID: <140520.c952273269@nixpkgs.nixlore.dev>
 In-Reply-To: <140520@nixpkgs.nixlore.dev>
 References: <140520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140520#issuecomment-952272629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140520#issuecomment-952273269
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
