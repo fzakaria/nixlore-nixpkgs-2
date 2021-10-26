@@ -1,42 +1,24 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.hibernate: Make sure machines are shut down when finished
-Date: Tue, 26 Oct 2021 20:50:40 +0000
-Message-ID: <143048.patch.97e39fcafa59@nixpkgs.nixlore.dev>
-In-Reply-To: <143048@nixpkgs.nixlore.dev>
-References: <143048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ckb-next: fix audio by adding libpulseaudio
+Date: Tue, 26 Oct 2021 20:50:53 +0000
+Message-ID: <143023.rc736908957@nixpkgs.nixlore.dev>
+In-Reply-To: <143023.patch.ea305ea01f87@nixpkgs.nixlore.dev>
+References: <143023@nixpkgs.nixlore.dev> <143023.patch.ea305ea01f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143048/commits/97e39fcafa593264f4aba8338b69a9293f772e15
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143023#discussion_r736908957
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Janne Heß <janne@hess.ooo>
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- nixos/tests/hibernate.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
+> @@ -1,5 +1,6 @@
+>  { lib, mkDerivation, fetchFromGitHub, substituteAll, udev
+> -, pkg-config, qtbase, cmake, zlib, kmod, libXdmcp, qttools, qtx11extras, libdbusmenu }:
+> +, pkg-config, qtbase, cmake, zlib, kmod, libXdmcp, qttools, qtx11extras, libdbusmenu
+> +, enableLibpulseaudio ? true, libpulseaudio ? null }:
 
-diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-index ae506c8542fe..f0d5da4a95ed 100644
---- a/nixos/tests/hibernate.nix
-+++ b/nixos/tests/hibernate.nix
-@@ -68,7 +68,7 @@ in makeTest {
-   testScript =
-     ''
-       def create_named_machine(name):
--          return create_machine(
-+          machine = create_machine(
-               {
-                   "qemuFlags": "-cpu max ${
-                     if system == "x86_64-linux" then "-m 1024"
-@@ -78,6 +78,8 @@ in makeTest {
-                   "name": name,
-               }
-           )
-+          driver.machines.append(machine)
-+          return machine
- 
- 
-       # Install NixOS
+```suggestion
+, enableLibpulseaudio ? stdenv.Linux, libpulseaudio }:
+```
