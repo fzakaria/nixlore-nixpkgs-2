@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psi-plus: Backport 1.5.1520 -> 1.5.1549 to release-21.05
-Date: Thu, 14 Oct 2021 23:55:27 +0000
-Message-ID: <129802.c943847203@nixpkgs.nixlore.dev>
-In-Reply-To: <129802@nixpkgs.nixlore.dev>
-References: <129802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systembus-notify: introduce module
+Date: Tue, 26 Oct 2021 04:52:07 +0000
+Message-ID: <130003.c951556818@nixpkgs.nixlore.dev>
+In-Reply-To: <130003@nixpkgs.nixlore.dev>
+References: <130003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129802#issuecomment-943847203
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130003#issuecomment-951556818
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New backport https://github.com/NixOS/nixpkgs/pull/141688
+@matthewbauer - I added some warnings about the possibility of a local DoS. Any thoughts on wording?
