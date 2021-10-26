@@ -1,35 +1,86 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snappy: 1.1.8 -> 1.1.9 + add pkgconfig file
-Date: Tue, 26 Oct 2021 22:59:16 +0000
-Message-ID: <143058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snappy: 1.1.8 -> 1.1.9 + add pkgconfig file
+Date: Tue, 26 Oct 2021 22:59:17 +0000
+Message-ID: <143058.patch.ededca048a93@nixpkgs.nixlore.dev>
+In-Reply-To: <143058@nixpkgs.nixlore.dev>
+References: <143058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143058/commits/ededca048a93974703a77b4bae84e4fc9f509580
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #72179
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143058
-base-commit: ce6b36c19ce3851d6a91820ce3d92c4d2a69a24a
+ pkgs/development/libraries/snappy/default.nix | 22 ++++++++++++++-----
+ .../libraries/snappy/disable-benchmark.patch  |  5 -----
+ 2 files changed, 16 insertions(+), 11 deletions(-)
+ delete mode 100644 pkgs/development/libraries/snappy/disable-benchmark.patch
+
+diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
+index ece425e85c41..f2b83136cb23 100644
+--- a/pkgs/development/libraries/snappy/default.nix
++++ b/pkgs/development/libraries/snappy/default.nix
+@@ -4,17 +4,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "snappy";
+-  version = "1.1.8";
++  version = "1.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "snappy";
+     rev = version;
+-    sha256 = "1j0kslq2dvxgkcxl1gakhvsa731yrcvcaipcp5k8k7ayicvkv9jv";
++    sha256 = "sha256-JXWl63KVP+CDNWIXYtz+EKqWLJbPKl3ifhr8dKAp/w8=";
+   };
+ 
+-  patches = [ ./disable-benchmark.patch ];
+-
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -22,16 +20,28 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
++    "-DSNAPPY_BUILD_TESTS=OFF"
++    "-DSNAPPY_BUILD_BENCHMARKS=OFF"
+   ];
+ 
+   postInstall = ''
+     substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
+       --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
++
++    mkdir -p $dev/lib/pkgconfig
++    cat <<EOF > $dev/lib/pkgconfig/snappy.pc
++      Name: snappy
++      Description: Fast compressor/decompressor library.
++      Version: ${version}
++      Libs: -L$out/lib -lsnappy
++      Cflags: -I$dev/include
++    EOF
+   '';
+ 
+-  checkTarget = "test";
++  #checkTarget = "test";
+ 
+-  doCheck = true;
++  # requires gbenchmark and gtest but it also installs them out $dev
++  doCheck = false;
+ 
+   meta = with lib; {
+     homepage = "https://google.github.io/snappy/";
+diff --git a/pkgs/development/libraries/snappy/disable-benchmark.patch b/pkgs/development/libraries/snappy/disable-benchmark.patch
+deleted file mode 100644
+index c891c13fe74c..000000000000
+--- a/pkgs/development/libraries/snappy/disable-benchmark.patch
++++ /dev/null
+@@ -1,5 +0,0 @@
+---- a/snappy-test.cc
+-+++ b/snappy-test.cc
+-@@ -46 +46 @@
+--DEFINE_bool(run_microbenchmarks, true,
+-+DEFINE_bool(run_microbenchmarks, false,
