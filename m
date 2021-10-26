@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycmd: remove ? null, little cleanup, formatting
-Date: Tue, 26 Oct 2021 13:39:12 +0000
-Message-ID: <142949.c951950527@nixpkgs.nixlore.dev>
-In-Reply-To: <142949@nixpkgs.nixlore.dev>
-References: <142949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat-web, schildichat-desktop: init at 1.9.0-sc.1
+Date: Tue, 26 Oct 2021 13:39:39 +0000
+Message-ID: <142662.rc736552667@nixpkgs.nixlore.dev>
+In-Reply-To: <142662.rc736542609@nixpkgs.nixlore.dev>
+References: <142662@nixpkgs.nixlore.dev> <142662.rc736542609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142949#issuecomment-951950527
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142662#discussion_r736552667
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # Do not attempt generating a tarball for element-web again.
+> +  # note: `doDist = false;` does not work.
+> +  distPhase = ''
+> +    true
 
-Result of `nixpkgs-review pr 142949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- vimPlugins.YouCompleteMe
-- ycmd
+OK
