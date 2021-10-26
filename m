@@ -1,27 +1,29 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 5.29.0 -> 5.30.0
-Date: Tue, 26 Oct 2021 13:35:08 +0000
-Message-ID: <142902.rc736547185@nixpkgs.nixlore.dev>
-In-Reply-To: <142902.rc736109072@nixpkgs.nixlore.dev>
-References: <142902@nixpkgs.nixlore.dev> <142902.rc736109072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
+Date: Tue, 26 Oct 2021 13:35:45 +0000
+Message-ID: <142950.rc736547907@nixpkgs.nixlore.dev>
+In-Reply-To: <142950.rc736461842@nixpkgs.nixlore.dev>
+References: <142950@nixpkgs.nixlore.dev> <142950.rc736461842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142902#discussion_r736547185
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#discussion_r736547907
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-> @@ -27,19 +27,20 @@
+> diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
->  mkDerivation rec {
->    pname = "calibre";
-> -  version = "5.29.0";
-> +  version = "5.30.0";
->  
->    src = fetchurl {
->      url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
->      sha256 = "sha256-9ymHEpTHDUM3NAGoeSETzKRLKgJLRY4eEli6N5lbZug=";
+> +  version = "0.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mirage";
+> +    repo = "mrmime";
+> +    rev = "v${version}";
+> +    sha256 = "05s5kpj6dbydwqrvwb0a7bf6cjan5gfvl3p24kqaxwcpg1snrf8i";
+> +  };
 
-🤦 thank you @fabianhjr
+`prettym` shows as (version: n/a). [Update: I have fixed it.]
+
+I find odd that changing download method changes this. I don't understand internals, you certainly do more than I. Is it possible to solve this by other means? Aren't we dealing with side effects instead of root cause here?
