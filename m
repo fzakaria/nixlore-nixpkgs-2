@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot: properly override the kernel in boot.kernelPatches
-Date: Tue, 26 Oct 2021 07:46:59 +0000
-Message-ID: <124486.c951651702@nixpkgs.nixlore.dev>
-In-Reply-To: <124486@nixpkgs.nixlore.dev>
-References: <124486@nixpkgs.nixlore.dev>
+Subject: Re: unstable: unable to boot since 2021-05-14
+Date: Tue, 26 Oct 2021 12:18:22 +0000
+Message-ID: <124489.closed.1635250702@nixpkgs.nixlore.dev>
+In-Reply-To: <124489@nixpkgs.nixlore.dev>
+References: <124489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124486#issuecomment-951651702
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124489
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #142927 for `release-21.05`.
+Closed.
