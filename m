@@ -1,17 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Pantheon updates 2021-10-25, 2021-10-26
-Date: Tue, 26 Oct 2021 10:28:05 +0000
-Message-ID: <142810.c951800253@nixpkgs.nixlore.dev>
-In-Reply-To: <142810@nixpkgs.nixlore.dev>
-References: <142810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Haskell: haskell.lib.composable init and switch
+Date: Tue, 26 Oct 2021 10:28:41 +0000
+Message-ID: <142940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810#issuecomment-951800253
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142940
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that the NixOS test disagree with me.
+Supersedes https://github.com/NixOS/nixpkgs/pull/100732
 
-If the issue doesn't appear on other machines, then the upgrade should be good to go.
+Basically, makes the `drv` argument to everything in `haskell.lib` the last argument. Some discussion in the above PR
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/142940
+base-commit: 8b7c314eae6c608084d3ba5365617405f66167a6
