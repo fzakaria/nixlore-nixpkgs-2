@@ -1,18 +1,17 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coqeal: master, add dependency
-Date: Tue, 26 Oct 2021 08:59:27 +0000
-Message-ID: <142858.c951729738@nixpkgs.nixlore.dev>
-In-Reply-To: <142858@nixpkgs.nixlore.dev>
-References: <142858@nixpkgs.nixlore.dev>
+Subject: Re: LLVM stdenvs with LLD outside of pkgsLLVM
+Date: Tue, 26 Oct 2021 09:04:23 +0000
+Message-ID: <142901.c951733800@nixpkgs.nixlore.dev>
+In-Reply-To: <142901@nixpkgs.nixlore.dev>
+References: <142901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142858#issuecomment-951729738
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142901#issuecomment-951733800
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, instead of using `versionAtLeast ...`, use `lib.versions.isGt "1.0" o.version || o.version == "dev"` (assuming that the next version of CoqEAL will be at least 1.1 given the feature addition).
+> It doesn't work with ld.bfd at all? Wow.
 
-Yes, I just had the problem with it, and I did not have the patience to explain how to solve it. Sorry.
-cf https://github.com/math-comp/math-comp/pull/817/files#diff-df12f6cc542a582b603c601e5ecc0a28dc39259b8484f153ee2f181800ebd389
+It does work to an extent, i. e. you can build `re2` with `libcxxStdenv`. However, things start going wrong when C++ libraries need to link against other C++ libraries with strange linker failures. The impression I've gotten is that the only way this really works is if all involved libraries are compiled using clang and linked using lld.
