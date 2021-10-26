@@ -1,29 +1,39 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Tue, 26 Oct 2021 18:42:00 +0000
-Message-ID: <142850.rc736822705@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc736799308@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc736799308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zbar: disable dbus by default because the implementation is buggy
+Date: Tue, 26 Oct 2021 18:47:37 +0000
+Message-ID: <143039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r736822705
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143039
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/completions-hook.sh b/pkgs/development/tools/build-managers/scala-cli/completions-hook.sh
-> @@ -0,0 +1,15 @@
-> [...]
-> +function install_completions(){
-> +  # hack to ensure the completion function looks right
-> +  # as $0 is used to generate the compdef directive
-> +  PATH="$out/bin:$PATH"
-> +
-> +  for shell in zsh bash; do
-> +    scala-cli completions "$shell" > "completions_$shell"
-> +    installShellCompletion --name _scala-cli "--$shell" "completions_$shell"
 
-I think I was able to do it in `fixupPhase`, but the problem was that this has to run after `autoPatchelfHook` (otherwise you can't run the binary on Linux to generate the completions).
+###### Motivation for this change
 
-I don't know how to do it better.
+See comment, the dbus support is super experimental and produces spurious errors.
+
+cc @7c6f434c @delroth
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143039
+base-commit: 69e6c29f0a61b3c06a3ab638484cfa53db78146c
