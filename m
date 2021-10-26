@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Pantheon updates 2021-10-25, 2021-10-26
-Date: Tue, 26 Oct 2021 06:23:16 +0000
-Message-ID: <142810.c951600498@nixpkgs.nixlore.dev>
-In-Reply-To: <142810@nixpkgs.nixlore.dev>
-References: <142810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m17n_lib: explicitly disable parallel building
+Date: Tue, 26 Oct 2021 06:36:51 +0000
+Message-ID: <142777.c951607056@nixpkgs.nixlore.dev>
+In-Reply-To: <142777@nixpkgs.nixlore.dev>
+References: <142777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810#issuecomment-951600498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142777#issuecomment-951607056
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any particular concerns? Changes look about right to me.
+@ofborg eval
