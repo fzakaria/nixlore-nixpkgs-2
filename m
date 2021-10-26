@@ -1,29 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
-Date: Tue, 26 Oct 2021 13:35:45 +0000
-Message-ID: <142950.rc736547907@nixpkgs.nixlore.dev>
-In-Reply-To: <142950.rc736461842@nixpkgs.nixlore.dev>
-References: <142950@nixpkgs.nixlore.dev> <142950.rc736461842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 1.0.126 -> 1.0.127
+Date: Tue, 26 Oct 2021 13:37:21 +0000
+Message-ID: <143015.c951948011@nixpkgs.nixlore.dev>
+In-Reply-To: <143015@nixpkgs.nixlore.dev>
+References: <143015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#discussion_r736547907
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143015#issuecomment-951948011
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  version = "0.5.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mirage";
-> +    repo = "mrmime";
-> +    rev = "v${version}";
-> +    sha256 = "05s5kpj6dbydwqrvwb0a7bf6cjan5gfvl3p24kqaxwcpg1snrf8i";
-> +  };
+Result of `nixpkgs-review pr 143015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`prettym` shows as (version: n/a). [Update: I have fixed it.]
+  1 package built:
 
-I find odd that changing download method changes this. I don't understand internals, you certainly do more than I. Is it possible to solve this by other means? Aren't we dealing with side effects instead of root cause here?
+- kubescape
