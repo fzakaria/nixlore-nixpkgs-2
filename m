@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.5.8 -> 10.5.10
-Date: Tue, 26 Oct 2021 13:51:26 +0000
-Message-ID: <142987.rc736565353@nixpkgs.nixlore.dev>
-In-Reply-To: <142987.patch.30a9e56295a9@nixpkgs.nixlore.dev>
-References: <142987@nixpkgs.nixlore.dev> <142987.patch.30a9e56295a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: fix hash
+Date: Tue, 26 Oct 2021 13:52:07 +0000
+Message-ID: <142917.rc736566143@nixpkgs.nixlore.dev>
+In-Reply-To: <142917.rc736468425@nixpkgs.nixlore.dev>
+References: <142917@nixpkgs.nixlore.dev> <142917.rc736468425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142987#discussion_r736565353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142917#discussion_r736566143
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -98,15 +98,15 @@ let
->          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+> diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+> @@ -31,7 +31,7 @@ mkDerivation rec {
+>  
+>    src = fetchurl {
+>      url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+> -    sha256 = "sha256-9ymHEpTHDUM3NAGoeSETzKRLKgJLRY4eEli6N5lbZug=";
+> +    sha256 = "058dqqxhc3pl4is1idlnc3pz80k4r681d5aj4a26v9acp8j7zy4f";
 
-Please update the version number.
+Ah sorry, used nix-prefetch-url by instinct and copy pasted as is. Could have grabbed the home-manager switch sha256 one now that I think about it. DX
