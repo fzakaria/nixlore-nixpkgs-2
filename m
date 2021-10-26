@@ -1,56 +1,35 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] factorio-experimental: 1.1.44 -> 1.1.45
-Date: Tue, 26 Oct 2021 22:57:18 +0000
-Message-ID: <143057.patch.6b4dfd8db1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <143057@nixpkgs.nixlore.dev>
-References: <143057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snappy: 1.1.8 -> 1.1.9 + add pkgconfig file
+Date: Tue, 26 Oct 2021 22:59:16 +0000
+Message-ID: <143058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143057/commits/6b4dfd8db1b1cf4b3be5932124a45534c511122c
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143058
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/factorio/versions.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+Closes #72179
 
-diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-index 372158e76516..5d985854229d 100644
---- a/pkgs/games/factorio/versions.json
-+++ b/pkgs/games/factorio/versions.json
-@@ -2,12 +2,12 @@
-   "x86_64-linux": {
-     "alpha": {
-       "experimental": {
--        "name": "factorio_alpha_x64-1.1.44.tar.xz",
-+        "name": "factorio_alpha_x64-1.1.45.tar.xz",
-         "needsAuth": true,
--        "sha256": "1isx5s9bx75zkf1m18spmyvlg037ngagz8fjvf3s1a5sq03a7pl3",
-+        "sha256": "1gqf8p253qwlsg66fzh6nb264ckmg2wrrvg7grcxxniki7whd759",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.44/alpha/linux64",
--        "version": "1.1.44"
-+        "url": "https://factorio.com/get-download/1.1.45/alpha/linux64",
-+        "version": "1.1.45"
-       },
-       "stable": {
-         "name": "factorio_alpha_x64-1.1.42.tar.xz",
-@@ -30,12 +30,12 @@
-     },
-     "headless": {
-       "experimental": {
--        "name": "factorio_headless_x64-1.1.44.tar.xz",
-+        "name": "factorio_headless_x64-1.1.45.tar.xz",
-         "needsAuth": false,
--        "sha256": "1inw9zxq5gxiwx594ipfg7d6v5b8lfvp4nyix9x2c84mc4hxv5wm",
-+        "sha256": "1ga35yricj5k2b00hwyb7jgpa0c4v73q3lj9sn424rjxixy6naxf",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/1.1.44/headless/linux64",
--        "version": "1.1.44"
-+        "url": "https://factorio.com/get-download/1.1.45/headless/linux64",
-+        "version": "1.1.45"
-       },
-       "stable": {
-         "name": "factorio_headless_x64-1.1.42.tar.xz",
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143058
+base-commit: ce6b36c19ce3851d6a91820ce3d92c4d2a69a24a
