@@ -1,36 +1,73 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] zk: init at 0.7.0
-Date: Tue, 26 Oct 2021 14:05:28 +0000
-Message-ID: <143020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] zk: init at 0.7.0
+Date: Tue, 26 Oct 2021 14:05:29 +0000
+Message-ID: <143020.patch.51c405a0e6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <143020@nixpkgs.nixlore.dev>
+References: <143020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020/commits/51c405a0e6b3ebca4d7bdabf72c6e9302a70362c
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `zk`, a plain text note-taking assistant
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143020
-base-commit: da12fc6d9d80d9a1259b8cf55ae0abcc31020719
+ pkgs/applications/office/zk/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 +++-
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/office/zk/default.nix
+
+diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
+new file mode 100644
+index 000000000000..630f35ab4f52
+--- /dev/null
++++ b/pkgs/applications/office/zk/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchFromGitHub, buildGoModule, icu }:
++
++buildGoModule rec {
++  pname = "zk";
++  version = "0.7.0";
++
++  vendorSha256 = "sha256-m7QGv8Vx776TsN7QHXtO+yl3U1D573UMZVyg1B4UeIk=";
++
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    owner = "mickael-menu";
++    repo = "zk";
++    rev = "v${version}";
++    sha256 = "sha256-C3/V4v8lH4F3S51egEw5d51AI0n5xzBQjwhrI64FEGA=";
++  };
++
++  buildInputs = [ icu ];
++
++  CGO_ENABLED = 1;
++
++  preBuild = ''buildFlagsArray+=("-tags" "fts5 icu")'';
++
++  ldflags = [ "-X=main.Build=${version}" "-X=main.Build=${version}" ];
++
++  meta = with lib; {
++    maintainers = with maintainers; [ pinpox ];
++    license = licenses.gpl3;
++    description = "A zettelkasten plain text note-taking assistant";
++    homepage = "https://github.com/mickael-menu/zk";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f26ee99fd70..2a306955baea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33482,7 +33482,9 @@ with pkgs;
+ 
+   zesarux = callPackage ../misc/emulators/zesarux { };
+ 
+-  zthrottle = callPackage ../tools/misc/zthrottle { };
++  zk = callPackage ../applications/office/zk {};
+ 
+   zktree = callPackage ../applications/misc/zktree {};
++
++  zthrottle = callPackage ../tools/misc/zthrottle { };
+ }
