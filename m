@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: mediawiki-1.35.2: 9 advisories [8.8]
-Date: Tue, 26 Oct 2021 12:44:35 +0000
-Message-ID: <142995@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: mediawiki-1.36.1: 9 advisories [8.8]
+Date: Tue, 26 Oct 2021 12:44:36 +0000
+Message-ID: <142996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142996
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,15 +12,15 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=mediawiki&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mediawiki+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41801](https://nvd.nist.gov/vuln/detail/CVE-2021-41801) CVSSv3=8.8 (nixos-21.05)
-* [ ] [CVE-2021-41799](https://nvd.nist.gov/vuln/detail/CVE-2021-41799) CVSSv3=7.5 (nixos-21.05)
-* [ ] [CVE-2021-42040](https://nvd.nist.gov/vuln/detail/CVE-2021-42040) CVSSv3=7.5 (nixos-21.05)
-* [ ] [CVE-2021-41798](https://nvd.nist.gov/vuln/detail/CVE-2021-41798) CVSSv3=6.1 (nixos-21.05)
-* [ ] [CVE-2021-42041](https://nvd.nist.gov/vuln/detail/CVE-2021-42041) CVSSv3=6.1 (nixos-21.05)
-* [ ] [CVE-2021-42043](https://nvd.nist.gov/vuln/detail/CVE-2021-42043) CVSSv3=6.1 (nixos-21.05)
-* [ ] [CVE-2021-41800](https://nvd.nist.gov/vuln/detail/CVE-2021-41800) CVSSv3=5.3 (nixos-21.05)
-* [ ] [CVE-2021-42042](https://nvd.nist.gov/vuln/detail/CVE-2021-42042) CVSSv3=4.8 (nixos-21.05)
-* [ ] [CVE-2021-42044](https://nvd.nist.gov/vuln/detail/CVE-2021-42044) CVSSv3=4.8 (nixos-21.05)
+* [ ] [CVE-2021-41801](https://nvd.nist.gov/vuln/detail/CVE-2021-41801) CVSSv3=8.8 (nixos-unstable)
+* [ ] [CVE-2021-41799](https://nvd.nist.gov/vuln/detail/CVE-2021-41799) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-42040](https://nvd.nist.gov/vuln/detail/CVE-2021-42040) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-41798](https://nvd.nist.gov/vuln/detail/CVE-2021-41798) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-42041](https://nvd.nist.gov/vuln/detail/CVE-2021-42041) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-42043](https://nvd.nist.gov/vuln/detail/CVE-2021-42043) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-41800](https://nvd.nist.gov/vuln/detail/CVE-2021-41800) CVSSv3=5.3 (nixos-unstable)
+* [ ] [CVE-2021-42042](https://nvd.nist.gov/vuln/detail/CVE-2021-42042) CVSSv3=4.8 (nixos-unstable)
+* [ ] [CVE-2021-42044](https://nvd.nist.gov/vuln/detail/CVE-2021-42044) CVSSv3=4.8 (nixos-unstable)
 
 ## CVE details
 
@@ -61,9 +61,9 @@ An issue was discovered in SpecialEditGrowthConfig in the GrowthExperiments exte
 An issue was discovered in the Mentor dashboard in the GrowthExperiments extension in MediaWiki through 1.36.2. The Growthexperiments-mentor-dashboard-mentee-overview-add-filter-total-edits-headline, growthexperiments-mentor-dashboard-mentee-overview-add-filter-starred-headline, growthexperiments-mentor-dashboard-mentee-overview-info-text, growthexperiments-mentor-dashboard-mentee-overview-info-legend-headline, and growthexperiments-mentor-dashboard-mentee-overview-active-ago MediaWiki messages were not being properly sanitized and allowed for the injection and execution of HTML and JavaScript.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
+Scanned versions: nixos-unstable: 34ad3ffe08a.
 
 Cc @redvers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142995
+GitHub: https://github.com/NixOS/nixpkgs/issues/142996
