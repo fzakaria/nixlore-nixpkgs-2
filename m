@@ -1,45 +1,36 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic: 2.0.0 -> 2.1.0
-Date: Sun, 13 Dec 2026 17:48:41 +0000
-Message-ID: <598105.c7677189672@nixpkgs.nixlore.dev>
-In-Reply-To: <598105@nixpkgs.nixlore.dev>
-References: <598105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kustomize: 4.3.0 -> 4.4.0
+Date: Tue, 26 Oct 2021 22:20:49 +0000
+Message-ID: <143056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598105#issuecomment-7677189672
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143056
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+update kustomize
 
-Command: `nixpkgs-review pr 598105`
-Commit: [`19ab0067720f134972b2d6755eecd53635a6720c`](https://github.com/NixOS/nixpkgs/commit/19ab0067720f134972b2d6755eecd53635a6720c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19ab0067720f134972b2d6755eecd53635a6720c..pull/598105/head))
-Merge: [`238cb96e1e0d0a411a112fb63bdd7ced96b485c3`](https://github.com/NixOS/nixpkgs/commit/238cb96e1e0d0a411a112fb63bdd7ced96b485c3)
+###### Things done
 
-Triggered by @karstx (498906)
-Logs: https://github.com/karstx/nixpkgs-review-gha/actions/runs/49140421719/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- bmputil
-- blackmagic
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- bmputil
-- blackmagic
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- blackmagic
-- bmputil
+GitHub: https://github.com/NixOS/nixpkgs/pull/143056
+base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
