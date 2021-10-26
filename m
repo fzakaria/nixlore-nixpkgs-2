@@ -1,87 +1,87 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ocamlPackages.prettym: init 0.0.2
-Date: Tue, 26 Oct 2021 11:44:29 +0000
-Message-ID: <142950.patch.c92256dc4c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ocamlPackages.unstrctrd: init 0.3
+Date: Tue, 26 Oct 2021 11:44:30 +0000
+Message-ID: <142950.patch.199eb8a80085@nixpkgs.nixlore.dev>
 In-Reply-To: <142950@nixpkgs.nixlore.dev>
 References: <142950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950/commits/c92256dc4c98217decfd1cb46eb6081009311991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950/commits/199eb8a800859168c920cef1033da7662e53de07
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/prettym/default.nix         | 48 +++++++++++++++++++
+ .../ocaml-modules/unstrctrd/default.nix       | 48 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
  2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/prettym/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/unstrctrd/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/prettym/default.nix b/pkgs/development/ocaml-modules/prettym/default.nix
+diff --git a/pkgs/development/ocaml-modules/unstrctrd/default.nix b/pkgs/development/ocaml-modules/unstrctrd/default.nix
 new file mode 100644
-index 000000000000..1248a1b86b1c
+index 000000000000..eb2ec5480f4d
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/prettym/default.nix
++++ b/pkgs/development/ocaml-modules/unstrctrd/default.nix
 @@ -0,0 +1,48 @@
 +{ alcotest
-+, base64
-+, bigarray-compat
-+, bigarray-overlap
++, angstrom
 +, bigstringaf
 +, buildDunePackage
++, crowbar
 +, fetchzip
 +, fmt
-+, jsonm
++, hxd
 +, ke
 +, lib
-+, ptime
++, rresult
++, uutf
 +}:
 +
 +buildDunePackage rec {
-+  pname = "prettym";
-+  version = "0.0.2";
++  pname = "unstrctrd";
++  version = "0.3";
 +
 +  src = fetchzip {
-+    url = "https://github.com/dinosaure/prettym/releases/download/${version}/prettym-${version}.tbz";
-+    sha256 = "03x7jh62mvzc6x2d8xsy456qa6iphw72zm7jmqrakpmsy6zcf2lb";
++    url = "https://github.com/dinosaure/unstrctrd/releases/download/v${version}/unstrctrd-v${version}.tbz";
++    sha256 = "0mjm4v7kk75iwwsfnpmxc3bsl8aisz53y7z21sykdp60f4rxnah7";
 +  };
 +
 +  useDune2 = true;
 +
 +  propagatedBuildInputs = [
-+    bigarray-compat
-+    bigarray-overlap
-+    bigstringaf
-+    fmt
-+    ke
++    angstrom
++    uutf
 +  ];
 +
 +  checkInputs = [
-+    ptime
 +    alcotest
-+    jsonm
-+    base64
++    bigstringaf
++    crowbar
++    fmt
++    hxd
++    ke
++    rresult
 +  ];
 +  doCheck = true;
 +
 +  meta = {
-+    description = "A simple bounded encoder to serialize human readable values and respect the 80-column constraint";
++    description = "A library for parsing email headers";
++    homepage = "https://github.com/dinosaure/unstrctrd";
 +    license = lib.licenses.mit;
-+    homepage = "https://github.com/dinosaure/prettym";
 +    maintainers = with lib.maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a1195a94a181..65fe8a9935b3 100644
+index 65fe8a9935b3..e298e78515ee 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1178,6 +1178,8 @@ let
+@@ -1361,6 +1361,8 @@ let
  
-     ppx_yojson_conv_lib = callPackage ../development/ocaml-modules/ppx_yojson_conv_lib {};
+     stdint = callPackage ../development/ocaml-modules/stdint { };
  
-+    prettym = callPackage ../development/ocaml-modules/prettym { };
++    unstrctrd = callPackage ../development/ocaml-modules/unstrctrd { };
 +
-     printbox = callPackage ../development/ocaml-modules/printbox { };
- 
-     process = callPackage ../development/ocaml-modules/process { };
+     uucd = callPackage ../development/ocaml-modules/uucd { };
+     uucp = callPackage ../development/ocaml-modules/uucp { };
+     uunf = callPackage ../development/ocaml-modules/uunf { };
