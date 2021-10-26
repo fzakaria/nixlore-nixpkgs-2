@@ -1,25 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Tue, 26 Oct 2021 15:39:26 +0000
-Message-ID: <142860.rc736677412@nixpkgs.nixlore.dev>
-In-Reply-To: <142860.rc736611076@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev> <142860.rc736611076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygls: fix darwin build
+Date: Tue, 26 Oct 2021 15:40:37 +0000
+Message-ID: <143026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r736677412
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143026
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -80,7 +80,7 @@ stdenv.mkDerivation (rec {
->      # Darwin; others time it installs as a .dylib.  I haven't yet figured out
->      # what causes this difference.
->    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> -    for file in $out/lib/*.so* $out/lib/*.dylib* ; do
-> +    for file in $out/lib/*.dylib* ; do
+###### Motivation for this change
+Fixes the Darwin build for pygls, which indirectly fixes the Darwin build for cmake-language-server.
 
-Thank you for the review!
-I don't understand what you mean here, if you can give me some more hints.
-I only removed something here, I'm not the original author of the code. The original code seems to have bitrotted.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143026
+base-commit: 2558d8e64f3816ec4291555fc8dc2212bd21f0a8
