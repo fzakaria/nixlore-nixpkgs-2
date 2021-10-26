@@ -1,29 +1,29 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: apprise-0.9.3: 1 advisory [7.5]
-Date: Tue, 26 Oct 2021 11:56:16 +0000
-Message-ID: <142951@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: bento4-1.6.0-637: 1 advisory [8.8]
+Date: Tue, 26 Oct 2021 11:56:17 +0000
+Message-ID: <142952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142952
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=apprise&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=apprise+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=bento4&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=bento4+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39229](https://nvd.nist.gov/vuln/detail/CVE-2021-39229) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-32265](https://nvd.nist.gov/vuln/detail/CVE-2021-32265) CVSSv3=8.8 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-39229
+### CVE-2021-32265
 
-Apprise is an open source library which allows you to send a notification to almost all of the most popular notification services available. In affected versions users who use Apprise granting them access to the IFTTT plugin (which just comes out of the box) are subject to a denial of service attack on an inefficient regular expression. The vulnerable regular expression is [here](https://github.com/caronc/apprise/blob/0007eade20934ddef0aba38b8f1aad980cfff253/apprise/plugins/NotifyIFTTT.py#L356-L359). The problem has been patched in release version 0.9.5.1. Users who are unable to upgrade are advised to remove `apprise/plugins/NotifyIFTTT.py` to eliminate the service.
+An issue was discovered in Bento4 through v1.6.0-637. A global-buffer-overflow exists in the function AP4_MemoryByteStream::WritePartial() located in Ap4ByteStream.cpp. It allows an attacker to cause code execution or information disclosure.
 
 -----
 Scanned versions: nixos-21.05: 3b1789322fc.
 
-Cc @marsam
+Cc @makefu
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142951
+GitHub: https://github.com/NixOS/nixpkgs/issues/142952
