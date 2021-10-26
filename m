@@ -1,26 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] NixOS: Document impurity issues with boot.binfmt.emulatedSystems
-Date: Tue, 26 Oct 2021 19:42:03 +0000
-Message-ID: <142778.rc736863067@nixpkgs.nixlore.dev>
-In-Reply-To: <142778.patch.18f515bee79e@nixpkgs.nixlore.dev>
-References: <142778@nixpkgs.nixlore.dev> <142778.patch.18f515bee79e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 470.74 -> 495.44
+Date: Tue, 26 Oct 2021 19:42:30 +0000
+Message-ID: <143028.c952261060@nixpkgs.nixlore.dev>
+In-Reply-To: <143028@nixpkgs.nixlore.dev>
+References: <143028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778#discussion_r736863067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143028#issuecomment-952261060
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-> @@ -248,6 +248,8 @@ in {
->          description = ''
->            List of systems to emulate. Will also configure Nix to
->            support your new systems.
-> +          But be careful, Nix build can execute all emulated systems.
-> +          In case of cross compilation this option introduces impurity issues.
+Result of `nixpkgs-review pr 143028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-          Be careful nix build can execute all emulated systems at the same time.
-          In case of cross compilation this can introduces impurity issues.
-```
+  1 package marked as broken and skipped:
+
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
+
+  2 packages failed to build:
+
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_5_10_hardened.nvidia_x11)
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+
+  24 packages built:
+
+- bumblebee
+- geekbench
+- gl-gsync-demo
+- gwe
+- linuxKernel.packages.linux_4_14.nvidia_x11
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_4.nvidia_x11
+- linuxKernel.packages.linux_4_9.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_14.nvidia_x11
+- linuxKernel.packages.linux_5_14_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11
+- mangohud
+- nvfancontrol
+- primus
+- psensor
+- xpraWithNvenc
