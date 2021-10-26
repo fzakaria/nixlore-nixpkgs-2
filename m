@@ -1,34 +1,19 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: wordpress-5.7.3: 2 advisories [5.4]
-Date: Tue, 26 Oct 2021 12:52:39 +0000
-Message-ID: <143014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uniscribe: init at 1.7.0
+Date: Tue, 26 Oct 2021 12:54:25 +0000
+Message-ID: <142990.c951909649@nixpkgs.nixlore.dev>
+In-Reply-To: <142990@nixpkgs.nixlore.dev>
+References: <142990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143014
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142990#issuecomment-951909649
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=wordpress&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wordpress+in%3Apath&type=Code)
+Result of `nixpkgs-review pr 142990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* [ ] [CVE-2021-39201](https://nvd.nist.gov/vuln/detail/CVE-2021-39201) CVSSv3=5.4 (nixos-21.05)
-* [ ] [CVE-2021-39200](https://nvd.nist.gov/vuln/detail/CVE-2021-39200) CVSSv3=5.3 (nixos-21.05)
+  1 package built:
 
-## CVE details
-
-### CVE-2021-39201
-
-WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. ### Impact The issue allows an authenticated but low-privileged user (like contributor/author) to execute XSS in the editor. This bypasses the restrictions imposed on users who do not have the permission to post `unfiltered_html`. ### Patches This has been patched in WordPress 5.8, and will be pushed to older versions via minor releases (automatic updates). It's strongly recommended that you keep auto-updates enabled to receive the fix. ### References https://wordpress.org/news/category/releases/ https://hackerone.com/reports/1142140 ### For more information If you have any questions or comments about this advisory: * Open an issue in [HackerOne](https://hackerone.com/wordpress)
-
-### CVE-2021-39200
-
-WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. In affected versions output data of the function wp_die() can be leaked under certain conditions, which can include data like nonces. It can then be used to perform actions on your behalf. This has been patched in WordPress 5.8.1, along with any older affected versions via minor releases. It's strongly recommended that you keep auto-updates enabled to receive the fix.
-
------
-Scanned versions: nixos-21.05: 3b1789322fc.
-
-Cc @basvandijk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143014
+- uniscribe
