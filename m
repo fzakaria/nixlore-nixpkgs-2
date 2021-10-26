@@ -1,38 +1,68 @@
-From: "Ruud van Asseldonk" <ruud@chorus.one>
+From: "hexagonal-sun" <hexagonal-sun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultenv: reduce closure size
-Date: Tue, 26 Oct 2021 11:22:54 +0000
-Message-ID: <142945.patch.9392afc56916@nixpkgs.nixlore.dev>
-In-Reply-To: <142945@nixpkgs.nixlore.dev>
-References: <142945@nixpkgs.nixlore.dev>
+Subject: ledger: apple-silicon
+Date: Tue, 26 Oct 2021 11:23:27 +0000
+Message-ID: <142946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142945/commits/9392afc5691677cacc38087c0a3dc0e6a64e00a0
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142946
+X-GitHub-Login: hexagonal-sun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From 3.0 GB to 45 MB, by not including half of the Haskell ecosystem.
+### Describe the bug
+I'm trying to use ledger on an apple silicon device, however it doesn't seem to be working.  Given the following input file:
 
-$ nix path-info --size --json --recursive $(realpath vaultenv-before) | jq 'map(.narSize) | add'
-3050311792
+```ledger
+2021-09-24 Opening Balance
+    Equity:Opening Balances                   £-10.00
+    Assets:Current Assets:Joint Account       £10.00
+```
 
-$ nix path-info --size --json --recursive $(realpath vaultenv-after) | jq 'map(.narSize) | add'
-45831568
+The following error is obtained:
+
+```
+While parsing file "/Users/matthew/ledger/test.ledger", line 1:
+Error: boost::bad_get: failed value get using boost::get
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Write out `test.ledger` with the content above.
+2. Run the command `ledger -f test.ledger`
+
+### Expected behavior
+The file should parse and I should be presented with ledger's REPL.
+
+### Screenshots
+N/a
+
+### Additional context
+  I've tried parsing the file on a nix x86_64 linux machine and the file parses successfully.  I've also installed `ledger` from `homebrew` and that version managed to parse the file successfully.
+
+### Notify maintainers
+@jwiegley
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 11.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.14`
+ - channels(matthew): `"home-manager, nixpkgs-21.11pre304425.2030abed586"`
+ - channels(root): `"home-manager, nixpkgs-21.11pre321137.8e1eab9eae4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 328f8948eb6f..04ee1d71e0e3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32838,7 +32838,7 @@ with pkgs;
- 
-   vault-bin = callPackage ../tools/security/vault/vault-bin.nix { };
- 
--  vaultenv = haskellPackages.vaultenv;
-+  vaultenv = haskell.lib.justStaticExecutables haskellPackages.vaultenv;
- 
-   vazir-code-font = callPackage ../data/fonts/vazir-code-font { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/142946
