@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: 4.5.2 -> 4.5.4
-Date: Tue, 26 Oct 2021 14:12:30 +0000
-Message-ID: <143016.rc736587816@nixpkgs.nixlore.dev>
-In-Reply-To: <143016.patch.40d66ee2cc86@nixpkgs.nixlore.dev>
-References: <143016@nixpkgs.nixlore.dev> <143016.patch.40d66ee2cc86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zk: init at 0.7.0
+Date: Tue, 26 Oct 2021 14:17:29 +0000
+Message-ID: <143020.c951987621@nixpkgs.nixlore.dev>
+In-Reply-To: <143020@nixpkgs.nixlore.dev>
+References: <143020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143016#discussion_r736587816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020#issuecomment-951987621
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-> @@ -219,11 +219,6 @@ stdenv.mkDerivation {
->    # Ensures that we use the system OpenEXR rather than the vendored copy of the source included with OpenCV.
->    patches = [
->      ./cmake-don-t-use-OpenCVFindOpenEXR.patch
-> -    # Fix usage of deprecated version of protobuf' SetTotalBytesLimit. Remove with the next release.
-> -    (fetchpatch {
+Result of `nixpkgs-review pr 143020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please remove the unused fetchpatch from inputs.
+  1 package built:
+
+- zk
