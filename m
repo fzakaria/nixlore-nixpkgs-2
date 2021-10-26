@@ -1,15 +1,17 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Tue, 26 Oct 2021 21:17:48 +0000
-Message-ID: <141684.c952334452@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 21:25:27 +0000
+Message-ID: <141684.c952339263@nixpkgs.nixlore.dev>
 In-Reply-To: <141684@nixpkgs.nixlore.dev>
 References: <141684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-952334452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-952339263
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With @dasJ's help I bisected the jx segfault to https://github.com/coreutils/coreutils/commit/a6eaee501f6ec0c152abe88640203a64c390993e. We also noticed this suspicious post-release fixup: https://github.com/coreutils/coreutils/commit/61c81ffaacb0194dec31297bc1aa51be72315858 And this similar ZFS issue: https://github.com/openzfs/zfs/issues/11900
+@mohe2015 A wild guess:
+
+Your issue could be UB or a race condition etc. which is deterministic but affected by the binary layout and influenced by -frandom-seed, which is based on the outPath. So changing e.g. the version changes the outPath, shuffling up the bits and coincidentally "fixing" the result (and in a reproducible way).
