@@ -1,15 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
-Date: Tue, 26 Oct 2021 04:04:23 +0000
-Message-ID: <142915.c951538222@nixpkgs.nixlore.dev>
-In-Reply-To: <142915@nixpkgs.nixlore.dev>
-References: <142915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome: remove alias reference to source-sans-pro
+Date: Tue, 26 Oct 2021 04:06:24 +0000
+Message-ID: <142864.r788819987@nixpkgs.nixlore.dev>
+In-Reply-To: <142864@nixpkgs.nixlore.dev>
+References: <142864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915#issuecomment-951538222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142864#pullrequestreview-788819987
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, we can't upgrade to 16.x because we are blocked by node2nix https://github.com/NixOS/nixpkgs/issues/132456
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
