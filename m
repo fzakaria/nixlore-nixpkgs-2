@@ -1,26 +1,20 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: create nuget source seperately from package
-Date: Tue, 26 Oct 2021 21:10:10 +0000
-Message-ID: <142920.rc736924431@nixpkgs.nixlore.dev>
-In-Reply-To: <142920.rc736472747@nixpkgs.nixlore.dev>
-References: <142920@nixpkgs.nixlore.dev> <142920.rc736472747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-nmap: 0.6.4 -> 0.7.1
+Date: Tue, 26 Oct 2021 21:11:59 +0000
+Message-ID: <143050.c952330647@nixpkgs.nixlore.dev>
+In-Reply-To: <143050@nixpkgs.nixlore.dev>
+References: <143050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142920#discussion_r736924431
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143050#issuecomment-952330647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
-> @@ -50,10 +50,20 @@ let
->      };
->    });
->  
-> -  package = stdenv.mkDerivation (args // {
-> +  nuget-source = runCommand "${args.pname}-nuget-source" {
-> +    nativeBuildInputs = [ dotnetPackages.Nuget ];
+Result of `nixpkgs-review pr 143050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's a good idea, I've added both `meta.description` and `meta.license` :+1: 
+  2 packages built:
 
-As for the latter, it matches the spdx ID from the [nuspec files](https://docs.microsoft.com/en-us/nuget/reference/nuspec#license), and sets the appropriate license based off of that.
+- python38Packages.python-nmap
+- python39Packages.python-nmap
