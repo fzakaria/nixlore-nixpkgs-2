@@ -1,87 +1,116 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] ocamlPackages.unstrctrd: init 0.3
-Date: Tue, 26 Oct 2021 11:44:30 +0000
-Message-ID: <142950.patch.199eb8a80085@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] ocamlPackages.mrmime: init 0.5
+Date: Tue, 26 Oct 2021 11:44:31 +0000
+Message-ID: <142950.patch.3808b5bbe0d6@nixpkgs.nixlore.dev>
 In-Reply-To: <142950@nixpkgs.nixlore.dev>
 References: <142950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950/commits/199eb8a800859168c920cef1033da7662e53de07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950/commits/3808b5bbe0d62b827b480f6852900f5985f1f08a
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/unstrctrd/default.nix       | 48 +++++++++++++++++++
+ .../ocaml-modules/mrmime/default.nix          | 77 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/unstrctrd/default.nix
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mrmime/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/unstrctrd/default.nix b/pkgs/development/ocaml-modules/unstrctrd/default.nix
+diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
 new file mode 100644
-index 000000000000..eb2ec5480f4d
+index 000000000000..0121afc9bccd
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/unstrctrd/default.nix
-@@ -0,0 +1,48 @@
-+{ alcotest
++++ b/pkgs/development/ocaml-modules/mrmime/default.nix
+@@ -0,0 +1,77 @@
++{ afl-persistent
++, alcotest
 +, angstrom
++, base64
++, bigarray-compat
++, bigarray-overlap
 +, bigstringaf
 +, buildDunePackage
-+, crowbar
++, emile
 +, fetchzip
 +, fmt
++, fpath
 +, hxd
++, ipaddr
++, jsonm
 +, ke
 +, lib
++, mirage-crypto-rng
++, pecu
++, prettym
++, ptime
++, rosetta
 +, rresult
++, unstrctrd
 +, uutf
 +}:
 +
 +buildDunePackage rec {
-+  pname = "unstrctrd";
-+  version = "0.3";
++  pname = "mrmime";
++  version = "0.5.0";
 +
 +  src = fetchzip {
-+    url = "https://github.com/dinosaure/unstrctrd/releases/download/v${version}/unstrctrd-v${version}.tbz";
-+    sha256 = "0mjm4v7kk75iwwsfnpmxc3bsl8aisz53y7z21sykdp60f4rxnah7";
++    url = "https://github.com/mirage/mrmime/releases/download/v${version}/mrmime-v${version}.tbz";
++    sha256 = "14k67v0b39b8jq3ny2ymi8g8sqx2gd81mlzsjphdzdqnlx6fk716";
 +  };
 +
 +  useDune2 = true;
 +
++  buildInputs = [
++    afl-persistent
++    bigarray-compat
++    bigarray-overlap
++    bigstringaf
++    fpath
++    mirage-crypto-rng
++  ];
++
 +  propagatedBuildInputs = [
 +    angstrom
++    base64
++    emile
++    fmt
++    ipaddr
++    ke
++    pecu
++    prettym
++    ptime
++    rosetta
++    rresult
++    unstrctrd
 +    uutf
 +  ];
 +
 +  checkInputs = [
 +    alcotest
-+    bigstringaf
-+    crowbar
-+    fmt
 +    hxd
-+    ke
-+    rresult
++    jsonm
 +  ];
 +  doCheck = true;
 +
 +  meta = {
-+    description = "A library for parsing email headers";
-+    homepage = "https://github.com/dinosaure/unstrctrd";
++    description = "Parser and generator of mail in OCaml";
 +    license = lib.licenses.mit;
++    homepage = "https://github.com/mirage/mrmime";
 +    maintainers = with lib.maintainers; [ superherointj ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 65fe8a9935b3..e298e78515ee 100644
+index e298e78515ee..c9da008e8f5a 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1361,6 +1361,8 @@ let
+@@ -822,6 +822,8 @@ let
  
-     stdint = callPackage ../development/ocaml-modules/stdint { };
+     mparser-pcre =  callPackage ../development/ocaml-modules/mparser/pcre.nix { };
  
-+    unstrctrd = callPackage ../development/ocaml-modules/unstrctrd { };
++    mrmime = callPackage ../development/ocaml-modules/mrmime { };
 +
-     uucd = callPackage ../development/ocaml-modules/uucd { };
-     uucp = callPackage ../development/ocaml-modules/uucp { };
-     uunf = callPackage ../development/ocaml-modules/uunf { };
+     mtime =  callPackage ../development/ocaml-modules/mtime { };
+ 
+     mustache =  callPackage ../development/ocaml-modules/mustache { };
