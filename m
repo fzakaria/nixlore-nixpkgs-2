@@ -1,29 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: code-server-3.9.0: 1 advisory [7.5]
-Date: Tue, 26 Oct 2021 11:56:20 +0000
-Message-ID: <142954@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: containerd-1.4.11: 1 advisory [7.8]
+Date: Tue, 26 Oct 2021 11:56:21 +0000
+Message-ID: <142955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142955
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=code-server&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=code-server+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=containerd&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=containerd+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3810](https://nvd.nist.gov/vuln/detail/CVE-2021-3810) CVSSv3=7.5 (nixos-unstable)
+* [ ] [CVE-2021-41103](https://nvd.nist.gov/vuln/detail/CVE-2021-41103) CVSSv3=7.8 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3810
+### CVE-2021-41103
 
-code-server is vulnerable to Inefficient Regular Expression Complexity
+containerd is an open source container runtime with an emphasis on simplicity, robustness and portability. A bug was found in containerd where container root directories and some plugins had insufficiently restricted permissions, allowing otherwise unprivileged Linux users to traverse directory contents and execute programs. When containers included executable programs with extended permission bits (such as setuid), unprivileged Linux users could discover and execute those programs. When the UID of an unprivileged Linux user on the host collided with the file owner or group inside a container, the unprivileged Linux user on the host could discover, read, and modify those files. This vulnerability has been fixed in containerd 1.4.11 and containerd 1.5.7. Users should update to these version when they are released and may restart containers or update directory permissions to mitigate the vulnerability. Users unable to update should limit access to the host to trusted users. Update directory permission on container bundles directories.
 
 -----
 Scanned versions: nixos-unstable: 34ad3ffe08a.
 
-Cc @offlinehacker
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142954
+GitHub: https://github.com/NixOS/nixpkgs/issues/142955
