@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minio: 7.1.0 -> 7.1.1
-Date: Tue, 26 Oct 2021 06:14:14 +0000
-Message-ID: <142760.merged.1635228854@nixpkgs.nixlore.dev>
-In-Reply-To: <142760@nixpkgs.nixlore.dev>
-References: <142760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Pantheon updates 2021-10-25, 2021-10-26
+Date: Tue, 26 Oct 2021 06:21:20 +0000
+Message-ID: <142810.rc736186596@nixpkgs.nixlore.dev>
+In-Reply-To: <142810.patch.6a0e026b01e9@nixpkgs.nixlore.dev>
+References: <142810@nixpkgs.nixlore.dev> <142810.patch.6a0e026b01e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142760
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142810#discussion_r736186596
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c989cfc77daeb060a2d7608b3d12bef93ec780a3.
+> diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
+> @@ -50,19 +50,6 @@ stdenv.mkDerivation rec {
+>      wingpanel
+>    ];
+>  
+> -  patches = [
+> -    (substituteAll {
+> -      src = ./fix-paths.patch;
+> -      elementary_capnet_assist = elementary-capnet-assist;
+
+elementary-capnet-assist can be dropped from args.
