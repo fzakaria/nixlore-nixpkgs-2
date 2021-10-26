@@ -1,30 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] stdenv: enable failglob
-Date: Tue, 26 Oct 2021 16:12:04 +0000
-Message-ID: <142860.rc736707427@nixpkgs.nixlore.dev>
-In-Reply-To: <142860.rc736611076@nixpkgs.nixlore.dev>
-References: <142860@nixpkgs.nixlore.dev> <142860.rc736611076@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_protontricks:_1.6.0_=E2=86=92_1.6.1?=
+Date: Tue, 26 Oct 2021 16:16:47 +0000
+Message-ID: <143027.c952099152@nixpkgs.nixlore.dev>
+In-Reply-To: <143027@nixpkgs.nixlore.dev>
+References: <143027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142860#discussion_r736707427
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143027#issuecomment-952099152
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -80,7 +80,7 @@ stdenv.mkDerivation (rec {
->      # Darwin; others time it installs as a .dylib.  I haven't yet figured out
->      # what causes this difference.
->    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> -    for file in $out/lib/*.so* $out/lib/*.dylib* ; do
-> +    for file in $out/lib/*.dylib* ; do
+Result of `nixpkgs-review pr 143027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    for file in $out/lib/*${stdenv.hostPlatform.extensions.sharedLibrary} ; do
-```
+  1 package built:
 
-```
-nix-repl> stdenv.hostPlatform.extensions.sharedLibrary
-".so"
-```
+- protontricks
