@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.casbin: 1.9.2 -> 1.9.3
-Date: Tue, 26 Oct 2021 06:14:02 +0000
-Message-ID: <142766.merged.1635228842@nixpkgs.nixlore.dev>
-In-Reply-To: <142766@nixpkgs.nixlore.dev>
-References: <142766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minio: 7.1.0 -> 7.1.1
+Date: Tue, 26 Oct 2021 06:14:14 +0000
+Message-ID: <142760.merged.1635228854@nixpkgs.nixlore.dev>
+In-Reply-To: <142760@nixpkgs.nixlore.dev>
+References: <142760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142760
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 479b480a906fad5c5ec1fe6d54b1d481d825ddda.
+Merged into master as c989cfc77daeb060a2d7608b3d12bef93ec780a3.
