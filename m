@@ -1,31 +1,15 @@
-From: "Pablo Ovelleiro Corral" <github@pablo.tools>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Update rebase-fork.yml
-Date: Tue, 26 Oct 2021 13:53:33 +0000
-Message-ID: <143018.patch.fa6b2d28f53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Merge branch 'master' of github.com:nixos/nixpkgs
+Date: Tue, 26 Oct 2021 13:53:34 +0000
+Message-ID: <143018.patch.ae428139dbf1@nixpkgs.nixlore.dev>
 In-Reply-To: <143018@nixpkgs.nixlore.dev>
 References: <143018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143018/commits/fa6b2d28f53b1bab25626cbf16b043c19d97e864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143018/commits/ae428139dbf10576fa61a0470ebad9dd5af41d16
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/rebase-fork.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/rebase-fork.yml b/.github/workflows/rebase-fork.yml
-index 62f883b6a8ed..7053ee87b148 100644
---- a/.github/workflows/rebase-fork.yml
-+++ b/.github/workflows/rebase-fork.yml
-@@ -11,7 +11,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@v2
-         with:
--          token: ${{ secrets.GITHUB_TOKEN }}
-+          token: ${{ secrets.ACTIONS_TOKEN }}
-           fetch-depth: 0 # otherwise, you will fail to push refs to dest repo
-       - name: Git rebase
-         run: |
+[nixlore: commit ae428139dbf10576fa61a0470ebad9dd5af41d16 is a merge and has no patch of its own.]
