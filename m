@@ -1,66 +1,77 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
-Date: Tue, 26 Oct 2021 11:44:24 +0000
-Message-ID: <142950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ocamlPackages.coin: init 0.1.3
+Date: Tue, 26 Oct 2021 11:44:25 +0000
+Message-ID: <142950.patch.5c1805966ff9@nixpkgs.nixlore.dev>
+In-Reply-To: <142950@nixpkgs.nixlore.dev>
+References: <142950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950/commits/5c1805966ff90156363d23f7cf566129bf51cc81
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* ocamlPackages.`mrmime`: init 0.5
-  * ocamlPackages.`unstrctrd`: init 0.3
-  * ocamlPackages.`prettym`: init 0.0.2
-  * ocamlPackages.`rosetta`: init 0.3.0
-    - ocamlPackages.`yuscii`: init 0.3.0
-    - ocamlPackages.`uuuu`: init 0.2.0
-    - ocamlPackages.`coin`: init 0.1.3
-
-Pending:
-* Package naming:
-  IMO package naming should follow `opam` first. I can change it to whatever is decided. But I think we should strive for consistency. And right now we don't have it.
-  Affecting:
-  - mirage/coin
-  - mirage/mrmime
-  - mirage/rosetta
-  - mirage/uuuu
-  - mirage/yuscii
-
-Notes:
-* To test package versions:
-```
-NIX_PATH=$HOME/git/ nix-shell -p  \
-    ocaml-ng.ocamlPackages_4_13.findlib \
-    ocaml-ng.ocamlPackages_4_13.mrmime \
-    ocaml-ng.ocamlPackages_4_13.prettym \
-    ocaml-ng.ocamlPackages_4_13.unstrctrd \
-    ocaml-ng.ocamlPackages_4_13.rosetta \
-    ocaml-ng.ocamlPackages_4_13.coin \
-    ocaml-ng.ocamlPackages_4_13.uuuu \
-    ocaml-ng.ocamlPackages_4_13.yuscii \
-    --run 'ocamlfind list' \
-    | grep -e coin -e uuuu -e yuscii -e rosetta -e unstrctrd -e prettym -e mrmime
-```
-Result:
-```
-coin                (version: 0.1.3)
-mrmime              (version: 0.5.0)
-prettym             (version: 0.0.2)
-rosetta             (version: 0.3.0)
-unstrctrd           (version: 0.3)
-unstrctrd.parser    (version: 0.3)
-uuuu                (version: 0.2.0)
-yuscii              (version: 0.3.0)
-``` 
-
-* nixpkgs-review pr 142950
-```
-7 packages built:
-ocamlPackages.coin ocamlPackages.mrmime ocamlPackages.prettym ocamlPackages.rosetta ocamlPackages.unstrctrd ocamlPackages.uuuu ocamlPackages.yuscii
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/142950
-base-commit: 12bdbdd4d17dfe678b2812611b48bbff07e0e206
+ .../ocaml-modules/coin/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/coin/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/coin/default.nix b/pkgs/development/ocaml-modules/coin/default.nix
+new file mode 100644
+index 000000000000..09fe7955c39e
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/coin/default.nix
+@@ -0,0 +1,38 @@
++{ buildDunePackage
++, fetchzip
++, findlib
++, lib
++, menhir
++, ocaml
++, re
++}:
++
++buildDunePackage rec {
++  pname = "coin";
++  version = "0.1.3";
++  minimalOCamlVersion = "4.03";
++
++  src = fetchzip {
++    url = "https://github.com/mirage/coin/releases/download/v${version}/coin-v${version}.tbz";
++    sha256 = "06bfidvglyp9hzvr2xwbdx8wf26is2xrzc31fldzjf5ab0vd076p";
++  };
++
++  postPatch = ''
++    substituteInPlace src/dune --replace 'ocaml} ' \
++      'ocaml} -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib '
++  '';
++
++  useDune2 = true;
++
++  nativeBuildInputs = [ menhir ];
++
++  checkInputs = [ re ];
++  doCheck = true;
++
++  meta = {
++    description = "A library to normalize an KOI8-{U,R} input to Unicode";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/mirage/coin";
++    maintainers = with lib.maintainers; [ superherointj ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f225afd14d76..5d2746c44f43 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -195,6 +195,8 @@ let
+ 
+     conduit-mirage = callPackage ../development/ocaml-modules/conduit/mirage.nix { };
+ 
++    coin =  callPackage ../development/ocaml-modules/coin { };
++
+     config-file = callPackage ../development/ocaml-modules/config-file { };
+ 
+     containers = callPackage ../development/ocaml-modules/containers { };
