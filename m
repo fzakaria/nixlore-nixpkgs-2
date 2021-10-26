@@ -1,33 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-sanic: 1.8.1 -> 1.9.1
-Date: Tue, 26 Oct 2021 13:08:21 +0000
-Message-ID: <142888.c951921639@nixpkgs.nixlore.dev>
-In-Reply-To: <142888@nixpkgs.nixlore.dev>
-References: <142888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whalebird: init at 4.4.5
+Date: Tue, 26 Oct 2021 13:09:29 +0000
+Message-ID: <142885.rc736520685@nixpkgs.nixlore.dev>
+In-Reply-To: <142885.rc736338795@nixpkgs.nixlore.dev>
+References: <142885@nixpkgs.nixlore.dev> <142885.rc736338795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142888#issuecomment-951921639
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142885#discussion_r736520685
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 142888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +    mv usr $out
+> +    mv opt $out
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  postFixup = ''
 
-  15 packages built:
-
-- dyndnsc
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.json-logging
-- python38Packages.pytest-sanic
-- python38Packages.sanic
-- python38Packages.sanic-auth
-- python38Packages.sanic-testing
-- python39Packages.entrance
-- python39Packages.entrance-with-router-features
-- python39Packages.json-logging
-- python39Packages.pytest-sanic
-- python39Packages.sanic
-- python39Packages.sanic-auth
-- python39Packages.sanic-testing
+What do you mean?
