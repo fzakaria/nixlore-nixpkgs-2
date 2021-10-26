@@ -1,38 +1,42 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.hibernate: Shut down the machine when finished
-Date: Tue, 26 Oct 2021 20:50:39 +0000
-Message-ID: <143048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.hibernate: Make sure machines are shut down when finished
+Date: Tue, 26 Oct 2021 20:50:40 +0000
+Message-ID: <143048.patch.97e39fcafa59@nixpkgs.nixlore.dev>
+In-Reply-To: <143048@nixpkgs.nixlore.dev>
+References: <143048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143048/commits/97e39fcafa593264f4aba8338b69a9293f772e15
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes a [deadlock](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.hibernate.x86_64-linux) exposed by #142207 that’s blocking the nixos-unstable channel.
-
-Cc @K900 @dasJ @ajs124
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Janne Heß <janne@hess.ooo>
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143048
-base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
+ nixos/tests/hibernate.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
+index ae506c8542fe..f0d5da4a95ed 100644
+--- a/nixos/tests/hibernate.nix
++++ b/nixos/tests/hibernate.nix
+@@ -68,7 +68,7 @@ in makeTest {
+   testScript =
+     ''
+       def create_named_machine(name):
+-          return create_machine(
++          machine = create_machine(
+               {
+                   "qemuFlags": "-cpu max ${
+                     if system == "x86_64-linux" then "-m 1024"
+@@ -78,6 +78,8 @@ in makeTest {
+                   "name": name,
+               }
+           )
++          driver.machines.append(machine)
++          return machine
+ 
+ 
+       # Install NixOS
