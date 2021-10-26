@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.simple_di: init at 0.1.2
-Date: Tue, 26 Oct 2021 14:27:45 +0000
-Message-ID: <142910.rc736604264@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 14:28:11 +0000
+Message-ID: <142910.rc736604717@nixpkgs.nixlore.dev>
 In-Reply-To: <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
 References: <142910@nixpkgs.nixlore.dev> <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142910#discussion_r736604264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142910#discussion_r736604717
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8450,6 +8450,8 @@ in {
->  
->    simplekml = callPackage ../development/python-modules/simplekml { };
->  
-> +  simple_di = callPackage ../development/python-modules/simple_di { };
+> diff --git a/pkgs/development/python-modules/simple_di/default.nix b/pkgs/development/python-modules/simple_di/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools
+> +    typing-extensions
+> +  ] ++ lib.optional (pythonOlder "3.7") [
+> +    dataclasses
+> +  ];
+> +
 
-The name is not normalised. It must be simple-di.
+Missing pythonImportCheck and checkPhase.
