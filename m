@@ -1,17 +1,32 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: eclair-0.6.1: 1 advisory [9.4]
-Date: Tue, 26 Oct 2021 23:22:48 +0000
-Message-ID: <142960.c952404381@nixpkgs.nixlore.dev>
-In-Reply-To: <142960@nixpkgs.nixlore.dev>
-References: <142960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arcan updates
+Date: Tue, 26 Oct 2021 23:37:09 +0000
+Message-ID: <143042.rc736998294@nixpkgs.nixlore.dev>
+In-Reply-To: <143042.patch.65e85478f3c8@nixpkgs.nixlore.dev>
+References: <143042@nixpkgs.nixlore.dev> <143042.patch.65e85478f3c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142960#issuecomment-952404381
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143042#discussion_r736998294
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ACINQ Eclair before 0.6.3 allows loss of funds because of dust HTLC exposure.
+> diff --git a/pkgs/desktops/arcan/arcan/default.nix b/pkgs/desktops/arcan/arcan/default.nix
+> @@ -52,21 +52,23 @@ let
+> [...]
+> -    (
+> -     cd $sourceRoot/external/git/
+> -     cp -a ${letoram-openal-src}/ openal/
+> -     chmod --recursive 744 openal/
+> -    )
+> +    pushd .
+> +    
+> +    cd $sourceRoot/external/git/
 
-The CVE is incorrect here - 0.6.3 does not exist, the fix is in 0.6.2 (which does).
+this should do the same thing
+
+```suggestion
+    pushd $sourceRoot/external/git/
+
+```
