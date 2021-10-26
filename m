@@ -1,38 +1,56 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] factorio-experimental: 1.1.42 -> 1.1.44
-Date: Tue, 26 Oct 2021 22:57:14 +0000
-Message-ID: <143057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] factorio-experimental: 1.1.42 -> 1.1.43
+Date: Tue, 26 Oct 2021 22:57:15 +0000
+Message-ID: <143057.patch.c2c0862c7abd@nixpkgs.nixlore.dev>
+In-Reply-To: <143057@nixpkgs.nixlore.dev>
+References: <143057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143057/commits/c2c0862c7abd164d0cd0029a74164fee76f2182a
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://forums.factorio.com/100389
-
-Also pulls in some local changes to update.py that I'd forgotten I had, including one bugfix (oops), and one change to make it easier to script splitting updates into per-attr commits.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143057
-base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
+ pkgs/games/factorio/versions.json | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index 90d472605023..996d6721443d 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,12 +2,12 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.42.tar.xz",
++        "name": "factorio_alpha_x64-1.1.43.tar.xz",
+         "needsAuth": true,
+-        "sha256": "08h2pxzsk7sigjqnqm1jxya3i9i5g2mgl378gmbp2jcy2mnn4dvm",
++        "sha256": "1664d4m4pppcgr08av3gg3xmr0wcalm5sym869vcdnfgsgv6jrf2",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.42/alpha/linux64",
+-        "version": "1.1.42"
++        "url": "https://factorio.com/get-download/1.1.43/alpha/linux64",
++        "version": "1.1.43"
+       },
+       "stable": {
+         "name": "factorio_alpha_x64-1.1.42.tar.xz",
+@@ -30,12 +30,12 @@
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.42.tar.xz",
++        "name": "factorio_headless_x64-1.1.43.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1l217fcjcwfi0g5dilsi703cl0wyxsqdqn422hwdbp2ql839k422",
++        "sha256": "1b4q9pr50ckjn86qbwrgcm3kzsjq83pd10110kvwyq8qa6may7cy",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.42/headless/linux64",
+-        "version": "1.1.42"
++        "url": "https://factorio.com/get-download/1.1.43/headless/linux64",
++        "version": "1.1.43"
+       },
+       "stable": {
+         "name": "factorio_headless_x64-1.1.42.tar.xz",
