@@ -1,27 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
-Date: Tue, 26 Oct 2021 14:07:13 +0000
-Message-ID: <142950.rc736582212@nixpkgs.nixlore.dev>
-In-Reply-To: <142950.rc736461842@nixpkgs.nixlore.dev>
-References: <142950@nixpkgs.nixlore.dev> <142950.rc736461842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thiefmd: init at 0.2.4
+Date: Tue, 26 Oct 2021 14:07:21 +0000
+Message-ID: <142806.c951977280@nixpkgs.nixlore.dev>
+In-Reply-To: <142806@nixpkgs.nixlore.dev>
+References: <142806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#discussion_r736582212
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142806#issuecomment-951977280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  version = "0.5.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mirage";
-> +    repo = "mrmime";
-> +    rev = "v${version}";
-> +    sha256 = "05s5kpj6dbydwqrvwb0a7bf6cjan5gfvl3p24kqaxwcpg1snrf8i";
-> +  };
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Done.
+Result of `nixpkgs-review pr 142806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- thiefmd
