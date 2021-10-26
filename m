@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
-Date: Tue, 26 Oct 2021 13:06:54 +0000
-Message-ID: <142950.rc736518316@nixpkgs.nixlore.dev>
-In-Reply-To: <142950.rc736461842@nixpkgs.nixlore.dev>
-References: <142950@nixpkgs.nixlore.dev> <142950.rc736461842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] freeswitch: 1.10.5 > 1.10.6
+Date: Tue, 26 Oct 2021 13:06:56 +0000
+Message-ID: <142985.r789364133@nixpkgs.nixlore.dev>
+In-Reply-To: <142985@nixpkgs.nixlore.dev>
+References: <142985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#discussion_r736518316
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142985#pullrequestreview-789364133
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  version = "0.5.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mirage";
-> +    repo = "mrmime";
-> +    rev = "v${version}";
-> +    sha256 = "05s5kpj6dbydwqrvwb0a7bf6cjan5gfvl3p24kqaxwcpg1snrf8i";
-> +  };
+Approved.
 
-NIX_PATH=$HOME/git nix-shell -p ocaml-ng.ocamlPackages_4_13.findlib ocaml-ng.ocamlPackages_4_13.prettym --run 'ocamlfind list'
+Reviewed-by: roberth <roberth@users.noreply.github.com>
