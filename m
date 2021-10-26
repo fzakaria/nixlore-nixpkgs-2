@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.4.24 -> 7.4.25, 8.0.11 -> 8.0.12, fix CVE-2021-21703
+Subject: Re: [PATCH 0/1] python3Packages.simple_di: init at 0.1.2
 Date: Tue, 26 Oct 2021 14:28:27 +0000
-Message-ID: <142897.merged.1635258507@nixpkgs.nixlore.dev>
-In-Reply-To: <142897@nixpkgs.nixlore.dev>
-References: <142897@nixpkgs.nixlore.dev>
+Message-ID: <142910.rc736604985@nixpkgs.nixlore.dev>
+In-Reply-To: <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
+References: <142910@nixpkgs.nixlore.dev> <142910.patch.c56ac665925b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142897
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142910#discussion_r736604985
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47b9c1f5ec7af78ac3ec963bd76942f907f3aa80.
+> diff --git a/pkgs/development/python-modules/simple_di/default.nix b/pkgs/development/python-modules/simple_di/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +, typing-extensions
+> +, dataclasses
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  version = "0.1.2";
+> +  pname = "simple_di";
+> +  disabled = pythonOlder "3.6.1";
+
+This should be version "3.6".
