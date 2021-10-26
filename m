@@ -1,37 +1,31 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: jenkins-2.303.1: 2 advisories [6.5]
-Date: Tue, 26 Oct 2021 12:03:32 +0000
-Message-ID: <142977@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: jitsi-meet-1.0.5307: 1 advisory [6.1]
+Date: Tue, 26 Oct 2021 12:03:33 +0000
+Message-ID: <142978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142978
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=jenkins&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jenkins+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=jitsi-meet&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=jitsi-meet+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-21683](https://nvd.nist.gov/vuln/detail/CVE-2021-21683) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-21682](https://nvd.nist.gov/vuln/detail/CVE-2021-21682) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-39205](https://nvd.nist.gov/vuln/detail/CVE-2021-39205) CVSSv3=6.1 (nixos-21.05)
 
 ## CVE details
 
-### CVE-2021-21683
+### CVE-2021-39205
 
-The file browser in Jenkins 2.314 and earlier, LTS 2.303.1 and earlier may interpret some paths to files as absolute on Windows, resulting in a path traversal vulnerability allowing attackers with Overall/Read permission (Windows controller) or Job/Workspace permission (Windows agents) to obtain the contents of arbitrary files.
-
-### CVE-2021-21682
-
-Jenkins 2.314 and earlier, LTS 2.303.1 and earlier accepts names of jobs and other entities with a trailing dot character, potentially replacing the configuration and data of other entities on Windows.
+Jitsi Meet is an open source video conferencing application. Versions prior to 2.0.6173 are vulnerable to client-side cross-site scripting via injecting properties into JSON objects that were not properly escaped. There are no known incidents related to this vulnerability being exploited in the wild. This issue is fixed in Jitsi Meet version 2.0.6173. There are no known workarounds aside from upgrading.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-21.05: 3b1789322fc.
 
-Cc @coreyoconnor
-Cc @earldouglas
-Cc @fpletz
-Cc @nequissimus
+Cc @mmilata
+Cc @petabyteboy
+Cc @ryantm
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142977
+GitHub: https://github.com/NixOS/nixpkgs/issues/142978
