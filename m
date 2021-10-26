@@ -1,30 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: faust-2.30.5: 1 advisory [5.5]
-Date: Tue, 26 Oct 2021 11:56:34 +0000
-Message-ID: <142966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
+Date: Tue, 26 Oct 2021 12:00:54 +0000
+Message-ID: <142950.rc736461842@nixpkgs.nixlore.dev>
+In-Reply-To: <142950.patch.3808b5bbe0d6@nixpkgs.nixlore.dev>
+References: <142950@nixpkgs.nixlore.dev> <142950.patch.3808b5bbe0d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142966
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#discussion_r736461842
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=faust&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=faust+in%3Apath&type=Code)
+> diff --git a/pkgs/development/ocaml-modules/mrmime/default.nix b/pkgs/development/ocaml-modules/mrmime/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  version = "0.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mirage";
+> +    repo = "mrmime";
+> +    rev = "v${version}";
+> +    sha256 = "05s5kpj6dbydwqrvwb0a7bf6cjan5gfvl3p24kqaxwcpg1snrf8i";
+> +  };
 
-* [ ] [CVE-2021-32275](https://nvd.nist.gov/vuln/detail/CVE-2021-32275) CVSSv3=5.5 (nixos-unstable)
-
-## CVE details
-
-### CVE-2021-32275
-
-An issue was discovered in faust through v2.30.5. A NULL pointer dereference exists in the function CosPrim::computeSigOutput() located in cosprim.hh. It allows an attacker to cause Denial of Service.
-
------
-Scanned versions: nixos-unstable: 34ad3ffe08a.
-
-Cc @magnetophon
-Cc @pmahoney
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/142966
+Please download the released archive from <https://github.com/mirage/mrmime/releases/download/v0.5.0/mrmime-v0.5.0.tbz>. In particular, it includes correct version information (can be checked running `ocamlfind list`).
