@@ -1,40 +1,32 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: qemu-6.1.0: 3 advisories [8.5]
-Date: Tue, 26 Oct 2021 12:44:43 +0000
-Message-ID: <143003@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: strongswan-5.8.1: 2 advisories [7.5]
+Date: Tue, 26 Oct 2021 12:44:44 +0000
+Message-ID: <143004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143004
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=qemu&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=qemu+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=strongswan&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=strongswan+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-3682](https://nvd.nist.gov/vuln/detail/CVE-2021-3682) CVSSv3=8.5 (nixos-unstable)
-* [ ] [CVE-2021-3713](https://nvd.nist.gov/vuln/detail/CVE-2021-3713) CVSSv3=7.4 (nixos-unstable)
-* [ ] [CVE-2021-3527](https://nvd.nist.gov/vuln/detail/CVE-2021-3527) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2021-41990](https://nvd.nist.gov/vuln/detail/CVE-2021-41990) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-41991](https://nvd.nist.gov/vuln/detail/CVE-2021-41991) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-3682
+### CVE-2021-41990
 
-A flaw was found in the USB redirector device emulation of QEMU in versions prior to 6.1.0-rc2. It occurs when dropping packets during a bulk transfer from a SPICE client due to the packet queue being full. A malicious SPICE client could use this flaw to make QEMU call free() with faked heap chunk metadata, resulting in a crash of QEMU or potential code execution with the privileges of the QEMU process on the host.
+The gmp plugin in strongSwan before 5.9.4 has a remote integer overflow via a crafted certificate with an RSASSA-PSS signature. For example, this can be triggered by an unrelated self-signed CA certificate sent by an initiator. Remote code execution cannot occur.
 
-### CVE-2021-3713
+### CVE-2021-41991
 
-An out-of-bounds write flaw was found in the UAS (USB Attached SCSI) device emulation of QEMU in versions prior to 6.2.0-rc0. The device uses the guest supplied stream number unchecked, which can lead to out-of-bounds access to the UASDevice->data3 and UASDevice->status3 fields. A malicious guest user could use this flaw to crash QEMU or potentially achieve code execution with the privileges of the QEMU process on the host.
-
-### CVE-2021-3527
-
-A flaw was found in the USB redirector device (usb-redir) of QEMU. Small USB packets are combined into a single, large transfer request, to reduce the overhead and improve performance. The combined size of the bulk transfer is used to dynamically allocate a variable length array (VLA) on the stack without proper validation. Since the total size is not bounded, a malicious guest could use this flaw to influence the array length and cause the QEMU process to perform an excessive allocation on the stack, resulting in a denial of service.
+The in-memory certificate cache in strongSwan before 5.9.4 has a remote integer overflow upon receiving many requests with different certificates to fill the cache and later trigger the replacement of cache entries. The code attempts to select a less-often-used cache entry by means of a random number generator, but this is not done correctly. Remote code execution might be a slight possibility.
 
 -----
-Scanned versions: nixos-unstable: 34ad3ffe08a.
-
-Cc @alyssais
-Cc @edolstra
+Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143003
+GitHub: https://github.com/NixOS/nixpkgs/issues/143004
