@@ -1,35 +1,34 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
-Date: Tue, 26 Oct 2021 03:11:26 +0000
-Message-ID: <142915.patch.006c38e8f907@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodePackages: stick to nodejs-14_x while node2nix is broken on 16.x
+Date: Tue, 26 Oct 2021 03:11:27 +0000
+Message-ID: <142915.patch.471e8174d81f@nixpkgs.nixlore.dev>
 In-Reply-To: <142915@nixpkgs.nixlore.dev>
 References: <142915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915/commits/006c38e8f90709c5fbb4af493aa2038c05326506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915/commits/471e8174d81f10b7be4132db2769b03252b2eea1
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://nodejs.org/en/about/releases/
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be2175cddabd..3bfa70e10133 100644
+index 3bfa70e10133..9a1d4914e20c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7111,9 +7111,9 @@ with pkgs;
+@@ -7146,7 +7146,10 @@ with pkgs;
  
-   nixnote2 = libsForQt514.callPackage ../applications/misc/nixnote2 { };
+   nodePackages_latest = dontRecurseIntoAttrs nodejs_latest.pkgs;
  
--  nodejs = hiPrio nodejs-14_x;
-+  nodejs = hiPrio nodejs-16_x;
+-  nodePackages = dontRecurseIntoAttrs nodejs.pkgs;
++  nodePackages = (dontRecurseIntoAttrs nodejs.pkgs).override {
++    # It does not work on 16.x: https://github.com/NixOS/nixpkgs/issues/132456
++    nodejs = nodejs-14_x;
++  };
  
--  nodejs-slim = nodejs-slim-14_x;
-+  nodejs-slim = nodejs-slim-16_x;
+   np2kai = callPackage ../misc/emulators/np2kai { };
  
- 
-   nodejs-10_x = callPackage ../development/web/nodejs/v10.nix {
