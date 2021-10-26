@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-nmap: 0.6.4 -> 0.7.1
-Date: Tue, 26 Oct 2021 21:11:59 +0000
-Message-ID: <143050.c952330647@nixpkgs.nixlore.dev>
-In-Reply-To: <143050@nixpkgs.nixlore.dev>
-References: <143050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: create nuget source seperately from package
+Date: Tue, 26 Oct 2021 21:12:34 +0000
+Message-ID: <142920.rc736925936@nixpkgs.nixlore.dev>
+In-Reply-To: <142920.patch.24bd7b2e9281@nixpkgs.nixlore.dev>
+References: <142920@nixpkgs.nixlore.dev> <142920.patch.24bd7b2e9281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143050#issuecomment-952330647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142920#discussion_r736925936
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
+> @@ -50,10 +50,39 @@ let
+>      };
+>    });
+>  
+> -  package = stdenv.mkDerivation (args // {
+> +  _nuget-source = stdenvNoCC.mkDerivation {
 
-  2 packages built:
-
-- python38Packages.python-nmap
-- python39Packages.python-nmap
+I could not seem to figure out how to override `runCommand` while accessing it's out path, so i just mimicked its implementation.
