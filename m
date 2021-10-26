@@ -1,27 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whalebird: init at 4.4.5
-Date: Tue, 26 Oct 2021 13:09:29 +0000
-Message-ID: <142885.rc736520685@nixpkgs.nixlore.dev>
-In-Reply-To: <142885.rc736338795@nixpkgs.nixlore.dev>
-References: <142885@nixpkgs.nixlore.dev> <142885.rc736338795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uniscribe: init at 1.7.0
+Date: Tue, 26 Oct 2021 13:11:58 +0000
+Message-ID: <142990.c951924757@nixpkgs.nixlore.dev>
+In-Reply-To: <142990@nixpkgs.nixlore.dev>
+References: <142990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142885#discussion_r736520685
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142990#issuecomment-951924757
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +    mv usr $out
-> +    mv opt $out
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  postFixup = ''
-
-What do you mean?
+Not really... I just wanted to fulfill the request and see if I could get something working.
