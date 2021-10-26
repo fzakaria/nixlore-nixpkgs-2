@@ -1,30 +1,58 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: gajim-1.3.2: 1 advisory [7.5]
-Date: Tue, 26 Oct 2021 12:03:22 +0000
-Message-ID: <142969@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: gitlab-14.3.3: 6 advisories [7.5]
+Date: Tue, 26 Oct 2021 12:03:23 +0000
+Message-ID: <142970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142970
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gajim&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gajim+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gitlab&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gitlab+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41055](https://nvd.nist.gov/vuln/detail/CVE-2021-41055) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22200](https://nvd.nist.gov/vuln/detail/CVE-2021-22200) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22201](https://nvd.nist.gov/vuln/detail/CVE-2021-22201) CVSSv3=6.5 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22196](https://nvd.nist.gov/vuln/detail/CVE-2021-22196) CVSSv3=5.4 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22197](https://nvd.nist.gov/vuln/detail/CVE-2021-22197) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-22198](https://nvd.nist.gov/vuln/detail/CVE-2021-22198) CVSSv3=4.3 (nixos-21.05, nixos-unstable)
+* [x] [CVE-2021-32823](https://nvd.nist.gov/vuln/detail/CVE-2021-32823) CVSSv3=3.7 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-41055
+### CVE-2021-22200
 
-Gajim 1.2.x and 1.3.x before 1.3.3 allows remote attackers to cause a denial of service (crash) via a crafted XMPP Last Message Correction (XEP-0308) message in multi-user chat, where the message ID equals the correction ID.
+An issue has been discovered in GitLab CE/EE affecting all versions starting with 12.6. Under a special condition it was possible to access data of an internal repository through a public project fork as an anonymous user.
+
+### CVE-2021-22201
+
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.9. A specially crafted import file could read files on the server.
+
+### CVE-2021-22196
+
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 13.4. It was possible to exploit a stored cross-site-scripting in merge request via a specifically crafted branch name.
+
+### CVE-2021-22197
+
+An issue has been discovered in GitLab CE/EE affecting all versions starting from 10.6 where an infinite loop exist when an authenticated user with specific rights access a MR having source and target branch pointing to each other
+
+### CVE-2021-22198
+
+An issue has been discovered in GitLab CE/EE affecting all versions from 13.8 and above allowing an authenticated user to delete incident metric images of public projects.
+
+### CVE-2021-32823
+
+In the bindata RubyGem before version 2.4.10 there is a potential denial-of-service vulnerability. In affected versions it is very slow for certain classes in BinData to be created. For example BinData::Bit100000, BinData::Bit100001, BinData::Bit100002, BinData::Bit<N>. In combination with <user_input>.constantize there is a potential for a CPU-based DoS. In version 2.4.10 bindata improved the creation time of Bits and Integers.
 
 -----
 Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
 
-Cc @7c6f434c
-Cc @abbradar
+Cc @fpletz
+Cc @globin
+Cc @krav
+Cc @talyz
+Cc @yu-re-ka
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142969
+GitHub: https://github.com/NixOS/nixpkgs/issues/142970
