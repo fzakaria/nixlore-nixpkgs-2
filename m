@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fritzing: 0.9.6 -> unstable-2021-09-22
-Date: Tue, 26 Oct 2021 15:23:21 +0000
-Message-ID: <136142.merged.1635261801@nixpkgs.nixlore.dev>
-In-Reply-To: <136142@nixpkgs.nixlore.dev>
-References: <136142@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/system/boot/binfmt: systemd-binfmt does not have a reload trigger on /etc/binfmt.d/nixos.conf
+Date: Tue, 26 Oct 2021 22:15:59 +0000
+Message-ID: <136499.c952369195@nixpkgs.nixlore.dev>
+In-Reply-To: <136499@nixpkgs.nixlore.dev>
+References: <136499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136142
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/136499#issuecomment-952369195
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ea992d482e456b95d31704501f9eb7477981bc.
+> we use the upstream unit for binfmt so this should probably be reported upstream
+
+isn't `X-Restart-Triggers` a uniquely nixos feature? This seems like a nixos issue considering that it's expected that config changes trigger service restarts upon a switch, but that's not really how other distros work at all - except for maybe some services that explicitly support hot config reloading or something
