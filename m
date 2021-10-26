@@ -1,17 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/seafile: init service
-Date: Sun, 24 Oct 2021 00:37:13 +0000
-Message-ID: <119719.r787456968@nixpkgs.nixlore.dev>
+Date: Tue, 26 Oct 2021 17:07:00 +0000
+Message-ID: <119719.merged.1635268020@nixpkgs.nixlore.dev>
 In-Reply-To: <119719@nixpkgs.nixlore.dev>
 References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#pullrequestreview-787456968
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: schmittlauch <schmittlauch@users.noreply.github.com>
+Merged into master as 89a27a2e6f54993224f804e50a29e48b8c83d1ca.
