@@ -1,35 +1,36 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zbar: disable dbus by default because the implementation is buggy
-Date: Tue, 26 Oct 2021 18:47:38 +0000
-Message-ID: <143039.patch.cb5860ff98fd@nixpkgs.nixlore.dev>
-In-Reply-To: <143039@nixpkgs.nixlore.dev>
-References: <143039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/step-ca: fix comment typo
+Date: Tue, 26 Oct 2021 18:47:47 +0000
+Message-ID: <143040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143039/commits/cb5860ff98fd4b4712d88a3ef5328ca93df6c013
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143040
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/zbar/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/zbar/default.nix b/pkgs/tools/graphics/zbar/default.nix
-index df0983b2d645..e17580d9c000 100644
---- a/pkgs/tools/graphics/zbar/default.nix
-+++ b/pkgs/tools/graphics/zbar/default.nix
-@@ -15,7 +15,11 @@
- , autoreconfHook
- , dbus
- , enableVideo ? stdenv.isLinux
--, enableDbus ? stdenv.isLinux
-+  # The implementation is buggy and produces an error like
-+  # Name Error (Connection ":1.4380" is not allowed to own the service "org.linuxtv.Zbar" due to security policies in the configuration file)
-+  # for every scanned code.
-+  # see https://github.com/mchehab/zbar/issues/104
-+, enableDbus ? false
- , libintl
- }:
- 
+Fix a trivial comment typo.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143040
+base-commit: 69e6c29f0a61b3c06a3ab638484cfa53db78146c
