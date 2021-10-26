@@ -1,15 +1,27 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gajim: 1.3.2 -> 1.3.3
-Date: Tue, 26 Oct 2021 20:14:48 +0000
-Message-ID: <143041.c952288917@nixpkgs.nixlore.dev>
-In-Reply-To: <143041@nixpkgs.nixlore.dev>
-References: <143041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/heisenbridge: Init
+Date: Tue, 26 Oct 2021 20:15:36 +0000
+Message-ID: <142758.rc736885308@nixpkgs.nixlore.dev>
+In-Reply-To: <142758.rc735177832@nixpkgs.nixlore.dev>
+References: <142758@nixpkgs.nixlore.dev> <142758.rc735177832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143041#issuecomment-952288917
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142758#discussion_r736885308
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm intereseting  - the comment on checkPhase is closed https://dev.gajim.org/gajim/gajim/-/issues/10478
+> diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
+> @@ -0,0 +1,185 @@
+> [...]
+> +            serviceConfig = rec {
+> +                Type = "simple";
+> +                ExecStart = lib.concatStringsSep " " (
+> +                    [
+> +                        bin
+> +                        (if cfg.debug then "-vvv" else "-v")
+> +                        "--config" registrationFile
+> +                        "--listen-address" (lib.escapeShellArg cfg.address)
+
+yes, because shell strings can span multiple lines and systemd strings cannot (without escaping newlines in some way). escapeShellArg will leave a \n control character in the string unchanged while toJSON escapes it, and systemd requires it to be escaped.
