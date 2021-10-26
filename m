@@ -1,32 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10281 -> 9.0.10339
-Date: Tue, 26 Oct 2021 18:38:46 +0000
-Message-ID: <143038.c952208363@nixpkgs.nixlore.dev>
-In-Reply-To: <143038@nixpkgs.nixlore.dev>
-References: <143038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
+Date: Tue, 26 Oct 2021 18:42:00 +0000
+Message-ID: <142850.rc736822705@nixpkgs.nixlore.dev>
+In-Reply-To: <142850.rc736799308@nixpkgs.nixlore.dev>
+References: <142850@nixpkgs.nixlore.dev> <142850.rc736799308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143038#issuecomment-952208363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r736822705
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/build-managers/scala-cli/completions-hook.sh b/pkgs/development/tools/build-managers/scala-cli/completions-hook.sh
+> @@ -0,0 +1,15 @@
+> [...]
+> +function install_completions(){
+> +  # hack to ensure the completion function looks right
+> +  # as $0 is used to generate the compdef directive
+> +  PATH="$out/bin:$PATH"
+> +
+> +  for shell in zsh bash; do
+> +    scala-cli completions "$shell" > "completions_$shell"
+> +    installShellCompletion --name _scala-cli "--$shell" "completions_$shell"
 
-  14 packages built:
+I think I was able to do it in `fixupPhase`, but the problem was that this has to run after `autoPatchelfHook` (otherwise you can't run the binary on Linux to generate the completions).
 
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+I don't know how to do it better.
