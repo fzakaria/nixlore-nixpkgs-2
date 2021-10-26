@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM stdenvs with LLD outside of pkgsLLVM
-Date: Tue, 26 Oct 2021 04:01:16 +0000
-Message-ID: <142901.c951536677@nixpkgs.nixlore.dev>
-In-Reply-To: <142901@nixpkgs.nixlore.dev>
-References: <142901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: switch from 14.x to 16.x to keep up with the lts release
+Date: Tue, 26 Oct 2021 04:04:23 +0000
+Message-ID: <142915.c951538222@nixpkgs.nixlore.dev>
+In-Reply-To: <142915@nixpkgs.nixlore.dev>
+References: <142915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142901#issuecomment-951536677
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142915#issuecomment-951538222
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't work with ld.bfd at all? Wow.
-
-I suppose we could just make `lldClang` again?
+Unfortunately, we can't upgrade to 16.x because we are blocked by node2nix https://github.com/NixOS/nixpkgs/issues/132456
