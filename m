@@ -1,56 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-nmap: 0.6.4 -> 0.7.1
-Date: Tue, 26 Oct 2021 21:06:37 +0000
-Message-ID: <143050.patch.90cb25cea17d@nixpkgs.nixlore.dev>
-In-Reply-To: <143050@nixpkgs.nixlore.dev>
-References: <143050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hg-git: init at 0.10.2
+Date: Tue, 26 Oct 2021 21:07:23 +0000
+Message-ID: <142789.c952327141@nixpkgs.nixlore.dev>
+In-Reply-To: <142789@nixpkgs.nixlore.dev>
+References: <142789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143050/commits/90cb25cea17d8e22da4665410a06ab6e6e811f8a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142789#issuecomment-952327141
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-nmap/default.nix       | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/python-nmap/default.nix b/pkgs/development/python-modules/python-nmap/default.nix
-index 745d6c67eac7..1cb3559b049b 100644
---- a/pkgs/development/python-modules/python-nmap/default.nix
-+++ b/pkgs/development/python-modules/python-nmap/default.nix
-@@ -6,22 +6,28 @@
- 
- buildPythonPackage rec {
-   pname = "python-nmap";
--  version = "0.6.4";
-+  version = "0.7.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "013q2797d9sf6mrj7x1hqfcql5gqgg50zgiifp2yypfa4k8cwjsx";
-+    sha256 = "sha256-91r2uR3Y47DDH4adsyFj9iraaGlF5bfCX4S8D3+tO2Q=";
-   };
- 
--  propagatedBuildInputs = [ nmap ];
-+  propagatedBuildInputs = [
-+    nmap
-+  ];
- 
-   postPatch = ''
--    substituteInPlace setup.cfg --replace "universal=3" "universal=1"
-+    substituteInPlace setup.cfg \
-+      --replace "universal=3" "universal=1"
-   '';
- 
-   # Tests requires sudo and performs scans
-   doCheck = false;
--  pythonImportsCheck = [ "nmap" ];
-+
-+  pythonImportsCheck = [
-+    "nmap"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library which helps in using nmap";
+Result of `nixpkgs-review pr 142789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.hg-git
+- python39Packages.hg-git
