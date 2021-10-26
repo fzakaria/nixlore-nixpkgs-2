@@ -1,36 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Tue, 26 Oct 2021 13:02:51 +0000
-Message-ID: <142602.rc736514791@nixpkgs.nixlore.dev>
-In-Reply-To: <142602.rc735380484@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev> <142602.rc735380484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-sanic: 1.8.1 -> 1.9.1
+Date: Tue, 26 Oct 2021 13:03:57 +0000
+Message-ID: <142888.rc736515711@nixpkgs.nixlore.dev>
+In-Reply-To: <142888.rc736440064@nixpkgs.nixlore.dev>
+References: <142888@nixpkgs.nixlore.dev> <142888.rc736440064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r736514791
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142888#discussion_r736515711
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-> @@ -41,11 +41,18 @@ stdenv.mkDerivation {
-> [...]
-> +  nativeBuildInputs = [
-> +    autoreconfHook
-> +    pkg-config
-> +    python3
-> +    bison
-> +    flex
-> +    gettext
-> +    libtool
+> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
+> @@ -18,7 +18,7 @@ buildPythonPackage rec {
+>      owner = "yunstanford";
 
-```nix
-  autoreconfHook = callPackage (
-    { makeSetupHook, autoconf, automake, gettext, libtool }:
-    makeSetupHook
-      { deps = [ autoconf automake gettext libtool ]; }
-      ../build-support/setup-hooks/autoreconf.sh
-  ) { };
-
-```
-gettext too it seems
+Thanks
