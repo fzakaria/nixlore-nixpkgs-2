@@ -1,32 +1,30 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: strongswan-5.8.1: 2 advisories [7.5]
-Date: Tue, 26 Oct 2021 12:44:44 +0000
-Message-ID: <143004@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: sympa-6.2.64: 1 advisory [6.1]
+Date: Tue, 26 Oct 2021 12:44:45 +0000
+Message-ID: <143005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143005
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=strongswan&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=strongswan+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=sympa&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=sympa+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-41990](https://nvd.nist.gov/vuln/detail/CVE-2021-41990) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
-* [ ] [CVE-2021-41991](https://nvd.nist.gov/vuln/detail/CVE-2021-41991) CVSSv3=7.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2018-1000671](https://nvd.nist.gov/vuln/detail/CVE-2018-1000671) CVSSv3=6.1 (nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-41990
+### CVE-2018-1000671
 
-The gmp plugin in strongSwan before 5.9.4 has a remote integer overflow via a crafted certificate with an RSASSA-PSS signature. For example, this can be triggered by an unrelated self-signed CA certificate sent by an initiator. Remote code execution cannot occur.
-
-### CVE-2021-41991
-
-The in-memory certificate cache in strongSwan before 5.9.4 has a remote integer overflow upon receiving many requests with different certificates to fill the cache and later trigger the replacement of cache entries. The code attempts to select a less-often-used cache entry by means of a random number generator, but this is not done correctly. Remote code execution might be a slight possibility.
+sympa version 6.2.16 and later contains a CWE-601: URL Redirection to Untrusted Site ('Open Redirect') vulnerability in The "referer" parameter of the wwsympa.fcgi login action. that can result in Open redirection and reflected XSS via data URIs. This attack appear to be exploitable via Victim's browser must follow a URL supplied by the attacker. This vulnerability appears to have been fixed in none available.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
+Scanned versions: nixos-unstable: 34ad3ffe08a.
+
+Cc @mmilata
+Cc @sorki
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143004
+GitHub: https://github.com/NixOS/nixpkgs/issues/143005
