@@ -1,35 +1,30 @@
-From: "Pablo Ovelleiro Corral" <github@pablo.tools>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Use tags directly
-Date: Tue, 26 Oct 2021 14:05:32 +0000
-Message-ID: <143020.patch.eeaa9457c6b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Update pkgs/applications/office/zk/default.nix
+Date: Tue, 26 Oct 2021 14:05:33 +0000
+Message-ID: <143020.patch.40a464926172@nixpkgs.nixlore.dev>
 In-Reply-To: <143020@nixpkgs.nixlore.dev>
 References: <143020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020/commits/eeaa9457c6b2030e670e9d86c7dadd3768020f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143020/commits/40a4649261727c2a2459cbe63c46026785f117ad
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/zk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/zk/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/office/zk/default.nix b/pkgs/applications/office/zk/default.nix
-index a326bf854141..1c185a2cf744 100644
+index 1c185a2cf744..9da6073ff42f 100644
 --- a/pkgs/applications/office/zk/default.nix
 +++ b/pkgs/applications/office/zk/default.nix
-@@ -20,10 +20,10 @@ buildGoModule rec {
+@@ -4,7 +4,6 @@ buildGoModule rec {
+   pname = "zk";
+   version = "0.7.0";
  
-   CGO_ENABLED = 1;
- 
--  preBuild = ''buildFlagsArray+=("-tags" "fts5 icu")'';
 -
-   ldflags = [ "-s" "-w" "-X=main.Build=${version}" ];
- 
-+  tags = [ "fts5" "icu" ];
-+
-   meta = with lib; {
-     maintainers = with maintainers; [ pinpox ];
-     license = licenses.gpl3;
+   src = fetchFromGitHub {
+     owner = "mickael-menu";
+     repo = "zk";
