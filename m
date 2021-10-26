@@ -1,37 +1,105 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: go-1.16.8: 1 advisory [9.8]
-Date: Tue, 26 Oct 2021 12:03:26 +0000
-Message-ID: <142973@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: gpac-1.0.1: 16 advisories [7.8]
+Date: Tue, 26 Oct 2021 12:03:27 +0000
+Message-ID: <142974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142974
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=go&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=go+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gpac&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gpac+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-38297](https://nvd.nist.gov/vuln/detail/CVE-2021-38297) CVSSv3=9.8 (nixos-21.05)
+* [ ] [CVE-2021-32136](https://nvd.nist.gov/vuln/detail/CVE-2021-32136) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32271](https://nvd.nist.gov/vuln/detail/CVE-2021-32271) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33362](https://nvd.nist.gov/vuln/detail/CVE-2021-33362) CVSSv3=7.8 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32132](https://nvd.nist.gov/vuln/detail/CVE-2021-32132) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32134](https://nvd.nist.gov/vuln/detail/CVE-2021-32134) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32135](https://nvd.nist.gov/vuln/detail/CVE-2021-32135) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32137](https://nvd.nist.gov/vuln/detail/CVE-2021-32137) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32138](https://nvd.nist.gov/vuln/detail/CVE-2021-32138) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32139](https://nvd.nist.gov/vuln/detail/CVE-2021-32139) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32269](https://nvd.nist.gov/vuln/detail/CVE-2021-32269) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-32270](https://nvd.nist.gov/vuln/detail/CVE-2021-32270) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33361](https://nvd.nist.gov/vuln/detail/CVE-2021-33361) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33363](https://nvd.nist.gov/vuln/detail/CVE-2021-33363) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33364](https://nvd.nist.gov/vuln/detail/CVE-2021-33364) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33365](https://nvd.nist.gov/vuln/detail/CVE-2021-33365) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
+* [ ] [CVE-2021-33366](https://nvd.nist.gov/vuln/detail/CVE-2021-33366) CVSSv3=5.5 (nixos-21.05, nixos-unstable)
 
 ## CVE details
 
-### CVE-2021-38297
+### CVE-2021-32136
 
-Go before 1.16.9 and 1.17.x before 1.17.2 has a Buffer Overflow via large arguments in a function invocation from a WASM module, when GOARCH=wasm GOOS=js is used.
+Heap buffer overflow in the print_udta function in MP4Box in GPAC 1.0.1 allows attackers to cause a denial of service or execute arbitrary code via a crafted file.
+
+### CVE-2021-32271
+
+An issue was discovered in gpac through 20200801. A stack-buffer-overflow exists in the function DumpRawUIConfig located in odf_dump.c. It allows an attacker to cause code Execution.
+
+### CVE-2021-33362
+
+Stack buffer overflow in the hevc_parse_vps_extension function in MP4Box in GPAC 1.0.1 allows attackers to cause a denial of service or execute arbitrary code via a crafted file.
+
+### CVE-2021-32132
+
+The abst_box_size function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command.
+
+### CVE-2021-32134
+
+The gf_odf_desc_copy function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command.
+
+### CVE-2021-32135
+
+The trak_box_size function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command.
+
+### CVE-2021-32137
+
+Heap buffer overflow in the URL_GetProtocolType function in MP4Box in GPAC 1.0.1 allows attackers to cause a denial of service or execute arbitrary code via a crafted file.
+
+### CVE-2021-32138
+
+The DumpTrackInfo function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command.
+
+### CVE-2021-32139
+
+The gf_isom_vp_config_get function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command.
+
+### CVE-2021-32269
+
+An issue was discovered in gpac through 20200801. A NULL pointer dereference exists in the function ilst_item_box_dump located in box_dump.c. It allows an attacker to cause Denial of Service.
+
+### CVE-2021-32270
+
+An issue was discovered in gpac through 20200801. A NULL pointer dereference exists in the function vwid_box_del located in box_code_base.c. It allows an attacker to cause Denial of Service.
+
+### CVE-2021-33361
+
+Memory leak in the afra_box_read function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file.
+
+### CVE-2021-33363
+
+Memory leak in the infe_box_read function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file.
+
+### CVE-2021-33364
+
+Memory leak in the def_parent_box_new function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file.
+
+### CVE-2021-33365
+
+Memory leak in the gf_isom_get_root_od function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file.
+
+### CVE-2021-33366
+
+Memory leak in the gf_isom_oinf_read_entry function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
+Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
 
-Cc @Frostman
-Cc @c00w
-Cc @cstrahan
-Cc @kalbasit
-Cc @mdlayher
-Cc @mic92
-Cc @orivej
-Cc @rvolosatovs
-Cc @zowoq
+Cc @bluescreen303
+Cc @mgdelacroix
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/142973
+GitHub: https://github.com/NixOS/nixpkgs/issues/142974
