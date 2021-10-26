@@ -1,15 +1,27 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: gpac-1.0.1: 16 advisories [7.8]
-Date: Tue, 26 Oct 2021 12:03:28 +0000
-Message-ID: <142974.c951869328@nixpkgs.nixlore.dev>
-In-Reply-To: <142974@nixpkgs.nixlore.dev>
-References: <142974@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: hiredis-1.0.0: 1 advisory [8.8]
+Date: Tue, 26 Oct 2021 12:03:29 +0000
+Message-ID: <142975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142974#issuecomment-951869328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142975
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #138671, #133957, #124632
+[search](https://search.nix.gsc.io/?q=hiredis&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=hiredis+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-32765](https://nvd.nist.gov/vuln/detail/CVE-2021-32765) CVSSv3=8.8 (nixos-21.05, nixos-unstable)
+
+## CVE details
+
+### CVE-2021-32765
+
+Hiredis is a minimalistic C client library for the Redis database. In affected versions Hiredis is vulnurable to integer overflow if provided maliciously crafted or corrupted `RESP` `mult-bulk` protocol data. When parsing `multi-bulk` (array-like) replies, hiredis fails to check if `count * sizeof(redisReply*)` can be represented in `SIZE_MAX`. If it can not, and the `calloc()` call doesn't itself make this check, it would result in a short allocation and subsequent buffer overflow. Users of hiredis who are unable to update may set the [maxelements](https://github.com/redis/hiredis#reader-max-array-elements) context option to a value small enough that no overflow is possible.
+
+-----
+Scanned versions: nixos-21.05: 3b1789322fc; nixos-unstable: 34ad3ffe08a.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142975
