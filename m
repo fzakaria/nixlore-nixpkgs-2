@@ -1,57 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Tue, 26 Oct 2021 11:45:15 +0000
-Message-ID: <142942.c951852610@nixpkgs.nixlore.dev>
-In-Reply-To: <142942@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: apprise-0.9.3: 1 advisory [7.5]
+Date: Tue, 26 Oct 2021 11:56:16 +0000
+Message-ID: <142951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#issuecomment-951852610
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142951
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in diffoscope
-\- is perl from this pr
-\+ is perl from nixos-unstable
-```diff
- -myhostname='nixpkgs'
- -myuname='nixpkgs'
- +myhostname='localhost'
- +myuname='linux x86_64 gnulinux '
-  n='-n'
-  need_va_copy='define'
-  netdb_hlen_type='size_t'
-  netdb_host_type='char *'
-  netdb_name_type='const char *'
-  netdb_net_type='in_addr_t'
-  nm='nm'
- @@ -1148,38 +1148,38 @@
-  nvtype='double'
-  o_nonblock='O_NONBLOCK'
-  obj_ext='.o'
-  old_pthread_create_joinable=''
-  optimize='-O2'
-  orderlib='false'
-  osname='linux'
- -osvers='4.14.0'
- +osvers='gnulinux'
-```
+[search](https://search.nix.gsc.io/?q=apprise&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=apprise+in%3Apath&type=Code)
 
-since the osvers is `gnulinux` maybe it should be left at that instead of changed to a kernel version which might cause issues
-`lib/perl5/5.34.0/x86_64-linux-thread-multi/Errno.pm` embeds the osver
-now
-```perl
-"$Config{'archname'}-$Config{'osvers'}" eq
-"x86_64-linux-thread-multi-4.14.0" or
-	die "Errno architecture (x86_64-linux-thread-multi-4.14.0) does not match executable architecture ($Config{'archname'}-$Config{'osvers'})";
+* [ ] [CVE-2021-39229](https://nvd.nist.gov/vuln/detail/CVE-2021-39229) CVSSv3=7.5 (nixos-21.05)
 
-```
+## CVE details
 
-nixos-unstable
-```perl
-"$Config{'archname'}-$Config{'osvers'}" eq
-"x86_64-linux-thread-multi-gnulinux" or
-	die "Errno architecture (x86_64-linux-thread-multi-gnulinux) does not match executable architecture ($Config{'archname'}-$Config{'osvers'})";
-```
+### CVE-2021-39229
+
+Apprise is an open source library which allows you to send a notification to almost all of the most popular notification services available. In affected versions users who use Apprise granting them access to the IFTTT plugin (which just comes out of the box) are subject to a denial of service attack on an inefficient regular expression. The vulnerable regular expression is [here](https://github.com/caronc/apprise/blob/0007eade20934ddef0aba38b8f1aad980cfff253/apprise/plugins/NotifyIFTTT.py#L356-L359). The problem has been patched in release version 0.9.5.1. Users who are unable to upgrade are advised to remove `apprise/plugins/NotifyIFTTT.py` to eliminate the service.
+
+-----
+Scanned versions: nixos-21.05: 3b1789322fc.
+
+Cc @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/142951
