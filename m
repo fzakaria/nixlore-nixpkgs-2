@@ -1,36 +1,47 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zk: init at 0.7.0
-Date: Tue, 26 Oct 2021 13:53:31 +0000
-Message-ID: <143018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Create rebase-fork.yml
+Date: Tue, 26 Oct 2021 13:53:32 +0000
+Message-ID: <143018.patch.c08cb1d822c1@nixpkgs.nixlore.dev>
+In-Reply-To: <143018@nixpkgs.nixlore.dev>
+References: <143018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143018/commits/c08cb1d822c1eab8b26f030c5fa46e1d66be3870
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add  `zk`, a plain text note-taking assistant
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143018
-base-commit: b870c24f934998217beb46a7d84f4c4dde529376
+ .github/workflows/rebase-fork.yml | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 .github/workflows/rebase-fork.yml
+
+diff --git a/.github/workflows/rebase-fork.yml b/.github/workflows/rebase-fork.yml
+new file mode 100644
+index 000000000000..62f883b6a8ed
+--- /dev/null
++++ b/.github/workflows/rebase-fork.yml
+@@ -0,0 +1,22 @@
++name: Upgrade nixpkgs fork
++
++on:
++  repository_dispatch:
++  workflow_dispatch:
++  schedule:
++    - cron:  '51 2 * * 0'
++jobs:
++  rebase-branches:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v2
++        with:
++          token: ${{ secrets.GITHUB_TOKEN }}
++          fetch-depth: 0 # otherwise, you will fail to push refs to dest repo
++      - name: Git rebase
++        run: |
++          git fetch https://github.com/NixOS/nixpkgs nixos-unstable:nixos-unstable
++          git config --global user.email "github@pablo.tools"
++          git config --global user.name "Pablo Ovelleiro Corral"
++          git rebase nixos-unstable
++          git push --force origin master
