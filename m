@@ -1,36 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: add musl patches
-Date: Tue, 26 Oct 2021 17:11:11 +0000
-Message-ID: <141973.c952142105@nixpkgs.nixlore.dev>
-In-Reply-To: <141973@nixpkgs.nixlore.dev>
-References: <141973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
+Date: Tue, 26 Oct 2021 18:37:59 +0000
+Message-ID: <141959.c952207802@nixpkgs.nixlore.dev>
+In-Reply-To: <141959@nixpkgs.nixlore.dev>
+References: <141959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141973#issuecomment-952142105
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#issuecomment-952207802
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lassulus I rebased, now systemd will build. You also need to disable tests of libical:
+I found the problem. `stdenv.shell` is the path to the bash executable and not to a package. Using `stdenv.shellPackage` solved the problem.
 
-```
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 909ee73e69a..4eb8670664b 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
- 
-   # Using install check so we do not have to manually set
-   # LD_LIBRARY_PATH and GI_TYPELIB_PATH variables
--  doInstallCheck = true;
-+  doInstallCheck = false;
-   enableParallelChecking = false;
-   preInstallCheck = if stdenv.isDarwin then ''
-     for testexe in $(find ./src/test -maxdepth 1 -type f -executable); do
-
-```
-
-Then you should be able to build `pkgsMusl.bluez`.
-
-@SuperSandro2000 if you look closely, the portion you commented on is not edited by this PR.
+I would say this PR is now ready to be merged.
