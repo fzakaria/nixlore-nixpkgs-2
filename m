@@ -1,23 +1,20 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: create nuget source seperately from package
-Date: Tue, 26 Oct 2021 21:12:34 +0000
-Message-ID: <142920.rc736925936@nixpkgs.nixlore.dev>
-In-Reply-To: <142920.patch.24bd7b2e9281@nixpkgs.nixlore.dev>
-References: <142920@nixpkgs.nixlore.dev> <142920.patch.24bd7b2e9281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] python3Packages.hg-git: init at 0.10.2
+Date: Tue, 26 Oct 2021 21:12:56 +0000
+Message-ID: <143052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142920#discussion_r736925936
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-dotnet-module/default.nix b/pkgs/build-support/build-dotnet-module/default.nix
-> @@ -50,10 +50,39 @@ let
->      };
->    });
->  
-> -  package = stdenv.mkDerivation (args // {
-> +  _nuget-source = stdenvNoCC.mkDerivation {
+Bot-based backport to `release-21.05`, triggered by a label in #142789.
 
-I could not seem to figure out how to override `runCommand` while accessing it's out path, so i just mimicked its implementation.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143052
+base-commit: 5ebb1dca9bb056649cbd023f953c0c4e7970bb72
