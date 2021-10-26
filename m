@@ -1,19 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.126 -> 1.0.127
-Date: Tue, 26 Oct 2021 13:37:21 +0000
-Message-ID: <143015.c951948011@nixpkgs.nixlore.dev>
-In-Reply-To: <143015@nixpkgs.nixlore.dev>
-References: <143015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ycmd: remove ? null, little cleanup, formatting
+Date: Tue, 26 Oct 2021 13:39:12 +0000
+Message-ID: <142949.c951950527@nixpkgs.nixlore.dev>
+In-Reply-To: <142949@nixpkgs.nixlore.dev>
+References: <142949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143015#issuecomment-951948011
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142949#issuecomment-951950527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  1 package built:
+Result of `nixpkgs-review pr 142949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- kubescape
+2 packages built:
+
+- vimPlugins.YouCompleteMe
+- ycmd
