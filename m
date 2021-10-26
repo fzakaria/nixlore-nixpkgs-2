@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.mrmime: init 0.5.0
-Date: Tue, 26 Oct 2021 19:38:49 +0000
-Message-ID: <142950.c952258062@nixpkgs.nixlore.dev>
-In-Reply-To: <142950@nixpkgs.nixlore.dev>
-References: <142950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdzk: init at 0.4.2
+Date: Tue, 26 Oct 2021 19:39:04 +0000
+Message-ID: <143033.r789835423@nixpkgs.nixlore.dev>
+In-Reply-To: <143033@nixpkgs.nixlore.dev>
+References: <143033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142950#issuecomment-952258062
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143033#pullrequestreview-789835423
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please sort the commits so as to add a package after all its dependencies.
+LGTM, I would just like to test without CoreServices :P
