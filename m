@@ -1,32 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME 41 starts in X11 by default
-Date: Tue, 26 Oct 2021 00:25:40 +0000
-Message-ID: <142882.c951443665@nixpkgs.nixlore.dev>
-In-Reply-To: <142882@nixpkgs.nixlore.dev>
-References: <142882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: init
+Date: Tue, 26 Oct 2021 00:26:18 +0000
+Message-ID: <142891.rc736056110@nixpkgs.nixlore.dev>
+In-Reply-To: <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
+References: <142891@nixpkgs.nixlore.dev> <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142882#issuecomment-951443665
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142891#discussion_r736056110
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is more complete. And looks very suspicious:
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    systemd.services.xmrig = {
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +      description = "XMRig Mining Software Service";
+> +      serviceConfig = {
+> +        ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
+> +        ExecStart = "${cfg.package}/bin/xmrig --config=${configFile} --background";
 
-```
-oct 26 02:39:11 io /nix/store/zabrykh2yfgmbnkmcsphipwdyjv3d9fy-gdm-41.0/libexec/gdm-wayland-session[1904]: gnome-session-binary[1904]: WARNING: Failed to upload environment to systemd: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-oct 26 02:39:11 io /nix/store/zabrykh2yfgmbnkmcsphipwdyjv3d9fy-gdm-41.0/libexec/gdm-wayland-session[1904]: gnome-session-binary[1904]: WARNING: Falling back to non-systemd startup procedure due to error: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-oct 26 02:39:11 io gnome-session-binary[1904]: WARNING: Falling back to non-systemd startup procedure due to error: GDBus.Error:org.freedesktop.DBus.Error.NameHasNoOwner: Name "org.freedesktop.systemd1" does not exist
-
-oct 26 02:39:12 io .gnome-shell-wr[1910]: Missing required core component Settings, expect trouble…
-
-oct 26 02:39:12 io /nix/store/zabrykh2yfgmbnkmcsphipwdyjv3d9fy-gdm-41.0/libexec/gdm-wayland-session[1903]: dbus-daemon[1903]: [session uid=132 pid=1903] Activating service name='org.freedesktop.systemd1' requested by ':1.14' (uid=132 pid=2125 comm="/nix/store/j64ciych1axlhfyiprc84dr8cz65kgd4-gnome-" label="kernel")
-oct 26 02:39:12 io /nix/store/zabrykh2yfgmbnkmcsphipwdyjv3d9fy-gdm-41.0/libexec/gdm-wayland-session[1903]: dbus-daemon[1903]: [session uid=132 pid=1903] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
-oct 26 02:39:12 io .gsd-sharing-wr[2125]: Failed to StopUnit service: GDBus.Error:org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
-
-oct 26 02:39:14 io gdm-password][2384]: Gdm: GdmSessionSettings: saved session is gnome (type x11)
-oct 26 02:39:14 io gdm-password][2384]: Gdm: GdmSessionWorker: Saved session type is x11
-oct 26 02:39:14 io gdm-password][2384]: Gdm: GdmSessionWorker: Saved session is gnome
-
-```
+I think you do **not** need the `--background` flag because it is not `forking`. You should remove `--background` and confirm the service still works.
