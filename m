@@ -1,157 +1,208 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qemu: Add binfmt preserve-argv[0] wrapper
-Date: Tue, 26 Oct 2021 23:24:27 +0000
-Message-ID: <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/binfmt: Preserve argv[0] when using QEMU
+Date: Tue, 26 Oct 2021 23:24:28 +0000
+Message-ID: <143060.patch.9e5d0a94581e@nixpkgs.nixlore.dev>
 In-Reply-To: <143060@nixpkgs.nixlore.dev>
 References: <143060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060/commits/3011531cf9553e7ddb93faa023fff27f3fe4777a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060/commits/9e5d0a94581ef8769bf0184d495a43c5d80fda43
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/qemu/binfmt-p-wrapper.c    | 79 +++++++++++++++++++
- .../virtualization/qemu/binfmt-p-wrapper.nix  | 31 ++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 112 insertions(+)
- create mode 100644 pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
- create mode 100644 pkgs/applications/virtualization/qemu/binfmt-p-wrapper.nix
+ nixos/modules/system/boot/binfmt.nix | 52 +++++++++++++++--
+ nixos/tests/systemd-binfmt.nix       | 87 +++++++++++++++++++++-------
+ 2 files changed, 115 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
-new file mode 100644
-index 000000000000..f956768862ec
---- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
-@@ -0,0 +1,79 @@
-+// This is a tiny wrapper that converts the extra arv[0] argument
-+// from binfmt-misc with the P flag enabled to QEMU parameters.
-+// It also prevents LD_* environment variables from being applied
-+// to QEMU itself.
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index 2408ecc80d22..cd067a58b86a 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -20,16 +20,20 @@ let
+                  optionalString fixBinary "F";
+   in ":${name}:${type}:${offset'}:${magicOrExtension}:${mask'}:${interpreter}:${flags}";
+ 
+-  activationSnippet = name: { interpreter, ... }: ''
++  activationSnippet = name: { interpreter, wrapInterpreterInShell, ... }: if wrapInterpreterInShell then ''
+     rm -f /run/binfmt/${name}
+     cat > /run/binfmt/${name} << 'EOF'
+     #!${pkgs.bash}/bin/sh
+     exec -- ${interpreter} "$@"
+     EOF
+     chmod +x /run/binfmt/${name}
++  '' else ''
++    rm -f /run/binfmt/${name}
++    ln -s ${interpreter} /run/binfmt/${name}
+   '';
+ 
+   getEmulator = system: (lib.systems.elaborate { inherit system; }).emulator pkgs;
++  getQemuArch = system: (lib.systems.elaborate { inherit system; }).qemuArch;
+ 
+   # Mapping of systems to “magicOrExtension” and “mask”. Mostly taken from:
+   # - https://github.com/cleverca22/nixos-configs/blob/master/qemu.nix
+@@ -238,6 +242,25 @@ in {
+               '';
+               type = types.bool;
+             };
 +
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
++            wrapInterpreterInShell = mkOption {
++              default = true;
++              description = ''
++                Whether to wrap the interpreter in a shell script.
 +
-+#ifndef TARGET_QEMU
-+#error "Define TARGET_QEMU to be the path to the qemu-user binary (e.g., -DTARGET_QEMU=\"/full/path/to/qemu-riscv64\")"
-+#endif
++                This allows a shell command to be set as the interpreter.
++              '';
++              type = types.bool;
++            };
 +
-+extern char **environ;
++            interpreterSandboxPath = mkOption {
++              internal = true;
++              default = null;
++              description = ''
++                Path of the interpreter to expose in the build sandbox.
++              '';
++              type = types.nullOr types.path;
++            };
+           };
+         }));
+       };
+@@ -257,16 +280,37 @@ in {
+   config = {
+     boot.binfmt.registrations = builtins.listToAttrs (map (system: {
+       name = system;
+-      value = {
++      value = let
+         interpreter = getEmulator system;
++        qemuArch = getQemuArch system;
 +
-+int main(int argc, char *argv[]) {
-+    if (argc < 3) {
-+        fprintf(stderr, "%s: This should be run as the binfmt interpreter with the P flag\n", argv[0]);
-+        fprintf(stderr, "%s: My preconfigured qemu-user binary: %s\n", argv[0], TARGET_QEMU);
-+        return 1;
-+    }
++        preserveArgvZero = "qemu-${qemuArch}" == baseNameOf interpreter;
++        interpreterReg = let
++          wrapperName = "qemu-${qemuArch}-binfmt-P";
++          wrapper = pkgs.wrapQemuBinfmtP wrapperName interpreter;
++        in
++          if preserveArgvZero then "${wrapper}/bin/${wrapperName}"
++          else interpreter;
++      in {
++        inherit preserveArgvZero;
 +
-+    size_t environ_count = 0;
-+    for (char **cur = environ; *cur != NULL; ++cur) {
-+        environ_count++;
-+    }
++        interpreter = interpreterReg;
++        wrapInterpreterInShell = !preserveArgvZero;
++        interpreterSandboxPath = dirOf (dirOf interpreterReg);
+       } // (magics.${system} or (throw "Cannot create binfmt registration for system ${system}"));
+     }) cfg.emulatedSystems);
+     # TODO: add a nix.extraPlatforms option to NixOS!
+     nix.extraOptions = lib.mkIf (cfg.emulatedSystems != []) ''
+       extra-platforms = ${toString (cfg.emulatedSystems ++ lib.optional pkgs.stdenv.hostPlatform.isx86_64 "i686-linux")}
+     '';
+-    nix.sandboxPaths = lib.mkIf (cfg.emulatedSystems != [])
+-      ([ "/run/binfmt" "${pkgs.bash}" ] ++ (map (system: dirOf (dirOf (getEmulator system))) cfg.emulatedSystems));
++    nix.sandboxPaths = lib.mkIf (cfg.emulatedSystems != []) (
++      let
++        ruleFor = system: cfg.registrations.${system};
++        hasWrappedRule = lib.any (system: (ruleFor system).wrapInterpreterInShell) cfg.emulatedSystems;
++      in [ "/run/binfmt" ]
++        ++ lib.optional hasWrappedRule "${pkgs.bash}"
++        ++ (map (system: (ruleFor system).interpreterSandboxPath) cfg.emulatedSystems)
++      );
+ 
+     environment.etc."binfmt.d/nixos.conf".source = builtins.toFile "binfmt_nixos.conf"
+       (lib.concatStringsSep "\n" (lib.mapAttrsToList makeBinfmtLine config.boot.binfmt.registrations));
+diff --git a/nixos/tests/systemd-binfmt.nix b/nixos/tests/systemd-binfmt.nix
+index 2a676f3da98b..dc7ca6c88250 100644
+--- a/nixos/tests/systemd-binfmt.nix
++++ b/nixos/tests/systemd-binfmt.nix
+@@ -1,24 +1,71 @@
+ # Teach the kernel how to run armv7l and aarch64-linux binaries,
+ # and run GNU Hello for these architectures.
+-import ./make-test-python.nix ({ pkgs, ... }: {
+-  name = "systemd-binfmt";
+-  machine = {
+-    boot.binfmt.emulatedSystems = [
+-      "armv7l-linux"
+-      "aarch64-linux"
+-    ];
+-  };
+ 
+-  testScript = let
+-    helloArmv7l = pkgs.pkgsCross.armv7l-hf-multiplatform.hello;
+-    helloAarch64 = pkgs.pkgsCross.aarch64-multiplatform.hello;
+-  in ''
+-    machine.start()
+-    assert "world" in machine.succeed(
+-        "${helloArmv7l}/bin/hello"
+-    )
+-    assert "world" in machine.succeed(
+-        "${helloAarch64}/bin/hello"
+-    )
++{ system ? builtins.currentSystem,
++  config ? {},
++  pkgs ? import ../.. { inherit system config; }
++}:
 +
-+    size_t new_argc = 3;
-+    size_t new_argv_alloc = argc + 2 * environ_count + 2; // [ "-E", env ] for each LD_* env + [ "-0", argv0 ]
-+    char **new_argv = (char**)malloc((new_argv_alloc + 1) * sizeof(char*));
-+    if (!new_argv) {
-+        fprintf(stderr, "FATAL: Failed to allocate new argv array\n");
-+        abort();
-+    }
++with import ../lib/testing-python.nix { inherit system pkgs; };
 +
-+    new_argv[0] = TARGET_QEMU;
-+    new_argv[1] = "-0";
-+    new_argv[2] = argv[2];
++let
++  expectArgv0 = xpkgs: xpkgs.runCommandCC "expect-argv0" {
++    src = pkgs.writeText "expect-argv0.c" ''
++      #include <stdio.h>
++      #include <string.h>
 +
-+    // Pass all LD_ env variables as -E and strip them in `new_environ`
-+    size_t new_environc = 0;
-+    char **new_environ = (char**)malloc((environ_count + 1) * sizeof(char*));
-+    if (!new_environ) {
-+        fprintf(stderr, "FATAL: Failed to allocate new environ array\n");
-+        abort();
-+    }
++      int main(int argc, char **argv) {
++        fprintf(stderr, "Our argv[0] is %s\n", argv[0]);
 +
-+    for (char **cur = environ; *cur != NULL; ++cur) {
-+        if (strncmp("LD_", *cur, 3) == 0) {
-+            new_argv[new_argc++] = "-E";
-+            new_argv[new_argc++] = *cur;
-+        } else {
-+            new_environ[new_environc++] = *cur;
++        if (strcmp(argv[0], argv[1])) {
++          fprintf(stderr, "ERROR: argv[0] is %s, should be %s\n", argv[0], argv[1]);
++          return 1;
 +        }
-+    }
-+    new_environ[new_environc] = NULL;
 +
-+    size_t new_arg_start = new_argc;
-+    new_argc += argc - 3 + 2; // [ "--", full_binary_path ]
++        return 0;
++      }
++    '';
++  } ''
++    $CC -o $out $src
+   '';
+-})
++in {
++  basic = makeTest {
++    name = "systemd-binfmt";
++    machine = {
++      boot.binfmt.emulatedSystems = [
++        "armv7l-linux"
++        "aarch64-linux"
++      ];
++    };
 +
-+    if (argc > 3) {
-+        memcpy(&new_argv[new_arg_start + 2], &argv[3], (argc - 3) * sizeof(char**));
-+    }
++    testScript = let
++      helloArmv7l = pkgs.pkgsCross.armv7l-hf-multiplatform.hello;
++      helloAarch64 = pkgs.pkgsCross.aarch64-multiplatform.hello;
++    in ''
++      machine.start()
 +
-+    new_argv[new_arg_start] = "--";
-+    new_argv[new_arg_start + 1] = argv[1];
-+    new_argv[new_argc] = NULL;
++      assert "world" in machine.succeed(
++          "${helloArmv7l}/bin/hello"
++      )
 +
-+#ifdef DEBUG
-+    for (size_t i = 0; i < new_argc; ++i) {
-+        fprintf(stderr, "argv[%zu] = %s\n", i, new_argv[i]);
-+    }
-+#endif
++      assert "world" in machine.succeed(
++          "${helloAarch64}/bin/hello"
++      )
++    '';
++  };
 +
-+    return execve(new_argv[0], new_argv, new_environ);
++  preserveArgvZero = makeTest {
++    name = "systemd-binfmt-preserve-argv0";
++    machine = {
++      boot.binfmt.emulatedSystems = [
++        "aarch64-linux"
++      ];
++    };
++    testScript = let
++      testAarch64 = expectArgv0 pkgs.pkgsCross.aarch64-multiplatform;
++    in ''
++      machine.start()
++      machine.succeed("exec -a meow ${testAarch64} meow")
++    '';
++  };
 +}
-+
-+// vim: et:ts=4:sw=4
-diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.nix b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.nix
-new file mode 100644
-index 000000000000..fada14569299
---- /dev/null
-+++ b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.nix
-@@ -0,0 +1,31 @@
-+# binfmt preserve-argv[0] wrapper
-+#
-+# More details in binfmt-p-wrapper.c
-+#
-+# The wrapper has to be static so LD_* environment variables
-+# cannot affect the execution of the wrapper itself.
-+
-+{ lib, stdenv, pkgsStatic, enableDebug ? false }:
-+
-+name: emulator:
-+
-+pkgsStatic.stdenv.mkDerivation {
-+  inherit name;
-+
-+  src = ./binfmt-p-wrapper.c;
-+
-+  dontUnpack = true;
-+  dontInstall = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    mkdir -p $out/bin
-+    $CC -o $out/bin/${name} -static -std=c99 -O2 \
-+        -DTARGET_QEMU=\"${emulator}\" \
-+        ${lib.optionalString enableDebug "-DDEBUG"} \
-+        $src
-+
-+    runHook postBuild
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87e40fcd02aa..217c5c6a1bbf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27324,6 +27324,8 @@ with pkgs;
- 
-   qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix {};
- 
-+  wrapQemuBinfmtP = callPackage ../applications/virtualization/qemu/binfmt-p-wrapper.nix { };
-+
-   qgis-unwrapped = libsForQt5.callPackage ../applications/gis/qgis/unwrapped.nix {
-     withGrass = false;
-   };
