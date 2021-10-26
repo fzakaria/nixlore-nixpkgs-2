@@ -1,37 +1,45 @@
-From: "virchau13" <virchau13@users.noreply.github.com>
+From: "virchau13" <virchau13@hexular.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ckb-next: fix audio by adding libpulseaudio
-Date: Tue, 26 Oct 2021 14:44:07 +0000
-Message-ID: <143023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ckb-next: fix audio by adding libpulseaudio
+Date: Tue, 26 Oct 2021 14:44:08 +0000
+Message-ID: <143023.patch.044fa7a0d6c5@nixpkgs.nixlore.dev>
+In-Reply-To: <143023@nixpkgs.nixlore.dev>
+References: <143023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143023/commits/044fa7a0d6c5074c133b94aa7b4293818655d97a
 X-GitHub-Login: virchau13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes audio by adding libpulseaudio.
-
-###### Motivation for this change
-Without this change, ckb-next doesn't support proper audio detection; e.g. the mute light does not work. This also adds a flag to turn off libpulseaudio inclusion in the package (enableLibpulseaudio).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes audio by adding libpulseaudio. Without this change, ckb-next
+doesn't support proper audio detection; e.g. the mute light does not
+work.
+This also adds a flag to turn off libpulseaudio inclusion
+(enableLibpulseaudio).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143023
-base-commit: 113fcf34abdccf21811d3cb3eca793408de7e531
+ pkgs/tools/misc/ckb-next/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/ckb-next/default.nix b/pkgs/tools/misc/ckb-next/default.nix
+index 81e51bbbf20f..bf67b4b8f896 100644
+--- a/pkgs/tools/misc/ckb-next/default.nix
++++ b/pkgs/tools/misc/ckb-next/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, mkDerivation, fetchFromGitHub, substituteAll, udev
+-, pkg-config, qtbase, cmake, zlib, kmod, libXdmcp, qttools, qtx11extras, libdbusmenu }:
++{ lib, mkDerivation, fetchFromGitHub, substituteAll, udev, stdenv
++, pkg-config, qtbase, cmake, zlib, kmod, libXdmcp, qttools, qtx11extras, libdbusmenu
++, enableLibpulseaudio ? stdenv.isLinux, libpulseaudio ? null }:
+ 
+ mkDerivation rec {
+   version = "0.4.4";
+@@ -20,7 +21,7 @@ mkDerivation rec {
+     qttools
+     qtx11extras
+     libdbusmenu
+-  ];
++  ] ++ lib.optional enableLibpulseaudio libpulseaudio;
+ 
+   nativeBuildInputs = [
+     pkg-config
