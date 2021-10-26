@@ -1,15 +1,15 @@
-From: "zbioe" <zbioe@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kumactl: init at 1.3.1
-Date: Tue, 26 Oct 2021 02:30:49 +0000
-Message-ID: <141858.c951499023@nixpkgs.nixlore.dev>
-In-Reply-To: <141858@nixpkgs.nixlore.dev>
-References: <141858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qtile: enable wayland backend
+Date: Tue, 26 Oct 2021 07:03:43 +0000
+Message-ID: <141866.c951622496@nixpkgs.nixlore.dev>
+In-Reply-To: <141866@nixpkgs.nixlore.dev>
+References: <141866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141858#issuecomment-951499023
-X-GitHub-Login: zbioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#issuecomment-951622496
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please review if is better now? Many thank's
+Not easily, I'm afraid. The [patch](https://github.com/NixOS/nixpkgs/pull/141866.patch) doesn't apply cleanly to the stable branch, so you could fork nixpkgs, make a branch, apply the patch manually and then install from that branch.
