@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: init at 0.5.0
-Date: Tue, 26 Oct 2021 01:28:23 +0000
-Message-ID: <142670.merged.1635211703@nixpkgs.nixlore.dev>
-In-Reply-To: <142670@nixpkgs.nixlore.dev>
-References: <142670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depotdownloader: use buildDotnetModule
+Date: Tue, 26 Oct 2021 01:31:26 +0000
+Message-ID: <142909.r788756415@nixpkgs.nixlore.dev>
+In-Reply-To: <142909@nixpkgs.nixlore.dev>
+References: <142909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142670
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142909#pullrequestreview-788756415
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f25697acfb2cb4a512bfbd7b864dfcd0c7a00cd.
+Approved.
+
+Reviewed-by: babbaj <babbaj@users.noreply.github.com>
