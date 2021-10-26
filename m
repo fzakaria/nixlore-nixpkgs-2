@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytradfri: 7.1.0 -> 7.1.1
-Date: Tue, 26 Oct 2021 06:47:53 +0000
-Message-ID: <142923.patch.9acca2cc2da5@nixpkgs.nixlore.dev>
-In-Reply-To: <142923@nixpkgs.nixlore.dev>
-References: <142923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sn0int: 0.22.0 -> 0.23.0
+Date: Tue, 26 Oct 2021 06:49:41 +0000
+Message-ID: <142837.c951613586@nixpkgs.nixlore.dev>
+In-Reply-To: <142837@nixpkgs.nixlore.dev>
+References: <142837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142923/commits/9acca2cc2da5cf24850a2c45cef525af23e0d4ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142837#issuecomment-951613586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytradfri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytradfri/default.nix b/pkgs/development/python-modules/pytradfri/default.nix
-index 597702e6d34b..36ffb02623a3 100644
---- a/pkgs/development/python-modules/pytradfri/default.nix
-+++ b/pkgs/development/python-modules/pytradfri/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytradfri";
--  version = "7.1.0";
-+  version = "7.1.1";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "pytradfri";
-     rev = version;
--    sha256 = "sha256-r/qt06YPia8PYhwOeDXk0oK3YvEZ/1kN//+LXj34fmE=";
-+    sha256 = "sha256-rLpqCpvHTXv6SyT3SOv6oUrWnSDhMG5r+BmznlnNKwg=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg eval
