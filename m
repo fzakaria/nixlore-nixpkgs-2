@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 107: pomerium-0.13.6: 2 advisories [8.6]
-Date: Tue, 26 Oct 2021 12:44:41 +0000
-Message-ID: <143001@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 107: pomerium-0.14.7: 2 advisories [8.6]
+Date: Tue, 26 Oct 2021 12:44:42 +0000
+Message-ID: <143002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143002
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,8 +12,8 @@ Content-Transfer-Encoding: 8bit
 
 [search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-39206](https://nvd.nist.gov/vuln/detail/CVE-2021-39206) CVSSv3=8.6 (nixos-21.05)
-* [ ] [CVE-2021-39204](https://nvd.nist.gov/vuln/detail/CVE-2021-39204) CVSSv3=7.5 (nixos-21.05)
+* [ ] [CVE-2021-39206](https://nvd.nist.gov/vuln/detail/CVE-2021-39206) CVSSv3=8.6 (nixos-unstable)
+* [ ] [CVE-2021-39204](https://nvd.nist.gov/vuln/detail/CVE-2021-39204) CVSSv3=7.5 (nixos-unstable)
 
 ## CVE details
 
@@ -26,10 +26,10 @@ Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is
 Pomerium is an open source identity-aware access proxy. Envoy, which Pomerium is based on, incorrectly handles resetting of HTTP/2 streams with excessive complexity. This can lead to high CPU utilization when a large number of streams are reset. This can result in a DoS condition. Pomerium versions 0.14.8 and 0.15.1 contain an upgraded envoy binary with this vulnerability patched.
 
 -----
-Scanned versions: nixos-21.05: 3b1789322fc.
+Scanned versions: nixos-unstable: 34ad3ffe08a.
 
 Cc @kalbasit
 Cc @lukegb
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143001
+GitHub: https://github.com/NixOS/nixpkgs/issues/143002
