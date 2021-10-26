@@ -1,15 +1,23 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] source-serif-pro: 3.000 -> 4.004, source-sans-pro: 3.006 -> 3.046, source-code-pro: 2.030 -> 2.038
-Date: Tue, 26 Oct 2021 03:38:09 +0000
-Message-ID: <142434.c951528794@nixpkgs.nixlore.dev>
-In-Reply-To: <142434@nixpkgs.nixlore.dev>
-References: <142434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wakeonlan: 2.0.1 -> 2.1.0
+Date: Tue, 26 Oct 2021 05:08:29 +0000
+Message-ID: <142235.c951565639@nixpkgs.nixlore.dev>
+In-Reply-To: <142235@nixpkgs.nixlore.dev>
+References: <142235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142434#issuecomment-951528794
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142235#issuecomment-951565639
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have completely broken the evaluation of nixos-unstable on Hydra: #142918.
+Result of `nixpkgs-review pr 142235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant
+- python38Packages.openwebifpy
+- python38Packages.wakeonlan
+- python39Packages.openwebifpy
+- python39Packages.wakeonlan
