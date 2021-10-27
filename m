@@ -1,38 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioguardian: 1.0.8 -> 2021.10.0
-Date: Wed, 27 Oct 2021 08:11:16 +0000
-Message-ID: <143088.patch.0b418cb6902d@nixpkgs.nixlore.dev>
-In-Reply-To: <143088@nixpkgs.nixlore.dev>
-References: <143088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioflo: 0.4.3 -> 2021.10.0
+Date: Wed, 27 Oct 2021 08:20:00 +0000
+Message-ID: <143089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143088/commits/0b418cb6902dd536efbc5b943d914925b457ed61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143089
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioguardian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2021.10.0
 
-diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
-index 71e1fb43dd5d..08b1a1402dd9 100644
---- a/pkgs/development/python-modules/aioguardian/default.nix
-+++ b/pkgs/development/python-modules/aioguardian/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "aioguardian";
--  version = "1.0.8";
-+  version = "2021.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
-     rev = version;
--    sha256 = "0nqsacg0yrsqr6qax4486ffk8r88ra5yixxd6r88jwscm2bmjg3p";
-+    sha256 = "sha256-LKtuBMbpaVnp/eQ5hW1RQiArEBw4Lw+29y/q6Dq/tyI=";
-   };
- 
-   format = "pyproject";
+CHange log: https://github.com/bachya/aioflo/releases/tag/2021.10.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143089
+base-commit: 578415d9be0c7f8c84796060ac76d8803a0ce7e7
