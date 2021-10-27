@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: mark versions <= 11 as EOL
-Date: Wed, 27 Oct 2021 12:35:18 +0000
-Message-ID: <143131.c952880947@nixpkgs.nixlore.dev>
-In-Reply-To: <143131@nixpkgs.nixlore.dev>
-References: <143131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dunst: patch to fix double free / avoid core dump
+Date: Wed, 27 Oct 2021 12:36:02 +0000
+Message-ID: <143138.rc737419610@nixpkgs.nixlore.dev>
+In-Reply-To: <143138.rc737411400@nixpkgs.nixlore.dev>
+References: <143138@nixpkgs.nixlore.dev> <143138.rc737411400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143131#issuecomment-952880947
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143138#discussion_r737419610
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+> diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+> @@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-BWbvGetXXCXbfPRY+u6gEfzBmX8PLSnI6a5vfCByiC0=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      # fixes double free (https://github.com/dunst-project/dunst/issues/957)
+> +      url = "https://github.com/dunst-project/dunst/commit/dc8efbbaff0e9ba881fa187a01bfe5c033fbdcf9.patch";
+> +      sha256 = "0mk1ryr3ij8nhip6nc43hgp8ydgjz27s592z7hi4dk561z6x40jc";
+
+done
