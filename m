@@ -1,36 +1,65 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-casts: set electron version on top-level
-Date: Wed, 27 Oct 2021 03:25:34 +0000
-Message-ID: <143071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-casts: set electron version on top-level
+Date: Wed, 27 Oct 2021 03:25:35 +0000
+Message-ID: <143071.patch.5156f07c960c@nixpkgs.nixlore.dev>
+In-Reply-To: <143071@nixpkgs.nixlore.dev>
+References: <143071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143071/commits/5156f07c960c42957c9c179f7b810a8d2fa8f4d8
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Addressing concerns post-merge of #142670
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143071
-base-commit: 22a500a3f87bbce73bd8d777ef920b43a636f018
+ pkgs/applications/audio/pocket-casts/default.nix | 15 ++++++---------
+ pkgs/top-level/all-packages.nix                  |  4 +++-
+ 2 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/audio/pocket-casts/default.nix b/pkgs/applications/audio/pocket-casts/default.nix
+index ab55287f29f3..46625253d0f6 100644
+--- a/pkgs/applications/audio/pocket-casts/default.nix
++++ b/pkgs/applications/audio/pocket-casts/default.nix
+@@ -1,11 +1,7 @@
+-{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron_12,
+-alsa-lib, gtk3, libXScrnSaver, libXtst, mesa, nss }:
++{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron
++, alsa-lib, gtk3, libXScrnSaver, libXtst, mesa, nss }:
+ 
+-let
+-  # Using Electron 12 to solve errors regarding threading
+-  electron = electron_12;
+-
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "pocket-casts";
+   version = "0.5.0";
+ 
+@@ -41,8 +37,9 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    substituteInPlace $out/share/applications/pocket-casts.desktop --replace '"/opt/Pocket Casts/pocket-casts"' $out/bin/pocket-casts
+-    substituteInPlace $out/share/applications/pocket-casts.desktop --replace '/usr/share/icons/hicolor/0x0/apps/pocket-casts.png' "pocket-casts"
++    substituteInPlace $out/share/applications/pocket-casts.desktop \
++      --replace '"/opt/Pocket Casts/pocket-casts"' $out/bin/pocket-casts \
++      --replace '/usr/share/icons/hicolor/0x0/apps/pocket-casts.png' "pocket-casts"
+     makeWrapper ${electron}/bin/electron \
+       $out/bin/pocket-casts \
+       --add-flags $out/opt/pocket-casts/resources/app.asar
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfe7a41c4b7e..99238fbd39c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3404,7 +3404,9 @@ with pkgs;
+ 
+   pn = callPackage ../tools/text/pn { };
+ 
+-  pocket-casts = callPackage ../applications/audio/pocket-casts { };
++  pocket-casts = callPackage ../applications/audio/pocket-casts {
++    electron = electron_12;
++  };
+ 
+   poweralertd = callPackage ../tools/misc/poweralertd { };
+ 
