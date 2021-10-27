@@ -1,41 +1,40 @@
-From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: curl: 7.76.1 -> 7.79.1
-Date: Wed, 27 Oct 2021 09:06:42 +0000
-Message-ID: <143096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
+Date: Wed, 27 Oct 2021 09:06:57 +0000
+Message-ID: <143097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143096
-X-GitHub-Login: cherryblossom000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+###### Motivation for this change
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+    coreutils: Disable SEEK_HOLE due to corruption
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+    See https://github.com/openzfs/zfs/issues/11900 as an example. This only
+    happens on Coreutils 9.0. Reported here:
+    https://debbugs.gnu.org/cgi/bugreport.cgi?bug=51433
 
-###### Project name
-`nix search` name: curl
+###### Things done
 
-current version: 7.76.1
-desired version: 7.79.1
-
-###### Notify maintainers
-
-maintainers: @lovek323
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-
-Related:
-- #128348
-- #138653
-- #142958
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143096
+GitHub: https://github.com/NixOS/nixpkgs/pull/143097
+base-commit: 22401dcc39cbca3998fc81165331cdccc23ee2b8
