@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Wed, 27 Oct 2021 09:28:09 +0000
-Message-ID: <141684.c952722814@nixpkgs.nixlore.dev>
-In-Reply-To: <141684@nixpkgs.nixlore.dev>
-References: <141684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qtile: enable wayland backend
+Date: Wed, 27 Oct 2021 11:23:04 +0000
+Message-ID: <141866.rc737366151@nixpkgs.nixlore.dev>
+In-Reply-To: <141866.patch.506c85ab9b9f@nixpkgs.nixlore.dev>
+References: <141866@nixpkgs.nixlore.dev> <141866.patch.506c85ab9b9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-952722814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141866#discussion_r737366151
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL;DR from [#staging chat](https://matrix.to/#/#staging:nixos.org): all the issues appear to be caused by a single [coreutils commit](https://github.com/coreutils/coreutils/commit/a6eaee501f6ec0c152abe88640203a64c390993e).  Upstream is notified today.  Worked around by PR #143097.
+> diff --git a/pkgs/development/python-modules/xkbcommon/default.nix b/pkgs/development/python-modules/xkbcommon/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "V5LMaX5TPhk9x4ZA4MGFzDhUiC6NKPo4uTbW6Q7mdVw=";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ libxkbcommon ];
+> +  propagatedBuildInputs = [ cffi ];
+
+According to https://github.com/NixOS/nixpkgs/pull/142301 we also need ``propagatedNativeBuildInputs = [ cffi ];`` everywhere.
