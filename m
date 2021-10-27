@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gabysbrain" <gabysbrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gnuradio: various updates
-Date: Wed, 27 Oct 2021 09:49:52 +0000
-Message-ID: <142557.merged.1635328192@nixpkgs.nixlore.dev>
-In-Reply-To: <142557@nixpkgs.nixlore.dev>
-References: <142557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] imagej: fix crash with opening dialogs
+Date: Wed, 27 Oct 2021 10:18:22 +0000
+Message-ID: <142841.rc737320893@nixpkgs.nixlore.dev>
+In-Reply-To: <142841.rc735675346@nixpkgs.nixlore.dev>
+References: <142841@nixpkgs.nixlore.dev> <142841.rc735675346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142557
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142841#discussion_r737320893
+X-GitHub-Login: gabysbrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a63cd4a89e7a4a300c2b6e0d9a1863c08ec055c6.
+> diff --git a/pkgs/applications/graphics/imagej/default.nix b/pkgs/applications/graphics/imagej/default.nix
+> @@ -21,7 +23,7 @@ in stdenv.mkDerivation rec {
+>      url = "https://wsr.imagej.net/distros/cross-platform/ij${version}.zip";
+>      sha256 = "sha256-MGuUdUDuW3s/yGC68rHr6xxzmYScUjdXRawDpc1UQqw=";
+>    };
+> -  nativeBuildInputs = [ copyDesktopItems makeWrapper unzip ];
+> +  nativeBuildInputs = [ copyDesktopItems makeWrapper unzip glib wrapGAppsHook ];
+
+I didn't realize including both wrappers would do that. Should be fixed now
