@@ -1,25 +1,28 @@
-From: "zbioe" <zbioe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kumactl: init at 1.3.1
-Date: Wed, 27 Oct 2021 19:08:00 +0000
-Message-ID: <141858.rc737766508@nixpkgs.nixlore.dev>
-In-Reply-To: <141858.rc737754348@nixpkgs.nixlore.dev>
-References: <141858@nixpkgs.nixlore.dev> <141858.rc737754348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iwd: workaround for race condition where wlan device disappears
+Date: Wed, 27 Oct 2021 19:12:28 +0000
+Message-ID: <141877.rc737769310@nixpkgs.nixlore.dev>
+In-Reply-To: <141877.patch.9beb2e972f26@nixpkgs.nixlore.dev>
+References: <141877@nixpkgs.nixlore.dev> <141877.patch.9beb2e972f26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141858#discussion_r737766508
-X-GitHub-Login: zbioe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141877#discussion_r737769310
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kumactl/default.nix b/pkgs/applications/networking/cluster/kumactl/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, fetchFromGitHub, buildGoModule }:
+> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
+> @@ -1,12 +1,21 @@
+> [...]
 > +
-> +let
-> +  version = "1.3.1";
-> +in buildGoModule {
-> +  inherit version;
-> +  pname = "kumactl";
+>    cfg = config.networking.wireless.iwd;
+>    ini = pkgs.formats.ini { };
+> -  configFile = ini.generate "main.conf" cfg.settings;
+> -in {
+> +  defaults = {
+> +    # without UseDefaultInterface, sometimes wlan0 simply goes AWOL with NetworkManager
+> +    General.UseDefaultInterface = with config.networking.networkmanager; (enable && (wifi.backend == "iwd"));
 
-Many thank's for review, i think is good now. can you check please?
+After applying this option my wifi interface disappeared. Is this normal?
+I brought it back using: ` sudo rmmod iwlmvm &&  sudo modprobe iwlmvm`.
