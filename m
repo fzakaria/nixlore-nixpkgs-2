@@ -1,15 +1,15 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-desktop: make autostart entry start client from path
-Date: Wed, 27 Oct 2021 19:40:59 +0000
-Message-ID: <143213.closed.1635363659@nixpkgs.nixlore.dev>
-In-Reply-To: <143213@nixpkgs.nixlore.dev>
-References: <143213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.20.0 -> 5.21.0
+Date: Wed, 27 Oct 2021 19:42:05 +0000
+Message-ID: <143201.merged.1635363725@nixpkgs.nixlore.dev>
+In-Reply-To: <143201@nixpkgs.nixlore.dev>
+References: <143201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143213
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143201
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-21.05 as 0a6b8f9b69fc070146fa11d4976a2b71fad78e65.
