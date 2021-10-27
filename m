@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc11: 11.1.0 -> 11.2.0
-Date: Wed, 27 Oct 2021 06:01:27 +0000
-Message-ID: <142684.merged.1635314487@nixpkgs.nixlore.dev>
-In-Reply-To: <142684@nixpkgs.nixlore.dev>
-References: <142684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: 9.3.0 -> 9.4.0
+Date: Wed, 27 Oct 2021 06:01:50 +0000
+Message-ID: <142792.c952565439@nixpkgs.nixlore.dev>
+In-Reply-To: <142792@nixpkgs.nixlore.dev>
+References: <142792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142792#issuecomment-952565439
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 248990026b329a9729847ee746528b2fac62ae54.
+Care to elaborate why close this?  Or was it just accidental branch deletion?
