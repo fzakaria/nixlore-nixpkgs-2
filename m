@@ -1,31 +1,55 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron: mark versions <= 11 as EOL
-Date: Wed, 27 Oct 2021 11:23:57 +0000
-Message-ID: <143131.patch.ec8ccb1f428a@nixpkgs.nixlore.dev>
-In-Reply-To: <143131@nixpkgs.nixlore.dev>
-References: <143131@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_qbe:_2021-06-17_=E2=86=92_2021-10-26,_fix_on_darwin?=
+Date: Wed, 27 Oct 2021 11:27:05 +0000
+Message-ID: <143132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143131/commits/ec8ccb1f428a192d2bcfed1eb048a40cd1060a70
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143132
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fix check on darwin:
+```
+...
+double.ssa...                                /tmp/qbe.zzzz.s:28:19: error: unexpected token in '.section' directive
+.section .note.GNU-stack,"",@progbits
+                  ^
+[cc fail]
+...
+mandel.ssa...                                /tmp/qbe.zzzz.s:101:19: error: unexpected token in '.section' directive
+.section .note.GNU-stack,"",@progbits
+                  ^
+[cc fail]
+...
+2 test(s) failed!
+make: *** [Makefile:70: check] Error 2
+```
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index def103f6e567..cbbceba70248 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -28,7 +28,7 @@ let
-     maintainers = with maintainers; [ travisbhartwell manveru prusnak ];
-     platforms = [ "x86_64-darwin" "x86_64-linux" "i686-linux" "armv7l-linux" "aarch64-linux" ]
-       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ];
--    knownVulnerabilities = optional (versionOlder version "6.0.0") "Electron version ${version} is EOL";
-+    knownVulnerabilities = optional (versionOlder version "12.0.0") "Electron version ${version} is EOL";
-   };
- 
-   fetcher = vers: tag: hash: fetchurl {
+Test passed on linux and darwin:
+```
+$ nix build --print-build-logs .#qbe.tests.can-run-hello-world
+qbe-test-can-run-hello-world> One and one make 2!
+```
+
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143132
+base-commit: a90064443bc2aaed44d02aa170484d317cb130de
