@@ -1,137 +1,146 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python3Packages.django-prometheus: init at 2.1.0
-Date: Wed, 27 Oct 2021 09:52:07 +0000
-Message-ID: <143112.patch.109100544943@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python3Packages.django-redis: rename from django_redis
+Date: Wed, 27 Oct 2021 09:52:08 +0000
+Message-ID: <143112.patch.e75571d8887f@nixpkgs.nixlore.dev>
 In-Reply-To: <143112@nixpkgs.nixlore.dev>
 References: <143112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/109100544943d0c98def376bf5b7cdaa58b7150e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/e75571d8887fdfc8c5d4551700da0f47148f3887
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also partially enable tests.
 ---
- .../django-prometheus/default.nix             | 52 +++++++++++++++++++
- .../drop-untestable-database-backends.patch   | 38 ++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-prometheus/default.nix
- create mode 100644 pkgs/development/python-modules/django-prometheus/drop-untestable-database-backends.patch
+ .../python-modules/django-redis/default.nix   | 50 +++++++++++++++++++
+ .../python-modules/django_redis/default.nix   | 35 -------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 52 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-redis/default.nix
+ delete mode 100644 pkgs/development/python-modules/django_redis/default.nix
 
-diff --git a/pkgs/development/python-modules/django-prometheus/default.nix b/pkgs/development/python-modules/django-prometheus/default.nix
+diff --git a/pkgs/development/python-modules/django-redis/default.nix b/pkgs/development/python-modules/django-redis/default.nix
 new file mode 100644
-index 000000000000..bd97f2a73614
+index 000000000000..b578a016722b
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-prometheus/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/django-redis/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
-+, prometheus-client
-+, psycopg2
-+, pytest-django
++, pythonOlder
++, buildPythonPackage
++, django
++, redis
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-prometheus";
-+  version = "2.1.0";
++  pname = "django-redis";
++  version = "5.0.0";
 +  format = "setuptools";
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "korfuri";
-+    repo = pname;
++    owner = "jazzband";
++    repo = "django-redis";
 +    rev = version;
-+    sha256 = "1y1cmycc545xrys41jk8kia36hwnkwhkw26mlpfdjgb63vq30x1d";
++    sha256 = "1np10hfyg4aamlz7vav9fy80gynb1lhl2drqkbckr3gg1gbz6crj";
 +  };
 +
-+  patches = [
-+    ./drop-untestable-database-backends.patch
-+  ];
-+
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
++    sed -i '/-cov/d' setup.cfg
 +  '';
 +
 +  propagatedBuildInputs = [
-+    prometheus-client
++    django
++    redis
 +  ];
 +
 +  pythonImportsCheck = [
-+    "django_prometheus"
++    "django_redis"
 +  ];
 +
 +  checkInputs = [
-+    pytest-django
 +    pytestCheckHook
 +  ];
 +
++  disabledTestPaths = [
++    "tests/test_backend.py"  # django.core.exceptions.ImproperlyConfigured: Requested setting DJANGO_REDIS_SCAN_ITERSIZE, but settings are not configured.
++  ];
++
 +  meta = with lib; {
-+    description = "Django middlewares to monitor your application with Prometheus.io";
-+    homepage = "https://github.com/korfuri/django-prometheus";
-+    license = licenses.asl20;
++    description = "Full featured redis cache backend for Django";
++    homepage = "https://github.com/jazzband/django-redis";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/django-prometheus/drop-untestable-database-backends.patch b/pkgs/development/python-modules/django-prometheus/drop-untestable-database-backends.patch
-new file mode 100644
-index 000000000000..1e9e65060849
---- /dev/null
-+++ b/pkgs/development/python-modules/django-prometheus/drop-untestable-database-backends.patch
-@@ -0,0 +1,38 @@
-+diff --git a/django_prometheus/tests/end2end/testapp/settings.py b/django_prometheus/tests/end2end/testapp/settings.py
-+index 0630721..bd2190a 100644
-+--- a/django_prometheus/tests/end2end/testapp/settings.py
-++++ b/django_prometheus/tests/end2end/testapp/settings.py
-+@@ -53,33 +53,6 @@ DATABASES = {
-+         "ENGINE": "django_prometheus.db.backends.sqlite3",
-+         "NAME": "db.sqlite3",
-+     },
-+-    # Comment this to not test django_prometheus.db.backends.postgres.
-+-    "postgresql": {
-+-        "ENGINE": "django_prometheus.db.backends.postgresql",
-+-        "NAME": "postgres",
-+-        "USER": "postgres",
-+-        "PASSWORD": "",
-+-        "HOST": "localhost",
-+-        "PORT": "5432",
-+-    },
-+-    # Comment this to not test django_prometheus.db.backends.postgis.
-+-    "postgis": {
-+-        "ENGINE": "django_prometheus.db.backends.postgis",
-+-        "NAME": "postgis",
-+-        "USER": "postgres",
-+-        "PASSWORD": "",
-+-        "HOST": "localhost",
-+-        "PORT": "5432",
-+-    },
-+-    # Comment this to not test django_prometheus.db.backends.mysql.
-+-    "mysql": {
-+-        "ENGINE": "django_prometheus.db.backends.mysql",
-+-        "NAME": "django_prometheus_1",
-+-        "USER": "travis",
-+-        "PASSWORD": "",
-+-        "HOST": "localhost",
-+-        "PORT": "3306",
-+-    },
-+     # The following databases are used by test_db.py only
-+     "test_db_1": {
-+         "ENGINE": "django_prometheus.db.backends.sqlite3",
+diff --git a/pkgs/development/python-modules/django_redis/default.nix b/pkgs/development/python-modules/django_redis/default.nix
+deleted file mode 100644
+index 61101cc8a929..000000000000
+--- a/pkgs/development/python-modules/django_redis/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, fetchPypi
+-, buildPythonPackage
+-, mock
+-, django
+-, redis
+-, msgpack
+-}:
+-buildPythonPackage rec {
+-  pname = "django-redis";
+-  version = "5.0.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "048f665bbe27f8ff2edebae6aa9c534ab137f1e8fa7234147ef470df3f3aa9b8";
+-  };
+-
+-  propagatedBuildInputs = [
+-    django
+-    redis
+-    msgpack
+-  ];
+-
+-  # django.core.exceptions.ImproperlyConfigured: Requested setting DJANGO_REDIS_SCAN_ITERSIZE, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "django_redis" ];
+-
+-  meta = with lib; {
+-    description = "Full featured redis cache backend for Django";
+-    homepage = "https://github.com/niwibe/django-redis";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 9197d3f0d54c..5bfce49a82be 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -44,6 +44,7 @@ mapAliases ({
+   diff_cover = diff-cover; # added 2021-07-02
+   discogs_client = discogs-client; # added 2021-07-02
+   djangorestframework-jwt = drf-jwt; # added 2021-07-20
++  django_redis = django-redis; # added 2021-10-11
+   dns = dnspython; # added 2017-12-10
+   dogpile_cache = dogpile-cache; # added 2021-10-28
+   faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6bbef5681fcf..805417f1321b 100644
+index 805417f1321b..21fc58d00a95 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2169,6 +2169,8 @@ in {
+@@ -2179,7 +2179,7 @@ in {
  
-   django-postgresql-netfields = callPackage ../development/python-modules/django-postgresql-netfields { };
+   django-raster = callPackage ../development/python-modules/django-raster { };
  
-+  django-prometheus = callPackage ../development/python-modules/django-prometheus { };
-+
-   django-q = callPackage ../development/python-modules/django-q { };
+-  django_redis = callPackage ../development/python-modules/django_redis { };
++  django-redis = callPackage ../development/python-modules/django-redis { };
  
-   djangoql = callPackage ../development/python-modules/djangoql { };
+   django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
+ 
