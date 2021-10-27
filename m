@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] rustPlatform: add support for features
-Date: Wed, 27 Oct 2021 20:14:55 +0000
-Message-ID: <143069.c953274937@nixpkgs.nixlore.dev>
-In-Reply-To: <143069@nixpkgs.nixlore.dev>
-References: <143069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terranix: 2.3.0 -> 2.4.0
+Date: Wed, 27 Oct 2021 20:15:37 +0000
+Message-ID: <143156.merged.1635365737@nixpkgs.nixlore.dev>
+In-Reply-To: <143156@nixpkgs.nixlore.dev>
+References: <143156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069#issuecomment-953274937
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't hear an answer from the code owners in my last pr. since this is a feature instead of a breaking change, I merged it without their response
+Merged into master as b1ee09404ecf7999193a729220c3a08a07c9b96e.
