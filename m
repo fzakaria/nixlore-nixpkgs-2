@@ -1,19 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Wed, 27 Oct 2021 19:35:19 +0000
-Message-ID: <142301.r791060389@nixpkgs.nixlore.dev>
-In-Reply-To: <142301@nixpkgs.nixlore.dev>
-References: <142301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsq: 0.3.5 -> 1.2.1
+Date: Wed, 27 Oct 2021 20:21:52 +0000
+Message-ID: <142283.rc737816110@nixpkgs.nixlore.dev>
+In-Reply-To: <142283.rc734030562@nixpkgs.nixlore.dev>
+References: <142283@nixpkgs.nixlore.dev> <142283.rc734030562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#pullrequestreview-791060389
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142283#discussion_r737816110
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel too qualified to give a go/no go for this python related PR, but in general I guess this is good.
+> diff --git a/pkgs/servers/nsq/default.nix b/pkgs/servers/nsq/default.nix
+> @@ -1,18 +1,26 @@
+> [...]
+> +  excludedPackages = [ "bench" ];
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://nsq.io/";
+> +    description = "A realtime distributed messaging platform";
+> +    changelog = "https://github.com/nsqio/nsq/raw/v${version}/ChangeLog.md";
 
-I did test cairosvg by cross-compiling for aarch64-multiplatform (`nix-build -A pkgsCross.aarch64-multiplatform.python39Packages.cairosvg`), running `qemu-aarch64 <path/to/aarch64/python39> ./result/bin/.cairosvg-wrapped <example svg> -o aarch64.pdf`, which did produce a valid PDF.
-
-So it seems like this does lead to cairosvg working properly when running through an emulator, giving good confidence that this is in the right direction. For the details, I'm not sure.
+packages need to have maintainers https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?plain=1#L41
