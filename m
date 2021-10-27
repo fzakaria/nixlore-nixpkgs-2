@@ -1,146 +1,103 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.django-redis: rename from django_redis
-Date: Wed, 27 Oct 2021 09:52:08 +0000
-Message-ID: <143112.patch.e75571d8887f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.django-rq: init at 2.4.1
+Date: Wed, 27 Oct 2021 09:52:09 +0000
+Message-ID: <143112.patch.c9881f424e45@nixpkgs.nixlore.dev>
 In-Reply-To: <143112@nixpkgs.nixlore.dev>
 References: <143112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/e75571d8887fdfc8c5d4551700da0f47148f3887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/c9881f424e45758871ec44bb77df046bd3096840
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also partially enable tests.
 ---
- .../python-modules/django-redis/default.nix   | 50 +++++++++++++++++++
- .../python-modules/django_redis/default.nix   | 35 -------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 52 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-redis/default.nix
- delete mode 100644 pkgs/development/python-modules/django_redis/default.nix
+ .../python-modules/django-rq/default.nix      | 43 +++++++++++++++++++
+ .../python-modules/svgwrite/default.nix       |  4 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 47 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-rq/default.nix
 
-diff --git a/pkgs/development/python-modules/django-redis/default.nix b/pkgs/development/python-modules/django-redis/default.nix
+diff --git a/pkgs/development/python-modules/django-rq/default.nix b/pkgs/development/python-modules/django-rq/default.nix
 new file mode 100644
-index 000000000000..b578a016722b
+index 000000000000..18a6808a21ef
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-redis/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/django-rq/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
-+, fetchFromGitHub
-+, pythonOlder
 +, buildPythonPackage
++, isPy27
++, fetchFromGitHub
 +, django
 +, redis
-+, pytestCheckHook
++, rq
++, sentry-sdk
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-redis";
-+  version = "5.0.0";
++  pname = "django-rq";
++  version = "2.4.1";
 +  format = "setuptools";
-+  disabled = pythonOlder "3.6";
++  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = "django-redis";
-+    rev = version;
-+    sha256 = "1np10hfyg4aamlz7vav9fy80gynb1lhl2drqkbckr3gg1gbz6crj";
++    owner = "rq";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1dy3mhj60xlqy7f65zh80sqn6qywsp697r6yy3jcl5wmwizzhybr";
 +  };
-+
-+  postPatch = ''
-+    sed -i '/-cov/d' setup.cfg
-+  '';
 +
 +  propagatedBuildInputs = [
 +    django
 +    redis
++    rq
++    sentry-sdk
 +  ];
 +
 +  pythonImportsCheck = [
-+    "django_redis"
++    "django_rq"
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_backend.py"  # django.core.exceptions.ImproperlyConfigured: Requested setting DJANGO_REDIS_SCAN_ITERSIZE, but settings are not configured.
-+  ];
++  doCheck = false; # require redis-server
 +
 +  meta = with lib; {
-+    description = "Full featured redis cache backend for Django";
-+    homepage = "https://github.com/jazzband/django-redis";
-+    license = licenses.bsd3;
++    description = "Simple app that provides django integration for RQ (Redis Queue)";
++    homepage = "https://github.com/rq/django-rq";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/django_redis/default.nix b/pkgs/development/python-modules/django_redis/default.nix
-deleted file mode 100644
-index 61101cc8a929..000000000000
---- a/pkgs/development/python-modules/django_redis/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib
--, fetchPypi
--, buildPythonPackage
--, mock
--, django
--, redis
--, msgpack
--}:
--buildPythonPackage rec {
--  pname = "django-redis";
--  version = "5.0.0";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "048f665bbe27f8ff2edebae6aa9c534ab137f1e8fa7234147ef470df3f3aa9b8";
--  };
--
--  propagatedBuildInputs = [
--    django
--    redis
--    msgpack
--  ];
--
--  # django.core.exceptions.ImproperlyConfigured: Requested setting DJANGO_REDIS_SCAN_ITERSIZE, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
--  doCheck = false;
--
--  pythonImportsCheck = [ "django_redis" ];
--
--  meta = with lib; {
--    description = "Full featured redis cache backend for Django";
--    homepage = "https://github.com/niwibe/django-redis";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9197d3f0d54c..5bfce49a82be 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -44,6 +44,7 @@ mapAliases ({
-   diff_cover = diff-cover; # added 2021-07-02
-   discogs_client = discogs-client; # added 2021-07-02
-   djangorestframework-jwt = drf-jwt; # added 2021-07-20
-+  django_redis = django-redis; # added 2021-10-11
-   dns = dnspython; # added 2017-12-10
-   dogpile_cache = dogpile-cache; # added 2021-10-28
-   faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
+diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
+index 7799583f8dcf..4d30db35cce0 100644
+--- a/pkgs/development/python-modules/svgwrite/default.nix
++++ b/pkgs/development/python-modules/svgwrite/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "svgwrite";
+-  version = "1.4";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mozman";
+     repo = "svgwrite";
+     rev = "v${version}";
+-    sha256 = "15xjz5b4dw1sg3a5k4wmzky4h5v1n937id8vl6hha1a2xj42z2s5";
++    sha256 = "sha256-d//ZUFb5yj51uD1fb6yJJROaQ2MLyfA3Pa84TblqLNk=";
+   };
+ 
+   # svgwrite requires Python 3.6 or newer
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 805417f1321b..21fc58d00a95 100644
+index 21fc58d00a95..2d167d74c63d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2179,7 +2179,7 @@ in {
- 
-   django-raster = callPackage ../development/python-modules/django-raster { };
- 
--  django_redis = callPackage ../development/python-modules/django_redis { };
-+  django-redis = callPackage ../development/python-modules/django-redis { };
+@@ -2183,6 +2183,8 @@ in {
  
    django-rest-auth = callPackage ../development/python-modules/django-rest-auth { };
  
++  django-rq = callPackage ../development/python-modules/django-rq { };
++
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
+ 
+   djangorestframework-simplejwt = callPackage ../development/python-modules/djangorestframework-simplejwt { };
