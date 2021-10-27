@@ -1,17 +1,76 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add muc_max_occupants and muc_access_whitelist to prosody or jitsi
-Date: Tue, 26 Oct 2021 03:01:24 +0000
-Message-ID: <123653.c951513508@nixpkgs.nixlore.dev>
-In-Reply-To: <123653@nixpkgs.nixlore.dev>
-References: <123653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: use libwebsockets 4.x
+Date: Wed, 27 Oct 2021 20:23:12 +0000
+Message-ID: <123917.c953280946@nixpkgs.nixlore.dev>
+In-Reply-To: <123917@nixpkgs.nixlore.dev>
+References: <123917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123653#issuecomment-951513508
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123917#issuecomment-953280946
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current we do not expose any Prosody configuration, all is defined dynamic at https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/services/web-apps/jitsi-meet.nix#L157, for this we're going to need to add a few options to configure Prosody, also we need to make sure that these plugins is available as part of Jitsi base plugins.
+Fixed and tested with the following:
 
-I can take a look as soon as I have some free time as I have some XP with Jitsi.
+# Server
+
+```sh
+mosquitto -c mosquitto.conf -v
+```
+
+## mosquitto.conf
+
+```
+log_type debug
+listener 9001
+protocol websockets
+
+listener 1883
+protocol mqtt
+
+allow_anonymous true
+```
+
+# mqtt websockets client
+
+```python
+
+#!/usr/bin/env python3
+
+import paho.mqtt.client as mqtt
+
+# The callback for when the client receives a CONNACK response from the server.
+def on_connect(client, userdata, flags, rc):
+    print("Connected with result code "+str(rc))
+
+    # Subscribing in on_connect() means that if we lose the connection and
+    # reconnect then subscriptions will be renewed.
+    client.subscribe("$SYS/#")
+    client.publish("bla/bla", payload="information")
+
+# The callback for when a PUBLISH message is received from the server.
+def on_message(client, userdata, msg):
+    print(msg.topic+" "+str(msg.payload))
+
+client = mqtt.Client(transport='websockets')
+client.on_connect = on_connect
+client.on_message = on_message
+
+client.connect("localhost", 9001, 60)
+
+# Blocking call that processes network traffic, dispatches callbacks and
+# handles reconnecting.
+# Other loop*() functions are available that give a threaded interface and a
+# manual interface.
+client.loop_forever()
+```
+
+# Listener
+
+```sh
+mosquitto_sub -h localhost -t bla/bla
+```
+
+Seems to be working fine with that!
