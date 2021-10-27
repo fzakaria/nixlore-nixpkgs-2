@@ -1,15 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: add new configuration options
-Date: Wed, 27 Oct 2021 13:55:04 +0000
-Message-ID: <142654.c952955871@nixpkgs.nixlore.dev>
-In-Reply-To: <142654@nixpkgs.nixlore.dev>
-References: <142654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_android-studio-canary:_2021.2.1.1_=E2=86=92_202?= =?utf-8?q?1.2.1.2?=
+Date: Wed, 27 Oct 2021 14:31:12 +0000
+Message-ID: <142808.merged.1635345072@nixpkgs.nixlore.dev>
+In-Reply-To: <142808@nixpkgs.nixlore.dev>
+References: <142808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142654#issuecomment-952955871
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142808
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eyJhb @Ma27 Not sure who to ping here, but this PR builds on #141477. I started adding some remaining configuration options, mainly for service discovery options. Some are still missing, but preliminary feedback would be appreciated.
+Merged into master as 167a04d522b68d667f65b2d490c112dffb974c58.
