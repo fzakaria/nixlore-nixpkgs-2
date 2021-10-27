@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php74Extensions.blackfire: 1.67.0 -> 1.69.0
-Date: Wed, 27 Oct 2021 19:01:00 +0000
-Message-ID: <143155.merged.1635361260@nixpkgs.nixlore.dev>
-In-Reply-To: <143155@nixpkgs.nixlore.dev>
-References: <143155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
+Date: Wed, 27 Oct 2021 19:03:27 +0000
+Message-ID: <143160.rc737763607@nixpkgs.nixlore.dev>
+In-Reply-To: <143160.rc737756136@nixpkgs.nixlore.dev>
+References: <143160@nixpkgs.nixlore.dev> <143160.rc737756136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143155
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737763607
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b292375bf37c7b37a3b0d1a53fc9a3e41eb323.
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +      perlPackages.GlibObjectIntrospection
+> +      perlPackages.Gtk3
+> +      perlPackages.LocaleGettext
+> +      perlPackages.PerlMagick
+> +      perlPackages.TextCSV
+> +      perlPackages.XMLParser
+> +      perlPackages.XMLSimple
+> +      perlPackages.XMLWriter
+
+I'm not sure how to do that, sorry. Can you give a short example?
