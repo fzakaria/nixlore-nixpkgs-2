@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schmensch" <schmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-iam-logging: 0.2.0 -> 1.0.0
-Date: Wed, 27 Oct 2021 17:18:16 +0000
-Message-ID: <143192.patch.ae9e696eaed2@nixpkgs.nixlore.dev>
-In-Reply-To: <143192@nixpkgs.nixlore.dev>
-References: <143192@nixpkgs.nixlore.dev>
+Subject: Wrong license for multimc package
+Date: Wed, 27 Oct 2021 17:20:43 +0000
+Message-ID: <143193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143192/commits/ae9e696eaed22bff9c2463da2dd203ce29d17562
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143193
+X-GitHub-Login: schmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-iam-logging/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-index d461392705f2..7b5484065922 100644
---- a/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam-logging/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iam-logging";
--  version = "0.2.0";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3d4fb605d2611586a66d16d02803fcb306331f21351b16497ee8c40753be3a27";
-+    sha256 = "4ac688593279c48d7863f0a90457202ff9b235e3ee8862498e8a5b8f867cc137";
-   };
- 
-   propagatedBuildInputs = [
+The multimc package has the wrong license, it's not GPLv2, but Apache 2.0.
+
+These licenses are not compatible with each other.
+
+### Steps to reproduce
+
+Check the multimc license on search.nixos.org.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.75, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.11pre324423.34ad3ffe08a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143193
