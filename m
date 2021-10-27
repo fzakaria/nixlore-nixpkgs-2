@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Wed, 27 Oct 2021 13:13:10 +0000
-Message-ID: <140792.r790614783@nixpkgs.nixlore.dev>
-In-Reply-To: <140792@nixpkgs.nixlore.dev>
-References: <140792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.20 -> 2.0.22
+Date: Wed, 27 Oct 2021 15:31:15 +0000
+Message-ID: <141025.c953046361@nixpkgs.nixlore.dev>
+In-Reply-To: <141025@nixpkgs.nixlore.dev>
+References: <141025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#pullrequestreview-790614783
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141025#issuecomment-953046361
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picking nits. Otherwise lgtm.
+Ah, the issue is one we've come across in the past... There are too many statuses on one commit, which GH doesn't like. If you force-push, that will fix it for real.
