@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terranix: 2.3.0 -> 2.4.0
-Date: Wed, 27 Oct 2021 20:15:37 +0000
-Message-ID: <143156.merged.1635365737@nixpkgs.nixlore.dev>
-In-Reply-To: <143156@nixpkgs.nixlore.dev>
-References: <143156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gprof2dot: 2019.11.30 -> 2021.02.21
+Date: Wed, 27 Oct 2021 20:16:43 +0000
+Message-ID: <143220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143220
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ee09404ecf7999193a729220c3a08a07c9b96e.
+Also add graphviz as runtime dependency, and change tests to test script in $out
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143220
+base-commit: 0347bd401951eff34b257ee5407f6f9470bb0788
