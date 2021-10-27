@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: use system certificates to fix letsencrypt
-Date: Wed, 27 Oct 2021 12:45:43 +0000
-Message-ID: <143125.r790584955@nixpkgs.nixlore.dev>
-In-Reply-To: <143125@nixpkgs.nixlore.dev>
-References: <143125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] rustPlatform: add support for features
+Date: Wed, 27 Oct 2021 12:45:48 +0000
+Message-ID: <143069.c952889597@nixpkgs.nixlore.dev>
+In-Reply-To: <143069@nixpkgs.nixlore.dev>
+References: <143069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143125#pullrequestreview-790584955
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069#issuecomment-952889597
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+It generally looks good giving it a scan, but the rust documentation in the nixpkgs manual will need updating
