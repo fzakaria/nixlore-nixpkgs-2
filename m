@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package Request]: ThiefMD: Markdown editor with blog export and prose correction
-Date: Tue, 26 Oct 2021 14:14:45 +0000
-Message-ID: <131679.closed.1635257685@nixpkgs.nixlore.dev>
-In-Reply-To: <131679@nixpkgs.nixlore.dev>
-References: <131679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multimc: don't re-distribute package
+Date: Wed, 27 Oct 2021 19:06:32 +0000
+Message-ID: <132008.c953227523@nixpkgs.nixlore.dev>
+In-Reply-To: <132008@nixpkgs.nixlore.dev>
+References: <132008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/131679
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132008#issuecomment-953227523
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR #143212 for `release-21.05`.
