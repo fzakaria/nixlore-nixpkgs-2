@@ -1,35 +1,43 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dunst: patch to fix double free / avoid core dump
-Date: Wed, 27 Oct 2021 11:56:38 +0000
-Message-ID: <143138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dunst: patch to fix double free / avoid core dump
+Date: Wed, 27 Oct 2021 11:56:39 +0000
+Message-ID: <143138.patch.d8bd500bac23@nixpkgs.nixlore.dev>
+In-Reply-To: <143138@nixpkgs.nixlore.dev>
+References: <143138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143138/commits/d8bd500bac2373c0f3ac8d1f329748795d7e83d2
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fix https://github.com/NixOS/nixpkgs/issues/143043
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143138
-base-commit: f0e1f4d052071703f8fcfbf4f94f041b603922af
+ pkgs/applications/misc/dunst/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+index 35e5d59171a5..67753b6e3710 100644
+--- a/pkgs/applications/misc/dunst/default.nix
++++ b/pkgs/applications/misc/dunst/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, makeWrapper
++{ stdenv, lib, fetchFromGitHub, makeWrapper, fetchpatch
+ , pkg-config, which, perl, libXrandr
+ , cairo, dbus, systemd, gdk-pixbuf, glib, libX11, libXScrnSaver
+ , wayland, wayland-protocols
+@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-BWbvGetXXCXbfPRY+u6gEfzBmX8PLSnI6a5vfCByiC0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # fixes double free (https://github.com/dunst-project/dunst/issues/957)
++      url = "https://github.com/dunst-project/dunst/commit/dc8efbbaff0e9ba881fa187a01bfe5c033fbdcf9.patch";
++      sha256 = "sha256-xuODOFDP9Eqr3g8OtNnaMmTihhurfj2NLeZPr0TF4vY=";
++    })
++  ];
++
+   nativeBuildInputs = [ perl pkg-config which systemd makeWrapper ];
+ 
+   buildInputs = [
