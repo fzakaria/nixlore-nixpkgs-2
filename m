@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dunst: regression from #142716
-Date: Wed, 27 Oct 2021 11:56:59 +0000
-Message-ID: <143043.c952848009@nixpkgs.nixlore.dev>
-In-Reply-To: <143043@nixpkgs.nixlore.dev>
-References: <143043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxQuic: 404de224517e -> 6d1488b62dc5
+Date: Wed, 27 Oct 2021 12:24:54 +0000
+Message-ID: <143051.merged.1635337494@nixpkgs.nixlore.dev>
+In-Reply-To: <143051@nixpkgs.nixlore.dev>
+References: <143051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143043#issuecomment-952848009
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143051
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proper pr is here: https://github.com/NixOS/nixpkgs/pull/143138
+Merged into master as f0e1f4d052071703f8fcfbf4f94f041b603922af.
