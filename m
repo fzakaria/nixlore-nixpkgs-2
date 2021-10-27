@@ -1,23 +1,34 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
-Date: Wed, 27 Oct 2021 18:52:40 +0000
-Message-ID: <143097.rc737756214@nixpkgs.nixlore.dev>
-In-Reply-To: <143097.rc737739686@nixpkgs.nixlore.dev>
-References: <143097@nixpkgs.nixlore.dev> <143097.rc737739686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
+Date: Wed, 27 Oct 2021 18:52:55 +0000
+Message-ID: <143160.rc737756366@nixpkgs.nixlore.dev>
+In-Reply-To: <143160.patch.5b3e4e540843@nixpkgs.nixlore.dev>
+References: <143160@nixpkgs.nixlore.dev> <143160.patch.5b3e4e540843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#discussion_r737756214
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737756366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -29,7 +29,7 @@ stdenv.mkDerivation (rec {
->      sha256 = "sha256-zjCs30pBvFuzDdlV6eqnX6IWtOPesIiJ7TJDPHs7l84=";
->    };
->  
-> -  patches = [ ./fix-chmod-exit-code.patch ]
-> +  patches = [ ./fix-chmod-exit-code.patch ./disable-seek-hole.patch ]
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Create and manage multiple choice questionnaires with automated marking.";
+> +    longDescription = ''
+> +Create, manage and mark multiple-choice questionnaires.
+> +auto-multiple-choice features automated or manual formatting with
+> +LaTeX, shuffling of questions and answers and automated marking using
+> +Optical Mark Recognition.
 
-Not see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=51433 which contains more  info?
+```suggestion
+      Create, manage and mark multiple-choice questionnaires.
+      auto-multiple-choice features automated or manual formatting with
+      LaTeX, shuffling of questions and answers and automated marking using
+      Optical Mark Recognition.
+```
+
+Please run nixpkgs-fmt on the file.
