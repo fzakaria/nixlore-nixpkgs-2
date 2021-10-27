@@ -1,16 +1,29 @@
 From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nixos/openldap: refactor the openldap module to make it safer and more versatile
-Date: Wed, 27 Oct 2021 02:04:06 +0000
-Message-ID: <141240.c952472561@nixpkgs.nixlore.dev>
-In-Reply-To: <141240@nixpkgs.nixlore.dev>
-References: <141240@nixpkgs.nixlore.dev>
+Date: Wed, 27 Oct 2021 02:29:53 +0000
+Message-ID: <141240.rc737055593@nixpkgs.nixlore.dev>
+In-Reply-To: <141240.rc734001688@nixpkgs.nixlore.dev>
+References: <141240@nixpkgs.nixlore.dev> <141240.rc734001688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#issuecomment-952472561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141240#discussion_r737055593
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't think it's a good idea to put the OLC database in `/etc`. If we *really* need a read-only configuration, we could just use a derivation to build it. Putting things in `/etc` just feels.. awkward. Afaik, the reason for most of the programs that write their configuration to `/etc` to do so is that they support hot reloading (which is not possible without putting the configuration file in a fixed location).
-And I would argue that read-only configuration provides no obvious benefits and complicates the design of the module (thus reducing the maintainability). Putting the OLC database in `/var` works and is definitely simpler. And it's not like there's no precedence of putting configuration file in `/var` -- the PostgreSQL module does this as well.
+> diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+> @@ -273,41 +288,34 @@ in {
+> [...]
+>          ${openldap}/bin/slaptest -u -F ${lib.escapeShellArg configDir}
+>        '';
+>        serviceConfig = {
+> +        User = cfg.user;
+> +        Group = cfg.group;
+>          ExecStart = lib.escapeShellArgs ([
+> -          "${openldap}/libexec/slapd" "-u" cfg.user "-g" cfg.group "-F" configDir
+> +          "${openldap}/libexec/slapd" "-d" "0" "-F" configDir
+
+> The issue is with starting dependencies - for example, if using kerberos with openldap as the backend. Then, kerberos will start too soon, and fail to come up because openldap is not accepting connections. I'm pretty sure that was the combination that caused problems last time, so I don't think this is possible right now.
+
+Good to know. In that case I think it's definitely better to use `forking` instead of `simple`.
