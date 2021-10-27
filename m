@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-automl: 2.5.0 -> 2.5.1
-Date: Wed, 27 Oct 2021 18:16:20 +0000
-Message-ID: <143200.merged.1635358580@nixpkgs.nixlore.dev>
-In-Reply-To: <143200@nixpkgs.nixlore.dev>
-References: <143200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
+Date: Wed, 27 Oct 2021 18:18:06 +0000
+Message-ID: <143097.c953191395@nixpkgs.nixlore.dev>
+In-Reply-To: <143097@nixpkgs.nixlore.dev>
+References: <143097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-953191395
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e536477d63d8e3dbf16bfb47bab273f657f1620d.
+I was wondering why my build server was  having is issues:
+
+```
+sudo zpool status -v nixstore
+  pool: nixstore
+...
+errors: Permanent errors have been detected in the following files:
+
+        /nix/store/.links
+        
+$ ls /nix/store/.links
+"/nix/store/.links": Invalid exchange (os error 52)
+```
+
+I've disabled auto-optimise for now. But if I want to re-enable it I would have to destroy that pool
