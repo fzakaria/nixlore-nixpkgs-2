@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gprof2dot: 2019.11.30 -> 2021.02.21
-Date: Wed, 27 Oct 2021 20:56:19 +0000
-Message-ID: <143220.rc737840555@nixpkgs.nixlore.dev>
-In-Reply-To: <143220.patch.bad7bebae463@nixpkgs.nixlore.dev>
-References: <143220@nixpkgs.nixlore.dev> <143220.patch.bad7bebae463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
+Date: Wed, 27 Oct 2021 20:58:13 +0000
+Message-ID: <143160.rc737841809@nixpkgs.nixlore.dev>
+In-Reply-To: <143160.rc737836414@nixpkgs.nixlore.dev>
+References: <143160@nixpkgs.nixlore.dev> <143160.rc737836414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143220#discussion_r737840555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737841809
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gprof2dot/default.nix b/pkgs/development/python-modules/gprof2dot/default.nix
-> @@ -1,18 +1,35 @@
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -0,0 +1,166 @@
 > [...]
->      repo = "gprof2dot";
->      rev = version;
-> -    sha256 = "1nw4cfwimd0djarw4wc756q095xir78js8flmycg6g7sl3l6p27s";
-> +    sha256 = "1jjhsjf5fdi1fkn7mvhnzkh6cynl8gcjrygd3cya5mmda3akhzic";
->    };
->  
-> +  # Needed so graphviz is on the path at runtime
-> +  propagatedBuildInputs = [ graphviz ];
+> +    "METAINFODIR=/share/metainfo"
+> +    "ICONSDIR=/share/auto-multiple-choice/icons"
+> +    "APPICONDIR=/share/icons/hicolor"
+> +    "LOCALEDIR=/share/locale"
+> +    "MODELSDIR=/share/auto-multiple-choice/models"
+> +    "DOCDIR=/share/doc/auto-multiple-choice"
+> +    "SHARED_MIMEINFO_DIR=/share/mime/packages"
+> +    "LANG_GTKSOURCEVIEW_DIR=/share/gtksourceview-4/language-specs"
 
-Why not use makeWrapper?
+I'm afraid so. The makefile is quite primitive, and doesn't support $PREFIX or anything more sophisticated than $DESTDIR. This list comes from [here](https://gitlab.com/jojo_boulix/auto-multiple-choice/-/blob/master/Makefile.conf#L33-68), all I've done is systematically removing the /usr prefix. 
+
+Another possible solution would be to include [Makefile-portable.conf](https://gitlab.com/jojo_boulix/auto-multiple-choice/-/blob/master/Makefile-portable.conf), maybe by patching `Makefile`, but I don't know if it's such a good idea.
