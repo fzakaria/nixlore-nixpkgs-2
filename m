@@ -1,38 +1,33 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] coreboot-toolchain: Rework and update to latest release
-Date: Wed, 27 Oct 2021 23:47:57 +0000
-Message-ID: <143248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] coreboot-toolchain: Disable fetching of submodules
+Date: Wed, 27 Oct 2021 23:47:58 +0000
+Message-ID: <143248.patch.4e75ca5bae03@nixpkgs.nixlore.dev>
+In-Reply-To: <143248@nixpkgs.nixlore.dev>
+References: <143248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143248/commits/4e75ca5bae03449edc4915c8b78267976d719d6e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* Disable fetching of the submodules
-* Rework update script
-* Update to latest release
-* Improve reproducibility
+Submodules are not needed. Thus, disable fetching of the submodules.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143248
-base-commit: 93a0ff08d8aebde098abf48033aaefb2c14e7f14
+ pkgs/development/tools/misc/coreboot-toolchain/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+index fc8277625a9d..5c64a4cc6dd6 100644
+--- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
++++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
+@@ -11,6 +11,7 @@ stdenvNoCC.mkDerivation rec {
+     url = "https://review.coreboot.org/coreboot";
+     rev = version;
+     sha256 = "00xr74yc0kj9rrqa1a8b7bih865qlp9i4zs67ysavkfrjrwwssxm";
++    fetchSubmodules = false;
+   };
+ 
+   nativeBuildInputs = [ bison curl git perl ];
