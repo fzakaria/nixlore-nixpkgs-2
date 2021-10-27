@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove toplevel `system` attr
-Date: Wed, 27 Oct 2021 04:52:51 +0000
-Message-ID: <142616.c952536936@nixpkgs.nixlore.dev>
-In-Reply-To: <142616@nixpkgs.nixlore.dev>
-References: <142616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc11: 11.1.0 -> 11.2.0
+Date: Wed, 27 Oct 2021 06:01:27 +0000
+Message-ID: <142684.merged.1635314487@nixpkgs.nixlore.dev>
+In-Reply-To: <142684@nixpkgs.nixlore.dev>
+References: <142684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142616#issuecomment-952536936
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142684
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into staging as 248990026b329a9729847ee746528b2fac62ae54.
