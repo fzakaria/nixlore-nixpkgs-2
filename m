@@ -1,100 +1,59 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] rustPlatform: add support for features
-Date: Wed, 27 Oct 2021 03:12:05 +0000
-Message-ID: <143069.patch.5a08a28803d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ncspot: use buildFeatures
+Date: Wed, 27 Oct 2021 03:12:06 +0000
+Message-ID: <143069.patch.007c379becf8@nixpkgs.nixlore.dev>
 In-Reply-To: <143069@nixpkgs.nixlore.dev>
 References: <143069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069/commits/5a08a28803d56b241e8f8d693ba6d8f9dbafe847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069/commits/007c379becf8001728d56dd9bb45ac32194bb316
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/default.nix               | 12 ++++++++++++
- pkgs/build-support/rust/hooks/cargo-build-hook.sh | 10 ++++++++++
- pkgs/build-support/rust/hooks/cargo-check-hook.sh | 11 ++++++++++-
- 3 files changed, 32 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/ncspot/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 3d7057dd7d97..2cfd8d172869 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -36,6 +36,10 @@
- , cargoLock ? null
- , cargoVendorDir ? null
- , checkType ? buildType
-+, buildNoDefaultFeatures ? false
-+, checkNoDefaultFeatures ? buildNoDefaultFeatures
-+, buildFeatures ? [ ]
-+, checkFeatures ? buildFeatures
- , depsExtraArgs ? {}
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+index d37cec15ffcb..29a244f19d7a 100644
+--- a/pkgs/applications/audio/ncspot/default.nix
++++ b/pkgs/applications/audio/ncspot/default.nix
+@@ -5,13 +5,6 @@
+ , withMPRIS ? false, dbus ? null
+ }:
  
- # Toggles whether a custom sysroot is created when the target is a .json file.
-@@ -103,6 +107,14 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoLock" ]) // lib.o
+-let
+-  features = [ "cursive/pancurses-backend" ]
+-    ++ lib.optional withALSA "alsa_backend"
+-    ++ lib.optional withPulseAudio "pulseaudio_backend"
+-    ++ lib.optional withPortAudio "portaudio_backend"
+-    ++ lib.optional withMPRIS "mpris";
+-in
+ rustPlatform.buildRustPackage rec {
+   pname = "ncspot";
+   version = "0.9.0";
+@@ -25,8 +18,6 @@ rustPlatform.buildRustPackage rec {
  
-   cargoCheckType = checkType;
+   cargoSha256 = "0sdbba32f56z2q7kha5fxw2f00hikbz9sf4zl4wfl2i9b13j7mj0";
  
-+  cargoBuildNoDefaultFeatures = buildNoDefaultFeatures;
-+
-+  cargoCheckNoDefaultFeatures = checkNoDefaultFeatures;
-+
-+  cargoBuildFeatures = buildFeatures;
-+
-+  cargoCheckFeatures = checkFeatures;
-+
-   patchRegistryDeps = ./patch-registry-deps;
+-  cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
+-
+   nativeBuildInputs = [ pkg-config ];
  
-   nativeBuildInputs = nativeBuildInputs ++ [
-diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-index c10120c5aa19..54ed765012b9 100644
---- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-@@ -13,6 +13,14 @@ cargoBuildHook() {
-         cargoBuildProfileFlag="--${cargoBuildType}"
-     fi
+   buildInputs = [ ncurses openssl ]
+@@ -36,6 +27,13 @@ rustPlatform.buildRustPackage rec {
+     ++ lib.optional withPortAudio portaudio
+     ++ lib.optional withMPRIS dbus;
  
-+    if [ -n "${cargoBuildNoDefaultFeatures-}" ]; then
-+        cargoBuildNoDefaultFeaturesFlag=--no-default-features
-+    fi
++  buildNoDefaultFeatures = true;
++  buildFeatures = [ "cursive/pancurses-backend" ]
++    ++ lib.optional withALSA "alsa_backend"
++    ++ lib.optional withPulseAudio "pulseaudio_backend"
++    ++ lib.optional withPortAudio "portaudio_backend"
++    ++ lib.optional withMPRIS "mpris";
 +
-+    if [ -n "${cargoBuildFeatures-}" ]; then
-+        cargoBuildFeaturesFlag="--features=${cargoBuildFeatures// /,}"
-+    fi
-+
-     (
-     set -x
-     env \
-@@ -24,6 +32,8 @@ cargoBuildHook() {
-         --target @rustTargetPlatformSpec@ \
-         --frozen \
-         ${cargoBuildProfileFlag} \
-+        ${cargoBuildNoDefaultFeaturesFlag} \
-+        ${cargoBuildFeaturesFlag} \
-         ${cargoBuildFlags}
-     )
+   doCheck = false;
  
-diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-index 8a8e434f0ff6..57fc2779cfe9 100644
---- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
-@@ -20,7 +20,16 @@ cargoCheckHook() {
-         cargoCheckProfileFlag="--${cargoCheckType}"
-     fi
- 
--    argstr="${cargoCheckProfileFlag} --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}";
-+    if [ -n "${cargoCheckNoDefaultFeatures-}" ]; then
-+        cargoCheckNoDefaultFeaturesFlag=--no-default-features
-+    fi
-+
-+    if [ -n "${cargoCheckFeatures-}" ]; then
-+        cargoCheckFeaturesFlag="--features=${cargoCheckFeatures// /,}"
-+    fi
-+
-+    argstr="${cargoCheckProfileFlag} ${cargoCheckNoDefaultFeaturesFlag} ${cargoCheckFeaturesFlag}
-+        --target @rustTargetPlatformSpec@ --frozen ${cargoTestFlags}"
- 
-     (
-         set -x
+   meta = with lib; {
