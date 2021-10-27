@@ -1,29 +1,15 @@
-From: "stefanDeveloper" <stefanDeveloper@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Threema for Desktop
-Date: Wed, 27 Oct 2021 14:25:06 +0000
-Message-ID: <143169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsidplayfp: 2.2.2 -> 2.3.0
+Date: Wed, 27 Oct 2021 14:28:34 +0000
+Message-ID: <143118.merged.1635344914@nixpkgs.nixlore.dev>
+In-Reply-To: <143118@nixpkgs.nixlore.dev>
+References: <143118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143169
-X-GitHub-Login: stefanDeveloper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143118
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Like Telegram Desktop, it would be cool to have Threema Desktop to send messages.
-
-**Metadata**
-
-* homepage URL: https://threema.ch/en/
-* source URL: https://github.com/threema-ch/threema-web-electron
-* license: GNU
-* platforms:
-
-| OS      | Package Type | $TARGET_OS | $TARGET_DIST | $TARGET_PKG       |
-| ------- | ------------ | ---------- | ------------ | ----------------- |
-| Linux   | DEB          | linux-deb  | linux:deb    | linux:deb         |
-| Linux   | RPM          | linux-deb  | linux:rpm    | linux:rpm         |
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143169
+Merged into master as 5001435332c44d59d31513773fef644a2ccfc1c9.
