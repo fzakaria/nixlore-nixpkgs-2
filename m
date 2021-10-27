@@ -1,54 +1,32 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] modules: Add visible = "shallow" to hide only sub-options
-Date: Wed, 27 Oct 2021 18:49:37 +0000
-Message-ID: <143207.patch.64dfd983df61@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/eval-config.nix: Expose type
+Date: Wed, 27 Oct 2021 18:49:38 +0000
+Message-ID: <143207.patch.22584ce6675f@nixpkgs.nixlore.dev>
 In-Reply-To: <143207@nixpkgs.nixlore.dev>
 References: <143207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207/commits/64dfd983df61d9c427ac01d0d25b8d2f26b4c3d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207/commits/22584ce6675fdabd14fd71f7ce8021cd14facf05
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also works for (pkgs.nixos {}).type.
 ---
- lib/options.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/lib/eval-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/options.nix b/lib/options.nix
-index b3164181312e..5d52f065af08 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -74,7 +74,7 @@ rec {
-     apply ? null,
-     # Whether the option is for NixOS developers only.
-     internal ? null,
--    # Whether the option shows up in the manual.
-+    # Whether the option shows up in the manual. Default: true. Use false to hide the option and any sub-options from submodules. Use "shallow" to hide only sub-options.
-     visible ? null,
-     # Whether the option can be set only once
-     readOnly ? null,
-@@ -180,7 +180,10 @@ rec {
-           description = opt.description or (lib.warn "Option `${name}' has no description." "This option has no description.");
-           declarations = filter (x: x != unknownModule) opt.declarations;
-           internal = opt.internal or false;
--          visible = opt.visible or true;
-+          visible =
-+            if (opt?visible && opt.visible == "shallow")
-+            then true
-+            else opt.visible or true;
-           readOnly = opt.readOnly or false;
-           type = opt.type.description or null;
-         }
-@@ -192,8 +195,9 @@ rec {
-         subOptions =
-           let ss = opt.type.getSubOptions opt.loc;
-           in if ss != {} then optionAttrSetToDocList' opt.loc ss else [];
-+        subOptionsVisible = docOption.visible && opt.visible or null != "shallow";
-       in
--        [ docOption ] ++ optionals docOption.visible subOptions) (collect isOption options);
-+        [ docOption ] ++ optionals subOptionsVisible subOptions) (collect isOption options);
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 15429a7160c5..69e0a2afdba3 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -61,7 +61,7 @@ in rec {
+     args = extraArgs;
+     specialArgs =
+       { modulesPath = builtins.toString ../modules; } // specialArgs;
+-  }) config options _module;
++  }) config options _module type;
  
- 
-   /* This function recursively removes all derivation attributes from
+   # These are the extra arguments passed to every module.  In
+   # particular, Nixpkgs is passed through the "pkgs" argument.
