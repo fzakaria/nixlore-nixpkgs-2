@@ -1,27 +1,23 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
-Date: Wed, 27 Oct 2021 21:09:01 +0000
-Message-ID: <143160.rc737848545@nixpkgs.nixlore.dev>
-In-Reply-To: <143160.rc737837174@nixpkgs.nixlore.dev>
-References: <143160@nixpkgs.nixlore.dev> <143160.rc737837174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-unstable: 2021-08-11 -> 2021-10-27
+Date: Wed, 27 Oct 2021 21:15:33 +0000
+Message-ID: <143216.rc737852531@nixpkgs.nixlore.dev>
+In-Reply-To: <143216.patch.6fb462ccb48c@nixpkgs.nixlore.dev>
+References: <143216@nixpkgs.nixlore.dev> <143216.patch.6fb462ccb48c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737848545
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143216#discussion_r737852531
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Create and manage multiple choice questionnaires with automated marking.";
-> +    longDescription = ''
-> +            Create, manage and mark multiple-choice questionnaires.
-> +            auto-multiple-choice features automated or manual formatting with
-> +            LaTeX, shuffling of questions and answers and automated marking using
-> +            Optical Mark Recognition.
+> diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
+> @@ -131,6 +134,9 @@ in stdenv.mkDerivation rec {
+>  
+>    dontStrip = true;
+>  
+> +  # Disable tests since they fail.
+> +  doCheck = false;
 
-Fixed in a different commit, by running nixpkgs-fmt.
+Can't we fix these? In the upstream derivation they're buildable IIRC.
