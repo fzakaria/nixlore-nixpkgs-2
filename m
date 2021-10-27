@@ -1,25 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arcan updates
-Date: Wed, 27 Oct 2021 00:40:16 +0000
-Message-ID: <143042.rc737020115@nixpkgs.nixlore.dev>
-In-Reply-To: <143042.rc737015312@nixpkgs.nixlore.dev>
-References: <143042@nixpkgs.nixlore.dev> <143042.rc737015312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
+Date: Wed, 27 Oct 2021 01:17:01 +0000
+Message-ID: <142747.rc737032052@nixpkgs.nixlore.dev>
+In-Reply-To: <142747.rc736937612@nixpkgs.nixlore.dev>
+References: <142747@nixpkgs.nixlore.dev> <142747.rc736937612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143042#discussion_r737020115
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#discussion_r737032052
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/arcan/arcan/default.nix b/pkgs/desktops/arcan/arcan/default.nix
-> @@ -36,7 +36,7 @@
->  , xcbutil
->  , xcbutilwm
->  , xz
-> -, buildManPages ? true, ruby
-> +, buildManpages ? true, ruby
+> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+> @@ -159,6 +159,11 @@ The following methods are available on machine objects:
+>  `execute`
+>  
+>  :   Execute a shell command, returning a list `(status, stdout)`.
+> +    Takes an optional parameter `check_return` that defaults to `True`.
+> +    Setting this parameter to `false` will not check for the return code
 
-Uniformity.
-
-The Nix functions related to manpages are written `manpage`, not `manPage`. In other words, it is "manpage", not "man page".
+Don't forget to re-run the documentation generator tool thingy
