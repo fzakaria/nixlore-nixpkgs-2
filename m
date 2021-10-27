@@ -1,76 +1,36 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: add google-cloud-sdk
-Date: Wed, 27 Oct 2021 04:23:31 +0000
-Message-ID: <143074.patch.6bc1c211491a@nixpkgs.nixlore.dev>
-In-Reply-To: <143074@nixpkgs.nixlore.dev>
-References: <143074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saleae-logic-2: 2.3.38 -> 2.3.39
+Date: Wed, 27 Oct 2021 04:55:26 +0000
+Message-ID: <143075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143074/commits/6bc1c211491ad8e1c970c3118b8ea65375757bea
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143075
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/google-cloud-sdk.nix              | 13 +++++++++++++
- pkgs/tools/admin/google-cloud-sdk/default.nix |  6 +++++-
- 3 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/google-cloud-sdk.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9e5dbf1052bb..63c307c09833 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -157,6 +157,7 @@ in
-   gobgpd = handleTest ./gobgpd.nix {};
-   gocd-agent = handleTest ./gocd-agent.nix {};
-   gocd-server = handleTest ./gocd-server.nix {};
-+  google-cloud-sdk = handleTest ./google-cloud-sdk.nix {};
-   google-oslogin = handleTest ./google-oslogin {};
-   gotify-server = handleTest ./gotify-server.nix {};
-   grafana = handleTest ./grafana.nix {};
-diff --git a/nixos/tests/google-cloud-sdk.nix b/nixos/tests/google-cloud-sdk.nix
-new file mode 100644
-index 000000000000..3150b2d53c2c
---- /dev/null
-+++ b/nixos/tests/google-cloud-sdk.nix
-@@ -0,0 +1,13 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "google-cloud-sdk";
-+  meta = with pkgs.lib.maintainers; { maintainers = [ iammrinal0 ]; };
-+
-+  machine = { pkgs, ... }: {
-+    environment.systemPackages = [ pkgs.google-cloud-sdk ];
-+  };
-+
-+  testScript = ''
-+    import json
-+    assert "${pkgs.google-cloud-sdk.version}" in json.loads(machine.succeed("gcloud version --format json"))["Google Cloud SDK"]
-+  '';
-+})
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index 4949d68de7c7..af33f1b91191 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -7,7 +7,7 @@
- #   3) used by `google-cloud-sdk` only on GCE guests
- #
- 
--{ stdenv, lib, fetchurl, makeWrapper, python, openssl, jq, with-gce ? false }:
-+{ stdenv, lib, fetchurl, makeWrapper, nixosTests, python, openssl, jq, with-gce ? false }:
- 
- let
-   pythonEnv = python.withPackages (p: with p; [
-@@ -117,6 +117,10 @@ in stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    tests = { inherit (nixosTests) google-cloud-sdk; };
-+  };
-+
-   meta = with lib; {
-     description = "Tools for the google cloud platform";
-     longDescription = "The Google Cloud SDK. This package has the programs: gcloud, gsutil, and bq";
+Changes: https://discuss.saleae.com/t/logic-2-3-39/1235
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - N/A aarch64-linux
+  - N/A x86_64-darwin
+  - N/A aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143075
+base-commit: 22a500a3f87bbce73bd8d777ef920b43a636f018
