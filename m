@@ -1,17 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "dzlandis" <dzlandis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add gnome41Extensions
-Date: Wed, 27 Oct 2021 11:48:25 +0000
-Message-ID: <142215.r790523553@nixpkgs.nixlore.dev>
-In-Reply-To: <142215@nixpkgs.nixlore.dev>
-References: <142215@nixpkgs.nixlore.dev>
+Subject: Re: libatomic.so.1 not found
+Date: Wed, 27 Oct 2021 20:21:32 +0000
+Message-ID: <142065.c953279773@nixpkgs.nixlore.dev>
+In-Reply-To: <142065@nixpkgs.nixlore.dev>
+References: <142065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142215#pullrequestreview-790523553
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142065#issuecomment-953279773
+X-GitHub-Login: dzlandis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After some further research, I found that I need specifically`libatomic.so.1`.
+Upon adding the package `gcc`, this issue was still not fixed.
+![image](https://user-images.githubusercontent.com/49926644/139141057-64c06480-48f9-4023-8682-719206b1deb5.png)
 
-Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
+Any help is greatly appreciated.
