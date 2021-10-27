@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loxley" <loxley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-os-config: 1.6.0 -> 1.7.0
-Date: Wed, 27 Oct 2021 23:12:44 +0000
-Message-ID: <143240.patch.c6530346b4a2@nixpkgs.nixlore.dev>
-In-Reply-To: <143240@nixpkgs.nixlore.dev>
-References: <143240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hypnotix: init at 2.0
+Date: Wed, 27 Oct 2021 23:15:44 +0000
+Message-ID: <143241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143240/commits/c6530346b4a246190fd104c6c18b545772519cf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143241
+X-GitHub-Login: loxley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 8b9f98a1b3f6..eaeefc6a1606 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-os-config";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "204ecbe480e5e5abc17752ac2ac17877e0325f31ed7e57f019724c3041ecc1fa";
-+    sha256 = "d9eed9290f6601682524ab7ce40c0805432e9aeb39268a6891bc631f367158f0";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+Hypnotix is an IPTV streaming application with support for live TV, movies and series.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143241
+base-commit: 935f133a7b58ef2910fb72b1b5b9546b2d90b7e9
