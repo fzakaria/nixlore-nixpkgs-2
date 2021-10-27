@@ -1,17 +1,17 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: openvscode-server
-Date: Wed, 27 Oct 2021 02:17:12 +0000
-Message-ID: <140344.c952478188@nixpkgs.nixlore.dev>
-In-Reply-To: <140344@nixpkgs.nixlore.dev>
-References: <140344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: 5.4.0-55.153 -> 5.4.1-55.174
+Date: Wed, 27 Oct 2021 14:51:19 +0000
+Message-ID: <140506.c953008639@nixpkgs.nixlore.dev>
+In-Reply-To: <140506@nixpkgs.nixlore.dev>
+References: <140506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140344#issuecomment-952478188
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140506#issuecomment-953008639
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ghuntley I have a working version pushed up on the branch I linked in my previous comment. I tested it runs on both Darwin and Linux x64, but I haven't extensively QAed it to make sure everything works as expected.
+> @SebTM the evdi should be updated to [DisplayLink/evdi@b0b2c80](https://github.com/DisplayLink/evdi/commit/b0b2c80eb63f9b858b71afa772135f434aea192a) :)
 
-Would you like to take over submitting a PR for it? I can do it if you prefer, but since you got the ball rolling, I wanted to give you the opportunity if you're interested 😄
+I've rebased and the mentioned commit of evid is already in master so in the branch now. I can't test the next week so if you/someone else can I'm happy with that :)
