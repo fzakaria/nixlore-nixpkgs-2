@@ -1,48 +1,37 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Nixos manual: nixos-rebuild boot or switch to clear boot entries
-Date: Wed, 27 Oct 2021 21:37:06 +0000
-Message-ID: <143230.patch.f6fffb2722f3@nixpkgs.nixlore.dev>
-In-Reply-To: <143230@nixpkgs.nixlore.dev>
-References: <143230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphviz: 2.47.3 -> 2.49.3
+Date: Wed, 27 Oct 2021 21:39:20 +0000
+Message-ID: <143231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143230/commits/f6fffb2722f3382159cec81a90b7d04e2884324a
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143231
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the `nixos-rebuild` command has multiple subcommands, and not each of
-them would fix the problem of a large `/boot` partition, so let’s be
-more precise here.
----
- nixos/doc/manual/administration/cleaning-store.chapter.md     | 4 ++--
- .../manual/from_md/administration/cleaning-store.chapter.xml  | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest release.
 
-diff --git a/nixos/doc/manual/administration/cleaning-store.chapter.md b/nixos/doc/manual/administration/cleaning-store.chapter.md
-index fb2090b31d84..c9140d0869c7 100644
---- a/nixos/doc/manual/administration/cleaning-store.chapter.md
-+++ b/nixos/doc/manual/administration/cleaning-store.chapter.md
-@@ -58,5 +58,5 @@ a while to finish.
- ## NixOS Boot Entries {#sect-nixos-gc-boot-entries}
- 
- If your `/boot` partition runs out of space, after clearing old profiles
--you must rebuild your system with `nixos-rebuild` to update the `/boot`
--partition and clear space.
-+you must rebuild your system with `nixos-rebuild boot` or `nixos-rebuild
-+switch` to update the `/boot` partition and clear space.
-diff --git a/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml b/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml
-index 0ca98dd6e510..4243d2bf53f9 100644
---- a/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml
-+++ b/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml
-@@ -64,7 +64,8 @@ $ nix-store --optimise
-     <para>
-       If your <literal>/boot</literal> partition runs out of space,
-       after clearing old profiles you must rebuild your system with
--      <literal>nixos-rebuild</literal> to update the
-+      <literal>nixos-rebuild boot</literal> or
-+      <literal>nixos-rebuild switch</literal> to update the
-       <literal>/boot</literal> partition and clear space.
-     </para>
-   </section>
+Created a new PR since I messed up #141305.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143231
+base-commit: 87fec0b9281e47993d87b020d2eb44bc34e99617
