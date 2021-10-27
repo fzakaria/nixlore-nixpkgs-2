@@ -1,101 +1,72 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python3Packages.django-timezone-field: init at 4.2.1
-Date: Wed, 27 Oct 2021 09:52:12 +0000
-Message-ID: <143112.patch.e2c8c6ceebb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python3Packages.markdown-include: init at 0.6.0
+Date: Wed, 27 Oct 2021 09:52:13 +0000
+Message-ID: <143112.patch.59b8e7eb81bd@nixpkgs.nixlore.dev>
 In-Reply-To: <143112@nixpkgs.nixlore.dev>
 References: <143112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/e2c8c6ceebb5ec6b27b5b9167a76ca9196a9ddb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/59b8e7eb81bdf0b3dc0e8e730553cbde9ea3092b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-timezone-field/default.nix         | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-timezone-field/default.nix
+ .../markdown-include/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/markdown-include/default.nix
 
-diff --git a/pkgs/development/python-modules/django-timezone-field/default.nix b/pkgs/development/python-modules/django-timezone-field/default.nix
+diff --git a/pkgs/development/python-modules/markdown-include/default.nix b/pkgs/development/python-modules/markdown-include/default.nix
 new file mode 100644
-index 000000000000..0bbdac356cd0
+index 000000000000..389c94fb2381
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-timezone-field/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/markdown-include/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, poetry-core
-+, django
-+, djangorestframework
-+, pytz
-+, pytest
-+, pytest-lazy-fixture
-+, python
++, fetchPypi
++, markdown
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-timezone-field";
-+  version = "4.2.1";
++  pname = "markdown-include";
++  version = "0.6.0";
 +  format = "setuptools";
-+  disabled = pythonOlder "3.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "mfogel";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0swld4168pfhppr9q3i9r062l832cmmx792kkvlcvxfbdhk6qz9h";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "18p4qfhazvskcg6xsdv1np8m1gc1llyabp311xzhqy7p6q76hpbg";
 +  };
 +
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
 +  propagatedBuildInputs = [
-+    django
-+    djangorestframework
-+    pytz
++    markdown
 +  ];
 +
 +  pythonImportsCheck = [
-+    "timezone_field"
++    "markdown_include"
 +  ];
 +
-+  # Uses pytest.lazy_fixture directly which is broken in pytest-lazy-fixture
-+  # https://github.com/TvoroG/pytest-lazy-fixture/issues/22
-+  doCheck = false;
-+
-+  DJANGO_SETTINGS_MODULE = "tests.settings";
-+
-+  checkInputs = [
-+    pytest
-+    pytest-lazy-fixture
-+  ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m django test
-+  '';
++  doCheck = false; # no tests
 +
 +  meta = with lib; {
-+    description = "Django app providing database, form and serializer fields for pytz timezone objects";
-+    homepage = "https://github.com/mfogel/django-timezone-field";
-+    license = licenses.bsd2;
++    description = "Extension to Python-Markdown which provides an include function";
++    homepage = "https://github.com/cmacmackin/markdown-include";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83ac6eee3169..a0280c72f078 100644
+index a0280c72f078..f447d82ffdb1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2213,6 +2213,8 @@ in {
+@@ -4587,6 +4587,8 @@ in {
  
-   django-taggit = callPackage ../development/python-modules/django-taggit { };
+   markdown = callPackage ../development/python-modules/markdown { };
  
-+  django-timezone-field = callPackage ../development/python-modules/django-timezone-field { };
++  markdown-include = callPackage ../development/python-modules/markdown-include { };
 +
-   django_treebeard = callPackage ../development/python-modules/django_treebeard { };
+   markdown-it-py = callPackage ../development/python-modules/markdown-it-py { };
  
-   django-versatileimagefield = callPackage ../development/python-modules/django-versatileimagefield { };
+   markdown-macros = callPackage ../development/python-modules/markdown-macros { };
