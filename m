@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] README.md: Add merge chance badge
-Date: Fri, 22 Oct 2021 09:07:23 +0000
-Message-ID: <109801.c949431242@nixpkgs.nixlore.dev>
-In-Reply-To: <109801@nixpkgs.nixlore.dev>
-References: <109801@nixpkgs.nixlore.dev>
+Subject: Re: Setting "documentation.enable = false" doesn't get rid of asciidoctor dependency
+Date: Wed, 27 Oct 2021 17:44:00 +0000
+Message-ID: <109765.c953163912@nixpkgs.nixlore.dev>
+In-Reply-To: <109765@nixpkgs.nixlore.dev>
+References: <109765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109801#issuecomment-949431242
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109765#issuecomment-953163912
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+closing because the asciidoc is a buildtime dependency and not a run time one
