@@ -1,42 +1,45 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_5_10_hardened.kernel: fix build
-Date: Wed, 27 Oct 2021 14:18:47 +0000
-Message-ID: <143168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_5_10_hardened.kernel: fix build
+Date: Wed, 27 Oct 2021 14:18:48 +0000
+Message-ID: <143168.patch.aa212ea3aa16@nixpkgs.nixlore.dev>
+In-Reply-To: <143168@nixpkgs.nixlore.dev>
+References: <143168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143168/commits/aa212ea3aa16cbf22355edd17307da4b3a73e7a1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Basically `patchShebangs scripts` conflicted with the hardened patch
 which contained a change in `scripts/`. Moving that to `postPatch` fixes
 the problem.
 
 Failing Hydra build: https://hydra.nixos.org/build/156779678
-
-Closes https://github.com/NixOS/nixpkgs/issues/141097
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143168
-base-commit: 071b4e0ec8ec1cb90e390e1a60a7f86f431945bd
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index d9a959c50bc9..302cc70666fc 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -125,8 +125,6 @@ let
+         # (e.g. MODULE_SIG and SECURITY_LOCKDOWN_LSM need to be disabled).
+         # See also https://kernelnewbies.org/BuildId
+         sed -i Makefile -e 's|--build-id=[^ ]*|--build-id=none|'
+-
+-        patchShebangs scripts
+       '';
+ 
+       postPatch = ''
+@@ -140,6 +138,8 @@ let
+             --replace NIXOS_RANDSTRUCT_SEED \
+             $(echo ${randstructSeed}${src} ${configfile} | sha256sum | cut -d ' ' -f 1 | tr -d '\n')
+         fi
++
++        patchShebangs scripts
+       '';
+ 
+       configurePhase = ''
