@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonelib-jam: 4.6.6 -> 4.7.0
-Date: Wed, 27 Oct 2021 20:39:47 +0000
-Message-ID: <143142.merged.1635367187@nixpkgs.nixlore.dev>
-In-Reply-To: <143142@nixpkgs.nixlore.dev>
-References: <143142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapyrtlsdr: enable on darwin
+Date: Wed, 27 Oct 2021 20:40:36 +0000
+Message-ID: <143141.merged.1635367236@nixpkgs.nixlore.dev>
+In-Reply-To: <143141@nixpkgs.nixlore.dev>
+References: <143141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143141
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3cf666fdf6037427ba0106208ed06c7d25a5f0b.
+Merged into master as 50f7368e8cee2741dd73c848b8cfda98c7581cae.
