@@ -1,27 +1,22 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default-crate-overrides: some more crates
-Date: Wed, 27 Oct 2021 20:26:38 +0000
-Message-ID: <143162.rc737819179@nixpkgs.nixlore.dev>
-In-Reply-To: <143162.rc737748774@nixpkgs.nixlore.dev>
-References: <143162@nixpkgs.nixlore.dev> <143162.rc737748774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Wed, 27 Oct 2021 20:29:58 +0000
+Message-ID: <143064.rc737821407@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc737234397@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc737234397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143162#discussion_r737819179
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r737821407
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-> @@ -184,6 +212,15 @@ in
-> [...]
-> +  servo-fontconfig-sys = attrs: {
-> +    nativeBuildInputs = [ pkg-config ];
-> +    buildInputs = [ freetype ];
-> +  };
-> +
-> +  skia-bindings = attrs: {
-> +    nativeBuildInputs = [ python2 ];
-> +  };
+> diff --git a/pkgs/tools/nix/statix/default.nix b/pkgs/tools/nix/statix/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, rustPlatform, fetchFromGitHub, withJson ? true }:
 
-@SuperSandro2000 That's a bit emberassing but I don't know anymore. I aggregated these overrides over the last months and tried to upstream them at once. Can't find `skia-bindings` nor `sdl2-sys` in my system closure, so I'll just remove these again.
+> What is the reason to remove withJson as an option for people if the maintainers are happy to support it
+
+That we don't need useless options which no one ever wants to switch.
+If you can enable it by default without having any big disadvantage except a little longer build time we should just enable it.
