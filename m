@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-16_x: 16.12.0 -> 16.13.0
-Date: Wed, 27 Oct 2021 13:25:34 +0000
-Message-ID: <143145.merged.1635341134@nixpkgs.nixlore.dev>
-In-Reply-To: <143145@nixpkgs.nixlore.dev>
-References: <143145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] rustPlatform: add support for features
+Date: Wed, 27 Oct 2021 13:26:53 +0000
+Message-ID: <143069.c952928787@nixpkgs.nixlore.dev>
+In-Reply-To: <143069@nixpkgs.nixlore.dev>
+References: <143069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143145
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069#issuecomment-952928787
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9dfd23f0c1b2010adfc3fa09a282882cb3f7d3a.
+forgot about that. Added
