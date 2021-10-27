@@ -1,34 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.bqn-mode: 2021-09-27 -> 2021-10-26
-Date: Wed, 27 Oct 2021 09:19:03 +0000
-Message-ID: <143102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.bqn-mode: 2021-09-27 -> 2021-10-26
+Date: Wed, 27 Oct 2021 09:19:04 +0000
+Message-ID: <143102.patch.ba3b2992c98b@nixpkgs.nixlore.dev>
+In-Reply-To: <143102@nixpkgs.nixlore.dev>
+References: <143102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143102/commits/ba3b2992c98b4a5433d1c7cf7e0c3cc4d43f0cab
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143102
-base-commit: 3ed95b14e289fdc6ffc13f94cf61e50500cb2140
+ .../editors/emacs/elisp-packages/bqn-mode/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
+index 876392c0810a..f74402f5e6ef 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/bqn-mode/default.nix
+@@ -5,13 +5,13 @@
+ 
+ trivialBuild {
+   pname = "bqn-mode";
+-  version = "0.pre+unstable=2021-09-27";
++  version = "0.pre+unstable=2021-10-26";
+ 
+   src = fetchFromGitHub {
+     owner = "AndersonTorres";
+     repo = "bqn-mode";
+-    rev = "5bdc713ade78f11d756231739429440552d7faf8";
+-    hash = "sha256-ztGHWKVgMP9N4hV9k0PY9LxqXgHxkycyF3N0eZ+jIZs=";
++    rev = "89d6928d0653518c97bcb06ae156f8b1de1b8768";
++    sha256 = "0pnvfssglaqbjw6hw7vf7vffzjdbqscqhyl62vknml29yl7mjq05";
+   };
+ 
+   meta = with lib; {
