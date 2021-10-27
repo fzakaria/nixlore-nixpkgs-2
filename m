@@ -1,11 +1,11 @@
-From: "yisraeldov" <yisraeldov@users.noreply.github.com>
+From: "cherryblossom000" <cherryblossom000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: circleci-cli:0.1.15848 -> 0.1.16122
-Date: Wed, 27 Oct 2021 08:56:44 +0000
-Message-ID: <143092@nixpkgs.nixlore.dev>
+Subject: broot: 1.6.2 -> 1.6.6
+Date: Wed, 27 Oct 2021 09:00:22 +0000
+Message-ID: <143093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143092
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143093
+X-GitHub-Login: cherryblossom000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,19 +17,18 @@ Content-Transfer-Encoding: 8bit
 - [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
 ###### Project name
-`nix search` name:
+`nix search` name: broot
 
-current version: 0.1.15848
-desired version: 0.1.16122
+current version: 1.6.2
+desired version: 1.6.6
 
 ###### Notify maintainers
 
-maintainers:
-@kalbasit @Synthetica9
+maintainers: @dywedir
 
 ###### Note for maintainers
 
 Please tag this issue in your PR.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143092
+GitHub: https://github.com/NixOS/nixpkgs/issues/143093
