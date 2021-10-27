@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Wed, 27 Oct 2021 16:42:09 +0000
-Message-ID: <142602.c953109384@nixpkgs.nixlore.dev>
-In-Reply-To: <142602@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: remove toplevel `system` attr
+Date: Wed, 27 Oct 2021 17:03:17 +0000
+Message-ID: <142616.c953126391@nixpkgs.nixlore.dev>
+In-Reply-To: <142616@nixpkgs.nixlore.dev>
+References: <142616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-953109384
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142616#issuecomment-953126391
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue for vala cross: #93248
+Thank you, looks like that did the trick
