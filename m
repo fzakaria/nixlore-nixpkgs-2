@@ -1,36 +1,38 @@
-From: "Clemens Lutz" <lutzcle@cml.li>
+From: "LutzCle" <LutzCle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.8.0.16 -> 5.8.3.145
-Date: Wed, 27 Oct 2021 13:33:40 +0000
-Message-ID: <143153.patch.fff46a0fd916@nixpkgs.nixlore.dev>
-In-Reply-To: <143153@nixpkgs.nixlore.dev>
-References: <143153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: Update updater script for new Zoom version syntax
+Date: Wed, 27 Oct 2021 13:35:45 +0000
+Message-ID: <143154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143153/commits/fff46a0fd9167e60873d58e07890e58f1b837892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143154
 X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 03a34a69a72c..d04f2d18f97a 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -28,11 +28,11 @@
- }:
- 
- let
--  version = "5.8.0.16";
-+  version = "5.8.3.145";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.pkg.tar.xz";
--      sha256 = "1axnh81bf3ab5gzxxqm172wpqlpfbj9a2h3cry3kyxzmrihzbwdm";
-+      sha256 = "1p4agpbcpk95r04m775dr17fmlm18vxq9mb65pyfbhvsd1ypw6kr";
-     };
-   };
- 
+Since version 5.8.0 (16), the zoom.us version naming scheme has changed. Instead of `x.y.z (a.b)`, new zoom versions use the scheme `x.y.z (a)`.
+
+This commit adapts the awk script to extract versions from the new naming scheme.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143154
+base-commit: a9dfd23f0c1b2010adfc3fa09a282882cb3f7d3a
