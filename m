@@ -1,74 +1,54 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] modules: Add extendModules to module args
-Date: Wed, 27 Oct 2021 18:49:36 +0000
-Message-ID: <143207.patch.27644a82a99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] modules: Add visible = "shallow" to hide only sub-options
+Date: Wed, 27 Oct 2021 18:49:37 +0000
+Message-ID: <143207.patch.64dfd983df61@nixpkgs.nixlore.dev>
 In-Reply-To: <143207@nixpkgs.nixlore.dev>
 References: <143207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207/commits/27644a82a99b4855e40dfd6c09d7288664217662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207/commits/64dfd983df61d9c427ac01d0d25b8d2f26b4c3d5
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 34 +++++++++++++++++++---------------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+ lib/options.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index c25972999dfe..3a420451bf8e 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -121,7 +121,9 @@ rec {
-         };
+diff --git a/lib/options.nix b/lib/options.nix
+index b3164181312e..5d52f065af08 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -74,7 +74,7 @@ rec {
+     apply ? null,
+     # Whether the option is for NixOS developers only.
+     internal ? null,
+-    # Whether the option shows up in the manual.
++    # Whether the option shows up in the manual. Default: true. Use false to hide the option and any sub-options from submodules. Use "shallow" to hide only sub-options.
+     visible ? null,
+     # Whether the option can be set only once
+     readOnly ? null,
+@@ -180,7 +180,10 @@ rec {
+           description = opt.description or (lib.warn "Option `${name}' has no description." "This option has no description.");
+           declarations = filter (x: x != unknownModule) opt.declarations;
+           internal = opt.internal or false;
+-          visible = opt.visible or true;
++          visible =
++            if (opt?visible && opt.visible == "shallow")
++            then true
++            else opt.visible or true;
+           readOnly = opt.readOnly or false;
+           type = opt.type.description or null;
+         }
+@@ -192,8 +195,9 @@ rec {
+         subOptions =
+           let ss = opt.type.getSubOptions opt.loc;
+           in if ss != {} then optionAttrSetToDocList' opt.loc ss else [];
++        subOptionsVisible = docOption.visible && opt.visible or null != "shallow";
+       in
+-        [ docOption ] ++ optionals docOption.visible subOptions) (collect isOption options);
++        [ docOption ] ++ optionals subOptionsVisible subOptions) (collect isOption options);
  
-         config = {
--          _module.args = args;
-+          _module.args = {
-+            inherit extendModules;
-+          } // args;
-         };
-       };
  
-@@ -186,24 +188,26 @@ rec {
- 
-       checked = builtins.seq checkUnmatched;
- 
-+      extendModules = extendArgs@{
-+        modules ? [],
-+        specialArgs ? {},
-+        prefix ? [],
-+        }:
-+          evalModules (evalModulesArgs // {
-+            modules = evalModulesArgs.modules ++ modules;
-+            specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
-+            prefix = extendArgs.prefix or evalModulesArgs.prefix;
-+          });
-+
-+      type = lib.types.submoduleWith {
-+        inherit modules specialArgs;
-+      };
-+
-       result = {
-         options = checked options;
-         config = checked (removeAttrs config [ "_module" ]);
-         _module = checked (config._module);
--
--        extendModules = extendArgs@{
--          modules ? [],
--          specialArgs ? {},
--          prefix ? [],
--          }:
--            evalModules (evalModulesArgs // {
--              modules = evalModulesArgs.modules ++ modules;
--              specialArgs = evalModulesArgs.specialArgs or {} // specialArgs;
--              prefix = extendArgs.prefix or evalModulesArgs.prefix;
--            });
--        type = lib.types.submoduleWith {
--          inherit modules specialArgs;
--        };
-+        inherit extendModules type;
-       };
-     in result;
- 
+   /* This function recursively removes all derivation attributes from
