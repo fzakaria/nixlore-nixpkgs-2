@@ -1,59 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ncspot: use buildFeatures
-Date: Wed, 27 Oct 2021 03:12:06 +0000
-Message-ID: <143069.patch.007c379becf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] lucky-commit: use checkNoDefaultFeatures
+Date: Wed, 27 Oct 2021 03:12:07 +0000
+Message-ID: <143069.patch.d7d45aadf296@nixpkgs.nixlore.dev>
 In-Reply-To: <143069@nixpkgs.nixlore.dev>
 References: <143069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069/commits/007c379becf8001728d56dd9bb45ac32194bb316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143069/commits/d7d45aadf296f2041dc4c0ca4052a662bef0c23e
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ncspot/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../version-management/git-and-tools/lucky-commit/default.nix   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index d37cec15ffcb..29a244f19d7a 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -5,13 +5,6 @@
- , withMPRIS ? false, dbus ? null
- }:
+diff --git a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+index 71c40e86aa97..b7a4d3d3762a 100644
+--- a/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/lucky-commit/default.nix
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = lib.optional (!withOpenCL) "--no-default-features";
  
--let
--  features = [ "cursive/pancurses-backend" ]
--    ++ lib.optional withALSA "alsa_backend"
--    ++ lib.optional withPulseAudio "pulseaudio_backend"
--    ++ lib.optional withPortAudio "portaudio_backend"
--    ++ lib.optional withMPRIS "mpris";
--in
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
-   version = "0.9.0";
-@@ -25,8 +18,6 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "0sdbba32f56z2q7kha5fxw2f00hikbz9sf4zl4wfl2i9b13j7mj0";
- 
--  cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
--
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ ncurses openssl ]
-@@ -36,6 +27,13 @@ rustPlatform.buildRustPackage rec {
-     ++ lib.optional withPortAudio portaudio
-     ++ lib.optional withMPRIS dbus;
- 
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "cursive/pancurses-backend" ]
-+    ++ lib.optional withALSA "alsa_backend"
-+    ++ lib.optional withPulseAudio "pulseaudio_backend"
-+    ++ lib.optional withPortAudio "portaudio_backend"
-+    ++ lib.optional withMPRIS "mpris";
-+
-   doCheck = false;
+   # disable tests that require gpu
+-  cargoTestFlags = [ "--no-default-features" ];
++  checkNoDefaultFeatures = true;
  
    meta = with lib; {
+     description = "Change the start of your git commit hashes to whatever you want";
