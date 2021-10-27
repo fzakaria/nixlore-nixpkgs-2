@@ -1,32 +1,25 @@
-From: "storvik" <petterstorvik@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clpm: set platform support
-Date: Wed, 27 Oct 2021 13:59:05 +0000
-Message-ID: <143163.patch.6342c815e3e1@nixpkgs.nixlore.dev>
-In-Reply-To: <143163@nixpkgs.nixlore.dev>
-References: <143163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsidplayfp: 2.2.2 -> 2.3.0
+Date: Wed, 27 Oct 2021 14:00:38 +0000
+Message-ID: <143118.c952960995@nixpkgs.nixlore.dev>
+In-Reply-To: <143118@nixpkgs.nixlore.dev>
+References: <143118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143163/commits/6342c815e3e1f082ec7319c6b37f4d4ebd2e70e2
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143118#issuecomment-952960995
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 not supported as SBCL with linkable feature does not
-support it.
----
- pkgs/development/tools/clpm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 143118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
-index c82f73c4f9b2..53fc548df53c 100644
---- a/pkgs/development/tools/clpm/default.nix
-+++ b/pkgs/development/tools/clpm/default.nix
-@@ -62,6 +62,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.clpm.dev/";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.petterstorvik ];
--    platforms = platforms.linux;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-   };
- }
+  5 packages built:
+
+- audacious (audaciousQt5)
+- gjay
+- libsidplayfp
+- qmplay2
+- sidplayfp
+
+LGTM on x86_64-linux.
