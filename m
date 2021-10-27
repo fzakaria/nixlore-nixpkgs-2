@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.colored: 1.4.2 -> 1.4.3
-Date: Wed, 27 Oct 2021 18:59:03 +0000
-Message-ID: <143204.merged.1635361143@nixpkgs.nixlore.dev>
-In-Reply-To: <143204@nixpkgs.nixlore.dev>
-References: <143204@nixpkgs.nixlore.dev>
+Subject: Re: Wrong license for multimc package
+Date: Wed, 27 Oct 2021 18:59:09 +0000
+Message-ID: <143193.c953221667@nixpkgs.nixlore.dev>
+In-Reply-To: <143193@nixpkgs.nixlore.dev>
+References: <143193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143193#issuecomment-953221667
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c10ad8f88bf9ead3789606fb63b54412873699.
+This was already fixed, but not backported to 21.05. I'm not sure whether that's worth the effort.
