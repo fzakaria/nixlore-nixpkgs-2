@@ -1,17 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Integrated keyboard doesn't work on Braswell device
-Date: Wed, 27 Oct 2021 20:43:40 +0000
-Message-ID: <143223.c953296070@nixpkgs.nixlore.dev>
-In-Reply-To: <143223@nixpkgs.nixlore.dev>
-References: <143223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searx: 1.0.0 -> 1.0.1
+Date: Wed, 27 Oct 2021 20:44:28 +0000
+Message-ID: <143121.rc737832721@nixpkgs.nixlore.dev>
+In-Reply-To: <143121.rc737347563@nixpkgs.nixlore.dev>
+References: <143121@nixpkgs.nixlore.dev> <143121.rc737347563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143223#issuecomment-953296070
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143121#discussion_r737832721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The actual resolution, if I understand right and that it indeed the underlying issue, would be adding `pinctrl-cherryview`, the module, to `all-hardware.nix`.~~
+> diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+> @@ -59,6 +59,8 @@ toPythonModule (buildPythonApplication rec {
+>    pythonImportsCheck = [ "searx" ];
+>  
+>    postInstall = ''
+> +    # change default password (otherwise it wont run)
+> +    sed -i 's/ultrasecretkey/'$RANDOM'/g' $out/lib/python*/site-packages/searx/settings.yml
 
-~~Unless there is a bug with it being a module.~~
+This should be done in the module to make the package reproducible.
