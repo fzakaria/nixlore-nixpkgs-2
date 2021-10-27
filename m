@@ -1,38 +1,17 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "oppiliappan" <oppiliappan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 1.0.127 -> 1.0.128
-Date: Wed, 27 Oct 2021 08:02:23 +0000
-Message-ID: <143085.patch.aafee15790d1@nixpkgs.nixlore.dev>
-In-Reply-To: <143085@nixpkgs.nixlore.dev>
-References: <143085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Wed, 27 Oct 2021 08:03:18 +0000
+Message-ID: <143064.r790285137@nixpkgs.nixlore.dev>
+In-Reply-To: <143064@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143085/commits/aafee15790d17a5516f178a3723c00e8872a7ab9
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#pullrequestreview-790285137
+X-GitHub-Login: oppiliappan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index 2364afc39ea7..5a8e50c7096f 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "1.0.127";
-+  version = "1.0.128";
- 
-   src = fetchFromGitHub {
-     owner = "armosec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-01k0FJNWrLnwOGa4JgQ/HKSJNgWAzmBUWFhdPi/yPY4=";
-+    sha256 = "sha256-fHXT9vg7uenFDjYmdPkMu63dlmyIATEBCxOn39c80cg=";
-   };
-   vendorSha256 = "sha256-cOxjsujlpRbdw4098eMHe2oNAJXWGjKbPeYpKt0DCp8=";
- 
+Reviewed-by: oppiliappan <oppiliappan@users.noreply.github.com>
