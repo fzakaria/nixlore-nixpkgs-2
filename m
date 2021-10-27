@@ -1,15 +1,19 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] protobuf: 3.18.0 -> 3.19.0
-Date: Tue, 26 Oct 2021 23:09:55 +0000
-Message-ID: <142096.c952396945@nixpkgs.nixlore.dev>
+Date: Wed, 27 Oct 2021 06:28:20 +0000
+Message-ID: <142096.r790198411@nixpkgs.nixlore.dev>
 In-Reply-To: <142096@nixpkgs.nixlore.dev>
 References: <142096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142096#issuecomment-952396945
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142096#pullrequestreview-790198411
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam done
+Approved.
+
+LGTM. Thank you!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
