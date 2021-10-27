@@ -1,10 +1,12 @@
-From: "hypevhs" <hypevhs@users.noreply.github.com>
+From: "libjared" <libjared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fhs-userenv-bubblewrap: add ca-certificates to fhs
-Date: Wed, 27 Oct 2021 17:43:16 +0000
-Message-ID: <143198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fhs-userenv-bubblewrap: add ca-certificates to fhs
+Date: Wed, 27 Oct 2021 17:43:17 +0000
+Message-ID: <143198.patch.58a220a883b8@nixpkgs.nixlore.dev>
+In-Reply-To: <143198@nixpkgs.nixlore.dev>
+References: <143198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143198/commits/58a220a883b8b93840b92239839e8da1679c0789
 X-GitHub-Login: hypevhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +18,19 @@ env.
 
 This commit adds ca-certificates to the list of bind mounts, which fixes
 connection issues with Steam, wget, etc on Arch Linux hosts.
-
-###### Motivation for this change
-
-Fixes Steam and wget connection issues on Arch Linux non-NixOS.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143198
-base-commit: 4db3e73f73794a686689b3fa8628ec40d869c584
+ pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+index 23718bf636c6..4773a1e2cf6e 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+@@ -66,6 +66,7 @@ let
+       "asound.conf"
+       # SSL
+       "ssl/certs"
++      "ca-certificates"
+       "pki"
+     ];
+   in concatStringsSep "\n  "
