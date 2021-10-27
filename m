@@ -1,21 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_swaylock-fancy:_2020-02-22_=E2=86=92_2021-10-11?=
-Date: Wed, 27 Oct 2021 12:57:50 +0000
-Message-ID: <143030.rc737438210@nixpkgs.nixlore.dev>
-In-Reply-To: <143030.rc736844118@nixpkgs.nixlore.dev>
-References: <143030@nixpkgs.nixlore.dev> <143030.rc736844118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] intel-compute-runtime: 20.34.17727 -> 21.42.21270
+Date: Wed, 27 Oct 2021 13:15:21 +0000
+Message-ID: <142688.rc737454175@nixpkgs.nixlore.dev>
+In-Reply-To: <142688.rc736930432@nixpkgs.nixlore.dev>
+References: <142688@nixpkgs.nixlore.dev> <142688.rc736930432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143030#discussion_r737438210
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142688#discussion_r737454175
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/lock-fancy.nix b/pkgs/applications/window-managers/sway/lock-fancy.nix
-> @@ -22,7 +22,7 @@ in stdenv.mkDerivation rec {
->      owner = "Big-B";
->      repo = "swaylock-fancy";
->      rev = "265fbfb438392339bf676b0a9dbe294abe2a699e";
+> diff --git a/pkgs/development/compilers/intel-graphics-compiler/default.nix b/pkgs/development/compilers/intel-graphics-compiler/default.nix
+> @@ -24,18 +25,25 @@ in
+> [...]
+>      owner = "intel";
+>      repo = "intel-graphics-compiler";
+>      rev = "igc-${version}";
+> -    sha256 = "1jp3c67ppl1x4pazr5nzy52615cpx0kyckaridhc0fsmrkgilyxq";
+> +    sha256 = "G5+dYD8uZDPkRyn1sgXsRngdq4NJndiCJCYTRXyUgTA=";
+> +  };
+> +
+> +  vc_intrinsics_src = fetchFromGitHub {
 
-the rev wasn't changed so the newer rev isn't fetched.
+Fixed
