@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.flask-paginate: 0.8.1 -> 2021.10.26
-Date: Wed, 27 Oct 2021 22:03:06 +0000
-Message-ID: <143235.patch.5d1d365b7b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <143235@nixpkgs.nixlore.dev>
-References: <143235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: optionally support reloading on config changes
+Date: Wed, 27 Oct 2021 22:05:29 +0000
+Message-ID: <143147.rc737880306@nixpkgs.nixlore.dev>
+In-Reply-To: <143147.rc737824586@nixpkgs.nixlore.dev>
+References: <143147@nixpkgs.nixlore.dev> <143147.rc737824586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143235/commits/5d1d365b7b4f61fa71282ac88bbc7b3a67df7e0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143147#discussion_r737880306
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-paginate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -928,23 +961,65 @@ in {
+> [...]
+> +        RemainAfterExit = true;
+> +        User = "prometheus";
+> +        StateDirectory = cfg.stateDir;
+> +        StateDirectoryMode = "0700";
+> +        EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+> +        ExecStart = [
+> +          "${pkgs.coreutils}/bin/touch '${prometheusYmlOut}'"
+> +          "${pkgs.coreutils}/bin/chmod 600 '${prometheusYmlOut}'"
 
-diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
-index 214c89e1d4b2..0926c9116d8a 100644
---- a/pkgs/development/python-modules/flask-paginate/default.nix
-+++ b/pkgs/development/python-modules/flask-paginate/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "flask-paginate";
--  version = "0.8.1";
-+  version = "2021.10.26";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "31133c29c718aed95276425f7795d0a32b8d45a992ddd359c69600f22f869254";
-+    sha256 = "f124390664b2cfd835c54cc884d67fdaa550782a0783576f719fec2379cad193";
-   };
- 
-   propagatedBuildInputs = [ flask ];
+It is but apparently PATH is not taken into account in ExecStart because if I just use `touch` for example it results in the following error in the test:
+```
+prometheus # [    4.916189] systemd[691]: prometheus-write-config.service: Failed to locate executable touch: No such file or directory
+```
