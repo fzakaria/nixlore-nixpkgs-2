@@ -1,24 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.3.986 -> 1.10.3.998
-Date: Wed, 27 Oct 2021 11:34:07 +0000
-Message-ID: <143091.r790510218@nixpkgs.nixlore.dev>
-In-Reply-To: <143091@nixpkgs.nixlore.dev>
-References: <143091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gping: 1.2.1 -> 1.2.6
+Date: Wed, 27 Oct 2021 11:37:30 +0000
+Message-ID: <143124.rc737375984@nixpkgs.nixlore.dev>
+In-Reply-To: <143124.patch.dd932646b262@nixpkgs.nixlore.dev>
+References: <143124@nixpkgs.nixlore.dev> <143124.patch.dd932646b262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143091#pullrequestreview-790510218
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143124#discussion_r737375984
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/gping/default.nix b/pkgs/tools/networking/gping/default.nix
+> @@ -7,16 +7,16 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "orf";
+> -    repo = "gping";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-lApm1JLXNjDKLj6zj25OaZDVp7lLW3qyrDsvJrudl8I=";
+> +    repo = pname;
+> +    rev = "${pname}-v${version}";
 
-For some reason `nixpkgs-review` didn't work for me, but I manually build and tested and it seems fine.
-
+```suggestion
+    repo = "gping";
+    rev = "gping-v${version}";
 ```
-./result/bin/clj --version
-Clojure CLI version 1.10.3.998
-```
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
