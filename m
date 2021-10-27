@@ -1,26 +1,15 @@
-From: "danielphan2003" <danielphan2003@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: rustdesk
-Date: Wed, 27 Oct 2021 02:35:31 +0000
-Message-ID: <143067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Wed, 27 Oct 2021 02:46:23 +0000
+Message-ID: <143064.c952489083@nixpkgs.nixlore.dev>
+In-Reply-To: <143064@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143067
-X-GitHub-Login: danielphan2003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#issuecomment-952489083
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Yet another remote desktop software.
-
-I planned to use this as a replacement for Teamviewer, but `sciter` is required and packaging this seems to be harder than I initially thought it would be.
-
-**Metadata**
-
-* homepage URL: https://rustdesk.com
-* source URL: https://github.com/rustdesk/rustdesk
-* license: **gpl3**
-* platforms: **unix**
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143067
+@ofborg build statix
