@@ -1,29 +1,32 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
-Date: Wed, 27 Oct 2021 20:58:13 +0000
-Message-ID: <143160.rc737841809@nixpkgs.nixlore.dev>
-In-Reply-To: <143160.rc737836414@nixpkgs.nixlore.dev>
-References: <143160@nixpkgs.nixlore.dev> <143160.rc737836414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmailctl: install completion files
+Date: Wed, 27 Oct 2021 20:58:44 +0000
+Message-ID: <143214.rc737842116@nixpkgs.nixlore.dev>
+In-Reply-To: <143214.patch.d95f44adf258@nixpkgs.nixlore.dev>
+References: <143214@nixpkgs.nixlore.dev> <143214.patch.d95f44adf258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737841809
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143214#discussion_r737842116
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
+> @@ -14,6 +15,17 @@ buildGoModule rec {
 > [...]
-> +    "METAINFODIR=/share/metainfo"
-> +    "ICONSDIR=/share/auto-multiple-choice/icons"
-> +    "APPICONDIR=/share/icons/hicolor"
-> +    "LOCALEDIR=/share/locale"
-> +    "MODELSDIR=/share/auto-multiple-choice/models"
-> +    "DOCDIR=/share/doc/auto-multiple-choice"
-> +    "SHARED_MIMEINFO_DIR=/share/mime/packages"
-> +    "LANG_GTKSOURCEVIEW_DIR=/share/gtksourceview-4/language-specs"
+> +    installShellFiles
+> +  ];
+> +
+> +  postInstall = ''
+> +    for sh in bash zsh fish; do
+> +      $out/bin/gmailctl completion $sh > gmailctl.$sh
+> +      installShellCompletion --$sh gmailctl.$sh
+> +    done
 
-I'm afraid so. The makefile is quite primitive, and doesn't support $PREFIX or anything more sophisticated than $DESTDIR. This list comes from [here](https://gitlab.com/jojo_boulix/auto-multiple-choice/-/blob/master/Makefile.conf#L33-68), all I've done is systematically removing the /usr prefix. 
-
-Another possible solution would be to include [Makefile-portable.conf](https://gitlab.com/jojo_boulix/auto-multiple-choice/-/blob/master/Makefile-portable.conf), maybe by patching `Makefile`, but I don't know if it's such a good idea.
+```suggestion
+    installShellCompletion --cmd gmailctl \
+      --bash <($out/bin/gmailctl completion bash) \
+      --fish <($out/bin/gmailctl completion fish) \
+      --zsh <($out/bin/gmailctl completion zsh)
+```
