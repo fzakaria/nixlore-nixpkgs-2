@@ -1,28 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-unstable: 2021-08-11 -> 2021-10-27
-Date: Wed, 27 Oct 2021 21:00:53 +0000
-Message-ID: <143216.rc737843534@nixpkgs.nixlore.dev>
-In-Reply-To: <143216.patch.6fb462ccb48c@nixpkgs.nixlore.dev>
-References: <143216@nixpkgs.nixlore.dev> <143216.patch.6fb462ccb48c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
+Date: Wed, 27 Oct 2021 21:01:35 +0000
+Message-ID: <143160.rc737844053@nixpkgs.nixlore.dev>
+In-Reply-To: <143160.rc737836414@nixpkgs.nixlore.dev>
+References: <143160@nixpkgs.nixlore.dev> <143160.rc737836414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143216#discussion_r737843534
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160#discussion_r737844053
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
-> @@ -18,7 +18,7 @@ let
->    perlDeps = buildEnv {
->      name = "hydra-perl-deps";
->      paths = with perlPackages; lib.closePropagation
-> -      [ ModulePluggable
-> +      [
->          CatalystActionREST
->          CatalystAuthenticationStoreDBIxClass
+> diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +    "METAINFODIR=/share/metainfo"
+> +    "ICONSDIR=/share/auto-multiple-choice/icons"
+> +    "APPICONDIR=/share/icons/hicolor"
+> +    "LOCALEDIR=/share/locale"
+> +    "MODELSDIR=/share/auto-multiple-choice/models"
+> +    "DOCDIR=/share/doc/auto-multiple-choice"
+> +    "SHARED_MIMEINFO_DIR=/share/mime/packages"
+> +    "LANG_GTKSOURCEVIEW_DIR=/share/gtksourceview-4/language-specs"
 
-```suggestion
-      CatalystActionREST
-      CatalystAuthenticationStoreDBIxClass
-```
+Sent a bit too fast: … not such a good idea because, IIUC, the intent of `Makefile-portable.conf` is to build the program in a way that allows to carry it around on a USB key or something like that. 
+
+I'd rather leave those here for now and, if the author is receptive, fix the issue upstream later.
