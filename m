@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "justin-sleep" <justin-sleep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 2021-09-19 -> 20211027
-Date: Wed, 27 Oct 2021 20:46:48 +0000
-Message-ID: <143195.merged.1635367608@nixpkgs.nixlore.dev>
-In-Reply-To: <143195@nixpkgs.nixlore.dev>
-References: <143195@nixpkgs.nixlore.dev>
+Subject: Re: Integrated keyboard doesn't work on Braswell device
+Date: Wed, 27 Oct 2021 20:47:30 +0000
+Message-ID: <143223.c953298594@nixpkgs.nixlore.dev>
+In-Reply-To: <143223@nixpkgs.nixlore.dev>
+References: <143223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143223#issuecomment-953298594
+X-GitHub-Login: justin-sleep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e97c74c59b06b07664d88f063d56a928efd715b.
+From [the discussion on the kernel bug tracker](https://bugzilla.kernel.org/show_bug.cgi?id=194945#c95), I think that it needs to be built in. I've verified that `modprobe pinctrl-cherryview` doesn't resolve the issue.
