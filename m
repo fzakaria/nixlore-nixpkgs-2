@@ -1,39 +1,40 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "Thibault Polge" <thibault@thb.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] auto-multiple-choice: init at 1.5.1
-Date: Wed, 27 Oct 2021 13:57:13 +0000
-Message-ID: <143160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thblt
+Date: Wed, 27 Oct 2021 13:57:14 +0000
+Message-ID: <143160.patch.d5a1964ad611@nixpkgs.nixlore.dev>
+In-Reply-To: <143160@nixpkgs.nixlore.dev>
+References: <143160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143160/commits/d5a1964ad6118a9186c9f15a76d7b7f18f80926f
 X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There are two commits in this PR:
-
- - One to create the auto-multiple-choice package.
- - The other to add myself to the maintainers list.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` (Ran this, there was none)
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143160
-base-commit: 9e81c86a4419289a8d9fed9abc9fc443020ea917
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22116f0b23c1..215e57c35c96 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11200,6 +11200,17 @@
+     githubId = 1141680;
+     name = "Thane Gill";
+   };
++  thblt = {
++    name = "Thibault Polge";
++    email = "thibault@thb.lt";
++    matrix = "@thbltp:matrix.org";
++    github = "thblt";
++    githubId = 2453136;
++    keys = [{
++      longkeyid = "rsa4096/0x63A44817A52EAB7B";
++      fingerprint = "D2A2 F0A1 E7A8 5E6F B711  DEE5 63A4 4817 A52E AB7B";
++    }];
++  };
+   TheBrainScrambler = {
+     email = "esthromeris@riseup.net";
+     github = "TheBrainScrambler";
