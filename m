@@ -1,36 +1,68 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] losslessaudiochecker: init at 2.0.5
-Date: Wed, 27 Oct 2021 21:18:08 +0000
-Message-ID: <143227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] losslessaudiochecker: init at 2.0.5
+Date: Wed, 27 Oct 2021 21:18:09 +0000
+Message-ID: <143227.patch.de31473c422e@nixpkgs.nixlore.dev>
+In-Reply-To: <143227@nixpkgs.nixlore.dev>
+References: <143227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143227/commits/de31473c422e4ae7d2386319ba3e1d3039546d48
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add losslessaudiochecker
-
-###### Things done
-losslessaudiochecker build file
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143227
-base-commit: 0aeb25404a263fcb0683aaff578169e2234fa33b
+ .../audio/losslessaudiochecker/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/audio/losslessaudiochecker/default.nix
+
+diff --git a/pkgs/applications/audio/losslessaudiochecker/default.nix b/pkgs/applications/audio/losslessaudiochecker/default.nix
+new file mode 100644
+index 000000000000..551f56a3ce14
+--- /dev/null
++++ b/pkgs/applications/audio/losslessaudiochecker/default.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchurl, autoPatchelfHook }:
++
++stdenv.mkDerivation {
++  pname = "losslessaudiochecker";
++  version = "2.0.5";
++
++  src = fetchurl {
++    url = "https://web.archive.org/web/20211119122205/https://losslessaudiochecker.com/dl/LAC-Linux-64bit.tar.gz";
++    sha256 = "1i1zbl7sqwxwmhw89lgz922l5k85in3y76zb06h8j3zd0lb20wkq";
++  };
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  setSourceRoot = "sourceRoot=$PWD";
++
++  dontBuild = true;
++
++  installPhase = ''
++    install LAC -D -t $out/bin
++  '';
++
++  meta = {
++    description = "Utility to check whether audio is truly lossless or not";
++    homepage = "https://losslessaudiochecker.com";
++    license = lib.licenses.unfree;
++    platforms = lib.platforms.x86_64;
++    maintainers = with lib.maintainers; [ p-h ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5c4d6f174a6..5c30b9186c7e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25237,6 +25237,8 @@ with pkgs;
+ 
+   lollypop = callPackage ../applications/audio/lollypop { };
+ 
++  losslessaudiochecker = callPackage ../applications/audio/losslessaudiochecker { };
++
+   m32edit = callPackage ../applications/audio/midas/m32edit.nix {};
+ 
+   manim = python3Packages.callPackage ../applications/video/manim {
