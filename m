@@ -1,34 +1,39 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] BQN
-Date: Wed, 27 Oct 2021 03:05:09 +0000
-Message-ID: <143068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbqn: 0.pre+unstable=2021-10-06 -> 0.pre+date=2021-10-21
+Date: Wed, 27 Oct 2021 03:05:10 +0000
+Message-ID: <143068.patch.95b3347958ab@nixpkgs.nixlore.dev>
+In-Reply-To: <143068@nixpkgs.nixlore.dev>
+References: <143068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143068/commits/95b3347958ab7578e77fb08ecf4760b8c47a8842
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143068
-base-commit: 22a500a3f87bbce73bd8d777ef920b43a636f018
+ pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
+index d49347d2ab4a..86a07e8e9846 100644
+--- a/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
++++ b/pkgs/development/interpreters/bqn/mlochbaum-bqn/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bqn";
+-  version = "0.pre+unstable=2021-10-06";
++  version = "0.pre+date=2021-10-21";
+ 
+   src = fetchFromGitHub {
+     owner = "mlochbaum";
+     repo = "BQN";
+-    rev = "2ce2dc40702431ef3d3ffece9e2f6f8b883ac6c5";
+-    hash = "sha256-bvXKOaBlddG6O0GbmtqU9prklqmOOvlbXuCUaFO+j0M=";
++    rev = "e4edda2a8cf2309b77808cc749a8e6ff8a282b17";
++    hash = "sha256-wCpwFV9AI0bfDQX9ARWHkTICmNnRu4vBACXBTM/RNeM=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
