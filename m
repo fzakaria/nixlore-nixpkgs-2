@@ -1,39 +1,41 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] linux: 4.9.287 -> 4.9.288
-Date: Wed, 27 Oct 2021 16:07:54 +0000
-Message-ID: <143183.patch.fbdac79b1a0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] linux: 5.10.75 -> 5.10.76
+Date: Wed, 27 Oct 2021 16:07:55 +0000
+Message-ID: <143183.patch.01915f55ea71@nixpkgs.nixlore.dev>
 In-Reply-To: <143183@nixpkgs.nixlore.dev>
 References: <143183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143183/commits/fbdac79b1a0e6266662a7e7ae38e45bc8fa07e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143183/commits/01915f55ea71c01f2e494a76e259569a26a2c6bf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19735ff28026c7d3bb6f7ec2b30f30d392c95eab)
+(cherry picked from commit 4bd2c087e06419ffb266cd8f39d4a755437bf845)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index f52749a6dd8d..0342785f5095 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,13 +1,13 @@
- { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index d5b394450ae9..11142efb9a60 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
  buildLinux (args // rec {
--  version = "4.9.287";
-+  version = "4.9.288";
-   extraMeta.branch = "4.9";
-   extraMeta.broken = stdenv.isAarch64;
+-  version = "5.10.75";
++  version = "5.10.76";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1hlpxnlz0y5vxcmkavsirk2kfb2l34fcvmhlcb99slh28xkjhhfl";
-+    sha256 = "0v5592v565bl924c23m1n7p5zddr0w7zn8m97pmikk6p7cyhjq9n";
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0jrhhk89587caw54nhnwms93kq33qdm75x5f18cp61xrxxgjyaqa";
++    sha256 = "140qkvs88b5zh6mxxzpf36z1r8bbvyh3yigripqjz1k236x0j2j8";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_9 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_10 ];
