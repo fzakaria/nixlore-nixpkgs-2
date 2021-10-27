@@ -1,19 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 1.0.127 -> 1.0.128
-Date: Wed, 27 Oct 2021 08:40:05 +0000
-Message-ID: <143085.c952677037@nixpkgs.nixlore.dev>
-In-Reply-To: <143085@nixpkgs.nixlore.dev>
-References: <143085@nixpkgs.nixlore.dev>
+Subject: circleci-cli:0.1.15848 -> 0.1.16122
+Date: Wed, 27 Oct 2021 08:56:44 +0000
+Message-ID: <143092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143085#issuecomment-952677037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143092
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  1 package built:
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- kubescape
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 0.1.15848
+desired version: 0.1.16122
+
+###### Notify maintainers
+
+maintainers:
+@kalbasit @Synthetica9
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143092
