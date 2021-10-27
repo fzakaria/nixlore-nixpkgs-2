@@ -1,19 +1,199 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: 3.14.1 -> 3.14.2
-Date: Wed, 27 Oct 2021 07:25:18 +0000
-Message-ID: <143081.c952615989@nixpkgs.nixlore.dev>
-In-Reply-To: <143081@nixpkgs.nixlore.dev>
-References: <143081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: 24.1.2 -> 24.1.3
+Date: Wed, 27 Oct 2021 07:31:36 +0000
+Message-ID: <143082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143081#issuecomment-952615989
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143082
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143081` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+upstream update
+```
+Patch Package:           OTP 24.1.3
+Git Tag:                 OTP-24.1.3
+Date:                    2021-10-27
+Trouble Report Id:       OTP-17675, OTP-17677, OTP-17679, OTP-17686,
+                         OTP-17688, OTP-17700, OTP-17712, OTP-17722,
+                         OTP-17723
+Seq num:                 GH-5255, GH-5271, GH-5300, GH-5310
+System:                  OTP
+Release:                 24
+Application:             erts-12.1.3, ssl-10.5.2
+Predecessor:             OTP 24.1.2
 
-- amass
+ Check out the git tag OTP-24.1.3, and build a full OTP system
+ including documentation. Apply one or more applications from this
+ build as patches to your installation using the 'otp_patch_apply'
+ tool. For information on install requirements, see descriptions for
+ each application version below.
+
+ ---------------------------------------------------------------------
+ --- OTP-24.1.3 ------------------------------------------------------
+ ---------------------------------------------------------------------
+
+ --- Fixed Bugs and Malfunctions ---
+
+  OTP-17679    Application(s): otp
+               Related Id(s): PR-5251
+
+               Fix handling of the top configure command line
+               arguments --srcdir=<DIR>, --cache-file=<FILE>,
+               --without-<APP>, CFLAGS=<FLAGS>, and LDFLAGS=<FLAGS>
+               which failed on some platforms.
+
+
+ ---------------------------------------------------------------------
+ --- erts-12.1.3 -----------------------------------------------------
+ ---------------------------------------------------------------------
+
+ The erts-12.1.3 application can be applied independently of other
+ applications on a full OTP 24 installation.
+
+ --- Fixed Bugs and Malfunctions ---
+
+  OTP-17675    Application(s): erts
+
+               Reduction counter was not updated before and after
+               doing apply operations on the runtime system with the
+               jit enabled. This caused reduction counting to get out
+               of sync if a garbage collection was made as part of the
+               apply operation.
+
+
+  OTP-17677    Application(s): erts
+
+               This fixes a bug in erts_factory_undo that caused the
+               heap to not be reset correctly. The erts_factory_undo
+               function is, for example, called when a
+               binary_to_term/1 call fails to reset the heap to its
+               state before the binary_to_term/1 call. This can cause
+               the heap to contain invalid terms which potentially can
+               cause issues (e.g., crashes) when the whole heap is
+               scanned.
+
+
+  OTP-17686    Application(s): erts
+
+               When attempting to construct a binary with an segment
+               having an illegal type for the size (e.g. an atom),
+               there could be an unnecessary memory allocation (and
+               subsequent deallocation) before the operation failed.
+               Amended to fail before allocating any memory for the
+               binary.
+
+
+  OTP-17700    Application(s): erts
+               Related Id(s): GH-5271, PR-5273
+
+               Fix bug in persistent_term when a key-value pair
+               contains a magic reference that is referred more than
+               once. Magic references are NIF resources or returned
+               from BIFs like ets:new, atomics:new. The bug could
+               cause the memory of the referred resource to be
+               prematurely deallocated.
+
+               The bug also apply to magic references in message
+               passing on a runtime built with configure option
+               --enable-sharing-preserving.
+
+               Bug exist for 64-bit since OTP-24.0 and for 32-bit
+               since OTP-20.0.
+
+
+  OTP-17712    Application(s): erts
+
+               Fixed a crash when inspecting the stack trace of an
+               exception raised at a very high line number.
+
+               This bug was introduced in OTP 24.
+
+
+  OTP-17722    Application(s): erts
+               Related Id(s): GH-5310, PR-5313
+
+               The following two bugs that caused erlang:demonitor()
+               to behave erroneously have been fixed. The bugs were
+               only triggered if the monitor that was removed by
+               demonitor() had previously been created simultaneously
+               as a monitor and as an alias.
+
+               -- A demonitor operation on a monitor created using the
+               {alias, reply_demonitor} option erroneously behaved as
+               if the {alias, explicit_unalias} option had been used.
+
+               -- A demonitor operation did not prevent a
+               corresponding 'DOWN' message from being delivered if
+               the monitor reference was kept as an active alias after
+               the operation. This could only occur if the monitored
+               process simultaneously terminated before the demonitor
+               signal reached it, and the exit reason was not an
+               immediate term. That is, a term larger than one machine
+               word.
+
+
+ Full runtime dependencies of erts-12.1.3: kernel-8.0, sasl-3.3,
+ stdlib-3.13
+
+
+ ---------------------------------------------------------------------
+ --- ssl-10.5.2 ------------------------------------------------------
+ ---------------------------------------------------------------------
+
+ Note! The ssl-10.5.2 application *cannot* be applied independently of
+       other applications on an arbitrary OTP 24 installation.
+
+       On a full OTP 24 installation, also the following runtime
+       dependency has to be satisfied:
+       -- public_key-1.11.3 (first satisfied in OTP 24.1.2)
+
+
+ --- Fixed Bugs and Malfunctions ---
+
+  OTP-17688    Application(s): ssl
+               Related Id(s): GH-5255
+
+               Fix TLS-1.2 RSA-PSS negotiation and also fix broken
+               certificate request message for pre-TLS-1.3 servers.
+
+
+  OTP-17723    Application(s): ssl
+               Related Id(s): GH-5300
+
+               Fix CRL issuer verification that under some
+               circumstances could fail with a function_clause error.
+
+
+ Full runtime dependencies of ssl-10.5.2: crypto-5.0, erts-10.0,
+ inets-5.10.7, kernel-8.0, public_key-1.11.3, runtime_tools-1.15.1,
+ stdlib-3.12
+
+
+ ---------------------------------------------------------------------
+ ---------------------------------------------------------------------
+ ---------------------------------------------------------------------
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143082
+base-commit: c1b09e792f9f86fd7e20ee0a05a7778ede689900
