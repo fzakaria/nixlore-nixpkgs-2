@@ -1,35 +1,39 @@
 From: "Giang Nguyen" <giang.nghg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Revert "maintainers: add giang"
-Date: Wed, 27 Oct 2021 01:59:06 +0000
-Message-ID: <143066.patch.b21161a701b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] jellyfish: init at 2.3.0
+Date: Wed, 27 Oct 2021 01:59:07 +0000
+Message-ID: <143066.patch.da6031deace5@nixpkgs.nixlore.dev>
 In-Reply-To: <143066@nixpkgs.nixlore.dev>
 References: <143066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143066/commits/b21161a701b8d98dd010358feef9724345d8b3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143066/commits/da6031deace5df42f86ab561401da2e2fbfc96f0
 X-GitHub-Login: giang-nghg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b0104335bc32c2919b2188fcea3169d580912650.
+A fast multi-threaded k-mer counter, used in bioinformatics.
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 585a81049710..fd24dfdabaef 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13000,11 +13000,5 @@
-     github = "mbprtpmnr";
-     githubId = 88109321;
-   };
--  giang = {
--    name = "Giang Nguyen";
--    email = "giang.nghg@gmail.com";
--    github = "giang-nghg";
--    githubId = 747633;
--  };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 66697bae74ff..b5031dc941cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6487,6 +6487,8 @@ with pkgs;
  
+   jekyll = callPackage ../applications/misc/jekyll { };
+ 
++  jellyfish = callPackage ../applications/science/biology/jellyfish {};
++
+   jfsutils = callPackage ../tools/filesystems/jfsutils { };
+ 
+   jhead = callPackage ../tools/graphics/jhead { };
+@@ -33497,6 +33499,4 @@ with pkgs;
+   zthrottle = callPackage ../tools/misc/zthrottle { };
+ 
+   zktree = callPackage ../applications/misc/zktree {};
+-
+-  jellyfish = callPackage ../applications/science/biology/jellyfish {};
  }
