@@ -1,37 +1,46 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclair: 0.6.1 -> 0.6.2
-Date: Wed, 27 Oct 2021 07:00:38 +0000
-Message-ID: <143080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclair: 0.6.1 -> 0.6.2
+Date: Wed, 27 Oct 2021 07:00:39 +0000
+Message-ID: <143080.patch.3813c56ac767@nixpkgs.nixlore.dev>
+In-Reply-To: <143080@nixpkgs.nixlore.dev>
+References: <143080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143080/commits/3813c56ac7679254ad72e01e9885a3d74e31b7df
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-- fixes https://github.com/NixOS/nixpkgs/issues/142960
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143080
-base-commit: a4bf44345706231f9dd56f85757499af1e940847
+ pkgs/applications/blockchains/eclair/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/eclair/default.nix b/pkgs/applications/blockchains/eclair/default.nix
+index 7b74512a388a..dcddef619312 100644
+--- a/pkgs/applications/blockchains/eclair/default.nix
++++ b/pkgs/applications/blockchains/eclair/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eclair";
+-  version = "0.6.1";
+-  revision = "d3ae323";
++  version = "0.6.2";
++  revision = "6817d6f";
+ 
+   src = fetchzip {
+     url = "https://github.com/ACINQ/eclair/releases/download/v${version}/eclair-node-${version}-${revision}-bin.zip";
+-    sha256 = "0hmdssj6pxhvadrgr1svb2lh7hfbd2axr5wsl7glizv1a21g0l2c";
++    sha256 = "038r9mblm2r8mkxnv65k29r7xj22dff5gmvzv9xiy5zf9i45mmk8";
+   };
+ 
+   propagatedBuildInputs = [ jq openjdk11 ];
+@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/ACINQ/eclair";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ prusnak ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = platforms.unix;
+   };
+ }
