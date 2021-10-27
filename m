@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-dlp: 3.2.4 -> 3.3.0
-Date: Wed, 27 Oct 2021 17:52:46 +0000
-Message-ID: <143199.patch.47eb9a0bf613@nixpkgs.nixlore.dev>
-In-Reply-To: <143199@nixpkgs.nixlore.dev>
-References: <143199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Kernels 2021-10-27
+Date: Wed, 27 Oct 2021 17:54:46 +0000
+Message-ID: <143113.c953172798@nixpkgs.nixlore.dev>
+In-Reply-To: <143113@nixpkgs.nixlore.dev>
+References: <143113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143199/commits/47eb9a0bf6132c93f9e4135addc599580ea198a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143113#issuecomment-953172798
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @cole-h can I run this locally somehow to check? Otherwise I'd wait until the next update :)
 
-diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-index f4b6301f218a..5b924ddada36 100644
---- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-@@ -13,11 +13,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dlp";
--  version = "3.2.4";
-+  version = "3.3.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-5Z4/jUXyBlC1vpuwS7dPrTRFw1lqf+GGjm2fqFfIOjQ=";
-+    sha256 = "f2d9d730512fa6f64dd5223de12b8264a42c49cc73e06a58d6e4b6837346c682";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus pytz ];
+Not easily, I don't think. My plan was to play around with https://github.com/NixOS/ofborg/blob/26330ecb99e8c9f20a33986d931e3c979f644ef7/ofborg/src/maintainers.rs#L51 and https://github.com/NixOS/ofborg/blob/26330ecb99e8c9f20a33986d931e3c979f644ef7/ofborg/src/maintainers.nix (since that's how we determine the list of maintainers). Feel free to do the same (I won't be able to get to it immediately), but also don't feel obligated (I'll get to it eventually).
