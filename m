@@ -1,30 +1,20 @@
-From: "cherryblossom000" <31467609+cherryblossom000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jq: add homepage
-Date: Wed, 27 Oct 2021 09:41:13 +0000
-Message-ID: <143108.patch.179292cadf3d@nixpkgs.nixlore.dev>
-In-Reply-To: <143108@nixpkgs.nixlore.dev>
-References: <143108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioridwell: 0.2.0 -> 2021.10.0
+Date: Wed, 27 Oct 2021 09:45:29 +0000
+Message-ID: <143105.c952738026@nixpkgs.nixlore.dev>
+In-Reply-To: <143105@nixpkgs.nixlore.dev>
+References: <143105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143108/commits/179292cadf3d8ac222b248d1f87cc01ca5b8ae70
-X-GitHub-Login: cherryblossom000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143105#issuecomment-952738026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 143105` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
-index 7206a6d7d24a..f18d09bf7d0e 100644
---- a/pkgs/development/tools/jq/default.nix
-+++ b/pkgs/development/tools/jq/default.nix
-@@ -67,6 +67,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A lightweight and flexible command-line JSON processor";
-+    homepage = "https://stedolan.github.io/jq/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ raskin globin ];
-     platforms = platforms.unix;
+  2 packages built:
+
+- python38Packages.aioridwell
+- python39Packages.aioridwell
