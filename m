@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
-Date: Wed, 27 Oct 2021 20:21:13 +0000
-Message-ID: <140792.c953279562@nixpkgs.nixlore.dev>
-In-Reply-To: <140792@nixpkgs.nixlore.dev>
-References: <140792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.20 -> 2.0.22
+Date: Wed, 27 Oct 2021 20:24:00 +0000
+Message-ID: <141025.merged.1635366240@nixpkgs.nixlore.dev>
+In-Reply-To: <141025@nixpkgs.nixlore.dev>
+References: <141025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-953279562
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141025
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz do you mind if I apply @roberth's changes, squash all the fixups, do a final round of testing and merge it?
+Merged into staging as 87fec0b9281e47993d87b020d2eb44bc34e99617.
