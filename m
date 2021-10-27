@@ -1,19 +1,15 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] graphviz: 2.47.3 -> 2.49.3
-Date: Tue, 26 Oct 2021 22:08:48 +0000
-Message-ID: <141305.r789967764@nixpkgs.nixlore.dev>
-In-Reply-To: <141305@nixpkgs.nixlore.dev>
-References: <141305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Wed, 27 Oct 2021 00:35:20 +0000
+Message-ID: <141296.c952436739@nixpkgs.nixlore.dev>
+In-Reply-To: <141296@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141305#pullrequestreview-789967764
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#issuecomment-952436739
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds for me
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Ping on this?
