@@ -1,28 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernels 2021-10-27
-Date: Wed, 27 Oct 2021 21:18:38 +0000
-Message-ID: <143113.c953319957@nixpkgs.nixlore.dev>
-In-Reply-To: <143113@nixpkgs.nixlore.dev>
-References: <143113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydrus: 458 -> 460
+Date: Wed, 27 Oct 2021 21:18:54 +0000
+Message-ID: <143228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143113#issuecomment-953319957
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143228
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found the problem. To give others a chance to reproduce:
+###### Motivation for this change
 
-* I checked out `NixOS/ofborg` at 26330ec and replaced `pkgs = import ./.` with `pkgs = import /path/to/my/nixpkgs/checkout` in `ofborg/src/maintainers.nix`.
-* I added the files `attrs.json` with the content `[["linuxPackages", "kernel"], ["hello"]]` and `paths.json` with the content `["pkgs/os-specific/linux/kernel/linux-5.10.nix", "pkgs/applications/misc/hello/default.nix"]`. (I added `hello` to confirm that the maintainer detection works for me as expected).
-* When I run `nix-instantiate ../ofborg/ofborg/src/maintainers.nix --arg changedattrsjson ../ofborg/attrs.json --arg changedpathsjson ../ofborg/paths.json --eval` from within my `nixpkgs` checkout, I get `{ edolstra = `; }` as result (Eelco is the maintainer of `pkgs.hello`, but there are no maintainers for the "affected" kernel change).
+###### Things done
 
-The reason for this is that `maintainers.nix` tries to find all files related to a package (see `relevantFilenames` in` maintainers.nix`) by using `builtins.unsafeGetAttrPos`. However, all of these calls either refer to `manual-config.nix` or `generic.nix` and thus ofborg assumes that nothing changed for `linuxPackages.kernel`.
+Weekly update of hydrus
 
-I'd suggest the following things now:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* I'd try to implement a workaround for the kernel packages. While this isn't pretty, it's a priority for me to get automatic pings (that's why I added the maintainer team in the first place).
-* We should discuss whether this is a problem with Nix or with ofborg, I'm not entirely sure how to fix this in ofborg at least. This is however something where the ofborg maintainers are more qualified.
-
-@cole-h does this sound reasonable to you? And: is this report sufficient or should I file a bug in NixOS/ofborg to track this? :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143228
+base-commit: 288f4238fbd104e4bc9268bb75d1cd375345a3e2
