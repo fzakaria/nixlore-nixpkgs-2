@@ -1,104 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] python3Packages.graphene-django: init at 3.0.0b7
-Date: Wed, 27 Oct 2021 09:52:05 +0000
-Message-ID: <143112.patch.2a258f069218@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] python3Packages.django-graphiql-debug-toolbar: init at 0.2.0
+Date: Wed, 27 Oct 2021 09:52:06 +0000
+Message-ID: <143112.patch.b551e68ad45b@nixpkgs.nixlore.dev>
 In-Reply-To: <143112@nixpkgs.nixlore.dev>
 References: <143112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/2a258f0692183b69c45302213f3dbb761f4fa0e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112/commits/b551e68ad45b1de41ddc49e7704b73bd34cfd427
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphene-django/default.nix               | 65 +++++++++++++++++++
+ .../django-graphiql-debug-toolbar/default.nix | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/graphene-django/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-graphiql-debug-toolbar/default.nix
 
-diff --git a/pkgs/development/python-modules/graphene-django/default.nix b/pkgs/development/python-modules/graphene-django/default.nix
+diff --git a/pkgs/development/python-modules/django-graphiql-debug-toolbar/default.nix b/pkgs/development/python-modules/django-graphiql-debug-toolbar/default.nix
 new file mode 100644
-index 000000000000..8c0e31f809da
+index 000000000000..26a82254a7a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/graphene-django/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/django-graphiql-debug-toolbar/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+
-+, graphene
-+, graphql-core
++, poetry-core
 +, django
-+, djangorestframework
-+, promise
-+, text-unidecode
-+
-+, django-filter
-+, mock
-+, pytest-django
-+, pytest-random-order
-+, pytestCheckHook
++, django-debug-toolbar
++, graphene-django
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "graphene-django";
-+  version = "3.0.0b7";
-+  format = "setuptools";
++  pname = "django-graphiql-debug-toolbar";
++  version = "0.2.0";
++  format = "pyproject";
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "graphql-python";
++    owner = "flavors";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-uPc9HNcciQpCcHLYespK8ICny5jOQaliFMyd2Yt6/as=";
++    rev = version;
++    sha256 = "0fikr7xl786jqfkjdifymqpqnxy4qj8g3nlkgfm24wwq0za719dw";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+  '';
++  nativeBuildInputs = [
++    poetry-core
++  ];
 +
 +  propagatedBuildInputs = [
-+    djangorestframework
-+    graphene
-+    graphql-core
 +    django
-+    promise
-+    text-unidecode
++    django-debug-toolbar
++    graphene-django
 +  ];
 +
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=examples.django_test_settings
++  pythonImportsCheck = [
++    "graphiql_debug_toolbar"
++  ];
++
++  DB_BACKEND = "sqlite";
++  DB_NAME = ":memory:";
++  DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  checkPhase = ''
++    runHook preCheck
++    ${python.interpreter} -m django test tests
++    runHook postCheck
 +  '';
 +
-+  checkInputs = [
-+    django-filter
-+    mock
-+    pytest-django
-+    pytest-random-order
-+    pytestCheckHook
-+  ];
-+
 +  meta = with lib; {
-+    description = "Integrate GraphQL into your Django project";
-+    homepage = "https://github.com/graphql-python/graphene-django";
-+    licenses = licenses.mit;
++    description = "Django Debug Toolbar for GraphiQL IDE";
++    homepage = "https://github.com/flavors/django-graphiql-debug-toolbar";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5173758719d3..2c2a4586055d 100644
+index 2c2a4586055d..6bbef5681fcf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3283,6 +3283,8 @@ in {
+@@ -2124,6 +2124,8 @@ in {
  
-   graphene = callPackage ../development/python-modules/graphene { };
+   django-formtools = callPackage ../development/python-modules/django-formtools { };
  
-+  graphene-django = callPackage ../development/python-modules/graphene-django { };
++  django-graphiql-debug-toolbar = callPackage ../development/python-modules/django-graphiql-debug-toolbar { };
 +
-   graphqlclient= callPackage ../development/python-modules/graphqlclient { };
+   django-gravatar2 = callPackage ../development/python-modules/django-gravatar2 { };
  
-   graphql-core = callPackage ../development/python-modules/graphql-core { };
+   django_guardian = callPackage ../development/python-modules/django_guardian { };
