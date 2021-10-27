@@ -1,58 +1,28 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.dune-site: init 2.9.1
-Date: Wed, 27 Oct 2021 12:21:58 +0000
-Message-ID: <143143.patch.97f820efd56c@nixpkgs.nixlore.dev>
-In-Reply-To: <143143@nixpkgs.nixlore.dev>
-References: <143143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dunst: patch to fix double free / avoid core dump
+Date: Wed, 27 Oct 2021 12:25:54 +0000
+Message-ID: <143138.rc737411400@nixpkgs.nixlore.dev>
+In-Reply-To: <143138.patch.d8bd500bac23@nixpkgs.nixlore.dev>
+References: <143138@nixpkgs.nixlore.dev> <143138.patch.d8bd500bac23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143143/commits/97f820efd56c750434938392b89b3a2cc39cf446
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143138#discussion_r737411400
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/dune-site/default.nix       | 19 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dune-site/default.nix
+> diff --git a/pkgs/applications/misc/dunst/default.nix b/pkgs/applications/misc/dunst/default.nix
+> @@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-BWbvGetXXCXbfPRY+u6gEfzBmX8PLSnI6a5vfCByiC0=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      # fixes double free (https://github.com/dunst-project/dunst/issues/957)
+> +      url = "https://github.com/dunst-project/dunst/commit/dc8efbbaff0e9ba881fa187a01bfe5c033fbdcf9.patch";
+> +      sha256 = "0mk1ryr3ij8nhip6nc43hgp8ydgjz27s592z7hi4dk561z6x40jc";
 
-diff --git a/pkgs/development/ocaml-modules/dune-site/default.nix b/pkgs/development/ocaml-modules/dune-site/default.nix
-new file mode 100644
-index 000000000000..27dcfe660ef8
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/dune-site/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildDunePackage, dune_2, dune-private-libs }:
-+
-+buildDunePackage rec {
-+  pname = "dune-site";
-+  inherit (dune_2) src version patches;
-+
-+  useDune2 = true;
-+
-+  dontAddPrefix = true;
-+
-+  propagatedBuildInputs = [ dune-private-libs ];
-+
-+  meta = with lib; {
-+    description = "A library for embedding location information inside executable and libraries";
-+    inherit (dune_2.meta) homepage;
-+    maintainers = with lib.maintainers; [ superherointj ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c9da008e8f5a..13ed6c5a37fd 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -321,6 +321,8 @@ let
-       inherit (pkgs) opam git mercurial coreutils gnutar bzip2;
-     };
- 
-+    dune-site = callPackage ../development/ocaml-modules/dune-site { };
-+
-     duration =  callPackage ../development/ocaml-modules/duration { };
- 
-     earley = callPackage ../development/ocaml-modules/earley { };
+```suggestion
+      sha256 = "sha256-xuODOFDP9Eqr3g8OtNnaMmTihhurfj2NLeZPr0TF4vY=";
+```
