@@ -1,45 +1,19 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.0.7 -> 0.0.8
-Date: Wed, 27 Oct 2021 16:19:48 +0000
-Message-ID: <143185.patch.0208a915c8c2@nixpkgs.nixlore.dev>
-In-Reply-To: <143185@nixpkgs.nixlore.dev>
-References: <143185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.6.2 -> 1.6.6
+Date: Wed, 27 Oct 2021 16:21:48 +0000
+Message-ID: <143136.c953090601@nixpkgs.nixlore.dev>
+In-Reply-To: <143136@nixpkgs.nixlore.dev>
+References: <143136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143185/commits/0208a915c8c25725523a561db593d767a5a74d3d
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143136#issuecomment-953090601
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/uutils-coreutils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 143136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-index 8abfb077596a..628106067553 100644
---- a/pkgs/tools/misc/uutils-coreutils/default.nix
-+++ b/pkgs/tools/misc/uutils-coreutils/default.nix
-@@ -12,19 +12,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "uutils-coreutils";
--  version = "0.0.7";
-+  version = "0.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     rev = version;
--    sha256 = "sha256-XI6061nCVyL8Q1s+QH75IesneJNhbhxGnILZxQCa5LU=";
-+    sha256 = "0hx5ypy58d182gxpgs0dxcw03pdgvrcikbhczg6yqpdjjh7163as";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-bfwWyeuslLjh4OCt+H8CM8hCrRFqlibOS8gS64lysa0=";
-+    hash = "sha256:1ynw97dr40yg18jaqgvz3shs0s0j6pvvlkrbka2ganiv8c9fvbyw";
-   };
- 
-   nativeBuildInputs = [ rustPlatform.cargoSetupHook sphinx ];
+  1 package built:
+
+- broot
