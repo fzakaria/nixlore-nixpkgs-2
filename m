@@ -1,42 +1,109 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] default-crate-overrides: some more crates
-Date: Wed, 27 Oct 2021 13:58:21 +0000
-Message-ID: <143162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] default-crate-overrides: expat-sys, glib-sys, libudev-sys, sdl2-sys, servo-fontconfig, skia-bindings
+Date: Wed, 27 Oct 2021 13:58:22 +0000
+Message-ID: <143162.patch.5733c8245097@nixpkgs.nixlore.dev>
+In-Reply-To: <143162@nixpkgs.nixlore.dev>
+References: <143162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143162/commits/5733c82450978bed3c4c734d654d121f1cf8f190
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Necessary crate overrides for
-- `expat-sys`
-- `glib-sys`
-- `libudev-sys`
-- `sdl2-sys`
-- `servo-fontconfig`
-- `skia-bindings`
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143162
-base-commit: 8f580db4e21ed9e3aacfa81668427b6c986046a9
+ .../rust/default-crate-overrides.nix          | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index 4050afe8dde1..595050c04e0c 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -12,6 +12,7 @@
+ , dbus-glib
+ , gdk-pixbuf
+ , cairo
++, python2
+ , python3
+ , libsodium
+ , postgresql
+@@ -22,7 +23,11 @@
+ , clang
+ , llvmPackages
+ , linux-pam
++, cmake
++, glib
++, freetype
+ , rdkafka
++, udev
+ , ...
+ }:
+ 
+@@ -61,6 +66,10 @@ in
+     buildInputs = [ dbus ];
+   };
+ 
++  expat-sys = attrs: {
++    nativeBuildInputs = [ cmake ];
++  };
++
+   foundationdb-sys = attrs: {
+     buildInputs = [ foundationdb ];
+     # needed for 0.4+ release, when the FFI bindings are auto-generated
+@@ -75,6 +84,16 @@ in
+     buildInputs = [ foundationdb ];
+   };
+ 
++  freetype-sys = attrs: {
++    nativeBuildInputs = [ cmake ];
++    buildInputs = [ freetype ];
++  };
++
++  glib-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ glib ];
++  };
++
+   gobject-sys = attrs: {
+     buildInputs = [ dbus-glib ];
+   };
+@@ -112,6 +131,11 @@ in
+     buildInputs = [ dbus ];
+   };
+ 
++  libudev-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ udev ];
++  };
++
+   nettle-sys = attrs: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ nettle clang ];
+@@ -146,6 +170,10 @@ in
+     crateBin = [{ name = "rink"; path = "src/bin/rink.rs"; }];
+   };
+ 
++  sdl2-sys = attr: {
++    nativeBuildInputs = [ curl ];
++  };
++
+   security-framework-sys = attr: {
+     propagatedBuildInputs = [ Security ];
+   };
+@@ -184,6 +212,15 @@ in
+     buildInputs = lib.optional stdenv.isDarwin Security;
+   };
+ 
++  servo-fontconfig-sys = attrs: {
++    nativeBuildInputs = [ pkg-config ];
++    buildInputs = [ freetype ];
++  };
++
++  skia-bindings = attrs: {
++    nativeBuildInputs = [ python2 ];
++  };
++
+   thrussh-libsodium = attrs: {
+     nativeBuildInputs = [ pkg-config ];
+     buildInputs = [ libsodium ];
