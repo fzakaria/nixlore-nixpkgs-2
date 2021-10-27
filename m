@@ -1,18 +1,39 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Kernels 2021-10-27
-Date: Wed, 27 Oct 2021 09:57:43 +0000
-Message-ID: <143113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] linux: 4.14.252 -> 4.14.253
+Date: Wed, 27 Oct 2021 09:57:44 +0000
+Message-ID: <143113.patch.20e62a2b01f4@nixpkgs.nixlore.dev>
+In-Reply-To: <143113@nixpkgs.nixlore.dev>
+References: <143113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143113/commits/20e62a2b01f41a2ead0408c8c65b02edfcce95d9
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143113
-base-commit: a63cd4a89e7a4a300c2b6e0d9a1863c08ec055c6
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 9ab5f2683bae..5fc975b8c6f0 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.252";
++  version = "4.14.253";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "022rw51s8fzz6wcxa9xq6h60fglfx0hq7bmqgs5dlrci6plv4fwk";
++    sha256 = "1mgl55c8fa2ry4qp0phkdkzjhwfnkbhvi266n348kyjyqnjl234f";
+   };
+ } // (args.argsOverride or {}))
