@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.azure-mgmt-containerregistry: 8.1.0 -> 8.2.0
-Date: Wed, 27 Oct 2021 16:36:24 +0000
-Message-ID: <143188.patch.273ca44f7ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <143188@nixpkgs.nixlore.dev>
-References: <143188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffsend: 0.2.72 -> 0.2.74
+Date: Wed, 27 Oct 2021 16:37:21 +0000
+Message-ID: <143189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143188/commits/273ca44f7ba868bff773d25d2571ff8c432d9143
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143189
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-containerregistry/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/timvisee/ffsend/compare/v0.2.72...v0.2.74
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index 92658dc60758..ddd05fa6a0fe 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -6,13 +6,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "8.1.0";
-+  version = "8.2.0";
-   pname = "azure-mgmt-containerregistry";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "62efbb03275d920894d79879ad0ed59605163abd32177dcf24e90c1862ebccbd";
-+    sha256 = "f2bcdbcf0b9fdc2df0df9eccb77cb489091d3c670ed53cba77e5ffd734e9539b";
-     extension = "zip";
-   };
- 
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files: upload works
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143189
+base-commit: 119e5986abdf35676982dffc08b990220c268cc8
