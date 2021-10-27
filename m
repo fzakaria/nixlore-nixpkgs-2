@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Wed, 27 Oct 2021 21:37:24 +0000
-Message-ID: <142942.c953330641@nixpkgs.nixlore.dev>
-In-Reply-To: <142942@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstdc++5: Fix build failure on missing libc-ldflags-before
+Date: Wed, 27 Oct 2021 21:52:05 +0000
+Message-ID: <142859.merged.1635371525@nixpkgs.nixlore.dev>
+In-Reply-To: <142859@nixpkgs.nixlore.dev>
+References: <142859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#issuecomment-953330641
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool - probably should be aimed at staging though.
+Merged into master as 850251213a9df6a2f645de43e7e9b4cc6f376cf6.
