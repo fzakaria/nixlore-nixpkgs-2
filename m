@@ -1,15 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernels 2021-10-27
-Date: Wed, 27 Oct 2021 14:07:03 +0000
-Message-ID: <143113.c952967141@nixpkgs.nixlore.dev>
-In-Reply-To: <143113@nixpkgs.nixlore.dev>
-References: <143113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] factorio: set pname
+Date: Wed, 27 Oct 2021 14:07:09 +0000
+Message-ID: <143164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143113#issuecomment-952967141
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143164
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @cole-h actually, the (here changed) kernel derivations have the `linux-kernel`-team as maintainer team, hwoever @TredwellGit had to CC us manually even though this is something that ofborg normally does. Is this just a fallout from the recent outage or did I do something wrong while creating this maintainer team? :)
+
+###### Motivation for this change
+
+This is recommended in https://nixos.org/manual/nixpkgs/unstable/#sec-using-stdenv. Also this allows me to use `allowUnfreePredicate` with a function filtering for `pname`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143164
+base-commit: e29cb6cb57fd0fe293d4678c4010d5e26928c5f3
