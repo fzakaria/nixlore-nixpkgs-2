@@ -1,23 +1,19 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: make autostart entry start client from path
-Date: Wed, 27 Oct 2021 21:32:11 +0000
-Message-ID: <143215.c953327802@nixpkgs.nixlore.dev>
-In-Reply-To: <143215@nixpkgs.nixlore.dev>
-References: <143215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Nixos manual: nixos-rebuild switch to clear boot entries
+Date: Wed, 27 Oct 2021 21:37:05 +0000
+Message-ID: <143230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143215#issuecomment-953327802
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143230
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am trying to think if there are any downsides to this patch, I mean it wont matter much to me personally since I autostart nextcloud using the home-manager which uses pkgs.nextcloud, so the systemd service ends up with a /nix/store path.
+the `nixos-rebuild` command has multiple subcommands, and not each of
+them would fix the problem of a large `/boot` partition, so let’s be
+more precise here.
 
-The disadvantages I can think of are:
-* patch might break at some point in the future
-* crashing related to `.cache/Nextcloud` might become more prevalent. (e.g., #127324)
-  - I am currently failing at consistently reproducing this issue... it seems to be able to occur after a nextcloud version change.
-  - Disabling qml caching (see #143435) should fix potential crashes
-
-The current behavior has its disadvantages as well, though...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143230
+base-commit: 7f3494b3436bbedf8bb9cfe157871e8c1d398225
