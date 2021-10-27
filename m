@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
-Date: Wed, 27 Oct 2021 18:29:09 +0000
-Message-ID: <143097.rc737740068@nixpkgs.nixlore.dev>
-In-Reply-To: <143097.patch.924ccbff80db@nixpkgs.nixlore.dev>
-References: <143097@nixpkgs.nixlore.dev> <143097.patch.924ccbff80db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cloud-sdk: 361.0.0 -> 362.0.0
+Date: Wed, 27 Oct 2021 18:29:30 +0000
+Message-ID: <143074.merged.1635359370@nixpkgs.nixlore.dev>
+In-Reply-To: <143074@nixpkgs.nixlore.dev>
+References: <143074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#discussion_r737740068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143074
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/disable-seek-hole.patch b/pkgs/tools/misc/coreutils/disable-seek-hole.patch
-> @@ -0,0 +1,43 @@
-> [...]
-> +index cb9018f93..2a4ccc061 100644
-> +--- a/src/copy.c
-> ++++ b/src/copy.c
-> +@@ -502,7 +502,7 @@ write_zeros (int fd, off_t n_bytes)
-> +   return true;
-> + }
-> +
-> +-#ifdef SEEK_HOLE
-
-We can't easily undef SEEK_HOLE?
+Merged into master as 4ec65e6b72551fcc1311bc91b8a0257f6fd3152e.
