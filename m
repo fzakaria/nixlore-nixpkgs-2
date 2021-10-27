@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsq: 0.3.5 -> 1.2.1
-Date: Wed, 27 Oct 2021 20:21:52 +0000
-Message-ID: <142283.rc737816110@nixpkgs.nixlore.dev>
-In-Reply-To: <142283.rc734030562@nixpkgs.nixlore.dev>
-References: <142283@nixpkgs.nixlore.dev> <142283.rc734030562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
+Date: Wed, 27 Oct 2021 21:51:06 +0000
+Message-ID: <142301.c953337867@nixpkgs.nixlore.dev>
+In-Reply-To: <142301@nixpkgs.nixlore.dev>
+References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142283#discussion_r737816110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-953337867
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nsq/default.nix b/pkgs/servers/nsq/default.nix
-> @@ -1,18 +1,26 @@
-> [...]
-> +  excludedPackages = [ "bench" ];
-> +
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://nsq.io/";
-> +    description = "A realtime distributed messaging platform";
-> +    changelog = "https://github.com/nsqio/nsq/raw/v${version}/ChangeLog.md";
+> For the details, I'm not sure.
 
-packages need to have maintainers https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?plain=1#L41
+Unfortunately I'm also not, some time ago I saw that `pynacl` was failing to cross compile and after a bit of trial and error got a working version. This is simply the treewide version of that patch. I've tested all that I can, but would still appreciate someone with real knowledge on python cross compilation to take a look and give their thoughts
