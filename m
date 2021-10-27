@@ -1,40 +1,58 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.6.2 -> 1.6.6
-Date: Wed, 27 Oct 2021 11:49:43 +0000
-Message-ID: <143136.patch.1bbbd8166e37@nixpkgs.nixlore.dev>
-In-Reply-To: <143136@nixpkgs.nixlore.dev>
-References: <143136@nixpkgs.nixlore.dev>
+Subject: Re: circleci-cli:0.1.15848 -> 0.1.16122
+Date: Wed, 27 Oct 2021 11:49:51 +0000
+Message-ID: <143092.c952842433@nixpkgs.nixlore.dev>
+In-Reply-To: <143092@nixpkgs.nixlore.dev>
+References: <143092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143136/commits/1bbbd8166e37d57877b2551ae6e23ba3bc32e3ee
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143092#issuecomment-952842433
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Looks like this should automatically be picked up when r-ryantm is fixed.
+https://r.ryantm.com/log/github/circleci-cli/2021-10-26.log
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 9193e18d116a..96788f8c7319 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.6.2";
-+  version = "1.6.6";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-SjfTMBGby2jzmeNEtBVYqumLExhXW8nqxpbaeeaRM3w=";
-+    sha256 = "sha256-Aezi005CKhGwCRZ2HwxFRRORBvVoZEzljTcKQZ8b8XI=";
-   };
- 
--  cargoHash = "sha256-BdSqTzXu7Glhr0fQGmnkg5BXYgdQS6jgfH3A9hPpECY=";
-+  cargoHash = "sha256-d06lvS5ajXPY/AwmE2rkya82mAOeEv04EtBElDvX2+I=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Otherwise, feel free to grab the diff from that log and open a manual PR if
+it is super important.
+
+On Wed, 27 Oct 2021, 10:56 Yisrael Dov Lebow, ***@***.***>
+wrote:
+
+> Checklist
+>
+>    - Checked the nixpkgs master branch <https://github.com/NixOS/nixpkgs>
+>
+>
+>    - Checked the nixpkgs pull requests
+>    <https://github.com/NixOS/nixpkgs/pulls>
+>
+> Project name
+>
+> nix search name:
+>
+> current version: 0.1.15848
+> desired version: 0.1.16122
+> Notify maintainers
+>
+> maintainers:
+> @kalbasit <https://github.com/kalbasit> @Synthetica9
+> <https://github.com/Synthetica9>
+> Note for maintainers
+>
+> Please tag this issue in your PR.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/143092>, or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABV7PJ5EVJVX4B46RJTHVITUI7EGNANCNFSM5GZY57FA>
+> .
+> Triage notifications on the go with GitHub Mobile for iOS
+> <https://apps.apple.com/app/apple-store/id1477376905?ct=notification-email&mt=8&pt=524675>
+> or Android
+> <https://play.google.com/store/apps/details?id=com.github.android&referrer=utm_campaign%3Dnotification-email%26utm_medium%3Demail%26utm_source%3Dgithub>.
+>
+>
