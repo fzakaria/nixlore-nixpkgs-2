@@ -1,36 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gallery-dl: 1.19.0 -> 1.19.1
-Date: Wed, 27 Oct 2021 05:32:08 +0000
-Message-ID: <143077.patch.8516190dca71@nixpkgs.nixlore.dev>
-In-Reply-To: <143077@nixpkgs.nixlore.dev>
-References: <143077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] azuredatastudio: 1.17.1 -> 1.33.0
+Date: Wed, 27 Oct 2021 06:07:02 +0000
+Message-ID: <143078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143077/commits/8516190dca71f70213fe0eed2fb16c8bbc0eb314
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143078
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index 461d27a32c31..656a5f3bea48 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ceffaa5022d76132165ca9004c1e57d7400b56c9ab3866e3bd139e2ffe38cb72";
-+    sha256 = "ea1a7bf908507a87edffde6d6be93b8859ab0832ca788b61690a13aa5dd52216";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+Fixes #127681
+Obsoletes #112139 (but that also adds desktop entries) (FYI @pietdevries94)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143078
+base-commit: 50341b0cd8c5acba28ad63c9d1ff29ec3d66c173
