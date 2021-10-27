@@ -1,38 +1,130 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kanidm: init at 1.1.0-alpha.8, add module
-Date: Wed, 27 Oct 2021 11:44:14 +0000
-Message-ID: <143134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm: init at 1.1.0-alpha.8
+Date: Wed, 27 Oct 2021 11:44:15 +0000
+Message-ID: <143134.patch.7b427fb074e2@nixpkgs.nixlore.dev>
+In-Reply-To: <143134@nixpkgs.nixlore.dev>
+References: <143134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143134/commits/7b427fb074e277e2468d4ee98cf9c819b477dd50
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Kanidm](https://kanidm.github.io/kanidm/) is an identity management platform written in Rust, that I'm very excited about personally.
-
-I only added module suport for the web application. Kanidm also comes with an optional daemon for PAM/nsswitch integration, but I didn't use it yet and therefore couldn't test it.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By:  Martin Weinelt <mweinelt@users.noreply.github.com>
+Co-Authored-By:  Flakebi <flakebi@t-online.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143134
-base-commit: c01480f0a32d8584e60f128b9c7fc6cb98d64ede
+ pkgs/servers/kanidm/default.nix | 89 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 +
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/servers/kanidm/default.nix
+
+diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
+new file mode 100644
+index 000000000000..f160886fb640
+--- /dev/null
++++ b/pkgs/servers/kanidm/default.nix
+@@ -0,0 +1,89 @@
++{ stdenv
++, lib
++, formats
++, nixosTests
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, pkg-config
++, udev
++, openssl
++, sqlite
++, pam
++}:
++
++let
++  arch = if stdenv.isx86_64 then "x86_64" else "generic";
++in
++rustPlatform.buildRustPackage rec {
++  pname = "kanidm";
++  version = "1.1.0-alpha.8";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-zMtbE6Y9wXFPBqhmiTMJ3m6bLVZl+c6lRY39DWDlJNo=";
++  };
++
++  cargoSha256 = "sha256:1l7xqp457zfd9gfjp6f4lzgadfp6112jbip4irazw4084qwj0z6x";
++
++  KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
++
++  postPatch =
++    let
++      format = (formats.toml { }).generate "${KANIDM_BUILD_PROFILE}.toml";
++      profile = {
++        web_ui_pkg_path = "@web_ui_pkg_path@";
++        cpu_flags = if stdenv.isx86_64 then "x86_64_v1" else "none";
++      };
++    in
++    ''
++      cp ${format profile} profiles/${KANIDM_BUILD_PROFILE}.toml
++      substituteInPlace profiles/${KANIDM_BUILD_PROFILE}.toml \
++        --replace '@web_ui_pkg_path@' "$out/ui"
++    '';
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    udev
++    openssl
++    sqlite
++    pam
++  ];
++
++  # Failing tests, probably due to network issues
++  checkFlags = [
++    "--skip default_entries"
++    "--skip oauth2_openid_basic_flow"
++    "--skip test_server"
++    "--skip test_cache"
++  ];
++
++  preFixup = ''
++    installShellCompletion --bash $releaseDir/build/completions/*.bash
++    installShellCompletion --zsh  $releaseDir/build/completions/_*
++
++    # PAM and NSS need fix library names
++    mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
++    mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
++
++    # We don't compile the wasm-part form source, as there isn't a rustc for
++    # wasm32-unknown-unknown in nixpkgs yet.
++    cp -r kanidmd_web_ui/pkg $out/ui
++  '';
++
++  passthru.tests = { inherit (nixosTests) kanidm; };
++
++  meta = with lib; {
++    description = "A simple, secure and fast identity management platform";
++    homepage = "https://github.com/kanidm/kanidm";
++    license = licenses.mpl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ erictapen Flakebi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b4b57603731..2ba6e7105c34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21843,6 +21843,8 @@ with pkgs;
+ 
+   jitsi-videobridge = callPackage ../servers/jitsi-videobridge { };
+ 
++  kanidm = callPackage ../servers/kanidm { };
++
+   kapowbang = callPackage ../servers/kapowbang { };
+ 
+   keycloak = callPackage ../servers/keycloak { };
