@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.google-cloud-redis: 2.3.0 -> 2.4.0
-Date: Wed, 27 Oct 2021 14:38:36 +0000
-Message-ID: <143171.patch.da78a42db2e9@nixpkgs.nixlore.dev>
-In-Reply-To: <143171@nixpkgs.nixlore.dev>
-References: <143171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quickemu: 2.2.6 -> 2.2.7
+Date: Wed, 27 Oct 2021 14:39:16 +0000
+Message-ID: <143172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143171/commits/da78a42db2e9960d931c6b45cae4da12de9e81a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143172
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Since Submitting Quickemu to Nixpkgs, I have added NixOS support for quickget, so this is a very important update for NixOS users wishing to visualize NixOS.
 
-diff --git a/pkgs/development/python-modules/google-cloud-redis/default.nix b/pkgs/development/python-modules/google-cloud-redis/default.nix
-index d7c389bb8640..c1872a1387b5 100644
---- a/pkgs/development/python-modules/google-cloud-redis/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-redis/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-redis";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3b53fde67a97718642d29ac26b1b7608e7581b37d1e468f3c2ae38ea6cf7308f";
-+    sha256 = "0f89067beff97ef22c5de2687d91969db02bb70b8e56aa3078a5d04c83467760";
-   };
- 
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+###### Things done
+Update quickemu from 2.2.6 to 2.2.7.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143172
+base-commit: 167a04d522b68d667f65b2d490c112dffb974c58
