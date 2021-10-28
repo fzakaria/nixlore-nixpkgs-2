@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotgun: 2.2.0 -> 2.2.1
-Date: Thu, 28 Oct 2021 20:51:13 +0000
-Message-ID: <143446.merged.1635454273@nixpkgs.nixlore.dev>
-In-Reply-To: <143446@nixpkgs.nixlore.dev>
-References: <143446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr: 2.4.7 -> 2.5.6
+Date: Thu, 28 Oct 2021 20:53:39 +0000
+Message-ID: <143279.r792417735@nixpkgs.nixlore.dev>
+In-Reply-To: <143279@nixpkgs.nixlore.dev>
+References: <143279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143446
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143279#pullrequestreview-792417735
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024ee5cb6568398fefa1511a4e2b5515af12316b.
+Approved.
+
+Can be merged if https://github.com/NixOS/nixpkgs/pull/143470 is merged
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
