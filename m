@@ -1,51 +1,115 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wayland by default now on KDE (??) + clock broken
-Date: Thu, 28 Oct 2021 01:59:45 +0000
-Message-ID: <143272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.14-2 -> 5.14.15-1
+Date: Thu, 28 Oct 2021 02:00:43 +0000
+Message-ID: <143268.c953438941@nixpkgs.nixlore.dev>
+In-Reply-To: <143268@nixpkgs.nixlore.dev>
+References: <143268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143268#issuecomment-953438941
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I updated today my distribution on latest unstable (I was already on unstable before). And it turned out that many things suddently broke (the clock is broken, my `services.xserver.xkbOptions` does not work anymore (of course), Carla's software does not have anymore a "Canvas" menu, NSM can't run Carla or it gets an error, Giada also fails to connect to Jack...). I quickly realized that I was running Wayland instead of X11, while I was always running X11 before on KDE Plasma.
+Result of `nixpkgs-review pr 143268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Moreover, the KDE clock and calendar is now broken (negative numbers+hour does not appear at all+what is this `0%2?`):
+  11 packages marked as broken and skipped:
 
-![image](https://user-images.githubusercontent.com/2164118/139172375-62d27bd5-c922-43b4-b34b-7ec5d7c59049.png)
+- linuxKernel.packages.linux_xanmod.anbox
+- linuxKernel.packages.linux_xanmod.ixgbevf
+- linuxKernel.packages.linux_xanmod.mxu11x0
+- linuxKernel.packages.linux_xanmod.ndiswrapper
+- linuxKernel.packages.linux_xanmod.phc-intel
+- linuxKernel.packages.linux_xanmod.r8125
+- linuxKernel.packages.linux_xanmod.rtl8723bs
+- linuxKernel.packages.linux_xanmod.rtlwifi_new
+- linuxKernel.packages.linux_xanmod.sch_cake
+- linuxKernel.packages.linux_xanmod.tbs
+- linuxKernel.packages.linux_xanmod.xmm7360-pci
 
-So here are my questions:
-1. is it normal that Wayland is the default now? I can't find any documentation on Wayland vs X11, and it seems a bit risky to use Wayland by default given all the bugs I encountered...
-2. If yes, how can I configure X11 to be the default? (I mean in the configuration file, not by just changing at connection time)
-3. How can I get the clock and calendar back?
-4. Any idea why Carla, Giada and NSM are also not working properly with Wayland? (I'm using pipewire)
+  5 packages failed to build:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `  services.xserver.displayManager.sddm.enable = true; services.xserver.desktopManager.plasma5.enable = true;`
-2. Upgrade the system and reboot
+- linuxKernel.packages.linux_xanmod.amdgpu-pro
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
 
-### Notify maintainers
+  75 packages built:
 
-@peterhoeg 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.75, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.5pre20211007_844dd90`
- - channels(me): `"nixos-unstable-21.11pre325514.a4bf4434570, home-manager, local-nixos-unstable-21.11pre304626.8ecc61c91a5, local-nixpkgs-unstable-21.11pre304920.dd98b100651, nixos-20-03-20.03.3328.6d1a044fc9f, test"`
- - channels(root): `"nixos-21.11pre325514.a4bf4434570"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143272
+- linuxKernel.kernels.linux_xanmod
+- linuxKernel.packages.linux_xanmod.acpi_call
+- linuxKernel.packages.linux_xanmod.akvcam
+- linuxKernel.packages.linux_xanmod.apfs
+- linuxKernel.packages.linux_xanmod.asus-wmi-sensors
+- linuxKernel.packages.linux_xanmod.batman_adv
+- linuxKernel.packages.linux_xanmod.bbswitch
+- linuxKernel.packages.linux_xanmod.bcc
+- linuxKernel.packages.linux_xanmod.bpftrace
+- linuxKernel.packages.linux_xanmod.broadcom_sta
+- linuxKernel.packages.linux_xanmod.can-isotp
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod.cpupower
+- linuxKernel.packages.linux_xanmod.cryptodev
+- linuxKernel.packages.linux_xanmod.ddcci-driver
+- linuxKernel.packages.linux_xanmod.digimend
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod.evdi
+- linuxKernel.packages.linux_xanmod.facetimehd
+- linuxKernel.packages.linux_xanmod.fwts-efi-runtime
+- linuxKernel.packages.linux_xanmod.gcadapter-oc-kmod
+- linuxKernel.packages.linux_xanmod.hid-nintendo
+- linuxKernel.packages.linux_xanmod.hyperv-daemons
+- linuxKernel.packages.linux_xanmod.intel-speed-select
+- linuxKernel.packages.linux_xanmod.isgx
+- linuxKernel.packages.linux_xanmod.it87
+- linuxKernel.packages.linux_xanmod.jool
+- linuxKernel.packages.linux_xanmod.kvmfr
+- linuxKernel.packages.linux_xanmod.lttng-modules
+- linuxKernel.packages.linux_xanmod.mba6x_bl
+- linuxKernel.packages.linux_xanmod.mbp2018-bridge-drv
+- linuxKernel.packages.linux_xanmod.mwprocapture
+- linuxKernel.packages.linux_xanmod.netatop
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
+- linuxKernel.packages.linux_xanmod.nvidiabl
+- linuxKernel.packages.linux_xanmod.oci-seccomp-bpf-hook
+- linuxKernel.packages.linux_xanmod.openafs
+- linuxKernel.packages.linux_xanmod.openafs_1_9
+- linuxKernel.packages.linux_xanmod.openrazer
+- linuxKernel.packages.linux_xanmod.perf
+- linuxKernel.packages.linux_xanmod.ply
+- linuxKernel.packages.linux_xanmod.r8168
+- linuxKernel.packages.linux_xanmod.rr-zen_workaround
+- linuxKernel.packages.linux_xanmod.rtl8188eus-aircrack
+- linuxKernel.packages.linux_xanmod.rtl8192eu
+- linuxKernel.packages.linux_xanmod.rtl8812au
+- linuxKernel.packages.linux_xanmod.rtl8814au
+- linuxKernel.packages.linux_xanmod.rtl8821au
+- linuxKernel.packages.linux_xanmod.rtl8821ce
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl88x2bu
+- linuxKernel.packages.linux_xanmod.rtl88xxau-aircrack
+- linuxKernel.packages.linux_xanmod.rtw89
+- linuxKernel.packages.linux_xanmod.sysdig
+- linuxKernel.packages.linux_xanmod.system76
+- linuxKernel.packages.linux_xanmod.system76-acpi
+- linuxKernel.packages.linux_xanmod.system76-io
+- linuxKernel.packages.linux_xanmod.systemtap
+- linuxKernel.packages.linux_xanmod.tmon
+- linuxKernel.packages.linux_xanmod.tp_smapi
+- linuxKernel.packages.linux_xanmod.turbostat
+- linuxKernel.packages.linux_xanmod.tuxedo-keyboard
+- linuxKernel.packages.linux_xanmod.usbip
+- linuxKernel.packages.linux_xanmod.v4l2loopback
+- linuxKernel.packages.linux_xanmod.v86d
+- linuxKernel.packages.linux_xanmod.veikk-linux-driver
+- linuxKernel.packages.linux_xanmod.vendor-reset
+- linuxKernel.packages.linux_xanmod.vhba
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.x86_energy_perf_policy
+- linuxKernel.packages.linux_xanmod.xpadneo
+- linuxKernel.packages.linux_xanmod.zenpower
+- linuxKernel.packages.linux_xanmod.zfs (linuxKernel.packages.linux_xanmod.zfsUnstable)
