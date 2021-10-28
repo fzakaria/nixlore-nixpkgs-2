@@ -1,15 +1,27 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Thu, 28 Oct 2021 17:56:41 +0000
-Message-ID: <142850.c954072212@nixpkgs.nixlore.dev>
-In-Reply-To: <142850@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: init
+Date: Thu, 28 Oct 2021 18:00:43 +0000
+Message-ID: <142891.rc738629373@nixpkgs.nixlore.dev>
+In-Reply-To: <142891.rc738340826@nixpkgs.nixlore.dev>
+References: <142891@nixpkgs.nixlore.dev> <142891.rc738340826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#issuecomment-954072212
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142891#discussion_r738629373
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can/should we unstuck it? :D
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  options = {
+> +    services.xmrig = {
+> +      enable = mkEnableOption "XMRig Mining Software";
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.xmrig;
+> +        example = literalExpression "pkgs.xmrig-mo";
+
+Idk, i though it was some kind of typo
