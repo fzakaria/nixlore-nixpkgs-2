@@ -1,15 +1,15 @@
-From: "ryanswrt" <ryanswrt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Tue, 26 Oct 2021 04:22:59 +0000
-Message-ID: <108338.c951546330@nixpkgs.nixlore.dev>
-In-Reply-To: <108338@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev>
+Subject: Re: callCabal2nix is broken on nixos-20.09
+Date: Thu, 28 Oct 2021 15:45:38 +0000
+Message-ID: <108246.c953972256@nixpkgs.nixlore.dev>
+In-Reply-To: <108246@nixpkgs.nixlore.dev>
+References: <108246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#issuecomment-951546330
-X-GitHub-Login: ryanswrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108246#issuecomment-953972256
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Willing to sponsor work on this to get it over the line, relatively critical for my use-case.
+@jmininger that has been fixed in <https://github.com/NixOS/nixpkgs/pull/143186> will be in nixos-unstable soon-ish.
