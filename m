@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yate: 6.1.0-1 -> 6.4.0-1
-Date: Thu, 28 Oct 2021 03:47:21 +0000
-Message-ID: <143292.patch.3eb4f3788158@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yate: use license identifier from lib
+Date: Thu, 28 Oct 2021 03:47:22 +0000
+Message-ID: <143292.patch.4a4e6a3ca8c7@nixpkgs.nixlore.dev>
 In-Reply-To: <143292@nixpkgs.nixlore.dev>
 References: <143292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143292/commits/3eb4f3788158e20e80840f3c3d01af4b4dcba0cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143292/commits/4a4e6a3ca8c76165618ed758d8fa7d3f4866239a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and make it explicit that parallel building is not desirable
 ---
- pkgs/applications/misc/yate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/yate/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/misc/yate/default.nix b/pkgs/applications/misc/yate/default.nix
-index 3046638ec4a6..c0c9cee70cbc 100644
+index c0c9cee70cbc..bffe67491c35 100644
 --- a/pkgs/applications/misc/yate/default.nix
 +++ b/pkgs/applications/misc/yate/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yate";
--  version = "6.1.0-1";
-+  version = "6.4.0-1";
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "http://voip.null.ro/tarballs/yate${lib.versions.major version}/${pname}-${version}.tar.gz";
--    sha256 = "0xx3i997nsf2wzbv6m5n6adsym0qhgc6xg4rsv0fwqrgisf5327d";
-+    sha256 = "sha256-jCPca/+/jUeNs6hZZLUBl3HI9sms9SIPNGVRanSKA7A=";
+-    sha256 = "sha256-jCPca/+/jUeNs6hZZLUBl3HI9sms9SIPNGVRanSKA7A=";
++    hash = "sha256-jCPca/+/jUeNs6hZZLUBl3HI9sms9SIPNGVRanSKA7A=";
    };
  
    # TODO zaptel ? postgres ?
+@@ -14,12 +14,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ qt4 openssl ];
+ 
+   # /dev/null is used when linking which is a impure path for the wrapper
+-  preConfigure =
++  postPatch =
+     ''
+-      sed -i 's@,/dev/null@@' configure
+       patchShebangs configure
++      substituteInPlace configure --replace ",/dev/null" ""
+     '';
+ 
++  enableParallelBuilding = false; # fails to build if true
++
+   # --unresolved-symbols=ignore-in-shared-libs makes ld no longer find --library=yate? Why?
+   preBuild =
+     ''
+@@ -34,7 +36,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://yate.null.ro/";
+     # Yate's license is GPL with an exception for linking with
+     # OpenH323 and PWlib (licensed under MPL).
+-    license = ["GPL" "MPL"];
++    license = lib.licenses.gpl2Only;
+     maintainers = [ lib.maintainers.marcweber ];
+     platforms = [ "i686-linux" "x86_64-linux" ];
+   };
