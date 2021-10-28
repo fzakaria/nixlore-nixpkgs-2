@@ -1,15 +1,33 @@
-From: "ZJvandeWeg" <ZJvandeWeg@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] Merge pull request #140680 from NixOS/backport-140659-to-release-21.05
-Date: Thu, 28 Oct 2021 13:36:10 +0000
-Message-ID: <143381.patch.36a05ec28e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] onionshare: mark as vulnerable to CVE-2021-41867, CVE-2021-41868
+Date: Thu, 28 Oct 2021 13:36:11 +0000
+Message-ID: <143381.patch.751c22c7f593@nixpkgs.nixlore.dev>
 In-Reply-To: <143381@nixpkgs.nixlore.dev>
 References: <143381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/36a05ec28e46d610aab8d05e56e4442c5866b8c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/751c22c7f5937903638b7bfae04fe30437c13c92
 X-GitHub-Login: ZJvandeWeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 36a05ec28e46d610aab8d05e56e4442c5866b8c7 is a merge and has no patch of its own.]
+bumping to a fixed version would require bumping tor, and patching
+doesn't appear simple.
+---
+ pkgs/applications/networking/onionshare/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+index 124ee9a20ead..91f8cdcd1cc2 100644
+--- a/pkgs/applications/networking/onionshare/default.nix
++++ b/pkgs/applications/networking/onionshare/default.nix
+@@ -52,6 +52,8 @@ let
+ 
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ lourkeur ];
++
++    knownVulnerabilities = [ "CVE-2021-41867" "CVE-2021-41868" ];
+   };
+ 
+ in rec {
