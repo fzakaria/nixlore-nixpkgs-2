@@ -1,41 +1,60 @@
 From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] create-amis.sh: use status message
-Date: Thu, 28 Oct 2021 17:09:27 +0000
-Message-ID: <143425.patch.db82eef3eca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] create-amis.sh: fix typo
+Date: Thu, 28 Oct 2021 17:09:28 +0000
+Message-ID: <143425.patch.781b1f8e3a21@nixpkgs.nixlore.dev>
 In-Reply-To: <143425@nixpkgs.nixlore.dev>
 References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/db82eef3eca3a4a7ef9ff6569f36a53015a21b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/781b1f8e3a2194e1e233cd62b4f2193e129a07f7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The progress ID is fairly useless. Status message is more useful for
-humans.
-
-(cherry picked from commit 4410ccc211c9127f343d8dceada26e9ba0f72687)
+(cherry picked from commit 3988440b124fc0576fda52d9753a640c1304dcd1)
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 4 ++--
+ nixos/maintainers/scripts/ec2/create-amis.sh   | 7 ++-----
+ 2 files changed, 4 insertions(+), 7 deletions(-)
 
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 6942b58f236e..e5aca9fe20f0 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -104,8 +104,8 @@ in {
+        ${pkgs.jq}/bin/jq -n \
+          --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
+          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
+-         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+-         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+          --arg root "$rootDisk" \
+          --arg boot "$bootDisk" \
+         '{}
 diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 19efc0633434..ee5019413a1d 100755
+index ee5019413a1d..712d9b548ff0 100755
 --- a/nixos/maintainers/scripts/ec2/create-amis.sh
 +++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -123,11 +123,11 @@ wait_for_import() {
-     local state snapshot_id
-     log "Waiting for import task $task_id to be completed"
-     while true; do
--        read -r state progress snapshot_id < <(
-+        read -r state message snapshot_id < <(
-             aws ec2 describe-import-snapshot-tasks --region "$region" --import-task-ids "$task_id" | \
--                jq -r '.ImportSnapshotTasks[].SnapshotTaskDetail | "\(.Status) \(.Progress) \(.SnapshotId)"'
-+                jq -r '.ImportSnapshotTasks[].SnapshotTaskDetail | "\(.Status) \(.StatusMessage) \(.SnapshotId)"'
-         )
--        log " ... state=$state progress=$progress snapshot_id=$snapshot_id"
-+        log " ... state=$state message=$message snapshot_id=$snapshot_id"
-         case "$state" in
-             active)
-                 sleep 10
+@@ -69,7 +69,7 @@ image_label="$(read_image_info .label)${zfs_disks:+-ZFS}"
+ image_system=$(read_image_info .system)
+ image_files=( $(read_image_info "${zfs_disks:+.disks.root}.file") )
+ 
+-image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.root}.logical_bytes")
++image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.boot}.logical_bytes")
+ 
+ if [[ -n "$zfs_disks" ]]; then
+   image_files+=( $(read_image_info .disks.boot.file) )
+@@ -242,10 +242,7 @@ upload_image() {
+         if [[ -n "$zfs_disks" ]]; then
+             local root_snapshot_id=$(read_state "$region.$image_label.root.$image_system" snapshot_id)
+ 
+-            # currently there is a bug in the ZFS AMI derivation, mismatching logical_bytes
+-            # root.logical_bytes should be boot.logical_bytes and vice versa
+-            # work around until fixed
+-            local root_image_logical_bytes=$(read_image_info ".disks.boot.logical_bytes")
++            local root_image_logical_bytes=$(read_image_info ".disks.root.logical_bytes")
+             local root_image_logical_gigabytes=$(((root_image_logical_bytes-1)/1024/1024/1024+1)) # Round to the next GB
+ 
+             block_device_mappings+=(
