@@ -1,50 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ZJvandeWeg" <ZJvandeWeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] lib.{literalExpression, literalDocBook}: init as shims
-Date: Thu, 28 Oct 2021 13:37:05 +0000
-Message-ID: <143381.patch.dcfdb79b0984@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #140352 from prusnak/electron-21.05
+Date: Thu, 28 Oct 2021 13:37:06 +0000
+Message-ID: <143381.patch.7cdc04db5a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <143381@nixpkgs.nixlore.dev>
 References: <143381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/dcfdb79b0984169e60142e52616b4cc3fe9908fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/7cdc04db5a2c0089a7eef9fba57f3df44349e8bd
 X-GitHub-Login: ZJvandeWeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compatibility shims for https://github.com/NixOS/nixpkgs/pull/136909
----
- lib/default.nix | 4 ++--
- lib/options.nix | 4 ++++
- 2 files changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/lib/default.nix b/lib/default.nix
-index ccae0bbc3ab4..1a4c2c6d556b 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -123,8 +123,8 @@ let
-     inherit (self.options) isOption mkEnableOption mkSinkUndeclaredOptions
-       mergeDefaultOption mergeOneOption mergeEqualOption getValues
-       getFiles optionAttrSetToDocList optionAttrSetToDocList'
--      scrubOptionValue literalExample showOption showFiles
--      unknownModule mkOption;
-+      scrubOptionValue literalExpression literalExample literalDocBook
-+      showOption showFiles unknownModule mkOption;
-     inherit (self.types) isType setType defaultTypeMerge defaultFunctor
-       isOptionType mkOptionType;
-     inherit (self.asserts)
-diff --git a/lib/options.nix b/lib/options.nix
-index 87cd8b797969..e8a020c8bf42 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -217,6 +217,10 @@ rec {
-   */
-   literalExample = text: { _type = "literalExample"; inherit text; };
- 
-+  # Compatibility shims for https://github.com/NixOS/nixpkgs/pull/136909
-+  literalExpression = literalExample;
-+  literalDocBook = literalExample;
-+
-   # Helper functions.
- 
-   /* Convert an option, described as a list of the option parts in to a
+[nixlore: commit 7cdc04db5a2c0089a7eef9fba57f3df44349e8bd is a merge and has no patch of its own.]
