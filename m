@@ -1,33 +1,51 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] onionshare: mark as vulnerable to CVE-2021-41867, CVE-2021-41868
-Date: Thu, 28 Oct 2021 19:23:18 +0000
-Message-ID: <143452.patch.751c22c7f593@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] signal-desktop: 5.18.1 -> 5.19.0
+Date: Thu, 28 Oct 2021 19:23:19 +0000
+Message-ID: <143452.patch.4600fc24a2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/751c22c7f5937903638b7bfae04fe30437c13c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/4600fc24a2bb9196f3c9890ab9b0ea7b5bace58f
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumping to a fixed version would require bumping tor, and patching
-doesn't appear simple.
+(cherry picked from commit b9bc0b9480b619d3d41cd0ad38d0850ccd3294ae)
 ---
- pkgs/applications/networking/onionshare/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../instant-messengers/signal-desktop/default.nix    | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
-index 124ee9a20ead..91f8cdcd1cc2 100644
---- a/pkgs/applications/networking/onionshare/default.nix
-+++ b/pkgs/applications/networking/onionshare/default.nix
-@@ -52,6 +52,8 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 90c208415ae1..55dea78ebf4a 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -18,14 +18,12 @@ let
+       # E.g. "de_DE" -> "de-de" (spellcheckerLanguage -> hunspellDict)
+       spellLangComponents = splitString "_" spellcheckerLanguage;
+       hunspellDict = elemAt spellLangComponents 0 + "-" + toLower (elemAt spellLangComponents 1);
+-    in if spellcheckerLanguage != null
+-      then ''
+-        --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
+-        --set LC_MESSAGES "${spellcheckerLanguage}"''
+-      else "");
++    in lib.optionalString (spellcheckerLanguage != null) ''
++      --set HUNSPELL_DICTIONARIES "${hunspellDicts.${hunspellDict}}/share/hunspell" \
++      --set LC_MESSAGES "${spellcheckerLanguage}"'');
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.18.1"; # Please backport all updates to the stable channel.
++  version = "5.19.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +33,7 @@ in stdenv.mkDerivation rec {
  
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ lourkeur ];
-+
-+    knownVulnerabilities = [ "CVE-2021-41867" "CVE-2021-41868" ];
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "0x1wrzxyspghv0hwdh3sw8536c9qi7211d2g5cr3f33kz9db5xp4";
++    sha256 = "0avns5axcfs8x9sv7hyjxi1cr7gag00avfj0h99wgn251b313g1a";
    };
  
- in rec {
+   nativeBuildInputs = [
