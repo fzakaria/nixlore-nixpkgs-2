@@ -1,79 +1,76 @@
-From: "Pavel Borzenkov" <pavel@borzenkov.net>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] calibre-web: 0.6.12 -> 0.6.13
-Date: Thu, 28 Oct 2021 19:24:02 +0000
-Message-ID: <143452.patch.73fbbdab6816@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.pypdf3: init at 1.0.5
+Date: Thu, 28 Oct 2021 19:24:03 +0000
+Message-ID: <143452.patch.ac9ea0dbd910@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/73fbbdab6816308adbbe141f64a002f9cefd9ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/ac9ea0dbd910a162895d150280d5f9c482acf5fd
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-calibre-web no longer starts without proper calibre DB path configured,
-so the default testcase (completely unconfigured) is removed.
-
-(cherry picked from commit 80f7656229efee8817880250b2ca097a69898330)
+(cherry picked from commit fb81b076729e0675df8475ad340e7e275c1e8769)
 ---
- nixos/tests/calibre-web.nix          | 10 ----------
- pkgs/servers/calibre-web/default.nix |  5 +++--
- 2 files changed, 3 insertions(+), 12 deletions(-)
+ .../python-modules/pypdf3/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pypdf3/default.nix
 
-diff --git a/nixos/tests/calibre-web.nix b/nixos/tests/calibre-web.nix
-index 4f73b3311124..edd7000a6b55 100644
---- a/nixos/tests/calibre-web.nix
-+++ b/nixos/tests/calibre-web.nix
-@@ -11,10 +11,6 @@ import ./make-test-python.nix (
-         meta.maintainers = with pkgs.lib.maintainers; [ pborzenkov ];
+diff --git a/pkgs/development/python-modules/pypdf3/default.nix b/pkgs/development/python-modules/pypdf3/default.nix
+new file mode 100644
+index 000000000000..4970c0d527bb
+--- /dev/null
++++ b/pkgs/development/python-modules/pypdf3/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, glibcLocales
++, python
++, tqdm
++}:
++
++buildPythonPackage rec {
++  pname = "pypdf3";
++  version = "1.0.5";
++
++  src = fetchPypi {
++    pname = "PyPDF3";
++    inherit version;
++    sha256 = "sha256-DGKpR4p3z8tw4gKi5Hmj09svysD3Hkn4NklhgROmEAU=";
++  };
++
++  LC_ALL = "en_US.UTF-8";
++  buildInputs = [ glibcLocales ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest tests/*.py
++  '';
++
++  propagatedBuildInputs = [
++    tqdm
++  ];
++
++  meta = with lib; {
++    description = "A Pure-Python library built as a PDF toolkit";
++    homepage = "https://github.com/sfneal/PyPDF3";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ambroisie ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b9878b363df..bc6aee8c42d9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6064,6 +6064,8 @@ in {
  
-         nodes = {
--          default = { ... }: {
--            services.calibre-web.enable = true;
--          };
--
-           customized = { pkgs, ... }: {
-             services.calibre-web = {
-               enable = true;
-@@ -33,12 +29,6 @@ import ./make-test-python.nix (
-         testScript = ''
-           start_all()
+   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
  
--          default.wait_for_unit("calibre-web.service")
--          default.wait_for_open_port(${toString defaultPort})
--          default.succeed(
--              "curl --fail 'http://localhost:${toString defaultPort}/basicconfig' | grep -q 'Basic Configuration'"
--          )
--
-           customized.succeed(
-               "mkdir /tmp/books && calibredb --library-path /tmp/books add -e --title test-book"
-           )
-diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
-index ef322524ca92..ebc3ac658ae9 100644
---- a/pkgs/servers/calibre-web/default.nix
-+++ b/pkgs/servers/calibre-web/default.nix
-@@ -7,13 +7,13 @@
++  pypdf3 = callPackage ../development/python-modules/pypdf3 { };
++
+   pypeg2 = callPackage ../development/python-modules/pypeg2 { };
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "calibre-web";
--  version = "0.6.12";
-+  version = "0.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "janeczku";
-     repo = "calibre-web";
-     rev = version;
--    sha256 = "sha256-IgS281qDxG302UznC63nZH8/ty4fgFtn+lLYdakGA4w=";
-+    sha256 = "sha256-zU7ujvFPi4UaaEglIK3YX3TJxBME35NEKKblnJRt0tM=";
-   };
- 
-   prePatch = ''
-@@ -52,6 +52,7 @@ python3.pkgs.buildPythonApplication rec {
-     flask_login
-     flask_principal
-     iso-639
-+    lxml
-     pypdf3
-     requests
-     sqlalchemy
+   pyperclip = callPackage ../development/python-modules/pyperclip { };
