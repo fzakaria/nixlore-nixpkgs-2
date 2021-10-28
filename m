@@ -1,127 +1,89 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python39Packages.imapclient: normalise name
-Date: Thu, 28 Oct 2021 09:07:29 +0000
-Message-ID: <143336.patch.71ed943a867b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python39Packages.dogpile-core: normalise name
+Date: Thu, 28 Oct 2021 09:07:30 +0000
+Message-ID: <143336.patch.a0dba13edeb1@nixpkgs.nixlore.dev>
 In-Reply-To: <143336@nixpkgs.nixlore.dev>
 References: <143336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143336/commits/71ed943a867ba602eec6feabd9ada703993df87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143336/commits/a0dba13edeb10264ba664ea282d91f27f91ed033
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deltachat/default.nix  | 4 ++--
- pkgs/development/python-modules/imapclient/default.nix | 2 +-
- pkgs/development/python-modules/mailsuite/default.nix  | 4 ++--
- pkgs/development/python-modules/parsedmarc/default.nix | 4 ++--
- pkgs/top-level/python-aliases.nix                      | 1 +
- pkgs/top-level/python-packages.nix                     | 2 +-
- 6 files changed, 9 insertions(+), 8 deletions(-)
+ .../python-modules/dogpile-core/default.nix   | 23 +++++++++++++++++++
+ .../python-modules/dogpile.core/default.nix   | 19 ---------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 24 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dogpile-core/default.nix
+ delete mode 100644 pkgs/development/python-modules/dogpile.core/default.nix
 
-diff --git a/pkgs/development/python-modules/deltachat/default.nix b/pkgs/development/python-modules/deltachat/default.nix
-index ffa9b8d7d63a..78f42bdfceb0 100644
---- a/pkgs/development/python-modules/deltachat/default.nix
-+++ b/pkgs/development/python-modules/deltachat/default.nix
-@@ -5,7 +5,7 @@
- , setuptools-scm
- , libdeltachat
- , cffi
--, IMAPClient
-+, imapclient
- , pluggy
- , requests
- , setuptools
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     cffi
--    IMAPClient
-+    imapclient
-     pluggy
-     requests
-     setuptools
-diff --git a/pkgs/development/python-modules/imapclient/default.nix b/pkgs/development/python-modules/imapclient/default.nix
-index ea4f388b6c7e..c1394a7b6b53 100644
---- a/pkgs/development/python-modules/imapclient/default.nix
-+++ b/pkgs/development/python-modules/imapclient/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "IMAPClient";
-+  pname = "imapclient";
-   version = "2.2.0";
- 
-   src = fetchFromGitHub {
-diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
-index 23167af45b0e..8d1046387ef0 100644
---- a/pkgs/development/python-modules/mailsuite/default.nix
-+++ b/pkgs/development/python-modules/mailsuite/default.nix
-@@ -7,7 +7,7 @@
- , dnspython
- , html2text
- , mail-parser
--, IMAPClient
-+, imapclient
- }:
- 
- buildPythonPackage rec {
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     dnspython
-     html2text
-     mail-parser
--    IMAPClient
-+    imapclient
-   ];
- 
-   pythonImportsCheck = [ "mailsuite" ];
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index b9fb35016c3b..7cba1c227a85 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -14,7 +14,7 @@
- , publicsuffix2
- , xmltodict
- , geoip2
--, IMAPClient
-+, imapclient
- , dateparser
- , elasticsearch-dsl
- , kafka-python
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     publicsuffix2
-     xmltodict
-     geoip2
--    IMAPClient
-+    imapclient
-     dateparser
-     elasticsearch-dsl
-     kafka-python
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index c6dca5addf99..43d8c3ef8a95 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -53,6 +53,7 @@ mapAliases ({
-   googleapis_common_protos = googleapis-common-protos; # added 2021-03-19
-   grpc_google_iam_v1 = grpc-google-iam-v1; # added 2021-08-21
-   HAP-python = hap-python; # added 2021-06-01
-+  IMAPClient = imapclient; # added 2021-10-28
-   jupyter_client = jupyter-client; # added 2021-10-15
-   lammps-cython = throw "no longer builds and is unmaintained";
-   MechanicalSoup = mechanicalsoup; # added 2021-06-01
+diff --git a/pkgs/development/python-modules/dogpile-core/default.nix b/pkgs/development/python-modules/dogpile-core/default.nix
+new file mode 100644
+index 000000000000..32a1f59e9270
+--- /dev/null
++++ b/pkgs/development/python-modules/dogpile-core/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "dogpile-core";
++  version = "0.4.1";
++
++  src = fetchPypi {
++    pname = "dogpile.core";
++    inherit version;
++    sha256 = "0xpdvg4kr1isfkrh1rfsh7za4q5a5s6l2kf9wpvndbwf3aqjyrdy";
++  };
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "dogpile.core" ];
++
++  meta = with lib; {
++    description = "A 'dogpile' lock, typically used as a component of a larger caching solution";
++    homepage = "https://bitbucket.org/zzzeek/dogpile.core";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/development/python-modules/dogpile.core/default.nix b/pkgs/development/python-modules/dogpile.core/default.nix
+deleted file mode 100644
+index 8ef37282250d..000000000000
+--- a/pkgs/development/python-modules/dogpile.core/default.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi }:
+-
+-buildPythonPackage rec {
+-  pname = "dogpile.core";
+-  version = "0.4.1";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0xpdvg4kr1isfkrh1rfsh7za4q5a5s6l2kf9wpvndbwf3aqjyrdy";
+-  };
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "A 'dogpile' lock, typically used as a component of a larger caching solution";
+-    homepage = "https://bitbucket.org/zzzeek/dogpile.core";
+-    license = licenses.bsd3;
+-  };
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ad54e7893d1..b25cc0339c4a 100644
+index b25cc0339c4a..22ad1d220a72 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3666,7 +3666,7 @@ in {
+@@ -2257,7 +2257,7 @@ in {
  
-   imantics = callPackage ../development/python-modules/imantics { };
+   dogpile-cache = callPackage ../development/python-modules/dogpile-cache { };
  
--  IMAPClient = callPackage ../development/python-modules/imapclient { };
-+  imapclient = callPackage ../development/python-modules/imapclient { };
+-  dogpile_core = callPackage ../development/python-modules/dogpile.core { };
++  dogpile-core = callPackage ../development/python-modules/dogpile-core { };
  
-   imaplib2 = callPackage ../development/python-modules/imaplib2 { };
+   dogtail = callPackage ../development/python-modules/dogtail { };
  
