@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.22.9 -> 0.22.14
-Date: Thu, 28 Oct 2021 13:50:44 +0000
-Message-ID: <143384.patch.a77d099e1ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <143384@nixpkgs.nixlore.dev>
-References: <143384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 3.88.4 -> 3.89.5
+Date: Thu, 28 Oct 2021 13:52:10 +0000
+Message-ID: <143378.c953866333@nixpkgs.nixlore.dev>
+In-Reply-To: <143378@nixpkgs.nixlore.dev>
+References: <143378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143384/commits/a77d099e1ca7dd8ad567a72fed7c1c848a6504c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143378#issuecomment-953866333
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-143378]$ ./results/tutanota-desktop/bin/tutanota-desktop
+the monkey has been patched
+(node:11296) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use
+ the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+(Use `electron --trace-deprecation ...` to show where the warning was created)
+version:   3.89.5
+(node:11296) [DEP0147] DeprecationWarning: In future versions of Node.js, fs.rmdir(path, { recursive: true }) will
+ be removed. Use fs.rm(path, { recursive: true }) instead
+(node:11296) UnhandledPromiseRejectionWarning: Error: ENOENT: no such file or directory, stat '/run/user/1000/tuta
+nota'
+    at statSync (node:fs:1526:3)
+    at Object.e.statSync (node:electron/js2c/asar_bundle:5:4527)
+    at __node_internal_ (node:internal/fs/utils:767:8)
+    at rmdirSync (node:fs:1146:15)
+    at Pc.deleteTutanotaTempDirectory (/nix/store/hhaygbkmh9gv8nyafmiszwc6z8nb7dxm-tutanota-desktop-3.89.5/share/t
+utanota-desktop/resources/app.asar/desktop/DesktopMain.js:13:234453)
+    at /nix/store/hhaygbkmh9gv8nyafmiszwc6z8nb7dxm-tutanota-desktop-3.89.5/share/tutanota-desktop/resources/app.as
+ar/desktop/DesktopMain.js:13:336913
+```
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index eee449de53e3..6c267bd00567 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.22.9";
-+  version = "0.22.14";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-h19Cj4ztgypT/j1gB+PbvgDJ7jlJ3CYPEbK62tJeMss=";
-+    sha256 = "sha256-iKEp+imVGgVnEPpzgfnmzsKV/h7yEIu18N2Kirz3wqI=";
-   };
-   vendorSha256 = null;
- 
+Weirdly, this only happens if I run it from the nixpkgs-review context. If I adapt it by myself on my nixpkgs fork or through an overlay, it works as intended (error regarding nonexisting `/run/user/1000/tutanota` does not happen).
