@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pyatv: 0.9.5 -> 0.9.6
-Date: Thu, 28 Oct 2021 14:40:29 +0000
-Message-ID: <143395.patch.927f40c95226@nixpkgs.nixlore.dev>
-In-Reply-To: <143395@nixpkgs.nixlore.dev>
-References: <143395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsystemtap: 4.6 -> 5.0
+Date: Thu, 28 Oct 2021 14:41:01 +0000
+Message-ID: <143389.rc738464490@nixpkgs.nixlore.dev>
+In-Reply-To: <143389.patch.0e5bf23322c5@nixpkgs.nixlore.dev>
+References: <143389@nixpkgs.nixlore.dev> <143389.patch.0e5bf23322c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143395/commits/927f40c95226b4b1b80f1c541bda808a3a2959ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143389#discussion_r738464490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyatv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libsystemtap/default.nix b/pkgs/development/libraries/libsystemtap/default.nix
+> @@ -2,12 +2,12 @@
+> [...]
+> +  version = "4.5";
+>  
+>    src = fetchgit {
+>      url = "git://sourceware.org/git/systemtap.git";
+>      rev = "4051c70c9318c837981384cbb23f3e9eb1bd0892";
+> -    sha256 = "0sd8n3j3rishks3gyqj2jyqhps7hmlfjyz8i0w8v98cczhhh04rq";
+> +    sha256 = "sha256-OBMAIfyMobQRBxF9Lx2t8OgLsZdCYv+GnlDHPOSwqGk=";
+>      fetchSubmodules = false;
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-index e0054c004845..00a377bf2a3c 100644
---- a/pkgs/development/python-modules/pyatv/default.nix
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyatv";
--  version = "0.9.5";
-+  version = "0.9.6";
- 
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "postlund";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7aeXTR0ecrm5+KHRCdW3+HLjU3U7Ja/J6JTU5QscCto=";
-+    sha256 = "0navm7a0k1679kj7nbkbyl7s2q0wq0xmcnizmnvp0arkd5xqmqv1";
-   };
- 
-   postPatch = ''
+```suggestion
+```
+this is the default and can be removed.
