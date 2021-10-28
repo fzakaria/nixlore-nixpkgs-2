@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smatch: 20120924 -> 20200608
-Date: Thu, 28 Oct 2021 22:11:00 +0000
-Message-ID: <143485.patch.ee6845aa5cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <143485@nixpkgs.nixlore.dev>
-References: <143485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: include zstd in module dependencies
+Date: Thu, 28 Oct 2021 22:12:45 +0000
+Message-ID: <143238.rc738810029@nixpkgs.nixlore.dev>
+In-Reply-To: <143238.rc738565749@nixpkgs.nixlore.dev>
+References: <143238@nixpkgs.nixlore.dev> <143238.rc738565749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143485/commits/ee6845aa5cd9eea59220650ac751641f59ce824c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143238#discussion_r738810029
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/smatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -54,7 +54,9 @@ let
+>      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+>  
+>    # Dependencies that are required to build kernel modules
+> -  moduleBuildDependencies = optional (lib.versionAtLeast version "4.14") libelf;
+> +  moduleBuildDependencies =
+> +    optional (lib.versionAtLeast version "4.14") libelf
+> +    ++ optional (lib.versionAtLeast version "5.13") zstd;
 
-diff --git a/pkgs/development/tools/analysis/smatch/default.nix b/pkgs/development/tools/analysis/smatch/default.nix
-index 82a32504d73a..12189b6d0abe 100644
---- a/pkgs/development/tools/analysis/smatch/default.nix
-+++ b/pkgs/development/tools/analysis/smatch/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smatch";
--  version = "20120924";
-+  version = "20200608";
- 
-   src = fetchgit {
-     url = "git://repo.or.cz/${pname}.git";
-     rev = "23656e3e578b700cbf96d043f039e6341a3ba5b9";
--    sha256 = "0r43qi6vryqg450fj73yjwbb7gzcgx64rhrhb3r1m6a252srijiy";
-+    sha256 = "sha256-PsqYtShCmRryWDDDTEx/7L+zFpd+HOlAIQ/7vE3Eg2Q=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Oh, sorry, I thought it was implied to be a continuation of that specific PR.
+
+cateee is **the** thing to look at for these kind of things. And [indeed you're right with 5.13 here](https://cateee.net/lkddb/web-lkddb/MODULE_COMPRESS_ZSTD.html).
+
+Don't mind me then!
