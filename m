@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mastodon: update sandboxing mode
-Date: Tue, 26 Oct 2021 12:01:55 +0000
-Message-ID: <122695.c951868042@nixpkgs.nixlore.dev>
-In-Reply-To: <122695@nixpkgs.nixlore.dev>
-References: <122695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: Add eff.org mirror
+Date: Thu, 28 Oct 2021 19:04:12 +0000
+Message-ID: <122585.c954120582@nixpkgs.nixlore.dev>
+In-Reply-To: <122585@nixpkgs.nixlore.dev>
+References: <122585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122695#issuecomment-951868042
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122585#issuecomment-954120582
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes merged to upstream mastodon.
+Successfully created backport PR #143448 for `release-21.05`.
