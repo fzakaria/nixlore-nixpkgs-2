@@ -1,22 +1,39 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "emattiza" <emattiza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of GitHub's CODEOWNERS feature (and replace it)
-Date: Thu, 28 Oct 2021 21:05:54 +0000
-Message-ID: <143441.c954217556@nixpkgs.nixlore.dev>
-In-Reply-To: <143441@nixpkgs.nixlore.dev>
-References: <143441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] otel-cli: init at 0.0.19
+Date: Thu, 28 Oct 2021 21:07:20 +0000
+Message-ID: <143475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143441#issuecomment-954217556
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143475
+X-GitHub-Login: emattiza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been summoned, so I shall speak.
+Initial package addition of otel-cli, a cli opentelemetry application to
+support command-line application instrumentation and observability.
 
-* I think doing this would not solve anything. Yes, some codeowner entries are broken. We actually debugged this, when we created the new Haskell maintainers team and resolved to list our names manually. But this just means that some people are using it wrong, not that feature is useless itself.
-* Yes, a lot people get a lot of pings. Yes, this is super annoying and slightly embarrassing for the person triggering it. Yes, these pings make a significant portion of my mailbox. **However** I also get very useful notifications over the code owners feature. **This feature is central to my workflow.** The trade-off is worth it. With a well configured e-mail client I can deal with the spammy notifications within seconds. **And** this is a trade off everyone can do personally. If you don‘t like the feature, just remove yourself from the CODEOWNERS file. That’s it problem solved. No need to take this personal choice away from anyone.
+###### Motivation for this change
 
-Of course a solution where I only get the relevant pings and not the irrelevant ones would be even better. But that sounds like a non-trivial problem.
+###### Things done
 
-I am against removing the feature without an alternative.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+#143471
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143475
+base-commit: 9a8aa947fb6f1079197262c104438473d70875ec
