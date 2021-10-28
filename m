@@ -1,17 +1,27 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland by default now on KDE (??) + clock broken
-Date: Thu, 28 Oct 2021 17:27:57 +0000
-Message-ID: <143272.c954051902@nixpkgs.nixlore.dev>
-In-Reply-To: <143272@nixpkgs.nixlore.dev>
-References: <143272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various prefetch-yarn-deps improvements
+Date: Thu, 28 Oct 2021 17:32:06 +0000
+Message-ID: <143406.rc738609004@nixpkgs.nixlore.dev>
+In-Reply-To: <143406.rc738601100@nixpkgs.nixlore.dev>
+References: <143406@nixpkgs.nixlore.dev> <143406.rc738601100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-954051902
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143406#discussion_r738609004
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, I also get the broken clock, unless I remove the timezone setting from configuration.nix and get UTC.
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+> @@ -61,19 +75,18 @@ const downloadGit = async (fileName, url, rev) => {
+> [...]
+>  		return downloadFileHttps(fileName, url, hash)
+> +	} else if (url.startsWith('git:')) {
+> +		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+>  	} else if (url.startsWith('git+')) {
+> -		const fileName = path.basename(url)
+>  		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
+> +	} else if (url.startsWith('file:')) {
+> +		console.warn('unsupported file:path, ignoring')
 
-I saw some people saying Plasma's systemd startup fixes it? Altho IIRC the PR for that was merged but the systemd service isn't running by default.
+Done.
