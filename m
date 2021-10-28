@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] step-ca: 0.17.4 -> 0.17.6
-Date: Thu, 28 Oct 2021 21:51:24 +0000
-Message-ID: <143482.patch.879d7ee0c19f@nixpkgs.nixlore.dev>
-In-Reply-To: <143482@nixpkgs.nixlore.dev>
-References: <143482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: enable on darwin
+Date: Thu, 28 Oct 2021 21:52:00 +0000
+Message-ID: <143374.rc738800285@nixpkgs.nixlore.dev>
+In-Reply-To: <143374.rc738744018@nixpkgs.nixlore.dev>
+References: <143374@nixpkgs.nixlore.dev> <143374.rc738744018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143482/commits/879d7ee0c19f1f2e3e775f318a1ea316f72b3414
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143374#discussion_r738800285
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/step-ca/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/radio/sdrpp/default.nix b/pkgs/applications/radio/sdrpp/default.nix
+> @@ -44,14 +44,15 @@ stdenv.mkDerivation rec {
+>  
+>    postPatch = ''
+>      substituteInPlace CMakeLists.txt \
+> -      --replace "/usr" $out
+> +      --replace "set(CMAKE_INSTALL_PREFIX" "#set(CMAKE_INSTALL_PREFIX"
 
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index f99e1fe74db8..3a12761ee87f 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "step-ca";
--  version = "0.17.4";
-+  version = "0.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "smallstep";
-     repo = "certificates";
-     rev = "v${version}";
--    sha256 = "sha256-X4dOrd/wxtYLw3C4Lj88RV/J6CEkmsOeqtiVX/6VFHg=";
-+    sha256 = "sha256-hZdsxSEfb+DwnVOnnp9cT6diQWkFVPSa/T8YDsGlg3k=";
-   };
- 
--  vendorSha256 = "sha256-/8Glo+U8MS8Y8mKECgTAB7JWmp/rjMQhG4nZkNs+Zgs=";
-+  vendorSha256 = "sha256-OcnqMEotc18rX6BYs3oj8+83MRf7iJJNwjjXUQ5xfp4=";
- 
-   ldflags = [ "-buildid=" ];
- 
+Hm, that's strange...
+It just comments out hardcoded CMAKE_INSTALL_PREFIX:
+```
+if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+    set(CMAKE_INSTALL_PREFIX "/usr/local")
+else()
+    set(CMAKE_INSTALL_PREFIX "/usr")
+endif()
+```
+and let `cmakeConfigurePhase` do the job:
+https://github.com/NixOS/nixpkgs/blob/3d29e432018ea74bb54eea4b6d475f74dfb00568/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L34
