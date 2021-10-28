@@ -1,38 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qcs-api-client: 0.8.0 -> 0.14.0
-Date: Thu, 28 Oct 2021 15:53:40 +0000
-Message-ID: <143410.patch.249a6c764d13@nixpkgs.nixlore.dev>
-In-Reply-To: <143410@nixpkgs.nixlore.dev>
-References: <143410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.4.0 -> 14.4.1
+Date: Thu, 28 Oct 2021 15:54:17 +0000
+Message-ID: <143399.rc738533293@nixpkgs.nixlore.dev>
+In-Reply-To: <143399.rc738526062@nixpkgs.nixlore.dev>
+References: <143399@nixpkgs.nixlore.dev> <143399.rc738526062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143410/commits/249a6c764d137fccbdb639ecdb76cb043bb75ac0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143399#discussion_r738533293
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qcs-api-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -95,7 +95,7 @@ let
+>  
+>        bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
+>        bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
+> -      # hack: rake gettext:po_to_json breaks the node_modules folder. We repair it by patching the shebangs again.
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index 1e5e254e4a87..4d0fdb745c89 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "qcs-api-client";
--  version = "0.8.0";
-+  version = "0.14.0";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1c0g3aa2pk4zd40banap2j797080qivd42q7imla2yvv6cvq24b8";
-+    sha256 = "sha256-CoiLMpaPRTISc0EO0jIMw/daTW8MyXQqaeGq0zaykmc=";
-   };
- 
-   propagatedBuildInputs = [
+Okay. In that case both break it, since adding the fix right after `gettext:po_to_json` doesn't solve the issue either. I'll update the comment to mention both.
