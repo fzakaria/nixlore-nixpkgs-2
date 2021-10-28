@@ -1,52 +1,41 @@
 From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] create-amis.sh: make vars overridable from env
-Date: Thu, 28 Oct 2021 17:09:24 +0000
-Message-ID: <143425.patch.e33873f61093@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] create-amis.sh: allow uploading private AMIs
+Date: Thu, 28 Oct 2021 17:09:25 +0000
+Message-ID: <143425.patch.9e5f907d1d80@nixpkgs.nixlore.dev>
 In-Reply-To: <143425@nixpkgs.nixlore.dev>
 References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/e33873f61093170635db22f1c55ab4e0dc3b60dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/9e5f907d1d8082a2cc0407957e52e4519b68fdc0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ffd7d80cab0e5e3e152d678e0107be3438cfda8)
+(cherry picked from commit 423a70d4ee31bc9b1bbac3ccbb87b7085826fd81)
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 691d7fcfcba4..560b761508e8 100755
+index 560b761508e8..bfc1cd72694a 100755
 --- a/nixos/maintainers/scripts/ec2/create-amis.sh
 +++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -15,18 +15,22 @@
- # set -x
- set -euo pipefail
+@@ -252,7 +252,7 @@ upload_image() {
+         write_state "$state_key" ami_id "$ami_id"
+     fi
  
-+var () { true; }
-+
- # configuration
--state_dir=$HOME/amis/ec2-images
--home_region=eu-west-1
--bucket=nixos-amis
--service_role_name=vmimport
-+var ${state_dir:=$HOME/amis/ec2-images}
-+var ${home_region:=eu-west-1}
-+var ${bucket:=nixos-amis}
-+var ${service_role_name:=vmimport}
+-    make_image_public "$region" "$ami_id"
++    [[ -v PRIVATE ]] || make_image_public "$region" "$ami_id"
  
--regions=(eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
-+var ${regions:=eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
-          us-east-1 us-east-2 us-west-1 us-west-2
-          ca-central-1
-          ap-southeast-1 ap-southeast-2 ap-northeast-1 ap-northeast-2
-          ap-south-1 ap-east-1
--         sa-east-1)
-+         sa-east-1}
-+
-+regions=($regions)
+     echo "$ami_id"
+ }
+@@ -280,7 +280,7 @@ copy_to_region() {
+         write_state "$state_key" ami_id "$ami_id"
+     fi
  
- log() {
-     echo "$@" >&2
+-    make_image_public "$region" "$ami_id"
++    [[ -v PRIVATE ]] || make_image_public "$region" "$ami_id"
+ 
+     echo "$ami_id"
+ }
