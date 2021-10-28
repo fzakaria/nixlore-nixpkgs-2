@@ -1,76 +1,48 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pypdf3: init at 1.0.5
-Date: Thu, 28 Oct 2021 17:09:55 +0000
-Message-ID: <143425.patch.ac9ea0dbd910@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] vyper: 0.2.11 -> 0.2.15
+Date: Thu, 28 Oct 2021 17:09:56 +0000
+Message-ID: <143425.patch.6744ef677702@nixpkgs.nixlore.dev>
 In-Reply-To: <143425@nixpkgs.nixlore.dev>
 References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/ac9ea0dbd910a162895d150280d5f9c482acf5fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/6744ef67770291deb74aeea8637355b5254ae64c
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb81b076729e0675df8475ad340e7e275c1e8769)
+(cherry picked from commit 63510151a8590a55efa6ef3984b6f7f62cc6d5c9)
 ---
- .../python-modules/pypdf3/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypdf3/default.nix
+ pkgs/development/compilers/vyper/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypdf3/default.nix b/pkgs/development/python-modules/pypdf3/default.nix
-new file mode 100644
-index 000000000000..4970c0d527bb
---- /dev/null
-+++ b/pkgs/development/python-modules/pypdf3/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, glibcLocales
-+, python
-+, tqdm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pypdf3";
-+  version = "1.0.5";
-+
-+  src = fetchPypi {
-+    pname = "PyPDF3";
-+    inherit version;
-+    sha256 = "sha256-DGKpR4p3z8tw4gKi5Hmj09svysD3Hkn4NklhgROmEAU=";
-+  };
-+
-+  LC_ALL = "en_US.UTF-8";
-+  buildInputs = [ glibcLocales ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest tests/*.py
-+  '';
-+
-+  propagatedBuildInputs = [
-+    tqdm
-+  ];
-+
-+  meta = with lib; {
-+    description = "A Pure-Python library built as a PDF toolkit";
-+    homepage = "https://github.com/sfneal/PyPDF3";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ambroisie ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b9878b363df..bc6aee8c42d9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6064,6 +6064,8 @@ in {
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+index d0bfa5b0b962..510c1c2a9189 100644
+--- a/pkgs/development/compilers/vyper/default.nix
++++ b/pkgs/development/compilers/vyper/default.nix
+@@ -14,20 +14,21 @@ in
  
-   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
+ buildPythonPackage rec {
+   pname = "vyper";
+-  version = "0.2.11";
++  version = "0.2.15";
  
-+  pypdf3 = callPackage ../development/python-modules/pypdf3 { };
-+
-   pypeg2 = callPackage ../development/python-modules/pypeg2 { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "e763561a161c35c03b92a0c176096dd9b4c78ab003c2f08324d443f459b3de84";
++    sha256 = "sha256-cNnKHVKwIx0miC2VhGYBzcSckTnyWYmjNzW0bEzP4bU=";
+   };
  
-   pyperclip = callPackage ../development/python-modules/pyperclip { };
+   nativeBuildInputs = [ pytestrunner ];
+ 
++  # Replace the dynamic commit hash lookup with the hash from the tag
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace 'asttokens==' 'asttokens>=' \
+       --replace 'subprocess.check_output("git rev-parse HEAD".split())' "' '" \
+-      --replace 'commithash.decode("utf-8").strip()' "'069936fa3fee8646ff362145593128d7ef07da38'"
++      --replace 'commithash.decode("utf-8").strip()' "'6e7dba7a8b5f29762d3470da4f44634b819c808d'"
+   '';
+ 
+   propagatedBuildInputs = [
