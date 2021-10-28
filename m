@@ -1,37 +1,58 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] nix: 2.3.15 -> 2.3.16
-Date: Thu, 28 Oct 2021 19:24:00 +0000
-Message-ID: <143452.patch.0ec1a295f4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] calibre-web: 0.6.11 -> 0.6.12
+Date: Thu, 28 Oct 2021 19:24:01 +0000
+Message-ID: <143452.patch.89a82934e308@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/0ec1a295f4fe8225c2a3fce47c4b3e0dda0e6a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/89a82934e3085d8651beea7c26686d37e4e5bc37
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
-(cherry picked from commit 202554980aec22f35078bf4c0878e2a0974cb2ce)
+(cherry picked from commit 62bdc5114a08040f2e03bac9f0c6a38f343ce29e)
 ---
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/calibre-web/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index a5fb98d75578..8e2d8ae4db5e 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -214,10 +214,10 @@ in rec {
+diff --git a/pkgs/servers/calibre-web/default.nix b/pkgs/servers/calibre-web/default.nix
+index 240aae229deb..ef322524ca92 100644
+--- a/pkgs/servers/calibre-web/default.nix
++++ b/pkgs/servers/calibre-web/default.nix
+@@ -7,22 +7,20 @@
  
-   nixStable = callPackage common (rec {
-     pname = "nix";
--    version = "2.3.15";
-+    version = "2.3.16";
-     src = fetchurl {
-       url = "https://nixos.org/releases/nix/${pname}-${version}/${pname}-${version}.tar.xz";
--      sha256 = "sha256-N+MxClX94eUOfUMh0puRgNHp16+cjSEdtqZn5u5OtBA=";
-+      sha256 = "sha256-fuaBtp8FtSVJLSAsO+3Nne4ZYLuBj2JpD2xEk7fCqrw=";
-     };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "calibre-web";
+-  version = "0.6.11";
++  version = "0.6.12";
  
-     boehmgc = boehmgc_nix;
+   src = fetchFromGitHub {
+     owner = "janeczku";
+     repo = "calibre-web";
+     rev = version;
+-    sha256 = "10sjllhhcamswpa1wlim4mbm2zl4g804bwly5p4nmklg7n1v226g";
++    sha256 = "sha256-IgS281qDxG302UznC63nZH8/ty4fgFtn+lLYdakGA4w=";
+   };
+ 
+   prePatch = ''
+     substituteInPlace setup.cfg \
+-        --replace "singledispatch>=3.4.0.0,<3.5.0.0" "" \
+         --replace "requests>=2.11.1,<2.25.0" "requests>=2.11.1,<2.26.0" \
+-        --replace "unidecode>=0.04.19,<1.2.0" "unidecode>=0.04.19" \
+         --replace "cps = calibreweb:main" "calibre-web = calibreweb:main" \
+-        --replace "Babel>=1.3, <2.9" "Babel>=1.3, <=2.9"
++        --replace "PyPDF3>=1.0.0,<1.0.4" "PyPDF3>=1.0.0"
+   '';
+ 
+   patches = [
+@@ -54,7 +52,7 @@ python3.pkgs.buildPythonApplication rec {
+     flask_login
+     flask_principal
+     iso-639
+-    pypdf2
++    pypdf3
+     requests
+     sqlalchemy
+     tornado
