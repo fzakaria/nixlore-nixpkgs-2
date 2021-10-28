@@ -1,126 +1,86 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python39Packages.sqlalchemy-migrate: normalise attr
-Date: Thu, 28 Oct 2021 09:07:27 +0000
-Message-ID: <143336.patch.846ceff3b324@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python39Packages: normalise aliases and add missing comments
+Date: Thu, 28 Oct 2021 09:07:28 +0000
+Message-ID: <143336.patch.2b218f52c8ed@nixpkgs.nixlore.dev>
 In-Reply-To: <143336@nixpkgs.nixlore.dev>
 References: <143336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143336/commits/846ceff3b324f25e6bb202f6e1ea33194a0d2fbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143336/commits/2b218f52c8edc554c8ad492300e4e6ad2c8b897e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/openlp/lib.nix                | 4 ++--
- pkgs/applications/misc/pytrainer/default.nix         | 2 +-
- pkgs/development/python-modules/buildbot/default.nix | 4 ++--
- pkgs/development/python-modules/oslo-db/default.nix  | 4 ++--
- pkgs/top-level/python-aliases.nix                    | 1 +
- pkgs/top-level/python-packages.nix                   | 2 +-
- 6 files changed, 9 insertions(+), 8 deletions(-)
+ pkgs/top-level/python-aliases.nix | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/misc/openlp/lib.nix b/pkgs/applications/misc/openlp/lib.nix
-index c044e76c597d..9e8440a4c806 100644
---- a/pkgs/applications/misc/openlp/lib.nix
-+++ b/pkgs/applications/misc/openlp/lib.nix
-@@ -5,7 +5,7 @@
- # python deps
- , python, buildPythonPackage
- , alembic, beautifulsoup4, chardet, lxml, Mako, pyenchant
--, pyqt5_with_qtwebkit, pyxdg, sip_4, sqlalchemy, sqlalchemy_migrate
-+, pyqt5_with_qtwebkit, pyxdg, sip_4, sqlalchemy, sqlalchemy-migrate
- }:
- 
- buildPythonPackage rec {
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     pyxdg
-     sip_4
-     sqlalchemy
--    sqlalchemy_migrate
-+    sqlalchemy-migrate
-   ];
- 
-   prePatch = ''
-diff --git a/pkgs/applications/misc/pytrainer/default.nix b/pkgs/applications/misc/pytrainer/default.nix
-index 05cc834591f5..d7969155370e 100644
---- a/pkgs/applications/misc/pytrainer/default.nix
-+++ b/pkgs/applications/misc/pytrainer/default.nix
-@@ -36,7 +36,7 @@ in python.pkgs.buildPythonApplication rec {
-   };
- 
-   propagatedBuildInputs = with python.pkgs; [
--    sqlalchemy_migrate
-+    sqlalchemy-migrate
-     python-dateutil
-     matplotlib
-     lxml
-diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
-index 3c5db01cdb68..79aaf4e08559 100644
---- a/pkgs/development/python-modules/buildbot/default.nix
-+++ b/pkgs/development/python-modules/buildbot/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, buildPythonPackage, fetchPypi, makeWrapper, isPy3k
- , python, twisted, jinja2, zope_interface, sqlalchemy
--, sqlalchemy_migrate, python-dateutil, txaio, autobahn, pyjwt, pyyaml, unidiff, treq
-+, sqlalchemy-migrate, python-dateutil, txaio, autobahn, pyjwt, pyyaml, unidiff, treq
- , txrequests, pypugjs, boto3, moto, mock, lz4, setuptoolsTrial
- , isort, pylint, flake8, buildbot-worker, buildbot-pkg, buildbot-plugins
- , parameterized, git, openssh, glibcLocales, ldap3, nixosTests
-@@ -44,7 +44,7 @@ let
-       jinja2
-       zope_interface
-       sqlalchemy
--      sqlalchemy_migrate
-+      sqlalchemy-migrate
-       python-dateutil
-       txaio
-       autobahn
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index c0c9dff04334..f0f2e1f0ee72 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -8,7 +8,7 @@
- , oslotest
- , pbr
- , sqlalchemy
--, sqlalchemy_migrate
-+, sqlalchemy-migrate
- , stestr
- , testresources
- , testscenarios
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     oslo-context
-     oslo-utils
-     sqlalchemy
--    sqlalchemy_migrate
-+    sqlalchemy-migrate
-     testresources
-     testscenarios
-   ];
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index e8aac50d7636..355bcbb6e2b2 100644
+index 355bcbb6e2b2..c6dca5addf99 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -83,6 +83,7 @@ mapAliases ({
+@@ -33,20 +33,20 @@ in
+   ### Deprecated aliases - for backward compatibility
+ 
+ mapAliases ({
+-  blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # Added 2020-11-29
++  blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
+   bt_proximity = bt-proximity; # added 2021-07-02
+-  bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # Added 2019-11-27
++  bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # added 2019-11-27
+   class-registry = phx-class-registry; # added 2021-10-05
+   ConfigArgParse = configargparse; # added 2021-03-18
+   dateutil = python-dateutil; # added 2021-07-03
+   detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
+-  dftfit = throw "it's dependency lammps-cython no longer builds";
++  dftfit = throw "it's dependency lammps-cython no longer builds"; # added 2021-07-04
+   diff_cover = diff-cover; # added 2021-07-02
+   discogs_client = discogs-client; # added 2021-07-02
+-  djangorestframework-jwt = drf-jwt;
+-  dns = dnspython; # Alias for compatibility, 2017-12-10
++  djangorestframework-jwt = drf-jwt; # added 2021-07-20
++  dns = dnspython; # added 2017-12-10
+   dogpile_cache = dogpile-cache; # added 2021-10-28
+-  faulthandler = throw "faulthandler is built into ${python.executable}";
++  faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
+   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
+   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
+   google_api_python_client = google-api-python-client; # added 2021-03-19
+@@ -57,11 +57,11 @@ mapAliases ({
+   lammps-cython = throw "no longer builds and is unmaintained";
+   MechanicalSoup = mechanicalsoup; # added 2021-06-01
+   pam = python-pam; # added 2020-09-07.
+-  PasteDeploy = pastedeploy;
+-  powerlineMemSegment = powerline-mem-segment;
++  PasteDeploy = pastedeploy; # added 2021-10-07
++  powerlineMemSegment = powerline-mem-segment; # added 2021-10-08
+   privacyidea = throw "renamed to pkgs.privacyidea"; # added 2021-06-20
+   prometheus_client = prometheus-client; # added 2021-06-10
+-  prompt_toolkit = prompt-toolkit;
++  prompt_toolkit = prompt-toolkit; # added 2021-07-22
+   pylibgen = throw "pylibgen is unmaintained upstreamed, and removed from nixpkgs"; # added 2020-06-20
+   pymssql = throw "pymssql has been abandoned upstream."; # added 2020-05-04
+   pysmart-smartx = pysmart; # added 2021-10-22
+@@ -78,15 +78,15 @@ mapAliases ({
+   requests_toolbelt = requests-toolbelt; # added 2017-09-26
+   rotate-backups = throw "pythonPackages.rotate-backups was removed in favor of the top-level rotate-backups"; # added 2021-07-01
+   scikitlearn = scikit-learn; # added 2021-07-21
+-  selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # Added 2021-06-10
++  selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
+   setuptools_scm = setuptools-scm; # added 2021-06-03
    smart_open = smart-open; # added 2021-03-14
    smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
-   sphinxcontrib_plantuml = sphinxcontrib-plantuml;
-+  sqlalchemy_migrate = sqlalchemy-migrate; # added 2021-10-28
-   topydo = throw "python3Packages.topydo was moved to topydo"; # 2017-09-22
-   tvnamer = throw "python3Packages.tvnamer was moved to tvnamer"; # 2021-07-05
-   WazeRouteCalculator = wazeroutecalculator; # 2021-09-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39f9151b8ee2..5ad54e7893d1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8778,7 +8778,7 @@ in {
- 
-   sqlalchemy-jsonfield = callPackage ../development/python-modules/sqlalchemy-jsonfield { };
- 
--  sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
-+  sqlalchemy-migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
- 
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
- 
+-  sphinxcontrib_plantuml = sphinxcontrib-plantuml;
++  sphinxcontrib_plantuml = sphinxcontrib-plantuml; # added 2021-08-02
+   sqlalchemy_migrate = sqlalchemy-migrate; # added 2021-10-28
+-  topydo = throw "python3Packages.topydo was moved to topydo"; # 2017-09-22
+-  tvnamer = throw "python3Packages.tvnamer was moved to tvnamer"; # 2021-07-05
+-  WazeRouteCalculator = wazeroutecalculator; # 2021-09-29
+-  websocket_client = websocket-client;
++  topydo = throw "python3Packages.topydo was moved to topydo"; # added 2017-09-22
++  tvnamer = throw "python3Packages.tvnamer was moved to tvnamer"; # added 2021-07-05
++  WazeRouteCalculator = wazeroutecalculator; # added 2021-09-29
++  websocket_client = websocket-client; # added 2021-06-15
+   zc-buildout221 = zc-buildout; # added 2021-07-21
+ })
