@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smtube: 21.7.0 -> 21.10.0
-Date: Thu, 28 Oct 2021 17:44:00 +0000
-Message-ID: <143430.patch.a8a97e92f6b4@nixpkgs.nixlore.dev>
-In-Reply-To: <143430@nixpkgs.nixlore.dev>
-References: <143430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uim: 1.8.8 -> 1.8.9.b.20210104
+Date: Thu, 28 Oct 2021 17:44:13 +0000
+Message-ID: <143408.rc738617503@nixpkgs.nixlore.dev>
+In-Reply-To: <143408.rc738528926@nixpkgs.nixlore.dev>
+References: <143408@nixpkgs.nixlore.dev> <143408.rc738528926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143430/commits/a8a97e92f6b4622d8a6c46baa5c27368210ae020
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143408#discussion_r738617503
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/smtube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/uim/default.nix b/pkgs/tools/inputmethods/uim/default.nix
+> @@ -38,15 +38,15 @@ assert withFFI -> libffi != null;
+> [...]
+> -  version = "1.8.8";
+> +  version = "1.8.9.b.20210104";
+>    pname = "uim";
+>  
+>    src = fetchFromGitHub {
+>      owner = "uim";
+>      repo = "uim";
+>      rev = "2c0958c9c505a87e70e344c2192e2e5123c71ea5";
 
-diff --git a/pkgs/applications/video/smtube/default.nix b/pkgs/applications/video/smtube/default.nix
-index 10ba865eb343..0f50dc3311df 100644
---- a/pkgs/applications/video/smtube/default.nix
-+++ b/pkgs/applications/video/smtube/default.nix
-@@ -1,12 +1,12 @@
- { lib, mkDerivation, fetchurl, qmake, qtscript, qtwebkit }:
- 
- mkDerivation rec {
--  version = "21.7.0";
-+  version = "21.10.0";
-   pname = "smtube";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/smtube/SMTube/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-d+R3eM2BPdrsY7XX+6IWpz6cKIy/L2x0iLZH0mTgfcc=";
-+    sha256 = "sha256-ZQIUAi/YC+zsYHVhlprZ5K6NGvT6LojmdQ1Z+WCg1lU=";
-   };
- 
-   makeFlags = [
+The original project didn't release a new package
+
+https://github.com/uim/uim/releases
