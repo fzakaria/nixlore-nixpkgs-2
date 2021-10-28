@@ -1,34 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.timescaledb: add comment why refs/tags is used
-Date: Thu, 28 Oct 2021 14:34:51 +0000
-Message-ID: <143394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.timescaledb: add comment why refs/tags is used
+Date: Thu, 28 Oct 2021 14:34:52 +0000
+Message-ID: <143394.patch.d9ebe400f809@nixpkgs.nixlore.dev>
+In-Reply-To: <143394@nixpkgs.nixlore.dev>
+References: <143394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143394/commits/d9ebe400f8091efa7fa3be4430429fef5dd002cc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143394
-base-commit: 28405cad788574cf185c7df901f34c21d6679578
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index dc66534cd8a1..19151dec39a1 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner  = "timescale";
+     repo   = "timescaledb";
++    # some branches are named like tags which confuses git
+     rev    = "refs/tags/${version}";
+     sha256 = "10c5qx8qq7gbs2pq56gn4nadbc8i6r28528hp2nqdg881yaiga3m";
+   };
