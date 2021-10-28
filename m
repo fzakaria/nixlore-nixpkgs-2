@@ -1,29 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gromacs: 2020.4 -> 2021.3, cuda, mpi cleanups, performance tunings
-Date: Thu, 28 Oct 2021 12:15:17 +0000
-Message-ID: <143361.rc738328539@nixpkgs.nixlore.dev>
-In-Reply-To: <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
-References: <143361@nixpkgs.nixlore.dev> <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Thu, 28 Oct 2021 12:16:01 +0000
+Message-ID: <143064.rc738329039@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc737988221@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc737988221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143361#discussion_r738328539
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r738329039
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31197,30 +31197,37 @@ with pkgs;
-> [...]
-> -    cmake = cmakeCurses;
-> +    cudatoolkit = null;
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -527,6 +528,16 @@ self: super: {
+>      '';
 >    });
 >  
->    gromacsDouble = lowPrio (gromacs.override {
->      singlePrec = false;
-> -    mpiEnabled = false;
-> +    mpi = null;
+> +  statix = buildVimPluginFrom2Nix {
+> +    inherit (statix) pname version src meta;
 
-same here: 
-```suggestion
-```
+done. Where can I see the version of the vim plugin?
