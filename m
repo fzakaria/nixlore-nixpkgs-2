@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-cli: 0.9.0 -> 0.9.2
-Date: Thu, 28 Oct 2021 21:11:37 +0000
-Message-ID: <143476.patch.a252b52acc8d@nixpkgs.nixlore.dev>
-In-Reply-To: <143476@nixpkgs.nixlore.dev>
-References: <143476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.8.0 -> 0.14.0
+Date: Thu, 28 Oct 2021 21:13:48 +0000
+Message-ID: <143410.c954222516@nixpkgs.nixlore.dev>
+In-Reply-To: <143410@nixpkgs.nixlore.dev>
+References: <143410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143476/commits/a252b52acc8d1fa50d98c47c993c56c316ceec89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143410#issuecomment-954222516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-cli/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-index 33a746e0395b..59ff3554ebf5 100644
---- a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signal-cli";
--  version = "0.9.0";
-+  version = "0.9.2";
- 
-   # Building from source would be preferred, but is much more involved.
-   src = fetchurl {
-     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
--    sha256 = "sha256-wk8kk+PG0nw2OE7mccGjP435SEytStRy1unxg6EqP/8=";
-+    sha256 = "sha256-CumrIlOPmvQ3x7Ua5I2G7ZlTSAbhLgAQMPUg4I5WCeQ=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libmatthew_java dbus dbus_java ];
+Result of `nixpkgs-review pr 143410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and already failed to build on hydra master:
+
+- python39Packages.cirq-rigetti: log was empty
+- python39Packages.pyquil: log was empty
+
+  2 packages failed to build and are new build failures:
+
+- python38Packages.cirq-rigetti: log was empty
+- python38Packages.pyquil: log was empty
+
+2 packages built:
+
+- python38Packages.qcs-api-client
+- python39Packages.qcs-api-client
