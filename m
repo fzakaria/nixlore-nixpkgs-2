@@ -1,20 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: makeWrapper produces wrapper script with bad interpreter?
-Date: Thu, 28 Oct 2021 11:04:34 +0000
-Message-ID: <143323.c953739923@nixpkgs.nixlore.dev>
-In-Reply-To: <143323@nixpkgs.nixlore.dev>
-References: <143323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.piaf: init 0.1.0
+Date: Thu, 28 Oct 2021 11:06:05 +0000
+Message-ID: <143129.rc738281054@nixpkgs.nixlore.dev>
+In-Reply-To: <143129.rc738051446@nixpkgs.nixlore.dev>
+References: <143129@nixpkgs.nixlore.dev> <143129.rc738051446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143323#issuecomment-953739923
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143129#discussion_r738281054
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ vim src/main.rs 
-/nix/store/dpjnjrqbgbm8a5wvi1hya01vd8wyvsq4-bash-4.4-p23/bin/bash: /nix/store/kpwq2xrpygvsa65xxi0mz7wryg56iwdc-glibc-multi-2.32-48/lib/libc.so.6: version `GLIBC_2.33' not found (required by /nix/store/dpjnjrqbgbm8a5wvi1hya01vd8wyvsq4-bash-4.4-p23/bin/bash)
-```
+> diff --git a/pkgs/development/ocaml-modules/gluten/default.nix b/pkgs/development/ocaml-modules/gluten/default.nix
+> @@ -0,0 +1,15 @@
+> +{ callPackage
+> +, bigstringaf
+> +, faraday
+> +}:
+> +
+> +(callPackage ./generic.nix { }) {
 
-I suppose this is the same issue...
+What did you expect to be used instead?
+
+`import` would require to list `generic.nix` arguments (buildDunePackage, fetchurl, lib) twice (one for args, one for import) in `default.nix` + `lwt.nix` + `lwt-unix.nix` + newer packages. Any edit on `generic.nix` arguments would require editing in +3 files.
+
+I need more context to understand why this is a problem or what is the ideal solution.
