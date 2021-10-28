@@ -1,45 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixUnstable: pre20211001 -> pre20211006
-Date: Thu, 28 Oct 2021 13:36:20 +0000
-Message-ID: <143381.patch.4bf640bb9be6@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] cargo-criterion: 1.0.1 -> 1.1.0
+Date: Thu, 28 Oct 2021 13:36:21 +0000
+Message-ID: <143381.patch.bb3fe4d42666@nixpkgs.nixlore.dev>
 In-Reply-To: <143381@nixpkgs.nixlore.dev>
 References: <143381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/4bf640bb9be6f1c5a7d1a0340b771c5d5f1a2e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/bb3fe4d426664f7c18c87ee95c19e966c96c3b56
 X-GitHub-Login: ZJvandeWeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The specific reason to update is to pull in logging fix:
-  c6718a9d950214 "Don't reset the logger in a vfork"
-
-Otherwise 'nix build' does not report build progress correctly.
-
-(cherry picked from commit 5323bc0f144890c23915e8d54d996a5cff97a05c)
+(cherry picked from commit 4e0d282b7f92ba5d7b46d39068cb01a046d09c05)
 ---
- pkgs/tools/package-management/nix/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-criterion/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index fa846f2f4716..b08b33f816e5 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -228,13 +228,13 @@ in rec {
-   nixUnstable = lib.lowPrio (callPackage common rec {
-     pname = "nix";
-     version = "2.4${suffix}";
--    suffix = "pre20211001_${lib.substring 0 7 src.rev}";
-+    suffix = "pre20211006_${lib.substring 0 7 src.rev}";
+diff --git a/pkgs/development/tools/rust/cargo-criterion/default.nix b/pkgs/development/tools/rust/cargo-criterion/default.nix
+index 38723bbf3c1c..d33f455c9b93 100644
+--- a/pkgs/development/tools/rust/cargo-criterion/default.nix
++++ b/pkgs/development/tools/rust/cargo-criterion/default.nix
+@@ -2,16 +2,16 @@
  
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "4f496150eb4e0012914c11f0a3ff4df2412b1d09";
--      sha256 = "00hxxk66f068588ymv60ygib6vgk7c97s9yia3qd561679rq3nsj";
-+      rev = "53e479428958b39a126ce15de85d7397fdcfe2e1";
-+      sha256 = "18mm3f0n964msj5bha6wpnwckg5lwjwdm6r7frrwdj75v10jiyb7";
-     };
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-criterion";
+-  version = "1.0.1";
++  version = "1.1.0";
  
-     boehmgc = boehmgc_nixUnstable;
+   src = fetchFromGitHub {
+     owner = "bheisler";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-NiuK+PexfF2wmA8drqqkv/RQlVwYLT3q2QWvV0ghJwg=";
++    sha256 = "sha256-RPix9DM6E32PhObvV3xPGrnXrrVHn3auxLUhysP8GM0=";
+   };
+ 
+-  cargoSha256 = "sha256-5Z9Oz8jjyM3+cHAZ++thRDdNlb0Kj54Mg7JjF9JrLdw=";
++  cargoSha256 = "sha256-L/ILHKWlcYTkbEi2qDu7tf/3NHfTl6GhW0s+fUlsW08=";
+ 
+   meta = with lib; {
+     description = "Cargo extension for running Criterion.rs benchmarks";
