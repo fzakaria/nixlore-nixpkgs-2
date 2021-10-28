@@ -1,18 +1,40 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.7.0 -> 1.7.8
-Date: Thu, 28 Oct 2021 11:29:58 +0000
-Message-ID: <143176.c953757099@nixpkgs.nixlore.dev>
-In-Reply-To: <143176@nixpkgs.nixlore.dev>
-References: <143176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixosTests.qt-wayland: init
+Date: Thu, 28 Oct 2021 11:33:27 +0000
+Message-ID: <143359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143176#issuecomment-953757099
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143359
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The version of tdlib ist really arbitrary. I think we should switch their versioning to unstable or keep using tags. All the other versions are random commits after the version number got bumped and don't really follow semantic at all.
+###### Motivation for this change
 
-They don’t tag the minor version，the tags not updated for almost a year，the software version is too old。
-Maybe use commit like [Update version to 1.7.8.](https://github.com/tdlib/td/commit/a7dcbe8c18938c67d35dee6da7782851e3b5ec4b) is a better way
+QT on wayland has the unfortunate tendency to break. This test verifies that it hasn't
+
+I'm open for suggestions for a different, simpler program to test.
+
+cc @romildo @globin @primeos @matthewbauer
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143359
+base-commit: bffe643651a617d526928e74e3c80a89aa005c6c
