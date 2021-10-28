@@ -1,36 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] php73: 7.3.29 -> 7.3.32
-Date: Thu, 28 Oct 2021 10:55:10 +0000
-Message-ID: <143355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php73: 7.3.29 -> 7.3.32
+Date: Thu, 28 Oct 2021 10:55:11 +0000
+Message-ID: <143355.patch.25ff65fe345a@nixpkgs.nixlore.dev>
+In-Reply-To: <143355@nixpkgs.nixlore.dev>
+References: <143355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143355/commits/25ff65fe345a5ca32f506b0c3684a9e92ff88fe5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://www.php.net/ChangeLog-7.php#7.3.32 and below.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143355
-base-commit: 06b49ba179e3e5b13364ed16aa9907821abc6988
+ pkgs/development/interpreters/php/7.3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/7.3.nix b/pkgs/development/interpreters/php/7.3.nix
+index 773caa827606..24de04ca4a9a 100644
+--- a/pkgs/development/interpreters/php/7.3.nix
++++ b/pkgs/development/interpreters/php/7.3.nix
+@@ -4,8 +4,8 @@ let
+   generic = (import ./generic.nix) _args;
+ 
+   base = callPackage generic (_args // {
+-    version = "7.3.29";
+-    sha256 = "1l74brhbkmmd0jbwyk5yixlapj3j4vlvysq4y0snkn0b2iw2hfm8";
++    version = "7.3.32";
++    sha256 = "sha256-fBWLMG5TQ08eCohkeqVhgUMIqv+HE+19I37Y8TmcIW8=";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = lib.optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
