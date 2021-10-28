@@ -1,19 +1,20 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2021.Q3.4 -> 2021.Q3.7
-Date: Thu, 28 Oct 2021 07:49:23 +0000
-Message-ID: <143267.r791489762@nixpkgs.nixlore.dev>
-In-Reply-To: <143267@nixpkgs.nixlore.dev>
-References: <143267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: use system certificates to fix letsencrypt
+Date: Thu, 28 Oct 2021 07:51:47 +0000
+Message-ID: <143125.rc738111141@nixpkgs.nixlore.dev>
+In-Reply-To: <143125.rc737828421@nixpkgs.nixlore.dev>
+References: <143125@nixpkgs.nixlore.dev> <143125.rc737828421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143267#pullrequestreview-791489762
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143125#discussion_r738111141
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+> @@ -10,6 +10,7 @@
+>  , gnutls ? null
+>  , libgcrypt ? null
 
-Tested with nixpkgs-review and vkcube and it works.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+I see, so reverted for now :)
