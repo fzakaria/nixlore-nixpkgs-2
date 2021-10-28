@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skawarePackages man page updates
-Date: Thu, 28 Oct 2021 15:59:24 +0000
-Message-ID: <141791.merged.1635436764@nixpkgs.nixlore.dev>
-In-Reply-To: <141791@nixpkgs.nixlore.dev>
-References: <141791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth_1: remove at 1.1.11
+Date: Thu, 28 Oct 2021 16:08:31 +0000
+Message-ID: <141918.c953991366@nixpkgs.nixlore.dev>
+In-Reply-To: <141918@nixpkgs.nixlore.dev>
+References: <141918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141791
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141918#issuecomment-953991366
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffe31dec259290c6862cdc67066e103564e718ac.
+Can you also manually merge `staging-next` to `staging`? Looks like it trivially conflicts with other additions: https://dpaste.com/8LKYY7QYP.txt
