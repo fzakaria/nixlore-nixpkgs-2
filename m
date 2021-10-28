@@ -1,17 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.yq: remove, move to yq package
-Date: Thu, 28 Oct 2021 13:57:29 +0000
-Message-ID: <143366.c953871238@nixpkgs.nixlore.dev>
-In-Reply-To: <143366@nixpkgs.nixlore.dev>
-References: <143366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakoune: 2021.08.28 -> 2021.10.28
+Date: Thu, 28 Oct 2021 13:59:13 +0000
+Message-ID: <143386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143366#issuecomment-953871238
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143386
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good. To be very pedantic, this lacks `runHook {pre,post}InstallCheck`, but probably no one ever used them.
+###### Motivation for this change
+https://github.com/mawww/kakoune/releases/tag/v2021.10.28
 
-It's also about setup hooks which can add to these hooks and general good practice. That said, I'd rather see this mechanism migrate to something that doesn't remove the hook invocations by default.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143386
+base-commit: 21f73171e8d21d282c906df2bf246a4e485f71a8
