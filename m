@@ -1,43 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] molotov: remove name
-Date: Thu, 28 Oct 2021 09:51:25 +0000
-Message-ID: <143347.patch.85e55011028b@nixpkgs.nixlore.dev>
-In-Reply-To: <143347@nixpkgs.nixlore.dev>
-References: <143347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
+Date: Thu, 28 Oct 2021 09:53:39 +0000
+Message-ID: <143060.rc738229587@nixpkgs.nixlore.dev>
+In-Reply-To: <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
+References: <143060@nixpkgs.nixlore.dev> <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143347/commits/85e55011028b9b4fe914456c8dec8278308040ac
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#discussion_r738229587
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/molotov/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
+> @@ -0,0 +1,67 @@
+> [...]
+> +		fprintf(stderr, "%s: This should be run as the binfmt interpreter with the P flag\n", argv[0]);
+> +		fprintf(stderr, "%s: My preconfigured qemu-user binary: %s\n", argv[0], TARGET_QEMU);
+> +		return 1;
+> +	}
+> +
+> +	size_t new_argc = 3;
+> +	size_t new_argv_alloc = argc + 10; // 2 for -0 argv0, rest for potential -E LD_ args
+> +	char **new_argv = (char**)malloc((new_argv_alloc + 1) * sizeof(void*));
 
-diff --git a/pkgs/applications/video/molotov/default.nix b/pkgs/applications/video/molotov/default.nix
-index 3015bc1191bb..670eef3aa3ee 100644
---- a/pkgs/applications/video/molotov/default.nix
-+++ b/pkgs/applications/video/molotov/default.nix
-@@ -3,17 +3,16 @@
- let
-   pname = "molotov";
-   version = "4.4.0";
--  name = "${pname}-${version}";
-   src = fetchurl {
-     url = "http://desktop-auto-upgrade.molotov.tv/linux/${version}/molotov.AppImage";
-     sha256 = "sha256-l4Il6i8uXSeJqH3ITC8ZUpKXPQb0qcW7SpKx1R46XDc=";
-   };
--  appimageContents = appimageTools.extractType2 { inherit name src; };
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
- appimageTools.wrapType2 {
--  inherit name src;
-+  inherit pname version src;
-   extraInstallCommands = ''
--    mv $out/bin/${name} $out/bin/${pname}
-+    mv $out/bin/${pname}-${version} $out/bin/${pname}
-     install -m 444 -D \
-       ${appimageContents}/@molotovdesktop-wrapper.desktop \
-       $out/share/applications/${pname}.desktop
+Explicit NULL check?
