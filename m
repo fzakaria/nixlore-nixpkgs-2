@@ -1,17 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various prefetch-yarn-deps improvements
-Date: Thu, 28 Oct 2021 17:32:14 +0000
-Message-ID: <143406.c954054956@nixpkgs.nixlore.dev>
-In-Reply-To: <143406@nixpkgs.nixlore.dev>
-References: <143406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonobuoy: 0.53.2 -> 0.54.0
+Date: Thu, 28 Oct 2021 17:33:52 +0000
+Message-ID: <143417.r792173891@nixpkgs.nixlore.dev>
+In-Reply-To: <143417@nixpkgs.nixlore.dev>
+References: <143417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143406#issuecomment-954054956
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143417#pullrequestreview-792173891
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The other comment I had, was that it would be nice if the sha256 is empty, that it automatically uses the lib.fakeSha256.
+Approved.
 
-Done.
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
