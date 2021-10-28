@@ -1,54 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] pantheon.switchboard-plug-display: 2.3.1 -> 2.3.2
-Date: Thu, 28 Oct 2021 07:04:45 +0000
-Message-ID: <143314.patch.d4e5b14e90e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] pantheon.elementary-screenshot: 6.0.0 -> 6.0.1
+Date: Thu, 28 Oct 2021 07:04:46 +0000
+Message-ID: <143314.patch.72fe1b16627e@nixpkgs.nixlore.dev>
 In-Reply-To: <143314@nixpkgs.nixlore.dev>
 References: <143314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143314/commits/d4e5b14e90e1b6b5912807ac32e9b1000228470d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143314/commits/72fe1b16627e439b36777282ef5cad7522b6613f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/switchboard-plugs/display/default.nix     | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-index 0fbb1eb81e7c..8e6cbf080631 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
-@@ -7,6 +7,7 @@
- , pkg-config
- , vala
- , libgee
-+, libhandy
- , granite
- , gtk3
- , switchboard
-@@ -14,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+index 4eb574d69f26..3dc2173e5ac6 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+@@ -19,7 +19,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-display";
--  version = "2.3.1";
-+  version = "2.3.2";
+   pname = "elementary-screenshot";
+-  version = "6.0.0";
++  version = "6.0.1";
  
-   src = fetchFromGitHub {
+   repoName = "screenshot";
+ 
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "1dqd34v124y71nnk0l617a53x652m0sb7b58465imr6ppyhx4vsv";
-+    sha256 = "sha256-3sYZCazGnTjIi3Iry5673TMI13sD0GuY+46AK+NJH70=";
+-    sha256 = "1fvsl9zdkv7bgx3jpy7pr9lflm4ckr3swdby379mdxn2x6kxji0x";
++    sha256 = "sha256-MDmk+0IUCe6PSV5QOjjDRedv7X3lcBJ04jn9cE9DP3M=";
    };
  
    passthru = {
-@@ -40,6 +41,7 @@ stdenv.mkDerivation rec {
-     granite
-     gtk3
-     libgee
-+    libhandy
-     switchboard
-   ];
- 
