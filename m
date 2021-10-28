@@ -1,27 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-debug-toolbar: init at 3.2.2
-Date: Wed, 27 Oct 2021 21:10:54 +0000
-Message-ID: <137662.rc737849743@nixpkgs.nixlore.dev>
-In-Reply-To: <137662.rc726501501@nixpkgs.nixlore.dev>
-References: <137662@nixpkgs.nixlore.dev> <137662.rc726501501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.3.5 -> 0.3.8
+Date: Thu, 28 Oct 2021 18:13:42 +0000
+Message-ID: <137576.c954084736@nixpkgs.nixlore.dev>
+In-Reply-To: <137576@nixpkgs.nixlore.dev>
+References: <137576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137662#discussion_r737849743
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137576#issuecomment-954084736
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    flake8
-> +    html5lib
-> +    isort
-> +    selenium
-> +    tox
-> +    black
-> +    python
-> +    sqlite
-
-i could just add another test so i removed most but kept coverage and python
+logseq is 0.4.2 on master now
