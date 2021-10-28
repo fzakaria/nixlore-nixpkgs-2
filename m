@@ -1,15 +1,21 @@
-From: "notusknot" <notusknot@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exodus: 20.8.19 -> 21.10.25
-Date: Thu, 28 Oct 2021 18:57:18 +0000
-Message-ID: <143047.c954115492@nixpkgs.nixlore.dev>
-In-Reply-To: <143047@nixpkgs.nixlore.dev>
-References: <143047@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_swaylock-fancy:_2020-02-22_=E2=86=92_2021-10-11?=
+Date: Thu, 28 Oct 2021 19:06:02 +0000
+Message-ID: <143030.rc738672855@nixpkgs.nixlore.dev>
+In-Reply-To: <143030.rc736844118@nixpkgs.nixlore.dev>
+References: <143030@nixpkgs.nixlore.dev> <143030.rc736844118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143047#issuecomment-954115492
-X-GitHub-Login: notusknot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143030#discussion_r738672855
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg is taking a really long time for the checks (2+ days), is there an error with the build?
+> diff --git a/pkgs/applications/window-managers/sway/lock-fancy.nix b/pkgs/applications/window-managers/sway/lock-fancy.nix
+> @@ -22,7 +22,7 @@ in stdenv.mkDerivation rec {
+>      owner = "Big-B";
+>      repo = "swaylock-fancy";
+>      rev = "265fbfb438392339bf676b0a9dbe294abe2a699e";
+
+Looks like fancy has already been updated and that's why the rev hasn't doesn't show as changed https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/sway/lock-fancy.nix
