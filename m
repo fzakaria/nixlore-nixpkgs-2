@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jmercouris" <jmercouris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: don't re-distribute package
-Date: Wed, 27 Oct 2021 19:06:32 +0000
-Message-ID: <132008.c953227523@nixpkgs.nixlore.dev>
-In-Reply-To: <132008@nixpkgs.nixlore.dev>
-References: <132008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lisp-packages.nix: update Nyxt
+Date: Thu, 28 Oct 2021 05:27:32 +0000
+Message-ID: <131665.c953514245@nixpkgs.nixlore.dev>
+In-Reply-To: <131665@nixpkgs.nixlore.dev>
+References: <131665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132008#issuecomment-953227523
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131665#issuecomment-953514245
+X-GitHub-Login: jmercouris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #143212 for `release-21.05`.
+@7c6f434c can you please remind me how I would test my local nixpkgs checkout/modifications?
+
+I have cloned NixOS/nixpkgs, and made some changes, I then try to do:
+
+```
+sudo nix-env -i nyxt -I nixpkgs=/the/path/to/my/checkout
+```
+
+but for some reason it always ends up `installing 'nyxt-2020-10-23'`...
