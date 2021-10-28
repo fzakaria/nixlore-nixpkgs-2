@@ -1,25 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Thu, 28 Oct 2021 21:14:59 +0000
-Message-ID: <142850.rc738780575@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc736779876@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc736779876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gajim: 1.3.2 -> 1.3.3
+Date: Thu, 28 Oct 2021 21:26:46 +0000
+Message-ID: <143041.c954232334@nixpkgs.nixlore.dev>
+In-Reply-To: <143041@nixpkgs.nixlore.dev>
+References: <143041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r738780575
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143041#issuecomment-954232334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,58 @@
-> +{ stdenv, coreutils, lib, installShellFiles, system, zlib, autoPatchelfHook, makeSetupHook, fetchurl }:
-> +
-> +let
-> +  version = "0.0.7";
-> +  assets = {
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Well, I don't know. After all, the filename is not versioned, only the full URL. And copying it would be wasteful and not smart.
+Result of `nixpkgs-review pr 143041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For now, forget it.
+3 packages built:
+
+- gajim
+- python38Packages.nbxmpp
+- python39Packages.nbxmpp
