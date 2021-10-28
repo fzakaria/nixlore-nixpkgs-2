@@ -1,27 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gromacs: 2020.4 -> 2021.3, cuda, mpi cleanups, performance tunings
-Date: Thu, 28 Oct 2021 14:45:37 +0000
-Message-ID: <143361.rc738469050@nixpkgs.nixlore.dev>
-In-Reply-To: <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
-References: <143361@nixpkgs.nixlore.dev> <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gromacs: replace lib.lists.optional with lib.optional
+Date: Thu, 28 Oct 2021 14:46:36 +0000
+Message-ID: <143396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143361#discussion_r738469050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143396
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31197,30 +31197,31 @@ with pkgs;
-> [...]
-> +  });
-> +
-> +  gromacsCudaMpi = lowPrio (gromacs.override {
-> +    singlePrec = true;
-> +    enableMpi = true;
-> +    enableCuda = true;
-> +    fftw = fftwSinglePrec;
->    });
+###### Motivation for this change
 
-Are all those aliases used within nixpkgs or are they just added for convenience? Would it hurt to remove one or two?
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143396
+base-commit: 11fbbb2126ebb6c83b85908a7773979cbfe270d2
