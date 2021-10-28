@@ -1,41 +1,54 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules: Add visible = "shallow" to hide only sub-options
-Date: Thu, 28 Oct 2021 19:27:41 +0000
-Message-ID: <143453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules: Add visible = "shallow" to hide only sub-options
+Date: Thu, 28 Oct 2021 19:27:42 +0000
+Message-ID: <143453.patch.b2688f39153e@nixpkgs.nixlore.dev>
+In-Reply-To: <143453@nixpkgs.nixlore.dev>
+References: <143453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143453/commits/b2688f39153eb069c89b54ea3da413e8481e80c1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow documentation for sub-options to be disabled, for instance when
-
-a. the submodule uses an incompatible markup format, or
-b. the structure of options is recursive, so the nested options must not be shown, to avoid an infinite list of options.
-
-The prior occurred with `arion`. The latter occurs with NixOS `specialisations`, which currently has ad-hoc wiring to avoid this problem.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143453
-base-commit: 50341b0cd8c5acba28ad63c9d1ff29ec3d66c173
+ lib/options.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index b3164181312e..5d52f065af08 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -74,7 +74,7 @@ rec {
+     apply ? null,
+     # Whether the option is for NixOS developers only.
+     internal ? null,
+-    # Whether the option shows up in the manual.
++    # Whether the option shows up in the manual. Default: true. Use false to hide the option and any sub-options from submodules. Use "shallow" to hide only sub-options.
+     visible ? null,
+     # Whether the option can be set only once
+     readOnly ? null,
+@@ -180,7 +180,10 @@ rec {
+           description = opt.description or (lib.warn "Option `${name}' has no description." "This option has no description.");
+           declarations = filter (x: x != unknownModule) opt.declarations;
+           internal = opt.internal or false;
+-          visible = opt.visible or true;
++          visible =
++            if (opt?visible && opt.visible == "shallow")
++            then true
++            else opt.visible or true;
+           readOnly = opt.readOnly or false;
+           type = opt.type.description or null;
+         }
+@@ -192,8 +195,9 @@ rec {
+         subOptions =
+           let ss = opt.type.getSubOptions opt.loc;
+           in if ss != {} then optionAttrSetToDocList' opt.loc ss else [];
++        subOptionsVisible = docOption.visible && opt.visible or null != "shallow";
+       in
+-        [ docOption ] ++ optionals docOption.visible subOptions) (collect isOption options);
++        [ docOption ] ++ optionals subOptionsVisible subOptions) (collect isOption options);
+ 
+ 
+   /* This function recursively removes all derivation attributes from
