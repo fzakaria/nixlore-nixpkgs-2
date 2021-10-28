@@ -1,15 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump zeebe-io/backport-action from 0.0.5 to 0.0.7
+Subject: [PATCH 027/100] create-amis.sh: fix typo
 Date: Thu, 28 Oct 2021 19:23:36 +0000
-Message-ID: <143450.closed.1635449016@nixpkgs.nixlore.dev>
-In-Reply-To: <143450@nixpkgs.nixlore.dev>
-References: <143450@nixpkgs.nixlore.dev>
+Message-ID: <143452.patch.781b1f8e3a21@nixpkgs.nixlore.dev>
+In-Reply-To: <143452@nixpkgs.nixlore.dev>
+References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143450
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/781b1f8e3a2194e1e233cd62b4f2193e129a07f7
+X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(cherry picked from commit 3988440b124fc0576fda52d9753a640c1304dcd1)
+---
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 4 ++--
+ nixos/maintainers/scripts/ec2/create-amis.sh   | 7 ++-----
+ 2 files changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 6942b58f236e..e5aca9fe20f0 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -104,8 +104,8 @@ in {
+        ${pkgs.jq}/bin/jq -n \
+          --arg system_label ${lib.escapeShellArg config.system.nixos.label} \
+          --arg system ${lib.escapeShellArg pkgs.stdenv.hostPlatform.system} \
+-         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+-         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg root_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$rootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
++         --arg boot_logical_bytes "$(${pkgs.qemu}/bin/qemu-img info --output json "$bootDisk" | ${pkgs.jq}/bin/jq '."virtual-size"')" \
+          --arg root "$rootDisk" \
+          --arg boot "$bootDisk" \
+         '{}
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index ee5019413a1d..712d9b548ff0 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -69,7 +69,7 @@ image_label="$(read_image_info .label)${zfs_disks:+-ZFS}"
+ image_system=$(read_image_info .system)
+ image_files=( $(read_image_info "${zfs_disks:+.disks.root}.file") )
+ 
+-image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.root}.logical_bytes")
++image_logical_bytes=$(read_image_info "${zfs_disks:+.disks.boot}.logical_bytes")
+ 
+ if [[ -n "$zfs_disks" ]]; then
+   image_files+=( $(read_image_info .disks.boot.file) )
+@@ -242,10 +242,7 @@ upload_image() {
+         if [[ -n "$zfs_disks" ]]; then
+             local root_snapshot_id=$(read_state "$region.$image_label.root.$image_system" snapshot_id)
+ 
+-            # currently there is a bug in the ZFS AMI derivation, mismatching logical_bytes
+-            # root.logical_bytes should be boot.logical_bytes and vice versa
+-            # work around until fixed
+-            local root_image_logical_bytes=$(read_image_info ".disks.boot.logical_bytes")
++            local root_image_logical_bytes=$(read_image_info ".disks.root.logical_bytes")
+             local root_image_logical_gigabytes=$(((root_image_logical_bytes-1)/1024/1024/1024+1)) # Round to the next GB
+ 
+             block_device_mappings+=(
