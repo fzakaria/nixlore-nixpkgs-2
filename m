@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: glibc-2.33-50: 1 advisory [7.5]
-Date: Thu, 28 Oct 2021 12:35:05 +0000
-Message-ID: <142971.c953801933@nixpkgs.nixlore.dev>
-In-Reply-To: <142971@nixpkgs.nixlore.dev>
-References: <142971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.3.3 -> 14.4.0
+Date: Thu, 28 Oct 2021 13:07:20 +0000
+Message-ID: <142833.r791839508@nixpkgs.nixlore.dev>
+In-Reply-To: <142833@nixpkgs.nixlore.dev>
+References: <142833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142971#issuecomment-953801933
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142833#pullrequestreview-791839508
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TredwellGit are you taking care of this? Otherwise I can take a look at some point :)
+Approved.
+
+The tests pass and everything seems to work as it should in my manual testing. Thanks!
+
+Reviewed-by: talyz <talyz@users.noreply.github.com>
