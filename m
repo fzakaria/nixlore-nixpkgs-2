@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Tor 21.05
-Date: Thu, 28 Oct 2021 21:17:52 +0000
-Message-ID: <143425.c954224861@nixpkgs.nixlore.dev>
-In-Reply-To: <143425@nixpkgs.nixlore.dev>
-References: <143425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmTools: Fix missing backing format in runInLinuxImage
+Date: Thu, 28 Oct 2021 21:18:32 +0000
+Message-ID: <143237.rc738782538@nixpkgs.nixlore.dev>
+In-Reply-To: <143237.patch.9bf244964dce@nixpkgs.nixlore.dev>
+References: <143237@nixpkgs.nixlore.dev> <143237.patch.9bf244964dce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425#issuecomment-954224861
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143237#discussion_r738782538
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Congrats, you probably just pinged the all recently active Nix developers :D
+> diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+> @@ -28,10 +28,10 @@ with vmTools;
+> [...]
+>      src = patchelf.src;
+> -    diskImage = diskImages.ubuntu1204i386;
+> +    diskImage = diskImages.ubuntu1804i386;
+> +    diskImageFormat = "qcow2";
+>      memSize = 512;
+> -    prePhases = [ sysInfoPhase ];
+> -    sysInfoPhase = ''
+> +    postHook = ''
 
-I'm pretty sure @prusnak is aware of this; please limit commentary to constructive comments.
-
-For future reference, one way of rebasing a PR without spamming would be:
-
-```
-# finding the common merge base will avoid pinging all CODEOWNERs
-common=$(git merge-base origin/master origin/staging)
-git rebase --onto=$common HEAD~1 # or however many commits you want to pull
-git push .. ... --force
-```
-then change the base branch in the github
+Why postHook? #143473
