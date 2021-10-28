@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.7 -> 4.8
-Date: Thu, 28 Oct 2021 17:49:23 +0000
-Message-ID: <143432.patch.6247519c2573@nixpkgs.nixlore.dev>
-In-Reply-To: <143432@nixpkgs.nixlore.dev>
-References: <143432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.12.0 -> 1.13.0
+Date: Thu, 28 Oct 2021 17:57:18 +0000
+Message-ID: <143390.rc738626867@nixpkgs.nixlore.dev>
+In-Reply-To: <143390.patch.d1f0001e8737@nixpkgs.nixlore.dev>
+References: <143390@nixpkgs.nixlore.dev> <143390.patch.d1f0001e8737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143432/commits/6247519c25731344dc4f6ee08a7d4279c35f0662
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143390#discussion_r738626867
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/coq-modules/mathcomp-abel/default.nix b/pkgs/development/coq-modules/mathcomp-abel/default.nix
+> @@ -6,13 +6,17 @@ mkCoqDerivation {
+> [...]
+>    owner = "math-comp";
+>  
+> -  release."1.0.0".sha256 = "190jd8hb8anqsvr9ysr514pm5sh8qhw4030ddykvwxx9d9q6rbp3";
+> -
+>    inherit version;
+>    defaultVersion = with lib; with versions; switch [ coq.version mathcomp.version ]  [
+> -      { cases = [ (range "8.10" "8.13") (range "1.11.0" "1.12.0") ]; out = "1.0.0"; }
+> +      # { cases = [ (range "8.10" "8.14") (range "1.12.0" "1.13.0") ]; out = "1.2.0"; }
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 39e02497dcc8..6b92ebb16d7e 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -9,13 +9,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "svtplay-dl";
--  version = "4.7";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    sha256 = "19ajm4bf7knnchggfbajx0c29q4sj8ffsvqmgizgsjdz48ppx2yf";
-+    sha256 = "sha256-8PFGsnTsx0UrtC0oqaTUOaSjrpWh1XYpHX0iAf5ZUqI=";
-   };
- 
-   pythonPaths = [ cryptography pyyaml requests ];
+woops, I need to update this...
