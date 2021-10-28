@@ -1,20 +1,29 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin: use system certificates to fix letsencrypt
-Date: Thu, 28 Oct 2021 07:15:00 +0000
-Message-ID: <143125.rc738084710@nixpkgs.nixlore.dev>
-In-Reply-To: <143125.rc737828421@nixpkgs.nixlore.dev>
-References: <143125@nixpkgs.nixlore.dev> <143125.rc737828421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-theme-framework: init at 0.2.3
+Date: Thu, 28 Oct 2021 07:15:16 +0000
+Message-ID: <143317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143125#discussion_r738084710
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143317
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
-> @@ -10,6 +10,7 @@
->  , gnutls ? null
->  , libgcrypt ? null
+###### Motivation for this change
+Adds 5 new gtk themes built with gtk-theme-framework
+https://github.com/jaxwilko/gtk-theme-framework
 
-Changed them as well, but can revert if something is different there.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143317
+base-commit: 19b87ec97df2819e4f4862d1c7521a4fec2e20fc
