@@ -1,15 +1,17 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "robbins" <robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 1.12.0 -> 1.13.0
-Date: Thu, 28 Oct 2021 17:26:12 +0000
-Message-ID: <143390.c954050713@nixpkgs.nixlore.dev>
-In-Reply-To: <143390@nixpkgs.nixlore.dev>
-References: <143390@nixpkgs.nixlore.dev>
+Subject: Re: Wayland by default now on KDE (??) + clock broken
+Date: Thu, 28 Oct 2021 17:27:57 +0000
+Message-ID: <143272.c954051902@nixpkgs.nixlore.dev>
+In-Reply-To: <143272@nixpkgs.nixlore.dev>
+References: <143272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143390#issuecomment-954050713
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-954051902
+X-GitHub-Login: robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_14.mathcomp coqPackages_8_14.mathcomp-analysis coqPackages_8_14.multinomials coqPackages_8_14.coqeal
+Same, I also get the broken clock, unless I remove the timezone setting from configuration.nix and get UTC.
+
+I saw some people saying Plasma's systemd startup fixes it? Altho IIRC the PR for that was merged but the systemd service isn't running by default.
