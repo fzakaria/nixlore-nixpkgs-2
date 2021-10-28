@@ -1,36 +1,43 @@
-From: "Moritz Hedtke" <Moritz.Hedtke@t-online.de>
+From: "Neubauer, Sebastian" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] wordpress: 5.7.2 -> 5.7.3
-Date: Thu, 28 Oct 2021 13:36:23 +0000
-Message-ID: <143381.patch.ac2dea2208db@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] arcanist: Update certs to fix letsencrypt
+Date: Thu, 28 Oct 2021 13:36:24 +0000
+Message-ID: <143381.patch.b61229ffe858@nixpkgs.nixlore.dev>
 In-Reply-To: <143381@nixpkgs.nixlore.dev>
 References: <143381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/ac2dea2208db1cc597dfbdc9a2f2019caf46dc94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143381/commits/b61229ffe858b04ac02324c78f8a07355d92fb0f
 X-GitHub-Login: ZJvandeWeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Due to the old root certificate used by letsencrypt expiring, arcanist
+could not connect anymore to servers using letsencrypt (like
+reviews.llvm.org).
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 7dbf4054ef27..f285f646bb57 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -2,11 +2,11 @@
+Fix it by using the default nix certificates.
+
+(cherry picked from commit 93eb7786c9365981854a98e508d5b1cae5ee2fcf)
+---
+ pkgs/development/tools/misc/arcanist/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
+index a5a9d724a79e..31cc32de8c83 100644
+--- a/pkgs/development/tools/misc/arcanist/default.nix
++++ b/pkgs/development/tools/misc/arcanist/default.nix
+@@ -1,4 +1,5 @@
+ { bison
++, cacert
+ , fetchFromGitHub
+ , flex
+ , php
+@@ -46,6 +47,7 @@ stdenv.mkDerivation {
+     make install -C support/xhpast
+     make cleanall -C support/xhpast
+     cp -R . $out/libexec/arcanist
++    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/libexec/arcanist/resources/ssl/default.pem
  
- stdenv.mkDerivation rec {
-   pname = "wordpress";
--  version = "5.7.2";
-+  version = "5.7.3";
- 
-   src = fetchurl {
-     url = "https://wordpress.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-640FIIFZRp0L48szn3tqFQo59QP69nnCVQKEM/UTEhk=";
-+    sha256 = "sha256-na/9EdTarI8WnIxe1yCMktz5rcnHywFSQjDhJbV24To=";
-   };
- 
-   installPhase = ''
+     ${makeArcWrapper "arc"}
+     ${makeArcWrapper "phage"}
