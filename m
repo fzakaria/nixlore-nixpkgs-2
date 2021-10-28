@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oppiliappan" <oppiliappan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thanos: 0.22.0 -> 0.23.1
-Date: Thu, 28 Oct 2021 12:56:58 +0000
-Message-ID: <143376.patch.7e90cdb3b1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <143376@nixpkgs.nixlore.dev>
-References: <143376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Thu, 28 Oct 2021 12:59:42 +0000
+Message-ID: <143064.rc738364354@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc737988221@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc737988221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143376/commits/7e90cdb3b1d438d595ffc8d1d3aabb91aa8f6330
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r738364354
+X-GitHub-Login: oppiliappan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/thanos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -527,6 +528,16 @@ self: super: {
+>      '';
+>    });
+>  
+> +  statix = buildVimPluginFrom2Nix {
+> +    inherit (statix) pname version src meta;
 
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-index fef179945b38..7433328d40b3 100644
---- a/pkgs/servers/monitoring/thanos/default.nix
-+++ b/pkgs/servers/monitoring/thanos/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "thanos";
--  version = "0.22.0";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "thanos-io";
-     repo = "thanos";
--    sha256 = "sha256-3jEPfYRewuXTk39sfp6MFKu0LYCzj/VEQTJVUUSkbZk=";
-+    sha256 = "sha256-JQp0Bg7sCA5obb24G/Ca7EcD7er+ux9x+BgRK0L7dJE=";
-   };
- 
--  vendorSha256 = "sha256-rXfYlrTm0Av9Sxq+jdxsxIDvJQIo3rcBTydtiXnifTw=";
-+  vendorSha256 = "sha256-I7d81A5FMAOY1M8vhhrPFsPl/1sh2ydAzKySM5i5VfM=";
- 
-   doCheck = false;
- 
+At the moment, it is listed only in the [flake file](https://github.com/nerdypepper/statix/blob/c3cede18c9440d05385f0a7fd7ae2ef628ce74aa/flake.nix#L81), but I intend to write plugin headers (take fugitive for example):
+```
+" fugitive.vim - A Git wrapper so awesome, it should be illegal
+" Maintainer:   Tim Pope <http://tpo.pe/>
+" Version:      3.4
+```
