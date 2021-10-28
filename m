@@ -1,19 +1,45 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobuoy: 0.53.2 -> 0.54.0
-Date: Thu, 28 Oct 2021 17:33:52 +0000
-Message-ID: <143417.r792173891@nixpkgs.nixlore.dev>
-In-Reply-To: <143417@nixpkgs.nixlore.dev>
-References: <143417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: include patch to fix PTY EIO error
+Date: Thu, 28 Oct 2021 17:34:53 +0000
+Message-ID: <143428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143417#pullrequestreview-792173891
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143428
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+The issue can be frequently hit when using `tmux` as starting command and detaching it from somewhere else.
+The patch is merged into upstream but not yet released.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+cc @Br1ght0ne @Mic92 @Ma27
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+```
+2 packages updated:
+alacritty wio
+
+2 packages built:
+alacritty wio
+```
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143428
+base-commit: 9e81c86a4419289a8d9fed9abc9fc443020ea917
