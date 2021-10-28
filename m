@@ -1,27 +1,16 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchpatch: add "decoder" argument for gerrit
-Date: Mon, 25 Oct 2021 20:28:38 +0000
-Message-ID: <133604.rc735940352@nixpkgs.nixlore.dev>
-In-Reply-To: <133604.rc735546953@nixpkgs.nixlore.dev>
-References: <133604@nixpkgs.nixlore.dev> <133604.rc735546953@nixpkgs.nixlore.dev>
+Subject: Re: Plasma system monitor bot showing any measurements
+Date: Thu, 28 Oct 2021 19:22:58 +0000
+Message-ID: <133782.c954133036@nixpkgs.nixlore.dev>
+In-Reply-To: <133782@nixpkgs.nixlore.dev>
+References: <133782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133604#discussion_r735940352
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133782#issuecomment-954133036
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
-> @@ -22,6 +31,16 @@ fetchurl ({
-> [...]
-> +    ${decode} < "$out" > "$tmpfile"
-> +    if [ ! -s "$tmpfile" ]; then
-> +        echo "Failed to decode patch with command \"${decode}\"" >&2
-> +        echo "Fetched file was:" >&2
-> +        cat "$out" >&2
-> +        exit 1
-> +    fi
-> +    mv "$tmpfile" "$out"
-
-I assume this was a continuation of your initial inquiriy about making `decode` nullable, right?
+Also running into this, or something very similar, on stable 21.05 with XFCE (which worked 100% fine with ksysguard prior). Is there a fix from unstable that needs backported? This is a major annoyance for me. 
+![image showing the plasma system monitor with completely blank unlabeled graphs](https://user-images.githubusercontent.com/15249812/139321597-225c37e8-8f19-4b39-8e44-c840a6d5dad9.png)
