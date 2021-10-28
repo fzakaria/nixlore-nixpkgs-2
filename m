@@ -1,19 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager-qt: 1.2.3 -> 1.2.4
-Date: Thu, 28 Oct 2021 09:01:48 +0000
-Message-ID: <143263.r791586868@nixpkgs.nixlore.dev>
-In-Reply-To: <143263@nixpkgs.nixlore.dev>
-References: <143263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xscreensaver: 6.01 -> 6.02
+Date: Thu, 28 Oct 2021 09:02:33 +0000
+Message-ID: <143266.merged.1635411753@nixpkgs.nixlore.dev>
+In-Reply-To: <143266@nixpkgs.nixlore.dev>
+References: <143266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143263#pullrequestreview-791586868
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143266
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:+1: works on linux-x86_64
-
-Reviewed-by: avdv <avdv@users.noreply.github.com>
+Merged into master as 27fa5307916f5385d9639a227ed2de0ae0e99478.
