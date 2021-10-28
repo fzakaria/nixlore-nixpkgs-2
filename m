@@ -1,43 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "osintowl" <osintowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] cargo-criterion: 1.0.1 -> 1.1.0
-Date: Thu, 28 Oct 2021 19:23:28 +0000
-Message-ID: <143452.patch.bb3fe4d42666@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge pull request #140859 from NixOS/backport-132077-to-release-21.05
+Date: Thu, 28 Oct 2021 19:23:29 +0000
+Message-ID: <143452.patch.ab54145047cc@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/bb3fe4d426664f7c18c87ee95c19e966c96c3b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/ab54145047cc1ed52d6852c8d8bad017fd5b7dbe
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e0d282b7f92ba5d7b46d39068cb01a046d09c05)
----
- pkgs/development/tools/rust/cargo-criterion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-criterion/default.nix b/pkgs/development/tools/rust/cargo-criterion/default.nix
-index 38723bbf3c1c..d33f455c9b93 100644
---- a/pkgs/development/tools/rust/cargo-criterion/default.nix
-+++ b/pkgs/development/tools/rust/cargo-criterion/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-criterion";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "bheisler";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-NiuK+PexfF2wmA8drqqkv/RQlVwYLT3q2QWvV0ghJwg=";
-+    sha256 = "sha256-RPix9DM6E32PhObvV3xPGrnXrrVHn3auxLUhysP8GM0=";
-   };
- 
--  cargoSha256 = "sha256-5Z9Oz8jjyM3+cHAZ++thRDdNlb0Kj54Mg7JjF9JrLdw=";
-+  cargoSha256 = "sha256-L/ILHKWlcYTkbEi2qDu7tf/3NHfTl6GhW0s+fUlsW08=";
- 
-   meta = with lib; {
-     description = "Cargo extension for running Criterion.rs benchmarks";
+[nixlore: commit ab54145047cc1ed52d6852c8d8bad017fd5b7dbe is a merge and has no patch of its own.]
