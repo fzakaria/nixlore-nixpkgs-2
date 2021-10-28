@@ -1,15 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] plasma5: 5.22.0 -> 5.23.1
-Date: Thu, 28 Oct 2021 17:02:36 +0000
-Message-ID: <139657.c954033400@nixpkgs.nixlore.dev>
-In-Reply-To: <139657@nixpkgs.nixlore.dev>
-References: <139657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dash-core-components: 1.17.1 -> 2.0.0
+Date: Thu, 28 Oct 2021 20:44:17 +0000
+Message-ID: <139990.c954201299@nixpkgs.nixlore.dev>
+In-Reply-To: <139990@nixpkgs.nixlore.dev>
+References: <139990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-954033400
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139990#issuecomment-954201299
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:thinking:  Seems 5.23.2 is just released one day ago. https://invent.kde.org/plasma/plasma-workspace/-/tree/v5.23.2
+updated on master
