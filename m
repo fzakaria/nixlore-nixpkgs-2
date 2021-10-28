@@ -1,15 +1,15 @@
-From: "NicolasGuilloux" <NicolasGuilloux@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
-Date: Thu, 28 Oct 2021 16:22:58 +0000
-Message-ID: <143400.r792099089@nixpkgs.nixlore.dev>
-In-Reply-To: <143400@nixpkgs.nixlore.dev>
-References: <143400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Pantheon updates 2021-10-27
+Date: Thu, 28 Oct 2021 16:23:11 +0000
+Message-ID: <143314.c954003420@nixpkgs.nixlore.dev>
+In-Reply-To: <143314@nixpkgs.nixlore.dev>
+References: <143314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#pullrequestreview-792099089
-X-GitHub-Login: NicolasGuilloux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143314#issuecomment-954003420
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg test pantheon
