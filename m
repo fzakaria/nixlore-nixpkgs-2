@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azuredatastudio: 1.17.1 -> 1.33.0
-Date: Thu, 28 Oct 2021 16:16:16 +0000
-Message-ID: <143078.rc738551803@nixpkgs.nixlore.dev>
-In-Reply-To: <143078.patch.0e5f8f8503d4@nixpkgs.nixlore.dev>
-References: <143078@nixpkgs.nixlore.dev> <143078.patch.0e5f8f8503d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomotroid: init at 0.13.0
+Date: Thu, 28 Oct 2021 16:16:30 +0000
+Message-ID: <143401.rc738551953@nixpkgs.nixlore.dev>
+In-Reply-To: <143401.rc738547505@nixpkgs.nixlore.dev>
+References: <143401@nixpkgs.nixlore.dev> <143401.rc738547505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143078#discussion_r738551803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143401#discussion_r738551953
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/azuredatastudio/default.nix b/pkgs/applications/misc/azuredatastudio/default.nix
-> @@ -21,11 +25,11 @@
+> diff --git a/pkgs/applications/misc/pomotroid/default.nix b/pkgs/applications/misc/pomotroid/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
->    pname = "azuredatastudio";
-> -  version = "1.17.1";
-> +  version = "1.32.0";
->  
->    src = fetchurl {
-> -    url = "https://azuredatastudiobuilds.blob.core.windows.net/releases/${version}/azuredatastudio-linux-${version}.tar.gz";
-> -    sha256 = "0px9n9vyjvyddca4x7d0zindd0dim7350vkjg5dd0506fm8dc38k";
-> +    url = "https://azuredatastudio-update.azurewebsites.net/${version}/linux-x64/stable";
+> +    mkdir -p $out/bin $out/opt/pomotroid $out/share/pomotroid
+> +
+> +    cp -r ./ $out/opt/pomotroid
+> +    mv $out/opt/pomotroid/{locales,resources} $out/share/pomotroid
+> +
+> +    makeWrapper ${electron}/bin/electron \
+> +      $out/bin/pomotroid \
+> +      --add-flags $out/share/pomotroid/resources/app.asar
 
-This should set name to have a nice file name instead of "stable".
+Solved
