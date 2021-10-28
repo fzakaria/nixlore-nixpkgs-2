@@ -1,31 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Thu, 28 Oct 2021 16:27:48 +0000
-Message-ID: <142850.rc738561273@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.patch.49193f4ad3b5@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.patch.49193f4ad3b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grab-site: 2.2.0 -> 2.2.2; pythonPackages.ludios_wpull: 3.0.7 -> 3.0.9
+Date: Thu, 28 Oct 2021 16:27:54 +0000
+Message-ID: <142826.rc738561350@nixpkgs.nixlore.dev>
+In-Reply-To: <142826.rc738261617@nixpkgs.nixlore.dev>
+References: <142826@nixpkgs.nixlore.dev> <142826.rc738261617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r738561273
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142826#discussion_r738561350
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    # as $0 is used to generate the compdef directive
-> +    PATH="$out/bin:$PATH"
+> diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
+> @@ -4,24 +4,32 @@ let
+>      self = python;
+>      packageOverrides = self: super: {
+>        tornado = super.tornado_4;
 > +
-> +    for shell in zsh bash; do
-> +      scala-cli completions "$shell" > "completions_$shell"
-> +      installShellCompletion --name _scala-cli "--$shell" "completions_$shell"
-> +      echo "installed completions for $shell"
-> +    done
+> +      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+> +        version = "1.3.24";
 
-```suggestion
-    installShellCompletion --cmd scala-cli \
-    	--bash <(scala-cli completions bash) \
-    	--zsh <(scala-cli completions zsh)
-```
+No unfortunately ihatemoney is a python lib imported by uwsgi. Nothing will ever depend on it, which is the reason why overrides like that are safe, but it must still be inside python3Packages.
