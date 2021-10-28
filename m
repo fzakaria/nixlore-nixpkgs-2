@@ -1,12 +1,12 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gromacs: 2020.4 -> 2021.3, cuda, mpi cleanups, performance tunings
-Date: Thu, 28 Oct 2021 12:13:02 +0000
-Message-ID: <143361.rc738326948@nixpkgs.nixlore.dev>
+Date: Thu, 28 Oct 2021 12:15:17 +0000
+Message-ID: <143361.rc738328539@nixpkgs.nixlore.dev>
 In-Reply-To: <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
 References: <143361@nixpkgs.nixlore.dev> <143361.patch.e4d824f4e323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143361#discussion_r738326948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143361#discussion_r738328539
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 > @@ -31197,30 +31197,37 @@ with pkgs;
 > [...]
+> -    cmake = cmakeCurses;
+> +    cudatoolkit = null;
+>    });
 >  
 >    gromacsDouble = lowPrio (gromacs.override {
 >      singlePrec = false;
 > -    mpiEnabled = false;
 > +    mpi = null;
->      fftw = fftw;
-> -    cmake = cmakeCurses;
-> +    cudatoolkit = null;
 
-Not needed. Default is already `null` 
+same here: 
 ```suggestion
 ```
