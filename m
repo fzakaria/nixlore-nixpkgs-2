@@ -1,38 +1,37 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.4.0 -> 14.4.1
-Date: Thu, 28 Oct 2021 15:58:21 +0000
-Message-ID: <143399.rc738536744@nixpkgs.nixlore.dev>
-In-Reply-To: <143399.rc738526062@nixpkgs.nixlore.dev>
-References: <143399@nixpkgs.nixlore.dev> <143399.rc738526062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.responses: 0.14.0 -> 0.15.0
+Date: Thu, 28 Oct 2021 15:59:03 +0000
+Message-ID: <143412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143399#discussion_r738536744
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143412
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-> @@ -95,7 +95,7 @@ let
->  
->        bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
->        bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
-> -      # hack: rake gettext:po_to_json breaks the node_modules folder. We repair it by patching the shebangs again.
+###### Motivation for this change
+Update to latest upstream release 0.15.0
 
-The `buildPhase` we use looks like this: 
-```
-      runHook preBuild
+Change log: https://github.com/getsentry/responses/releases/tag/0.15.0
 
-      export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-      bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
-      bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
-      bundle exec rake gitlab:assets:compile_webpack_if_needed RAILS_ENV=production NODE_ENV=production
-      bundle exec rake gitlab:assets:fix_urls RAILS_ENV=production NODE_ENV=production
-      bundle exec rake gitlab:assets:check_page_bundle_mixins_css_for_sideeffects RAILS_ENV=production NODE_ENV=production
+###### Things done
 
-      runHook postBuild
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Maybe also works for you and fixes the bugs you were/are observing?
-
-Edit: We also apparently take webpack from `nodePackages`? Seems like our gitlab derivation and module have drifted away from nixpkgs over time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143412
+base-commit: f32f96afb2dff15e529b2babce70f8ed4aad2b78
