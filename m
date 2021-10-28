@@ -1,28 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gromacs: 2020.4 -> 2021.3, cuda, mpi cleanups, performance tunings
-Date: Thu, 28 Oct 2021 12:28:06 +0000
-Message-ID: <143361.rc738338404@nixpkgs.nixlore.dev>
-In-Reply-To: <143361.rc738326052@nixpkgs.nixlore.dev>
-References: <143361@nixpkgs.nixlore.dev> <143361.rc738326052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Pantheon updates 2021-10-27
+Date: Thu, 28 Oct 2021 12:29:24 +0000
+Message-ID: <143314.c953798030@nixpkgs.nixlore.dev>
+In-Reply-To: <143314@nixpkgs.nixlore.dev>
+References: <143314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143361#discussion_r738338404
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143314#issuecomment-953798030
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31197,30 +31197,37 @@ with pkgs;
-> [...]
-> -    mpiEnabled = true;
-> +    mpi = mpi;
->      fftw = fftw;
-> -    cmake = cmakeCurses;
-> +    cudatoolkit = null;
-> +  });
-> +
-> +  gromacsCudaMpi = lowPrio (gromacs.override {
+It will be great if someone can help review the patch... 🤯
 
-Is this really a problem? I mean is the Hydra forced to build and cache it? Will defining it force the build? If not it is just a conventient alias to have and I would keep it.
-MKL and the Cudatoolkit themselves are also part of allpackages and are simply not distributed by the cache?
+It should work on Pantheon, but for things like email body web views, we probably need [this merge request](https://gitlab.gnome.org/GNOME/geary/-/merge_requests/714).
+
+![屏幕截图 2021-10-28 20 24 13](https://user-images.githubusercontent.com/20080233/139254622-91022cfb-e087-4074-b453-ac0b6a93aba9.png)
