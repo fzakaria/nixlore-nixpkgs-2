@@ -1,24 +1,19 @@
-From: "emattiza" <emattiza@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: otel-cli
-Date: Thu, 28 Oct 2021 20:50:19 +0000
-Message-ID: <143471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotgun: 2.2.0 -> 2.2.1
+Date: Thu, 28 Oct 2021 20:51:11 +0000
+Message-ID: <143446.c954208057@nixpkgs.nixlore.dev>
+In-Reply-To: <143446@nixpkgs.nixlore.dev>
+References: <143446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143471
-X-GitHub-Login: emattiza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143446#issuecomment-954208057
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-OTel-CLI is a command-line application to enhance existing shell based applications with instrumentation and observability via OTLP and OpenTelemetry
+Result of `nixpkgs-review pr 143446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: https://github.com/equinix-labs/otel-cli
-* source URL: https://github.com/equinix-labs/otel-cli
-* license: ASL2.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143471
+- shotgun
