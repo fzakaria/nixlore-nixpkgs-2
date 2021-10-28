@@ -1,17 +1,27 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05: gitlab-runner is out of date with gitlab version
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
 Date: Thu, 28 Oct 2021 16:16:59 +0000
-Message-ID: <143170.c953998495@nixpkgs.nixlore.dev>
-In-Reply-To: <143170@nixpkgs.nixlore.dev>
-References: <143170@nixpkgs.nixlore.dev>
+Message-ID: <143400.rc738552331@nixpkgs.nixlore.dev>
+In-Reply-To: <143400.rc738548167@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev> <143400.rc738548167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143170#issuecomment-953998495
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r738552331
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security makes sense but to take advantage of some of the newer CI features with each release of gitlab the `gitlab-runner` package does need to be updated alongside with it. It would be odd to try to use a new advertised feature in gitlab and not be able to because the runner is out of date.
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,30 +1,82 @@
+> [...]
+>    meta = with lib; {
+>      description = "API Support for your favorite torrent trackers";
+>      homepage = "https://github.com/Jackett/Jackett/";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+> -    platforms = platforms.all;
+> +    maintainers = with maintainers; [ edwtjo nyanloutre purcell flexagoon ];
+> +    platforms = with platforms; [ "x86_64-linux" "aarch64-linux" "armv7a-linux" "armv7l-linux" "x86_64-darwin" ];
 
-That said there are security fixes for `gitlab-runner` that have been released since 13.12.0: https://gitlab.com/gitlab-org/gitlab-runner/blob/main/CHANGELOG.md so if security is the main concern the package should still be updated.
+Well Jackett only supports AMD64 and ARM. Are you sure that just specifying `linux` will be fine?
