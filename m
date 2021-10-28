@@ -1,27 +1,17 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] various prefetch-yarn-deps improvements
-Date: Thu, 28 Oct 2021 17:32:06 +0000
-Message-ID: <143406.rc738609004@nixpkgs.nixlore.dev>
-In-Reply-To: <143406.rc738601100@nixpkgs.nixlore.dev>
-References: <143406@nixpkgs.nixlore.dev> <143406.rc738601100@nixpkgs.nixlore.dev>
+Date: Thu, 28 Oct 2021 17:32:14 +0000
+Message-ID: <143406.c954054956@nixpkgs.nixlore.dev>
+In-Reply-To: <143406@nixpkgs.nixlore.dev>
+References: <143406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143406#discussion_r738609004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143406#issuecomment-954054956
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-> @@ -61,19 +75,18 @@ const downloadGit = async (fileName, url, rev) => {
-> [...]
->  		return downloadFileHttps(fileName, url, hash)
-> +	} else if (url.startsWith('git:')) {
-> +		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
->  	} else if (url.startsWith('git+')) {
-> -		const fileName = path.basename(url)
->  		return downloadGit(fileName, url.replace(/^git\+/, ''), hash)
-> +	} else if (url.startsWith('file:')) {
-> +		console.warn('unsupported file:path, ignoring')
+> The other comment I had, was that it would be nice if the sha256 is empty, that it automatically uses the lib.fakeSha256.
 
 Done.
