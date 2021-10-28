@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xmrig: init
-Date: Thu, 28 Oct 2021 12:30:56 +0000
-Message-ID: <142891.rc738340826@nixpkgs.nixlore.dev>
-In-Reply-To: <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
-References: <142891@nixpkgs.nixlore.dev> <142891.patch.46180e407e52@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: glibc-2.33-50: 1 advisory [7.5]
+Date: Thu, 28 Oct 2021 12:35:05 +0000
+Message-ID: <142971.c953801933@nixpkgs.nixlore.dev>
+In-Reply-To: <142971@nixpkgs.nixlore.dev>
+References: <142971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142891#discussion_r738340826
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142971#issuecomment-953801933
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  options = {
-> +    services.xmrig = {
-> +      enable = mkEnableOption "XMRig Mining Software";
-> +
-> +      package = mkOption {
-> +        type = types.package;
-> +        default = pkgs.xmrig;
-> +        example = literalExpression "pkgs.xmrig-mo";
-
-Literal expression different of the referenced package
+@TredwellGit are you taking care of this? Otherwise I can take a look at some point :)
