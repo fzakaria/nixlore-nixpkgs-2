@@ -1,35 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 3.3.5 -> 3.3.6
-Date: Thu, 28 Oct 2021 18:03:23 +0000
-Message-ID: <143436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 3.3.5 -> 3.3.6
+Date: Thu, 28 Oct 2021 18:03:24 +0000
+Message-ID: <143436.patch.248d0677b43c@nixpkgs.nixlore.dev>
+In-Reply-To: <143436@nixpkgs.nixlore.dev>
+References: <143436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143436/commits/248d0677b43c8d0c8f524d9580d1437096a2987f
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The usual update...
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143436
-base-commit: 842a0d94cbb0a385854e15d4f6fde57714981abd
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index d3612321c352..027a1b6dd798 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -21,13 +21,13 @@
+ 
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "3.3.5";
++  version = "3.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "sha256-kqNN9P0G/Obi/8PStmLxImQdqkhLnJoFZ7dLpqe11TI=";
++    sha256 = "sha256-HhFm8rIsDaV4QmvHplbj49gf1vYCZyBl8WH5bvRHT7I=";
+   };
+ 
+   patches = [
