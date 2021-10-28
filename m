@@ -1,37 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnav: 0.10.0 -> 0.10.1
-Date: Thu, 28 Oct 2021 08:33:32 +0000
-Message-ID: <143330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnav: 0.10.0 -> 0.10.1
+Date: Thu, 28 Oct 2021 08:33:33 +0000
+Message-ID: <143330.patch.a97c084633c0@nixpkgs.nixlore.dev>
+In-Reply-To: <143330@nixpkgs.nixlore.dev>
+References: <143330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143330/commits/a97c084633c004fdc9067a1ae90f16071da2043b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/tstack/lnav/releases/tag/v0.10.1
 Closes #140591
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143330
-base-commit: 19b87ec97df2819e4f4862d1c7521a4fec2e20fc
+ pkgs/tools/misc/lnav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/lnav/default.nix b/pkgs/tools/misc/lnav/default.nix
+index 3cbfb2ad365a..ce541e8f567f 100644
+--- a/pkgs/tools/misc/lnav/default.nix
++++ b/pkgs/tools/misc/lnav/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lnav";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tstack";
+     repo = "lnav";
+     rev = "v${version}";
+-    sha256 = "sha256-hAFyMypGC065aRgX2L4LdyFGpZ/LnX5SjA2iQv5Iuas=";
++    sha256 = "sha256-1b4mVKIUotMSK/ADHnpiM42G98JF0abL8sXXGFyS3sw=";
+   };
+ 
+   patches = [ ./0001-Forcefully-disable-docs-build.patch ];
