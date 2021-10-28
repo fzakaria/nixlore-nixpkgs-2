@@ -1,47 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "osintowl" <osintowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] ungoogled-chromium: 94.0.4606.71 -> 94.0.4606.81
-Date: Thu, 28 Oct 2021 19:24:22 +0000
-Message-ID: <143452.patch.2ec9c0824a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Merge pull request #140981 from NixOS/backport-140969-to-release-21.05
+Date: Thu, 28 Oct 2021 19:24:23 +0000
+Message-ID: <143452.patch.3f09236d1eec@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/2ec9c0824a368008e1b86f6cd75051ef6ab8de51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/3f09236d1eecca85cdb724f871c0d64823ea943a
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 383928815fd9fc828b7bb43c1f3edeeb50ab08e4)
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 531f50a3e329..0b61f1a46d72 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "94.0.4606.71",
--    "sha256": "0nywwcdjda1b1swfslks8i28qq6jx9gyw50bhl8c2plcc0pbmfya",
--    "sha256bin64": "1ffa9hqs7ibch0by574l01lwhi5a1mhcyy1qrlr81ssq4pyygrq4",
-+    "version": "94.0.4606.81",
-+    "sha256": "16755mfqxxmvslm9ix060safrnml91ckj5p85960jj5g5hmslwbh",
-+    "sha256bin64": "1d3z5np6b6jax7afak7f0yh76kmmdggdjlrzwyhy8hgrv7c7rsdz",
-     "deps": {
-       "gn": {
-         "version": "2021-08-11",
-@@ -55,8 +55,8 @@
-         "sha256": "031znmkbm504iim5jvg3gmazj4qnkfc7zg8aymjsij18fhf7piz0"
-       },
-       "ungoogled-patches": {
--        "rev": "94.0.4606.71-1",
--        "sha256": "12p39ay8lmdni6gnmw3w67pg4w3nrphhgn6bmz3cr6cy7nx4kiv2"
-+        "rev": "94.0.4606.81-1",
-+        "sha256": "113abybh8kkw9a92lj6jww6dl6rc1sv5x7a7a1gjwsihzd2r0cik"
-       }
-     }
-   }
+[nixlore: commit 3f09236d1eecca85cdb724f871c0d64823ea943a is a merge and has no patch of its own.]
