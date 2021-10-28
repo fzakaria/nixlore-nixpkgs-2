@@ -1,41 +1,15 @@
-From: "Timothy DeHerrera" <tim.deh@pm.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] create-amis.sh: use status message
-Date: Thu, 28 Oct 2021 19:23:35 +0000
-Message-ID: <143452.patch.db82eef3eca3@nixpkgs.nixlore.dev>
-In-Reply-To: <143452@nixpkgs.nixlore.dev>
-References: <143452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump zeebe-io/backport-action from 0.0.5 to 0.0.7
+Date: Thu, 28 Oct 2021 19:23:36 +0000
+Message-ID: <143450.closed.1635449016@nixpkgs.nixlore.dev>
+In-Reply-To: <143450@nixpkgs.nixlore.dev>
+References: <143450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/db82eef3eca3a4a7ef9ff6569f36a53015a21b2e
-X-GitHub-Login: osintowl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143450
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The progress ID is fairly useless. Status message is more useful for
-humans.
-
-(cherry picked from commit 4410ccc211c9127f343d8dceada26e9ba0f72687)
----
- nixos/maintainers/scripts/ec2/create-amis.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 19efc0633434..ee5019413a1d 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -123,11 +123,11 @@ wait_for_import() {
-     local state snapshot_id
-     log "Waiting for import task $task_id to be completed"
-     while true; do
--        read -r state progress snapshot_id < <(
-+        read -r state message snapshot_id < <(
-             aws ec2 describe-import-snapshot-tasks --region "$region" --import-task-ids "$task_id" | \
--                jq -r '.ImportSnapshotTasks[].SnapshotTaskDetail | "\(.Status) \(.Progress) \(.SnapshotId)"'
-+                jq -r '.ImportSnapshotTasks[].SnapshotTaskDetail | "\(.Status) \(.StatusMessage) \(.SnapshotId)"'
-         )
--        log " ... state=$state progress=$progress snapshot_id=$snapshot_id"
-+        log " ... state=$state message=$message snapshot_id=$snapshot_id"
-         case "$state" in
-             active)
-                 sleep 10
+Closed without merging.
