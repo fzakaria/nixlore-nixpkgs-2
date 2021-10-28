@@ -1,25 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.6.7 -> 0.4.6.8
-Date: Thu, 28 Oct 2021 15:57:44 +0000
-Message-ID: <143367.c953982430@nixpkgs.nixlore.dev>
-In-Reply-To: <143367@nixpkgs.nixlore.dev>
-References: <143367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 14.4.0 -> 14.4.1
+Date: Thu, 28 Oct 2021 15:58:21 +0000
+Message-ID: <143399.rc738536744@nixpkgs.nixlore.dev>
+In-Reply-To: <143399.rc738526062@nixpkgs.nixlore.dev>
+References: <143399@nixpkgs.nixlore.dev> <143399.rc738526062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143367#issuecomment-953982430
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143399#discussion_r738536744
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+> @@ -95,7 +95,7 @@ let
+>  
+>        bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
+>        bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
+> -      # hack: rake gettext:po_to_json breaks the node_modules folder. We repair it by patching the shebangs again.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-143367-to-release-21.05 origin/release-21.05
-cd .worktree/backport-143367-to-release-21.05
-git checkout -b backport-143367-to-release-21.05
-ancref=$(git merge-base 837ebb5ac9fce1c8315dcf540877b243f84080ba 73386604849ecc83c0bfcd7409fe1cb8699eb767)
-git cherry-pick -x $ancref..73386604849ecc83c0bfcd7409fe1cb8699eb767
+The `buildPhase` we use looks like this: 
 ```
+      runHook preBuild
+
+      export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+      bundle exec rake gettext:po_to_json RAILS_ENV=production NODE_ENV=production
+      bundle exec rake rake:assets:precompile RAILS_ENV=production NODE_ENV=production
+      bundle exec rake gitlab:assets:compile_webpack_if_needed RAILS_ENV=production NODE_ENV=production
+      bundle exec rake gitlab:assets:fix_urls RAILS_ENV=production NODE_ENV=production
+      bundle exec rake gitlab:assets:check_page_bundle_mixins_css_for_sideeffects RAILS_ENV=production NODE_ENV=production
+
+      runHook postBuild
+```
+
+Maybe also works for you and fixes the bugs you were/are observing?
+
+Edit: We also apparently take webpack from `nodePackages`? Seems like our gitlab derivation and module have drifted away from nixpkgs over time.
