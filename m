@@ -1,27 +1,15 @@
 From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Thu, 28 Oct 2021 17:56:28 +0000
-Message-ID: <142850.rc738626312@nixpkgs.nixlore.dev>
-In-Reply-To: <142850.rc738561273@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev> <142850.rc738561273@nixpkgs.nixlore.dev>
+Date: Thu, 28 Oct 2021 17:56:41 +0000
+Message-ID: <142850.c954072212@nixpkgs.nixlore.dev>
+In-Reply-To: <142850@nixpkgs.nixlore.dev>
+References: <142850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#discussion_r738626312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#issuecomment-954072212
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scala-cli/default.nix b/pkgs/development/tools/build-managers/scala-cli/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    # as $0 is used to generate the compdef directive
-> +    PATH="$out/bin:$PATH"
-> +
-> +    for shell in zsh bash; do
-> +      scala-cli completions "$shell" > "completions_$shell"
-> +      installShellCompletion --name _scala-cli "--$shell" "completions_$shell"
-> +      echo "installed completions for $shell"
-> +    done
-
-okay, I guess this is called named pipes - TIL. I'll catch up :)
+Can/should we unstuck it? :D
