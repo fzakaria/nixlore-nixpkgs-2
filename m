@@ -1,34 +1,81 @@
-From: "Kanashimia" <chad@redpilled.dev>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] lowdown-0-9: 0.9.0 -> 0.9.2
-Date: Thu, 28 Oct 2021 17:10:39 +0000
-Message-ID: <143425.patch.6aa64a11372c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_095/100]_leo2:_1.6.2_=E2=86=92_1.7.0?=
+Date: Thu, 28 Oct 2021 17:10:40 +0000
+Message-ID: <143425.patch.95510a94a509@nixpkgs.nixlore.dev>
 In-Reply-To: <143425@nixpkgs.nixlore.dev>
 References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/6aa64a11372c6ad9ae3ed559baa1aecbb73038cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/95510a94a5097d6b56ed3f5c88e4fcdceb37b94a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/lowdown/0.9.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix build with recent C++ compilers
 
-diff --git a/pkgs/tools/typesetting/lowdown/0.9.x.nix b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-index 1e1b4aad1819..41c35b9528f0 100644
---- a/pkgs/tools/typesetting/lowdown/0.9.x.nix
-+++ b/pkgs/tools/typesetting/lowdown/0.9.x.nix
-@@ -4,9 +4,9 @@
- }:
+Use a more recent OCaml (4.05)
+
+(cherry picked from commit cafe9f88fc388a18e5437ffe01c359ab9467f21f)
+---
+ .../science/logic/leo2/default.nix            | 27 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/leo2/default.nix b/pkgs/applications/science/logic/leo2/default.nix
+index fc2c1e5cba4c..cbc85c5544cc 100644
+--- a/pkgs/applications/science/logic/leo2/default.nix
++++ b/pkgs/applications/science/logic/leo2/default.nix
+@@ -1,20 +1,31 @@
+-{ lib, stdenv, fetchurl, makeWrapper, eprover, ocaml, perl, zlib }:
++{ lib, stdenv, fetchurl, fetchpatch, makeWrapper, eprover, ocaml, camlp4, perl, zlib }:
  
- lowdown.overrideAttrs (_: rec {
--  version = "0.9.0";
-+  version = "0.9.2";
+ stdenv.mkDerivation rec {
+   pname = "leo2";
+-  version = "1.6.2";
++  version = "1.7.0";
+ 
    src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    sha512 = "0v3l70c9mal67i369bk3q67qyn07kmclybcd5lj5ibdrrccq1jzsxn2sy39ziy77in7cygcb1lgf9vzacx9rscw94i6259fy0dpnf0h";
-+    sha512 = "2dnjyx3q46n7v1wl46vfgs9rhb3kvhijsd3ydq6amdf6vlf4mf1zsiakd5iycdh0i799zq61yspsibc87mcrs8l289lnwl955avs068";
+     url = "https://page.mi.fu-berlin.de/cbenzmueller/leo/leo2_v${version}.tgz";
+-    sha256 = "1wjpmizb181iygnd18lx7p77fwaci2clgzs5ix5j51cc8f3pazmv";
++    sha256 = "sha256:1b2q7vsz6s9ighypsigqjm1mzjiq3xgnz5id5ssb4rh9zm190r82";
    };
- })
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ eprover ocaml perl zlib ];
+-
+-  sourceRoot = "leo2/src";
+-
+-  preConfigure = "patchShebangs configure";
++  buildInputs = [ eprover ocaml camlp4 perl zlib ];
++
++  patches = [ (fetchpatch {
++      url = "https://github.com/niklasso/minisat/commit/7eb6015313561a2586032574788fcb133eeaa19f.patch";
++      stripLen = 1;
++      extraPrefix = "lib/";
++      sha256 = "sha256:01ln7hi6nvvkqkhn9hciqizizz5qspvqffgksvgmzn9x7kdd9pnh";
++    })
++  ];
++
++  preConfigure = ''
++    cd src
++    patchShebangs configure
++    substituteInPlace Makefile.pre \
++      --replace '+camlp4' "${camlp4}/lib/ocaml/${ocaml.version}/site-lib/camlp4"
++  '';
+ 
+   buildFlags = [ "opt" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e9bee718f8fd..a382bf668687 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29739,7 +29739,7 @@ in
+   mathlibtools = with python3Packages; toPythonApplication mathlibtools;
+ 
+   leo2 = callPackage ../applications/science/logic/leo2
+-    { ocaml = ocaml-ng.ocamlPackages_4_01_0.ocaml; };
++    { inherit (ocaml-ng.ocamlPackages_4_05) ocaml camlp4; };
+ 
+   leo3-bin = callPackage ../applications/science/logic/leo3/binary.nix {};
+ 
