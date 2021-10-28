@@ -1,43 +1,52 @@
-From: "Neubauer, Sebastian" <Sebastian.Neubauer@amd.com>
+From: "Timothy DeHerrera" <tim.deh@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] arcanist: Update certs to fix letsencrypt
-Date: Thu, 28 Oct 2021 19:23:31 +0000
-Message-ID: <143452.patch.b61229ffe858@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] create-amis.sh: make vars overridable from env
+Date: Thu, 28 Oct 2021 19:23:32 +0000
+Message-ID: <143452.patch.e33873f61093@nixpkgs.nixlore.dev>
 In-Reply-To: <143452@nixpkgs.nixlore.dev>
 References: <143452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/b61229ffe858b04ac02324c78f8a07355d92fb0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143452/commits/e33873f61093170635db22f1c55ab4e0dc3b60dd
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the old root certificate used by letsencrypt expiring, arcanist
-could not connect anymore to servers using letsencrypt (like
-reviews.llvm.org).
-
-Fix it by using the default nix certificates.
-
-(cherry picked from commit 93eb7786c9365981854a98e508d5b1cae5ee2fcf)
+(cherry picked from commit 0ffd7d80cab0e5e3e152d678e0107be3438cfda8)
 ---
- pkgs/development/tools/misc/arcanist/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/arcanist/default.nix b/pkgs/development/tools/misc/arcanist/default.nix
-index a5a9d724a79e..31cc32de8c83 100644
---- a/pkgs/development/tools/misc/arcanist/default.nix
-+++ b/pkgs/development/tools/misc/arcanist/default.nix
-@@ -1,4 +1,5 @@
- { bison
-+, cacert
- , fetchFromGitHub
- , flex
- , php
-@@ -46,6 +47,7 @@ stdenv.mkDerivation {
-     make install -C support/xhpast
-     make cleanall -C support/xhpast
-     cp -R . $out/libexec/arcanist
-+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/libexec/arcanist/resources/ssl/default.pem
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 691d7fcfcba4..560b761508e8 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -15,18 +15,22 @@
+ # set -x
+ set -euo pipefail
  
-     ${makeArcWrapper "arc"}
-     ${makeArcWrapper "phage"}
++var () { true; }
++
+ # configuration
+-state_dir=$HOME/amis/ec2-images
+-home_region=eu-west-1
+-bucket=nixos-amis
+-service_role_name=vmimport
++var ${state_dir:=$HOME/amis/ec2-images}
++var ${home_region:=eu-west-1}
++var ${bucket:=nixos-amis}
++var ${service_role_name:=vmimport}
+ 
+-regions=(eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
++var ${regions:=eu-west-1 eu-west-2 eu-west-3 eu-central-1 eu-north-1
+          us-east-1 us-east-2 us-west-1 us-west-2
+          ca-central-1
+          ap-southeast-1 ap-southeast-2 ap-northeast-1 ap-northeast-2
+          ap-south-1 ap-east-1
+-         sa-east-1)
++         sa-east-1}
++
++regions=($regions)
+ 
+ log() {
+     echo "$@" >&2
