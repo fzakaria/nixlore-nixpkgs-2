@@ -1,21 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] protonvpn-gui: build new official client
-Date: Thu, 28 Oct 2021 23:05:34 +0000
-Message-ID: <142637.c954287894@nixpkgs.nixlore.dev>
+Date: Thu, 28 Oct 2021 23:12:08 +0000
+Message-ID: <142637.r792503257@nixpkgs.nixlore.dev>
 In-Reply-To: <142637@nixpkgs.nixlore.dev>
 References: <142637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637#issuecomment-954287894
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637#pullrequestreview-792503257
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
