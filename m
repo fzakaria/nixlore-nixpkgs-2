@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qcs-api-client: 0.8.0 -> 0.14.0
-Date: Thu, 28 Oct 2021 15:53:39 +0000
-Message-ID: <143410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qcs-api-client: 0.8.0 -> 0.14.0
+Date: Thu, 28 Oct 2021 15:53:40 +0000
+Message-ID: <143410.patch.249a6c764d13@nixpkgs.nixlore.dev>
+In-Reply-To: <143410@nixpkgs.nixlore.dev>
+References: <143410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143410/commits/249a6c764d137fccbdb639ecdb76cb043bb75ac0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.14.0
-
-Change log: https://github.com/rigetti/qcs-api-client-python/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143410
-base-commit: 419513cf2df1baf736a04e46306a162060b8dd31
+ pkgs/development/python-modules/qcs-api-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
+index 1e5e254e4a87..4d0fdb745c89 100644
+--- a/pkgs/development/python-modules/qcs-api-client/default.nix
++++ b/pkgs/development/python-modules/qcs-api-client/default.nix
+@@ -18,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "qcs-api-client";
+-  version = "0.8.0";
++  version = "0.14.0";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1c0g3aa2pk4zd40banap2j797080qivd42q7imla2yvv6cvq24b8";
++    sha256 = "sha256-CoiLMpaPRTISc0EO0jIMw/daTW8MyXQqaeGq0zaykmc=";
+   };
+ 
+   propagatedBuildInputs = [
