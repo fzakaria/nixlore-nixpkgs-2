@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Thu, 28 Oct 2021 17:40:03 +0000
-Message-ID: <142850.c954060374@nixpkgs.nixlore.dev>
-In-Reply-To: <142850@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xmrig: init
+Date: Thu, 28 Oct 2021 17:46:31 +0000
+Message-ID: <142891.rc738619159@nixpkgs.nixlore.dev>
+In-Reply-To: <142891.rc738340826@nixpkgs.nixlore.dev>
+References: <142891@nixpkgs.nixlore.dev> <142891.rc738340826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#issuecomment-954060374
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142891#discussion_r738619159
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hmm looks like ofborg hasn't made progress in 2 days, is there something I need to do here?
+> diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  options = {
+> +    services.xmrig = {
+> +      enable = mkEnableOption "XMRig Mining Software";
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.xmrig;
+> +        example = literalExpression "pkgs.xmrig-mo";
 
-No. It is just trying to run nonexistent tests, and it becomes stuck.
+I put it there as an example of another package you can use. Should I change it?
