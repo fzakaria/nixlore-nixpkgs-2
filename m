@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomotroid: init at 0.13.0
-Date: Thu, 28 Oct 2021 16:11:02 +0000
-Message-ID: <143401.rc738547505@nixpkgs.nixlore.dev>
-In-Reply-To: <143401.patch.5c8015b4d524@nixpkgs.nixlore.dev>
-References: <143401@nixpkgs.nixlore.dev> <143401.patch.5c8015b4d524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
+Date: Thu, 28 Oct 2021 16:11:49 +0000
+Message-ID: <143400.rc738548167@nixpkgs.nixlore.dev>
+In-Reply-To: <143400.patch.27a073b2ecec@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev> <143400.patch.27a073b2ecec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143401#discussion_r738547505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r738548167
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pomotroid/default.nix b/pkgs/applications/misc/pomotroid/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,30 +1,82 @@
 > [...]
-> +    mkdir -p $out/bin $out/opt/pomotroid $out/share/pomotroid
-> +
-> +    cp -r ./ $out/opt/pomotroid
-> +    mv $out/opt/pomotroid/{locales,resources} $out/share/pomotroid
-> +
-> +    makeWrapper ${electron}/bin/electron \
-> +      $out/bin/pomotroid \
-> +      --add-flags $out/share/pomotroid/resources/app.asar
+>    meta = with lib; {
+>      description = "API Support for your favorite torrent trackers";
+>      homepage = "https://github.com/Jackett/Jackett/";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+> -    platforms = platforms.all;
+> +    maintainers = with maintainers; [ edwtjo nyanloutre purcell flexagoon ];
+> +    platforms = with platforms; [ "x86_64-linux" "aarch64-linux" "armv7a-linux" "armv7l-linux" "x86_64-darwin" ];
 
-```suggestion
-    makeWrapper ${electron}/bin/electron $out/bin/pomotroid \
-      --add-flags $out/share/pomotroid/resources/app.asar
-```
+Wouldn't it be easier to just use linux? I know that it probably will not support every linux flavor but it is close enough for most people and hydra.
