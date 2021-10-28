@@ -1,20 +1,20 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
-Date: Thu, 28 Oct 2021 10:26:48 +0000
-Message-ID: <143060.rc738253488@nixpkgs.nixlore.dev>
-In-Reply-To: <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
-References: <143060@nixpkgs.nixlore.dev> <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
+Date: Thu, 28 Oct 2021 10:29:50 +0000
+Message-ID: <143097.c953717549@nixpkgs.nixlore.dev>
+In-Reply-To: <143097@nixpkgs.nixlore.dev>
+References: <143097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#discussion_r738253488
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-953717549
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
-> @@ -0,0 +1,67 @@
-> +#include <stdio.h>
+> > To my knowledge we could also reproduce (consistently even) with tmpfs and ext4. Edit: On Linux
+> 
+> That would be very surprising. A minimal reproducer would be exceptionally useful
+> 
 
-It's better to put a comment here about what this wrapper do and why it's needed.
-And in the nix file we could say `See the comments in ...`.
+After further thought and investigation with the help of others I strongly believe this to be a misattribution. Identifying the root cause in the case of peertube was difficult because of the unclear error message and strange reproducibility. I believe we downloaded dependencies from peertube from the so-called binary cache (which likely has zfs-backed builders) one of which was esbuild the actual broken derivation. So this issue is pretty surely not actually on ext4/tmpfs. I'm sorry for causing confusion.
