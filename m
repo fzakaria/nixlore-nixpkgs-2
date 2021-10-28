@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardened: make hardened patchset less picky
-Date: Thu, 28 Oct 2021 08:30:20 +0000
-Message-ID: <139038.closed.1635409820@nixpkgs.nixlore.dev>
-In-Reply-To: <139038@nixpkgs.nixlore.dev>
-References: <139038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.teleport: init at 7.3.0
+Date: Thu, 28 Oct 2021 15:16:29 +0000
+Message-ID: <138972.c953946607@nixpkgs.nixlore.dev>
+In-Reply-To: <138972@nixpkgs.nixlore.dev>
+References: <138972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139038
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138972#issuecomment-953946607
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bump. Can this still make the 21.11 train?
