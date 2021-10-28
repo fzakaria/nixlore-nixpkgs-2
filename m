@@ -1,17 +1,23 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grab-site: 2.2.0 -> 2.2.2; pythonPackages.ludios_wpull: 3.0.7 -> 3.0.9
-Date: Thu, 28 Oct 2021 10:38:24 +0000
-Message-ID: <142826.r791688595@nixpkgs.nixlore.dev>
-In-Reply-To: <142826@nixpkgs.nixlore.dev>
-References: <142826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
+Date: Thu, 28 Oct 2021 10:41:02 +0000
+Message-ID: <142747.rc738263649@nixpkgs.nixlore.dev>
+In-Reply-To: <142747.rc737693733@nixpkgs.nixlore.dev>
+References: <142747@nixpkgs.nixlore.dev> <142747.rc737693733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142826#pullrequestreview-791688595
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#discussion_r738263649
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -582,24 +582,37 @@ def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+>                      + "'{}' but it is in state ‘{}’".format(require_state, state)
+>                  )
+>  
+> -    def execute(self, command: str) -> Tuple[int, str]:
+> +    def _read_line_from_shell(self) -> str:
 
-See my latest comment.
+Ah of course. These aren't normal processes.
