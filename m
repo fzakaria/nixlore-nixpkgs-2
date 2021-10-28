@@ -1,20 +1,21 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Thu, 28 Oct 2021 22:33:31 +0000
-Message-ID: <142942.r792484753@nixpkgs.nixlore.dev>
-In-Reply-To: <142942@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonvpn-gui: build new official client
+Date: Thu, 28 Oct 2021 23:05:34 +0000
+Message-ID: <142637.c954287894@nixpkgs.nixlore.dev>
+In-Reply-To: <142637@nixpkgs.nixlore.dev>
+References: <142637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#pullrequestreview-792484753
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142637#issuecomment-954287894
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested build of 983693affad7570cbbd209f4387f80e4ce54431d on two different `x86_64-linux` machines. Looks OK, they generate the same checksum:
+**Reminder: Please review!**
 
-```
-$ nix-hash --type sha256 /nix/store/x7sdjffz26yzjvn0hmzzmx90gj005j95-perl-5.34.0
-9d45b7dbffa2db532e80a361184f546f3caaa3081a4ba9639f6c08368333d4f3
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
