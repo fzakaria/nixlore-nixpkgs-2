@@ -1,41 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifpal: 0.26.0 -> 0.26.1
-Date: Thu, 28 Oct 2021 02:53:14 +0000
-Message-ID: <143282.patch.13e3816cefd9@nixpkgs.nixlore.dev>
-In-Reply-To: <143282@nixpkgs.nixlore.dev>
-References: <143282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.1.140 -> 3.1.148
+Date: Thu, 28 Oct 2021 02:53:38 +0000
+Message-ID: <143283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143282/commits/13e3816cefd97854e390f02a912f1ab2582bd136
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143283
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/verifpal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/verifpal/default.nix b/pkgs/tools/security/verifpal/default.nix
-index 02f41477c7ef..821118f598c5 100644
---- a/pkgs/tools/security/verifpal/default.nix
-+++ b/pkgs/tools/security/verifpal/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "verifpal";
--  version = "0.26.0";
-+  version = "0.26.1";
- 
-   src = fetchgit {
-     url = "https://source.symbolic.software/verifpal/verifpal.git";
-     rev = "v${version}";
--    sha256 = "1ag1fpgk4xa5041y6a0pchmh32j876bl0iqjb7lxxqg5nc76d3v1";
-+    sha256 = "sha256-y07RXv2QSyUJpGuFsLJ2sGNo4YzhoCYQr3PkUj4eIOY=";
-   };
- 
--  vendorSha256 = "XHeXonzRDHXayge5G3apvDarbOfTiV+UQ+IqSbrLkCk=";
-+  vendorSha256 = "sha256-gUpgnd/xiLqRNl1bPzVp+0GM/J5GEx0VhUfo6JsX8N8=";
- 
-   nativeBuildInputs = [ pigeon ];
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143283
+base-commit: 9ac19963f88cdd87b48b0d6d1cfd28483c83a128
