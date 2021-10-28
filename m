@@ -1,37 +1,39 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] tor: 0.4.5.10 -> 0.4.5.11
-Date: Thu, 28 Oct 2021 17:09:32 +0000
-Message-ID: <143426@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] linux: 4.4.285 -> 4.4.287
+Date: Thu, 28 Oct 2021 17:09:33 +0000
+Message-ID: <143425.patch.c3b82359c4f9@nixpkgs.nixlore.dev>
+In-Reply-To: <143425@nixpkgs.nixlore.dev>
+References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/c3b82359c4f9d1a4792fae85b72dd65e6d4f37b7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- new version update
-- coupled update with https://github.com/NixOS/nixpkgs/pull/143367 to master
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1dfb79c8874d7bf86c0575c2ea0b449f06106774)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143426
-base-commit: ecaaffb02e2fc0567baf43be9fadf728e51741b5
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 33afb0f98520..32bf8aa0fa98 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,13 +1,13 @@
+ { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.4.285";
++  version = "4.4.287";
+   extraMeta.branch = "4.4";
+   extraMeta.broken = stdenv.isAarch64;
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0h8jzb2cg0wg4s07iqkghfxkxrnlxadwk3i3gvg2xs3ra0wrisp1";
++    sha256 = "0qraild006in01vsqbhx1lf585g34skzwi2m3hv3kal8s03q0gzw";
+   };
+ 
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
