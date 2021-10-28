@@ -1,58 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] appimage: support pname+version for wrapType2
-Date: Thu, 28 Oct 2021 09:51:24 +0000
-Message-ID: <143347.patch.db44b28a061f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] molotov: remove name
+Date: Thu, 28 Oct 2021 09:51:25 +0000
+Message-ID: <143347.patch.85e55011028b@nixpkgs.nixlore.dev>
 In-Reply-To: <143347@nixpkgs.nixlore.dev>
 References: <143347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143347/commits/db44b28a061fa44654dda12a9d862d4fdeecefa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143347/commits/85e55011028b9b4fe914456c8dec8278308040ac
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/appimage/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/video/molotov/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
-index 9df241a48cad..8a2b2324574b 100644
---- a/pkgs/build-support/appimage/default.nix
-+++ b/pkgs/build-support/appimage/default.nix
-@@ -1,5 +1,4 @@
- { lib
--
- , bash
- , binutils-unwrapped
- , coreutils
-@@ -27,7 +26,7 @@ rec {
-     ];
+diff --git a/pkgs/applications/video/molotov/default.nix b/pkgs/applications/video/molotov/default.nix
+index 3015bc1191bb..670eef3aa3ee 100644
+--- a/pkgs/applications/video/molotov/default.nix
++++ b/pkgs/applications/video/molotov/default.nix
+@@ -3,17 +3,16 @@
+ let
+   pname = "molotov";
+   version = "4.4.0";
+-  name = "${pname}-${version}";
+   src = fetchurl {
+     url = "http://desktop-auto-upgrade.molotov.tv/linux/${version}/molotov.AppImage";
+     sha256 = "sha256-l4Il6i8uXSeJqH3ITC8ZUpKXPQb0qcW7SpKx1R46XDc=";
    };
- 
--  extract = { name, src }: pkgs.runCommand "${name}-extracted" {
-+  extract = args@{ name ? "${args.pname}-${args.version}", src, ... }: pkgs.runCommand "${name}-extracted" {
-       buildInputs = [ appimage-exec ];
-     } ''
-       appimage-exec.sh -x $out ${src}
-@@ -38,7 +37,7 @@ rec {
-   extractType2 = extract;
-   wrapType1 = wrapType2;
- 
--  wrapAppImage = args@{ name, src, extraPkgs, ... }: buildFHSUserEnv
-+  wrapAppImage = args@{ name ? "${args.pname}-${args.version}", src, extraPkgs, ... }: buildFHSUserEnv
-     (defaultFhsEnvArgs // {
-       inherit name;
- 
-@@ -46,9 +45,9 @@ rec {
-         ++ defaultFhsEnvArgs.targetPkgs pkgs ++ extraPkgs pkgs;
- 
-       runScript = "appimage-exec.sh -w ${src} --";
--    } // (removeAttrs args (builtins.attrNames (builtins.functionArgs wrapAppImage))));
-+    } // (removeAttrs args ([ "pname" "version" ] ++ (builtins.attrNames (builtins.functionArgs wrapAppImage)))));
- 
--  wrapType2 = args@{ name, src, extraPkgs ? pkgs: [ ], ... }: wrapAppImage
-+  wrapType2 = args@{ name ? "${args.pname}-${args.version}", src, extraPkgs ? pkgs: [ ], ... }: wrapAppImage
-     (args // {
-       inherit name extraPkgs;
-       src = extract { inherit name src; };
+-  appimageContents = appimageTools.extractType2 { inherit name src; };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
+ appimageTools.wrapType2 {
+-  inherit name src;
++  inherit pname version src;
+   extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
+     install -m 444 -D \
+       ${appimageContents}/@molotovdesktop-wrapper.desktop \
+       $out/share/applications/${pname}.desktop
