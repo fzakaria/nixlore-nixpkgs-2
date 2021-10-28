@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnav: 0.10.0 -> 0.10.1-beta1
-Date: Thu, 28 Oct 2021 09:51:20 +0000
-Message-ID: <140591.closed.1635414680@nixpkgs.nixlore.dev>
-In-Reply-To: <140591@nixpkgs.nixlore.dev>
-References: <140591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Thu, 28 Oct 2021 10:28:53 +0000
+Message-ID: <140792.c953716917@nixpkgs.nixlore.dev>
+In-Reply-To: <140792@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140591
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-953716917
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Okay, now it's done!
