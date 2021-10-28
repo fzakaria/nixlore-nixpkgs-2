@@ -1,39 +1,36 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] linux: 4.4.285 -> 4.4.287
+Subject: [PATCH 1/1] tor: 0.4.5.10 -> 0.4.5.11
 Date: Thu, 28 Oct 2021 17:09:33 +0000
-Message-ID: <143425.patch.c3b82359c4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <143425@nixpkgs.nixlore.dev>
-References: <143425@nixpkgs.nixlore.dev>
+Message-ID: <143426.patch.01738ca44d35@nixpkgs.nixlore.dev>
+In-Reply-To: <143426@nixpkgs.nixlore.dev>
+References: <143426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/c3b82359c4f9d1a4792fae85b72dd65e6d4f37b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143426/commits/01738ca44d35fca8829e2590a8b3befebf12bc39
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dfb79c8874d7bf86c0575c2ea0b449f06106774)
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/tools/security/tor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 33afb0f98520..32bf8aa0fa98 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,13 +1,13 @@
- { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.4.285";
-+  version = "4.4.287";
-   extraMeta.branch = "4.4";
-   extraMeta.broken = stdenv.isAarch64;
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index f00e0c817a39..91c0ba056469 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -30,11 +30,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.5.10";
++  version = "0.4.5.11";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0h8jzb2cg0wg4s07iqkghfxkxrnlxadwk3i3gvg2xs3ra0wrisp1";
-+    sha256 = "0qraild006in01vsqbhx1lf585g34skzwi2m3hv3kal8s03q0gzw";
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "0hq7q32bxrby3xw1c38xyy59p9gw9pmk5b2hdxffdd7jz0i25qwg";
++    sha256 = "1vhv2344nzl8qrygrz8vl5jd4h61zlc9wfsijk0rn3ylbrvw9620";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
+   outputs = [ "out" "geoip" ];
