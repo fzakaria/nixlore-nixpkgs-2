@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkquake: 1.11.0 -> 1.11.1
-Date: Thu, 28 Oct 2021 03:23:02 +0000
-Message-ID: <143288.patch.3131dd566cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <143288@nixpkgs.nixlore.dev>
-References: <143288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Thu, 28 Oct 2021 03:23:42 +0000
+Message-ID: <143064.c953469769@nixpkgs.nixlore.dev>
+In-Reply-To: <143064@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143288/commits/3131dd566cc44027a4a03678096e22bb97949279
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#issuecomment-953469769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quakespasm/vulkan.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index a71f36f72376..3819ed7169b3 100644
---- a/pkgs/games/quakespasm/vulkan.nix
-+++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vkquake";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "Novum";
-     repo = "vkQuake";
-     rev = version;
--    sha256 = "sha256-FbHqpBiTJWeJPBHUBTOIuXRoLttmDIpip5wUvuVw8YI=";
-+    sha256 = "sha256-O0P0FwUBgzs2ECobVZ1YdrcViwU4RuSKVTyp46xUY3o=";
-   };
- 
-   sourceRoot = "source/Quake";
+https://discourse.nixos.org/t/statix-lints-and-suggestions-for-the-nix-programming-language/15714/3
