@@ -1,35 +1,60 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.striprtf: init at 0.0.15
-Date: Thu, 28 Oct 2021 16:31:47 +0000
-Message-ID: <143418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.striprtf: init at 0.0.15
+Date: Thu, 28 Oct 2021 16:31:48 +0000
+Message-ID: <143418.patch.ae3fc8b8d3fa@nixpkgs.nixlore.dev>
+In-Reply-To: <143418@nixpkgs.nixlore.dev>
+References: <143418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143418/commits/ae3fc8b8d3faabb83ca7ff201096d6f806e18df4
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-required by one of the developers i sysadmin for, just like #142563
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143418
-base-commit: 7b77cca268d1c0de2c22c13baf19654a47abe562
+ .../python-modules/striprtf/default.nix       | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/striprtf/default.nix
+
+diff --git a/pkgs/development/python-modules/striprtf/default.nix b/pkgs/development/python-modules/striprtf/default.nix
+new file mode 100644
+index 000000000000..18ca9313f035
+--- /dev/null
++++ b/pkgs/development/python-modules/striprtf/default.nix
+@@ -0,0 +1,21 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "striprtf";
++  version = "0.0.15";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1yvgnmds034z28mscff0amm0g47ni0753nshvrq2swdpipymiwz0";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/joshy/striprtf";
++    description = "A simple library to convert rtf to text";
++    maintainers = with maintainers; [ aanderse ];
++    license = with licenses; [ bsd3 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 56120f408a1c..5cba1d0ef6b9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8777,6 +8777,8 @@ in {
+ 
+   stripe = callPackage ../development/python-modules/stripe { };
+ 
++  striprtf = callPackage ../development/python-modules/striprtf { };
++
+   structlog = callPackage ../development/python-modules/structlog { };
+ 
+   stumpy = callPackage ../development/python-modules/stumpy { };
