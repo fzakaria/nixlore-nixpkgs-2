@@ -1,37 +1,40 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ikiwiki: Patch shebangs in plugins
-Date: Thu, 28 Oct 2021 09:48:37 +0000
-Message-ID: <143344.patch.4007e03a2008@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ikiwiki: Use python with pygments package
+Date: Thu, 28 Oct 2021 09:48:38 +0000
+Message-ID: <143344.patch.e4f37d28eedb@nixpkgs.nixlore.dev>
 In-Reply-To: <143344@nixpkgs.nixlore.dev>
 References: <143344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143344/commits/4007e03a20086b4b02f65336055c85fe55ffb97c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143344/commits/e4f37d28eedbf1e566a526aa516d5ac308d8f622
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the checkPhase runs before fixupPhase, we must manually patch
-shebangs for plugins that are executed during tests.
+Pygments package is needed by docutils to support syntax
+highlighting via the ".. code::" directive.
 
-Specifically, when docutilsSupport is enabled. The tests for the rst
-plugin failed.
+Without pygments, the rendered pages contain errors like this:
+
+    Cannot analyze code. Pygments package not found.
 ---
- pkgs/applications/misc/ikiwiki/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/misc/ikiwiki/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/ikiwiki/default.nix b/pkgs/applications/misc/ikiwiki/default.nix
-index d54ce442f345..74fd8ed59a7b 100644
+index 74fd8ed59a7b..af7e9888c17c 100644
 --- a/pkgs/applications/misc/ikiwiki/default.nix
 +++ b/pkgs/applications/misc/ikiwiki/default.nix
-@@ -50,6 +50,9 @@ stdenv.mkDerivation rec {
-     # State the gcc dependency, and make the cgi use our wrapper
-     sed -i -e 's@$0@"'$out/bin/ikiwiki'"@' \
-         -e "s@'cc'@'${stdenv.cc}/bin/gcc'@" IkiWiki/Wrapper.pm
-+    # Without patched plugin shebangs, some tests like t/rst.t fail
-+    # (with docutilsSupport enabled)
-+    patchShebangs plugins/*
-   '';
- 
-   configurePhase = "perl Makefile.PL PREFIX=$out";
+@@ -23,7 +23,10 @@ stdenv.mkDerivation rec {
+       TimeDate gettext makeWrapper DBFile CGISession CGIFormBuilder LocaleGettext
+       RpcXML XMLSimple ImageMagick YAML YAMLLibYAML HTMLTree AuthenPassphrase
+       NetOpenIDConsumer LWPxParanoidAgent CryptSSLeay ])
+-    ++ lib.optionals docutilsSupport [python docutils]
++    ++ lib.optionals docutilsSupport [
++         (python.withPackages (pp: with pp; [ pygments ]))
++         docutils
++       ]
+     ++ lib.optionals gitSupport [git]
+     ++ lib.optionals monotoneSupport [monotone]
+     ++ lib.optionals bazaarSupport [breezy]
