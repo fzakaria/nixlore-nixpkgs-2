@@ -1,19 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Pantheon updates 2021-10-27
-Date: Thu, 28 Oct 2021 12:29:24 +0000
-Message-ID: <143314.c953798030@nixpkgs.nixlore.dev>
-In-Reply-To: <143314@nixpkgs.nixlore.dev>
-References: <143314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor: 0.10.0 -> 0.11.0
+Date: Thu, 28 Oct 2021 12:29:30 +0000
+Message-ID: <143173.c953798105@nixpkgs.nixlore.dev>
+In-Reply-To: <143173@nixpkgs.nixlore.dev>
+References: <143173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143314#issuecomment-953798030
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143173#issuecomment-953798105
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will be great if someone can help review the patch... 🤯
+The program shows now also disks. Nice!
 
-It should work on Pantheon, but for things like email body web views, we probably need [this merge request](https://gitlab.gnome.org/GNOME/geary/-/merge_requests/714).
-
-![屏幕截图 2021-10-28 20 24 13](https://user-images.githubusercontent.com/20080233/139254622-91022cfb-e087-4074-b453-ac0b6a93aba9.png)
+![Screenshot from 2021-10-28 14-28-32](https://user-images.githubusercontent.com/91113/139255241-ddfb027f-e2e2-431d-bc75-7ba3c1ead434.png)
