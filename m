@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyfecvpn: 20180820.0 -> 20210116.0
-Date: Thu, 28 Oct 2021 10:09:08 +0000
-Message-ID: <143349.patch.821db9f76989@nixpkgs.nixlore.dev>
-In-Reply-To: <143349@nixpkgs.nixlore.dev>
-References: <143349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
+Date: Thu, 28 Oct 2021 10:09:14 +0000
+Message-ID: <143060.rc738241202@nixpkgs.nixlore.dev>
+In-Reply-To: <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
+References: <143060@nixpkgs.nixlore.dev> <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143349/commits/821db9f76989b0efa59d57aa0a2b6c74c2384c2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#discussion_r738241202
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tinyfecvpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
+> @@ -0,0 +1,67 @@
+> [...]
+> +
+> +	if (new_argc > new_argv_alloc) {
+> +		new_argv_alloc = new_argc;
+> +		new_argv = (char**)realloc(new_argv, (new_argv_alloc + 1) * sizeof(void*));
+> +	}
+> +
+> +	if (argc > 3) {
+> +		memcpy(&new_argv[new_arg_start + 1], &argv[3], (argc - 3) * sizeof(void*));
 
-diff --git a/pkgs/tools/networking/tinyfecvpn/default.nix b/pkgs/tools/networking/tinyfecvpn/default.nix
-index 190950e37ecc..4587d40a5197 100644
---- a/pkgs/tools/networking/tinyfecvpn/default.nix
-+++ b/pkgs/tools/networking/tinyfecvpn/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tinyfecvpn";
--  version = "20180820.0";
-+  version = "20210116.0";
- 
-   src = fetchFromGitHub {
-     owner = "wangyu-";
-     repo = pname;
-     rev = version;
--    sha256 = "1mbb9kzvy24na375dz0rlf5k93gan1vahamc9wzkn34mcx8i97cs";
-+    sha256 = "sha256-Ng5AZJfrnNXSSbhJKBc+giNp2yOWta0EozWHB7lFUmw=";
-     fetchSubmodules = true;
-   };
- 
+Need a `--` between QEMU arguments and the cmdline, or it will run into issue when the program name itself has a `-` prefix.
+
+`qemu-riscv64 -0 foo -E env=var --this-is-the-program-name` -> unknown option
+`qemu-riscv64 -0 foo -E env=var -- --this-is-the-program-name` -> works
