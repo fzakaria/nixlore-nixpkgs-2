@@ -1,15 +1,39 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] Merge pull request #141460 from marsam/backport-nodejs-21.05
-Date: Thu, 28 Oct 2021 17:10:37 +0000
-Message-ID: <143425.patch.6421c8df264f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_093/100]_alt-ergo:_2.4.0_=E2=86=92_2.4.1?=
+Date: Thu, 28 Oct 2021 17:10:38 +0000
+Message-ID: <143425.patch.564cb4d81d4f@nixpkgs.nixlore.dev>
 In-Reply-To: <143425@nixpkgs.nixlore.dev>
 References: <143425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/6421c8df264fd4c27c20c39b46c34a8828a18080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143425/commits/564cb4d81d4f734dd068684adec5a60077397fe9
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6421c8df264fd4c27c20c39b46c34a8828a18080 is a merge and has no patch of its own.]
+(cherry picked from commit 0abc796ce281eeb737039c12613734d33611658b)
+---
+ pkgs/applications/science/logic/alt-ergo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+index 963015b11d50..837f25e320f7 100644
+--- a/pkgs/applications/science/logic/alt-ergo/default.nix
++++ b/pkgs/applications/science/logic/alt-ergo/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "alt-ergo";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OCamlPro";
+     repo = pname;
+     rev = version;
+-    sha256 = "1jm1yrvsg8iyfp9bb728zdx2i7yb6z7minjrfs27k5ncjqkjm65g";
++    sha256 = "0hglj1p0753w2isds01h90knraxa42d2jghr35dpwf9g8a1sm9d3";
+   };
+ 
+   useDune2 = true;
