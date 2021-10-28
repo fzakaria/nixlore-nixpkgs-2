@@ -1,60 +1,28 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.striprtf: init at 0.0.15
-Date: Thu, 28 Oct 2021 16:31:48 +0000
-Message-ID: <143418.patch.ae3fc8b8d3fa@nixpkgs.nixlore.dev>
-In-Reply-To: <143418@nixpkgs.nixlore.dev>
-References: <143418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: include zstd in module dependencies
+Date: Thu, 28 Oct 2021 16:33:27 +0000
+Message-ID: <143238.rc738565749@nixpkgs.nixlore.dev>
+In-Reply-To: <143238.patch.71c1d90be4d4@nixpkgs.nixlore.dev>
+References: <143238@nixpkgs.nixlore.dev> <143238.patch.71c1d90be4d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143418/commits/ae3fc8b8d3faabb83ca7ff201096d6f806e18df4
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143238#discussion_r738565749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/striprtf/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/striprtf/default.nix
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -54,7 +54,9 @@ let
+>      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+>  
+>    # Dependencies that are required to build kernel modules
+> -  moduleBuildDependencies = optional (lib.versionAtLeast version "4.14") libelf;
+> +  moduleBuildDependencies =
+> +    optional (lib.versionAtLeast version "4.14") libelf
+> +    ++ optional (lib.versionAtLeast version "5.13") zstd;
 
-diff --git a/pkgs/development/python-modules/striprtf/default.nix b/pkgs/development/python-modules/striprtf/default.nix
-new file mode 100644
-index 000000000000..18ca9313f035
---- /dev/null
-+++ b/pkgs/development/python-modules/striprtf/default.nix
-@@ -0,0 +1,21 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "striprtf";
-+  version = "0.0.15";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1yvgnmds034z28mscff0amm0g47ni0753nshvrq2swdpipymiwz0";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/joshy/striprtf";
-+    description = "A simple library to convert rtf to text";
-+    maintainers = with maintainers; [ aanderse ];
-+    license = with licenses; [ bsd3 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56120f408a1c..5cba1d0ef6b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8777,6 +8777,8 @@ in {
- 
-   stripe = callPackage ../development/python-modules/stripe { };
- 
-+  striprtf = callPackage ../development/python-modules/striprtf { };
-+
-   structlog = callPackage ../development/python-modules/structlog { };
- 
-   stumpy = callPackage ../development/python-modules/stumpy { };
+```suggestion
+  moduleBuildDependencies = optional (lib.versionAtLeast version "4.14") libelf
+    ++ optional (lib.versionAtLeast version "5.13") zstd;
+```
