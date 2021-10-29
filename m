@@ -1,36 +1,45 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
-Date: Fri, 29 Oct 2021 21:57:04 +0000
-Message-ID: <143758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
+Date: Fri, 29 Oct 2021 21:57:05 +0000
+Message-ID: <143758.patch.c32b122ca8eb@nixpkgs.nixlore.dev>
+In-Reply-To: <143758@nixpkgs.nixlore.dev>
+References: <143758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758/commits/c32b122ca8eb2bd3464e1dfb16d5645bb0a36052
 X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This library now works with both Python 2.7 and Python 3.9 (did simple tests with both versions)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143758
-base-commit: ccdaa135c6cea9c4f22647b3b97a7457513ec637
+ pkgs/development/python-modules/brotlicffi/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
+index 06cb2bf75805..fbaec2fd017d 100644
+--- a/pkgs/development/python-modules/brotlicffi/default.nix
++++ b/pkgs/development/python-modules/brotlicffi/default.nix
+@@ -4,12 +4,12 @@
+ , pythonOlder
+ , cffi
+ , brotli
++, enum34
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "brotlicffi";
+   version = "1.0.9.2";
+-  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "python-hyper";
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     cffi
++  ] ++ lib.optionals (pythonOlder "3.4") [
++    enum34
+   ];
+ 
+   preBuild = ''
