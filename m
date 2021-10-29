@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix /bin/coursier references
-Date: Fri, 29 Oct 2021 14:33:34 +0000
-Message-ID: <143512.merged.1635518014@nixpkgs.nixlore.dev>
-In-Reply-To: <143512@nixpkgs.nixlore.dev>
-References: <143512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Fri, 29 Oct 2021 14:37:34 +0000
+Message-ID: <143525.rc739290436@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.patch.d03e760ce9d5@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.patch.d03e760ce9d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143512
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r739290436
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87695e30bb82efb77814fb8cd4e063e240797af9.
+> diff --git a/pkgs/development/python-modules/torchvision/bin.nix b/pkgs/development/python-modules/torchvision/bin.nix
+> @@ -36,6 +36,8 @@ in buildPythonPackage {
+>      pytorch-bin
+>    ];
+>  
+> +  dontStrip = true;
+
+please comment as to why this is necessary.
