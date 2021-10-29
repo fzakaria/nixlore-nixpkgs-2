@@ -1,17 +1,25 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dovecot: 2.3.16 -> 2.3.17, dovecot_pigeonhole: 0.5.16 -> 0.5.17
-Date: Fri, 29 Oct 2021 07:49:18 +0000
-Message-ID: <143388.r792724143@nixpkgs.nixlore.dev>
-In-Reply-To: <143388@nixpkgs.nixlore.dev>
-References: <143388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] songrec: 0.2.0 -> 0.2.1
+Date: Fri, 29 Oct 2021 07:56:56 +0000
+Message-ID: <143494.r792731065@nixpkgs.nixlore.dev>
+In-Reply-To: <143494@nixpkgs.nixlore.dev>
+References: <143494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143388#pullrequestreview-792724143
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143494#pullrequestreview-792731065
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: poscat0x04 <poscat0x04@users.noreply.github.com>
+![屏幕截图 2021-10-29 15 55 58](https://user-images.githubusercontent.com/20080233/139397417-9daad32b-9416-4d5b-b917-c2665648f396.png)
+
+Launches on x86_64 NixOS, change looks good.
+
+
+> - Don't crash when there is no input device available on the host machine.
+> - Update the Dutch translation.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
