@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui, protonvpn-cli: init at 1.0.1, 3.7.2
-Date: Wed, 27 Oct 2021 22:38:59 +0000
-Message-ID: <129333.c953361976@nixpkgs.nixlore.dev>
-In-Reply-To: <129333@nixpkgs.nixlore.dev>
-References: <129333@nixpkgs.nixlore.dev>
+Subject: Re: evolution: Printing to file does not work (to printer neither)
+Date: Fri, 29 Oct 2021 17:50:45 +0000
+Message-ID: <129456.c954933990@nixpkgs.nixlore.dev>
+In-Reply-To: <129456@nixpkgs.nixlore.dev>
+References: <129456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/129333#issuecomment-953361976
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/129456#issuecomment-954933990
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, I created this PR #142637, but it only includes the GUI version. Also, this patches `proton-client` with OpenSSL, needed for testing.
+I cannot reproduce the issue on NixOS `21.05.3957.66d6ec6ed2d`.
