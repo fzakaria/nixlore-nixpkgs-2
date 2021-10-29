@@ -1,38 +1,67 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.cirq: 0.12.0 -> 0.13.1, python3Packages.pyquil: 3.0.0 -> 3.0.1
-Date: Fri, 29 Oct 2021 21:24:35 +0000
-Message-ID: <143748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.duet: init at 0.2.1
+Date: Fri, 29 Oct 2021 21:24:36 +0000
+Message-ID: <143748.patch.36b3039cdfee@nixpkgs.nixlore.dev>
+In-Reply-To: <143748@nixpkgs.nixlore.dev>
+References: <143748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143748/commits/36b3039cdfeee479b8a785d73fcc7d2cd95255a9
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- python3Packages.duet: init at 0.2.1 (dependency of cirq)
-- python3Packages.cirq-core: 0.12.0 -> 0.13.1
-- python3Packages.pyquil: 3.0.0 -> 3.0.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143748
-base-commit: d46dd358615fc3016d24560edc05947ef727766c
+ .../python-modules/duet/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/duet/default.nix
+
+diff --git a/pkgs/development/python-modules/duet/default.nix b/pkgs/development/python-modules/duet/default.nix
+new file mode 100644
+index 000000000000..fd770785d27a
+--- /dev/null
++++ b/pkgs/development/python-modules/duet/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "duet";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "duet";
++    rev = "v${version}";
++    sha256 = "sha256-hK2Cx7dSm1mGM2z9oCoRogfa2aIsjyJcdpSSfdHhPmw=";
++  };
++
++  propagatedBuildInputs = [ typing-extensions ];
++
++  checkInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "A simple future-based async library for python";
++    homepage = "https://github.com/google/duet";
++    maintainers = with maintainers; [ drewrisinger ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 00130bc31554..e97591db0685 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2313,6 +2313,8 @@ in {
+ 
+   duecredit = callPackage ../development/python-modules/duecredit { };
+ 
++  duet = callPackage ../development/python-modules/duet { };
++
+   dufte = callPackage ../development/python-modules/dufte { };
+ 
+   dugong = callPackage ../development/python-modules/dugong { };
