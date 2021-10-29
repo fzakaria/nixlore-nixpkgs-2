@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtun: remove
-Date: Fri, 29 Oct 2021 14:41:31 +0000
-Message-ID: <143666.merged.1635518491@nixpkgs.nixlore.dev>
-In-Reply-To: <143666@nixpkgs.nixlore.dev>
-References: <143666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Fri, 29 Oct 2021 14:41:43 +0000
+Message-ID: <143667.r793122930@nixpkgs.nixlore.dev>
+In-Reply-To: <143667@nixpkgs.nixlore.dev>
+References: <143667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143667#pullrequestreview-793122930
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as befee44c7708dbbc93e9a5405269cfc70b1fc7ee.
+Approved.
+
+Thank you for doing these.
+
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
