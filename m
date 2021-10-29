@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
-Date: Fri, 29 Oct 2021 10:57:14 +0000
-Message-ID: <143097.c954649525@nixpkgs.nixlore.dev>
-In-Reply-To: <143097@nixpkgs.nixlore.dev>
-References: <143097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsystemtap: 4.6 -> 5.0
+Date: Fri, 29 Oct 2021 10:57:53 +0000
+Message-ID: <143389.c954649883@nixpkgs.nixlore.dev>
+In-Reply-To: <143389@nixpkgs.nixlore.dev>
+References: <143389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954649525
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143389#issuecomment-954649883
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can look at the code right now but maybe it's reproducible even on a slow HDD on x86
+The only thing depending on `libsystemtap` atm is https://github.com/NixOS/nixpkgs/blob/a0dbe47318bbab7559ffbfa7c4872a517833409f/pkgs/servers/scylladb/default.nix, which I haven't attempted building in a while but will give it a try
