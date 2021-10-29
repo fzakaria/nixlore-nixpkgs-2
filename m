@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: enable on darwin
-Date: Fri, 29 Oct 2021 09:19:28 +0000
-Message-ID: <143374.merged.1635499168@nixpkgs.nixlore.dev>
-In-Reply-To: <143374@nixpkgs.nixlore.dev>
-References: <143374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.25 -> 3.0.29
+Date: Fri, 29 Oct 2021 09:20:35 +0000
+Message-ID: <143488.merged.1635499235@nixpkgs.nixlore.dev>
+In-Reply-To: <143488@nixpkgs.nixlore.dev>
+References: <143488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143374
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143488
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134ef61c466b87b77d652edebac1e2541f55d2a8.
+Merged into master as 594e35cc4696d207d0c0b31f3c04a63790adab3b.
