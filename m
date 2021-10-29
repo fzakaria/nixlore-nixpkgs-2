@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscrypt-proxy2: 2.1.0 -> 2.1.1
-Date: Fri, 29 Oct 2021 10:12:38 +0000
-Message-ID: <143625.patch.14908b79fbf3@nixpkgs.nixlore.dev>
-In-Reply-To: <143625@nixpkgs.nixlore.dev>
-References: <143625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update lemmy UI
+Date: Fri, 29 Oct 2021 10:12:40 +0000
+Message-ID: <143611.rc739109766@nixpkgs.nixlore.dev>
+In-Reply-To: <143611.patch.75222dc55e2f@nixpkgs.nixlore.dev>
+References: <143611@nixpkgs.nixlore.dev> <143611.patch.75222dc55e2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143625/commits/14908b79fbf331906bd4803b225cc35fe18e705f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611#discussion_r739109766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnscrypt-proxy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/web-apps/lemmy/update.sh b/pkgs/servers/web-apps/lemmy/update.sh
+> @@ -0,0 +1,43 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i oil -p jq sd nix-prefetch-github ripgrep moreutils
 
-diff --git a/pkgs/tools/networking/dnscrypt-proxy2/default.nix b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-index ced5b4774653..af4f1db4cd1d 100644
---- a/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-+++ b/pkgs/tools/networking/dnscrypt-proxy2/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "dnscrypt-proxy2";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   vendorSha256 = null;
- 
-@@ -12,7 +12,7 @@ buildGoModule rec {
-     owner = "DNSCrypt";
-     repo = "dnscrypt-proxy";
-     rev = version;
--    sha256 = "sha256-HU5iy1dJbCp/PHnJjLi6MM+axz5Nrlcad5GEkD2p874=";
-+    sha256 = "sha256-BtH/h2HejXDWSoqWRTjZXMLYDRoMe8lSUDX6Gay1gA8=";
-   };
- 
-   meta = with lib; {
+Why is this oil and not bash like most other update scripts? Does oil even work on r-ryantm? Is it avoidable to download oil?
+
+Also can we use for the same reason sed and grep?
