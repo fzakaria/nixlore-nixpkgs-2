@@ -1,38 +1,38 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svtplay-dl: 4.7 -> 4.8
-Date: Fri, 29 Oct 2021 22:06:11 +0000
-Message-ID: <143760.patch.a78a15f0aae4@nixpkgs.nixlore.dev>
-In-Reply-To: <143760@nixpkgs.nixlore.dev>
-References: <143760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] epson-escpr2: 1.1.38 -> 1.1.42
+Date: Fri, 29 Oct 2021 22:06:48 +0000
+Message-ID: <143761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143760/commits/a78a15f0aae4dbb456e9f78e81f89157e4d14c9a
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143761
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 39e02497dcc8..fff5c25cd6e6 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -9,13 +9,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "svtplay-dl";
--  version = "4.7";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    sha256 = "19ajm4bf7knnchggfbajx0c29q4sj8ffsvqmgizgsjdz48ppx2yf";
-+    sha256 = "1mlf0yvj3zy3df0ip7qb6g4v7032rsz038a7d25zn6yfzsz04br3";
-   };
- 
-   pythonPaths = [ cryptography pyyaml requests ];
+###### Motivation for this change
+
+Backport of https://github.com/NixOS/nixpkgs/pull/143639
+(cherry picked from commit b9170bf9e0e4d4791ab7fcfb610cc88a90869590)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143761
+base-commit: 6c0c30146347188ce908838fd2b50c1b7db47c0c
