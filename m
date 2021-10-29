@@ -1,52 +1,66 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libquotient: 0.6.9 -> 0.6.11
-Date: Fri, 29 Oct 2021 06:34:46 +0000
-Message-ID: <143583.patch.e9f2cb189d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quaternion: 0.0.95 - 0.0.95.1
+Date: Fri, 29 Oct 2021 06:34:47 +0000
+Message-ID: <143583.patch.6eca71f66dc0@nixpkgs.nixlore.dev>
 In-Reply-To: <143583@nixpkgs.nixlore.dev>
 References: <143583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143583/commits/e9f2cb189d53144900a56d24d30e94553693e369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143583/commits/6eca71f66dc076217cdfbbb2ac0be71159def0d8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libquotient/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../instant-messengers/quaternion/default.nix        | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
-index b64e9de9ceed..eea7eeb88fc7 100644
---- a/pkgs/development/libraries/libquotient/default.nix
-+++ b/pkgs/development/libraries/libquotient/default.nix
-@@ -1,20 +1,25 @@
--{ mkDerivation, lib, fetchFromGitHub, cmake, qtbase, qtmultimedia }:
-+{ mkDerivation, lib, fetchFromGitHub, cmake, qtmultimedia }:
+diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+index 359c0fa7aac5..268a077e7c5b 100644
+--- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
++++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+@@ -3,7 +3,6 @@
+ , lib
+ , fetchFromGitHub
+ , cmake
+-, qtbase
+ , qtquickcontrols
+ , qtquickcontrols2
+ , qtkeychain
+@@ -15,19 +14,17 @@
  
  mkDerivation rec {
-   pname = "libquotient";
--  version = "0.6.9";
-+  version = "0.6.11";
+   pname = "quaternion";
+-  version = "0.0.95";
++  version = "0.0.95.1";
  
    src = fetchFromGitHub {
-     owner = "quotient-im";
-     repo = "libQuotient";
+     owner = "QMatrixClient";
+     repo = "Quaternion";
      rev = version;
--    sha256 = "sha256-1YiS2b4lYknNSB+8LKB/s6AcF0yQVsakrkp6/Sjkczo=";
-+    sha256 = "sha256-FPtxeZOfChIPi4e/h/eZkByH1QL3Fn0OJxe0dnMcTRw=";
+-    sha256 = "sha256-WqhHqo4ySxufulC+TxS2ko2R5hUiORgdNAkp5Awdcw8=";
++    sha256 = "sha256-6FLj/hVY13WO7sMgHCHV57eMJu39cwQHXQX7m0lmv4I=";
    };
  
--  buildInputs = [ qtbase qtmultimedia ];
-+  buildInputs = [ qtmultimedia ];
+   buildInputs = [
+-    qtbase
+     qtmultimedia
+-    qtquickcontrols
+     qtquickcontrols2
+     qtkeychain
+     libquotient
+@@ -47,11 +44,10 @@ mkDerivation rec {
+     '';
  
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [
-+    # we need libqtolm for this
-+    "-DQuotient_ENABLE_E2EE=OFF"
-+  ];
-+
    meta = with lib; {
-     description = "A Qt5 library to write cross-platform clients for Matrix";
-     homepage = "https://matrix.org/docs/projects/sdk/quotient";
+-    description =
+-      "Cross-platform desktop IM client for the Matrix protocol";
++    description = "Cross-platform desktop IM client for the Matrix protocol";
+     homepage = "https://matrix.org/docs/projects/client/quaternion.html";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ peterhoeg ];
+-    inherit (qtbase.meta) platforms;
++    inherit (qtquickcontrols2.meta) platforms;
+   };
+ }
