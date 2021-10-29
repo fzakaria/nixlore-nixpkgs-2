@@ -1,25 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] searx: 1.0.0 -> 1.0.1
-Date: Fri, 29 Oct 2021 01:58:03 +0000
-Message-ID: <143121.rc738883616@nixpkgs.nixlore.dev>
-In-Reply-To: <143121.rc737347563@nixpkgs.nixlore.dev>
-References: <143121@nixpkgs.nixlore.dev> <143121.rc737347563@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-firmware:_1.2.1_=E2=86=92_1.2.4?=
+Date: Fri, 29 Oct 2021 02:00:36 +0000
+Message-ID: <143521.c954349162@nixpkgs.nixlore.dev>
+In-Reply-To: <143521@nixpkgs.nixlore.dev>
+References: <143521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143121#discussion_r738883616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143521#issuecomment-954349162
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
-> @@ -59,6 +59,8 @@ toPythonModule (buildPythonApplication rec {
->    pythonImportsCheck = [ "searx" ];
->  
->    postInstall = ''
-> +    # change default password (otherwise it wont run)
-> +    sed -i 's/ultrasecretkey/'$RANDOM'/g' $out/lib/python*/site-packages/searx/settings.yml
-
-What sandro means is that in nixpkgs there is also a module system that handles the running aspects of a package. It's basically a way to make a systemd service.
-The module for searx is nixos/modules/services/networking/searx.nix
-Any changes related to runtime config, should happen there, let me know if that makes sense.
+The error seems to happen here too https://github.com/NixOS/nixpkgs/pull/143521/checks?check_run_id=4041881540
