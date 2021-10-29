@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "justin-sleep" <justin-sleep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.murmurhash: 1.0.5 -> 1.0.6
-Date: Fri, 29 Oct 2021 16:57:59 +0000
-Message-ID: <143483.r793268484@nixpkgs.nixlore.dev>
-In-Reply-To: <143483@nixpkgs.nixlore.dev>
-References: <143483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build in Cherryview pinctrl driver
+Date: Fri, 29 Oct 2021 16:58:23 +0000
+Message-ID: <143252.c954899740@nixpkgs.nixlore.dev>
+In-Reply-To: <143252@nixpkgs.nixlore.dev>
+References: <143252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143483#pullrequestreview-793268484
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143252#issuecomment-954899740
+X-GitHub-Login: justin-sleep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/143483
-
-2 packages failed to build:
-python38Packages.spacy-transformers python39Packages.spacy-transformers
-
-10 packages built:
-python38Packages.murmurhash python38Packages.preshed python38Packages.spacy python38Packages.textacy python38Packages.thinc python39Packages.murmurhash python39Packages.preshed python39Packages.spacy python39Packages.textacy python39Packages.thinc
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+In my case, trying to modify the config and build the kernel floods the console with messages related to the eMMC storage. I get `mmc0: Timeout waiting for hardware interrupt` or `mmc0: Got data interrupt 0x02000000 even though no data operation was in progress.` followed by an SDHCI register dump repeatedly. I'm not sure if that's related to the pinctrl drivers not being loaded correctly or if there's more at play with my particular device (like failing storage).
