@@ -1,129 +1,39 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handbrake: convert nixos test to runCommand
-Date: Fri, 29 Oct 2021 15:42:38 +0000
-Message-ID: <143687.patch.8b86f9816dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <143687@nixpkgs.nixlore.dev>
-References: <143687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synth: 0.6.0 -> 0.6.1
+Date: Fri, 29 Oct 2021 15:44:09 +0000
+Message-ID: <143688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143687/commits/8b86f9816dd46a8b29088ddd91b0a590829f282a
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143688
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 -
- nixos/tests/handbrake.nix                     | 33 -------------------
- pkgs/applications/video/handbrake/default.nix | 28 +++++++++++++---
- 3 files changed, 24 insertions(+), 38 deletions(-)
- delete mode 100644 nixos/tests/handbrake.nix
+###### Motivation for this change
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b2f223e7ccdc..b22dbc329597 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -174,7 +174,6 @@ in
-   hadoop.all = handleTestOn [ "x86_64-linux" ] ./hadoop/hadoop.nix {};
-   hadoop.hdfs = handleTestOn [ "x86_64-linux" ] ./hadoop/hdfs.nix {};
-   hadoop.yarn = handleTestOn [ "x86_64-linux" ] ./hadoop/yarn.nix {};
--  handbrake = handleTestOn ["x86_64-linux"] ./handbrake.nix {};
-   haproxy = handleTest ./haproxy.nix {};
-   hardened = handleTest ./hardened.nix {};
-   hedgedoc = handleTest ./hedgedoc.nix {};
-diff --git a/nixos/tests/handbrake.nix b/nixos/tests/handbrake.nix
-deleted file mode 100644
-index d2d41b372be1..000000000000
---- a/nixos/tests/handbrake.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--import ./make-test-python.nix ({ pkgs, ... }:
--
--let
--  # Download Big Buck Bunny example, licensed under CC Attribution 3.0.
--  testMkv = pkgs.fetchurl {
--    url = "https://github.com/Matroska-Org/matroska-test-files/blob/cf0792be144ac470c4b8052cfe19bb691993e3a2/test_files/test1.mkv?raw=true";
--    sha256 = "1hfxbbgxwfkzv85pvpvx55a72qsd0hxjbm9hkl5r3590zw4s75h9";
--    name = "test1.mkv";
--  };
--
--in
--{
--  name = "handbrake";
--
--  meta = {
--    maintainers = with pkgs.lib.maintainers; [ ];
--  };
--
--  machine = { pkgs, ... }: {
--    environment.systemPackages = with pkgs; [ handbrake ];
--  };
--
--  testScript = ''
--    # Test MP4 and MKV transcoding. Since this is a short clip, transcoding typically
--    # only takes a few seconds.
--    start_all()
--
--    machine.succeed("HandBrakeCLI -i ${testMkv} -o test.mp4 -e x264 -q 20 -B 160")
--    machine.succeed("test -e test.mp4")
--    machine.succeed("HandBrakeCLI -i ${testMkv} -o test.mkv -e x264 -q 20 -B 160")
--    machine.succeed("test -e test.mkv")
--  '';
--})
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index e7ac4881b56c..841604399ed3 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -10,7 +10,10 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, nixosTests
-+  # For tests
-+, testVersion
-+, runCommand
-+, fetchurl
-   # Main build tools
- , pkg-config
- , autoconf
-@@ -103,7 +106,7 @@ let
-   inherit (lib) optional optionals optionalString versions;
- 
- in
--stdenv.mkDerivation rec {
-+let self = stdenv.mkDerivation rec {
-   pname = "handbrake";
-   inherit version src;
- 
-@@ -211,7 +214,23 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "--directory=build" ];
- 
-   passthru.tests = {
--    basic-conversion = nixosTests.handbrake;
-+    basic-conversion =
-+      let
-+        # Big Buck Bunny example, licensed under CC Attribution 3.0.
-+        testMkv = fetchurl {
-+          url = "https://github.com/Matroska-Org/matroska-test-files/blob/cf0792be144ac470c4b8052cfe19bb691993e3a2/test_files/test1.mkv?raw=true";
-+          sha256 = "1hfxbbgxwfkzv85pvpvx55a72qsd0hxjbm9hkl5r3590zw4s75h9";
-+        };
-+      in
-+      runCommand "${pname}-${version}-basic-conversion" { nativeBuildInputs = [ self ]; } ''
-+        mkdir -p $out
-+        cd $out
-+        HandBrakeCLI -i ${testMkv} -o test.mp4 -e x264 -q 20 -B 160
-+        test -e test.mp4
-+        HandBrakeCLI -i ${testMkv} -o test.mkv -e x264 -q 20 -B 160
-+        test -e test.mkv
-+      '';
-+    version = testVersion { package = self; command = "HandBrakeCLI --version"; };
-   };
- 
-   meta = with lib; {
-@@ -230,4 +249,5 @@ stdenv.mkDerivation rec {
-     platforms = with platforms; unix;
-     broken = stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13";
-   };
--}
-+};
-+in self
+requires rust 1.56
+
+https://github.com/getsynth/synth/releases
+https://github.com/getsynth/synth/compare/v0.6.0...v0.6.1
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143688
+base-commit: 36b42d42c916a202dfedbec1c1c29baf889c9bf9
