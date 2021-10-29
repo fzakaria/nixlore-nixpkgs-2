@@ -1,12 +1,12 @@
 From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] NixOS: Document impurity issues with boot.binfmt.emulatedSystems
-Date: Fri, 29 Oct 2021 00:03:33 +0000
-Message-ID: <142778.rc738851218@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 00:04:04 +0000
+Message-ID: <142778.rc738851358@nixpkgs.nixlore.dev>
 In-Reply-To: <142778.rc738850367@nixpkgs.nixlore.dev>
 References: <142778@nixpkgs.nixlore.dev> <142778.rc738850367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778#discussion_r738851218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778#discussion_r738851358
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +          Be careful nix build can execute all emulated systems at the same time.
 > +          In case of cross compilation this can introduces impurity issues.
 
-This would probably be conflicting with Sandro's review comment
+*can introduce?
