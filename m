@@ -1,19 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland by default now on KDE (??) + clock broken
-Date: Fri, 29 Oct 2021 14:12:39 +0000
-Message-ID: <143272.c954778434@nixpkgs.nixlore.dev>
-In-Reply-To: <143272@nixpkgs.nixlore.dev>
-References: <143272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Fri, 29 Oct 2021 14:20:19 +0000
+Message-ID: <143064.rc739275977@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc739252738@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc739252738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-954778434
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739275977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Concerning the clock, I'm not sure what I've that you don't. If it helps, the language of the system is french `i18n.defaultLocale = "fr_FR.UTF-8";`. and in X11 my clock looks like:
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -527,6 +528,17 @@ self: super: {
+>      '';
+>    });
+>  
+> +  statix = buildVimPluginFrom2Nix {
+> +    inherit (statix) pname src meta;
+> +    version = "0.1.0";
 
-I have ``i18n.defaultLocale = "en_US.UTF-8";`` which should be the most standard one...
-
-and ``time.timeZone = "Europe/Berlin";``.
+done
