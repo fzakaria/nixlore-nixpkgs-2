@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerbera: 1.9.1 -> 1.9.2
-Date: Fri, 29 Oct 2021 17:12:45 +0000
-Message-ID: <143701.patch.1bba146541b3@nixpkgs.nixlore.dev>
-In-Reply-To: <143701@nixpkgs.nixlore.dev>
-References: <143701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyquil: 3.0.0 -> 3.0.1
+Date: Fri, 29 Oct 2021 17:14:29 +0000
+Message-ID: <143699.r793282155@nixpkgs.nixlore.dev>
+In-Reply-To: <143699@nixpkgs.nixlore.dev>
+References: <143699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143701/commits/1bba146541b31eb4d63b9956ba480ba07dafb8e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143699#pullrequestreview-793282155
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gerbera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
-index 50ceb77829d9..cd70bd352a73 100644
---- a/pkgs/servers/gerbera/default.nix
-+++ b/pkgs/servers/gerbera/default.nix
-@@ -65,13 +65,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gerbera";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     repo = "gerbera";
-     owner = "gerbera";
-     rev = "v${version}";
--    sha256 = "sha256-FtUKj3IhLMRs3VzawFgy6rnd+beW+Kvzq6tk8wPv7pw=";
-+    sha256 = "sha256-uLHiGuBXYafpY1/Q4qWFt1CTHKW7vqq0o/zqIEbEZqs=";
-   };
- 
-   postPatch = lib.optionalString enableMysql ''
+fails to build
+```
+error: builder for '/nix/store/xg78lj2khsp47sz94lzws7nijnajb8ah-python3.8-pyquil-3.0.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > Successfully built pyquil
+       > Removed build tracker: '/build/pip-req-tracker-sxajra5f'
+       > Finished creating a wheel...
+       > Finished executing pipBuildPhase
+       > installing
+       > Executing pipInstallPhase
+       > /build/source/dist /build/source
+       > Processing ./pyquil-3.0.1-py3-none-any.whl
+       > ERROR: Could not find a version that satisfies the requirement qcs-api-client<0.9.0,>=0.8.0 (from pyquil) (from versions: none)
+       > ERROR: No matching distribution found for qcs-api-client<0.9.0,>=0.8.0
+       For full logs, run 'nix log /nix/store/xg78lj2khsp47sz94lzws7nijnajb8ah-python3.8-pyquil-3.0.1.drv'.
+```
