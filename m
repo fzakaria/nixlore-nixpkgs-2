@@ -1,40 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asn1: 2.4.1 -> 2.4.2
-Date: Fri, 29 Oct 2021 19:34:12 +0000
-Message-ID: <143725.patch.e9fe9d22e89e@nixpkgs.nixlore.dev>
-In-Reply-To: <143725@nixpkgs.nixlore.dev>
-References: <143725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] phosh: 0.13.1 -> 0.14.0, phoc: 0.8.0 -> 0.9.0
+Date: Fri, 29 Oct 2021 19:35:45 +0000
+Message-ID: <143726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143725/commits/e9fe9d22e89e33fe102206125b363928a7ba06fa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143726
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asn1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/asn1/default.nix b/pkgs/development/python-modules/asn1/default.nix
-index 7a83703f862c..c8b1b78b78f7 100644
---- a/pkgs/development/python-modules/asn1/default.nix
-+++ b/pkgs/development/python-modules/asn1/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "asn1";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "andrivet";
-     repo = "python-asn1";
-     rev = "v${version}";
--    sha256 = "0g2d5cr1pxsm5ackba7padf7gvlgrgv807kh0312s5axjd2cww2l";
-+    sha256 = "sha256-fx/kWOnh5Gk1DjeX0xiCJYnd5teD18RvKyOnawcfWWA=";
-   };
- 
-   propagatedBuildInputs = [
+See upstream changelogs ([phosh](https://gitlab.gnome.org/World/Phosh/phosh/-/tags/v0.14.0), [phoc](https://gitlab.gnome.org/World/Phosh/phoc/-/tags/v0.9.0)). Notable changes include the addition of application splash screens, smoother/flicker-less shell startup, and others.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143726
+base-commit: a8f9539d0171a5ae9285692805c0b206cfee9fde
