@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] handbrake: 1.3.3 -> 1.4.2
-Date: Fri, 29 Oct 2021 13:29:49 +0000
-Message-ID: <143654.rc739234672@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 13:30:05 +0000
+Message-ID: <143654.rc739234891@nixpkgs.nixlore.dev>
 In-Reply-To: <143654.patch.47e826ea805a@nixpkgs.nixlore.dev>
 References: <143654@nixpkgs.nixlore.dev> <143654.patch.47e826ea805a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143654#discussion_r739234672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143654#discussion_r739234891
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
 > @@ -7,85 +7,119 @@
 > [...]
-> +    REV=${src.rev}
-> +    SHORTHASH=${src.rev}
-> +    TAG=${version}
-> +    URL=${src.meta.homepage}
-> +  '';
-> +
-> +  inherit (lib) optional optionals optionalString;
-> +
+>    postPatch = ''
+> -    cat >> version.txt <<_EOF
+> -HASH=${src.rev}
+> -SHORTHASH=${src.rev}
+> -TAG=${version}
+> -URL=${src.meta.homepage}
+> -_EOF
+> +    install -Dm444 ${versionFile} ${versionFile.name}
 
-```suggestion
-```
-
-lib is not that long. We can just write it out everywhere.
+That is way more readable 👍🏼
