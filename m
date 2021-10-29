@@ -1,26 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcher: 1.5.122 -> 1.6.0
-Date: Fri, 29 Oct 2021 14:02:53 +0000
-Message-ID: <143647.rc739261918@nixpkgs.nixlore.dev>
-In-Reply-To: <143647.rc739237270@nixpkgs.nixlore.dev>
-References: <143647@nixpkgs.nixlore.dev> <143647.rc739237270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: 1.3.0 -> 1.4.0
+Date: Fri, 29 Oct 2021 14:04:11 +0000
+Message-ID: <143663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143647#discussion_r739261918
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143663
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
-> @@ -10,8 +10,8 @@
->  
->  let
->    sha256 = {
-> -    "x86_64-linux" = "sha256-Tasynkzyy8UIalQn6qhIuPWDflf4pL76D2czgEijrPw=";
-> -    "i686-linux" = "0z6y45sz086njpywg7f0jn6n02qynb1qbi889g2kcgwbfjvmcpm1";
-> +    "x86_64-linux" = "sha256-n8i4ZqjugeUfXpTzVgIwVomfPk6HvPEbTZLe/jFgwFg=";
-> +    "i686-linux" = "sha256-lLGfhW6el2ZOcaykH1kTjGldXo7/0q5O8QnslnDlWAQ=";
->    }."${stdenv.system}";
+###### Motivation for this change
 
-Yes it is. If you are evalling to list all rebuild package in nixpkgs-review this will abort with an syntax error on other platforms. All packages should at least eval with a throw on every platform.
+https://github.com/hifi/heisenbridge/releases/tag/v1.4.0
+
+###### Things done
+
+Running on my server with no issues.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143663
+base-commit: 3fad301a92d53a3c8187fc6c424dedc3e0208c1f
