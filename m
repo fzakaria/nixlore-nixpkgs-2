@@ -1,12 +1,12 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] arrow-cpp: 5.0.0 -> 6.0.0
-Date: Fri, 29 Oct 2021 21:00:08 +0000
-Message-ID: <143422.rc739529022@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 21:02:17 +0000
+Message-ID: <143422.rc739530021@nixpkgs.nixlore.dev>
 In-Reply-To: <143422.rc738866929@nixpkgs.nixlore.dev>
 References: <143422@nixpkgs.nixlore.dev> <143422.rc738866929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r739529022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r739530021
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
 > +    "-DARROW_DEPENDENCY_SOURCE=AUTO"
 
-Yup, giving it a shot now.
+Looks like it works.
