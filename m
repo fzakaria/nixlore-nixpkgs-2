@@ -1,29 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: strip debug symbols (closure size)
-Date: Fri, 29 Oct 2021 02:41:29 +0000
-Message-ID: <141942.c954363471@nixpkgs.nixlore.dev>
-In-Reply-To: <141942@nixpkgs.nixlore.dev>
-References: <141942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.31.3 -> 0.30.14
+Date: Fri, 29 Oct 2021 08:55:49 +0000
+Message-ID: <141605.c954570337@nixpkgs.nixlore.dev>
+In-Reply-To: <141605@nixpkgs.nixlore.dev>
+References: <141605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141942#issuecomment-954363471
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141605#issuecomment-954570337
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@martinetd thanks, using `${stdenv.cc.targetPrefix}strip` works better:
-```
-$ du -hc $(readlink -e result)/**/*.ko*
-5,0K    /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/avl/zavl.ko.xz
-97K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/icp/icp.ko.xz
-61K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/lua/zlua.ko.xz
-21K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/nvpair/znvpair.ko.xz
-37K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/spl/spl.ko.xz
-33K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/unicode/zunicode.ko.xz
-25K     /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/zcommon/zcommon.ko.xz
-809K    /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/zfs/zfs.ko.xz
-157K    /nix/store/56ah9x6xr7g9gy8j03b2xwfjxclr640x-zfs-kernel-2.1.1-5.14.14-armv7l-unknown-linux-gnueabihf/lib/modules/5.14.14/extra/zstd/zzstd.ko.xz
-1,3M    total
-```
-I've submitted https://github.com/NixOS/nixpkgs/pull/143539 for merging that fix.
+This is breaking my shotwell library: I now get an error message regarding the fact that the library is using version 23 of the schema (shotwell 0.31.2) while the current version is 20 (shotwell 0.30.14). I wonder whether there’s a way to downgrade it (I mean I can just trash the db file and let shotwell re-create it as there’s nothing important in it, but it’s gonna take time and it’s not very nice)
