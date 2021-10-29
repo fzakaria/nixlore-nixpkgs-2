@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.rapidfuzz: 1.8.0 -> 1.8.2
-Date: Fri, 29 Oct 2021 15:32:38 +0000
-Message-ID: <143683.patch.877511d42a6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] libxc: 5.1.6 -> 5.1.7
+Date: Fri, 29 Oct 2021 15:32:39 +0000
+Message-ID: <143683.patch.eaab54e2688e@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/877511d42a6e831bdc3f9a2435917a72484f20df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/eaab54e2688ebefcaf2f71248cad22bd4b18a6c5
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rapidfuzz/default.nix | 4 ++--
+ pkgs/development/libraries/libxc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
-index eb9f7f08454c..c07d31f77df3 100644
---- a/pkgs/development/python-modules/rapidfuzz/default.nix
-+++ b/pkgs/development/python-modules/rapidfuzz/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 3f16f3cc3e2a..653f43764682 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "rapidfuzz";
--  version = "1.8.0";
-+  version = "1.8.2";
+ stdenv.mkDerivation rec {
+   pname = "libxc";
+-  version = "5.1.6";
++  version = "5.1.7";
  
-   disabled = pythonOlder "3.5";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     repo = "RapidFuzz";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-rInlaLWpPKmjihEp0iacg2nASxURGKxmJHH5jr+crM4=";
-+    sha256 = "sha256-lIpi7GGKJSNgmX64K3xXvrzcu469Kxe3rW71Lp3LKms=";
+   src = fetchFromGitLab {
+     owner = "libxc";
+     repo = "libxc";
+     rev = version;
+-    sha256 = "07iljmv737kx24kd33x9ndf5l854mwslg9x2psqm12k07jmq9wjw";
++    sha256 = "0s01q5sh50544s7q2q7kahcqydlyzk1lx3kg1zwl76y90942bjd1";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ perl cmake gfortran ];
