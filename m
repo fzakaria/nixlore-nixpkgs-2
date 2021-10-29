@@ -1,39 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.smbprotocol: 1.8.0 -> 1.8.1
-Date: Fri, 29 Oct 2021 19:09:52 +0000
-Message-ID: <143718.patch.5b5798cd0ced@nixpkgs.nixlore.dev>
-In-Reply-To: <143718@nixpkgs.nixlore.dev>
-References: <143718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hunter: remove
+Date: Fri, 29 Oct 2021 19:12:02 +0000
+Message-ID: <143719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143718/commits/5b5798cd0ced66d6954e04673595cbc97202d97c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143719
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/smbprotocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
-index f1ca7cff6b3d..a0192ed9acea 100644
---- a/pkgs/development/python-modules/smbprotocol/default.nix
-+++ b/pkgs/development/python-modules/smbprotocol/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "smbprotocol";
--  version = "1.8.0";
-+  version = "1.8.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "jborean93";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-NY2eE6hacRd0v8Ij0P13Zw6SRiUNhhd0kMhsg5CRTeM=";
-+    sha256 = "sha256-HhyOGRwDnLwrXPjvF04MlgSxGZc0w3nDek9Mnv49cG4=";
-   };
- 
-   propagatedBuildInputs = [
+The program has been unmaintained for over a year. joshuto,
+an alternative program, has been merged, so there's no reason to
+keep hunter anymore.
+https://github.com/NixOS/nixpkgs/issues/83554#issuecomment-946318661
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143719
+base-commit: c5c34f6be1162177555ef88165b65d7b1ea2f752
