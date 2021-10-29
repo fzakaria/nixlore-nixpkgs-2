@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etcher: 1.5.122 -> 1.6.0
-Date: Fri, 29 Oct 2021 13:33:08 +0000
-Message-ID: <143647.r793043818@nixpkgs.nixlore.dev>
-In-Reply-To: <143647@nixpkgs.nixlore.dev>
-References: <143647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-man: 0.4.3 -> 0.5.0
+Date: Fri, 29 Oct 2021 13:34:15 +0000
+Message-ID: <143658.c954749018@nixpkgs.nixlore.dev>
+In-Reply-To: <143658@nixpkgs.nixlore.dev>
+References: <143658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143647#pullrequestreview-793043818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143658#issuecomment-954749018
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval
