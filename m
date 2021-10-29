@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python39Packages.influxdb-client: 1.21.0 -> 1.23.0
-Date: Fri, 29 Oct 2021 21:39:37 +0000
-Message-ID: <143753.patch.2dac86f1405b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: pin influxdb-client at 1.21.0
+Date: Fri, 29 Oct 2021 21:39:38 +0000
+Message-ID: <143753.patch.7fa90b3e6f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <143753@nixpkgs.nixlore.dev>
 References: <143753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143753/commits/2dac86f1405bc7f1b5bdf7dd7126d394132bb654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143753/commits/7fa90b3e6f6ff7e46f68318d5f77c15ad28bd315
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/influxdb-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 6d2f9f30a4e5..1fe609db9335 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 136bf49a6401..c5ad53b3739a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -52,6 +52,19 @@ let
+       });
+     })
  
- buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.21.0";
-+  version = "1.23.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "v${version}";
--    sha256 = "081pwd3aa7kbgxqcl1hfi2ny4iapnxkcp9ypsfslr69d0khvfc4s";
-+    sha256 = "0n8zflphcj9l17mkqa4acxb0sna0v05zq5y07ayizf84zm93hpbr";
-   };
- 
-   propagatedBuildInputs = [
++    # Pinned due to API changes in influxdb-client>1.21.0
++    (self: super: {
++      influxdb-client = super.influxdb-client.overridePythonAttrs (oldAttrs: rec {
++        version = "1.21.0";
++        src = fetchFromGitHub {
++          owner = "influxdata";
++          repo = "influxdb-client-python";
++          rev = "v${version}";
++          sha256 = "081pwd3aa7kbgxqcl1hfi2ny4iapnxkcp9ypsfslr69d0khvfc4s";
++        };
++      });
++    })
++
+     # Pinned due to API changes in pyruckus>0.12
+     (self: super: {
+       pyruckus = super.pyruckus.overridePythonAttrs (oldAttrs: rec {
