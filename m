@@ -1,48 +1,36 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckstation: unstable-2021-10-19 -> unstable-2021-10-29
-Date: Fri, 29 Oct 2021 21:51:51 +0000
-Message-ID: <143757.patch.7d58d22f5351@nixpkgs.nixlore.dev>
-In-Reply-To: <143757@nixpkgs.nixlore.dev>
-References: <143757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
+Date: Fri, 29 Oct 2021 21:57:04 +0000
+Message-ID: <143758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143757/commits/7d58d22f53518fe22c1ca05cb58cd11e00245aae
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/duckstation/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/duckstation/default.nix b/pkgs/misc/emulators/duckstation/default.nix
-index eacbc2889019..267da15400d6 100644
---- a/pkgs/misc/emulators/duckstation/default.nix
-+++ b/pkgs/misc/emulators/duckstation/default.nix
-@@ -20,13 +20,13 @@
- }:
- mkDerivation rec {
-   pname = "duckstation";
--  version = "unstable-2021-10-19";
-+  version = "unstable-2021-10-29";
- 
-   src = fetchFromGitHub {
-     owner = "stenzek";
-     repo = pname;
--    rev = "96f4fdf8d88ff3a120f3bc409a6a6487cdcbd55f";
--    sha256 = "sha256-WWsi7kmFEYES2BoNKIFF1+lKHJGP3hbTZ9o3eWp+EcE=";
-+    rev = "287b1e1abc98ef3f01d8530e0b428b58d8e77e96";
-+    sha256 = "sha256-1s7oBdOOkK6a3DKCZ70dAilFzlzrURwhx+MRTmOPWJE=";
-   };
- 
-   nativeBuildInputs = [ cmake ninja pkg-config extra-cmake-modules wrapQtAppsHook qttools ];
-@@ -45,7 +45,7 @@ mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
--    #"-DUSE_DRMKMS=ON" # Broken in combination with Wayland, https://github.com/stenzek/duckstation/issues/2630
-+    "-DUSE_DRMKMS=ON" # Broken in combination with Wayland, https://github.com/stenzek/duckstation/issues/2630
-     "-DUSE_WAYLAND=ON"
-   ];
- 
+This library now works with both Python 2.7 and Python 3.9 (did simple tests with both versions)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143758
+base-commit: ccdaa135c6cea9c4f22647b3b97a7457513ec637
