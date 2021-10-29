@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swagger-codegen3: 3.0.25 -> 3.0.29
-Date: Fri, 29 Oct 2021 09:20:35 +0000
-Message-ID: <143488.merged.1635499235@nixpkgs.nixlore.dev>
-In-Reply-To: <143488@nixpkgs.nixlore.dev>
-References: <143488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roswell: 21.06.14.110 -> 21.10.14.111
+Date: Fri, 29 Oct 2021 09:29:14 +0000
+Message-ID: <143500.c954593304@nixpkgs.nixlore.dev>
+In-Reply-To: <143500@nixpkgs.nixlore.dev>
+References: <143500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143488
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143500#issuecomment-954593304
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 594e35cc4696d207d0c0b31f3c04a63790adab3b.
+tested, LGTM
