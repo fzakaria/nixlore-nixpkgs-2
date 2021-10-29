@@ -1,38 +1,39 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Simon Bruder" <simon@sbruder.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtw89: unstable-2021-07-03 -> unstable-2021-10-21
-Date: Fri, 29 Oct 2021 13:10:59 +0000
-Message-ID: <143655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtw89: unstable-2021-07-03 -> unstable-2021-10-21
+Date: Fri, 29 Oct 2021 13:11:00 +0000
+Message-ID: <143655.patch.b417826250bd@nixpkgs.nixlore.dev>
+In-Reply-To: <143655@nixpkgs.nixlore.dev>
+References: <143655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143655/commits/b417826250bd0357271ec8466084e578edb576fa
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to the newest version adds IPv6 support.
-
-I tested this on a RTL8852AX on a ThinkPad P14s AMD Gen 2.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143655
-base-commit: 5195af24da5b5099db5dae8e3fc4350004e828df
+ pkgs/os-specific/linux/rtw89/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtw89/default.nix b/pkgs/os-specific/linux/rtw89/default.nix
+index 86ca72c537cf..6b0f06c5bdc4 100644
+--- a/pkgs/os-specific/linux/rtw89/default.nix
++++ b/pkgs/os-specific/linux/rtw89/default.nix
+@@ -5,13 +5,13 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "rtw89";
+-  version = "unstable-2021-07-03";
++  version = "unstable-2021-10-21";
+ 
+   src = fetchFromGitHub {
+     owner = "lwfinger";
+     repo = "rtw89";
+-    rev = "cebafc6dc839e66c725b92c0fabf131bc908f607";
+-    sha256 = "1vw67a423gajpzd5d51bxnja1qpppx9x5ii2vcfkj6cbnqwr83af";
++    rev = "0684157cba90e36bff5bc61a59e7e87c359b5e5c";
++    sha256 = "0cvawyi1ksw9xkr8pzwipsl7b8hnmrb17w5cblyicwih8fqaw632";
+   };
+ 
+   makeFlags = [ "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build" ];
