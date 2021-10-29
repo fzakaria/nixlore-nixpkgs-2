@@ -1,37 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mwdblib: 3.4.0 -> 3.4.1
-Date: Fri, 29 Oct 2021 16:36:14 +0000
-Message-ID: <143697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mwdblib: 3.4.0 -> 3.4.1
+Date: Fri, 29 Oct 2021 16:36:15 +0000
+Message-ID: <143697.patch.c33668ccd278@nixpkgs.nixlore.dev>
+In-Reply-To: <143697@nixpkgs.nixlore.dev>
+References: <143697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143697/commits/c33668ccd278f95d84a3a7de81d0104619ac2ad8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.4.1
-
-Change log: https://github.com/CERT-Polska/mwdblib/releases/tag/v3.4.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143697
-base-commit: 12faa881f8f10cc44386ed3fe7d57e597055d463
+ pkgs/development/python-modules/mwdblib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mwdblib/default.nix b/pkgs/development/python-modules/mwdblib/default.nix
+index e73cf06194fe..53ca11459efe 100644
+--- a/pkgs/development/python-modules/mwdblib/default.nix
++++ b/pkgs/development/python-modules/mwdblib/default.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "mwdblib";
+-  version = "3.4.0";
++  version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "CERT-Polska";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0dbdmps4a3mav02m4h37bj2bw8pg6h52yf3gpdkhi3k9hl9f942h";
++    sha256 = "sha256-jCtK3Fk725EaA26GG6j6xqEMFH4Qq92QWrJ7sxcWRaY=";
+   };
+ 
+   propagatedBuildInputs = [
