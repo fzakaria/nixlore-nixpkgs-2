@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adoptopenjdk-icedtea-web: 1.8.7 -> 1.8.8
-Date: Fri, 29 Oct 2021 00:45:16 +0000
-Message-ID: <143511.patch.709b16cd25e3@nixpkgs.nixlore.dev>
-In-Reply-To: <143511@nixpkgs.nixlore.dev>
-References: <143511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix /bin/coursier references
+Date: Fri, 29 Oct 2021 00:49:12 +0000
+Message-ID: <143512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143511/commits/709b16cd25e35a85287379bc3d8ffcda3b47db09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143512
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/adoptopenjdk-icedtea-web/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After https://github.com/NixOS/nixpkgs/pull/142254 coursier provides its
+binary as /bin/cs rather than /bin/coursier
 
-diff --git a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
-index 88aa7f306691..26f7d9138cc3 100644
---- a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
-+++ b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "adoptopenjdk-icedtea-web";
- 
--  version = "1.8.7";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "AdoptOpenJDK";
-     repo = "IcedTea-Web";
-     rev = "icedtea-web-${version}";
--    sha256 = "sha256-XY6S1IvDqPxkYgFs7kB9AR0zQ4n3COVbS2lUT5mhTVc=";
-+    sha256 = "sha256-hpEVWG9ltNDL/0EFJjgQRRce+BLcCO4ZERULYZxyC1o=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config bc ];
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143512
+base-commit: 83fdaff9f71276d8e0b93263e2e05e1079cbabdb
