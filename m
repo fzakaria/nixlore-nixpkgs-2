@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qjackctl: 0.9.4 -> 0.9.5
-Date: Fri, 29 Oct 2021 07:13:24 +0000
-Message-ID: <143591.patch.ccc720b698c1@nixpkgs.nixlore.dev>
-In-Reply-To: <143591@nixpkgs.nixlore.dev>
-References: <143591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bupstash: 0.10.2 -> 0.10.3
+Date: Fri, 29 Oct 2021 07:15:39 +0000
+Message-ID: <143561.merged.1635491739@nixpkgs.nixlore.dev>
+In-Reply-To: <143561@nixpkgs.nixlore.dev>
+References: <143561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143591/commits/ccc720b698c1bd5f7533408b112a826df9787e48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143561
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qjackctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
-index 7d1ec9f99783..1d5edf892cb7 100644
---- a/pkgs/applications/audio/qjackctl/default.nix
-+++ b/pkgs/applications/audio/qjackctl/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- mkDerivation rec {
--  version = "0.9.4";
-+  version = "0.9.5";
-   pname = "qjackctl";
- 
-   # some dependencies such as killall have to be installed additionally
-@@ -14,7 +14,7 @@ mkDerivation rec {
-     owner = "rncbc";
-     repo = "qjackctl";
-     rev = "${pname}_${lib.replaceChars ["."] ["_"] version}";
--    sha256 = "sha256-eZKrPQ07Z3pF5dArZ4QSclrRCaPHpPb8S5HANLUS9MM=";
-+    sha256 = "sha256-20oy3R0gbVXO3Da80cTYXu+BG8OfVNRLtAwHk8nRFJk=";
-   };
- 
-   buildInputs = [
+Merged into master as b5fd5b27beac2aebba78dc9fcd9cb9557dc99335.
