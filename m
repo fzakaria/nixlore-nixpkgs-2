@@ -1,19 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b3sum: 1.0.0 -> 1.1.0
-Date: Fri, 29 Oct 2021 02:27:08 +0000
-Message-ID: <143530.r792571663@nixpkgs.nixlore.dev>
-In-Reply-To: <143530@nixpkgs.nixlore.dev>
-References: <143530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-http: 0.6.7 -> 0.6.8
+Date: Fri, 29 Oct 2021 02:28:01 +0000
+Message-ID: <143523.r792571973@nixpkgs.nixlore.dev>
+In-Reply-To: <143523@nixpkgs.nixlore.dev>
+References: <143523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143530#pullrequestreview-792571663
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143523#pullrequestreview-792571973
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This builds and runs fine on x86_64 NixOS 21.11-pre here.
+Upstream diff LGTM
 
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
