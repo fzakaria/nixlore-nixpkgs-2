@@ -1,35 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s3backer: 1.6.2 -> 1.6.3
-Date: Fri, 29 Oct 2021 03:18:23 +0000
-Message-ID: <143546.patch.ecacdde7cfcb@nixpkgs.nixlore.dev>
-In-Reply-To: <143546@nixpkgs.nixlore.dev>
-References: <143546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tintin: 2.02.11 -> 2.02.12
+Date: Fri, 29 Oct 2021 03:19:08 +0000
+Message-ID: <143351.c954398285@nixpkgs.nixlore.dev>
+In-Reply-To: <143351@nixpkgs.nixlore.dev>
+References: <143351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143546/commits/ecacdde7cfcb837a444a98076878ae17f8c1a4e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143351#issuecomment-954398285
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/s3backer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+![2021-10-29 11-17-08 的屏幕截图](https://user-images.githubusercontent.com/20080233/139370048-1a33e193-2ff7-4e13-89a4-df43ccb0f4ec.png)
 
-diff --git a/pkgs/tools/filesystems/s3backer/default.nix b/pkgs/tools/filesystems/s3backer/default.nix
-index 35d0b7af0736..d0a1e0916367 100644
---- a/pkgs/tools/filesystems/s3backer/default.nix
-+++ b/pkgs/tools/filesystems/s3backer/default.nix
-@@ -4,10 +4,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s3backer";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-b64EEES7gO9s24hk3sZMd9guEhJNfc3DV4/NnBIcJYw=";
-+    sha256 = "sha256-DOf+kpflDd2U1nXDLKYts/yf121CrBFIBI47OQa5XBs=";
-     rev = version;
-     repo = "s3backer";
-     owner = "archiecobbs";
+https://tintin.mudhalla.net/news.php
+https://github.com/scandum/tintin/compare/2.02.11...2.02.12
+
+Looks fine on x86_64 NixOS, did not test further. Maintainer has retired.
