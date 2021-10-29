@@ -1,34 +1,46 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bats: 1.4.1 -> 1.5.0
-Date: Fri, 29 Oct 2021 08:26:58 +0000
-Message-ID: <143606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bats: 1.4.1 -> 1.5.0
+Date: Fri, 29 Oct 2021 08:26:59 +0000
+Message-ID: <143606.patch.b40d30f92d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <143606@nixpkgs.nixlore.dev>
+References: <143606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143606/commits/b40d30f92d0f887c62e8baea678b059b6732a50a
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143606
-base-commit: b97f9d4e0340095f236c2416467b018f0d9ac314
+ pkgs/development/interpreters/bats/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/bats/default.nix b/pkgs/development/interpreters/bats/default.nix
+index 7a6f62a55c89..1412985a247e 100644
+--- a/pkgs/development/interpreters/bats/default.nix
++++ b/pkgs/development/interpreters/bats/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, lib, fetchzip, bash, makeWrapper, coreutils, gnugrep, doCheck ? true }:
++{ stdenv, lib, fetchzip, bash, makeWrapper, coreutils, gnugrep, ncurses, doCheck ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bats";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/bats-core/bats-core/archive/v${version}.tar.gz";
+-    hash = "sha256-bGZXjq6zG9MJgDccpVYATsgYhhb1Zf7Deoa/DoSv8QE=";
++    hash = "sha256-MEkMi2w8G9FZhE3JvzzbqObcErQ9WFXy5mtKwQOoxbk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   inherit doCheck;
++  checkInputs = [ ncurses ];
+   checkPhase = ''
+     # TODO: cut if https://github.com/bats-core/bats-core/issues/418 allows
+     sed -i '/test works even if PATH is reset/a skip' test/bats.bats
