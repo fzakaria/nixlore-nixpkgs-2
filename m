@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stdenv: add sparc64 cross-compilation support
-Date: Fri, 29 Oct 2021 11:23:26 +0000
-Message-ID: <141451.c954664807@nixpkgs.nixlore.dev>
-In-Reply-To: <141451@nixpkgs.nixlore.dev>
-References: <141451@nixpkgs.nixlore.dev>
+Subject: Re: Update libreoffice-fresh to 7.2.2
+Date: Fri, 29 Oct 2021 11:41:00 +0000
+Message-ID: <141256.c954674542@nixpkgs.nixlore.dev>
+In-Reply-To: <141256@nixpkgs.nixlore.dev>
+References: <141256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141451#issuecomment-954664807
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141256#issuecomment-954674542
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is GTG apart from the flake.nix change, right?  Could we just drop that for now, merge this, and have a separate PR for that change where it might be easier to get the attention of flakes experts?
+https://github.com/NixOS/nixpkgs/pull/143643
