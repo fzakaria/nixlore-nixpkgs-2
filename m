@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handbrake: 1.3.3 -> 1.4.2
-Date: Fri, 29 Oct 2021 13:31:53 +0000
-Message-ID: <143654.rc739236287@nixpkgs.nixlore.dev>
-In-Reply-To: <143654.patch.47e826ea805a@nixpkgs.nixlore.dev>
-References: <143654@nixpkgs.nixlore.dev> <143654.patch.47e826ea805a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writers: fix writeHaskell* for darwin, bintools-related cleanup
+Date: Fri, 29 Oct 2021 13:32:18 +0000
+Message-ID: <143629.rc739236665@nixpkgs.nixlore.dev>
+In-Reply-To: <143629.patch.b1197ac729ad@nixpkgs.nixlore.dev>
+References: <143629@nixpkgs.nixlore.dev> <143629.patch.b1197ac729ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143654#discussion_r739236287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143629#discussion_r739236665
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-> @@ -149,7 +220,7 @@ _EOF
->        CLI - `HandbrakeCLI`
->        GTK GUI - `ghb`
->      '';
-> -    license = licenses.gpl2;
-> +    license = licenses.gpl2Only;
->      maintainers = with maintainers; [ Anton-Latukha wmertens ];
+> diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+> @@ -77,7 +77,11 @@ rec {
+> [...]
+>        ${compileScript}
+>        ${lib.optionalString strip
+> -         "${pkgs.binutils-unwrapped}/bin/strip --strip-unneeded $out"}
+> +          "${lib.getBin buildPackages.bintools-unwrapped}/bin/${buildPackages.bintools-unwrapped.targetPrefix}strip -S $out"}
+> +      # Sometimes binaries produced for darwin (e. g. by GHC) won't be valid
+> +      # mach-o executables from the get-go, but need to be corrected somehow
+> +      # which is done by fixupPhase.
+> +      ${lib.optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin "fixupPhase"}
 
-Maybe add yourself here.
+Shouldn't `fixupPhase` always run, on linux as well? It reduces closure size via `rpath` iirc.
