@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] treewide: fix cffi-related cross-compilation
-Date: Fri, 29 Oct 2021 19:01:28 +0000
-Message-ID: <142301.c954979204@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 19:38:00 +0000
+Message-ID: <142301.c955002563@nixpkgs.nixlore.dev>
 In-Reply-To: <142301@nixpkgs.nixlore.dev>
 References: <142301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-954979204
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142301#issuecomment-955002563
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized an issue with the tracking issue, most of the build failures are because of non-python and non-cffi related dependencies. It's to little use, to list those, since we already know that tons and tons of packages don't cross compile.
+Tracking _all_ packages that don't cross-compile is not very useful indeed, no. So maybe it's better to get this in and work futher on whatever you prefer, rather than tracking lots of packages you've no particular interest in.
