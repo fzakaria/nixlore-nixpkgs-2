@@ -1,56 +1,47 @@
-From: "figsoda" <figsoda@pm.me>
+From: "5A4B48" <hunsaker@ucar.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] statix: 0.3.4 -> 0.3.5
-Date: Fri, 29 Oct 2021 15:32:42 +0000
-Message-ID: <143683.patch.946f55cc0475@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] synergy: 1.13.1.41 -> 1.14.1.32
+Date: Fri, 29 Oct 2021 15:32:43 +0000
+Message-ID: <143683.patch.a14c8461d6f8@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/946f55cc0475c2a0979ba7a751abc84d4d21375d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/a14c8461d6f8df5dfb97de72402bbda88beb36f2
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+added packages  suggested by flexagoon, reaching out to see how they got the sha256 hash before updating that.
 ---
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- pkgs/tools/nix/statix/default.nix   | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/synergy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index bf79e1dc25de..bcee983811de 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -535,7 +535,7 @@ self: super: {
-     postPatch = ''
-       # check that version is up to date
-       grep 'pname = "statix-vim"' -A 1 flake.nix \
--        | grep -F 'version = "${version}"' flake.nix
-+        | grep -F 'version = "${version}"'
+diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
+index 890383449247..c8223a7a16ef 100644
+--- a/pkgs/applications/misc/synergy/default.nix
++++ b/pkgs/applications/misc/synergy/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchpatch, fetchFromGitHub, cmake, openssl, qttools
++{ stdenv, lib, fetchpatch, fetchFromGitHub, cmake, openssl, pkg-config, gdk-pixbuf, libnotify, qttools
+ , ApplicationServices, Carbon, Cocoa, CoreServices, ScreenSaver
+ , xlibsWrapper, libX11, libXi, libXtst, libXrandr, xinput, avahi-compat
+ , withGUI ? true, wrapQtAppsHook }:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
  
-       cd vim-plugin
-       substituteInPlace ftplugin/nix.vim --replace statix ${statix}/bin/statix
-diff --git a/pkgs/tools/nix/statix/default.nix b/pkgs/tools/nix/statix/default.nix
-index fdecf36717aa..c78ace218c08 100644
---- a/pkgs/tools/nix/statix/default.nix
-+++ b/pkgs/tools/nix/statix/default.nix
-@@ -4,16 +4,16 @@ rustPlatform.buildRustPackage rec {
-   pname = "statix";
-   # also update version of the vim plugin in pkgs/misc/vim-plugins/overrides.nix
-   # the version can be found in flake.nix of the source code
--  version = "0.3.4";
-+  version = "0.3.5";
+   cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
  
-   src = fetchFromGitHub {
-     owner = "nerdypepper";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8xWtwa9ZtkcpWvLG2QS3jPlz2c+E5MjYWhZ/g5bjhkc=";
-+    sha256 = "sha256-vJvHmg6X/B6wQYjeX1FZC4MDGo0HkKbTmQH+l4tZAwg=";
-   };
+-  nativeBuildInputs = [ cmake ] ++ lib.optional withGUI wrapQtAppsHook;
++  nativeBuildInputs = [ cmake pkg-config ] ++ lib.optional withGUI wrapQtAppsHook;
  
--  cargoSha256 = "sha256-f8f5wJyK+q6zTfNiCRN89ptlSWfSnrzLyefTIpw5mts=";
-+  cargoSha256 = "sha256-OfLpnVe1QIjpjpD4ticG/7AxPGFMMjBWN3DdLZq6pA8=";
+   dontWrapQtApps = true;
  
-   cargoBuildFlags = lib.optionals withJson [ "--features" "json" ];
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     ApplicationServices Carbon Cocoa CoreServices ScreenSaver
+   ] ++ lib.optionals stdenv.isLinux [
+-    xlibsWrapper libX11 libXi libXtst libXrandr xinput avahi-compat
++    xlibsWrapper libX11 libXi libXtst libXrandr xinput avahi-compat gdk-pixbuf libnotify
+   ];
  
+   installPhase = ''
