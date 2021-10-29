@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.0.9 -> 1.0.10
-Date: Fri, 29 Oct 2021 09:31:22 +0000
-Message-ID: <143548.merged.1635499882@nixpkgs.nixlore.dev>
-In-Reply-To: <143548@nixpkgs.nixlore.dev>
-References: <143548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
+Date: Fri, 29 Oct 2021 09:36:21 +0000
+Message-ID: <143400.rc739085161@nixpkgs.nixlore.dev>
+In-Reply-To: <143400.rc738548167@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev> <143400.rc738548167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143548
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r739085161
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2ae9623d1d50abf4d7f45c187d106dd8d3ecc85.
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,30 +1,82 @@
+> [...]
+>    meta = with lib; {
+>      description = "API Support for your favorite torrent trackers";
+>      homepage = "https://github.com/Jackett/Jackett/";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+> -    platforms = platforms.all;
+> +    maintainers = with maintainers; [ edwtjo nyanloutre purcell flexagoon ];
+> +    platforms = with platforms; [ "x86_64-linux" "aarch64-linux" "armv7a-linux" "armv7l-linux" "x86_64-darwin" ];
+
+@SuperSandro2000
