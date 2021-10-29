@@ -1,15 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.21.0 -> 5.22.0
-Date: Fri, 29 Oct 2021 20:52:02 +0000
-Message-ID: <143458.merged.1635540722@nixpkgs.nixlore.dev>
-In-Reply-To: <143458@nixpkgs.nixlore.dev>
-References: <143458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: 5.0.0 -> 6.0.0
+Date: Fri, 29 Oct 2021 21:00:08 +0000
+Message-ID: <143422.rc739529022@nixpkgs.nixlore.dev>
+In-Reply-To: <143422.rc738866929@nixpkgs.nixlore.dev>
+References: <143422@nixpkgs.nixlore.dev> <143422.rc738866929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143458
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r739529022
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080ef1637dbd19a969a3353ce6fc304a5bcefcb8.
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -91,7 +91,7 @@ in stdenv.mkDerivation rec {
+>      "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
+>      "-DARROW_BUILD_TESTS=ON"
+>      "-DARROW_VERBOSE_THIRDPARTY_BUILD=ON"
+> -    "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
+> +    "-DARROW_DEPENDENCY_SOURCE=AUTO"
+
+Yup, giving it a shot now.
