@@ -1,22 +1,21 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland by default now on KDE (??) + clock broken
-Date: Fri, 29 Oct 2021 22:50:27 +0000
-Message-ID: <143272.c955088983@nixpkgs.nixlore.dev>
-In-Reply-To: <143272@nixpkgs.nixlore.dev>
-References: <143272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] qemu: fix CVE-2021-3527, CVE-2021-3682, CVE-2021-3713
+Date: Fri, 29 Oct 2021 23:36:17 +0000
+Message-ID: <143303.c955101300@nixpkgs.nixlore.dev>
+In-Reply-To: <143303@nixpkgs.nixlore.dev>
+References: <143303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-955088983
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143303#issuecomment-955101300
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By comparing `/proc/<pid>/environ` between `kwin_wayland{,_wrapper}`, exactly `TZDIR` is dropped when the wrapper running `kwin_wayland`, no other environment variable are added, removed or modified.
+Patches look sensible to me:
 
-`kwin_wayland` is wrapped to gain CAP_SYS_NICE,
-https://github.com/NixOS/nixpkgs/blob/b0d580340086409e6181643a37d82d834a164bf2/nixos/modules/services/x11/desktop-managers/plasma5.nix#L219-L225
+ - CVE-2021-3527 - patches two files that have barely changed since 6.0.0, stack to heap change shouldn't really have a visible effect beyond the function.
+ - CVE-2021-3682 - again barely any changes since 6.0.0, looks like a fairly obvious oversight in the original function.
+ - CVE-2021-3713 - zero changes to this file since 6.0.0, changes only reference fairly locally scoped definitions or symbols which are already used similarly elsewhere in the function.
 
-I'm not sure how the `security.wrappers` work, but simply removing this wrapper just fix the clock widget issue. But it's definitely not a good idea since `kwin_wayland` is expecting to be real time scheduled.
-
-cc @rnhmjoj
+~Still building for darwin.~ finished as I was typing that. `nixpkgs-review` happy, macos 10.15
