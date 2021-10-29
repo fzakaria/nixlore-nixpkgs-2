@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
-Date: Fri, 29 Oct 2021 13:51:57 +0000
-Message-ID: <143064.rc739252738@nixpkgs.nixlore.dev>
-In-Reply-To: <143064.patch.19fec7306e6f@nixpkgs.nixlore.dev>
-References: <143064@nixpkgs.nixlore.dev> <143064.patch.19fec7306e6f@nixpkgs.nixlore.dev>
+Date: Fri, 29 Oct 2021 13:54:28 +0000
+Message-ID: <143064.rc739254902@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc739252738@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc739252738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739252738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739254902
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit (statix) pname src meta;
 > +    version = "0.1.0";
 
-Why is that version different from the main version? Also I am afraid it will be most likely be forgotten on an update.
+It is only mentioned here as of right now: https://github.com/nerdypepper/statix/blob/246c69f8cfc74cf4c56fdaceaeb0562ed1f3dad5/flake.nix#L81
