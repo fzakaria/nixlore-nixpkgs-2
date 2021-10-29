@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: move nixos test to installCheck
-Date: Fri, 29 Oct 2021 15:55:36 +0000
-Message-ID: <143687.r793212936@nixpkgs.nixlore.dev>
-In-Reply-To: <143687@nixpkgs.nixlore.dev>
-References: <143687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stanza: init 1.3.0
+Date: Fri, 29 Oct 2021 16:03:09 +0000
+Message-ID: <143679.rc739362454@nixpkgs.nixlore.dev>
+In-Reply-To: <143679.patch.aa6463cae654@nixpkgs.nixlore.dev>
+References: <143679@nixpkgs.nixlore.dev> <143679.patch.aa6463cae654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143687#pullrequestreview-793212936
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143679#discussion_r739362454
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    protobuf
+> +    requests
+> +    six
+> +    pytorch
+> +    tqdm
+> +  ];
+> +
+> +  doCheck = false;
 
-I think it is preferable here to define the test in `passthru.tests`. That way, the test is only ran when you want to (and here by ofborg), instead of forcing to download a 23 MB file.
+please add a comment why tests are disabled
