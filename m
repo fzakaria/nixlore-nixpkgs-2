@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-cloud-sdk: move nixos test to installCheck
-Date: Fri, 29 Oct 2021 15:39:40 +0000
-Message-ID: <143375.r793185915@nixpkgs.nixlore.dev>
-In-Reply-To: <143375@nixpkgs.nixlore.dev>
-References: <143375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: build in Cherryview pinctrl driver
+Date: Fri, 29 Oct 2021 16:05:19 +0000
+Message-ID: <143252.c954863880@nixpkgs.nixlore.dev>
+In-Reply-To: <143252@nixpkgs.nixlore.dev>
+References: <143252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143375#pullrequestreview-793185915
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143252#issuecomment-954863880
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please merge when ofborg for Linux is green
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It would be nice to test before merging that this really fixes (by itself) the issue on that HW.
