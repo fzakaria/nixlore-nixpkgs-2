@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: 4.16 -> 4.17
-Date: Fri, 29 Oct 2021 07:58:20 +0000
-Message-ID: <143424.merged.1635494300@nixpkgs.nixlore.dev>
-In-Reply-To: <143424@nixpkgs.nixlore.dev>
-References: <143424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: 2.84 -> 2.85
+Date: Fri, 29 Oct 2021 08:03:45 +0000
+Message-ID: <143407.r792737466@nixpkgs.nixlore.dev>
+In-Reply-To: <143407@nixpkgs.nixlore.dev>
+References: <143407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143424
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143407#pullrequestreview-792737466
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a990ee4aaf586c504c3883bbfde7ea8bb524886.
+Approved.
+
+![屏幕截图 2021-10-29 16 02 16](https://user-images.githubusercontent.com/20080233/139398440-b8239cb2-e729-4993-bbf2-d1ec39df1a17.png)
+
+https://www.tixati.com/news/
+
+Launches on x86_64 NixOS.
+
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
