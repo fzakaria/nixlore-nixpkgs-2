@@ -1,25 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssldump: enable on darwin
-Date: Fri, 29 Oct 2021 18:41:48 +0000
-Message-ID: <143670.c954967778@nixpkgs.nixlore.dev>
-In-Reply-To: <143670@nixpkgs.nixlore.dev>
-References: <143670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python3Packages.jedi: fix tests for darwin
+Date: Fri, 29 Oct 2021 18:42:09 +0000
+Message-ID: <143716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143670#issuecomment-954967778
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143716
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, due to an unknown script error.
+###### Motivation for this change
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-143670-to-release-21.05 origin/release-21.05
-cd .worktree/backport-143670-to-release-21.05
-git checkout -b backport-143670-to-release-21.05
-ancref=$(git merge-base ad5aba1e1e46c9e78ef7d67cda50ae5eb32afff2 f84cf9b4add986190650676930bc02d20493f5d1)
-git cherry-pick -x $ancref..f84cf9b4add986190650676930bc02d20493f5d1
-```
+stabilize #141684
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143716
+base-commit: 6317a19147f759a91e0cc37a236f1a070357a966
