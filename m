@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05: gitlab-runner is out of date with gitlab version
-Date: Fri, 29 Oct 2021 14:32:03 +0000
-Message-ID: <143170.c954793283@nixpkgs.nixlore.dev>
-In-Reply-To: <143170@nixpkgs.nixlore.dev>
-References: <143170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix /bin/coursier references
+Date: Fri, 29 Oct 2021 14:33:34 +0000
+Message-ID: <143512.merged.1635518014@nixpkgs.nixlore.dev>
+In-Reply-To: <143512@nixpkgs.nixlore.dev>
+References: <143512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143170#issuecomment-954793283
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143512
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka I might make sense to also update gitlab-runner, whenever there is a backport of a new gitlab version. Especially if the backport is a major version bump. How is the backport of gitlab managed?
+Merged into master as 87695e30bb82efb77814fb8cd4e063e240797af9.
