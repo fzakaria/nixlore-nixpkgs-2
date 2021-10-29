@@ -1,47 +1,38 @@
-From: "5A4B48" <hunsaker@ucar.edu>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Fri, 29 Oct 2021 15:32:43 +0000
-Message-ID: <143683.patch.a14c8461d6f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] dbeaver: 21.2.3 -> 21.2.4
+Date: Fri, 29 Oct 2021 15:32:44 +0000
+Message-ID: <143683.patch.edfa1714bb21@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/a14c8461d6f8df5dfb97de72402bbda88beb36f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/edfa1714bb21fb672c3325247a44255363408434
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added packages  suggested by flexagoon, reaching out to see how they got the sha256 hash before updating that.
 ---
- pkgs/applications/misc/synergy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/dbeaver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-index 890383449247..c8223a7a16ef 100644
---- a/pkgs/applications/misc/synergy/default.nix
-+++ b/pkgs/applications/misc/synergy/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchpatch, fetchFromGitHub, cmake, openssl, qttools
-+{ stdenv, lib, fetchpatch, fetchFromGitHub, cmake, openssl, pkg-config, gdk-pixbuf, libnotify, qttools
- , ApplicationServices, Carbon, Cocoa, CoreServices, ScreenSaver
- , xlibsWrapper, libX11, libXi, libXtst, libXrandr, xinput, avahi-compat
- , withGUI ? true, wrapQtAppsHook }:
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 1fec32d9f70e..f7782d0a577c 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -18,13 +18,13 @@
  
-   cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
+ stdenv.mkDerivation rec {
+   pname = "dbeaver";
+-  version = "21.2.3"; # When updating also update fetchedMavenDeps.sha256
++  version = "21.2.4"; # When updating also update fetchedMavenDeps.sha256
  
--  nativeBuildInputs = [ cmake ] ++ lib.optional withGUI wrapQtAppsHook;
-+  nativeBuildInputs = [ cmake pkg-config ] ++ lib.optional withGUI wrapQtAppsHook;
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "0xu/uMMloCUuhKs392kn6qJzlobDNuvwlHGdS/gGAB8=";
++    sha256 = "BPcTj2YIGyP3g4qrQlDp13lziJwSUt0Zn00CayDku9g=";
+   };
  
-   dontWrapQtApps = true;
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals stdenv.isDarwin [
-     ApplicationServices Carbon Cocoa CoreServices ScreenSaver
-   ] ++ lib.optionals stdenv.isLinux [
--    xlibsWrapper libX11 libXi libXtst libXrandr xinput avahi-compat
-+    xlibsWrapper libX11 libXi libXtst libXrandr xinput avahi-compat gdk-pixbuf libnotify
-   ];
- 
-   installPhase = ''
+   fetchedMavenDeps = stdenv.mkDerivation {
