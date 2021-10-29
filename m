@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] b3sum: 1.0.0 -> 1.1.0
+Subject: [PATCH 1/1] scsh: 0.7pre -> 0.7
 Date: Fri, 29 Oct 2021 02:13:57 +0000
-Message-ID: <143530.patch.b2018e825913@nixpkgs.nixlore.dev>
-In-Reply-To: <143530@nixpkgs.nixlore.dev>
-References: <143530@nixpkgs.nixlore.dev>
+Message-ID: <143531.patch.c50cb9725e17@nixpkgs.nixlore.dev>
+In-Reply-To: <143531@nixpkgs.nixlore.dev>
+References: <143531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143530/commits/b2018e825913082c702e01af7a0aabf4eac3e944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143531/commits/c50cb9725e177b19981cca2ec7ecfff597fef1b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/b3sum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/scsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/b3sum/default.nix b/pkgs/tools/security/b3sum/default.nix
-index 9238ba06b1f5..9c6dca07194b 100644
---- a/pkgs/tools/security/b3sum/default.nix
-+++ b/pkgs/tools/security/b3sum/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/interpreters/scsh/default.nix b/pkgs/development/interpreters/scsh/default.nix
+index ce44624497da..88175dda2f3a 100644
+--- a/pkgs/development/interpreters/scsh/default.nix
++++ b/pkgs/development/interpreters/scsh/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "b3sum";
--  version = "1.0.0";
-+  version = "1.1.0";
+ stdenv.mkDerivation {
+   pname = "scsh";
+-  version = "0.7pre";
++  version = "0.7";
  
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-eWsvCpMG3iWB2cYIKaaP6h9QwKQQrpFNliHTqBtdzVw=";
-+    sha256 = "sha256-x5gdJLcRMnmd0VLbV8cU9vrA6Ef7GysTh25bXnw6tsE=";
+   src = fetchgit {
+     url = "git://github.com/scheme/scsh.git";
+     rev = "f99b8c5293628cfeaeb792019072e3a96841104f";
+     fetchSubmodules = true;
+-    sha256 = "0ci2h9hhv8pl12sdyl2qwal3dhmd7zgm1pjnmd4kg8r1hnm6vidx";
++    sha256 = "sha256-vcVtqoUhozdJq1beUN8/rcI2qOJYUN+0CPSiDWGCIjI=";
    };
  
--  cargoSha256 = "sha256-YglKiEz/D5+Dz6CIzWIpoc33bhMSdGTM4MP/uJCxe7E=";
-+  cargoSha256 = "sha256-+JVivP4Kppb+AoVq4XhXp4k8Hb+e9uX4u5n8KXp0kfk=";
- 
-   meta = {
-     description = "BLAKE3 cryptographic hash function";
+   nativeBuildInputs = [ autoreconfHook ];
