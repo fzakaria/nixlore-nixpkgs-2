@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
-Date: Fri, 29 Oct 2021 14:26:35 +0000
-Message-ID: <143525.rc739281183@nixpkgs.nixlore.dev>
-In-Reply-To: <143525.patch.4d8d026e15e2@nixpkgs.nixlore.dev>
-References: <143525@nixpkgs.nixlore.dev> <143525.patch.4d8d026e15e2@nixpkgs.nixlore.dev>
+Subject: Re: 21.05: gitlab-runner is out of date with gitlab version
+Date: Fri, 29 Oct 2021 14:32:03 +0000
+Message-ID: <143170.c954793283@nixpkgs.nixlore.dev>
+In-Reply-To: <143170@nixpkgs.nixlore.dev>
+References: <143170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r739281183
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143170#issuecomment-954793283
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchaudio/bin.nix b/pkgs/development/python-modules/torchaudio/bin.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  unsupported = throw "Unsupported system";
-> +  version = "0.10.0";
-> +in buildPythonPackage {
-> +  inherit version;
-> +
-> +  pname = "torchaudio";
-> +
-> +  format = "wheel";
-
-was the sdist build attempted?
-
-wheels are discouraged unless there is an outstanding reason to do so.
+@yu-re-ka I might make sense to also update gitlab-runner, whenever there is a backport of a new gitlab version. Especially if the backport is a major version bump. How is the backport of gitlab managed?
