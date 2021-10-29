@@ -1,72 +1,47 @@
-From: "Raymond Gauthier" <jraygauthier@gmail.com>
+From: "Maas Lalani" <maaslalani0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nxpmicro-mfgtools: 1.4.72 -> 1.4.165
-Date: Fri, 29 Oct 2021 15:32:58 +0000
-Message-ID: <143683.patch.3a912b2cac2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] slides: 0.6.2 -> 0.7.2
+Date: Fri, 29 Oct 2021 15:32:59 +0000
+Message-ID: <143683.patch.9b51266f85a7@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/3a912b2cac2c934bca903f3c995e57ef514230ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/9b51266f85a7da4ae727eef0877b8ff3c766d520
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also:
-
- -  Add support for provided bash completions.
- -  Add myself as maintainer.
 ---
- .../tools/misc/nxpmicro-mfgtools/default.nix          | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/slides/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-index 8b603fbc5ce5..63f42ffe07cc 100644
---- a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-+++ b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
-@@ -3,6 +3,7 @@
- , cmake
- , pkg-config
- , bzip2
-+, installShellFiles
- , libusb1
- , libzip
- , openssl
-@@ -10,16 +11,16 @@
+diff --git a/pkgs/applications/misc/slides/default.nix b/pkgs/applications/misc/slides/default.nix
+index 23605f683a78..a7c0f6f7047f 100644
+--- a/pkgs/applications/misc/slides/default.nix
++++ b/pkgs/applications/misc/slides/default.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "nxpmicro-mfgtools";
--  version = "1.4.72";
-+  version = "1.4.165";
+ buildGoModule rec {
+   pname = "slides";
+-  version = "0.6.2";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
-     owner = "NXPmicro";
-     repo = "mfgtools";
-     rev = "uuu_${version}";
--    sha256 = "1s3wlz4yb2p8by5p66vr0z72n84mxkrmda63x9yr6pinqinsyrvv";
-+    sha256 = "0k309lp27d4k6x4qq0badbk8i47xsc6f3fffz73650iyfs4hcniw";
+     owner = "maaslalani";
+     repo = "slides";
+     rev = "v${version}";
+-    sha256 = "sha256-D2ex9/XN5JMKwn+g1cB77UMquYW9NdTzhCCvVtTOBfU=";
++    sha256 = "02zdgn0pnjqharvmn9rww45yrja8dzww64s3fryxx4pm8g5km9nf";
    };
  
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+   checkInputs = [
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     go
+   ];
  
-   buildInputs = [ bzip2 libusb1 libzip openssl ];
+-  vendorSha256 = "sha256-pI5/1LJVP/ZH64Dy2rUoOXM21oqJ8KA0/L8ClGRb5UY=";
++  vendorSha256 = "06vb5xnss6ibgbsny6cadphfkzw8z3np5qgn3hp2wpf3hxgcnnvs";
  
-@@ -31,6 +32,8 @@ stdenv.mkDerivation rec {
-     $out/bin/uuu -udev > udev-rules 2>stderr.txt
-     rules_file="$(cat stderr.txt|grep '1: put above udev run into'|sed 's|^.*/||')"
-     install -D udev-rules "$out/lib/udev/rules.d/$rules_file"
-+    installShellCompletion --cmd uuu \
-+      --bash ../snap/local/bash-completion/universal-update-utility
-   '';
- 
-   meta = with lib; {
-@@ -48,7 +51,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/NXPmicro/mfgtools";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.bmilanov ];
-+    maintainers = with maintainers; [ bmilanov jraygauthier ];
-     platforms = platforms.all;
-   };
- }
+   ldflags = [
+     "-s"
