@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.32.3 -> 3.33.3
-Date: Fri, 29 Oct 2021 13:25:34 +0000
-Message-ID: <143559.merged.1635513934@nixpkgs.nixlore.dev>
-In-Reply-To: <143559@nixpkgs.nixlore.dev>
-References: <143559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyff: fix version output, install shell completions
+Date: Fri, 29 Oct 2021 13:27:00 +0000
+Message-ID: <143656.r793036653@nixpkgs.nixlore.dev>
+In-Reply-To: <143656@nixpkgs.nixlore.dev>
+References: <143656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143559
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143656#pullrequestreview-793036653
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d7e7114569a6d50070e400ff648beecbc89375.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
