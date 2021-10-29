@@ -1,34 +1,62 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python3-saml: 1.10.1 -> 1.12.0
-Date: Fri, 29 Oct 2021 04:40:59 +0000
-Message-ID: <143556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python3-saml: 1.10.1 -> 1.12.0
+Date: Fri, 29 Oct 2021 04:41:00 +0000
+Message-ID: <143556.patch.04e21b4b7bce@nixpkgs.nixlore.dev>
+In-Reply-To: <143556@nixpkgs.nixlore.dev>
+References: <143556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143556/commits/04e21b4b7bced135062f1a414277297648eb4107
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143556
-base-commit: 170183742fa5fafbecdc180a5aef11339677a13f
+ .../python-modules/python3-saml/default.nix   | 24 +++----------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python3-saml/default.nix b/pkgs/development/python-modules/python3-saml/default.nix
+index af57357d11c9..a21ee97eca5d 100644
+--- a/pkgs/development/python-modules/python3-saml/default.nix
++++ b/pkgs/development/python-modules/python3-saml/default.nix
+@@ -1,36 +1,18 @@
+-{ lib, fetchpatch, fetchFromGitHub, buildPythonPackage, isPy3k,
++{ lib, fetchFromGitHub, buildPythonPackage, isPy3k,
+ isodate, lxml, xmlsec, freezegun }:
+ 
+ buildPythonPackage rec {
+   pname = "python3-saml";
+-  version = "1.10.1";
++  version = "1.12.0";
+   disabled = !isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "onelogin";
+     repo = "python3-saml";
+     rev = "v${version}";
+-    sha256 = "1yk02xq90bm7p6k091av6gapb5h2ccxzgrbm03sj2x8h0wff9s8k";
++    sha256 = "sha256-VPUsjuo4FIes8ti0tkR0kT3J3RdUt1wtl4QEahVsc2c=";
+   };
+ 
+-  # Remove both patches on update
+-  patches = [
+-    # Remove the dependency on defusedxml
+-    #
+-    # This patch is already merged upstream and does not introduce any
+-    # functionality changes.
+-    (fetchpatch {
+-      url = "https://github.com/onelogin/python3-saml/commit/4b6c4b1f2ed3f6eab70ff4391e595b808ace168c.patch";
+-      sha256 = "sha256-KHyAoX3our3Rz2z4xo0lTBB1XOGuC3Pe+lUDCzK5WQI=";
+-    })
+-
+-    # Update expiry dates for test response XMLs
+-    (fetchpatch {
+-      url = "https://github.com/onelogin/python3-saml/commit/05611bbf6d7d8313adb9c77ff88a9210333ccc38.patch";
+-      sha256 = "sha256-62TwgCXDFYsZIAeqAysJRziMvhUVhGzta/C2wS3v4HY=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     isodate lxml xmlsec
+   ];
