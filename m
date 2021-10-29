@@ -1,31 +1,18 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "coderofsalvation" <coderofsalvation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmTools: Fix missing backing format in runInLinuxImage
-Date: Fri, 29 Oct 2021 14:11:58 +0000
-Message-ID: <143237.rc739269180@nixpkgs.nixlore.dev>
-In-Reply-To: <143237.rc738782538@nixpkgs.nixlore.dev>
-References: <143237@nixpkgs.nixlore.dev> <143237.rc738782538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searx: 1.0.0 -> 1.0.1
+Date: Fri, 29 Oct 2021 14:12:36 +0000
+Message-ID: <143121.c954778391@nixpkgs.nixlore.dev>
+In-Reply-To: <143121@nixpkgs.nixlore.dev>
+References: <143121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143237#discussion_r739269180
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143121#issuecomment-954778391
+X-GitHub-Login: coderofsalvation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
-> @@ -28,10 +28,10 @@ with vmTools;
-> [...]
->      src = patchelf.src;
-> -    diskImage = diskImages.ubuntu1204i386;
-> +    diskImage = diskImages.ubuntu1804i386;
-> +    diskImageFormat = "qcow2";
->      memSize = 512;
-> -    prePhases = [ sysInfoPhase ];
-> -    sysInfoPhase = ''
-> +    postHook = ''
-
-The attribute postHook is evaluated in runInLinuxImage:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/vm/default.nix#L402
-
-Can you recommend another attribute?
+I see, thanks for clearing that up (editing the module instead of the default.nix file).
+Then It'll probably be better to close this PR (I can't test with nixos, and I seem to scratch my own itch here, as I'm only using nix-shell as a docker-replacement to quickly run searx).
+I'll be fine updating the settings.yml locally on my systems.
+Thanks for all the help.
