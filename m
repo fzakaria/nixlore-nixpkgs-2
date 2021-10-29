@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnatcoll-core: 21.0.0 -> 22.0.0
-Date: Fri, 29 Oct 2021 18:25:00 +0000
-Message-ID: <143714.patch.b616cb5639f9@nixpkgs.nixlore.dev>
-In-Reply-To: <143714@nixpkgs.nixlore.dev>
-References: <143714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 1.9.1 -> 1.9.2
+Date: Fri, 29 Oct 2021 18:27:26 +0000
+Message-ID: <143701.r793341489@nixpkgs.nixlore.dev>
+In-Reply-To: <143701@nixpkgs.nixlore.dev>
+References: <143701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143714/commits/b616cb5639f99a68cfdc8cd8326f321531b31a4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143701#pullrequestreview-793341489
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ada/gnatcoll/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/ada/gnatcoll/core.nix b/pkgs/development/libraries/ada/gnatcoll/core.nix
-index f5f84342137e..15b9807763d1 100644
---- a/pkgs/development/libraries/ada/gnatcoll/core.nix
-+++ b/pkgs/development/libraries/ada/gnatcoll/core.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnatcoll-core";
--  version = "21.0.0";
-+  version = "22.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "AdaCore";
-     repo = "gnatcoll-core";
-     rev = "v${version}";
--    sha256 = "0jgs2299zfbr6jg5bxlhqizi60si2m8vw7zq6ns4yhr38qqdskqg";
-+    sha256 = "sha256-NMCqYHnesRghCMTHiXsI/YlXUA81gQy1Dve+ZW5Dwjo=";
-   };
- 
-   nativeBuildInputs = [
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on ARCHITECTURE
+
+Result of `nixpkgs-review pr 143701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gerbera
+
+Reviewed-by: flexagoon <flexagoon@users.noreply.github.com>
