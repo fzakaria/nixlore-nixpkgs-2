@@ -1,17 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smatch: 20120924 -> 20200608
-Date: Fri, 29 Oct 2021 04:46:56 +0000
-Message-ID: <143485.r792618651@nixpkgs.nixlore.dev>
-In-Reply-To: <143485@nixpkgs.nixlore.dev>
-References: <143485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Fri, 29 Oct 2021 04:52:36 +0000
+Message-ID: <143525.c954428556@nixpkgs.nixlore.dev>
+In-Reply-To: <143525@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143485#pullrequestreview-792618651
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#issuecomment-954428556
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Can confirm that libtorch-bin builds on darwin, and the install_name rewriting is correct (and much cleaner this way, thanks!)
 
-rev not updated.
+Not sure how to test, as I don't see any consumers of libtorch on the darwin side. But the darwin-specific changes LGTM
