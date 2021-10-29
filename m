@@ -1,17 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clpm: 0.3.6 -> 0.4.1
-Date: Fri, 29 Oct 2021 10:45:38 +0000
-Message-ID: <143163.c954642866@nixpkgs.nixlore.dev>
-In-Reply-To: <143163@nixpkgs.nixlore.dev>
-References: <143163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] coreutils: Disable SEEK_HOLE due to corruption
+Date: Fri, 29 Oct 2021 10:46:59 +0000
+Message-ID: <143097.c954643656@nixpkgs.nixlore.dev>
+In-Reply-To: <143097@nixpkgs.nixlore.dev>
+References: <143097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143163#issuecomment-954642866
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954643656
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I can see that it doesn't build on aarch64. It's because SBCL must be built with `linkable-runtime` feature which is said to be only supported by linux i686 and x86_64. 
-
-Should I set `platforms = [ "i686-linux" "x86_64-linux" ];` to only build on those platforms?
+Without looking at the code I assume that test would also need to be skipped like the other test.
