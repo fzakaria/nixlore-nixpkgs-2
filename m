@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roswell: 21.06.14.110 -> 21.10.14.111
-Date: Fri, 29 Oct 2021 09:48:21 +0000
-Message-ID: <143500.merged.1635500901@nixpkgs.nixlore.dev>
-In-Reply-To: <143500@nixpkgs.nixlore.dev>
-References: <143500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
+Date: Fri, 29 Oct 2021 09:54:23 +0000
+Message-ID: <143400.rc739097723@nixpkgs.nixlore.dev>
+In-Reply-To: <143400.rc738548167@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev> <143400.rc738548167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r739097723
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52373c093bda74a9120a1074fd2a466b51510c1e.
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,30 +1,82 @@
+> [...]
+>    meta = with lib; {
+>      description = "API Support for your favorite torrent trackers";
+>      homepage = "https://github.com/Jackett/Jackett/";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+> -    platforms = platforms.all;
+> +    maintainers = with maintainers; [ edwtjo nyanloutre purcell flexagoon ];
+> +    platforms = with platforms; [ "x86_64-linux" "aarch64-linux" "armv7a-linux" "armv7l-linux" "x86_64-darwin" ];
+
+> Are you sure that just specifying linux will be fine?
+
+We only have hydra support for those architectures and I am pretty confident that a lot of things are broken when you use any other platform. I am not against setting exact platforms but I don't think we should maintain a pretty detailed list. Being a bit vague here will probably save us from forgetting some platform in the end.
