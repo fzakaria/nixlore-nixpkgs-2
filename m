@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbs: 1.20.0 -> 1.20.1
-Date: Fri, 29 Oct 2021 06:22:37 +0000
-Message-ID: <143579.patch.f9b615c9ffa9@nixpkgs.nixlore.dev>
-In-Reply-To: <143579@nixpkgs.nixlore.dev>
-References: <143579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "makeRustPlatform: allow to easily override stdenv"
+Date: Fri, 29 Oct 2021 06:26:36 +0000
+Message-ID: <143580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143579/commits/f9b615c9ffa9141e3659e166c200fe57cfb23bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143580
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/qbs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit f17c3516fb298dc11890a358d25d0b652e7ac300.
 
-diff --git a/pkgs/development/tools/build-managers/qbs/default.nix b/pkgs/development/tools/build-managers/qbs/default.nix
-index 5d59478cdf49..502c5e638fff 100644
---- a/pkgs/development/tools/build-managers/qbs/default.nix
-+++ b/pkgs/development/tools/build-managers/qbs/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "qbs";
- 
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "qbs";
-     repo = "qbs";
-     rev = "v${version}";
--    sha256 = "sha256-gKabKjd8GT5eFmobUFK6IUQ+b8Jjn/Kr68i1fXgJS4Q=";
-+    sha256 = "sha256-tqpQ+TpcpD6o/7CtJOMfBQHGK0OX3pVhPHdpVHXplFs=";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+###### Motivation for this change
+c.f. #143461
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143580
+base-commit: f00a6fdb82d6bce7c821c15818c9a0642364d164
