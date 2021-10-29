@@ -1,91 +1,37 @@
-From: "yuu" <yuu@tutamail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.django-debug-toolbar: init at 3.2.2
-Date: Fri, 29 Oct 2021 15:32:11 +0000
-Message-ID: <143683.patch.ffc27bb0db8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python38Packages.google-re2: 0.2.20210901 -> 0.2.20211101
+Date: Fri, 29 Oct 2021 15:32:12 +0000
+Message-ID: <143683.patch.70e0d12fa638@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/ffc27bb0db8b3997b3c075504de95fa847866326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/70e0d12fa638abb47d62ba4d8ef96ea744d3956c
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-debug-toolbar/default.nix          | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-debug-toolbar/default.nix
+ pkgs/development/python-modules/google-re2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-new file mode 100644
-index 000000000000..68451cc8d8db
---- /dev/null
-+++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, fetchFromGitHub
-+, pythonOlder
-+, buildPythonPackage
-+, python
-+, django
-+, jinja2
-+, sqlparse
-+, html5lib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "django-debug-toolbar";
-+  version = "3.2.2";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1dgb3s449nasbnqd5xfikxrfhwwilwlgrw9nv4bfkapvkzpdszjk";
-+  };
-+
-+  propagatedBuildInputs = [
-+    django
-+    jinja2
-+    sqlparse
-+  ];
-+
-+  DB_BACKEND = "sqlite3";
-+  DB_NAME = ":memory:";
-+  TEST_ARGS = "tests";
-+  DJANGO_SETTINGS_MODULE = "tests.settings";
-+
-+  checkInputs = [
-+    html5lib
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m django test ${TEST_ARGS}
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    description = "Configurable set of panels that display debug information about the current request/response";
-+    homepage = "https://github.com/jazzband/django-debug-toolbar";
-+    changelog = "https://django-debug-toolbar.readthedocs.io/en/latest/changes.html";
-+    maintainers =  with lib.maintainers; [ yuu ];
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d00d957f7ce..cfba7d4fea71 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2040,6 +2040,8 @@ in {
+diff --git a/pkgs/development/python-modules/google-re2/default.nix b/pkgs/development/python-modules/google-re2/default.nix
+index 0e36328bd7a4..f61599d827cd 100644
+--- a/pkgs/development/python-modules/google-re2/default.nix
++++ b/pkgs/development/python-modules/google-re2/default.nix
+@@ -2,12 +2,12 @@
  
-   django-csp = callPackage ../development/python-modules/django-csp { };
+ buildPythonPackage rec {
+   pname = "google-re2";
+-  version = "0.2.20210901";
++  version = "0.2.20211101";
+   disabled = pythonOlder "3.6";
  
-+  django-debug-toolbar = callPackage ../development/python-modules/django-debug-toolbar { };
-+
-   django-discover-runner = callPackage ../development/python-modules/django-discover-runner { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "676fa9ee54e3fb70f290526fc0f4d78d1e5a4add701b5547494eaf7c68c72247";
++    sha256 = "305dc0f749c1abad51f8dc59b49b98a58dc06b976727f6b711c87c01944046d9";
+   };
  
-   django-dynamic-preferences = callPackage ../development/python-modules/django-dynamic-preferences { };
+   propagatedBuildInputs = [
