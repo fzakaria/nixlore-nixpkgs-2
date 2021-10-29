@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-blosc: 1.21.0 -> 1.21.1
-Date: Fri, 29 Oct 2021 05:07:09 +0000
-Message-ID: <143562.patch.e0404024178e@nixpkgs.nixlore.dev>
-In-Reply-To: <143562@nixpkgs.nixlore.dev>
-References: <143562@nixpkgs.nixlore.dev>
+Subject: arrow-cpp is broken
+Date: Fri, 29 Oct 2021 05:11:31 +0000
+Message-ID: <143563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143562/commits/e0404024178e42cdbeb304de0af806fe6326bb05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143563
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-blosc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It seems that all of a sudden a few dependencies are missing to `arrow-cpp`. As a start, I found the need to add `openssl`. The problem is with `libevent` which also makes the impression it's needed:
 
-diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
-index 6f59c96d2bc6..b03f3be904cb 100644
---- a/pkgs/development/libraries/c-blosc/default.nix
-+++ b/pkgs/development/libraries/c-blosc/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "c-blosc";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "Blosc";
-     repo = "c-blosc";
-     rev = "v${version}";
--    sha256 = "sha256-B8SFOc1oGgU5AGAbkqe5oz045H08TnymNAbzz2oOKoo=";
-+    sha256 = "sha256-6SKEyciwDOxcbO8chvmxrLCxLkc93zxo6eH0c/lRyT8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+CMake Error at /nix/store/m33sn6h5kgfbk3z4avwmgxam1dny07i0-cmake-3.21.2/share/cmake-3.21/Modules/CMakeFindDependencyMacro.cmake:47 (find_package):
+  By not providing "FindLibevent.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Libevent",
+  but CMake did not find one.
+
+  Could not find a package configuration file provided by "Libevent" with any
+  of the following names:
+
+    LibeventConfig.cmake
+    libevent-config.cmake
+
+  Add the installation prefix of "Libevent" to CMAKE_PREFIX_PATH or set
+  "Libevent_DIR" to a directory containing one of the above files.  If
+  "Libevent" provides a separate development package or SDK, be sure it has
+  been installed.
+Call Stack (most recent call first):
+  /nix/store/pqw4n75kz23qgi11nims4l0yqvdkjlhg-thrift-0.15.0/lib/cmake/thrift/ThriftConfig.cmake:84 (find_dependency)
+  cmake_modules/ThirdpartyToolchain.cmake:235 (find_package)
+  cmake_modules/ThirdpartyToolchain.cmake:1311 (resolve_dependency)
+  CMakeLists.txt:515 (include)
+```
+
+But our build of `libevent` doesn't provide cmake files. Building `libevent` with cmake instead of autoconf might help, but they don't use the cmake module `GNUInstallDirs` there which makes the transition harder.
+
+cc @tobim @veprbl (maintainers) and @cpcloud .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143563
