@@ -1,43 +1,31 @@
 From: "Jasper Woudenberg" <mail@jasperwoudenberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/yubikey-agent: start enabled agent on boot
-Date: Fri, 29 Oct 2021 21:10:30 +0000
-Message-ID: <143745.patch.4ceb33b982d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/yubikey-agent add maintainer jwoudenberg
+Date: Fri, 29 Oct 2021 21:10:31 +0000
+Message-ID: <143745.patch.810b3b5fcd26@nixpkgs.nixlore.dev>
 In-Reply-To: <143745@nixpkgs.nixlore.dev>
 References: <143745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143745/commits/4ceb33b982d71ca1cc593482efc04b64fa44353c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143745/commits/810b3b5fcd2632ca9d54f939f9abb4ceaf33e8bc
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a `wantedBy` clause to the user systemd service for
-yubikey-agent, to ensure an enabled agent is started on boot. This
-brings the behavior inline with existing documentation.
-
-If the user has selected a graphical pinentry program, then we need to
-wait for the graphical environment to exist before starting the
-yubikey-agent. I've found that if we start the agent earlier it will
-fail when we perform an ssh command later.
 ---
- nixos/modules/services/security/yubikey-agent.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/security/yubikey-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
-index 8a2f98d0412d..d85b6aae1a99 100644
+index d85b6aae1a99..8be2457e1e2f 100644
 --- a/nixos/modules/services/security/yubikey-agent.nix
 +++ b/nixos/modules/services/security/yubikey-agent.nix
-@@ -49,6 +49,12 @@ in
-     # yubikey-agent package
-     systemd.user.services.yubikey-agent = mkIf (pinentryFlavor != null) {
-       path = [ pkgs.pinentry.${pinentryFlavor} ];
-+      wantedBy = [
-+        (if pinentryFlavor == "tty" || pinentryFlavor == "curses" then
-+          "default.target"
-+        else
-+          "graphical-session.target")
-+      ];
-     };
+@@ -13,7 +13,7 @@ in
+ {
+   ###### interface
  
-     environment.extraInit = ''
+-  meta.maintainers = with maintainers; [ philandstuff rawkode ];
++  meta.maintainers = with maintainers; [ philandstuff rawkode jwoudenberg ];
+ 
+   options = {
+ 
