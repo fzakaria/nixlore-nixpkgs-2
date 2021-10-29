@@ -1,25 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
-Date: Fri, 29 Oct 2021 13:58:25 +0000
-Message-ID: <143064.rc739258148@nixpkgs.nixlore.dev>
-In-Reply-To: <143064.rc739252738@nixpkgs.nixlore.dev>
-References: <143064@nixpkgs.nixlore.dev> <143064.rc739252738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix /bin/coursier references
+Date: Fri, 29 Oct 2021 14:01:54 +0000
+Message-ID: <143512.r793076911@nixpkgs.nixlore.dev>
+In-Reply-To: <143512@nixpkgs.nixlore.dev>
+References: <143512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739258148
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143512#pullrequestreview-793076911
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -527,6 +528,17 @@ self: super: {
->      '';
->    });
->  
-> +  statix = buildVimPluginFrom2Nix {
-> +    inherit (statix) pname src meta;
-> +    version = "0.1.0";
+Approved.
 
-I guess we could put a comment so this question doesn't keep coming up?
-https://github.com/NixOS/nixpkgs/pull/143064#discussion_r738329039
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
