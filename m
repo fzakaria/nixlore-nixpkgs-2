@@ -1,17 +1,17 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of GitHub's CODEOWNERS feature (and replace it)
-Date: Fri, 29 Oct 2021 12:08:16 +0000
-Message-ID: <143441.c954690165@nixpkgs.nixlore.dev>
-In-Reply-To: <143441@nixpkgs.nixlore.dev>
-References: <143441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib.evalModules: Add extendModules and type to result
+Date: Fri, 29 Oct 2021 12:10:33 +0000
+Message-ID: <143207.c954691600@nixpkgs.nixlore.dev>
+In-Reply-To: <143207@nixpkgs.nixlore.dev>
+References: <143207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143441#issuecomment-954690165
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207#issuecomment-954691600
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wasn't the goal to not add more things to ofborg?
+`acme` test also works.
 
-I don't know of anything. OfBorg already handles review requests for package maintainers, so it makes sense to add this as a feature. But the actual matching code is pretty standalone, so it can be integrated either way. My prototypes will probably initially run on my account for testing.
+I've dug through the issues and PRs and found no surprises.
