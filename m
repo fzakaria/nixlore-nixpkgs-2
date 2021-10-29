@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] linux: changes for #140281
-Date: Fri, 29 Oct 2021 11:27:40 +0000
-Message-ID: <143466.merged.1635506860@nixpkgs.nixlore.dev>
-In-Reply-To: <143466@nixpkgs.nixlore.dev>
-References: <143466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_metals:_0.10.7_=E2=86=92_0.10.8?=
+Date: Fri, 29 Oct 2021 11:41:48 +0000
+Message-ID: <143510.c954674999@nixpkgs.nixlore.dev>
+In-Reply-To: <143510@nixpkgs.nixlore.dev>
+References: <143510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143466
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143510#issuecomment-954674999
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e5faf9d034d6b0407eb673c1492b73fd9a014300.
+/status needs_merger
