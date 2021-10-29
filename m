@@ -1,30 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Fri, 29 Oct 2021 14:08:47 +0000
-Message-ID: <142942.rc739266502@nixpkgs.nixlore.dev>
-In-Reply-To: <142942.patch.f7cfc8f31993@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev> <142942.patch.f7cfc8f31993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python39Packages.pyautogui: init at 0.9.53
+Date: Fri, 29 Oct 2021 14:10:49 +0000
+Message-ID: <142698.c954777021@nixpkgs.nixlore.dev>
+In-Reply-To: <142698@nixpkgs.nixlore.dev>
+References: <142698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#discussion_r739266502
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142698#issuecomment-954777021
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -101,8 +101,21 @@ let
-> [...]
-> +        # We override these to make it build deterministically.
-> +        # Very much inspired by what Debian did for reproducibility: https://salsa.debian.org/perl-team/interpreter/perl/blob/debian-5.26/debian/config.over
-> +        # other distro solutions
-> +        # https://github.com/bmwiedemann/openSUSE/blob/master/packages/p/perl/perl-reproducible.patch
-> +        # https://github.com/archlinux/svntogit-packages/blob/packages/perl/trunk/config.over
-> +        # A ticket has been opened upstream to possibly clean some of this up: https://rt.perl.org/Public/Bug/Display.html?id=133452
-> +        cat > config.over <<EOF
-> +        ${if stdenv.hostPlatform.isLinux then ''osvers="4.14.0"'' else "" }
+> > How do I deal with the fact that the import test only passes if I run in a GUI-enabled build environment?
+> 
+> Can we very easily mock it that the import passes? We only want to know if all packages are there, not if it actually works. For that we have tests.
 
-should this be removed or changed to be `osvers="gnulinux"`? 
-```suggestion
-        ${if stdenv.hostPlatform.isLinux then ''osvers="gnulinux"'' else "" }
-```
+Idk for real, the library expects to be in a graphical session on import time, I think I will just remove the import check from the derivation
