@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.69.0 -> 0.70.0
-Date: Fri, 29 Oct 2021 11:13:37 +0000
-Message-ID: <143635.patch.0dda9a3a5abe@nixpkgs.nixlore.dev>
-In-Reply-To: <143635@nixpkgs.nixlore.dev>
-References: <143635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khronos: 3.6.0 -> 3.6.1
+Date: Fri, 29 Oct 2021 11:17:53 +0000
+Message-ID: <143636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143635/commits/0dda9a3a5abeb782d67ab186e436a26e338fec70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143636
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 9b318ec462fb..80e091845ce2 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.69.0";
-+  version = "0.70.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-mRY/czMf6KefYCqfCVRtcHuUuqAxyPUd8TJmx7vzOsk=";
-+    sha256 = "sha256-wBDG6um7HCFAEyiubnkCxg91sQ6HX0CTpYItwVkMx28=";
-   };
- 
-   vendorSha256 = "sha256-cUo+tcHhnbJbn3HS/I8lnkvfv+6+htIs1dMtKuEArQg=";
+###### Motivation for this change
+
+https://github.com/lainsce/khronos/releases/tag/3.6.1
+https://github.com/lainsce/khronos/compare/3.6.0...3.6.1
+
+"Just some small fixes on the Vala version and some other fixes."
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143636
+base-commit: 85850ea4fccb0223d34695a428f0104de1cf7110
