@@ -1,27 +1,15 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
-Date: Fri, 29 Oct 2021 09:36:31 +0000
-Message-ID: <143400.rc739085285@nixpkgs.nixlore.dev>
-In-Reply-To: <143400.rc738550923@nixpkgs.nixlore.dev>
-References: <143400@nixpkgs.nixlore.dev> <143400.rc738550923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb: add comment why refs/tags is used
+Date: Fri, 29 Oct 2021 09:47:17 +0000
+Message-ID: <143394.merged.1635500837@nixpkgs.nixlore.dev>
+In-Reply-To: <143394@nixpkgs.nixlore.dev>
+References: <143394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r739085285
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-> @@ -1,30 +1,82 @@
-> [...]
-> +          url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.macOS.tar.gz";
-> +          sha256 = "1489pgp1y77crpnnm5mfwvz81400hm3cnv0fq753wfpmgm9g4d4q";
-> +        }
-> +    else
-> +      fetchurl {
-> +        url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.LinuxAMDx64.tar.gz";
-> +        sha256 = "0dfxnkql7l6dpyqiwd9al8a0nr93s5avb7k7pj0mlq8q38lb8bfk";
-> +      };
-
-@SuperSandro2000
+Merged into master as dc97e863131267bdf4ed9ff2411ea7425f9810e9.
