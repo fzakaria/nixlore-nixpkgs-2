@@ -1,31 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pixeluvo: init at 1.6.0-2
-Date: Fri, 29 Oct 2021 16:19:09 +0000
-Message-ID: <143449.rc739375194@nixpkgs.nixlore.dev>
-In-Reply-To: <143449@nixpkgs.nixlore.dev>
-References: <143449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/arion: init
+Date: Fri, 29 Oct 2021 16:26:54 +0000
+Message-ID: <143451.rc739380022@nixpkgs.nixlore.dev>
+In-Reply-To: <143451.rc739370284@nixpkgs.nixlore.dev>
+References: <143451@nixpkgs.nixlore.dev> <143451.rc739370284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143449#discussion_r739375194
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143451#discussion_r739380022
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pixeluvo/default.nix b/pkgs/applications/graphics/pixeluvo/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    mkdir -p $out/share/pixmaps
-> +    mv $out/opt/pixeluvo/pixeluvo.png $out/share/pixmaps/
-> +
-> +    substituteInPlace $out/share/applications/pixeluvo.desktop \
-> +      --replace '/opt/pixeluvo/pixeluvo.png' pixeluvo
-> +
-> +    makeWrapper $out/opt/pixeluvo/bin/Pixeluvo64 \
-> +      $out/bin/pixeluvo \
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -180,7 +180,10 @@ rec {
+>            description = opt.description or (lib.warn "Option `${name}' has no description." "This option has no description.");
+>            declarations = filter (x: x != unknownModule) opt.declarations;
+>            internal = opt.internal or false;
+> -          visible = opt.visible or true;
+> +          visible =
+> +            if (opt?visible && opt.visible == "shallow")
 
-```suggestion
-    makeWrapper $out/opt/pixeluvo/bin/Pixeluvo64 $out/bin/pixeluvo \
-```
+1.2.0 (current nixpkgs) leaves it as is.
 
-This is the usual syntax that is used.
+I prefer `a?b` because it is closer to `a.b` than `a * b`, as the right hand side is not an expression but a field name.
