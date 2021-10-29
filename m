@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elinks: 0.14.2 -> 0.14.3
-Date: Fri, 29 Oct 2021 11:21:29 +0000
-Message-ID: <143637.patch.f8392d5ec775@nixpkgs.nixlore.dev>
-In-Reply-To: <143637@nixpkgs.nixlore.dev>
-References: <143637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging-next] coreutils: Clean and remove flakey test
+Date: Fri, 29 Oct 2021 11:22:42 +0000
+Message-ID: <143638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143637/commits/f8392d5ec775f5a83f29f6007cb0b47ffc33a168
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143638
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/elinks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-index 50ada47a4446..dbe25ea06a94 100644
---- a/pkgs/applications/networking/browsers/elinks/default.nix
-+++ b/pkgs/applications/networking/browsers/elinks/default.nix
-@@ -13,13 +13,13 @@ assert enablePython -> python != null;
- 
- stdenv.mkDerivation rec {
-   pname = "elinks";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "rkd77";
-     repo = "felinks";
-     rev = "v${version}";
--    sha256 = "sha256-/VsxMpITBDKJqyMwl1oitS8aUM4AziibV/OHRSHbRjg=";
-+    sha256 = "sha256-vyzuMU2Qfz8DMRP0+QQmSx8J40ADTMJqg2jQOZJQxUA=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143638
+base-commit: 7eaf56d92e481a792e994654195811926b5f8c07
