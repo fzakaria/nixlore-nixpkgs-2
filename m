@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credhub-cli: 2.9.0 -> 2.9.1
-Date: Fri, 29 Oct 2021 08:50:09 +0000
-Message-ID: <143610.patch.a7379ab712c7@nixpkgs.nixlore.dev>
-In-Reply-To: <143610@nixpkgs.nixlore.dev>
-References: <143610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update lemmy UI
+Date: Fri, 29 Oct 2021 08:54:54 +0000
+Message-ID: <143611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143610/commits/a7379ab712c75962d389921f5087d14b8cb1104a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/credhub-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/credhub-cli/default.nix b/pkgs/tools/admin/credhub-cli/default.nix
-index 9cfb23ab9daa..844b65e0f6c3 100644
---- a/pkgs/tools/admin/credhub-cli/default.nix
-+++ b/pkgs/tools/admin/credhub-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "credhub-cli";
--  version = "2.9.0";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry-incubator";
-     repo = "credhub-cli";
-     rev = version;
--    sha256 = "1j0i0b79ph2i52cj0qln8wvp6gwhl73akkn026h27vvmlw9sndc2";
-+    sha256 = "sha256-2+KOf6VQ1jTXfFE+Ptd3iiOEhvENU0XUclQ+e85DpUo=";
-   };
- 
-   patches = [
+adding an update script and small cleanups
+
+I need a bit of help from a generous soul running on linux to run the update script and give me the resulting pin.json.
+
+(the ci fails because of removed package.json, it is fixed in the next release, so the ci should pass as soon as I update the pin.json)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143611
+base-commit: c0b0059e8a4ffd9189f318afb2d16ca78bb415cc
