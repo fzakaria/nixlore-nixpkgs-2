@@ -1,24 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
-Date: Fri, 29 Oct 2021 13:54:28 +0000
-Message-ID: <143064.rc739254902@nixpkgs.nixlore.dev>
-In-Reply-To: <143064.rc739252738@nixpkgs.nixlore.dev>
-References: <143064@nixpkgs.nixlore.dev> <143064.rc739252738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dovecot: 2.3.16 -> 2.3.17, dovecot_pigeonhole: 0.5.16 -> 0.5.17
+Date: Fri, 29 Oct 2021 13:55:43 +0000
+Message-ID: <143388.merged.1635515743@nixpkgs.nixlore.dev>
+In-Reply-To: <143388@nixpkgs.nixlore.dev>
+References: <143388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739254902
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143388
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -527,6 +528,17 @@ self: super: {
->      '';
->    });
->  
-> +  statix = buildVimPluginFrom2Nix {
-> +    inherit (statix) pname src meta;
-> +    version = "0.1.0";
-
-It is only mentioned here as of right now: https://github.com/nerdypepper/statix/blob/246c69f8cfc74cf4c56fdaceaeb0562ed1f3dad5/flake.nix#L81
+Merged into master as 3fad301a92d53a3c8187fc6c424dedc3e0208c1f.
