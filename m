@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-native: init at 1.5.31
-Date: Fri, 29 Oct 2021 01:27:57 +0000
-Message-ID: <142709.c954338502@nixpkgs.nixlore.dev>
-In-Reply-To: <142709@nixpkgs.nixlore.dev>
-References: <142709@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: glibc-2.33-50: 1 advisory [7.5]
+Date: Fri, 29 Oct 2021 04:35:39 +0000
+Message-ID: <142971.c954423397@nixpkgs.nixlore.dev>
+In-Reply-To: <142971@nixpkgs.nixlore.dev>
+References: <142971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142709#issuecomment-954338502
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142971#issuecomment-954423397
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for finishing up the packaging. <3
+https://github.com/NixOS/nixpkgs/pull/134765
