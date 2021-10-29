@@ -1,22 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khronos: 3.6.0 -> 3.6.1
-Date: Fri, 29 Oct 2021 13:38:21 +0000
-Message-ID: <143636.rc739241422@nixpkgs.nixlore.dev>
-In-Reply-To: <143636.patch.7bb169758860@nixpkgs.nixlore.dev>
-References: <143636@nixpkgs.nixlore.dev> <143636.patch.7bb169758860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcher: 1.5.122 -> 1.6.0
+Date: Fri, 29 Oct 2021 13:38:29 +0000
+Message-ID: <143647.c954752032@nixpkgs.nixlore.dev>
+In-Reply-To: <143647@nixpkgs.nixlore.dev>
+References: <143647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143636#discussion_r739241422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143647#issuecomment-954752032
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/khronos/default.nix b/pkgs/applications/office/khronos/default.nix
-> @@ -65,5 +62,6 @@ stdenv.mkDerivation rec {
->      maintainers = with maintainers; [ xiorcale ] ++ teams.pantheon.members;
->      platforms = platforms.linux;
->      license = licenses.gpl3Plus;
-> +    mainProgram = "io.github.lainsce.Khronos";
+Result of `nixpkgs-review pr 143647` run on i686-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That is a really weird binary name I must admit.
+  1 package built:
+
+- etcher
+
+crashes with SIGSEGV on x86_64-linux, not sure if it is a new problem since it has a hash mismatch on master
