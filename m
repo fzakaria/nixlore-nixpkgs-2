@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudmonkey: 6.1.0 -> 6.2.0
-Date: Fri, 29 Oct 2021 07:48:47 +0000
-Message-ID: <143602.patch.742fddd51441@nixpkgs.nixlore.dev>
-In-Reply-To: <143602@nixpkgs.nixlore.dev>
-References: <143602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-saml: 1.10.1 -> 1.12.0
+Date: Fri, 29 Oct 2021 07:48:53 +0000
+Message-ID: <143556.c954508020@nixpkgs.nixlore.dev>
+In-Reply-To: <143556@nixpkgs.nixlore.dev>
+References: <143556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143602/commits/742fddd514417ac98979089a18b17de420d3e5a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143556#issuecomment-954508020
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cloudmonkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/cloudmonkey/default.nix b/pkgs/tools/virtualization/cloudmonkey/default.nix
-index 1945e56b96e7..00ca3f09d393 100644
---- a/pkgs/tools/virtualization/cloudmonkey/default.nix
-+++ b/pkgs/tools/virtualization/cloudmonkey/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudmonkey";
--  version = "6.1.0";
-+  version = "6.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "cloudstack-cloudmonkey";
-     rev = version;
--    sha256 = "sha256-OmVM6ayrtrLl+PADnkUnrssbsq1GZp2KiMBOXPgfi5Y=";
-+    sha256 = "sha256-C9e2KsnoggjWZp8gx757MbFdGxmfh+TtAd+luS3ycHU=";
-   };
- 
-   runVend = true;
+Please remove the unused `fetchpatch` from args.
