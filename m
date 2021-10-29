@@ -1,36 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python3Packages.jedi: fix tests for darwin
-Date: Fri, 29 Oct 2021 18:42:09 +0000
-Message-ID: <143716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jedi: fix tests for darwin
+Date: Fri, 29 Oct 2021 18:42:10 +0000
+Message-ID: <143716.patch.99bbba31ed1a@nixpkgs.nixlore.dev>
+In-Reply-To: <143716@nixpkgs.nixlore.dev>
+References: <143716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143716/commits/99bbba31ed1a99a0235f4fd28888c27d2be17a7a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-stabilize #141684
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143716
-base-commit: 6317a19147f759a91e0cc37a236f1a070357a966
+ pkgs/development/python-modules/jedi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
+index 4e4aa0a94f18..814c8acbf91f 100644
+--- a/pkgs/development/python-modules/jedi/default.nix
++++ b/pkgs/development/python-modules/jedi/default.nix
+@@ -40,6 +40,9 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Assertions mismatches with pytest>=6.0
+     "test_completion"
++
++    # sensitive to platform, causes false negatives on darwin
++    "test_import"
+   ] ++ lib.optionals (stdenv.isAarch64 && pythonOlder "3.9") [
+     # AssertionError: assert 'foo' in ['setup']
+     "test_init_extension_module"
