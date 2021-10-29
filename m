@@ -1,37 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-lfs: 3.0.1 -> 3.0.2
-Date: Fri, 29 Oct 2021 03:20:59 +0000
-Message-ID: <143547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-lfs: 3.0.1 -> 3.0.2
+Date: Fri, 29 Oct 2021 03:21:00 +0000
+Message-ID: <143547.patch.fe4d3d53bad0@nixpkgs.nixlore.dev>
+In-Reply-To: <143547@nixpkgs.nixlore.dev>
+References: <143547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143547/commits/fe4d3d53bad05d8bea60a12af1552457f455d4ac
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/git-lfs/git-lfs/releases/tag/v3.0.2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143547
-base-commit: e31ecffddb69a7a40c295095c1d1a2133e033ed1
+ pkgs/applications/version-management/git-lfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
+index 0eb806bfeea3..c5422d9a6c6c 100644
+--- a/pkgs/applications/version-management/git-lfs/default.nix
++++ b/pkgs/applications/version-management/git-lfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "git-lfs";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "git-lfs";
+     repo = "git-lfs";
+-    sha256 = "0989wai2k1gzkmwk5x6f6llsf0nn5jr5dpwayw4f8bws09da6dm6";
++    sha256 = "0k2pzbhd95xixh5aqdwf5pafilg85wl46d04xbb4lx6k3gkfv0f3";
+   };
+ 
+   goPackagePath = "github.com/git-lfs/git-lfs";
