@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 14.4.0 -> 14.4.1
-Date: Fri, 29 Oct 2021 13:09:48 +0000
-Message-ID: <143399.merged.1635512988@nixpkgs.nixlore.dev>
-In-Reply-To: <143399@nixpkgs.nixlore.dev>
-References: <143399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib.evalModules: Add extendModules and type to result
+Date: Fri, 29 Oct 2021 13:09:52 +0000
+Message-ID: <143207.c954731290@nixpkgs.nixlore.dev>
+In-Reply-To: <143207@nixpkgs.nixlore.dev>
+References: <143207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143399
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143207#issuecomment-954731290
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5195af24da5b5099db5dae8e3fc4350004e828df.
+I'm out of ideas to further validate and test this solution. Please review :)
