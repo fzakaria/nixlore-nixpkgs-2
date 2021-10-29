@@ -1,38 +1,37 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Fri, 29 Oct 2021 19:20:30 +0000
-Message-ID: <143683.r793365768@nixpkgs.nixlore.dev>
-In-Reply-To: <143683@nixpkgs.nixlore.dev>
-References: <143683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytautulli: 21.10.0 -> 21.10.1
+Date: Fri, 29 Oct 2021 19:20:48 +0000
+Message-ID: <143721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683#pullrequestreview-793365768
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Update to latest upstream release 21.10.1
 
-##### Reviewed points
+Change log: https://github.com/ludeeus/pytautulli/releases/tag/21.10.1
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [ ] package build on x86_64-linux
-- [ ] executables tested on x86_64-linux
-- [ ] all depending packages build
-- [ ] fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+###### Things done
 
-##### Comments
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-##### Issues
-Package doesn't build and doesn't match CONTRIBUTING.md
-
-##### How to fix
- - Please change your commit message to match the PR name (`synergy: 1.13.1.41 -> 1.14.1.32`).
- - Change the sha256 hash, as I specified in the review below
- - In the first line of `default.nix`, inside of the curly brackets, add `pkg-config`, `gdk-pixbuf` and `libnotify`, separated by commas.
- - Add `pkg-config` to nativeBuildInputs.
- - Add `gdk-pixbuf` and `libnotify` to buildInputs.
-
-You can try to do this by yourself if you want some practice with nix, but if you feel like it's too hard for you, just tell me and I'll open my own pull request.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143721
+base-commit: c5c34f6be1162177555ef88165b65d7b1ea2f752
