@@ -1,73 +1,134 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_debugedit:_unstable-2021-07-05_=E2=86=92_5.0?=
-Date: Fri, 29 Oct 2021 14:44:12 +0000
-Message-ID: <143672.patch.0bbd6b822e18@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_flatpak-builder:_1.0.14_=E2=86=92_1.2.0?=
+Date: Fri, 29 Oct 2021 14:44:13 +0000
+Message-ID: <143672.patch.bd9179343af4@nixpkgs.nixlore.dev>
 In-Reply-To: <143672@nixpkgs.nixlore.dev>
 References: <143672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143672/commits/0bbd6b822e1898a605c4d31683f7bcdcc4a41410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143672/commits/bd9179343af415cf45656671d65f18c0e50ee2f5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceware.org/git/?p=debugedit.git;a=shortlog;h=refs/tags/debugedit-5.0
----
- pkgs/development/tools/misc/debugedit/default.nix | 10 +++++-----
- pkgs/top-level/aliases.nix                        |  1 +
- pkgs/top-level/all-packages.nix                   |  2 +-
- 3 files changed, 7 insertions(+), 6 deletions(-)
+- https://github.com/flatpak/flatpak-builder/releases/tag/1.1.1
+- https://github.com/flatpak/flatpak-builder/releases/tag/1.1.2
+- https://github.com/flatpak/flatpak-builder/releases/tag/1.2.0
 
-diff --git a/pkgs/development/tools/misc/debugedit/default.nix b/pkgs/development/tools/misc/debugedit/default.nix
-index 0328d1f597b2..afac7168c5b3 100644
---- a/pkgs/development/tools/misc/debugedit/default.nix
-+++ b/pkgs/development/tools/misc/debugedit/default.nix
-@@ -1,8 +1,8 @@
- #TODO@deliciouslytyped The tool seems to unnecessarily force mutable access for the debugedit `-l` feature
- {fetchgit, lib, stdenv, autoreconfHook, pkg-config, elfutils, help2man, util-linux}:
--stdenv.mkDerivation {
--  name = "debugedit";
--  version = "unstable-2021-07-05";
-+stdenv.mkDerivation rec {
-+  pname = "debugedit";
-+  version = "5.0";
+Move patches just after src
+Add debugedit dependency
+---
+ .../tools/flatpak-builder/default.nix         | 69 ++++++++++---------
+ 1 file changed, 38 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
+index cc1a46c834b5..ce3420fd911b 100644
+--- a/pkgs/development/tools/flatpak-builder/default.nix
++++ b/pkgs/development/tools/flatpak-builder/default.nix
+@@ -21,6 +21,7 @@
+ , coreutils
+ , cpio
+ , curl
++, debugedit
+ , elfutils
+ , flatpak
+ , gitMinimal
+@@ -46,44 +47,15 @@ let
+   installed_test_metadir = "${placeholder "installedTests"}/share/installed-tests/flatpak-builder";
+ in stdenv.mkDerivation rec {
+   pname = "flatpak-builder";
+-  version = "1.0.14";
++  version = "1.2.0";
  
-   nativeBuildInputs = [ autoreconfHook pkg-config help2man ];
-   buildInputs = [ elfutils ];
-@@ -10,8 +10,8 @@ stdenv.mkDerivation {
+   outputs = [ "out" "doc" "man" "installedTests" ];
  
-   src = fetchgit {
-     url = "git://sourceware.org/git/debugedit.git";
--    rev = "e04296ddf34cbc43303d7af32ab3a73ac20af51a";
--    sha256 = "19cjkpzhdn2z6fl7xw8556m6kyrb7nxwbz2rmiv2rynyp74yg44z";
-+    rev = "debugedit-${version}";
-+    sha256 = "VTZ7ybQT3DfKIfK0lH+JiehCJyJ+qpQ0bAn1/f+Pscs=";
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak-builder/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-abZa9PY4BBJ1GMVFGE+d/JqTWM3tqr7yseUGI64rjYs=";
++    sha256 = "sha256-38tqPKONYeB3W3CkaatQUoXhKTYUYt8JAE5tQlHCRqg=";
    };
  
-   preBuild = ''
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6fac1340ff04..460e76429053 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -185,6 +185,7 @@ mapAliases ({
-   deadbeef-mpris2-plugin = deadbeefPlugins.mpris2; # added 2018-02-23
-   deadpixi-sam = deadpixi-sam-unstable;
-   debian_devscripts = debian-devscripts; # added 2016-03-23
-+  debugedit-unstable = debugedit; # added 2021-11-22
-   deepin = throw "deepin was a work in progress and it has been canceled and removed https://github.com/NixOS/nixpkgs/issues/94870"; # added 2020-08-31
-   deepspeech = throw "deepspeech was removed in favor of stt. https://github.com/NixOS/nixpkgs/issues/119496"; # added 2021-05-05
-   deltachat-electron = deltachat-desktop; # added 2021-07-18
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb92dc9a69b1..10125aa62e8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4418,7 +4418,7 @@ with pkgs;
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    docbook_xml_dtd_412
+-    docbook_xml_dtd_42
+-    docbook_xml_dtd_43
+-    docbook_xsl
+-    gettext
+-    libxml2
+-    libxslt
+-    pkg-config
+-    xmlto
+-  ];
+-
+-  buildInputs = [
+-    acl
+-    bzip2
+-    curl
+-    elfutils
+-    flatpak
+-    glib
+-    json-glib
+-    libcap
+-    libdwarf
+-    libsoup
+-    libxml2
+-    libyaml
+-    ostree
+-  ];
+-
+   patches = [
+     # patch taken from gtk_doc
+     ./respect-xml-catalog-files-var.patch
+@@ -113,8 +85,41 @@ in stdenv.mkDerivation rec {
+     })
+   ];
  
-   debootstrap = callPackage ../tools/misc/debootstrap { };
++  nativeBuildInputs = [
++    autoreconfHook
++    # TODO: Remove older versions.
++    # https://github.com/flatpak/flatpak-builder/pull/437
++    docbook_xml_dtd_412
++    docbook_xml_dtd_42
++    docbook_xml_dtd_43
++    docbook_xsl
++    gettext
++    libxml2
++    libxslt
++    pkg-config
++    xmlto
++  ];
++
++  buildInputs = [
++    acl
++    bzip2
++    curl
++    debugedit
++    elfutils
++    flatpak
++    glib
++    json-glib
++    libcap
++    libdwarf
++    libsoup
++    libxml2
++    libyaml
++    ostree
++  ];
++
+   configureFlags = [
+     "--enable-installed-tests"
++    "--with-system-debugedit"
+   ];
  
--  debugedit-unstable = callPackage ../development/tools/misc/debugedit { };
-+  debugedit = callPackage ../development/tools/misc/debugedit { };
+   makeFlags = [
+@@ -125,6 +130,8 @@ in stdenv.mkDerivation rec {
+   # Some scripts used by tests  need to use shebangs that are available in Flatpak runtimes.
+   dontPatchShebangs = true;
  
-   deer = callPackage ../shells/zsh/zsh-deer { };
- 
++  enableParallelBuilding = true;
++
+   # Installed tests
+   postFixup = ''
+     for file in ${installed_testdir}/{test-builder.sh,test-builder-python.sh}; do
