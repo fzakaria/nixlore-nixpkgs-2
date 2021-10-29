@@ -1,27 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcoredbg: init at 1.2.0-825
-Date: Tue, 26 Oct 2021 21:38:21 +0000
-Message-ID: <103940.rc736941693@nixpkgs.nixlore.dev>
-In-Reply-To: <103940.rc736124438@nixpkgs.nixlore.dev>
-References: <103940@nixpkgs.nixlore.dev> <103940.rc736124438@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Session Crashes with Auto-Login
+Date: Fri, 29 Oct 2021 16:07:59 +0000
+Message-ID: <103746.c954866074@nixpkgs.nixlore.dev>
+In-Reply-To: <103746@nixpkgs.nixlore.dev>
+References: <103746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103940#discussion_r736941693
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-954866074
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/netcoredbg/default.nix b/pkgs/development/tools/misc/netcoredbg/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  inherit pname version;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  buildCommand = ''
-> +    mkdir -p $out
-> +    cp ${unmanaged}/* $out
-> +    cp ${managed}/lib/netcoredbg/* $out
-
-A symlink sounds perfect here :)
+This work-around works for me! Thank you!
