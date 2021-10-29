@@ -1,36 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.isbnlib: 3.10.8 -> 3.10.9
-Date: Fri, 29 Oct 2021 15:32:33 +0000
-Message-ID: <143683.patch.0ab65c1d899a@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] abseil-cpp: add cxxStandard input
+Date: Fri, 29 Oct 2021 15:32:34 +0000
+Message-ID: <143683.patch.af3444ffc5ad@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/0ab65c1d899a154d83abfd3ae5c774f43ccf6ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/af3444ffc5ad73d5efc351acae8bd0fa79a8c1df
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/isbnlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/abseil-cpp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index 746cd3ab8adf..e43db60fb11d 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
+index 072af53757bc..9f532519faec 100644
+--- a/pkgs/development/libraries/abseil-cpp/default.nix
++++ b/pkgs/development/libraries/abseil-cpp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, static ? stdenv.hostPlatform.isStatic }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, static ? stdenv.hostPlatform.isStatic, cxxStandard ? null }:
  
- buildPythonPackage rec {
-   pname = "isbnlib";
--  version = "3.10.8";
-+  version = "3.10.9";
+ stdenv.mkDerivation rec {
+   pname = "abseil-cpp";
+@@ -21,8 +21,9 @@ stdenv.mkDerivation rec {
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-6kBu8uFDiKs5ZJXw9gTS08lstaJWuWvAVW3Ycc19x7Q=";
-+    sha256 = "sha256-P4GH6462+gJ9Jv8HdfKr1CDinOMyeUv1Uqhqa9ukcLg=";
-   };
+   cmakeFlags = [
+-    "-DCMAKE_CXX_STANDARD=17"
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++  ] ++ lib.optionals (cxxStandard != null) [
++    "-DCMAKE_CXX_STANDARD=${toString cxxStandard}"
+   ];
  
-   checkInputs = [
+   nativeBuildInputs = [ cmake ];
