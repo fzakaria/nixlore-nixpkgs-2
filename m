@@ -1,26 +1,26 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handbrake: 1.3.3 -> 1.4.2
-Date: Fri, 29 Oct 2021 13:42:59 +0000
-Message-ID: <143654.c954755330@nixpkgs.nixlore.dev>
-In-Reply-To: <143654@nixpkgs.nixlore.dev>
-References: <143654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etcher: 1.5.122 -> 1.6.0
+Date: Fri, 29 Oct 2021 13:44:11 +0000
+Message-ID: <143647.rc739246285@nixpkgs.nixlore.dev>
+In-Reply-To: <143647.rc739237270@nixpkgs.nixlore.dev>
+References: <143647@nixpkgs.nixlore.dev> <143647.rc739237270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143654#issuecomment-954755330
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143647#discussion_r739246285
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you.
+> diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
+> @@ -10,8 +10,8 @@
+>  
+>  let
+>    sha256 = {
+> -    "x86_64-linux" = "sha256-Tasynkzyy8UIalQn6qhIuPWDflf4pL76D2czgEijrPw=";
+> -    "i686-linux" = "0z6y45sz086njpywg7f0jn6n02qynb1qbi889g2kcgwbfjvmcpm1";
+> +    "x86_64-linux" = "sha256-n8i4ZqjugeUfXpTzVgIwVomfPk6HvPEbTZLe/jFgwFg=";
+> +    "i686-linux" = "sha256-lLGfhW6el2ZOcaykH1kTjGldXo7/0q5O8QnslnDlWAQ=";
+>    }."${stdenv.system}";
 
-Additional "Thank you" for refactoring it to your detailed knowledge.
-
-Was postponing updates in it as in every release ChangeLogs they proclaim that profile & etc configuration would be lost in the update, so was waiting, for something:
-  * maybe for them to provide some backward compatibility
-  * on the report asking for changes/updates
-  * or on the PR.
-
-As I looked into the patch - it seems Ok. Especially after `SuperSandro2000` review.
-
-If he wants to, we can add Peter to the maintainers.
+Is it a problem? `nix eval github:nixos/nixpkgs/pull/143647/head#legacyPackages.aarch64-darwin.etcher --raw` throws `unsupported on 'aarch64-darwin'` before `attribute 'aarch64-darwin' missing`
