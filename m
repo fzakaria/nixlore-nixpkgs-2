@@ -1,44 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etcher: throw on unsupported systems
-Date: Fri, 29 Oct 2021 12:02:50 +0000
-Message-ID: <143647.patch.684c175f253d@nixpkgs.nixlore.dev>
-In-Reply-To: <143647@nixpkgs.nixlore.dev>
-References: <143647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sssd: 1.16.5 -> 2.6.0, fix broken build
+Date: Fri, 29 Oct 2021 12:06:01 +0000
+Message-ID: <143648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143647/commits/684c175f253db9a64bf7ea55f8204efe1ac57bb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143648
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/etcher/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
+SSSD has been broken on unstable for a while:
+Build Status for sssd.x86_64-linux on master
+✖ (Failed) sssd-1.16.5 from 2021-10-21 - https://hydra.nixos.org/build/155825548
 
-diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
-index 7694303af25a..51123f55b60b 100644
---- a/pkgs/tools/misc/etcher/default.nix
-+++ b/pkgs/tools/misc/etcher/default.nix
-@@ -9,15 +9,19 @@
- }:
- 
- let
-+  inherit (stdenv.hostPlatform) system;
-+
-+  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
-+
-   sha256 = {
-     "x86_64-linux" = "sha256-n8i4ZqjugeUfXpTzVgIwVomfPk6HvPEbTZLe/jFgwFg=";
-     "i686-linux" = "sha256-lLGfhW6el2ZOcaykH1kTjGldXo7/0q5O8QnslnDlWAQ=";
--  }."${stdenv.system}";
-+  }."${system}" or throwSystem;
- 
-   arch = {
-     "x86_64-linux" = "amd64";
-     "i686-linux" = "i386";
--  }."${stdenv.system}";
-+  }."${system}" or throwSystem;
- 
-   electron = electron_12;
- 
+It has been broken since https://github.com/NixOS/nixpkgs/commit/616690dc6439e315da12523f3cc1602939f6364e
+
+###### Things done
+
+- build dnsutils with GSSAPI by default (needed by SSSD)
+- bump SSSD to 2.6.0
+- clean up sssd-ldap test to make building easier
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143648
+base-commit: 71d0e49b24ce41dffe5b6d492cb122ccd084536f
