@@ -1,56 +1,32 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.cirq-core: 0.12.0 -> 0.13.1
-Date: Fri, 29 Oct 2021 21:24:38 +0000
-Message-ID: <143748.patch.0970a66c7626@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.cirq-rigetti: unpin qcs-api-client
+Date: Fri, 29 Oct 2021 21:24:39 +0000
+Message-ID: <143748.patch.c781924c0e17@nixpkgs.nixlore.dev>
 In-Reply-To: <143748@nixpkgs.nixlore.dev>
 References: <143748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143748/commits/0970a66c762688be68c705bfa7f64e8e6ad93737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143748/commits/c781924c0e17d5aa34ac84f5dec78cd3abe99b0c
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cirq-core/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cirq-rigetti/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index f4ed369517ca..eae189ce4044 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, duet
- , matplotlib
- , networkx
- , numpy
-@@ -29,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "0.12.0";
-+  version = "0.13.1";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -37,7 +38,7 @@ buildPythonPackage rec {
-     owner = "quantumlib";
-     repo = "cirq";
-     rev = "v${version}";
--    sha256 = "sha256-NPaADiRoPL0KoLugtk0vsnTGuRDK85e4j9kHv9aO/Po=";
-+    sha256 = "sha256-MVfJ8iEeW8gFvCNTqrWfYpNNYuDAufHgcjd7Nh3qp8U=";
-   };
- 
-   sourceRoot = "source/${pname}";
-@@ -50,6 +51,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/cirq-rigetti/default.nix b/pkgs/development/python-modules/cirq-rigetti/default.nix
+index 781ce0eaa656..8717b09a49ce 100644
+--- a/pkgs/development/python-modules/cirq-rigetti/default.nix
++++ b/pkgs/development/python-modules/cirq-rigetti/default.nix
+@@ -39,7 +39,8 @@ buildPythonPackage rec {
+       --replace "httpx~=0.15.5" "httpx" \
+       --replace "idna~=2.10" "idna" \
+       --replace "requests~=2.18" "requests" \
+-      --replace "pyjwt~=1.7.1" "pyjwt"
++      --replace "pyjwt~=1.7.1" "pyjwt" \
++      --replace "qcs-api-client~=0.8.0" "qcs-api-client"
    '';
  
    propagatedBuildInputs = [
-+    duet
-     matplotlib
-     networkx
-     numpy
