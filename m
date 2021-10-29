@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 6.8.17+matrix.1 -> 6.8.18+matrix.1
-Date: Fri, 29 Oct 2021 20:41:27 +0000
-Message-ID: <143114.merged.1635540087@nixpkgs.nixlore.dev>
-In-Reply-To: <143114@nixpkgs.nixlore.dev>
-References: <143114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 10.92.0 -> 10.96.2
+Date: Fri, 29 Oct 2021 20:50:03 +0000
+Message-ID: <143140.c955039950@nixpkgs.nixlore.dev>
+In-Reply-To: <143140@nixpkgs.nixlore.dev>
+References: <143140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143114
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143140#issuecomment-955039950
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09439da70e4ab8c393aa244c938436a51c04f3d7.
+`nixpkgs-review` happy, macos 10.15
