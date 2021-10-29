@@ -1,23 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: 5.0.0 -> 6.0.0
-Date: Fri, 29 Oct 2021 00:58:42 +0000
-Message-ID: <143422.rc738866929@nixpkgs.nixlore.dev>
-In-Reply-To: <143422.patch.fd75b651a447@nixpkgs.nixlore.dev>
-References: <143422@nixpkgs.nixlore.dev> <143422.patch.fd75b651a447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq-desktop: 1.7.4 -> 1.7.5
+Date: Fri, 29 Oct 2021 01:00:39 +0000
+Message-ID: <143509.r792542375@nixpkgs.nixlore.dev>
+In-Reply-To: <143509@nixpkgs.nixlore.dev>
+References: <143509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r738866929
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143509#pullrequestreview-792542375
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -91,7 +91,7 @@ in stdenv.mkDerivation rec {
->      "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
->      "-DARROW_BUILD_TESTS=ON"
->      "-DARROW_VERBOSE_THIRDPARTY_BUILD=ON"
-> -    "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
-> +    "-DARROW_DEPENDENCY_SOURCE=AUTO"
+Approved.
 
-Could you please clarify why this is needed?
+I tested the changes, and it worked.
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
