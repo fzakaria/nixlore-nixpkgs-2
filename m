@@ -1,23 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 1.16.5 -> 2.6.0, fix broken build
-Date: Fri, 29 Oct 2021 18:12:36 +0000
-Message-ID: <143648.rc739443001@nixpkgs.nixlore.dev>
-In-Reply-To: <143648.rc739342537@nixpkgs.nixlore.dev>
-References: <143648@nixpkgs.nixlore.dev> <143648.rc739342537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 2.4.0 -> 2.4.1
+Date: Fri, 29 Oct 2021 18:17:38 +0000
+Message-ID: <143690.c954950969@nixpkgs.nixlore.dev>
+In-Reply-To: <143690@nixpkgs.nixlore.dev>
+References: <143690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143648#discussion_r739443001
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143690#issuecomment-954950969
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-> @@ -1,6 +1,7 @@
->  { config, stdenv, lib, fetchurl, fetchpatch
->  , perl, pkg-config
->  , libcap, libtool, libxml2, openssl, libuv
-> +, enableGSSAPI ? true, libkrb5
->  , enablePython ? config.bind.enablePython or false, python3 ? null
-
-oh nevermind, I just noticed that enablePython is right there
+Fixes CVE-2021-41159, CVE-2021-41160
