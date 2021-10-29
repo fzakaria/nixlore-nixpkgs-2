@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hurl: 1.3.1 -> 1.4.0
-Date: Fri, 29 Oct 2021 23:26:48 +0000
-Message-ID: <143775.patch.3c86dcdb00e5@nixpkgs.nixlore.dev>
-In-Reply-To: <143775@nixpkgs.nixlore.dev>
-References: <143775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli: move nixos test to installCheckPhase
+Date: Fri, 29 Oct 2021 23:27:41 +0000
+Message-ID: <143776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143775/commits/3c86dcdb00e5d40a3e6f0fe326a508304de96f91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143776
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/hurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+see #143681
 
-diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
-index 0843ba3a756a..fef2493fed06 100644
---- a/pkgs/tools/networking/hurl/default.nix
-+++ b/pkgs/tools/networking/hurl/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hurl";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Orange-OpenSource";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-BmBqFJ64Nolq+eGZ5D3LQU3Ek2Gs+HpH/bptCQScbIg=";
-+    sha256 = "sha256-oa9J51Y6Q0nPxA9SdsEZy7F6EopS5xuh1yWyTD21mGI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-   # Tests require network access to a test server
-   doCheck = false;
- 
--  cargoSha256 = "sha256-tAg3xwmh7SjJsm9r5TnhXHIDLpUQpz3YDS6gWxFgps4=";
-+  cargoSha256 = "sha256-CwChbp6Un9tgJu1vtfhcFclpbvGANLLEX3lwtTQPuSg=";
- 
-   postInstall = ''
-     python ci/gen_manpage.py docs/hurl.md > hurl.1
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143776
+base-commit: 6c45fd128157fd00f47c0ac3a73ad0cf5238022c
