@@ -1,40 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update lemmy UI
-Date: Fri, 29 Oct 2021 08:54:54 +0000
-Message-ID: <143611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lemmy-ui: use fetchyarndeps
+Date: Fri, 29 Oct 2021 08:54:55 +0000
+Message-ID: <143611.patch.4fa0e10135f2@nixpkgs.nixlore.dev>
+In-Reply-To: <143611@nixpkgs.nixlore.dev>
+References: <143611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611/commits/4fa0e10135f29f516c2e834392db0602cc079b2c
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-adding an update script and small cleanups
-
-I need a bit of help from a generous soul running on linux to run the update script and give me the resulting pin.json.
-
-(the ci fails because of removed package.json, it is fixed in the next release, so the ci should pass as soon as I update the pin.json)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+lemmy: remove yarn.nix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143611
-base-commit: c0b0059e8a4ffd9189f318afb2d16ca78bb415cc
+ pkgs/servers/web-apps/lemmy/ui.nix   |   13 +-
+ pkgs/servers/web-apps/lemmy/yarn.nix | 9221 --------------------------
+ pkgs/top-level/all-packages.nix      |    4 +-
+ 3 files changed, 11 insertions(+), 9227 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/lemmy/yarn.nix
+
+[nixlore: this patch is 364815 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
+diff --git a/pkgs/servers/web-apps/lemmy/yarn.nix b/pkgs/servers/web-apps/lemmy/yarn.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/4fa0e10135f29f516c2e834392db0602cc079b2c.patch
