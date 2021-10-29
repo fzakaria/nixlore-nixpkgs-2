@@ -1,24 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
-Date: Fri, 29 Oct 2021 14:20:19 +0000
-Message-ID: <143064.rc739275977@nixpkgs.nixlore.dev>
-In-Reply-To: <143064.rc739252738@nixpkgs.nixlore.dev>
-References: <143064@nixpkgs.nixlore.dev> <143064.rc739252738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Fri, 29 Oct 2021 14:22:53 +0000
+Message-ID: <143525.rc739278145@nixpkgs.nixlore.dev>
+In-Reply-To: <143525.patch.207b16af90cd@nixpkgs.nixlore.dev>
+References: <143525@nixpkgs.nixlore.dev> <143525.patch.207b16af90cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739275977
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525#discussion_r739278145
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -527,6 +528,17 @@ self: super: {
->      '';
->    });
+> diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
+> @@ -59,6 +59,8 @@ in buildPythonPackage {
+>      done
+>    '';
 >  
-> +  statix = buildVimPluginFrom2Nix {
-> +    inherit (statix) pname src meta;
-> +    version = "0.1.0";
+> +  dontStrip = true;
 
-done
+why no strip? does it remove the opengl runpath or something?
