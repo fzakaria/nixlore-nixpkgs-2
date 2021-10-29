@@ -1,19 +1,17 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phosh: 0.13.1 -> 0.14.0, phoc: 0.8.0 -> 0.9.0
-Date: Fri, 29 Oct 2021 23:55:01 +0000
-Message-ID: <143726.c955105455@nixpkgs.nixlore.dev>
-In-Reply-To: <143726@nixpkgs.nixlore.dev>
-References: <143726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: move nixos test to installCheckPhase
+Date: Fri, 29 Oct 2021 23:56:26 +0000
+Message-ID: <143776.c955105748@nixpkgs.nixlore.dev>
+In-Reply-To: <143776@nixpkgs.nixlore.dev>
+References: <143776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143726#issuecomment-955105455
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143776#issuecomment-955105748
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you read the Patches that are merged upstream but not yet in a released version section?
+> Closes #143681
 
-Oh wow, I missed that and the launch splash still worked (and yes, it does hide successfully). I'll take a look at whether those patches can be applied cleanly.
-
-Edit: Apparently I was blind and it only relates to XWayland which is why it worked for me with Wayland apps. I'll add those patches in a sec.
+Please replace "Closes" with "For", so that the linked issue won't be auto-closed by this PR - we want to keep it open until all the relevant packages have been addressed.
