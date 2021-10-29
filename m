@@ -1,37 +1,42 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.uncompyle6: 3.7.4 -> 3.8.0
-Date: Fri, 29 Oct 2021 15:33:01 +0000
-Message-ID: <143683.patch.d68cb2ac457f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] protoc-gen-twirp_php: 0.7.5 -> 0.8.0
+Date: Fri, 29 Oct 2021 15:33:02 +0000
+Message-ID: <143683.patch.2628350c274d@nixpkgs.nixlore.dev>
 In-Reply-To: <143683@nixpkgs.nixlore.dev>
 References: <143683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/d68cb2ac457f31462af65c34308c4797db4f4965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683/commits/2628350c274d6290cfb000e2970ad46168d86742
 X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/protoc-gen-twirp_php/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
-index 31095fcd50e6..15c7322fb3c3 100644
---- a/pkgs/development/python-modules/uncompyle6/default.nix
-+++ b/pkgs/development/python-modules/uncompyle6/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/tools/protoc-gen-twirp_php/default.nix b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
+index 62d0274bf073..a978c2866504 100644
+--- a/pkgs/development/tools/protoc-gen-twirp_php/default.nix
++++ b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "uncompyle6";
--  version = "3.7.4";
-+  version = "3.8.0";
-   disabled = pythonAtLeast "3.9"; # See: https://github.com/rocky/python-uncompyle6/issues/331
+ buildGoModule rec {
+   pname = "protoc-gen-twirp_php";
+-  version = "0.7.5";
++  version = "0.8.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "af8330861bf940e7a3ae0f06d129b8e645191a36bf73ca15ff51997a837d41f8";
-+    sha256 = "sha256-YgYzYY9t/B8+eBh+Igk014/8Y5wOOdrsofxTWquBcBQ=";
+   # fetchFromGitHub currently not possible, because go.mod and go.sum are export-ignored
+   src = fetchgit {
+     url = "https://github.com/twirphp/twirp.git";
+     rev = "v${version}";
+-    sha256 = "sha256-pHGGZaMBggBUu2CZCxWrZ592K5V93vPI2sZnFkqku2k=";
++    sha256 = "sha256-TaHfyYoWsA/g5xZFxIMNwE1w6Dd9Cq5bp1gpQudYLs0=";
    };
  
-   checkInputs = [ nose pytest hypothesis six ];
+-  vendorSha256 = "sha256-p7t+2QgPkcTmsK+jKcPCPDCchNup9F326yKc6JbJHOE=";
++  vendorSha256 = "sha256-z3Yp+Yy03g2DAvWUZXaOxQWONjnYUl69eTpYIDPhsqc=";
+ 
+   subPackages = [ "protoc-gen-twirp_php" ];
+ 
