@@ -1,32 +1,35 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coreutils: Disable cut-huge-range.sh
-Date: Fri, 29 Oct 2021 11:22:45 +0000
-Message-ID: <143638.patch.4416c561a846@nixpkgs.nixlore.dev>
-In-Reply-To: <143638@nixpkgs.nixlore.dev>
-References: <143638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epson-escpr2: 1.1.38 -> 1.1.42
+Date: Fri, 29 Oct 2021 11:27:56 +0000
+Message-ID: <143639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143638/commits/4416c561a8469a006715e2fab28b25043b4e637c
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143639
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+New upstream releases.
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 952c3eef55f0..99132d954e87 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -70,6 +70,9 @@ stdenv.mkDerivation (rec {
-     ''
-   ])) + (optionalString stdenv.isAarch64 ''
-     sed '2i print "Skipping tail assert test"; exit 77' -i ./tests/tail-2/assert.sh
-+
-+    # Sometimes fails: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954462584
-+    sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/misc/cut-huge-range.sh
-   '');
- 
-   outputs = [ "out" "info" ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143639
+base-commit: 85850ea4fccb0223d34695a428f0104de1cf7110
