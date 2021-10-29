@@ -1,15 +1,17 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: glibc-2.33-50: 1 advisory [7.5]
-Date: Fri, 29 Oct 2021 04:35:39 +0000
-Message-ID: <142971.closed.1635482139@nixpkgs.nixlore.dev>
-In-Reply-To: <142971@nixpkgs.nixlore.dev>
-References: <142971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dhallPackages.buildDhallUrl: add function for easily building dhall remote imports
+Date: Fri, 29 Oct 2021 08:18:55 +0000
+Message-ID: <142825.c954545723@nixpkgs.nixlore.dev>
+In-Reply-To: <142825@nixpkgs.nixlore.dev>
+References: <142825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142971
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825#issuecomment-954545723
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Alright, I've added a little documentation in 06a3718.
+
+@Gabriel439 please let me know if there is any additional documentation or tests you'd like to see added.
