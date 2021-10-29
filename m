@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql11Packages.repmgr: 5.2.1 -> 5.3.0
-Date: Fri, 29 Oct 2021 13:44:07 +0000
-Message-ID: <143507.merged.1635515047@nixpkgs.nixlore.dev>
-In-Reply-To: <143507@nixpkgs.nixlore.dev>
-References: <143507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Fri, 29 Oct 2021 13:50:37 +0000
+Message-ID: <143064.rc739251554@nixpkgs.nixlore.dev>
+In-Reply-To: <143064.rc737234397@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev> <143064.rc737234397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143507
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064#discussion_r739251554
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f151bae7ab9bfdf6f125a2a03aad0ba6bf0589dc.
+> diff --git a/pkgs/tools/nix/statix/default.nix b/pkgs/tools/nix/statix/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, rustPlatform, fetchFromGitHub, withJson ? true }:
+
+If you really want to keep the option I guess it is fine for me.
