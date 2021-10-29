@@ -1,34 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.ruamel-yaml-clib: 0.2.0 -> 0.2.4 (fix python3.10 build)
-Date: Fri, 29 Oct 2021 11:29:54 +0000
-Message-ID: <143640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.ruamel-yaml-clib: 0.2.0 -> 0.2.4, add SuperSandro2000 as maintainer
+Date: Fri, 29 Oct 2021 11:29:55 +0000
+Message-ID: <143640.patch.3a0f6d4e3df3@nixpkgs.nixlore.dev>
+In-Reply-To: <143640@nixpkgs.nixlore.dev>
+References: <143640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143640/commits/3a0f6d4e3df333b408e30d88a929ce7016a895ac
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143640
-base-commit: 9e9ee310f82df1a663500bf2e397a5986dbaecb0
+ .../python-modules/ruamel_yaml_clib/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ruamel_yaml_clib/default.nix b/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
+index c403239d5525..c3d752bb55ef 100644
+--- a/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
++++ b/pkgs/development/python-modules/ruamel_yaml_clib/default.nix
+@@ -1,28 +1,28 @@
+ { lib
+ , buildPythonPackage
+ , fetchhg
+-, ruamel_base
+-, ruamel_ordereddict ? null
+-, isPy3k
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "ruamel.yaml.clib";
+-  version = "0.2.0";
++  version = "0.2.4";
+ 
+   src = fetchhg {
+     url = "http://hg.code.sf.net/p/ruamel-yaml-clib/code";
+     rev = version;
+-    sha256 = "0kq6zi96qlm72lzj90fc2rfk6nm5kqhk6qxdl8wl9s3a42b0v6wl";
++    sha256 = "sha256-HQZY1opUvVQdXUHmsZmcYX2vfgjKsl6xATmVIXjnBlc=";
+   };
+ 
+-  # outputs match wheel
++  # no tests
+   doCheck = false;
+ 
++  # circular depedency with ruamel-yaml
++  # pythonImportsCheck = [ "_ruamel_yaml" ];
++
+   meta = with lib; {
+     description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
+     homepage = "https://sourceforge.net/projects/ruamel-yaml-clib/";
+     license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+-
+ }
