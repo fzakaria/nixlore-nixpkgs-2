@@ -1,24 +1,36 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pantheon updates 2021-10-28
-Date: Fri, 29 Oct 2021 01:37:24 +0000
-Message-ID: <143513.c954341396@nixpkgs.nixlore.dev>
-In-Reply-To: <143513@nixpkgs.nixlore.dev>
-References: <143513@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_alsa-firmware:_1.2.1_=E2=86=92_1.2.4?=
+Date: Fri, 29 Oct 2021 01:39:00 +0000
+Message-ID: <143521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143513#issuecomment-954341396
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143521
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Patch is present on 1.2.4: https://github.com/alsa-project/alsa-firmware/commit/c9e5b369919a956cf56d50a6f0be076e364f7820
 
-  4 packages built:
+###### Motivation for this change
 
-- pantheon.elementary-default-settings
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- xdg-desktop-portal-pantheon
+###### Things done
 
-@ofborg test pantheon
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143521
+base-commit: 9c8b55e124fed7ffe97d04c6f5a58e385f437616
