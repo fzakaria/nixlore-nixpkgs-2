@@ -1,31 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.stanza: init 1.3.0
-Date: Fri, 29 Oct 2021 17:10:14 +0000
-Message-ID: <143679.rc739405970@nixpkgs.nixlore.dev>
-In-Reply-To: <143679.rc739362454@nixpkgs.nixlore.dev>
-References: <143679@nixpkgs.nixlore.dev> <143679.rc739362454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mwdblib: 3.4.0 -> 3.4.1
+Date: Fri, 29 Oct 2021 17:12:33 +0000
+Message-ID: <143697.r793280615@nixpkgs.nixlore.dev>
+In-Reply-To: <143697@nixpkgs.nixlore.dev>
+References: <143697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143679#discussion_r739405970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143697#pullrequestreview-793280615
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stanza/default.nix b/pkgs/development/python-modules/stanza/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    protobuf
-> +    requests
-> +    six
-> +    pytorch
-> +    tqdm
-> +  ];
-> +
-> +  doCheck = false;
+Approved.
 
-Longer explanation:
+LGTM
 
-Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+Result of nixpkgs-review pr 143697 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+- python38Packages.karton-mwdb-reporter
+- python38Packages.mwdblib
+- python39Packages.karton-mwdb-reporter
+- python39Packages.mwdblib
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
