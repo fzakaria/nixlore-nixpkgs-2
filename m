@@ -1,26 +1,26 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: r2modman: Unity games mod manager
-Date: Fri, 29 Oct 2021 13:32:24 +0000
-Message-ID: <143659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openocd: libgpiod is supported only on linux
+Date: Fri, 29 Oct 2021 13:32:29 +0000
+Message-ID: <143652.rc739236781@nixpkgs.nixlore.dev>
+In-Reply-To: <143652.patch.b86849a4fb4d@nixpkgs.nixlore.dev>
+References: <143652@nixpkgs.nixlore.dev> <143652.patch.b86849a4fb4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143659
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143652#discussion_r739236781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-A simple and easy to use mod manager for several Unity games using Thunderstore.
+> diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+> @@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [ hidapi libftdi1 libusb1 libgpiod ];
+> +  buildInputs = [ hidapi libftdi1 libusb1 ]
+> +    ++ lib.optionals stdenv.isLinux [ libgpiod ];
 
-Support for Risk of Rain 2, Dyson Sphere Program, Valheim, GTFO, Outward, TaleSpire, H3VR, ROUNDS, Mechanica, Muck, BONEWORKS, Lethal League Blaze, and Timberborn.
-
-**Metadata**
-
-* homepage URL: https://thunderstore.io/package/ebkr/r2modman/
-* source URL:  https://github.com/ebkr/r2modmanPlus
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143659
+```suggestion
+    ++ lib.optional stdenv.isLinux libgpiod;
+```
