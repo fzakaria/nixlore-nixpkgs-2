@@ -1,213 +1,120 @@
 From: "Junji Hashimoto" <junji.hashimoto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libtorch-bin: 1.9.0 -> 1.10.0
-Date: Fri, 29 Oct 2021 02:01:40 +0000
-Message-ID: <143525.patch.14c30c8521a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytorch-bin: 1.9.1 -> 1.10.0
+Date: Fri, 29 Oct 2021 02:01:41 +0000
+Message-ID: <143525.patch.207b16af90cd@nixpkgs.nixlore.dev>
 In-Reply-To: <143525@nixpkgs.nixlore.dev>
 References: <143525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525/commits/14c30c8521a8c39a751a84e6df7075537dedfbb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143525/commits/207b16af90cda99f640a75f64a6e16b755a44062
 X-GitHub-Login: junjihashimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/libtorch/bin.nix   | 68 +++++++------------
- .../science/math/libtorch/binary-hashes.nix   | 29 ++++----
- .../science/math/libtorch/prefetch.sh         | 38 +++++++++++
- 3 files changed, 79 insertions(+), 56 deletions(-)
- create mode 100755 pkgs/development/libraries/science/math/libtorch/prefetch.sh
+ .../python-modules/pytorch/bin.nix            | 10 ++++++++--
+ .../python-modules/pytorch/binary-hashes.nix  | 20 +++++++++----------
+ .../python-modules/pytorch/prefetch.sh        | 13 ++++++------
+ 3 files changed, 25 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 712713c82be4..b00de428c8d4 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -2,14 +2,13 @@
- , stdenv
- , fetchzip
- , lib
-+, libcxx
- 
- , addOpenGLRunpath
- , patchelf
- , fixDarwinDylibNames
- 
- , cudaSupport
--, cudatoolkit_11_1
--, cudnn_cudatoolkit_11_1
- }:
- 
- let
-@@ -18,10 +17,11 @@ let
-   # this derivation. However, we should ensure on version bumps
-   # that the CUDA toolkit for `passthru.tests` is still
-   # up-to-date.
--  version = "1.9.0";
-+  version = "1.10.0";
-   device = if cudaSupport then "cuda" else "cpu";
+diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
+index e9bc58321df5..f570a0a5c95a 100644
+--- a/pkgs/development/python-modules/pytorch/bin.nix
++++ b/pkgs/development/python-modules/pytorch/bin.nix
+@@ -18,7 +18,7 @@ let
+   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
    srcs = import ./binary-hashes.nix version;
-   unavailable = throw "libtorch is not available for this platform";
-+  libcxx-for-libtorch = if stdenv.hostPlatform.system == "x86_64-darwin" then libcxx else stdenv.cc.cc.lib;
- in stdenv.mkDerivation {
+   unsupported = throw "Unsupported system";
+-  version = "1.9.1";
++  version = "1.10.0";
+ in buildPythonPackage {
    inherit version;
-   pname = "libtorch";
-@@ -67,57 +67,37 @@ in stdenv.mkDerivation {
-       ''}
+ 
+@@ -59,13 +59,19 @@ in buildPythonPackage {
      done
-   '' + lib.optionalString stdenv.isDarwin ''
--    install_name_tool -change @rpath/libshm.dylib $out/lib/libshm.dylib $out/lib/libtorch_python.dylib
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libtorch_python.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libtorch_python.dylib
--    install_name_tool -change @rpath/libtorch.dylib $out/lib/libtorch.dylib $out/lib/libtorch_python.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libtorch_python.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libtorch.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libtorch.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libtorch.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libtorch_cpu.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libtorch_cpu.dylib
--    install_name_tool -change @rpath/libtensorpipe.dylib $out/lib/libtensorpipe.dylib $out/lib/libtorch_cpu.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libcaffe2_observers.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libcaffe2_observers.dylib
--    install_name_tool -change @rpath/libtorch.dylib $out/lib/libtorch.dylib $out/lib/libcaffe2_observers.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libcaffe2_observers.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libcaffe2_module_test_dynamic.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libcaffe2_module_test_dynamic.dylib
--    install_name_tool -change @rpath/libtorch.dylib $out/lib/libtorch.dylib $out/lib/libcaffe2_module_test_dynamic.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libcaffe2_module_test_dynamic.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libcaffe2_detectron_ops.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libcaffe2_detectron_ops.dylib
--    install_name_tool -change @rpath/libtorch.dylib $out/lib/libtorch.dylib $out/lib/libcaffe2_detectron_ops.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libcaffe2_detectron_ops.dylib
--
--    install_name_tool -change @rpath/libc10.dylib $out/lib/libc10.dylib $out/lib/libshm.dylib
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libshm.dylib
--    install_name_tool -change @rpath/libtorch.dylib $out/lib/libtorch.dylib $out/lib/libshm.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libshm.dylib
--
--    install_name_tool -change @rpath/libiomp5.dylib $out/lib/libiomp5.dylib $out/lib/libtorch_global_deps.dylib
--    install_name_tool -change @rpath/libtorch_cpu.dylib $out/lib/libtorch_cpu.dylib $out/lib/libtorch_global_deps.dylib
-+    for f in $out/lib/*.dylib; do
-+        otool -L $f
-+    done
-+    for f in $out/lib/*.dylib; do
-+      install_name_tool -id $out/lib/$(basename $f) $f || true
-+      for rpath in $(otool -L $f | grep rpath | awk '{print $1}');do
-+        install_name_tool -change $rpath $out/lib/$(basename $rpath) $f
-+      done
-+      if otool -L $f | grep /usr/lib/libc++ >& /dev/null; then
-+        install_name_tool -change /usr/lib/libc++.1.dylib ${libcxx-for-libtorch.outPath}/lib/libc++.1.0.dylib $f
-+      fi
-+    done
-+    for f in $out/lib/*.dylib; do
-+        otool -L $f
-+    done
    '';
  
-   outputs = [ "out" "dev" ];
- 
-   passthru.tests.cmake = callPackage ./test {
-     inherit cudaSupport;
--    cudatoolkit = cudatoolkit_11_1;
--    cudnn = cudnn_cudatoolkit_11_1;
-   };
++  # The wheel-binary is not stripped to avoid the error of `ImportError: libtorch_cuda_cpp.so: ELF load command address/offset not properly aligned.`.
++  dontStrip = true;
++
+   pythonImportsCheck = [ "torch" ];
  
    meta = with lib; {
-     description = "C++ API of the PyTorch machine learning framework";
+     description = "Open source, prototype-to-production deep learning platform";
      homepage = "https://pytorch.org/";
+     changelog = "https://github.com/pytorch/pytorch/releases/tag/v${version}";
 -    license = licenses.unfree; # Includes CUDA and Intel MKL.
--    maintainers = with maintainers; [ ];
--    platforms = with platforms; linux ++ darwin;
 +    # Includes CUDA and Intel MKL, but redistributions of the binary are not limited.
 +    # https://docs.nvidia.com/cuda/eula/index.html
 +    # https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html
 +    license = licenses.bsd3;
-+    maintainers = with maintainers; [ junjihashimoto ];
-+    platforms = platforms.unix;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ junjihashimoto ];
    };
- }
-diff --git a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-index 6ded62fb87c3..156515f6eb51 100644
---- a/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/binary-hashes.nix
-@@ -1,14 +1,19 @@
--version: {
--  x86_64-darwin-cpu = {
--    url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-${version}.zip";
--    hash = "sha256-TOJ+iQpqazta46y4IzIbfEGMjz/fz+pRDV8fKqriB6Q=";
--  };
--  x86_64-linux-cpu = {
--    url = "https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-${version}%2Bcpu.zip";
--    hash = "sha256-gZMNLCzW3j+eplBqWo6lVvuHS5iRqtMD8NL3MoszsVg=";
--  };
--  x86_64-linux-cuda = {
--    url = "https://download.pytorch.org/libtorch/cu111/libtorch-cxx11-abi-shared-with-deps-${version}%2Bcu111.zip";
--    hash = "sha256-dRu4F8k2SAbtghwrPJNyX0u3tsODCbXfi9EqUdf4xYc=";
-+version : builtins.getAttr version {
+diff --git a/pkgs/development/python-modules/pytorch/binary-hashes.nix b/pkgs/development/python-modules/pytorch/binary-hashes.nix
+index 0fbf9ae91287..dd3e5dc1ae3e 100644
+--- a/pkgs/development/python-modules/pytorch/binary-hashes.nix
++++ b/pkgs/development/python-modules/pytorch/binary-hashes.nix
+@@ -6,21 +6,21 @@
+ # To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
+ 
+ version : builtins.getAttr version {
+-  "1.9.1" = {
 +  "1.10.0" = {
-+    x86_64-darwin-cpu = {
-+      name = "libtorch-macos-1.10.0.zip";
-+      url = "https://download.pytorch.org/libtorch/cpu/libtorch-macos-1.10.0.zip";
-+      hash = "sha256-HSisxHs466c6XwvZEbkV/1kVNBzJOy3uVw9Bh497Vk8=";
-+    };
-+    x86_64-linux-cpu = {
-+      name = "libtorch-cxx11-abi-shared-with-deps-1.10.0-cpu.zip";
-+      url = "https://download.pytorch.org/libtorch/cpu/libtorch-cxx11-abi-shared-with-deps-1.10.0%2Bcpu.zip";
-+      hash = "sha256-wAtA+AZx3HjaFbsrbyfkSXjYM0BP8H5HwCgyHbgJXJ0=";
-+    };
-+    x86_64-linux-cuda = {
-+      name = "libtorch-cxx11-abi-shared-with-deps-1.10.0-cu113.zip";
-+      url = "https://download.pytorch.org/libtorch/cu113/libtorch-cxx11-abi-shared-with-deps-1.10.0%2Bcu113.zip";
-+      hash = "sha256-jPylK4j0V8SEQ8cZU+O22P7kQ28wanIB0GkBzRGyTj8=";
-+    };
+     x86_64-linux-37 = {
+-      name = "torch-1.9.1-cp37-cp37m-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu111/torch-1.9.1%2Bcu111-cp37-cp37m-linux_x86_64.whl";
+-      hash = "sha256-qzXbbpLX+ZlRv41oAyQRk3guU0n/6vuNzWw+nOieL6s=";
++      name = "torch-1.10.0-cp37-cp37m-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu113/torch-1.10.0%2Bcu113-cp37-cp37m-linux_x86_64.whl";
++      hash = "sha256-KpDbklee2HXSqgrWr1U1nj8EJqUjBWp7SbACw8xtKtg=";
+     };
+     x86_64-linux-38 = {
+-      name = "torch-1.9.1-cp38-cp38-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu111/torch-1.9.1%2Bcu111-cp38-cp38-linux_x86_64.whl";
+-      hash = "sha256-JUbcqugax08/iN1LKfXq0ohSpejmbKhbT0by7qMGAzw=";
++      name = "torch-1.10.0-cp38-cp38-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu113/torch-1.10.0%2Bcu113-cp38-cp38-linux_x86_64.whl";
++      hash = "sha256-zM3cMriUG9A+3in/ChzOLytRETpe4ju4uXkxasIRQYM=";
+     };
+     x86_64-linux-39 = {
+-      name = "torch-1.9.1-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu111/torch-1.9.1%2Bcu111-cp39-cp39-linux_x86_64.whl";
+-      hash = "sha256-wNLLtR9ZxKkVOTzwbAikM5H83pXyH+aPHVFyfrO4c1M=";
++      name = "torch-1.10.0-cp39-cp39-linux_x86_64.whl";
++      url = "https://download.pytorch.org/whl/cu113/torch-1.10.0%2Bcu113-cp39-cp39-linux_x86_64.whl";
++      hash = "sha256-w8UJDh4b5cgDu7ZSvDoKzNH4hiXEyRfvpycNOg+wJOg=";
+     };
    };
  }
-diff --git a/pkgs/development/libraries/science/math/libtorch/prefetch.sh b/pkgs/development/libraries/science/math/libtorch/prefetch.sh
-new file mode 100755
-index 000000000000..26b24198e235
---- /dev/null
-+++ b/pkgs/development/libraries/science/math/libtorch/prefetch.sh
-@@ -0,0 +1,38 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-prefetch-scripts
-+
+diff --git a/pkgs/development/python-modules/pytorch/prefetch.sh b/pkgs/development/python-modules/pytorch/prefetch.sh
+index 65007f11bf7b..debf26bfa20a 100755
+--- a/pkgs/development/python-modules/pytorch/prefetch.sh
++++ b/pkgs/development/python-modules/pytorch/prefetch.sh
+@@ -1,18 +1,19 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i bash -p nix-prefetch-scripts
+ 
 +set -eou pipefail
 +
-+version=$1
-+
-+bucket="https://download.pytorch.org/libtorch"
-+CUDA_VERSION=cu113
-+
-+url_and_key_list=(
-+  "x86_64-darwin-cpu $bucket/cpu/libtorch-macos-${version}.zip libtorch-macos-${version}.zip"
-+  "x86_64-linux-cpu $bucket/cpu/libtorch-cxx11-abi-shared-with-deps-${version}%2Bcpu.zip libtorch-cxx11-abi-shared-with-deps-${version}-cpu.zip"
-+  "x86_64-linux-cuda $bucket/${CUDA_VERSION}/libtorch-cxx11-abi-shared-with-deps-${version}%2B${CUDA_VERSION}.zip libtorch-cxx11-abi-shared-with-deps-${version}-${CUDA_VERSION}.zip"
-+)
-+
+ version=$1
+ 
+-bucket="https://download.pytorch.org/whl/cu111"
++bucket="https://download.pytorch.org/whl/cu113"
+ 
+ url_and_key_list=(
+-"x86_64-linux-37 $bucket/torch-${version}%2Bcu111-cp37-cp37m-linux_x86_64.whl torch-${version}-cp37-cp37m-linux_x86_64.whl"
+-"x86_64-linux-38 $bucket/torch-${version}%2Bcu111-cp38-cp38-linux_x86_64.whl torch-${version}-cp38-cp38-linux_x86_64.whl"
+-"x86_64-linux-39 $bucket/torch-${version}%2Bcu111-cp39-cp39-linux_x86_64.whl torch-${version}-cp39-cp39-linux_x86_64.whl"
++  "x86_64-linux-37 $bucket/torch-${version}%2Bcu113-cp37-cp37m-linux_x86_64.whl torch-${version}-cp37-cp37m-linux_x86_64.whl"
++  "x86_64-linux-38 $bucket/torch-${version}%2Bcu113-cp38-cp38-linux_x86_64.whl torch-${version}-cp38-cp38-linux_x86_64.whl"
++  "x86_64-linux-39 $bucket/torch-${version}%2Bcu113-cp39-cp39-linux_x86_64.whl torch-${version}-cp39-cp39-linux_x86_64.whl"
+ )
+ 
+-hashfile=binary-hashes-"$version".nix
+-rm -f $hashfile
 +hashfile="binary-hashes-$version.nix"
-+echo "  \"$version\" = {" >> $hashfile
-+
-+for url_and_key in "${url_and_key_list[@]}"; do
-+  key=$(echo "$url_and_key" | cut -d' ' -f1)
-+  url=$(echo "$url_and_key" | cut -d' ' -f2)
-+  name=$(echo "$url_and_key" | cut -d' ' -f3)
-+
-+  echo "prefetching ${url}..."
-+  hash=$(nix hash to-sri --type sha256 $(nix-prefetch-url --unpack "$url" --name "$name"))
-+
-+  echo "    $key = {" >> $hashfile
-+  echo "      name = \"$name\";" >> $hashfile
-+  echo "      url = \"$url\";" >> $hashfile
-+  echo "      hash = \"$hash\";" >> $hashfile
-+  echo "    };" >> $hashfile
-+
-+  echo
-+done
-+
-+echo "  };" >> $hashfile
-+echo "done."
+ echo "  \"$version\" = {" >> $hashfile
+ 
+ for url_and_key in "${url_and_key_list[@]}"; do
