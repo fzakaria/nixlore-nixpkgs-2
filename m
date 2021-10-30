@@ -1,39 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiounifi: 28 -> 29
-Date: Sat, 30 Oct 2021 20:37:40 +0000
-Message-ID: <143897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiounifi: 28 -> 29
+Date: Sat, 30 Oct 2021 20:37:41 +0000
+Message-ID: <143897.patch.238bd957ac0d@nixpkgs.nixlore.dev>
+In-Reply-To: <143897@nixpkgs.nixlore.dev>
+References: <143897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143897/commits/238bd957ac0d845b2f355a781fc3aa890d8079c1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 29
-
-Change log: https://github.com/Kane610/aiounifi/releases/tag/v29
-
-closes  #143943
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143897
-base-commit: fc21a60920e86405ad9cfcc925e7cf78f3b585a2
+ pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index e0ce3b3ed11b..8d31fccc5647 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiounifi";
+-  version = "28";
++  version = "29";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1r86pk80sa1la2s7c6v9svh5cpkci6jcw1xziz0h09jdvv5j5iff";
++    sha256 = "sha256-A2+jLxKpha7HV1m3uzy00o8tsjwx0Uuwn5x3DO9daTI=";
+   };
+ 
+   propagatedBuildInputs = [
