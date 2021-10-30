@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] commitizen: 3.26.0 -> 3.27.0
-Date: Sat, 30 Oct 2021 09:58:06 +0000
-Message-ID: <143820.patch.be218c4f0d77@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] komikku: 1.46.0 -> 1.47.0
+Date: Sat, 30 Oct 2021 09:58:07 +0000
+Message-ID: <143820.patch.739d6f8f9189@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/be218c4f0d7796188e9ac0c42616218d2fea4251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/739d6f8f91896f14b5c01853c68202f6d3f12bb6
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/commitizen/default.nix | 4 ++--
+ pkgs/applications/graphics/komikku/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index d9dfb5af12bc..f0cfc626c4fa 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
+index bdc81a532fdc..ffc612a33bfc 100644
+--- a/pkgs/applications/graphics/komikku/default.nix
++++ b/pkgs/applications/graphics/komikku/default.nix
+@@ -19,7 +19,7 @@
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "commitizen";
--  version = "3.26.0";
-+  version = "3.27.0";
-   format = "pyproject";
+   pname = "komikku";
+-  version = "1.46.0";
++  version = "1.47.0";
  
-   disabled = python3.pythonOlder "3.8";
-@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tj+zH94IiFqkmkIqyNmgQgQNjvqWgCviLzfGrrCHX1k=";
-+    hash = "sha256-Bfz9MBpFsbAcsyQ7CYyObE14q7UE9ZyeY1GVFb9maKk=";
+   format = "other";
+ 
+@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     rev = "v${version}";
+-    hash = "sha256-0yobGclfZzv0S0HtqeTr4vzK5d6PTQNWMszP0B4k770=";
++    hash = "sha256-ZYQjH3NUPeq5XgCZ6L78lJpgbK69ZMf2AzztbCgbYBo=";
    };
  
-   pythonRelaxDeps = [
+   nativeBuildInputs = [
