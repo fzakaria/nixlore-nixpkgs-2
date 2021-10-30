@@ -1,73 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] liquidprompt: 2.1.2 -> 2.2.0
-Date: Sat, 30 Oct 2021 09:57:43 +0000
-Message-ID: <143820.patch.b59a2179d961@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] gretl: 2024a -> 2024b
+Date: Sat, 30 Oct 2021 09:57:44 +0000
+Message-ID: <143820.patch.0614789c3122@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/b59a2179d961a778a646f6b6504c85e9cc78bbad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/0614789c3122a8bfb8f5ca2b62d77bf01b41058d
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-liquidpromptrc-dist and liquid.theme are not available anymore
-
-generate liquidpromptrc-dist from the docs
-
-install themes and contributed presets
 ---
- pkgs/shells/liquidprompt/default.nix | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ pkgs/applications/science/math/gretl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/liquidprompt/default.nix b/pkgs/shells/liquidprompt/default.nix
-index 13156562731a..35e097a4ca89 100644
---- a/pkgs/shells/liquidprompt/default.nix
-+++ b/pkgs/shells/liquidprompt/default.nix
-@@ -2,28 +2,41 @@
+diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
+index 552639de6c53..d99a49acd9c6 100644
+--- a/pkgs/applications/science/math/gretl/default.nix
++++ b/pkgs/applications/science/math/gretl/default.nix
+@@ -19,11 +19,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "liquidprompt";
--  version = "2.1.2";
-+  version = "2.2.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gretl";
+-  version = "2024a";
++  version = "2024b";
  
-   src = fetchFromGitHub {
-     owner = "liquidprompt";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7mnrXLqnCdOuS2aRs4tVLfO8SRFrqZHNM40gWE/CVFI=";
-+    hash = "sha256-ra+uJg9E2Cr1k0Ni1+xG9yKFF9iMInJFB5oAFnc52lc=";
+   src = fetchurl {
+     url = "mirror://sourceforge/gretl/gretl-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-6ha0d/n75Xf0hZM0GRHLOnM274P1h2MerB/8SHWTh+o=";
++    hash = "sha256-mkmOmKO2tiAysZhwC8kNuCXNml8NdFPfaNFykdxYFAY=";
    };
  
-   strictDeps = true;
-+
-+  postPatch = ''
-+    patchShebangs tools/*.sh
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-     install -D -m 0444 liquidprompt $out/bin/liquidprompt
--    install -D -m 0444 liquidpromptrc-dist $out/share/doc/liquidprompt/liquidpromptrc-dist
--    install -D -m 0444 liquid.theme $out/share/doc/liquidprompt/liquid.theme
- 
-     install -D -m 0444 liquidprompt.plugin.zsh \
-       $out/share/zsh/plugins/liquidprompt/liquidprompt.plugin.zsh
-     install -D -m 0444 liquidprompt \
-       $out/share/zsh/plugins/liquidprompt/liquidprompt
- 
-+    # generate default config file
-+    mkdir -p $out/share/doc/liquidprompt
-+    tools/config-from-doc.sh --verbose > $out/share/doc/liquidprompt/liquidpromptrc-dist
-+
-+    mkdir -p $out/share/liquidprompt
-+    cp -a themes $out/share/liquidprompt/
-+
-+    mkdir -p $out/share/liquidprompt/contrib
-+    cp -a contrib/presets $out/share/liquidprompt/contrib/
-+
-     runHook postInstall
-   '';
- 
+   buildInputs = [
