@@ -1,17 +1,29 @@
-From: "dwf" <dwf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc cross-compiles from i686 don't support LTO? (efibootmgr fails to cross-compile from i686)
-Date: Sat, 30 Oct 2021 22:52:39 +0000
-Message-ID: <143901.c955604268@nixpkgs.nixlore.dev>
-In-Reply-To: <143901@nixpkgs.nixlore.dev>
-References: <143901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
+Date: Sat, 30 Oct 2021 22:53:14 +0000
+Message-ID: <143758.rc739726206@nixpkgs.nixlore.dev>
+In-Reply-To: <143758.patch.c32b122ca8eb@nixpkgs.nixlore.dev>
+References: <143758@nixpkgs.nixlore.dev> <143758.patch.c32b122ca8eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143901#issuecomment-955604268
-X-GitHub-Login: dwf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758#discussion_r739726206
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your buildPlatform modification appears to be correct, as the enableLTO setting depends on gcc's hostPlatform rather than its targetPlatform
+> diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
+> @@ -4,12 +4,12 @@
+> [...]
+>  , brotli
+> +, enum34
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "brotlicffi";
+>    version = "1.0.9.2";
+> -  disabled = pythonOlder "3.6";
 
-I agree that that's the effect, but is that the intent? Is LTO a problem on i686 hosts or i686 targets, or both? It looks like this was first introduced in 22284b07 by @vcunat who might have some additional context for the change.
+Why do we need Python 2 support? No package seems to need it. `requests` is the only consumer of `brotlicffi` and is using `brotli` for Python 2.
+
+Python 2 is now EOL for 20 months.
