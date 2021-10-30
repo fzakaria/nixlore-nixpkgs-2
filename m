@@ -1,56 +1,63 @@
-From: "Coutinho de Souza" <dev@onemoresuza.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] sponsorblock-minimal: replace sha256sum with nix store path
-Date: Sat, 30 Oct 2021 16:27:07 +0000
-Message-ID: <143862.patch.b98497145c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python311Packages.ailment: format with nixfmt
+Date: Sat, 30 Oct 2021 16:27:08 +0000
+Message-ID: <143862.patch.8849930598be@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/b98497145c31cdf05635b4ef2816eb335284db00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/8849930598beb4472597c133cd31812f96768a00
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also format the file with nixfmt and replace `--replace` option with
-`--replace-fail`.
 ---
- .../video/mpv/scripts/sponsorblock-minimal.nix    | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../python-modules/ailment/default.nix        | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-index 841fc8eb9b4f..7ea503ddd62c 100644
---- a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-+++ b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
-@@ -1,9 +1,4 @@
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index ac1080abb4f8..c01ea491bcd3 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -1,9 +1,10 @@
 -{ lib
--, buildLua
--, fetchFromGitea
--, unstableGitUpdater
--, curl
--}:
-+{ lib, buildLua, fetchFromGitea, unstableGitUpdater, curl, coreutils }:
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, pyvex
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  pyvex,
++  setuptools,
+ }:
  
- buildLua {
-   pname = "mpv_sponsorblock_minimal";
-@@ -17,15 +12,17 @@ buildLua {
-     rev = "ca2844b8cf7674bfccd282d389a50427742251d3";
-     hash = "sha256-28HWZ6nOhKiE+5Ya1N3Vscd8aeH9OKS0t72e/xPfFQQ=";
+ buildPythonPackage rec {
+@@ -20,20 +21,14 @@ buildPythonPackage rec {
+     hash = "sha256-ue780bhPpxv7Bnx9PX+HdQt3gcDSvTvK0FLPMopXQRY=";
    };
--  passthru.updateScript = unstableGitUpdater {};
-+  passthru.updateScript = unstableGitUpdater { };
  
-   preInstall = ''
-     substituteInPlace sponsorblock_minimal.lua \
--      --replace "curl" "${lib.getExe curl}"
-+      --replace-fail "curl" "${lib.getExe curl}" \
-+      --replace-fail "sha256sum" "${lib.getExe' coreutils "sha256sum"}"
-   '';
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    pyvex
+-  ];
++  dependencies = [ pyvex ];
+ 
+   # Tests depend on angr (possibly a circular dependency)
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "ailment"
+-  ];
++  pythonImportsCheck = [ "ailment" ];
  
    meta = with lib; {
--    description = "A minimal script to skip sponsored segments of YouTube videos";
-+    description =
-+      "A minimal script to skip sponsored segments of YouTube videos";
-     homepage = "https://codeberg.org/jouni/mpv_sponsorblock_minimal";
-     license = licenses.gpl3Only;
-     platforms = platforms.all;
+     description = "The angr Intermediate Language";
