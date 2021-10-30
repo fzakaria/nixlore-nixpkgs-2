@@ -1,39 +1,56 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] wayland-proxy-virtwl: 2024-04-05 -> 2024-04-08
-Date: Sat, 30 Oct 2021 16:26:17 +0000
-Message-ID: <143862.patch.4e4d472814ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] sommelier: 104.0 -> 123.0
+Date: Sat, 30 Oct 2021 16:26:18 +0000
+Message-ID: <143862.patch.ea275bc0c331@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/4e4d472814caf155a784aec2401fc18e8d4280ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/ea275bc0c331aa0a5b48c0dac0f9e0868042cf81
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../window-managers/sommelier/default.nix       | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-index a9ad770008c3..f87596a0b3ff 100644
---- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-+++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/window-managers/sommelier/default.nix b/pkgs/applications/window-managers/sommelier/default.nix
+index 12c2e5da1b98..f0b940776128 100644
+--- a/pkgs/applications/window-managers/sommelier/default.nix
++++ b/pkgs/applications/window-managers/sommelier/default.nix
+@@ -1,21 +1,28 @@
+-{ lib, stdenv, fetchzip, meson, ninja, pkg-config, wayland-scanner
++{ lib, stdenv, fetchzip
++, meson, ninja, pkg-config, python3, python3Packages, wayland-scanner
+ , libxkbcommon, mesa, pixman, xorg, wayland, gtest
+ }:
  
- ocamlPackages.buildDunePackage rec {
-   pname = "wayland-proxy-virtwl";
--  version = "unstable-2024-04-05";
-+  version = "unstable-2024-04-08";
+ stdenv.mkDerivation {
+   pname = "sommelier";
+-  version = "104.0";
++  version = "123.0";
  
-   src = fetchFromGitHub {
-     owner = "talex5";
-     repo = pname;
--    rev = "99d6b3fb8e5e226dd2f8bf01b788fd69e1e1ae62";
--    sha256 = "sha256-BkQK5VGME/HA09brZ61jmjtCQG/s34MwdP0Nc80crkA=";
-+    rev = "57dea8de065f5a155d97a32a929bbb2b1ba6b53a";
-+    sha256 = "sha256-mp/Y13MwdKo7f3E9S0Pnvb3Cb4d6szkIQOFteMrVxCk=";
+   src = fetchzip rec {
+     url = "https://chromium.googlesource.com/chromiumos/platform2/+archive/${passthru.rev}/vm_tools/sommelier.tar.gz";
+-    passthru.rev = "af5434fd9903936a534e1316cbd22361e67949ec";
++    passthru.rev = "1abc91204f35cde76db37853ff3643c5cdb607e6";
+     stripRoot = false;
+-    sha256 = "LungQqHQorHIKpye2SDBLuMHPt45C1cPYcs9o5Hc3cw=";
++    sha256 = "Wa30MU7iK1Y7pKNeC+FPFXDwDxFLWOZPG4jkm8cnWeg=";
    };
  
-   minimalOCamlVersion = "5.0";
+-  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
++  nativeBuildInputs = [
++    meson ninja pkg-config python3 python3Packages.jinja2 wayland-scanner
++  ];
+   buildInputs = [ libxkbcommon mesa pixman wayland xorg.libxcb ];
+ 
++  preConfigure = ''
++    patchShebangs gen-shim.py
++  '';
++
+   doCheck = true;
+   nativeCheckInputs = [ gtest ];
+ 
