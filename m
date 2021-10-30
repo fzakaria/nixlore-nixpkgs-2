@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] earthly: 0.8.11 -> 0.8.12
-Date: Sat, 30 Oct 2021 09:58:56 +0000
-Message-ID: <143820.patch.b2b8177d9a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] tidal-hifi: 5.12.0 -> 5.13.0
+Date: Sat, 30 Oct 2021 09:58:57 +0000
+Message-ID: <143820.patch.fc055378fd11@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/b2b8177d9a283ca19781a4a5a68ab767d3f54a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/fc055378fd1196910c6bbbf39cb75b32122483fd
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/earthly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index 0a266560d559..6662cf4e3765 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+index 744508f404d9..85cf35190491 100644
+--- a/pkgs/applications/audio/tidal-hifi/default.nix
++++ b/pkgs/applications/audio/tidal-hifi/default.nix
+@@ -36,11 +36,11 @@
  
- buildGoModule rec {
-   pname = "earthly";
--  version = "0.8.11";
-+  version = "0.8.12";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tidal-hifi";
+-  version = "5.12.0";
++  version = "5.13.0";
  
-   src = fetchFromGitHub {
-     owner = "earthly";
-     repo = "earthly";
-     rev = "v${version}";
--    hash = "sha256-73Ftm5/eGqgjtYcvKcRuHGzKnKYdCJ5WqDBsMSSiMuA=";
-+    hash = "sha256-9yo2LgZ/c23FcZuOxUTlp1CfwFmg6yvhlOsDpY71Pic=";
+   src = fetchurl {
+     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
+-    sha256 = "sha256-DwUKoDaXA99ILxlyay5dRL/ewnzyqSSR6fxPxkr8X34=";
++    sha256 = "sha256-d7JAvpZKdhG9BzCdfwyPlmXcqE49heVLskusaB0uOhg=";
    };
  
--  vendorHash = "sha256-Uj7GGRknXtcu64rzS7SSnwQyE84hnGAyiT62vyppDE4=";
-+  vendorHash = "sha256-OuZypIUIUDG1Gipg4RYkQZVUD8+G/U3N2VkbP+rnbkc=";
-   subPackages = [ "cmd/earthly" "cmd/debugger" ];
- 
-   CGO_ENABLED = 0;
+   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
