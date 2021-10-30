@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 7.5.0 -> 7.6.0
-Date: Sat, 30 Oct 2021 13:54:43 +0000
-Message-ID: <143682.merged.1635602083@nixpkgs.nixlore.dev>
-In-Reply-To: <143682@nixpkgs.nixlore.dev>
-References: <143682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix warnings during tests
+Date: Sat, 30 Oct 2021 13:55:17 +0000
+Message-ID: <143833.c955238061@nixpkgs.nixlore.dev>
+In-Reply-To: <143833@nixpkgs.nixlore.dev>
+References: <143833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143682
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143833#issuecomment-955238061
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4c67550a2ff04168d393c60818fddf464d542a8.
+I figured out why kitty is trying to access the home directory when running the tests. I will submit a PR upstream.
