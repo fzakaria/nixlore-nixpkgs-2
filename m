@@ -1,37 +1,31 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3: 4.19.2 -> 4.20
-Date: Sat, 30 Oct 2021 16:55:08 +0000
-Message-ID: <143865.patch.3ae7509c2c10@nixpkgs.nixlore.dev>
-In-Reply-To: <143865@nixpkgs.nixlore.dev>
-References: <143865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs/development: switch to fetchFromGitHub part 1
+Date: Sat, 30 Oct 2021 16:56:15 +0000
+Message-ID: <143835.rc739675994@nixpkgs.nixlore.dev>
+In-Reply-To: <143835.patch.84f7edfb5207@nixpkgs.nixlore.dev>
+References: <143835@nixpkgs.nixlore.dev> <143835.patch.84f7edfb5207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143865/commits/3ae7509c2c1094fc7a3ab49a1ef79360ab300c07
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835#discussion_r739675994
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes available at https://github.com/i3/i3/blob/4.20/RELEASE-NOTES-4.20
----
- pkgs/applications/window-managers/i3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
+> @@ -1,14 +1,15 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://github.com/PySide/PySide/archive/${version}.tar.gz";
+> -    sha256 = "90f2d736e2192ac69e5a2ac798fce2b5f7bf179269daa2ec262986d488c3b0f7";
+> +  src = fetchFromGitHub {
+> +    owner = "PySide";
+> +    repo = "PySide";
+> +    rev = version;
+> +    sha256 = "sha256-1s62HJriWWEik0maLqQP1EQeYzrQ6icYPRaYqShqGj0=";
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 7aa62e69df94..0d07ce4e8d1a 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "i3";
--  version = "4.19.2";
-+  version = "4.20";
- 
-   src = fetchurl {
-     url = "https://i3wm.org/downloads/${pname}-${version}.tar.xz";
--    sha256 = "sha256-im7hd2idzyKWTSC2CTAU7k+gQZNF0/1RXVUS2ZgLsnk=";
-+    sha256 = "sha256-jPTxdPbPVU84VjOAaBq+JYaOmVWIN5HgmG7NicU6wyI=";
-   };
- 
-   nativeBuildInputs = [
+```
+error: hash mismatch in fixed-output derivation '/nix/store/qbhnd734l5a24a7kpqqn2r6k3l5nj0hr-source.drv':
+         specified: sha256-1s62HJriWWEik0maLqQP1EQeYzrQ6icYPRaYqShqGj0=
+            got:    sha256-14XbihJRMk9WaeK6NUBV/4OMFZF8EBIJgEJEaCU8Ecg=
+```
