@@ -1,31 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pkgs/development: switch to fetchFromGitHub part 1
-Date: Sat, 30 Oct 2021 16:56:15 +0000
-Message-ID: <143835.rc739675994@nixpkgs.nixlore.dev>
-In-Reply-To: <143835.patch.84f7edfb5207@nixpkgs.nixlore.dev>
-References: <143835@nixpkgs.nixlore.dev> <143835.patch.84f7edfb5207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keyscope: fix darwin build
+Date: Sat, 30 Oct 2021 16:58:39 +0000
+Message-ID: <143866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835#discussion_r739675994
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143866
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
-> @@ -1,14 +1,15 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://github.com/PySide/PySide/archive/${version}.tar.gz";
-> -    sha256 = "90f2d736e2192ac69e5a2ac798fce2b5f7bf179269daa2ec262986d488c3b0f7";
-> +  src = fetchFromGitHub {
-> +    owner = "PySide";
-> +    repo = "PySide";
-> +    rev = version;
-> +    sha256 = "sha256-1s62HJriWWEik0maLqQP1EQeYzrQ6icYPRaYqShqGj0=";
+###### Motivation for this change
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/qbhnd734l5a24a7kpqqn2r6k3l5nj0hr-source.drv':
-         specified: sha256-1s62HJriWWEik0maLqQP1EQeYzrQ6icYPRaYqShqGj0=
-            got:    sha256-14XbihJRMk9WaeK6NUBV/4OMFZF8EBIJgEJEaCU8Ecg=
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143866
+base-commit: 571aa747d41b03c584854ee7c59c5082123a7f78
