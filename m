@@ -1,38 +1,22 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tangram: add SSL support
-Date: Sat, 30 Oct 2021 06:35:42 +0000
-Message-ID: <143806.patch.2e016d8482c8@nixpkgs.nixlore.dev>
-In-Reply-To: <143806@nixpkgs.nixlore.dev>
-References: <143806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucg: rewrite tests
+Date: Sat, 30 Oct 2021 06:36:07 +0000
+Message-ID: <143708.rc739616844@nixpkgs.nixlore.dev>
+In-Reply-To: <143708.patch.dc4e3b543dd2@nixpkgs.nixlore.dev>
+References: <143708@nixpkgs.nixlore.dev> <143708.patch.dc4e3b543dd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143806/commits/2e016d8482c85bd6280d8d977cc77b4f0e10bb58
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143708#discussion_r739616844
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/tangram/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/tools/text/ucg/default.nix b/pkgs/tools/text/ucg/default.nix
+> @@ -22,6 +19,20 @@ in stdenv.mkDerivation {
+>    nativeBuildInputs = [ autoreconfHook pkg-config ];
+>    buildInputs = [ pcre ];
+>  
+> +  installCheckPhase = ''
 
-diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
-index 7cb9798517db..71cfc64eb9c4 100644
---- a/pkgs/applications/networking/instant-messengers/tangram/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/tangram/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, fetchFromGitHub, appstream-glib, desktop-file-utils, gdk-pixbuf
- , gettext, gjs, glib, gobject-introspection, gsettings-desktop-schemas, gtk3
- , hicolor-icon-theme, meson, ninja, pkg-config, python3, webkitgtk, wrapGAppsHook
-+, glib-networking
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,6 +29,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3
-     wrapGAppsHook
-+    glib-networking
-   ];
- 
-   dontWrapGApps = true;
+Be sure to specify doInstallCheck = true so this runs
