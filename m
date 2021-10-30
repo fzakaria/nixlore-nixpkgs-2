@@ -1,17 +1,17 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "NKJe" <NKJe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victor-mono: 1.4.1 -> 1.5.0
-Date: Sat, 30 Oct 2021 14:22:46 +0000
-Message-ID: <143829.r793574362@nixpkgs.nixlore.dev>
-In-Reply-To: <143829@nixpkgs.nixlore.dev>
-References: <143829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.10.5 -> 0.11.0
+Date: Sat, 30 Oct 2021 14:25:13 +0000
+Message-ID: <143769.c955242204@nixpkgs.nixlore.dev>
+In-Reply-To: <143769@nixpkgs.nixlore.dev>
+References: <143769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143829#pullrequestreview-793574362
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143769#issuecomment-955242204
+X-GitHub-Login: NKJe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> and there should be a release note added 
 
-Reviewed-by: jpotier <jpotier@users.noreply.github.com>
+Isn't that only relevant if it was in the previous release (i.e. 21.05)?
