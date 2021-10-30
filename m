@@ -1,27 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "su-ex" <su-ex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Sat, 30 Oct 2021 13:54:41 +0000
-Message-ID: <142708.rc739656948@nixpkgs.nixlore.dev>
-In-Reply-To: <142708.patch.992b117aae76@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev> <142708.patch.992b117aae76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildichat-web, schildichat-desktop: init at 1.9.0-sc.1
+Date: Sat, 30 Oct 2021 13:54:46 +0000
+Message-ID: <142662.rc739656956@nixpkgs.nixlore.dev>
+In-Reply-To: <142662.rc738706217@nixpkgs.nixlore.dev>
+References: <142662@nixpkgs.nixlore.dev> <142662.rc738706217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#discussion_r739656948
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142662#discussion_r739656956
+X-GitHub-Login: su-ex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix b/pkgs/applications/networking/instant-messengers/schildichat/schildichat-desktop.nix
+> @@ -0,0 +1,128 @@
 > [...]
-> +, wrapGAppsHook
-> +, makeDesktopItem
-> +, copyDesktopItems
-> +}:
+> +  '';
 > +
-> +let
-> +  app_icon = fetchurl {
-> +    url = "https://gaphor.org/images/gaphor.svg";
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    pushd element-desktop
+> +    npx tsc
+> +    yarn run i18n
 
-The file this URL points to might change. The icon can be found in the pypi source tarball under `gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg`. I think it would be better to use that version.
+@yu-re-ka
