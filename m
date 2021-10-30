@@ -1,43 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] ocamlPackages.ocp-indent: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 11:40:07 +0000
-Message-ID: <143835.patch.a1f6c2da7a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] ocaml-top: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 11:40:08 +0000
+Message-ID: <143835.patch.f1599f16f047@nixpkgs.nixlore.dev>
 In-Reply-To: <143835@nixpkgs.nixlore.dev>
 References: <143835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/a1f6c2da7a76161cd46fa514d62c781c45c2b93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/f1599f16f047ad9cadc84e80a2857457477cb006
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocp-indent/default.nix | 10 ++++++----
+ pkgs/development/tools/ocaml/ocaml-top/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
-index 2d52cda7cbdb..29673d99dd0b 100644
---- a/pkgs/development/tools/ocaml/ocp-indent/default.nix
-+++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
+diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
+index 6c70b046cabc..2102796bbd6f 100644
+--- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
++++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchzip, buildDunePackage, cmdliner }:
-+{ lib, fetchFromGitHub, buildDunePackage, cmdliner }:
+-{ lib, fetchzip, ncurses, ocamlPackages }:
++{ lib, fetchFromGitHub, ncurses, ocamlPackages }:
  
- buildDunePackage rec {
-   version = "1.8.2";
-@@ -6,9 +6,11 @@ buildDunePackage rec {
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocaml-top";
+@@ -6,9 +6,11 @@ with ocamlPackages; buildDunePackage rec {
  
    useDune2 = true;
  
 -  src = fetchzip {
--    url = "https://github.com/OCamlPro/ocp-indent/archive/${version}.tar.gz";
--    sha256 = "1dvcl108ir9nqkk4mjm9xhhj4p9dx9bmg8bnms54fizs1x3x8ar3";
+-    url = "https://github.com/OCamlPro/ocaml-top/archive/${version}.tar.gz";
+-    sha256 = "1r290m9vvr25lgaanivz05h0kf4fd3h5j61wj4hpp669zffcyyb5";
 +  src = fetchFromGitHub {
 +    owner = "OCamlPro";
-+    repo = "ocp-indent";
-+    rev = version;
-+    sha256 = "sha256-IyvURw/6R0eKrnahV1fqLV0iIeypykrmxDbliECgbLc=";
++    repo = "ocaml-top";
++    rev = "1.2.0-rc";
++    sha256 = "sha256-ZXnPnPvJmHshkTwYWeBojrgJYAF/R6vUo0XkvVMFSeQ=";
    };
  
-   minimumOCamlVersion = "4.02";
+   buildInputs = [ ncurses ocp-build lablgtk3-sourceview3 ocp-index ];
