@@ -1,103 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python312Packages.python-roborock: format with nixfmt
-Date: Sat, 30 Oct 2021 16:25:41 +0000
-Message-ID: <143862.patch.b7ef007f7bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge pull request #302842 from andresilva/polkadot-v1.10.0
+Date: Sat, 30 Oct 2021 16:25:42 +0000
+Message-ID: <143862.patch.273f928b8d61@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/b7ef007f7bdae7da1319b76e4ab237e5485239ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/273f928b8d618e70389be9b64fd8234714026048
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-roborock/default.nix               | 55 ++++++++-----------
- 1 file changed, 23 insertions(+), 32 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index e3eaff2cffba..0f82455c1266 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -1,20 +1,21 @@
--{ lib
--, stdenv
--, aiohttp
--, async-timeout
--, buildPythonPackage
--, click
--, construct
--, dacite
--, fetchFromGitHub
--, paho-mqtt
--, poetry-core
--, pycryptodome
--, pycryptodomex
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, pythonRelaxDepsHook
-+{
-+  lib,
-+  stdenv,
-+  aiohttp,
-+  async-timeout,
-+  buildPythonPackage,
-+  click,
-+  construct,
-+  dacite,
-+  fetchFromGitHub,
-+  paho-mqtt,
-+  poetry-core,
-+  pycryptodome,
-+  pycryptodomex,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
- }:
- 
- buildPythonPackage rec {
-@@ -36,17 +37,11 @@ buildPythonPackage rec {
-       --replace "poetry-core==1.8.0" "poetry-core"
-   '';
- 
--  pythonRelaxDeps = [
--    "pycryptodome"
--  ];
-+  pythonRelaxDeps = [ "pycryptodome" ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   propagatedBuildInputs = [
-     aiohttp
-@@ -56,18 +51,14 @@ buildPythonPackage rec {
-     dacite
-     paho-mqtt
-     pycryptodome
--  ] ++ lib.optionals stdenv.isDarwin [
--    pycryptodomex
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ pycryptodomex ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [
--    "roborock"
--  ];
-+  pythonImportsCheck = [ "roborock" ];
- 
-   meta = with lib; {
-     description = "Python library & console tool for controlling Roborock vacuum";
+[nixlore: commit 273f928b8d618e70389be9b64fd8234714026048 is a merge and has no patch of its own.]
