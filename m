@@ -1,64 +1,54 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] ocamlPackages.javalib: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 20:53:33 +0000
-Message-ID: <143900.patch.708fff241a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] ocamlPackages.iso8601: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 20:53:34 +0000
+Message-ID: <143900.patch.646b67028906@nixpkgs.nixlore.dev>
 In-Reply-To: <143900@nixpkgs.nixlore.dev>
 References: <143900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/708fff241a4c1ee897130fdfdced786c199f6b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/646b67028906b4cd1aa67d6c419cfdc755d6eec9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/javalib/default.nix         | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../ocaml-modules/iso8601/default.nix         | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/javalib/default.nix b/pkgs/development/ocaml-modules/javalib/default.nix
-index 15678f89da3c..78b61de8d9c1 100644
---- a/pkgs/development/ocaml-modules/javalib/default.nix
-+++ b/pkgs/development/ocaml-modules/javalib/default.nix
-@@ -1,5 +1,11 @@
--{ lib, stdenv, fetchzip, which, ocaml, findlib
--, camlzip, extlib
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, which
-+, ocaml
-+, findlib
-+, camlzip
-+, extlib
- }:
+diff --git a/pkgs/development/ocaml-modules/iso8601/default.nix b/pkgs/development/ocaml-modules/iso8601/default.nix
+index d1b55609bc4a..add18281008c 100644
+--- a/pkgs/development/ocaml-modules/iso8601/default.nix
++++ b/pkgs/development/ocaml-modules/iso8601/default.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, lib, fetchzip, ocaml, findlib, ocamlbuild }:
++{ stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
  
- if !lib.versionAtLeast ocaml.version "4.04"
-@@ -7,12 +13,14 @@ then throw "javalib is not available for OCaml ${ocaml.version}"
- else
- 
- stdenv.mkDerivation rec {
--  name = "ocaml${ocaml.version}-javalib-${version}";
-+  pname = "ocaml${ocaml.version}-javalib";
-   version = "3.2.1";
- 
+-let version = "0.2.4"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "ocaml-iso8601";
+-  inherit version;
 -  src = fetchzip {
--    url = "https://github.com/javalib-team/javalib/archive/v${version}.tar.gz";
--    sha256 = "1fkdaiiza145yv0r1cm0n2hsrr0rbn6b27vs66njgv405zwn3vbn";
+-    url = "https://github.com/sagotch/ISO8601.ml/archive/${version}.tar.gz";
+-    sha256 = "0ypdd1p04xdjxxx3b61wp7abswfrq3vcvwwaxvywxwqljw0dhydi";
++  version = "0.2.4";
++
 +  src = fetchFromGitHub {
-+    owner = "javalib-team";
-+    repo = "javalib";
-+    rev = "v${version}";
-+    sha256 = "sha256-du1h+S+A7CetMXofsYxdGeSsobCgspDB9oUE9WNUbbo=";
++    owner = "sagotch";
++    repo = "ISO8601.ml";
++    rev = version;
++    sha256 = "sha256-sXnYAJcU88797orzzfbA2XG91Lk8mDV677J1Am5o7Xo=";
    };
  
-   buildInputs = [ which ocaml findlib ];
-@@ -26,7 +34,7 @@ stdenv.mkDerivation rec {
-   configureScript = "./configure.sh";
-   dontAddPrefix = "true";
-   dontAddStaticConfigureFlags = true;
--  configurePlatforms = [];
-+  configurePlatforms = [ ];
- 
-   propagatedBuildInputs = [ camlzip extlib ];
- 
+   buildInputs = [ ocaml findlib ocamlbuild ];
+@@ -17,7 +18,7 @@ stdenv.mkDerivation {
+     homepage = "https://ocaml-community.github.io/ISO8601.ml/";
+     description = "ISO 8601 and RFC 3999 date parsing for OCaml";
+     license = lib.licenses.mit;
+-    platforms = ocaml.meta.platforms or [];
++    platforms = ocaml.meta.platforms or [ ];
+     maintainers = with lib.maintainers; [ vbgl ];
+   };
+ }
