@@ -1,21 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.herepy: 3.5.5 -> 3.5.6
-Date: Sat, 30 Oct 2021 19:30:56 +0000
-Message-ID: <143867.c955581262@nixpkgs.nixlore.dev>
-In-Reply-To: <143867@nixpkgs.nixlore.dev>
-References: <143867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profiles/all-hardware.nix: add reset-raspberry for USB on RPi 4
+Date: Sat, 30 Oct 2021 19:41:23 +0000
+Message-ID: <143885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143867#issuecomment-955581262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143885
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is needed for USB to work on RPi 4. Kernel's defconfig demoted the module from built-in to module in 5.14. See [1].
 
-  3 packages built:
+Fixes #143884 
 
-- home-assistant
-- python38Packages.herepy
-- python39Packages.herepy
+[1] https://lore.kernel.org/linux-arm-kernel/ab43364b-55cc-08e6-a647-6e50a1743f03@gmail.com/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143885
+base-commit: e29d818477aa67a4def398e2b510437ecfbd4704
