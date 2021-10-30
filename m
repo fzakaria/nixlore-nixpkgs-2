@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yices: 2.6.3 -> 2.6.2
-Date: Sat, 30 Oct 2021 10:24:35 +0000
-Message-ID: <141541.rc739636135@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 11:13:45 +0000
+Message-ID: <141541.rc739640732@nixpkgs.nixlore.dev>
 In-Reply-To: <141541.rc739634263@nixpkgs.nixlore.dev>
 References: <141541@nixpkgs.nixlore.dev> <141541.rc739634263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739636135
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739640732
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      echo "Checking expected library version to be ${version}"
 > +      [ -f $out/lib/libyices.so.${version} ]
 
-Won't have time to look into it more the next two days
+Proposed fix as https://github.com/NixOS/nixpkgs/pull/143830
