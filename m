@@ -1,37 +1,44 @@
-From: "Slava Gorbunov" <slava@fizlesh.org.ru>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] pkgsCross.ghcjs.ghc: make EM_CACHE absolute
-Date: Sat, 30 Oct 2021 16:26:20 +0000
-Message-ID: <143862.patch.867727144e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] warp-terminal: 0.2024.03.26.08.02.stable_02 -> 0.2024.04.02.08.02.stable_01 (#302079)
+Date: Sat, 30 Oct 2021 16:26:21 +0000
+Message-ID: <143862.patch.7872e50e11b9@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/867727144e8ebe66dd5fdbac86a783e2f2ec5ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/7872e50e11b94fc42c14dae8fb22f9ea16a63921
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-emscripten-3.1.51 fails to compile code (with cache locking problems) if
-EM_CACHE is relative.
----
- pkgs/development/compilers/ghc/common-hadrian.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* warp-terminal: 0.2024.03.26.08.02.stable_02 -> 0.2024.04.02.08.02.stable_01
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 465db3a25296..b201379668b1 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -350,10 +350,10 @@ stdenv.mkDerivation ({
-                     '*-android*|*-gnueabi*|*-musleabi*)'
-       done
-   ''
--  # Need to make writable EM_CACHE for emscripten
-+  # Need to make writable EM_CACHE for emscripten. The path in EM_CACHE must be absolute.
-   # https://gitlab.haskell.org/ghc/ghc/-/wikis/javascript-backend#configure-fails-with-sub-word-sized-atomic-operations-not-available
-   + lib.optionalString targetPlatform.isGhcjs ''
--    export EM_CACHE="$(mktemp -d emcache.XXXXXXXXXX)"
-+    export EM_CACHE="$(realpath $(mktemp -d emcache.XXXXXXXXXX))"
-     cp -Lr ${targetCC /* == emscripten */}/share/emscripten/cache/* "$EM_CACHE/"
-     chmod u+rwX -R "$EM_CACHE"
-   ''
+Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.04.04-v0.2024.04.02.08.02
+
+* warp-terminal: 0.2024.03.26.08.02.stable_02 -> 0.2024.04.02.08.02.stable_01
+
+Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.04.04-v0.2024.04.02.08.02
+---
+ pkgs/by-name/wa/warp-terminal/versions.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 79bf56085f7b..d5c6c8d06475 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,10 +1,10 @@
+ {
+   "darwin": {
+-    "hash": "sha256-4eeu1JlChD9QvFSpuq5Wh8y+cUqpHYKgi3+SBTJqIwA=",
+-    "version": "0.2024.03.26.08.02.stable_02"
++    "hash": "sha256-tNNT8FqMvrjGFuyhizbyd2gAimbd5SLyCMVt6bFcbyQ=",
++    "version": "0.2024.04.02.08.02.stable_01"
+   },
+   "linux": {
+-    "hash": "sha256-hBwLfxhdy4cru2xH3hY+mGbJpR47Qf3SqEIijIRDstU=",
+-    "version": "0.2024.03.26.08.02.stable_02"
++    "hash": "sha256-xnXRg23AdfCk2TKBr+PZ3wDYqTN4+8wLSodWpmh3D/Y=",
++    "version": "0.2024.04.02.08.02.stable_01"
+   }
+ }
