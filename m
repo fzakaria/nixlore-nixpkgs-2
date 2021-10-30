@@ -1,62 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] pythonPackages.pyspotify: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 11:40:15 +0000
-Message-ID: <143835.patch.dbf51c722fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] pythonPackages.pyside: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 11:40:16 +0000
+Message-ID: <143835.patch.84f7edfb5207@nixpkgs.nixlore.dev>
 In-Reply-To: <143835@nixpkgs.nixlore.dev>
 References: <143835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/dbf51c722fed88f426d019c44b742e2c86e41e8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/84f7edfb5207f6ae8be55d4d5f78beae59cfb186
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyspotify/default.nix      | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyside/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
-index 302eb12de5a1..80865d77ff78 100644
---- a/pkgs/development/python-modules/pyspotify/default.nix
-+++ b/pkgs/development/python-modules/pyspotify/default.nix
-@@ -1,6 +1,7 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , buildPythonPackage
--, fetchurl
-+, fetchFromGitHub
- , cffi
- , pkgs
- }:
-@@ -9,9 +10,11 @@ buildPythonPackage rec {
-   pname = "pyspotify";
-   version = "2.1.3";
+diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
+index f880791eeec0..451c71e7eb43 100644
+--- a/pkgs/development/python-modules/pyside/default.nix
++++ b/pkgs/development/python-modules/pyside/default.nix
+@@ -1,14 +1,15 @@
+-{ lib, fetchurl, cmake, buildPythonPackage, pysideGeneratorrunner, pysideShiboken, qt4, mesa, libGL }:
++{ lib, fetchFromGitHub, cmake, buildPythonPackage, pysideGeneratorrunner, pysideShiboken, qt4, mesa, libGL }:
+ 
+-# This derivation provides a Python module and should therefore be called via `python-packages.nix`.
+ buildPythonPackage rec {
+   pname = "pyside";
+   version = "1.2.4";
+   format = "other";
  
 -  src = fetchurl {
--    url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
--    sha256 = "1y1zqkqi9jz5m9bb2z7wmax7g40c1snm3c6di6b63726qrf26rb7";
+-    url = "https://github.com/PySide/PySide/archive/${version}.tar.gz";
+-    sha256 = "90f2d736e2192ac69e5a2ac798fce2b5f7bf179269daa2ec262986d488c3b0f7";
 +  src = fetchFromGitHub {
-+    owner = "mopidy";
-+    repo = "pyspotify";
-+    rev = "v${version}";
-+    sha256 = "sha256-CjIRwSlR5HPOJ9tp7lrdcDPiKH3p/PxvEJ8sqVD5s3Q=";
++    owner = "PySide";
++    repo = "PySide";
++    rev = version;
++    sha256 = "sha256-14XbihJRMk9WaeK6NUBV/4OMFZF8EBIJgEJEaCU8Ecg=";
    };
  
-   propagatedBuildInputs = [ cffi ];
-@@ -34,11 +37,11 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   meta = with lib; {
--    homepage    = "http://pyspotify.mopidy.com";
-+    homepage = "http://pyspotify.mopidy.com";
-     description = "A Python interface to Spotify’s online music streaming service";
--    license     = licenses.unfree;
-+    license = licenses.unfree;
-     maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
-+    platforms = platforms.unix;
-   };
- 
- }
+   outputs = [ "out" "dev" ];
