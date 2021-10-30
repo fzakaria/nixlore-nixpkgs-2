@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] mpvScripts.mpvacious: 0.33 -> 0.34
-Date: Sat, 30 Oct 2021 09:58:28 +0000
-Message-ID: <143820.patch.9097a7f42f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] arc-browser: 1.43.1-50198 -> 1.44.2-50412
+Date: Sat, 30 Oct 2021 09:58:29 +0000
+Message-ID: <143820.patch.76ef308d2dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/9097a7f42f3a89ae6a133b9dc56d96e4b86c599a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/76ef308d2dd0a35588d9c589860fa53cd0fd3880
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://arc.net/e/C56904FA-1C75-4D77-9A87-E7F1A52529CD
 ---
- pkgs/applications/video/mpv/scripts/mpvacious.nix | 4 ++--
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpvacious.nix b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-index 4269131f0904..659dc498f0b1 100644
---- a/pkgs/applications/video/mpv/scripts/mpvacious.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpvacious.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 2813e0f39791..732451d0250b 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -9,11 +9,11 @@
  
- buildLua rec {
-   pname = "mpvacious";
--  version = "0.33";
-+  version = "0.34";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.43.1-50198";
++  version = "1.44.2-50412";
  
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-VHMXW2AzgX88EDnNshxo9Gh8mpXzRoTAq+58HKasUdo=";
-+    sha256 = "sha256-YsbeMWGpRi9wUdnrMA2YQXXWQUALxDOTs+gBJ56okkI=";
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-++C3COEs0ycfj+vV4PdlWloc4M0hGZG5fdJ+rbyBo7w=";
++    hash = "sha256-0UrvCTGnbt+jQ4UpEt5vsgKZ/UDJz3I1obK4GPshNjg=";
    };
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
  
+   nativeBuildInputs = [ undmg ];
