@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] cyberchef: 10.15.0 -> 10.15.1
-Date: Sat, 30 Oct 2021 16:25:56 +0000
-Message-ID: <143862.patch.9e08221de6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] firebase-tools: 13.6.1 -> 13.7.1
+Date: Sat, 30 Oct 2021 16:25:57 +0000
+Message-ID: <143862.patch.6378ae269bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/9e08221de6a6136184b53d374e76367f0c4cdd80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/6378ae269bc09d351c817f7554fe2fd5a6350b4d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/cyberchef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/firebase-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/cyberchef/default.nix b/pkgs/tools/misc/cyberchef/default.nix
-index ee4c695a43e6..224d3ead7f3d 100644
---- a/pkgs/tools/misc/cyberchef/default.nix
-+++ b/pkgs/tools/misc/cyberchef/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/tools/firebase-tools/default.nix b/pkgs/development/tools/firebase-tools/default.nix
+index 72443844cd6f..25110f322adb 100644
+--- a/pkgs/development/tools/firebase-tools/default.nix
++++ b/pkgs/development/tools/firebase-tools/default.nix
+@@ -8,16 +8,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "cyberchef";
--  version = "10.15.0";
-+  version = "10.15.1";
+ buildNpmPackage rec {
+   pname = "firebase-tools";
+-  version = "13.6.1";
++  version = "13.7.1";
  
-   src = fetchzip {
-     url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_v${version}.zip";
--    sha256 = "sha256-QXVqFMG6NJeeTON7w+46MjWXs1bIRL2ji047IvHgvYI=";
-+    sha256 = "sha256-IJ3Id/Pn6KVBQwRFBpECDkeEXQ9J2WRK4NgeSqZoP8w=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "firebase";
+     repo = "firebase-tools";
+     rev = "v${version}";
+-    hash = "sha256-2L1bmv47H0VXviCXTIA72+QWNIRnC4BDwXlyTB4YHnM=";
++    hash = "sha256-NTO4DhRwdCeufkeec6kMw1CEj/cZqk3S+vy9R7TArXU=";
    };
  
+-  npmDepsHash = "sha256-Pp3AbodWh/oRfsylMs2iq6qKMIcKtXl9qFZCsCx8CZs=";
++  npmDepsHash = "sha256-MgICHHZBgD80vZLfS9WUwvotorc0OAHzGaw+S0tjyQo=";
+ 
+   postPatch = ''
+     ln -s npm-shrinkwrap.json package-lock.json
