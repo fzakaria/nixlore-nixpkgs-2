@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 2.0.509 -> 2.0.528
-Date: Sat, 30 Oct 2021 21:56:57 +0000
-Message-ID: <143905.c955598900@nixpkgs.nixlore.dev>
-In-Reply-To: <143905@nixpkgs.nixlore.dev>
-References: <143905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: switch to version 9 for darwin
+Date: Sat, 30 Oct 2021 21:57:57 +0000
+Message-ID: <143800.c955598980@nixpkgs.nixlore.dev>
+In-Reply-To: <143800@nixpkgs.nixlore.dev>
+References: <143800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143905#issuecomment-955598900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143800#issuecomment-955598980
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- checkov
+@SuperSandro2000 the original issue was that the resulting rust binaries had the wrong binary format and couldn't be executed. With the coreutils fix, this doesn't happen anymore (this is what was tested in this PR).
