@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python312Packages.aioswitcher: 3.4.2 -> 3.4.3
-Date: Sat, 30 Oct 2021 09:58:44 +0000
-Message-ID: <143820.patch.4dfe48fbed12@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python312Packages.plugwise: 0.37.8 -> 0.37.9
+Date: Sat, 30 Oct 2021 09:58:45 +0000
+Message-ID: <143820.patch.81b58cb9b101@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/4dfe48fbed1200f109eef4bc9ab2c891f783778e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/81b58cb9b101902dd58bdc8589a1d3efa3b9ffc7
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TomerFi/aioswitcher/compare/refs/tags/3.4.2...3.4.3
+Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.37.8...v0.37.9
 
-Changelog: https://github.com/TomerFi/aioswitcher/releases/tag/3.4.3
+Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.37.9
 ---
- pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index bd6b8df30a91..cfdde67b22dd 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index eb9711c6ebd6..9c1aa683003b 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "aioswitcher";
--  version = "3.4.2";
-+  version = "3.4.3";
+   pname = "plugwise";
+-  version = "0.37.8";
++  version = "0.37.9";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "TomerFi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-UpwIzwOl1yKqK8KxFDXAWoZFkQ+1r1sUcDfx6AxRdNw=";
-+    hash = "sha256-yKHSExtnO9m8Tc3BmCqV8tJs59ynKOqUmekaOatGRTc=";
+   disabled = pythonOlder "3.11";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "plugwise";
+     repo = "python-plugwise";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Mh4BZ0Gnsy046I537R4SZ/rC9Jm7XjF0slAP/0e5Ov8=";
++    hash = "sha256-8o2cTGkoYLrHQsAWnTg7cj9bJ+Wv1/lbHJiZ50jjFxo=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   postPatch = ''
