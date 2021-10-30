@@ -1,43 +1,51 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] ocamlPackages.typerep: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 14:59:34 +0000
-Message-ID: <143850.patch.21e5f9e30c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] ocamlPackages.twt: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 14:59:35 +0000
+Message-ID: <143850.patch.dd637fc58aa6@nixpkgs.nixlore.dev>
 In-Reply-To: <143850@nixpkgs.nixlore.dev>
 References: <143850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/21e5f9e30c9fa121267d9a4bdf82e714ad1fb666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/dd637fc58aa623c0c00271b6369b4e312085bedd
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/typerep/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/twt/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/typerep/default.nix b/pkgs/development/ocaml-modules/typerep/default.nix
-index c851f22aa5b8..5a38bd708f7b 100644
---- a/pkgs/development/ocaml-modules/typerep/default.nix
-+++ b/pkgs/development/ocaml-modules/typerep/default.nix
-@@ -1,4 +1,4 @@
--{lib, buildOcaml, fetchurl, type_conv}:
-+{ lib, buildOcaml, fetchFromGitHub, type_conv }:
+diff --git a/pkgs/development/ocaml-modules/twt/default.nix b/pkgs/development/ocaml-modules/twt/default.nix
+index f9af4ab8ca05..407601c7a46c 100644
+--- a/pkgs/development/ocaml-modules/twt/default.nix
++++ b/pkgs/development/ocaml-modules/twt/default.nix
+@@ -1,11 +1,14 @@
+-{ lib, stdenv, fetchzip, ocaml, findlib }:
++{ lib, stdenv, fetchFromGitHub, ocaml, findlib }:
  
- buildOcaml rec {
-   name = "typerep";
-@@ -6,9 +6,11 @@ buildOcaml rec {
+-stdenv.mkDerivation {
+-  name = "ocaml${ocaml.version}-twt-0.94.0";
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-twt";
++  version = "0.94.0";
  
-   minimumSupportedOcamlVersion = "4.00";
- 
--  src = fetchurl {
--    url = "https://github.com/janestreet/typerep/archive/${version}.tar.gz";
--    sha256 = "4f1ab611a00aaf774e9774b26b687233e0c70d91f684415a876f094a9969eada";
+-  src = fetchzip {
+-    url = "https://github.com/mlin/twt/archive/v0.94.0.tar.gz";
+-    sha256 = "0298gdgzl4cifxnc1d8sbrvz1lkiq5r5ifkq1fparm6gvqywpf65";
 +  src = fetchFromGitHub {
-+    owner = "janestreet";
-+    repo = "typerep";
-+    rev = version;
-+    sha256 = "sha256-XCdUZp9Buwmo6qPYAoPD2P/gUgyWHTR7boyecBPKlho=";
++    owner = "mlin";
++    repo = "twt";
++    rev = "v${version}";
++    sha256 = "sha256-xbjLPd7P1KyuC3i6WHLBcdLwd14atcBsd5ER+l97KAk=";
    };
  
-   propagatedBuildInputs = [ type_conv ];
+   buildInputs = [ ocaml findlib ];
+@@ -26,6 +29,6 @@ stdenv.mkDerivation {
+     description = "“The Whitespace Thing” for OCaml";
+     license = licenses.mit;
+     maintainers = [ maintainers.vbgl ];
+-    platforms = ocaml.meta.platforms or [];
++    platforms = ocaml.meta.platforms or [ ];
+   };
+ }
