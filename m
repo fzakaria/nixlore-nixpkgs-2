@@ -1,35 +1,80 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nifi: init at 1.16.0
-Date: Sat, 30 Oct 2021 18:38:52 +0000
-Message-ID: <143878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nifi: init at 1.16.0
+Date: Sat, 30 Oct 2021 18:38:53 +0000
+Message-ID: <143878.patch.83c9b7483430@nixpkgs.nixlore.dev>
+In-Reply-To: <143878@nixpkgs.nixlore.dev>
+References: <143878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143878/commits/83c9b7483430d7e361d0c7676a8cc31008f400c3
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add Apache NiFI version 1.16.0.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143878
-base-commit: a47e82e7856bbe1d43991927b5f019d8cde6d200
+ pkgs/servers/web-apps/nifi/default.nix | 41 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/nifi/default.nix
+
+diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
+new file mode 100644
+index 000000000000..43662321f802
+--- /dev/null
++++ b/pkgs/servers/web-apps/nifi/default.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchurl, makeWrapper, jre8 }:
++
++stdenv.mkDerivation rec {
++  pname = "nifi";
++  version = "1.16.0";
++
++  src = fetchurl {
++    url = "https://dlcdn.apache.org/nifi/${version}/nifi-${version}-bin.tar.gz";
++    sha256 = "sha256-BE990mVSocO+UuMa9kULJcbXbqiX8oquZQTQKSRPe4g=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ jre8 ];
++
++  installPhase = ''
++    mv ../$sourceRoot $out
++    rm -f $out/bin/*bat
++    rm -rf $out/extensions
++    mkdir -p $out/share/nifi
++    mv $out/conf $out/share/nifi
++    mv $out/docs $out/share/nifi
++    mv $out/{LICENSE,NOTICE,README} $out/share/nifi
++
++    substituteInPlace $out/bin/nifi.sh \
++      --replace "/bin/sh" "${stdenv.shell}"
++    substituteInPlace $out/bin/nifi-env.sh \
++      --replace "#export JAVA_HOME=/usr/java/jdk1.8.0/" "export JAVA_HOME=${jre8}"
++  '';
++
++  meta = with lib; {
++    description = "Easy to use, powerful, and reliable system to process and distribute data";
++    longDescription = ''
++      Apache NiFi supports powerful and scalable directed graphs of data routing,
++      transformation, and system mediation logic.
++    '';
++    license = licenses.asl20;
++    homepage = "https://nifi.apache.org";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ izorkin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 986ff6589c82..caad752c094c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8283,6 +8283,8 @@ with pkgs;
+ 
+   ngrok-1 = callPackage ../tools/networking/ngrok-1 { };
+ 
++  nifi = callPackage ../servers/web-apps/nifi { };
++
+   nitter = callPackage ../servers/nitter { };
+ 
+   noice = callPackage ../applications/misc/noice { };
