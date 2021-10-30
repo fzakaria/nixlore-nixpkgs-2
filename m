@@ -1,37 +1,55 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] salt: 3007.0 -> 3007.1
-Date: Sat, 30 Oct 2021 09:58:09 +0000
-Message-ID: <143820.patch.17fb355fad7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] bun: 1.1.8 -> 1.1.9
+Date: Sat, 30 Oct 2021 09:58:10 +0000
+Message-ID: <143820.patch.bdd2f439c62a@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/17fb355fad7d10d030c3134fc2301297ab5cad73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/bdd2f439c62aa0b8aa97f5c784a965c23f968fe6
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/salt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/bun/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index e38016de93ac..de836d4e8227 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+index 38f926c22eca..e769924b8629 100644
+--- a/pkgs/development/web/bun/default.nix
++++ b/pkgs/development/web/bun/default.nix
+@@ -12,7 +12,7 @@
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3007.0";
-+  version = "3007.1";
-   format = "setuptools";
+ stdenvNoCC.mkDerivation rec {
+-  version = "1.1.8";
++  version = "1.1.9";
+   pname = "bun";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Qb+E5x/GVb+KS1LrRA0GIa6WEJaghtIOEy4VEuLt3/g=";
-+    hash = "sha256-uTOsTLPksRGLRtraVcnMa9xvD5S0ySh3rsRLJcaijJo=";
-   };
- 
-   patches = [
+   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
+-        hash = "sha256-n5ElTDuD0fap+llzrXN7de937jYaAG8dpJlKUB0npT4=";
++        hash = "sha256-gk3Zi8AcpMTCexL8ASY29W2LcwYICpD2QwpvuEbQpB4=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
+-        hash = "sha256-4/kEyaF2kmu8MAjlrPgBqKFDId8bBibu3Zll3b0w8Ro=";
++        hash = "sha256-F5yfovHAsWeLiQ4Uigrm0hy3gwz8pK5PA6AuZiyrfOI=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
+-        hash = "sha256-btyslaKqdk86whAnQV0on7NWTBTRTegFvMsOl0YyloY=";
++        hash = "sha256-HV8iVZwHPPyini8rCVMnSHmqL7HUM27uOSfaTcdnnZ0=";
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
+-        hash = "sha256-JuDT+8FHbamdMVCDeSTGPYOvhPY2EZ9XeD2zjHEj36Y=";
++        hash = "sha256-yIz/CWKTSKoeOTb/2rxbyYovw0rralSj0r2ZMPu29i8=";
+       };
+     };
+     updateScript = writeShellScript "update-bun" ''
