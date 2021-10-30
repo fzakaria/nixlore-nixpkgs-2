@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] seafile-shared: 9.0.5 -> 9.0.6
-Date: Sat, 30 Oct 2021 09:58:13 +0000
-Message-ID: <143820.patch.55ae6112be21@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] miniupnpc: switch to github source
+Date: Sat, 30 Oct 2021 09:58:14 +0000
+Message-ID: <143820.patch.593fa69c26c4@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/55ae6112be2189784fd2bc1d27f4fde2803ab43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/593fa69c26c442d85e03718ad54c112e7a526bf5
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The first mirror is not rejecting, but timing out the connection.
+This causes hydra to timeout the build. Let's use github source instead.
 ---
- pkgs/misc/seafile-shared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/miniupnpc/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
-index 48e764b5f3e2..0f9457c9aaef 100644
---- a/pkgs/misc/seafile-shared/default.nix
-+++ b/pkgs/misc/seafile-shared/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
+index 0b766ea87227..c29a2fb150c2 100644
+--- a/pkgs/tools/networking/miniupnpc/default.nix
++++ b/pkgs/tools/networking/miniupnpc/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , cmake
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "seafile-shared";
--  version = "9.0.5";
-+  version = "9.0.6";
+@@ -8,14 +8,15 @@ stdenv.mkDerivation rec {
+   pname = "miniupnpc";
+   version = "2.2.7";
  
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile";
-     rev = "v${version}";
--    sha256 = "sha256-ENxmRnnQVwRm/3OXouM5Oj0fLVRSj0aOHJeVT627UdY=";
-+    sha256 = "sha256-ig22Rw9VWPqOsJS1Wxy69OjdMRcxh2fOyqMHBEky/Uo=";
+-  src = fetchurl {
+-    urls = [
+-      "https://miniupnp.tuxfamily.org/files/${pname}-${version}.tar.gz"
+-      "http://miniupnp.free.fr/files/${pname}-${version}.tar.gz"
+-    ];
+-    sha256 = "sha256-sMOicFaED9DskyilqbrD3F4OxtLoczNJz1d7CqHnCsE=";
++  src = fetchFromGitHub {
++    owner = "miniupnp";
++    repo = "miniupnp";
++    rev = "miniupnpc_${lib.replaceStrings ["."] ["_"] version}";
++    hash = "sha256-cIijY1NcdF169tibfB13845UT9ZoJ/CZ+XLES9ctWTY=";
    };
  
-   nativeBuildInputs = [
++  sourceRoot = "${src.name}/miniupnpc";
++
+   nativeBuildInputs = [ cmake ];
+ 
+   doCheck = !stdenv.isFreeBSD;
