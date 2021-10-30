@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python311Packages.angr: 9.2.97 -> 9.2.98
-Date: Sat, 30 Oct 2021 16:26:45 +0000
-Message-ID: <143862.patch.3c9f185697a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #302898 from fschwalbe/pferd
+Date: Sat, 30 Oct 2021 16:26:46 +0000
+Message-ID: <143862.patch.c9d5111b6e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/3c9f185697a33acb52b865dd8a82a60fd707a61f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/c9d5111b6e0b6fa6aaec2ac398f9f15f0505e5f2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.97...v9.2.98
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 688c988fb2f1..1f7a3d275c38 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -36,7 +36,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.97";
-+  version = "9.2.98";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "angr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eJkxflAQFI/sEL4JMlMe+kClnaVSxtoOrPg8HQpH78g=";
-+    hash = "sha256-9NLQtwakM041yNY/mb9WbSGC1Q8AHHkiqqjf5bZUOlI=";
-   };
- 
-   pythonRelaxDeps = [
+[nixlore: commit c9d5111b6e0b6fa6aaec2ac398f9f15f0505e5f2 is a merge and has no patch of its own.]
