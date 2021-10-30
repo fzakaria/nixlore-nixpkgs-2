@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] libuninameslist: 20230916 -> 20240524
-Date: Sat, 30 Oct 2021 09:58:20 +0000
-Message-ID: <143820.patch.f8257f7b334d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] oxker: 0.6.3 -> 0.6.4
+Date: Sat, 30 Oct 2021 09:58:21 +0000
+Message-ID: <143820.patch.e039bd64de37@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/f8257f7b334d1a0f5235c1f730e2688365327a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/e039bd64de3788f7b16d5439d42c85c0fb67c30e
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libuninameslist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/oxker/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
-index 3cbb78d83ce9..1b8a4395ad2e 100644
---- a/pkgs/development/libraries/libuninameslist/default.nix
-+++ b/pkgs/development/libraries/libuninameslist/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
+index 9e7c983d4801..081240b155d5 100644
+--- a/pkgs/applications/misc/oxker/default.nix
++++ b/pkgs/applications/misc/oxker/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "libuninameslist";
--  version = "20230916";
-+  version = "20240524";
+ rustPlatform.buildRustPackage rec {
+   pname = "oxker";
+-  version = "0.6.3";
++  version = "0.6.4";
  
-   src = fetchFromGitHub {
-     owner = "fontforge";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-8mLXTvi4KbU4NiCPaJINTeFbnTAabGDg8ufpSHSqy0Y=";
-+    sha256 = "sha256-LANwM0fhCsscXAdI/qGOmUWDzAhe3g9w3J68g4szDZQ=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-L03r4PHCu+jsUC5vVSG77SR2ak/AsuVAhTd7P1WibAk=";
++    sha256 = "sha256-dBehxqr/UCXIQDMrGFN6ID+v0NYi50JTHuML3su2O0A=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-5UxbZZdVioy1OZCbE6qESGKVnVT6TS4VHzsKlQ8XP2c=";
++  cargoHash = "sha256-wI7yqRvaszBP4OtlWbWIZ9RLf5y7dx2KufYLaK+PWps=";
+ 
+   meta = with lib; {
+     description = "A simple tui to view & control docker containers";
