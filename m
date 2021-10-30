@@ -1,15 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Merge pull request #154952 from colemickens/extlinux
-Date: Sat, 30 Oct 2021 16:25:34 +0000
-Message-ID: <143862.patch.4e21f361d6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] syncthingtray: 1.5.1 -> 1.5.2
+Date: Sat, 30 Oct 2021 16:25:35 +0000
+Message-ID: <143862.patch.aa9922919e82@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/4e21f361d6c23afca621d9196df1facd73efa75c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/aa9922919e820d4a7d90563e683d3ec6256151b4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4e21f361d6c23afca621d9196df1facd73efa75c is a merge and has no patch of its own.]
+---
+ pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+index 3024cbc6aaf9..414606fa2084 100644
+--- a/pkgs/applications/misc/syncthingtray/default.nix
++++ b/pkgs/applications/misc/syncthingtray/default.nix
+@@ -34,14 +34,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.5.1";
++  version = "1.5.2";
+   pname = "syncthingtray";
+ 
+   src = fetchFromGitHub {
+     owner = "Martchus";
+     repo = "syncthingtray";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-6Q3nf6WjFgpBK7VR+ykmtIM68vwsmrYqmJPXsPpWjs4=";
++    hash = "sha256-OjrkmpH9sVrO3M25PKj6jhmI2DmbP+/r4mOZ4BqE/1Y=";
+   };
+ 
+   buildInputs = [
