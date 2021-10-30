@@ -1,15 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: swaylock isn't added to `/etc/pam.d` by default
-Date: Sat, 30 Oct 2021 11:29:19 +0000
-Message-ID: <143365.c955194368@nixpkgs.nixlore.dev>
-In-Reply-To: <143365@nixpkgs.nixlore.dev>
-References: <143365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] statix: init at 0.3.1; vimPlugins.statix: init at 0.1.0
+Date: Sat, 30 Oct 2021 11:57:22 +0000
+Message-ID: <143064.merged.1635595042@nixpkgs.nixlore.dev>
+In-Reply-To: <143064@nixpkgs.nixlore.dev>
+References: <143064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143365#issuecomment-955194368
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modules have the advantage that they isolate the implementation, e.g if the pam thing will work differently in the future we could just change it there. Still probably not worth in in this case and fixing the module evaluation slowdown is probably not happening soon.
+Merged into master as 216705ad7d673a8f52a805b278508d8e1bf084ea.
