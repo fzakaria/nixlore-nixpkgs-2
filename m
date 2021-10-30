@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "datMaffin" <datMaffin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] linuxPackages_5_10_hardened: fix patching conflict with patchShebang
-Date: Fri, 29 Oct 2021 21:45:19 +0000
-Message-ID: <141681.c955065616@nixpkgs.nixlore.dev>
-In-Reply-To: <141681@nixpkgs.nixlore.dev>
-References: <141681@nixpkgs.nixlore.dev>
+Subject: Re: `isl` tarball hosting on isl.gforge.inria.fr was shut down
+Date: Sat, 30 Oct 2021 00:16:13 +0000
+Message-ID: <141819.c955110411@nixpkgs.nixlore.dev>
+In-Reply-To: <141819@nixpkgs.nixlore.dev>
+References: <141819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141681#issuecomment-955065616
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141819#issuecomment-955110411
+X-GitHub-Login: datMaffin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardened kernel on `release-21.05` seems to build fine. Going to remove backport label.
+
+> 
+> I'm a bit confused about exactly what is having issues where, but it looks like gcc is relying on isl.gforge.inria.fr, which is ... more than a slight problem, if I'm interpreting this correctly.
+> 
+
+Yeah. An absolute ton of software depends on isl.
