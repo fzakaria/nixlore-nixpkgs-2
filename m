@@ -1,27 +1,58 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victor-mono: 1.4.1 -> 1.5.0
-Date: Sat, 30 Oct 2021 14:14:07 +0000
-Message-ID: <143829.rc739658748@nixpkgs.nixlore.dev>
-In-Reply-To: <143829.patch.e33e6a064d36@nixpkgs.nixlore.dev>
-References: <143829@nixpkgs.nixlore.dev> <143829.patch.e33e6a064d36@nixpkgs.nixlore.dev>
+Subject: Systemd-boot fails to recognize keyboard input on some systems
+Date: Sat, 30 Oct 2021 14:14:31 +0000
+Message-ID: <143847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143829#discussion_r739658748
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143847
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/victor-mono/default.nix b/pkgs/data/fonts/victor-mono/default.nix
-> @@ -17,23 +13,21 @@ in fetchFromGitHub rec {
-> [...]
-> -  sha256 = "1g3jjrqd2fiw2hdifhff2fn20p5a0xfma3964f67ibdyri976zq5";
-> +  sha256 = "1x3dnkq8awn5zniywap78qwp5nxmf14bq8snzsywk70ah0jmbawi";
->  
->    meta = with lib; {
->      description = "Free programming font with cursive italics and ligatures";
->      homepage = "https://rubjo.github.io/victor-mono";
-> -    license = with licenses; [ mit ];
-> +    license = licenses.ofl;
+### Describe the bug
+systemd-boot fails to correctly recognize keyboard input after version 248 on some systems. This is a known issue https://github.com/systemd/systemd/issues/19191 with a known patch https://github.com/archlinux/svntogit-packages/blob/packages/systemd/trunk/0003-PARTIAL-REVERT-commit-tree-wide-replace-strverscmp-and-str_verscmp-with-strverscmp_improved.patch
 
-Nice catch!
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Fix https://github.com/NixOS/nixpkgs/pull/140046
+2. Update to unstable sometime post 64556974b6674338a227d559975c9b4710f6e751 (https://github.com/NixOS/nixpkgs/pull/131618)
+3. Rebuild
+4. Boot
+5. Only the default option will successfully boot as keyboard input does not work. (on some systems)
+
+### Expected behavior
+systemd-boot accepts keyboard input
+
+### Additional context
+Reading through the systemd issue it appears this is related to compiling with GCC 10. There is a suggestion it goes away with GCC 11 and there is a change on master at the end of the issue (different from the known patch) that also suggests it fixes the issue.
+
+The associated arch systemd-stable patch will not apply as is.
+
+https://github.com/NixOS/nixpkgs/pull/140046 Currently prevents systemd-boot updates from applying as `bootctl --path=... --update` is not being called. I think this prevents most users on unstable from seeing this issue.
+
+### Notify maintainers
+@andlr @eelco @flokli @kloenk
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.66, NixOS, 21.11 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(<user>): `"home-manager"`
+ - channels(root): `"nixos-21.11pre325810.2deb07f3ac4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: systemd
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143847
