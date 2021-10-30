@@ -1,47 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.herepy: 3.5.5 -> 3.5.6
-Date: Sat, 30 Oct 2021 17:04:43 +0000
-Message-ID: <143867.patch.e7ed3be43144@nixpkgs.nixlore.dev>
-In-Reply-To: <143867@nixpkgs.nixlore.dev>
-References: <143867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eww: fix darwin build
+Date: Sat, 30 Oct 2021 17:07:47 +0000
+Message-ID: <143868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143867/commits/e7ed3be43144636007b97888a4ddc7fc59b55b53
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143868
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/herepy/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
-index 8ce3fe25683a..ef7e5b8755c0 100644
---- a/pkgs/development/python-modules/herepy/default.nix
-+++ b/pkgs/development/python-modules/herepy/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "herepy";
--  version = "3.5.5";
-+  version = "3.5.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -18,14 +18,9 @@ buildPythonPackage rec {
-     owner = "abdullahselek";
-     repo = "HerePy";
-     rev = version;
--    sha256 = "sha256-nZ+91i+IBdRDN1TsDwmk9pNceFvcV6C155Ds1MQc9z4=";
-+    sha256 = "sha256-I5u5PKB29jQNFdsx+y5ZJOE837D7Hpcsf3pwlCvmEqU=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "requests==2.25.1" "requests>=2.25.1"
--  '';
--
-   propagatedBuildInputs = [
-     requests
-   ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143868
+base-commit: 571aa747d41b03c584854ee7c59c5082123a7f78
