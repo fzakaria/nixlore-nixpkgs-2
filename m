@@ -1,22 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs: improve Rust language guide
-Date: Fri, 29 Oct 2021 23:00:17 +0000
-Message-ID: <141288.rc739568060@nixpkgs.nixlore.dev>
-In-Reply-To: <141288.rc730271416@nixpkgs.nixlore.dev>
-References: <141288@nixpkgs.nixlore.dev> <141288.rc730271416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yices: 2.6.3 -> 2.6.2
+Date: Sat, 30 Oct 2021 10:01:19 +0000
+Message-ID: <141541.rc739634263@nixpkgs.nixlore.dev>
+In-Reply-To: <141541.patch.0b2d3bbfcb98@nixpkgs.nixlore.dev>
+References: <141541@nixpkgs.nixlore.dev> <141541.patch.0b2d3bbfcb98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288#discussion_r739568060
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739634263
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -930,33 +921,4 @@ Note that this will fetch the latest overlay version when rebuilding your system
->  
->  ### Rust overlay usage {#rust-overlay-usage}
->  
-> -The overlay contains attribute sets corresponding to different versions of the rust toolchain, such as:
+> diff --git a/pkgs/applications/science/logic/yices/default.nix b/pkgs/applications/science/logic/yices/default.nix
+> @@ -25,12 +26,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    installPhase = let
+>      ver_XdotY = lib.versions.majorMinor version;
+>    in ''
+>        make install LDCONFIG=true
+> +      # guard against packaging of unstable versions: they
+> +      # have a soname of hext (not current) release.
+> +      echo "Checking expected library version to be ${version}"
+> +      [ -f $out/lib/libyices.so.${version} ]
 
-did you push the commit ?
+This is incorrect on darwin and breaks yices on that platform: <https://hydra.nixos.org/build/156534343/nixlog/1>
