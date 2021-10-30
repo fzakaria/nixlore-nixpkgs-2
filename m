@@ -1,43 +1,58 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] ocamlPackages.herelib: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 20:53:35 +0000
-Message-ID: <143900.patch.2745aefdf06a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] ocamlPackages.erm_xml: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 20:53:36 +0000
+Message-ID: <143900.patch.e02ae572b58c@nixpkgs.nixlore.dev>
 In-Reply-To: <143900@nixpkgs.nixlore.dev>
 References: <143900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/2745aefdf06ae8b0ab17dc83766ed5eaac3d4d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/e02ae572b58ca2fe0b5c75ec5314cf5553fa41cb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/herelib/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../ocaml-modules/erm_xml/default.nix         | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/herelib/default.nix b/pkgs/development/ocaml-modules/herelib/default.nix
-index b6f05fc46af3..14c775d25fcd 100644
---- a/pkgs/development/ocaml-modules/herelib/default.nix
-+++ b/pkgs/development/ocaml-modules/herelib/default.nix
-@@ -1,4 +1,4 @@
--{lib, buildOcaml, fetchurl}:
-+{ lib, buildOcaml, fetchFromGitHub }:
+diff --git a/pkgs/development/ocaml-modules/erm_xml/default.nix b/pkgs/development/ocaml-modules/erm_xml/default.nix
+index 56b5c9295708..fa072f8bd1c1 100644
+--- a/pkgs/development/ocaml-modules/erm_xml/default.nix
++++ b/pkgs/development/ocaml-modules/erm_xml/default.nix
+@@ -1,17 +1,18 @@
+-{ stdenv, lib, fetchzip, ocaml, findlib, ocamlbuild }:
++{ stdenv, lib, fetchFromGitHub, ocaml, findlib, ocamlbuild }:
  
- buildOcaml rec {
-   version = "112.35.00";
-@@ -6,9 +6,11 @@ buildOcaml rec {
+ if !lib.versionAtLeast ocaml.version "4.02"
+ then throw "erm_xml is not available for OCaml ${ocaml.version}"
+ else
  
-   minimumSupportedOcamlVersion = "4.00";
+-let version = "0.3+20180112"; in
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-erm_xml";
++  version = "0.3+20180112";
  
--  src = fetchurl {
--    url = "https://github.com/janestreet/herelib/archive/${version}.tar.gz";
--    sha256 = "03rrlpjmnd8d1rzzmd112355m7a5bwn3vf90xkbc6gkxlad9cxbs";
+-stdenv.mkDerivation {
+-  name = "ocaml${ocaml.version}-erm_xml-${version}";
+-
+-  src = fetchzip {
+-    url = "https://github.com/hannesm/xml/archive/bbabdade807d8281fc48806da054b70dfe482479.tar.gz";
+-    sha256 = "1gawpmg8plip0wia0xq60m024dn7l3ykwbjpbqx9f9bdmx74n1rr";
 +  src = fetchFromGitHub {
-+    owner = "janestreet";
-+    repo = "herelib";
-+    rev = version;
-+    sha256 = "sha256-EuMhHu2na3lcpsJ1wMVOgBr6VKndlonq8jgAW01eelI=";
++    owner = "hannesm";
++    repo = "xml";
++    rev = "bbabdade807d8281fc48806da054b70dfe482479";
++    sha256 = "sha256-OQdLTq9tJZc6XlcuPv2gxzYiQAUGd6AiBzfSi169XL0=";
    };
  
-   meta = with lib; {
+   buildInputs = [ ocaml findlib ocamlbuild ];
+@@ -21,7 +22,7 @@ stdenv.mkDerivation {
+   meta = {
+     homepage = "https://github.com/hannesm/xml";
+     description = "XML Parser for discrete data";
+-    platforms = ocaml.meta.platforms or [];
++    platforms = ocaml.meta.platforms or [ ];
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ vbgl ];
+   };
