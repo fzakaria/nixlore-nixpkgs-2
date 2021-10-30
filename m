@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.msal: 1.15.0 -> 1.16.0
-Date: Sat, 30 Oct 2021 21:55:20 +0000
-Message-ID: <143895.merged.1635630920@nixpkgs.nixlore.dev>
-In-Reply-To: <143895@nixpkgs.nixlore.dev>
-References: <143895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.0.509 -> 2.0.528
+Date: Sat, 30 Oct 2021 21:56:57 +0000
+Message-ID: <143905.c955598900@nixpkgs.nixlore.dev>
+In-Reply-To: <143905@nixpkgs.nixlore.dev>
+References: <143905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143905#issuecomment-955598900
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 732968f5bcd5ea7505c460728eed028f1ce18e35.
+Result of `nixpkgs-review pr 143905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- checkov
