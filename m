@@ -1,40 +1,40 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] sourcehut.srht: 0.71.5 -> 0.71.8
-Date: Sat, 30 Oct 2021 16:26:58 +0000
-Message-ID: <143862.patch.994f015825a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] sourcehut.scmsrht: 0.22.23 -> 0.22.24
+Date: Sat, 30 Oct 2021 16:26:59 +0000
+Message-ID: <143862.patch.e7630c08a929@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/994f015825a2c2dbc5efb5db63fca92ab23c183b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/e7630c08a9294a4450e26d9e9d7a56ebda4e7c8d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/core.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/scm.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
-index 33c5d4eab0c5..c0180cf805fa 100644
---- a/pkgs/applications/version-management/sourcehut/core.nix
-+++ b/pkgs/applications/version-management/sourcehut/core.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+index a5bbc43b3f45..a60eb4b74788 100644
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ b/pkgs/applications/version-management/sourcehut/scm.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "srht";
--  version = "0.71.5";
-+  version = "0.71.8";
+   pname = "scmsrht";
+-  version = "0.22.23";
++  version = "0.22.24";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "~sircmpwn";
-     repo = "core.sr.ht";
+     repo = "scm.sr.ht";
      rev = version;
--    hash = "sha256-YIoKOiTi/9X4bSiG+GvnwzvKYhbfywrv/dTjxaJOOTQ=";
-+    hash = "sha256-rDpm2HJOWScvIxOmHcat6y4CWdBE9T2gE/jZskYAFB0=";
-     fetchSubmodules = true;
+-    hash = "sha256-058dOEYJDY3jtxH1VkV1CFq5CZTkauSnTWg57DCnNtw=";
++    hash = "sha256-9IgMmYzInfrten7z8bznlSFJlUjHf3k3z76lkP6tP50=";
    };
  
+   nativeBuildInputs = [
