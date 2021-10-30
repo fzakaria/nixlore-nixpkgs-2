@@ -1,19 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wafHook: always enable parallel building
-Date: Sat, 30 Oct 2021 01:11:50 +0000
-Message-ID: <136641.c955120054@nixpkgs.nixlore.dev>
-In-Reply-To: <136641@nixpkgs.nixlore.dev>
-References: <136641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] invidious: init
+Date: Sat, 30 Oct 2021 06:14:50 +0000
+Message-ID: <136993.c955157335@nixpkgs.nixlore.dev>
+In-Reply-To: <136993@nixpkgs.nixlore.dev>
+References: <136993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136641#issuecomment-955120054
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993#issuecomment-955157335
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is same as in cmake:
-https://github.com/NixOS/nixpkgs/blob/a8f9539d0171a5ae9285692805c0b206cfee9fde/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L124-L127
-so must be good.
+I’ve been running this for over a month now and it seems to run reasonably stable. The segfault still occurs from time to time, though that seems to be a known upstream issue (https://github.com/iv-org/invidious/issues/1439). We could make this less noticeable by setting the systemd service to restart `on-failure`.
 
-One thing: this needs to be rebased to staging, and, if possible, I would add a mention to the release notes.
+Aside from that, I don’t know if there is anything left to do for this to get merged.
