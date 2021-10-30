@@ -1,57 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] ocamlPackages.sqlite3EZ: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 14:59:36 +0000
-Message-ID: <143850.patch.50659a3fcac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] ocamlPackages.sedlex: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 14:59:37 +0000
+Message-ID: <143850.patch.eed2d2145218@nixpkgs.nixlore.dev>
 In-Reply-To: <143850@nixpkgs.nixlore.dev>
 References: <143850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/50659a3fcac6eaf8c85ae8627dae9be652000deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/eed2d2145218353ce2726d4a90a2cce9754741b0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/sqlite3EZ/default.nix         | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/ocaml-modules/sedlex/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix b/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
-index b6a5dc5ecaad..02a281740b9f 100644
---- a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
-+++ b/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, twt, ocaml_sqlite3 }:
-+{ lib, stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, twt, ocaml_sqlite3 }:
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+index 3a9f87bd93ab..c1ea56b5c506 100644
+--- a/pkgs/development/ocaml-modules/sedlex/default.nix
++++ b/pkgs/development/ocaml-modules/sedlex/default.nix
+@@ -1,16 +1,18 @@
+-{ stdenv, lib, fetchzip, ocaml, findlib, gen, ppx_tools_versioned, ocaml-migrate-parsetree }:
++{ stdenv, lib, fetchFromGitHub, ocaml, findlib, gen, ppx_tools_versioned, ocaml-migrate-parsetree }:
  
- assert lib.versionAtLeast (lib.getVersion ocaml) "3.12";
- 
-@@ -6,12 +6,15 @@ if lib.versionAtLeast ocaml.version "4.06"
- then throw "sqlite3EZ is not available for OCaml ${ocaml.version}"
+ if !lib.versionAtLeast ocaml.version "4.02"
+ then throw "sedlex is not available for OCaml ${ocaml.version}"
  else
  
--stdenv.mkDerivation {
--  name = "ocaml-sqlite3EZ-0.1.0";
-+stdenv.mkDerivation rec {
-+  pname = "ocaml-sqlite3EZ";
-+  version = "0.1.0";
+ stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-sedlex-${version}";
++  pname = "ocaml${ocaml.version}-sedlex";
+   version = "1.99.5";
  
--  src = fetchurl {
--    url = "https://github.com/mlin/ocaml-sqlite3EZ/archive/v0.1.0.tar.gz";
--    sha256 = "8ed2c5d5914a65cbd95589ef11bfb8b38a020eb850cdd49b8adce7ee3a563748";
+-  src = fetchzip {
+-    url = "https://github.com/ocaml-community/sedlex/archive/fb84e1766fc4b29e79ec40029ffee5cdb37b392f.tar.gz";
+-    sha256 = "0phnqyn6mpv5byr1kkphl24y9q9fb2k3xg9yb457h5816q6ya72n";
 +  src = fetchFromGitHub {
-+    owner = "mlin";
-+    repo = "ocaml-sqlite3EZ";
-+    rev = "v${version}";
-+    sha256 = "sha256-pKysvth0efxJeyJQY2Dnqarg7OtsKyyLnFV/1ZhsfDY=";
++    owner = "ocaml-community";
++    repo = "sedlex";
++    rev = "fb84e1766fc4b29e79ec40029ffee5cdb37b392f";
++    sha256 = "sha256-VhzlDTYBFXgKWT69PqZYLuHkiaDwzhmyX2XfaqzHFl4=";
    };
  
-   buildInputs = [ ocaml findlib ocamlbuild twt ];
-@@ -25,6 +28,6 @@ stdenv.mkDerivation {
-     description = "A thin wrapper for sqlite3-ocaml with a simplified interface";
-     license = licenses.mit;
-     maintainers = [ maintainers.vbgl ];
--    platforms = ocaml.meta.platforms or [];
-+    platforms = ocaml.meta.platforms or [ ];
-   };
- }
+   buildInputs = [ ocaml findlib ];
