@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] tidal-hifi: 5.12.0 -> 5.13.0
-Date: Sat, 30 Oct 2021 09:58:57 +0000
-Message-ID: <143820.patch.fc055378fd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] pachyderm: 2.9.5 -> 2.10.1
+Date: Sat, 30 Oct 2021 09:58:58 +0000
+Message-ID: <143820.patch.59a29eef1ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/fc055378fd1196910c6bbbf39cb75b32122483fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/59a29eef1ab56decdbcfdec84b48f4f6d6a93e19
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/pachyderm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index 744508f404d9..85cf35190491 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -36,11 +36,11 @@
+diff --git a/pkgs/applications/networking/cluster/pachyderm/default.nix b/pkgs/applications/networking/cluster/pachyderm/default.nix
+index 1694359a02b2..092eeb2a9d8e 100644
+--- a/pkgs/applications/networking/cluster/pachyderm/default.nix
++++ b/pkgs/applications/networking/cluster/pachyderm/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tidal-hifi";
--  version = "5.12.0";
-+  version = "5.13.0";
+ buildGoModule rec {
+   pname = "pachyderm";
+-  version = "2.9.5";
++  version = "2.10.1";
  
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
--    sha256 = "sha256-DwUKoDaXA99ILxlyay5dRL/ewnzyqSSR6fxPxkr8X34=";
-+    sha256 = "sha256-d7JAvpZKdhG9BzCdfwyPlmXcqE49heVLskusaB0uOhg=";
+   src = fetchFromGitHub {
+     owner = "pachyderm";
+     repo = "pachyderm";
+     rev = "v${version}";
+-    hash = "sha256-9ykJMK51fm36sbICyuHJR7dSRnwIHhaQV2foKOuFmz0=";
++    hash = "sha256-ok3TaQ8Vn+dDnlfJ/5n6qFTkYER/jVhFRPAqzGXp1iI=";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+-  vendorHash = "sha256-bAB2vMPHIcJaMobPukQyKiCq0Af0n4b5mjImTswGFTo=";
++  vendorHash = "sha256-AxKhxXZQ2sBvXs9C6b7WkjpNsYl6MSO/C2ttmRRtBGw=";
+ 
+   subPackages = [ "src/server/cmd/pachctl" ];
+ 
