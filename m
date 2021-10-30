@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] invidious: init
-Date: Sat, 30 Oct 2021 10:56:00 +0000
-Message-ID: <136993.rc739638942@nixpkgs.nixlore.dev>
-In-Reply-To: <136993.patch.fa0bfdbe0906@nixpkgs.nixlore.dev>
-References: <136993@nixpkgs.nixlore.dev> <136993.patch.fa0bfdbe0906@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 13:36:19 +0000
+Message-ID: <136993.rc739655267@nixpkgs.nixlore.dev>
+In-Reply-To: <136993.rc739638942@nixpkgs.nixlore.dev>
+References: <136993@nixpkgs.nixlore.dev> <136993.rc739638942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993#discussion_r739638942
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993#discussion_r739655267
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              CREATE DATABASE invidious;
 > +              GRANT ALL PRIVILEGES ON DATABASE invidious TO kemal;
 
-Isn't all this supposed to be done automatically by the module?
+The module takes care of that when a local postgresql database is used. When a TCP postgresql database is used the module can’t set up the database user and database. That part of the test tests the TCP/password connection to postgresql, which is why the script is needed.
