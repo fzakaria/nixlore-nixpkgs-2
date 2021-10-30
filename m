@@ -1,13 +1,13 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rust: find nested packages in git repositories
-Date: Sat, 30 Oct 2021 12:23:16 +0000
-Message-ID: <142699.rc739647068@nixpkgs.nixlore.dev>
-In-Reply-To: <142699.patch.b2aa19efe7ff@nixpkgs.nixlore.dev>
-References: <142699@nixpkgs.nixlore.dev> <142699.patch.b2aa19efe7ff@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 13:00:27 +0000
+Message-ID: <142699.rc739652095@nixpkgs.nixlore.dev>
+In-Reply-To: <142699.rc739647068@nixpkgs.nixlore.dev>
+References: <142699@nixpkgs.nixlore.dev> <142699.rc739647068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699#discussion_r739647068
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142699#discussion_r739652095
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        if [[ -z $crateCargoTOML ]]; then
 > +          for manifest in $(find $tree -name "Cargo.toml"); do
 
-This is a nice improvement, somehow I missed this case when implementing `importCargoLock`.
+`cargo metadata` uses the [provided workspace member globs](https://github.com/rust-lang/cargo/blob/94ca096afbf25f670e76e07dca754fcfe27134be/src/cargo/core/workspace.rs#L1603-L1629) in the order they were given with the [globs expanding in alphabetical order](https://docs.rs/glob/0.3.0/glob/fn.glob.html).
 
-What is the search order in Cargo? I'd think that in such cases a breadth-first would be preferred (higher in the tree is better). Also, with a breadth first search, this could be combined with the earlier `cargo metadata` call.
-
-tl;dr: do you know what the traversal order in Cargo is? We probably want to do the same.
+since we are dealing with the case where the workspace members do not contain the desired crate, we can't viably use `cargo metadata` as an implementation guide. i don't have a strong opinion on the `find` order. both are predictable in knowing which crate will be found first in case there are multiple crates with the same name in the tree.
