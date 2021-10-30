@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] openxr-loader: 1.1.36 -> 1.1.37
-Date: Sat, 30 Oct 2021 09:58:22 +0000
-Message-ID: <143820.patch.c2b19fde53f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] felix-fm: add update script
+Date: Sat, 30 Oct 2021 09:58:23 +0000
+Message-ID: <143820.patch.3d7e7cdea95c@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/c2b19fde53f4c0651c9904daf2320ed979714588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/3d7e7cdea95ccea90753acb5aa58d70660fd5f5c
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/file-managers/felix-fm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
-index ec4c327d784b..f153d7f2f18b 100644
---- a/pkgs/development/libraries/openxr-loader/default.nix
-+++ b/pkgs/development/libraries/openxr-loader/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/file-managers/felix-fm/default.nix b/pkgs/applications/file-managers/felix-fm/default.nix
+index f34be93fc3ca..37f03349a47e 100644
+--- a/pkgs/applications/file-managers/felix-fm/default.nix
++++ b/pkgs/applications/file-managers/felix-fm/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , bzip2
+ , libgit2
++, nix-update-script
+ , zlib
+ , zstd
+ , zoxide
+@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage rec {
+     "--skip=state::tests::test_has_write_permission"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "openxr-loader";
--  version = "1.1.36";
-+  version = "1.1.37";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     rev = "release-${version}";
--    sha256 = "sha256-Ki2tp8a67AjIMIGDpWWqCnpMmeZpJ8uPezKE2KWrOjA=";
-+    sha256 = "sha256-J9IfhTFFSY+rK0DqFdXtINo7nlGUcy2Lljq81T417qc=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 pkg-config ];
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "A tui file manager with vim-like key mapping";
+     homepage = "https://github.com/kyoheiu/felix";
