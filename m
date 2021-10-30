@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ytcc: 2.5.1 -> 2.5.2
-Date: Sat, 30 Oct 2021 00:43:35 +0000
-Message-ID: <143784.patch.b58eda9b91d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ytcc: install manpage
+Date: Sat, 30 Oct 2021 00:43:36 +0000
+Message-ID: <143784.patch.1839c17eb5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <143784@nixpkgs.nixlore.dev>
 References: <143784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143784/commits/b58eda9b91d99ac880355495e1476a696bbbc317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143784/commits/1839c17eb5c25907c156375d2aec7ea21c47242d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ytcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/ytcc/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
-index 1c83acc2a186..729d75bdb9fd 100644
+index 729d75bdb9fd..a3e9195f8a69 100644
 --- a/pkgs/tools/networking/ytcc/default.nix
 +++ b/pkgs/tools/networking/ytcc/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ lib, python3Packages, fetchFromGitHub, gettext }:
++{ lib, python3Packages, fetchFromGitHub, gettext, installShellFiles }:
  
  python3Packages.buildPythonApplication rec {
    pname = "ytcc";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "woefe";
-     repo = "ytcc";
-     rev = "v${version}";
--    sha256 = "1w2frcy51kwsvd486awhpl5kkm11zj1nw3nnv9337316gfs213nw";
-+    sha256 = "0xpinilb8rnha35laxq076p6v7hdis6davr9ckm5xycs3m4aj7s8";
+@@ -11,7 +11,7 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "0xpinilb8rnha35laxq076p6v7hdis6davr9ckm5xycs3m4aj7s8";
    };
  
-   nativeBuildInputs = [ gettext ];
+-  nativeBuildInputs = [ gettext ];
++  nativeBuildInputs = [ gettext installShellFiles ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     click
+@@ -38,6 +38,10 @@ python3Packages.buildPythonApplication rec {
+     "test_download"
+   ];
+ 
++  postInstall = ''
++    installManPage doc/ytcc.1
++  '';
++
+   meta = {
+     description = "Command Line tool to keep track of your favourite YouTube channels without signing up for a Google account";
+     homepage = "https://github.com/woefe/ytcc";
