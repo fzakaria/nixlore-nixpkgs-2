@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] sentry-native: 0.7.2 -> 0.7.4
-Date: Sat, 30 Oct 2021 09:57:56 +0000
-Message-ID: <143820.patch.9175a1c099a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gcsfuse: 2.0.1 -> 2.1.0
+Date: Sat, 30 Oct 2021 09:57:57 +0000
+Message-ID: <143820.patch.01680dacfb67@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/9175a1c099a0d942fc3e3ad8004506804b572ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/01680dacfb67fb77214bb5141bb8a9ad34c9fb91
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sentry-native/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/gcsfuse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sentry-native/default.nix b/pkgs/development/libraries/sentry-native/default.nix
-index ec95184707d0..7e14664847f4 100644
---- a/pkgs/development/libraries/sentry-native/default.nix
-+++ b/pkgs/development/libraries/sentry-native/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
+index 49fa05e23fee..8ad145254281 100644
+--- a/pkgs/tools/filesystems/gcsfuse/default.nix
++++ b/pkgs/tools/filesystems/gcsfuse/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "sentry-native";
--  version = "0.7.2";
-+  version = "0.7.4";
+ buildGoModule rec {
+   pname = "gcsfuse";
+-  version = "2.0.1";
++  version = "2.1.0";
  
    src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     rev = version;
--    hash = "sha256-0yFRDQ/f0oVbpZ4wev28xCTVkbXr58Tt0Czda3ppRWk=";
-+    hash = "sha256-vmoBTFhSSYMzbjQIGTCvMvOvVv+2y23RZx589rMR5bs=";
+     owner = "googlecloudplatform";
+     repo = "gcsfuse";
+     rev = "v${version}";
+-    hash = "sha256-8O8JIN2KmTw5bMmcxu9ZeNiS48XkMUUpAX3+6Km13Y8=";
++    hash = "sha256-1SKTwHvSCkkYhPY2yVTIRVsddW/Gt8Vke6W+a4VO6fc=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-nw2b0lDUJ9B+LloySns4cUzXeJ8uv4oYkZY0Jjg4hxc=";
++  vendorHash = "sha256-7IEF11gqou3Dk+CdU1HKPV7MyksldMmciQ74I9MEtuo=";
+ 
+   subPackages = [ "." "tools/mount_gcsfuse" ];
+ 
