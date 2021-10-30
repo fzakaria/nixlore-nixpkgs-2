@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.25 -> 0.20.26
-Date: Sat, 30 Oct 2021 20:19:17 +0000
-Message-ID: <143881.r793612111@nixpkgs.nixlore.dev>
-In-Reply-To: <143881@nixpkgs.nixlore.dev>
-References: <143881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Qt 5.15.3
+Date: Sat, 30 Oct 2021 20:27:05 +0000
+Message-ID: <143852.c955588089@nixpkgs.nixlore.dev>
+In-Reply-To: <143852@nixpkgs.nixlore.dev>
+References: <143852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143881#pullrequestreview-793612111
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852#issuecomment-955588089
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I want to check that `qtbase` builds on Darwin, but I don't have hardware.
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/143881
-
-1 package failed to build:
-devpi-client
-
-22 packages built:
-breezy cabal2nix dep2nix errbot flatpak-builder hydra-unstable klaus nix-prefetch-bzr nix-prefetch-scripts nix-update-source python38Packages.breezy python38Packages.check-manifest python38Packages.dulwich python38Packages.hg-git python38Packages.klaus python39Packages.check-manifest python39Packages.dulwich python39Packages.hg-git rabbitvcs reno vcstool xandikos
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@ofborg build qt515.qtbase
