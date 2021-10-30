@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] kubecm: 0.28.0 -> 0.29.0
-Date: Sat, 30 Oct 2021 09:57:52 +0000
-Message-ID: <143820.patch.b94579e92262@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] kodiPackages.orftvthek: 0.12.9 -> 0.12.12
+Date: Sat, 30 Oct 2021 09:57:53 +0000
+Message-ID: <143820.patch.451cdf28f045@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/b94579e9226291c94f304cbe9e852f6dc48bee14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/451cdf28f045d5e41ced84b951722ceb23bd6385
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubecm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/kodi/addons/orftvthek/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubecm/default.nix b/pkgs/applications/networking/cluster/kubecm/default.nix
-index 5fe9f237b6fa..5be7992474d9 100644
---- a/pkgs/applications/networking/cluster/kubecm/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubecm";
--  version = "0.28.0";
-+  version = "0.29.0";
+diff --git a/pkgs/applications/video/kodi/addons/orftvthek/default.nix b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
+index 4a6b4480b050..45bdbf213baf 100644
+--- a/pkgs/applications/video/kodi/addons/orftvthek/default.nix
++++ b/pkgs/applications/video/kodi/addons/orftvthek/default.nix
+@@ -3,13 +3,13 @@
+ buildKodiAddon rec {
+   pname = "orftvthek";
+   namespace = "plugin.video.orftvthek";
+-  version = "0.12.9";
++  version = "0.12.12";
  
    src = fetchFromGitHub {
-     owner = "sunny0826";
-     repo = "kubecm";
-     rev = "v${version}";
--    hash = "sha256-v2frNvJUvDjPhV1RCR3DHk04kYEqP6hMXeA4j3cWlss=";
-+    hash = "sha256-zspAtLomgdIymP3xj3VG2rAhMJAquJCNWRdAM5wPcLg=";
+     owner = "s0faking";
+     repo = namespace;
+     rev = version;
+-    sha256 = "sha256-bqGY9PPukn5/HJa3OqU5NM+ReeDJdVn60jXh1+2Qef8=";
++    sha256 = "sha256-4VLr4DFxioCrlq5JtiPyd7E4a+++cWgxCnRb3KPppWE=";
    };
  
--  vendorHash = "sha256-uM9/rqu5WOXK6bqxhtmje+Zd9dtdv3qwt+Xr0SJHjPs=";
-+  vendorHash = "sha256-eWKGmVkvMP/vN03pWiShPzZN0vSkhneSK48S4AVBdkM=";
-   ldflags = [ "-s" "-w" "-X github.com/sunny0826/kubecm/version.Version=${version}"];
- 
-   doCheck = false;
+   propagatedBuildInputs = [
