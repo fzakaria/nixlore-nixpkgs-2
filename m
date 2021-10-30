@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.httplib2: drop upstreamed patch (fails to apply)
-Date: Sat, 30 Oct 2021 08:07:22 +0000
-Message-ID: <143809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httplib2: drop upstreamed patch (fails to apply)
+Date: Sat, 30 Oct 2021 08:07:23 +0000
+Message-ID: <143809.patch.ae842d0f746f@nixpkgs.nixlore.dev>
+In-Reply-To: <143809@nixpkgs.nixlore.dev>
+References: <143809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143809/commits/ae842d0f746fadb1d59c9c1f407ae1329033ee8a
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +23,34 @@ python3.9-httplib2> Apply anyway? [n]
 python3.9-httplib2> Skipping patch.
 python3.9-httplib2> 1 out of 1 hunk ignored -- saving rejects to file tests/test_http.py.rej
 ```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143809
-base-commit: 230a785370eea8a39c964b1464ba43cfc9f03e3f
+ pkgs/development/python-modules/httplib2/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
+index 6494fee86c77..c39904981619 100644
+--- a/pkgs/development/python-modules/httplib2/default.nix
++++ b/pkgs/development/python-modules/httplib2/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , isPy27
+ , mock
+ , pyparsing
+@@ -25,14 +24,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-1zqs3YRVtm5DwewETLtRg5XhMJPJsMi0QLfeGirOURs=";
+   };
+ 
+-  patches = [
+-    # fix test_inject_space
+-    (fetchpatch {
+-      url = "https://github.com/httplib2/httplib2/commit/08d6993b69256fbc6c0b1c615c24910803c4d610.patch";
+-      sha256 = "0kbd1skn58m20kfkh4qzd66g9bvj31xlkbhsg435dkk4qz6l3yn3";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i "/--cov/d" setup.cfg
+   '';
