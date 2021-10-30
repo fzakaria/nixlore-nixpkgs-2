@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: 4.3.0 -> 4.3.2
-Date: Sat, 30 Oct 2021 16:42:46 +0000
-Message-ID: <143859.merged.1635612166@nixpkgs.nixlore.dev>
-In-Reply-To: <143859@nixpkgs.nixlore.dev>
-References: <143859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.11 -> 6.1.12
+Date: Sat, 30 Oct 2021 16:44:01 +0000
+Message-ID: <143853.c955456247@nixpkgs.nixlore.dev>
+In-Reply-To: <143853@nixpkgs.nixlore.dev>
+References: <143853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143853#issuecomment-955456247
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fe8d78df5ffd653c3aedf38ed97744d6fe49875.
+Result of `nixpkgs-review pr 143853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- metasploit
