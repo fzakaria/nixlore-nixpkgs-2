@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] boogie: 3.1.5 -> 3.1.6
-Date: Sat, 30 Oct 2021 09:57:49 +0000
-Message-ID: <143820.patch.c6e51241a8e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] beekeeper-studio: 4.3.1 -> 4.3.4
+Date: Sat, 30 Oct 2021 09:57:50 +0000
+Message-ID: <143820.patch.dbf29349fcb2@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/c6e51241a8e3ab8202130dfd4dfbe5518535bb18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/dbf29349fcb2efe0740cc54f4255cc1301763e29
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boogie/package.nix | 4 ++--
+ pkgs/by-name/be/beekeeper-studio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
-index 2961632b8828..54664469ca2c 100644
---- a/pkgs/by-name/bo/boogie/package.nix
-+++ b/pkgs/by-name/bo/boogie/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
+index 0a62c91c8e7e..041551d74496 100644
+--- a/pkgs/by-name/be/beekeeper-studio/package.nix
++++ b/pkgs/by-name/be/beekeeper-studio/package.nix
+@@ -7,7 +7,7 @@
  
- buildDotnetModule rec {
-   pname = "Boogie";
--  version = "3.1.5";
-+  version = "3.1.6";
+ let
+   pname = "beekeeper-studio";
+-  version = "4.3.1";
++  version = "4.3.4";
  
-   src = fetchFromGitHub {
-     owner = "boogie-org";
-     repo = "boogie";
-     rev = "v${version}";
--    sha256 = "sha256-/6x4NzlSJ2uswVlfFpevXaQxUxPnh3KvnbPIb8SFX9E=";
-+    sha256 = "sha256-Bli/vEzzVQTWicQJskK9cQC2XsFRwMxX9cAePXN511c=";
-   };
+   plat = {
+     aarch64-linux = "-arm64";
+@@ -16,7 +16,7 @@ let
  
-   projectFile = [ "Source/Boogie.sln" ];
+   hash = {
+     aarch64-linux = "sha256-7ZjyzWeu19zUX1u8t0hMu8F+1LN5/CtEotLNe/5rwPM=";
+-    x86_64-linux = "sha256-vhKvOPPo/a9gwQ8FsC28dStQHI8SYzEbhdEW4elD7bU=";
++    x86_64-linux = "sha256-RT+A2rq0rMv2o0au5cfcZJysGy+7xYvBDfEJ/TyJmZw=";
+   }.${stdenv.hostPlatform.system};
+ 
+   src = fetchurl {
