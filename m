@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] cloudlog: 2.6.12 -> 2.6.13
-Date: Sat, 30 Oct 2021 09:58:05 +0000
-Message-ID: <143820.patch.d27285e550a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] commitizen: 3.26.0 -> 3.27.0
+Date: Sat, 30 Oct 2021 09:58:06 +0000
+Message-ID: <143820.patch.be218c4f0d77@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/d27285e550a08f4a4adbda887c4411f3bbfce3ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/be218c4f0d7796188e9ac0c42616218d2fea4251
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/cloudlog/default.nix | 4 ++--
+ pkgs/applications/version-management/commitizen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
-index 162c9cac9658..76ed366bce64 100644
---- a/pkgs/applications/radio/cloudlog/default.nix
-+++ b/pkgs/applications/radio/cloudlog/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
+index d9dfb5af12bc..f0cfc626c4fa 100644
+--- a/pkgs/applications/version-management/commitizen/default.nix
++++ b/pkgs/applications/version-management/commitizen/default.nix
+@@ -11,7 +11,7 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.6.12";
-+  version = "2.6.13";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "commitizen";
+-  version = "3.26.0";
++  version = "3.27.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-djY+TqkA+YFCmUwZd1x4YeJDOS6ZtxDb4EhBmyftSzI=";
-+    hash = "sha256-jhg6Rdd/QhsKZHaeE/2Rh0o0uLD5Jd+3mfXmkpbFcEM=";
+   disabled = python3.pythonOlder "3.8";
+@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "commitizen-tools";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tj+zH94IiFqkmkIqyNmgQgQNjvqWgCviLzfGrrCHX1k=";
++    hash = "sha256-Bfz9MBpFsbAcsyQ7CYyObE14q7UE9ZyeY1GVFb9maKk=";
    };
  
-   postPatch = ''
+   pythonRelaxDeps = [
