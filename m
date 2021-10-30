@@ -1,51 +1,63 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kodi.packages.buildKodiBinaryAddon: add extraCMakeFlags arg, add symlinks for libretro cores
-Date: Sat, 30 Oct 2021 20:05:21 +0000
-Message-ID: <143891.patch.81429ebd17ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kodi.packages.libretro: init at 19.0.0
+Date: Sat, 30 Oct 2021 20:05:22 +0000
+Message-ID: <143891.patch.fe0e4fd20eb6@nixpkgs.nixlore.dev>
 In-Reply-To: <143891@nixpkgs.nixlore.dev>
 References: <143891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143891/commits/81429ebd17caed99ce7bd47029c911836ee9c3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143891/commits/fe0e4fd20eb64384200aefd58a463e1039319051
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/build-kodi-binary-addon.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../video/kodi-packages/libretro/default.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi-packages/libretro/default.nix
 
-diff --git a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
-index 72d6533f38d9..d1eb38cd0bd4 100644
---- a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
-+++ b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
-@@ -5,6 +5,7 @@
- , extraNativeBuildInputs ? []
- , extraBuildInputs ? []
- , extraRuntimeDependencies ? []
-+, extraCMakeFlags ? []
- , extraInstallPhase ? "", ... } @ attrs:
- toKodiAddon (stdenv.mkDerivation ({
-   name = "kodi-" + name;
-@@ -19,7 +20,7 @@ toKodiAddon (stdenv.mkDerivation ({
-   # disables check ensuring install prefix is that of kodi
-   cmakeFlags = [
-     "-DOVERRIDE_PATHS=1"
--  ];
-+  ] ++ extraCMakeFlags;
- 
-   # kodi checks for addon .so libs existance in the addon folder (share/...)
-   # and the non-wrapped kodi lib/... folder before even trying to dlopen
-@@ -28,7 +29,10 @@ toKodiAddon (stdenv.mkDerivation ({
-     runHook preInstall
- 
-     make install
--    ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version}
+diff --git a/pkgs/applications/video/kodi-packages/libretro/default.nix b/pkgs/applications/video/kodi-packages/libretro/default.nix
+new file mode 100644
+index 000000000000..d1fc3d4afd2b
+--- /dev/null
++++ b/pkgs/applications/video/kodi-packages/libretro/default.nix
+@@ -0,0 +1,24 @@
++{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, tinyxml }:
 +
-+    [[ -f $out/lib/addons/${n}/${n}.so ]] && ln -s $out/lib/addons/${n}/${n}.so $out${addonDir}/${n}/${n}.so || true
-+    [[ -f $out/lib/addons/${n}/${n}.so.${version} ]] && ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version} || true
++buildKodiBinaryAddon rec {
++  pname = "libretro";
++  namespace = "game.libretro";
++  version = "19.0.0";
 +
-     ${extraInstallPhase}
++  src = fetchFromGitHub {
++    owner = "kodi-game";
++    repo = "game.libretro";
++    rev = "${version}-${rel}";
++    sha256 = "1831wbbc4a545lr4mg1fm4sbx75k5lkrfqaa5fh308aar0nm974d";
++  };
++
++  extraBuildInputs = [ tinyxml ];
++
++  meta = with lib; {
++    homepage = "https://github.com/kodi-game/game.libretro";
++    description = "Libretro wrapper for Kodi's Game API";
++    platforms = platforms.all;
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index a0ff13248085..fb812e7bc115 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -68,6 +68,8 @@ let self = rec {
+     snes = callPackage ../applications/video/kodi-packages/controllers { controller = "snes"; };
+   };
  
-     runHook postInstall
++  libretro = callPackage ../applications/video/kodi-packages/libretro { };
++
+   jellyfin = callPackage ../applications/video/kodi-packages/jellyfin { };
+ 
+   joystick = callPackage ../applications/video/kodi-packages/joystick { };
