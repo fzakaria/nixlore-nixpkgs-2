@@ -1,43 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] ocamlPackages.markup: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 17:15:59 +0000
-Message-ID: <143870.patch.8889d3c96887@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] ocamlPackages.macaque: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 17:16:00 +0000
+Message-ID: <143870.patch.bb7d12745b9e@nixpkgs.nixlore.dev>
 In-Reply-To: <143870@nixpkgs.nixlore.dev>
 References: <143870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/8889d3c9688709712050944bff0fa3e38b6072ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/bb7d12745b9e2d7ee9c2356c89569ac53d45a50c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/markup/default.nix | 10 ++++++----
+ pkgs/development/ocaml-modules/macaque/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
-index a8246e1cc7e8..8d35ae641a6a 100644
---- a/pkgs/development/ocaml-modules/markup/default.nix
-+++ b/pkgs/development/ocaml-modules/markup/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, fetchzip, ocaml, uchar, uutf, ounit2 }:
-+{ lib, buildDunePackage, fetchFromGitHub, ocaml, uchar, uutf, ounit2 }:
+diff --git a/pkgs/development/ocaml-modules/macaque/default.nix b/pkgs/development/ocaml-modules/macaque/default.nix
+index 7caf99f4b391..a91e898227d6 100644
+--- a/pkgs/development/ocaml-modules/macaque/default.nix
++++ b/pkgs/development/ocaml-modules/macaque/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchzip, ocaml, findlib, ocamlbuild, pgocaml, camlp4 }:
++{ lib, stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, pgocaml, camlp4 }:
  
- buildDunePackage rec {
-   pname = "markup";
-@@ -6,9 +6,11 @@ buildDunePackage rec {
- 
-   useDune2 = true;
+ stdenv.mkDerivation rec {
+   pname = "ocaml-macaque";
+   version = "0.7.2";
  
 -  src = fetchzip {
--    url = "https://github.com/aantron/markup.ml/archive/${version}.tar.gz";
--    sha256 = "09hkrf9pw6hpb9j06p5bddklpnjwdjpqza3bx2179l970yl67an9";
+-    url = "https://github.com/ocsigen/macaque/archive/${version}.tar.gz";
+-    sha256 = "14i0a8cndzndjmlkyhf31r451q99cnkndgxcj0id4qjqhdl4bmjv";
 +  src = fetchFromGitHub {
-+    owner = "aantron";
-+    repo = "markup.ml";
++    owner = "ocsigen";
++    repo = "macaque";
 +    rev = version;
-+    sha256 = "sha256-yapjqAcn0XSC6Guoj69sXNpLZ2urXANkWhcafpPLEyY=";
++    sha256 = "sha256-W9ZFaINYYtIikKy/ZqdlKeFQSA7DQT9plc3+ZhlSIJI=";
    };
  
-   propagatedBuildInputs = [ uchar uutf ];
+   buildInputs = [ ocaml findlib ocamlbuild camlp4 ];
