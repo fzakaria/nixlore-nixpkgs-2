@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joplin-desktop in release branch too old to talk to joplin android app
-Date: Sat, 30 Oct 2021 12:16:12 +0000
-Message-ID: <140839.closed.1635596172@nixpkgs.nixlore.dev>
-In-Reply-To: <140839@nixpkgs.nixlore.dev>
-References: <140839@nixpkgs.nixlore.dev>
+Subject: Re: rocm-opencl-runtime: broken patch URL
+Date: Sat, 30 Oct 2021 13:33:53 +0000
+Message-ID: <140674.c955212275@nixpkgs.nixlore.dev>
+In-Reply-To: <140674@nixpkgs.nixlore.dev>
+References: <140674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140839
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140674#issuecomment-955212275
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+was fixed in https://github.com/NixOS/nixpkgs/pull/140699
