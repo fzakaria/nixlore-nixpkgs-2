@@ -1,16 +1,31 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some cross-compiled armv7l programs can't get stdout and stderr, causing segfaults
-Date: Sat, 30 Oct 2021 02:53:50 +0000
-Message-ID: <143791.c955134294@nixpkgs.nixlore.dev>
-In-Reply-To: <143791@nixpkgs.nixlore.dev>
-References: <143791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flat-remix-gnome: 20210921 -> 20211028
+Date: Sat, 30 Oct 2021 02:59:45 +0000
+Message-ID: <143792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143791#issuecomment-955134294
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143792
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that systemd's `coredumpctl` may not work on cross-compiled systems without patching the kernel because the cross-compiled Nix store path of `systemd-coredump` put into `kernel.core_pattern` overflows [CORENAME_MAX_SIZE](https://github.com/torvalds/linux/blob/a4f7fae10169cf626bb83e97f229ee78c71ceea8/include/linux/binfmts.h#L12) which allows only 128 chars in `kernel.core_pattern`.
-Note also that `lddtree` (from `pax-utils`) is missing a fix because it wants `/bin/bash`.
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143792
+base-commit: 461db988aff6441a71d47e9be0e5be2865bd2cc7
