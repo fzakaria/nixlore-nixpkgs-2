@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Qt applications randomly stop getting keyboard inputs
-Date: Sat, 30 Oct 2021 11:50:28 +0000
-Message-ID: <143695.c955196650@nixpkgs.nixlore.dev>
-In-Reply-To: <143695@nixpkgs.nixlore.dev>
-References: <143695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yices: drop symlink hack, avoid ldconfig on linux
+Date: Sat, 30 Oct 2021 11:50:43 +0000
+Message-ID: <143830.c955196672@nixpkgs.nixlore.dev>
+In-Reply-To: <143830@nixpkgs.nixlore.dev>
+References: <143830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143695#issuecomment-955196650
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143830#issuecomment-955196672
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error you see in `journalctl` is a normal failure and probably not related to the actual problem; I have been seeing this message for years.
+Proposed the same fix upstream as https://github.com/SRI-CSL/yices2/pull/389
