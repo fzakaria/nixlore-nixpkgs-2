@@ -1,26 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.6.2 -> 0.6.4
-Date: Sat, 30 Oct 2021 01:26:30 +0000
-Message-ID: <143783.r793524780@nixpkgs.nixlore.dev>
-In-Reply-To: <143783@nixpkgs.nixlore.dev>
-References: <143783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] featherpad: 1.0.0 -> 1.0.1
+Date: Sat, 30 Oct 2021 01:36:57 +0000
+Message-ID: <143662.r793525677@nixpkgs.nixlore.dev>
+In-Reply-To: <143662@nixpkgs.nixlore.dev>
+References: <143662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143783#pullrequestreview-793524780
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143662#pullrequestreview-793525677
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 143783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> - Fixed the detection of UTF-16 in special cases.
+> - Fixed tab detaching when the window is closed with its last tab.
+> - Don't try to restore window position under Wayland.
+> - Better inertial scrolling with touchpad and sensitive devices.
 
-  4 packages built:
+Launches and works on x86_64 NixOS.
 
-- babashka
-- clojure-lsp
-- neil
-- vscode-extensions.betterthantomorrow.calva
+![屏幕截图 2021-10-30 09 35 32](https://user-images.githubusercontent.com/20080233/139515803-efd76e81-7094-43a2-82b6-8d7517456d9a.png)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Reviewed-by: bobby285271 <bobby285271@users.noreply.github.com>
