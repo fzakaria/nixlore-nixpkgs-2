@@ -1,46 +1,37 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] ocamlPackages.sedlex: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 14:59:37 +0000
-Message-ID: <143850.patch.eed2d2145218@nixpkgs.nixlore.dev>
-In-Reply-To: <143850@nixpkgs.nixlore.dev>
-References: <143850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.millheater: 0.7.3 -> 0.8.0
+Date: Sat, 30 Oct 2021 14:59:49 +0000
+Message-ID: <143851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/eed2d2145218353ce2726d4a90a2cce9754741b0
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/sedlex/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.8.0
 
-diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
-index 3a9f87bd93ab..c1ea56b5c506 100644
---- a/pkgs/development/ocaml-modules/sedlex/default.nix
-+++ b/pkgs/development/ocaml-modules/sedlex/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, lib, fetchzip, ocaml, findlib, gen, ppx_tools_versioned, ocaml-migrate-parsetree }:
-+{ stdenv, lib, fetchFromGitHub, ocaml, findlib, gen, ppx_tools_versioned, ocaml-migrate-parsetree }:
- 
- if !lib.versionAtLeast ocaml.version "4.02"
- then throw "sedlex is not available for OCaml ${ocaml.version}"
- else
- 
- stdenv.mkDerivation rec {
--  name = "ocaml${ocaml.version}-sedlex-${version}";
-+  pname = "ocaml${ocaml.version}-sedlex";
-   version = "1.99.5";
- 
--  src = fetchzip {
--    url = "https://github.com/ocaml-community/sedlex/archive/fb84e1766fc4b29e79ec40029ffee5cdb37b392f.tar.gz";
--    sha256 = "0phnqyn6mpv5byr1kkphl24y9q9fb2k3xg9yb457h5816q6ya72n";
-+  src = fetchFromGitHub {
-+    owner = "ocaml-community";
-+    repo = "sedlex";
-+    rev = "fb84e1766fc4b29e79ec40029ffee5cdb37b392f";
-+    sha256 = "sha256-VhzlDTYBFXgKWT69PqZYLuHkiaDwzhmyX2XfaqzHFl4=";
-   };
- 
-   buildInputs = [ ocaml findlib ];
+Change log :https://github.com/Danielhiversen/pymill/releases/tag/0.8.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143851
+base-commit: 2471741df0104653f19b59e15fa6f45f35835359
