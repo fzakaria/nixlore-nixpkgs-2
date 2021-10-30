@@ -1,42 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python38Packages.PyICU: 2.7.4 -> 2.8
-Date: Sat, 30 Oct 2021 16:35:15 +0000
-Message-ID: <143838.r793587170@nixpkgs.nixlore.dev>
-In-Reply-To: <143838@nixpkgs.nixlore.dev>
-References: <143838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsh: init at 0.4.2
+Date: Sat, 30 Oct 2021 16:41:15 +0000
+Message-ID: <143818.r793587562@nixpkgs.nixlore.dev>
+In-Reply-To: <143818@nixpkgs.nixlore.dev>
+References: <143818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143838#pullrequestreview-793587170
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143818#pullrequestreview-793587562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-regressions with normality tests, they look legitimate
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/143818#issuecomment-955436910)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-143818-1]$ ./results/nsh/bin/nsh 
+~/.cache/nixpkgs-review/pr-143818-1 $ ls
+build.nix  logs  nixpkgs  report.json  report.md  results  shell.nix
 ```
-https://github.com/NixOS/nixpkgs/pull/143838
 
-6 packages failed to build:
-python38Packages.fingerprints python38Packages.normality python38Packages.scancode-toolkit python39Packages.fingerprints python39Packages.normality python39Packages.scancode-toolkit
+Looks good to me.
 
-6 packages built:
-gramps python38Packages.PyICU python38Packages.slob python39Packages.PyICU python39Packages.slob xdxf2slob
-```
-Upgrading normality to 2.2.3 doesn't help
-```
-__________________________ NormalityTest.test_german ___________________________
-
-self = <tests.test_normality.NormalityTest testMethod=test_german>
-
-    def test_german(self):
-        text = u"Häschen Spaß"
->       self.assertEqual("Haschen Spass", ascii_text(text))
-E       AssertionError: 'Haschen Spass' != 'Haschen Spa<-ss->'
-E       - Haschen Spass
-E       + Haschen Spa<-ss->
-E       ?            ++  ++
-
-tests/test_normality.py:48: AssertionErro
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
