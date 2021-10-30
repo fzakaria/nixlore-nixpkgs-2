@@ -1,45 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] coreth: 0.13.3 -> 0.13.4
-Date: Sat, 30 Oct 2021 09:57:58 +0000
-Message-ID: <143820.patch.9b7cb95aa5cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] fooyin: 0.4.2 -> 0.4.3
+Date: Sat, 30 Oct 2021 09:57:59 +0000
+Message-ID: <143820.patch.db44dc698fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/9b7cb95aa5cc3c2d98f4743d6c81b2adbe12ae7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/db44dc698fd333b84871ef0d833f38f85e10feb3
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/coreth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fo/fooyin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
-index e5af4fa397ed..519482a1cb7d 100644
---- a/pkgs/applications/networking/coreth/default.nix
-+++ b/pkgs/applications/networking/coreth/default.nix
-@@ -6,19 +6,19 @@
+diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
+index afa5bf4047c6..883aafdb928a 100644
+--- a/pkgs/by-name/fo/fooyin/package.nix
++++ b/pkgs/by-name/fo/fooyin/package.nix
+@@ -15,13 +15,13 @@
  
- buildGoModule rec {
-   pname = "coreth";
--  version = "0.13.3";
-+  version = "0.13.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fooyin";
+-  version = "0.4.2";
++  version = "0.4.3";
  
    src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-XVACkk/DUI4AIPRSQgu0g9WHmedjqscZbcz84HIi7jY=";
-+    hash = "sha256-jksJgWh2FyP2iYOgA9XiRKUpKvINfIv8ini3X36Zy9U=";
+     owner = "ludouzi";
+     repo = "fooyin";
+     rev = "v" + finalAttrs.version;
+-    hash = "sha256-1U7eqXVcp0lO/X92oNQ3mWdozgJ1eroQPojscSWH6+I=";
++    hash = "sha256-S74Y7Q3MmKfxMGyO8un+YDHmCJUYNKY6KqTSPn+CynE=";
    };
  
-   # go mod vendor has a bug, see: golang/go#57529
-   proxyVendor = true;
- 
--  vendorHash = "sha256-zqvo0hZIOyF5Bzig1hi4KRUDETNiiy1Ll/FFO9hRmYU=";
-+  vendorHash = "sha256-2shBVIn/qJQlY+f0xsS9NTZkzcWEnhJpEezNYT6+8F4=";
- 
-   ldflags = [
-     "-s"
+   buildInputs = [
