@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gops: 0.3.20 -> 0.3.22
-Date: Sat, 30 Oct 2021 12:10:45 +0000
-Message-ID: <143738.merged.1635595845@nixpkgs.nixlore.dev>
-In-Reply-To: <143738@nixpkgs.nixlore.dev>
-References: <143738@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_power-profiles-daemon:_0.8.1_=E2=86=92_0.10.1?=
+Date: Sat, 30 Oct 2021 12:11:39 +0000
+Message-ID: <143620.c955199340@nixpkgs.nixlore.dev>
+In-Reply-To: <143620@nixpkgs.nixlore.dev>
+References: <143620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143738
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143620#issuecomment-955199340
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfc2fef748de79832392ad4ee38c1159fef06e1e.
+It's working normally on my laptop.
