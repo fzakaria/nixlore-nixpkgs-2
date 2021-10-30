@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yices: 2.6.3 -> 2.6.2
-Date: Sat, 30 Oct 2021 11:13:45 +0000
-Message-ID: <141541.rc739640732@nixpkgs.nixlore.dev>
-In-Reply-To: <141541.rc739634263@nixpkgs.nixlore.dev>
-References: <141541@nixpkgs.nixlore.dev> <141541.rc739634263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Optimize Nix build CPU utilization with NIX_MAX_CORES
+Date: Sat, 30 Oct 2021 12:24:11 +0000
+Message-ID: <141266.c955200790@nixpkgs.nixlore.dev>
+In-Reply-To: <141266@nixpkgs.nixlore.dev>
+References: <141266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739640732
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141266#issuecomment-955200790
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/yices/default.nix b/pkgs/applications/science/logic/yices/default.nix
-> @@ -25,12 +26,16 @@ stdenv.mkDerivation rec {
-> [...]
->    installPhase = let
->      ver_XdotY = lib.versions.majorMinor version;
->    in ''
->        make install LDCONFIG=true
-> +      # guard against packaging of unstable versions: they
-> +      # have a soname of hext (not current) release.
-> +      echo "Checking expected library version to be ${version}"
-> +      [ -f $out/lib/libyices.so.${version} ]
-
-Proposed fix as https://github.com/NixOS/nixpkgs/pull/143830
+if only we could make this configurable like max-cores 🙁 `-jN -l$((2 * N))` seems to be ideal to maximize cpu utilization on parallel builds, but understandably not all people would want that either
