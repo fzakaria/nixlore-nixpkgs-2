@@ -1,49 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python311Packages.cle: 9.2.97 -> 9.2.98
-Date: Sat, 30 Oct 2021 16:26:52 +0000
-Message-ID: <143862.patch.7c4922897ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge pull request #302211 from Kupac/fix_scPipe
+Date: Sat, 30 Oct 2021 16:26:53 +0000
+Message-ID: <143862.patch.873c6228f2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/7c4922897ec3ec93a9ffdeb05d9751637d164f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/873c6228f2b62bf499ad58b93dea8fef8c273e79
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.97...v9.2.98
----
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 543c14407476..a6dd38f55743 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -17,14 +17,14 @@
- 
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.97";
-+  version = "9.2.98";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FiPEqfNaAXI+xSWE+So//Uwz9k3bANHQ++nRSPKkddM=";
-+    hash = "sha256-hnYMAgEnDHXg1jUrzhLWuun+Gv+2xnd4Da6OC9IGa2Q=";
-   };
- 
- in
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tain1I7Td+0v7n+px3mQnz7reKZUbGYDWfKnDhvmU8I=";
-+    hash = "sha256-6gJKhyjKBgtSwGk5lqkaQVxe0ZC5WHVIYQMeREfz9A0=";
-   };
- 
-   build-system = [
+[nixlore: commit 873c6228f2b62bf499ad58b93dea8fef8c273e79 is a merge and has no patch of its own.]
