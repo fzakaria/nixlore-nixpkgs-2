@@ -1,15 +1,17 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-session: give priority to X11 session
-Date: Sat, 30 Oct 2021 17:39:17 +0000
-Message-ID: <143772.closed.1635615557@nixpkgs.nixlore.dev>
-In-Reply-To: <143772@nixpkgs.nixlore.dev>
-References: <143772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/yubikey-agent: fix autostart
+Date: Sat, 30 Oct 2021 17:52:10 +0000
+Message-ID: <143745.r793592575@nixpkgs.nixlore.dev>
+In-Reply-To: <143745@nixpkgs.nixlore.dev>
+References: <143745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143772
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143745#pullrequestreview-793592575
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philandstuff <philandstuff@users.noreply.github.com>
