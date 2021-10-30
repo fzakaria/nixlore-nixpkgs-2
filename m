@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Sat, 30 Oct 2021 06:11:18 +0000
-Message-ID: <141684.c955156991@nixpkgs.nixlore.dev>
-In-Reply-To: <141684@nixpkgs.nixlore.dev>
-References: <141684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add command to switch to root to the installation guide
+Date: Sat, 30 Oct 2021 06:47:28 +0000
+Message-ID: <141557.c955160778@nixpkgs.nixlore.dev>
+In-Reply-To: <141557@nixpkgs.nixlore.dev>
+References: <141557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684#issuecomment-955156991
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141557#issuecomment-955160778
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested a PR upgrading coreutils to 9 for darwin.
-https://github.com/NixOS/nixpkgs/pull/143800#
+Changes LGTM and CI is happy now. Let's get this merged
