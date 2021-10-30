@@ -1,38 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] ft2-clone: 1.79.2 -> 1.80
-Date: Sat, 30 Oct 2021 16:25:58 +0000
-Message-ID: <143862.patch.b117f65a9757@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] mkgmap-splitter: 653 -> 654
+Date: Sat, 30 Oct 2021 16:25:59 +0000
+Message-ID: <143862.patch.9c9e67d00157@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/b117f65a9757b6f75e92513850f9c8e0121106ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/9c9e67d0015785b830f5f34451c7282ad9a4ca82
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
+ pkgs/applications/misc/mkgmap/splitter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index 0587fc8d4bbb..5541950650f7 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -13,13 +13,13 @@
- 
+diff --git a/pkgs/applications/misc/mkgmap/splitter/default.nix b/pkgs/applications/misc/mkgmap/splitter/default.nix
+index 801af789d47d..c16b97f4a7e9 100644
+--- a/pkgs/applications/misc/mkgmap/splitter/default.nix
++++ b/pkgs/applications/misc/mkgmap/splitter/default.nix
+@@ -15,12 +15,12 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.79.2";
-+  version = "1.80";
+   pname = "splitter";
+-  version = "653";
++  version = "654";
  
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    hash = "sha256-/RZXtSjJ0nRtlMreT4M/IYQpdv/UXjVJaHMld9wwaUw=";
-+    hash = "sha256-Zm/HJasZ6iF1wWOzpViQVutFBjv/qbeWkUJOGAbbEYw=";
+   src = fetchsvn {
+     url = "https://svn.mkgmap.org.uk/mkgmap/splitter/trunk";
+     rev = version;
+-    sha256 = "sha256-iw414ecnOfeG3FdlIaoVOPv9BXZ95uUHuPzCQGH4G+A=";
++    sha256 = "sha256-y/pl8kIQ6fiF541ho72LMgJFWJdkUBqPToQGCGmmcfg=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   patches = [
