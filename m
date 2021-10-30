@@ -1,50 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 1.16.5 -> 2.6.0, fix broken build
-Date: Sat, 30 Oct 2021 16:48:27 +0000
-Message-ID: <143648.r793588054@nixpkgs.nixlore.dev>
-In-Reply-To: <143648@nixpkgs.nixlore.dev>
-References: <143648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamy: 2.3.2 -> 2.4.0
+Date: Sat, 30 Oct 2021 16:49:37 +0000
+Message-ID: <143780.merged.1635612577@nixpkgs.nixlore.dev>
+In-Reply-To: <143780@nixpkgs.nixlore.dev>
+References: <143780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143648#pullrequestreview-793588054
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143780
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 143648 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  28 packages built:
-
-- acme-sh
-- autofs5
-- bashSnippets
-- bind
-- blueberry
-- check-wmiplus
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.warpinator
-- cinnamon.xapps
-- cinnamon.xviewer
-- dig
-- dwm-status
-- host
-- inxi
-- monitoring-plugins (nagiosPluginsOfficial)
-- nmapsi4
-- python38Packages.xapp
-- python39Packages.xapp
-- sssd
-- testssl
-- twa
-- xed-editor
-- xplayer
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 2d79185b8cc737bc4031362cf3ec7b0f5fe4a65d.
