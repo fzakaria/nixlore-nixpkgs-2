@@ -1,62 +1,49 @@
-From: "Infinidoge" <infinidoge@inx.moe>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] corretto: 17.0.8.8.1 -> 17.0.11.9.1
-Date: Sat, 30 Oct 2021 09:58:32 +0000
-Message-ID: <143820.patch.09b0b53e3cce@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] scala-cli: 1.3.1 -> 1.3.2
+Date: Sat, 30 Oct 2021 09:58:33 +0000
+Message-ID: <143820.patch.23ad9b70cf7c@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/09b0b53e3ccef45457a5d2d248067e5d0d5b7693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/23ad9b70cf7c808e4c6c8cff9c7dfc94e639b456
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the FixNullPtrCast patch, as it failed to apply.
-Need to investigate whether the patch needs to be updated for this
-version, or if the patch was backported into corretto's JDK source.
 ---
- pkgs/development/compilers/corretto/17.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ .../tools/build-managers/scala-cli/sources.json        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
-index be79aef0c244..c3c55a93f020 100644
---- a/pkgs/development/compilers/corretto/17.nix
-+++ b/pkgs/development/compilers/corretto/17.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitHub
-+, fetchurl
- , gradle_7
- , jdk17
- , lib
-@@ -9,17 +10,25 @@
- }:
- 
- let
--  corretto = import ./mk-corretto.nix {
-+  corretto = import ./mk-corretto.nix rec {
-     inherit lib stdenv rsync runCommand testers;
-     jdk = jdk17;
-     gradle = gradle_7;
--    version = "17.0.8.8.1";
-+    version = "17.0.11.9.1";
-     src = fetchFromGitHub {
-       owner = "corretto";
-       repo = "corretto-17";
--      rev = "9a3cc984f76cb5f90598bdb43215bad20e0f7319";
--      sha256 = "sha256-/VuB3ocD5VvDqCU7BoTG+fQ0aKvK1TejegRYmswInqQ=";
-+      rev = version;
-+      sha256 = "sha256-LxZSFILFfyh8oBiYEnuBQ0Og2i713qdK2jIiCBnrlj0=";
-     };
-   };
- in
--corretto
-+corretto.overrideAttrs (final: prev: {
-+  # HACK: Removes the FixNullPtrCast patch, as it fails to apply. Need to figure out what causes it to fail to apply.
-+  patches = lib.remove
-+    (fetchurl {
-+      url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
-+      sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
-+    })
-+    prev.patches;
-+})
+diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
+index aa8a580f45ac..27db1b9db55e 100644
+--- a/pkgs/development/tools/build-managers/scala-cli/sources.json
++++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
+@@ -1,21 +1,21 @@
+ {
+-  "version": "1.3.1",
++  "version": "1.3.2",
+   "assets": {
+     "aarch64-darwin": {
+       "asset": "scala-cli-aarch64-apple-darwin.gz",
+-      "sha256": "04piwgd7jy7m4mx263lmlxfwh839q02b9jzycrr9bydqgfx7i0sk"
++      "sha256": "0xs60pnqsxxkamcq0n0am4jbnx4lgnr91ngcwxk0ccfpqf24jpk8"
+     },
+     "aarch64-linux": {
+       "asset": "scala-cli-aarch64-pc-linux.gz",
+-      "sha256": "0f01ilxr7zc0p6jcmn034j16ynjv1r2miik25pqlhcafjhv9sp20"
++      "sha256": "1419s6dnwk703mkp209m5fxqphx8g65h0b2kam3zs9z9rii3mjvs"
+     },
+     "x86_64-darwin": {
+       "asset": "scala-cli-x86_64-apple-darwin.gz",
+-      "sha256": "1yj49fskajf1fffkxh5hyg3vcrxyhjgcha1hj61dw0iblazfa440"
++      "sha256": "0ms7yggldckkyayz8wksyg79kgk6xl13g47a2jc7q66syzr495yw"
+     },
+     "x86_64-linux": {
+       "asset": "scala-cli-x86_64-pc-linux.gz",
+-      "sha256": "1kr035l4vwv76041yy82347f01kvbl8n676jd3dayzw48xg6j5l2"
++      "sha256": "1jy5xz8n79ck8gxcmy14ldsaj7dfrwrqgdfhp5h39hzvgcs1mjvl"
+     }
+   }
+ }
