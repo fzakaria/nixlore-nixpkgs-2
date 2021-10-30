@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python311Packages.elasticsearch8: 8.13.1 -> 8.13.2
-Date: Sat, 30 Oct 2021 09:58:50 +0000
-Message-ID: <143820.patch.3df2bf1b8cef@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python311Packages.ytmusicapi: 1.7.1 -> 1.7.2
+Date: Sat, 30 Oct 2021 09:58:51 +0000
+Message-ID: <143820.patch.85417abb3e9b@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/3df2bf1b8cef8cb1b2e3d23bf933b0ecde401117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/85417abb3e9b60d430fa2d456a4c0d9c96e89a3e
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch8/default.nix | 4 ++--
+ pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch8/default.nix b/pkgs/development/python-modules/elasticsearch8/default.nix
-index 27760df9b8e7..e36ec5eab06c 100644
---- a/pkgs/development/python-modules/elasticsearch8/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch8/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index edaae03db7cc..a34b2e7f7e61 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "elasticsearch8";
--  version = "8.13.1";
-+  version = "8.13.2";
+   pname = "ytmusicapi";
+-  version = "1.7.1";
++  version = "1.7.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jVi5yYPll7ej8lmDEbvcLCEdBbpMiZUi2n4AORre81E=";
-+    hash = "sha256-rl8IoV8kt68AJSkPMDx3d9eB6+2yPBgFpGEU6g+RjQ4=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "sigma67";
+     repo = "ytmusicapi";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-HMWb9NScT4rRMFsUXw6TW/T0P1eH0a46OegUZ0JceiE=";
++    hash = "sha256-mFjNtZdLpS1jfqF/KZ1p8H0pWUGsIdFDxhc4dZnv6HM=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
