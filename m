@@ -1,42 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Roshan Kumar" <roshaen09@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] pachyderm: 2.9.5 -> 2.10.1
-Date: Sat, 30 Oct 2021 09:58:58 +0000
-Message-ID: <143820.patch.59a29eef1ab5@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python311Packages.pytubefix, python312Packages.pytubefix: init at 5.6.3
+Date: Sat, 30 Oct 2021 09:58:59 +0000
+Message-ID: <143820.patch.b995ae738ca1@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/59a29eef1ab56decdbcfdec84b48f4f6d6a93e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/b995ae738ca179cc2033cc20712f382986afad03
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/pachyderm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pytubefix/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytubefix/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/pachyderm/default.nix b/pkgs/applications/networking/cluster/pachyderm/default.nix
-index 1694359a02b2..092eeb2a9d8e 100644
---- a/pkgs/applications/networking/cluster/pachyderm/default.nix
-+++ b/pkgs/applications/networking/cluster/pachyderm/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
+new file mode 100644
+index 000000000000..01522c0f3c1f
+--- /dev/null
++++ b/pkgs/development/python-modules/pytubefix/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "pytubefix";
++  version = "5.6.3";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-qYNIQhwSZ3ZG3WMY6qCul1OEno1PWgMlfcFSxN3c6aw=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  pythonImportsCheck = [ "pytubefix" ];
++
++  meta = {
++    homepage = "https://github.com/JuanBindez/pytubefix";
++    description = "A pytube fork with additional features and fixes";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ roshaen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 34a33f42bf42..0935850e0540 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12667,6 +12667,8 @@ self: super: with self; {
  
- buildGoModule rec {
-   pname = "pachyderm";
--  version = "2.9.5";
-+  version = "2.10.1";
+   pytube = callPackage ../development/python-modules/pytube { };
  
-   src = fetchFromGitHub {
-     owner = "pachyderm";
-     repo = "pachyderm";
-     rev = "v${version}";
--    hash = "sha256-9ykJMK51fm36sbICyuHJR7dSRnwIHhaQV2foKOuFmz0=";
-+    hash = "sha256-ok3TaQ8Vn+dDnlfJ/5n6qFTkYER/jVhFRPAqzGXp1iI=";
-   };
++  pytubefix = callPackage ../development/python-modules/pytubefix { };
++
+   pytun = callPackage ../development/python-modules/pytun { };
  
--  vendorHash = "sha256-bAB2vMPHIcJaMobPukQyKiCq0Af0n4b5mjImTswGFTo=";
-+  vendorHash = "sha256-AxKhxXZQ2sBvXs9C6b7WkjpNsYl6MSO/C2ttmRRtBGw=";
- 
-   subPackages = [ "src/server/cmd/pachctl" ];
- 
+   pyturbojpeg = callPackage ../development/python-modules/pyturbojpeg { };
