@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: fix darwin build
-Date: Sat, 30 Oct 2021 18:17:23 +0000
-Message-ID: <143868.c955572585@nixpkgs.nixlore.dev>
-In-Reply-To: <143868@nixpkgs.nixlore.dev>
-References: <143868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: switch to version 9 for darwin
+Date: Sat, 30 Oct 2021 18:17:27 +0000
+Message-ID: <143800.c955572592@nixpkgs.nixlore.dev>
+In-Reply-To: <143800@nixpkgs.nixlore.dev>
+References: <143800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143868#issuecomment-955572585
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143800#issuecomment-955572592
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is still an error but at least it is closer to good
+As far as I'm aware, @happysalada was the only one to reproduce the darwin errors locally, so if those are fixed then this is good to go IMO. But if we want to wait until the next staging cycle, that's fine by me.
