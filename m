@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yices: 2.6.3 -> 2.6.2
-Date: Sat, 30 Oct 2021 10:01:19 +0000
-Message-ID: <141541.rc739634263@nixpkgs.nixlore.dev>
-In-Reply-To: <141541.patch.0b2d3bbfcb98@nixpkgs.nixlore.dev>
-References: <141541@nixpkgs.nixlore.dev> <141541.patch.0b2d3bbfcb98@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 10:22:34 +0000
+Message-ID: <141541.rc739635976@nixpkgs.nixlore.dev>
+In-Reply-To: <141541.rc739634263@nixpkgs.nixlore.dev>
+References: <141541@nixpkgs.nixlore.dev> <141541.rc739634263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739634263
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141541#discussion_r739635976
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      echo "Checking expected library version to be ${version}"
 > +      [ -f $out/lib/libyices.so.${version} ]
 
-This is incorrect on darwin and breaks yices on that platform: <https://hydra.nixos.org/build/156534343/nixlog/1>
+I'll have a look and send a fix.
