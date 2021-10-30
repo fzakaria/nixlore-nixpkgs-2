@@ -1,47 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] crosvm: 122.1 -> 123.0
-Date: Sat, 30 Oct 2021 16:26:16 +0000
-Message-ID: <143862.patch.9638d5800ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] wayland-proxy-virtwl: 2024-04-05 -> 2024-04-08
+Date: Sat, 30 Oct 2021 16:26:17 +0000
+Message-ID: <143862.patch.4e4d472814ca@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/9638d5800ae3efa23014bd42441369810727277b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/4e4d472814caf155a784aec2401fc18e8d4280ea
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/crosvm/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index ed9aa2116b51..1dbfaa298e34 100644
---- a/pkgs/applications/virtualization/crosvm/default.nix
-+++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -5,18 +5,20 @@
+diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+index a9ad770008c3..f87596a0b3ff 100644
+--- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
++++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "crosvm";
--  version = "122.1";
-+  version = "123.0";
+ ocamlPackages.buildDunePackage rec {
+   pname = "wayland-proxy-virtwl";
+-  version = "unstable-2024-04-05";
++  version = "unstable-2024-04-08";
  
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
--    rev = "562d81eb28a49ed6e0d771a430c21a458cdd33f9";
--    sha256 = "l5sIUInOhhkn3ernQLIEwEpRCyICDH/1k4C/aidy1/I=";
-+    # This is actually one commit before release 123, because the final
-+    # commit breaks the build and gets reverted in future releases.
-+    rev = "7c75ad6185893b4cc26676b6a0eb9fbdf9ed5b72";
-+    hash = "sha256-1Jj8TAgYxIGLJeTtiZBcXw0n/mTbh/uC8EFM0IYD5VY=";
-     fetchSubmodules = true;
+   src = fetchFromGitHub {
+     owner = "talex5";
+     repo = pname;
+-    rev = "99d6b3fb8e5e226dd2f8bf01b788fd69e1e1ae62";
+-    sha256 = "sha256-BkQK5VGME/HA09brZ61jmjtCQG/s34MwdP0Nc80crkA=";
++    rev = "57dea8de065f5a155d97a32a929bbb2b1ba6b53a";
++    sha256 = "sha256-mp/Y13MwdKo7f3E9S0Pnvb3Cb4d6szkIQOFteMrVxCk=";
    };
  
-   separateDebugInfo = true;
- 
--  cargoHash = "sha256-2MaRfQCAjW560sdAPqdWymClwY1U5QjIMzknHry+9zs=";
-+  cargoHash = "sha256-f3w+msG7m6valf/I1puMrpiVgk0J1bdyp+rw3KQ/7ys=";
- 
-   nativeBuildInputs = [
-     pkg-config protobuf python3 rustPlatform.bindgenHook wayland-scanner
+   minimalOCamlVersion = "5.0";
