@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hal-hardware-analyzer: 3.2.6 -> 3.3.0
-Date: Sat, 30 Oct 2021 18:30:42 +0000
-Message-ID: <143764.c955574171@nixpkgs.nixlore.dev>
-In-Reply-To: <143764@nixpkgs.nixlore.dev>
-References: <143764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucky-commit: fix darwin build
+Date: Sat, 30 Oct 2021 18:32:02 +0000
+Message-ID: <143863.merged.1635618722@nixpkgs.nixlore.dev>
+In-Reply-To: <143863@nixpkgs.nixlore.dev>
+References: <143863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143764#issuecomment-955574171
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143863
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah.. the fix for that is still in `staging-next` #139764
+Merged into master as 86661be08742ffe5270395d3938e0b3a68a68e96.
