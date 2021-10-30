@@ -1,127 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python312Packages.pytelegrambotapi: format with nixfmt
-Date: Sat, 30 Oct 2021 16:25:55 +0000
-Message-ID: <143862.patch.919cbfa5dce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] cyberchef: 10.15.0 -> 10.15.1
+Date: Sat, 30 Oct 2021 16:25:56 +0000
+Message-ID: <143862.patch.9e08221de6a6@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/919cbfa5dce9fc15d1b125dee2823311a24c60b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/9e08221de6a6136184b53d374e76367f0c4cdd80
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyTelegramBotAPI/default.nix              | 86 +++++++------------
- 1 file changed, 31 insertions(+), 55 deletions(-)
+ pkgs/tools/misc/cyberchef/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index b66bcb405fde..90b623c35ef4 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -1,20 +1,21 @@
--{ lib
--, aiohttp
--, aioredis
--, buildPythonPackage
--, coloredlogs
--, fastapi
--, fetchFromGitHub
--, hatchling
--, pillow
--, psutil
--, pytestCheckHook
--, pythonOlder
--, redis
--, requests
--, ujson
--, uvicorn
--, watchdog
-+{
-+  lib,
-+  aiohttp,
-+  aioredis,
-+  buildPythonPackage,
-+  coloredlogs,
-+  fastapi,
-+  fetchFromGitHub,
-+  hatchling,
-+  pillow,
-+  psutil,
-+  pytestCheckHook,
-+  pythonOlder,
-+  redis,
-+  requests,
-+  ujson,
-+  uvicorn,
-+  watchdog,
- }:
+diff --git a/pkgs/tools/misc/cyberchef/default.nix b/pkgs/tools/misc/cyberchef/default.nix
+index ee4c695a43e6..224d3ead7f3d 100644
+--- a/pkgs/tools/misc/cyberchef/default.nix
++++ b/pkgs/tools/misc/cyberchef/default.nix
+@@ -5,11 +5,11 @@
  
- buildPythonPackage rec {
-@@ -31,52 +32,27 @@ buildPythonPackage rec {
-     hash = "sha256-Asw6wpZs0FgsUYLVQ4u4qQgIFdvShcsN3XvgHn48cbI=";
+ stdenv.mkDerivation rec {
+   pname = "cyberchef";
+-  version = "10.15.0";
++  version = "10.15.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_v${version}.zip";
+-    sha256 = "sha256-QXVqFMG6NJeeTON7w+46MjWXs1bIRL2ji047IvHgvYI=";
++    sha256 = "sha256-IJ3Id/Pn6KVBQwRFBpECDkeEXQ9J2WRK4NgeSqZoP8w=";
+     stripRoot = false;
    };
  
--  build-system = [
--    hatchling
--  ];
-+  build-system = [ hatchling ];
- 
-   passthru.optional-dependencies = {
--    json = [
--      ujson
--    ];
--    PIL = [
--      pillow
--    ];
--    redis = [
--      redis
--    ];
--    aioredis = [
--      aioredis
--    ];
--    aiohttp = [
--      aiohttp
--    ];
--    fastapi = [
--      fastapi
--    ];
--    uvicorn = [
--      uvicorn
--    ];
--    psutil = [
--      psutil
--    ];
--    coloredlogs = [
--      coloredlogs
--    ];
--    watchdog = [
--      watchdog
--    ];
-+    json = [ ujson ];
-+    PIL = [ pillow ];
-+    redis = [ redis ];
-+    aioredis = [ aioredis ];
-+    aiohttp = [ aiohttp ];
-+    fastapi = [ fastapi ];
-+    uvicorn = [ uvicorn ];
-+    psutil = [ psutil ];
-+    coloredlogs = [ coloredlogs ];
-+    watchdog = [ watchdog ];
-   };
- 
-   checkInputs = [
-     pytestCheckHook
-     requests
--  ] ++ passthru.optional-dependencies.watchdog
--  ++ passthru.optional-dependencies.aiohttp;
-+  ] ++ passthru.optional-dependencies.watchdog ++ passthru.optional-dependencies.aiohttp;
- 
--  pythonImportsCheck = [
--    "telebot"
--  ];
-+  pythonImportsCheck = [ "telebot" ];
- 
-   meta = with lib; {
-     description = "Python implementation for the Telegram Bot API";
