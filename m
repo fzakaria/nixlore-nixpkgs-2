@@ -1,43 +1,41 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] ocamlPackages.pa_bench: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 17:15:55 +0000
-Message-ID: <143870.patch.a4fbb5f7d030@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] ocamlPackages.optcomp: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 17:15:56 +0000
+Message-ID: <143870.patch.3f07af266bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <143870@nixpkgs.nixlore.dev>
 References: <143870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/a4fbb5f7d030e5db072740d215a0fc27960bcb49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/3f07af266bd92c703f92d797efeddde305c20139
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/pa_bench/default.nix | 10 ++++++----
+ pkgs/development/ocaml-modules/optcomp/default.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/pa_bench/default.nix b/pkgs/development/ocaml-modules/pa_bench/default.nix
-index a2de553961a4..61f118ce1d0b 100644
---- a/pkgs/development/ocaml-modules/pa_bench/default.nix
-+++ b/pkgs/development/ocaml-modules/pa_bench/default.nix
-@@ -1,4 +1,4 @@
--{lib, buildOcaml, fetchurl, type_conv, pa_ounit}:
-+{ lib, buildOcaml, fetchFromGitHub, type_conv, pa_ounit }:
+diff --git a/pkgs/development/ocaml-modules/optcomp/default.nix b/pkgs/development/ocaml-modules/optcomp/default.nix
+index 55ee0b419c7b..726204f5dd42 100644
+--- a/pkgs/development/ocaml-modules/optcomp/default.nix
++++ b/pkgs/development/ocaml-modules/optcomp/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, lib, fetchurl, fetchpatch, ocaml, findlib, ocamlbuild, camlp4 }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, ocaml, findlib, ocamlbuild, camlp4 }:
  
- buildOcaml rec {
-   pname = "pa_bench";
-@@ -6,9 +6,11 @@ buildOcaml rec {
- 
-   minimumSupportedOcamlVersion = "4.00";
+ stdenv.mkDerivation rec {
+   pname = "ocaml-optcomp";
+   version = "1.6";
  
 -  src = fetchurl {
--    url = "https://github.com/janestreet/pa_bench/archive/${version}.tar.gz";
--    sha256 = "1cd6291gdnk6h8ziclg6x3if8z5xy67nfz9gx8sx4k2cwv0j29k5";
+-    url = "https://github.com/diml/optcomp/archive/${version}.tar.gz";
+-    sha256 = "0hhhb2gisah1h22zlg5iszbgqxdd7x85cwd57bd4mfkx9l7dh8jh";
 +  src = fetchFromGitHub {
-+    owner = "janestreet";
-+    repo = "pa_bench";
++    owner = "diml";
++    repo = "optcomp";
 +    rev = version;
-+    sha256 = "sha256-WaXB3lgNPHy/z6D7uHxfD5W4HYuTZ+ieRbxxHlPao7c=";
++    sha256 = "sha256-UCLYDk19ukraOqVxVlA/rXX81texPPqFgAEqHZ9YEEI=";
    };
  
-   buildInputs = [ pa_ounit ];
+   patches =
