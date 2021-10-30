@@ -1,34 +1,56 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sarasa-gothic: 0.32.9 -> 0.34.7
-Date: Sat, 30 Oct 2021 10:24:41 +0000
-Message-ID: <143825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sarasa-gothic: 0.32.9 -> 0.34.7
+Date: Sat, 30 Oct 2021 10:24:42 +0000
+Message-ID: <143825.patch.21acfcd96353@nixpkgs.nixlore.dev>
+In-Reply-To: <143825@nixpkgs.nixlore.dev>
+References: <143825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143825/commits/21acfcd96353f793d069abd8a3b757d3fa015bfe
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143825
-base-commit: e49cd51ebcbb916e2481555aad8d9548807e9d12
+ pkgs/data/fonts/sarasa-gothic/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/data/fonts/sarasa-gothic/default.nix b/pkgs/data/fonts/sarasa-gothic/default.nix
+index 5bc691e72440..00030ad57423 100644
+--- a/pkgs/data/fonts/sarasa-gothic/default.nix
++++ b/pkgs/data/fonts/sarasa-gothic/default.nix
+@@ -1,26 +1,27 @@
+ { lib, fetchurl, libarchive }:
+ 
+ let
+-  version = "0.32.9";
++  version = "0.34.7";
+ in fetchurl {
+   name = "sarasa-gothic-${version}";
+ 
+-  url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttc-${version}.7z";
+-  sha256 = "0mwaj9dq26f36ddywjm7m0is1jml2kpmqm46b16c8avvr97c65z5";
++  url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${version}/sarasa-gothic-ttf-${version}.7z";
++  sha256 = "094sl6gklrdv9pk4r6451dvz0fjyjmwys7i81qrz4ik1km5dfq9b";
+ 
+   recursiveHash = true;
+   downloadToTemp = true;
+ 
+   postFetch = ''
+-    mkdir -p $out/share/fonts
+-    ${libarchive}/bin/bsdtar -xf $downloadedFile -C $out/share/fonts
++    mkdir -p $out/share/fonts/truetype
++    ${libarchive}/bin/bsdtar -xf $downloadedFile -C $out/share/fonts/truetype
+   '';
+ 
+   meta = with lib; {
+-    description = "SARASA GOTHIC is a Chinese & Japanese programming font based on Iosevka and Source Han Sans";
++    description = "A CJK programming font based on Iosevka and Source Han Sans";
+     homepage = "https://github.com/be5invis/Sarasa-Gothic";
+     license = licenses.ofl;
+     maintainers = [ maintainers.ChengCat ];
++    hydraPlatforms = [ ]; # disabled from hydra because it's so big
+     platforms = platforms.all;
+   };
+ }
