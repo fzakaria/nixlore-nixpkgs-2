@@ -1,31 +1,15 @@
-From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] vscode-extensions.ms-python: fix update script
-Date: Sat, 30 Oct 2021 16:25:38 +0000
-Message-ID: <143862.patch.4a6cf086991c@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Merge pull request #301635 from rjandev/update-jetbrains
+Date: Sat, 30 Oct 2021 16:25:39 +0000
+Message-ID: <143862.patch.f79388571c15@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/4a6cf086991cafd9441eee069a3e1ab550a134d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/f79388571c150502e9397c17f7f364e63748a48d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/ms-python.python/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-index d236662f47ac..25091b95efc4 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-@@ -72,7 +72,7 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
-       tmp=$(mktemp)
-       curl -sLo $tmp $(echo ${(import ../mktplcExtRefToFetchArgs.nix mktplcRef).url} | sed "s|${mktplcRef.version}|$version|")
-       hash=$(nix hash file --type sha256 --base32 --sri $tmp)
--      sed -i -e "s|${mktplcRef.hash}|$hash|" -e "s|${mktplcRef.version}|$version|" pkgs/applications/editors/vscode/extensions/python/default.nix
-+      sed -i -e "s|${mktplcRef.hash}|$hash|" -e "s|${mktplcRef.version}|$version|" pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-     fi
-   '';
- 
+[nixlore: commit f79388571c150502e9397c17f7f364e63748a48d is a merge and has no patch of its own.]
