@@ -1,15 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_062/100]_Merge_pull_request_#301426_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python312Package=E2=80=A6?=
-Date: Sat, 30 Oct 2021 16:26:30 +0000
-Message-ID: <143862.patch.1bf1a7232d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] haskellPackages.eventlog2html: Fix build
+Date: Sat, 30 Oct 2021 16:26:31 +0000
+Message-ID: <143862.patch.409af192f4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/1bf1a7232d2b9d91c2c8be0eb00562cb77d43737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/409af192f4f2f45bd304e9908c1d847748fc16ee
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1bf1a7232d2b9d91c2c8be0eb00562cb77d43737 is a merge and has no patch of its own.]
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0627fc9e45a7..585cfd2a7049 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -185,6 +185,7 @@ self: super: {
+ 
+   # https://github.com/mpickering/eventlog2html/pull/187
+   eventlog2html = lib.pipe super.eventlog2html [
++    doJailbreak
+     (appendPatch (fetchpatch {
+       name = "blaze-html-compat.patch";
+       url = "https://github.com/mpickering/eventlog2html/commit/666aee9ee44c571173a73036b36ad4154c188481.patch";
