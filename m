@@ -1,40 +1,56 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python311Packages.ytmusicapi: 1.7.1 -> 1.7.2
-Date: Sat, 30 Oct 2021 09:58:51 +0000
-Message-ID: <143820.patch.85417abb3e9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pyright: 1.1.362 -> 1.1.364
+Date: Sat, 30 Oct 2021 09:58:52 +0000
+Message-ID: <143820.patch.eebd3f374bfb@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/85417abb3e9b60d430fa2d456a4c0d9c96e89a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/eebd3f374bfbaff96c31cd42fade3bb88209173a
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/py/pyright/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index edaae03db7cc..a34b2e7f7e61 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
+index 1f91e91abba0..12e7bebed001 100644
+--- a/pkgs/by-name/py/pyright/package.nix
++++ b/pkgs/by-name/py/pyright/package.nix
+@@ -1,13 +1,13 @@
+ { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
  
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "1.7.1";
-+  version = "1.7.2";
-   pyproject = true;
+ let
+-  version = "1.1.362";
++  version = "1.1.364";
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "sigma67";
-     repo = "ytmusicapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HMWb9NScT4rRMFsUXw6TW/T0P1eH0a46OegUZ0JceiE=";
-+    hash = "sha256-mFjNtZdLpS1jfqF/KZ1p8H0pWUGsIdFDxhc4dZnv6HM=";
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "pyright";
+     rev = "${version}";
+-    hash = "sha256-sz+Om2bfsJJTe2W8l49pI+K9phCTwoczeG1Q7qlMIig=";
++    hash = "sha256-7XQ/DGba00sEg/DxcKuX2ehc4V96557yvtGXFFyHD74=";
    };
  
-   build-system = [
+   patchedPackageJSON = runCommand "package.json" { } ''
+@@ -37,7 +37,7 @@ let
+     pname = "pyright-internal";
+     inherit version src;
+     sourceRoot = "${src.name}/packages/pyright-internal";
+-    npmDepsHash = "sha256-xcr9j5/90gfV/r0yI9ifj6Nrr9WrawwvukuVkl387r4=";
++    npmDepsHash = "sha256-ce3338ugei4R7CYKn3676ijpgYKcuyY8CgkWbf8unKw=";
+     dontNpmBuild = true;
+     installPhase = ''
+       runHook preInstall
+@@ -51,7 +51,7 @@ buildNpmPackage rec {
+   inherit version src;
+ 
+   sourceRoot = "${src.name}/packages/pyright";
+-  npmDepsHash = "sha256-79tXMdOt1XH3KTT46bq35J4AcCVyoB2d4KEkr9EjqVY=";
++  npmDepsHash = "sha256-E6txhG+1DNcAR9Nia8ggWL0tDaTXs9sF4je5nDqroys=";
+ 
+   postPatch = ''
+     chmod +w ../../
