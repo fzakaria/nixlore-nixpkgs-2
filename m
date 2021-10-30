@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python312Packages.pycaption: 2.2.5 -> 2.2.6
-Date: Sat, 30 Oct 2021 16:25:31 +0000
-Message-ID: <143862.patch.8f19bcc2a17d@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python312Packages.pytelegrambotapi: 4.16.0 -> 4.17.0
+Date: Sat, 30 Oct 2021 16:25:32 +0000
+Message-ID: <143862.patch.a13528fd73c2@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/8f19bcc2a17d3d4bf849760891e27b050d9f660f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/a13528fd73c2ef5facdbabd7033503c8e3360449
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycaption/default.nix | 4 ++--
+ pkgs/development/python-modules/pyTelegramBotAPI/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
-index 3384ad516b5f..900f93bbea87 100644
---- a/pkgs/development/python-modules/pycaption/default.nix
-+++ b/pkgs/development/python-modules/pycaption/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+index 496ebc4e8fa7..43f066a2b6a4 100644
+--- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
++++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "pycaption";
--  version = "2.2.5";
-+  version = "2.2.6";
+   pname = "pytelegrambotapi";
+-  version = "4.16.0";
++  version = "4.17.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "pbs";
-     repo = "pycaption";
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "eternnoir";
+     repo = "pyTelegramBotAPI";
      rev = "refs/tags/${version}";
--    hash = "sha256-zI5zRjvtsVgiIgWsQQgBQHhbYSGRBB6RLYgpbZWJQHs=";
-+    hash = "sha256-XN83L6WsRyl9G0ia4uz3SCVcwwUNUyfNMB64RfZh+PA=";
+-    hash = "sha256-w039aPK+PdOiiOj5ZZAUfyHQ6QDrKySVIijcOw+GIOk=";
++    hash = "sha256-Asw6wpZs0FgsUYLVQ4u4qQgIFdvShcsN3XvgHn48cbI=";
    };
  
    nativeBuildInputs = [
