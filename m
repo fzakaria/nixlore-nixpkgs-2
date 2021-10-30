@@ -1,31 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.certbot-dns-google: init at 1.20.0
-Date: Sat, 30 Oct 2021 19:56:16 +0000
-Message-ID: <142574.r793600649@nixpkgs.nixlore.dev>
-In-Reply-To: <142574@nixpkgs.nixlore.dev>
-References: <142574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
+Date: Sat, 30 Oct 2021 22:54:40 +0000
+Message-ID: <142602.rc739726886@nixpkgs.nixlore.dev>
+In-Reply-To: <142602.patch.bf05ab56cfd9@nixpkgs.nixlore.dev>
+References: <142602@nixpkgs.nixlore.dev> <142602.patch.bf05ab56cfd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142574#pullrequestreview-793600649
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r739726886
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+> @@ -58,7 +62,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    fixDarwinDylibNames
+> +  ] ++ lib.optionals withIntrospection [
+> +    gobject-introspection
+> +  ];
+> +
+> +  buildInputs = [
+> +    python3
+> +    gi-docgen
 
-LGTM
-
-Result of nixpkgs-review pr 142574 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
-
-- certbot-full
-- python38Packages.certbot-dns-cloudflare
-- python38Packages.certbot-dns-google
-- python38Packages.certbot-dns-rfc2136
-- python38Packages.certbot-dns-route53
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-google
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Why is this in `buildInputs`? Same with g-i.
