@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "coreutils: 8.32 -> 9.0" for darwin only
-Date: Sat, 30 Oct 2021 05:14:49 +0000
-Message-ID: <142836.c955150271@nixpkgs.nixlore.dev>
-In-Reply-To: <142836@nixpkgs.nixlore.dev>
-References: <142836@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.dpdgraph:_0.6.9_=E2=86=92_1.0?=
+Date: Sat, 30 Oct 2021 07:58:17 +0000
+Message-ID: <142847.c955168999@nixpkgs.nixlore.dev>
+In-Reply-To: <142847@nixpkgs.nixlore.dev>
+References: <142847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142836#issuecomment-955150271
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142847#issuecomment-955168999
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opened a PR, currently testing it
-https://github.com/NixOS/nixpkgs/pull/143800
+@GrahamcOfBorg build coqPackages_8_13.dpdgraph coqPackages_8_14.dpdgraph
