@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] fooyin: 0.4.2 -> 0.4.3
-Date: Sat, 30 Oct 2021 09:57:59 +0000
-Message-ID: <143820.patch.db44dc698fd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] jaq: 1.3.0 -> 1.4.0
+Date: Sat, 30 Oct 2021 09:58:00 +0000
+Message-ID: <143820.patch.c3931d856ade@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/db44dc698fd333b84871ef0d833f38f85e10feb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/c3931d856ade3e744a51fe69048e82bd7df61936
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/fooyin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/jaq/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
-index afa5bf4047c6..883aafdb928a 100644
---- a/pkgs/by-name/fo/fooyin/package.nix
-+++ b/pkgs/by-name/fo/fooyin/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/tools/jaq/default.nix b/pkgs/development/tools/jaq/default.nix
+index b95473aac745..bdae66da3366 100644
+--- a/pkgs/development/tools/jaq/default.nix
++++ b/pkgs/development/tools/jaq/default.nix
+@@ -7,16 +7,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fooyin";
--  version = "0.4.2";
-+  version = "0.4.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "jaq";
+-  version = "1.3.0";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "ludouzi";
-     repo = "fooyin";
-     rev = "v" + finalAttrs.version;
--    hash = "sha256-1U7eqXVcp0lO/X92oNQ3mWdozgJ1eroQPojscSWH6+I=";
-+    hash = "sha256-S74Y7Q3MmKfxMGyO8un+YDHmCJUYNKY6KqTSPn+CynE=";
+     owner = "01mf02";
+     repo = "jaq";
+     rev = "v${version}";
+-    hash = "sha256-QXlHiVlKx9qmW5Cw4IGzjuUSUfoc9IvA5ZkTc1Ev37Q=";
++    hash = "sha256-6HqZBJeUaYykTZLSrqQN0Rt6rvnvzb53T56oy06wIUw=";
    };
  
-   buildInputs = [
+-  cargoHash = "sha256-9fv8Z9AE9GV/Bq+iAsxUkD/CS25/kOBKKS4SAke/tFk=";
++  cargoHash = "sha256-Zais+yGfrzxKrKA4uAG65uzhamnuYxQEKkIaeiOlcLQ=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
