@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.7.3 -> 3.9.0
-Date: Sat, 30 Oct 2021 12:08:30 +0000
-Message-ID: <143731.merged.1635595710@nixpkgs.nixlore.dev>
-In-Reply-To: <143731@nixpkgs.nixlore.dev>
-References: <143731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20211022 -> 20211029
+Date: Sat, 30 Oct 2021 12:08:48 +0000
+Message-ID: <143641.c955199011@nixpkgs.nixlore.dev>
+In-Reply-To: <143641@nixpkgs.nixlore.dev>
+References: <143641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143731
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143641#issuecomment-955199011
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b11ef622b14d3cc2ee297755e0003c2f8e671f71.
+@Ma27 I'm fine with that, even though one could argue other distros will most likely package 20211029.
+
+@flatcap If you don't want that commit to be part of a release, you probably should do another release, and tell people explicitly that the old release shouldn't be used. In general, release artifacts should be immutable once published.
