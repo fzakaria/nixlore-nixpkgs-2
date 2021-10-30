@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Sat, 30 Oct 2021 01:08:45 +0000
-Message-ID: <142708.c955119509@nixpkgs.nixlore.dev>
-In-Reply-To: <142708@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "coreutils: 8.32 -> 9.0" for darwin only
+Date: Sat, 30 Oct 2021 03:43:21 +0000
+Message-ID: <142836.c955139411@nixpkgs.nixlore.dev>
+In-Reply-To: <142836@nixpkgs.nixlore.dev>
+References: <142836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#issuecomment-955119509
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142836#issuecomment-955139411
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+@r-burns happy to help, but what is it that needs testing ?
+I've tested #139541 on darwin and it all went fine. (that PR uses 9.0 on darwin as well).
+Do you mean to give staging-next one last test ?
