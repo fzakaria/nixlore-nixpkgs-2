@@ -1,17 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hal-hardware-analyzer: 3.2.6 -> 3.3.0
-Date: Sat, 30 Oct 2021 13:01:45 +0000
-Message-ID: <143764.c955205776@nixpkgs.nixlore.dev>
-In-Reply-To: <143764@nixpkgs.nixlore.dev>
-References: <143764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pantheon updates 2021-10-29
+Date: Sat, 30 Oct 2021 13:02:28 +0000
+Message-ID: <143790.c955205848@nixpkgs.nixlore.dev>
+In-Reply-To: <143790@nixpkgs.nixlore.dev>
+References: <143790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143764#issuecomment-955205776
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143790#issuecomment-955205848
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's probably fine to send to master still - I think they mean "incompatibility" by "breakage", not necessarily _breakage_ breakage.
+Result of `nixpkgs-review pr 143790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(haven't tested anything yet, all build power occupied)
+  5 packages built:
+
+- pantheon.appcenter
+- pantheon.elementary-capnet-assist
+- pantheon.elementary-files
+- pantheon.elementary-onboarding
+- pantheon.elementary-shortcut-overlay
+
+@ofborg test pantheon
