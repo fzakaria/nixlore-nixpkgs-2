@@ -1,19 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yices: drop symlink hack, avoid ldconfig on linux
-Date: Sat, 30 Oct 2021 20:45:48 +0000
-Message-ID: <143830.r793613812@nixpkgs.nixlore.dev>
-In-Reply-To: <143830@nixpkgs.nixlore.dev>
-References: <143830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpi-client: fix build
+Date: Sat, 30 Oct 2021 20:46:19 +0000
+Message-ID: <143894.c955591256@nixpkgs.nixlore.dev>
+In-Reply-To: <143894@nixpkgs.nixlore.dev>
+References: <143894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143830#pullrequestreview-793613812
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143894#issuecomment-955591256
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 143894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, can't test on darwin right now, but should effectively restore the old behavior (as the `ln` would just silently fail).
+  1 package built:
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+- devpi-client
