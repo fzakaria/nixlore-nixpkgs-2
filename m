@@ -1,35 +1,43 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 4
-Date: Sat, 30 Oct 2021 20:53:31 +0000
-Message-ID: <143900@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] ocamlPackages.lwt: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 20:53:32 +0000
+Message-ID: <143900.patch.fd5bbfd0b797@nixpkgs.nixlore.dev>
+In-Reply-To: <143900@nixpkgs.nixlore.dev>
+References: <143900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/fd5bbfd0b7977fb9a6aaf2bacae6a69082a48de2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-use `fetchFromGitHub`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143900
-base-commit: 9f329731b5ecbd5d0d1a76dd8a4ccfb9f9dbbda3
+ pkgs/development/ocaml-modules/lwt/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index be15d2b72a54..76e973a813e4 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchzip, pkg-config, ncurses, libev, buildDunePackage, ocaml
++{ lib, fetchFromGitHub, pkg-config, ncurses, libev, buildDunePackage, ocaml
+ , cppo, dune-configurator, ocplib-endian, result
+ , mmap, seq
+ , ocaml-syntax-shims
+@@ -12,9 +12,11 @@ buildDunePackage rec {
+ 
+   useDune2 = true;
+ 
+-  src = fetchzip {
+-    url = "https://github.com/ocsigen/${pname}/archive/${version}.tar.gz";
+-    sha256 = "0cq2qy23sa1a5zk6nja3c652mp29i84yfrkcwks6i8sdqwli36jy";
++  src = fetchFromGitHub {
++    owner = "ocsigen";
++    repo = "lwt";
++    rev = version;
++    sha256 = "sha256-XpoRKcdNo2j05Gxm5wmKSdwqimFDSWvmLyooPYTHAjM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cppo dune-configurator ];
