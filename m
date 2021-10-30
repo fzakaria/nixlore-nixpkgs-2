@@ -1,43 +1,50 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] ocaml-top: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 11:40:08 +0000
-Message-ID: <143835.patch.f1599f16f047@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] obuild: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 11:40:09 +0000
+Message-ID: <143835.patch.6078e91695e0@nixpkgs.nixlore.dev>
 In-Reply-To: <143835@nixpkgs.nixlore.dev>
 References: <143835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/f1599f16f047ad9cadc84e80a2857457477cb006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143835/commits/6078e91695e09a7a4f1f6cd76d678d84fd27eff0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocaml-top/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/tools/ocaml/obuild/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/ocaml-top/default.nix b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-index 6c70b046cabc..2102796bbd6f 100644
---- a/pkgs/development/tools/ocaml/ocaml-top/default.nix
-+++ b/pkgs/development/tools/ocaml/ocaml-top/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchzip, ncurses, ocamlPackages }:
-+{ lib, fetchFromGitHub, ncurses, ocamlPackages }:
+diff --git a/pkgs/development/tools/ocaml/obuild/default.nix b/pkgs/development/tools/ocaml/obuild/default.nix
+index a380dbff81f1..318e9f517dcf 100644
+--- a/pkgs/development/tools/ocaml/obuild/default.nix
++++ b/pkgs/development/tools/ocaml/obuild/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchzip, ocaml }:
++{ lib, stdenv, fetchFromGitHub, ocaml }:
  
- with ocamlPackages; buildDunePackage rec {
-   pname = "ocaml-top";
-@@ -6,9 +6,11 @@ with ocamlPackages; buildDunePackage rec {
- 
-   useDune2 = true;
+ stdenv.mkDerivation rec {
+   pname = "obuild";
+   version = "0.1.10";
  
 -  src = fetchzip {
--    url = "https://github.com/OCamlPro/ocaml-top/archive/${version}.tar.gz";
--    sha256 = "1r290m9vvr25lgaanivz05h0kf4fd3h5j61wj4hpp669zffcyyb5";
+-    url = "https://github.com/ocaml-obuild/obuild/archive/obuild-v${version}.tar.gz";
+-    sha256 = "15arsgbhk1c39vd8qhpa3pag94m44bwvzggdvkibx6hnpkv8z9bn";
 +  src = fetchFromGitHub {
-+    owner = "OCamlPro";
-+    repo = "ocaml-top";
-+    rev = "1.2.0-rc";
-+    sha256 = "sha256-ZXnPnPvJmHshkTwYWeBojrgJYAF/R6vUo0XkvVMFSeQ=";
++    owner = "ocaml-obuild";
++    repo = "obuild";
++    rev = "obuild-v${version}";
++    sha256 = "sha256-dqWP9rwWmr7i3O29v/kipJL01B3qQozaToOFCdfTWZU=";
    };
  
-   buildInputs = [ ncurses ocp-build lablgtk3-sourceview3 ocp-index ];
+   buildInputs = [ ocaml ];
+@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = "https://github.com/ocaml-obuild/obuild";
+-    platforms = ocaml.meta.platforms or [];
++    platforms = ocaml.meta.platforms or [ ];
+     description = "Simple package build system for OCaml";
+     license = lib.licenses.lgpl21;
+     maintainers = with lib.maintainers; [ volth ];
