@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] oneshot: 2.0.2 -> 2.1.0
-Date: Sat, 30 Oct 2021 09:58:04 +0000
-Message-ID: <143820.patch.f0f15cc4228d@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] cloudlog: 2.6.12 -> 2.6.13
+Date: Sat, 30 Oct 2021 09:58:05 +0000
+Message-ID: <143820.patch.d27285e550a0@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/f0f15cc4228d1af3436ceb74fa969e0c6a9c3585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/d27285e550a08f4a4adbda887c4411f3bbfce3ff
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/oneshot/default.nix | 4 ++--
+ pkgs/applications/radio/cloudlog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
-index 541d5270dcd1..f350cdf241c8 100644
---- a/pkgs/tools/networking/oneshot/default.nix
-+++ b/pkgs/tools/networking/oneshot/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
+index 162c9cac9658..76ed366bce64 100644
+--- a/pkgs/applications/radio/cloudlog/default.nix
++++ b/pkgs/applications/radio/cloudlog/default.nix
+@@ -8,13 +8,13 @@
  
- buildGoModule rec {
-   pname = "oneshot";
--  version = "2.0.2";
-+  version = "2.1.0";
+ stdenvNoCC.mkDerivation rec {
+   pname = "cloudlog";
+-  version = "2.6.12";
++  version = "2.6.13";
  
    src = fetchFromGitHub {
-     owner = "forestnode-io";
-     repo = "oneshot";
-     rev = "v${version}";
--    hash = "sha256-aIbKXBJNcBbYJRzETT0mkaqTRo+/8o6z882G21V74rg=";
-+    hash = "sha256-zGeXc/dzll5fYURufljVBbTyVhrI9pkqLufOB8ZdV0E=";
+     owner = "magicbug";
+     repo = "Cloudlog";
+     rev = version;
+-    hash = "sha256-djY+TqkA+YFCmUwZd1x4YeJDOS6ZtxDb4EhBmyftSzI=";
++    hash = "sha256-jhg6Rdd/QhsKZHaeE/2Rh0o0uLD5Jd+3mfXmkpbFcEM=";
    };
  
-   vendorHash = "sha256-TktSQMIHYXF9eyY6jyfE31WLXEq7VZU3qnVIMGjMMcA=";
+   postPatch = ''
