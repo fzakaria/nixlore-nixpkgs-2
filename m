@@ -1,42 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] gcsfuse: 2.0.1 -> 2.1.0
-Date: Sat, 30 Oct 2021 09:57:57 +0000
-Message-ID: <143820.patch.01680dacfb67@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] coreth: 0.13.3 -> 0.13.4
+Date: Sat, 30 Oct 2021 09:57:58 +0000
+Message-ID: <143820.patch.9b7cb95aa5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/01680dacfb67fb77214bb5141bb8a9ad34c9fb91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/9b7cb95aa5cc3c2d98f4743d6c81b2adbe12ae7b
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/gcsfuse/default.nix | 6 +++---
+ pkgs/applications/networking/coreth/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index 49fa05e23fee..8ad145254281 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
+index e5af4fa397ed..519482a1cb7d 100644
+--- a/pkgs/applications/networking/coreth/default.nix
++++ b/pkgs/applications/networking/coreth/default.nix
+@@ -6,19 +6,19 @@
  
  buildGoModule rec {
-   pname = "gcsfuse";
--  version = "2.0.1";
-+  version = "2.1.0";
+   pname = "coreth";
+-  version = "0.13.3";
++  version = "0.13.4";
  
    src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
+     owner = "ava-labs";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-8O8JIN2KmTw5bMmcxu9ZeNiS48XkMUUpAX3+6Km13Y8=";
-+    hash = "sha256-1SKTwHvSCkkYhPY2yVTIRVsddW/Gt8Vke6W+a4VO6fc=";
+-    hash = "sha256-XVACkk/DUI4AIPRSQgu0g9WHmedjqscZbcz84HIi7jY=";
++    hash = "sha256-jksJgWh2FyP2iYOgA9XiRKUpKvINfIv8ini3X36Zy9U=";
    };
  
--  vendorHash = "sha256-nw2b0lDUJ9B+LloySns4cUzXeJ8uv4oYkZY0Jjg4hxc=";
-+  vendorHash = "sha256-7IEF11gqou3Dk+CdU1HKPV7MyksldMmciQ74I9MEtuo=";
+   # go mod vendor has a bug, see: golang/go#57529
+   proxyVendor = true;
  
-   subPackages = [ "." "tools/mount_gcsfuse" ];
+-  vendorHash = "sha256-zqvo0hZIOyF5Bzig1hi4KRUDETNiiy1Ll/FFO9hRmYU=";
++  vendorHash = "sha256-2shBVIn/qJQlY+f0xsS9NTZkzcWEnhJpEezNYT6+8F4=";
  
+   ldflags = [
+     "-s"
