@@ -1,15 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pkgs/development: switch to fetchFromGitHub part 2
-Date: Sat, 30 Oct 2021 15:35:45 +0000
-Message-ID: <143850.c955341645@nixpkgs.nixlore.dev>
-In-Reply-To: <143850@nixpkgs.nixlore.dev>
-References: <143850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pysma: 0.6.7 -> 0.6.8
+Date: Sat, 30 Oct 2021 15:37:07 +0000
+Message-ID: <143796.r793580108@nixpkgs.nixlore.dev>
+In-Reply-To: <143796@nixpkgs.nixlore.dev>
+References: <143796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850#issuecomment-955341645
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143796#pullrequestreview-793580108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry forgot that again. should be fixed
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
