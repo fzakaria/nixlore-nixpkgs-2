@@ -1,38 +1,29 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spirv-tools: 2020.2 -> 2021.3
-Date: Sat, 30 Oct 2021 00:51:05 +0000
-Message-ID: <143786.patch.e927818ed93d@nixpkgs.nixlore.dev>
-In-Reply-To: <143786@nixpkgs.nixlore.dev>
-References: <143786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoc: 0.8.0 -> 0.9.0, patch for wlroots 0.14
+Date: Sat, 30 Oct 2021 01:06:19 +0000
+Message-ID: <143785.rc739589617@nixpkgs.nixlore.dev>
+In-Reply-To: <143785.patch.8325ff54d5db@nixpkgs.nixlore.dev>
+References: <143785@nixpkgs.nixlore.dev> <143785.patch.8325ff54d5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143786/commits/e927818ed93d47231876d60662977994a46162b8
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143785#discussion_r739589617
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/spirv-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/phoc/default.nix b/pkgs/applications/misc/phoc/default.nix
+> @@ -15,36 +15,53 @@
+> [...]
+> +  wlroots_0_14_patch = runCommand "wlroots_0_14.patch" {
+> +    nativeBuildInputs = [ patchutils ];
+> +  } ''
+> +    # There might be a nicer way to include only the first 7 commits in this
+> +    # range, but this works.
+> +    csplit --elide-empty-files ${upstream_wlroots_0_15_patch} '/^-- $/' '{*}'
+> +    rm xx07
+> +    cat xx* > first_7.patch
 
-diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-index 2cf3a2c801b1..4bae4609115c 100644
---- a/pkgs/development/tools/spirv-tools/default.nix
-+++ b/pkgs/development/tools/spirv-tools/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   pname = "spirv-tools";
-   # Update spirv-headers rev in lockstep according to DEPs file
--  version = "2020.2";
-+  version = "2021.3";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
-     rev = "v${version}";
--    sha256 = "00b7xgyrcb2qq63pp3cnw5q1xqx2d9rfn65lai6n6r89s1vh3vg6";
-+    sha256 = "sha256-skpsxpgl6hR5uiKfphKFQJfh+LJvhGvDW/t2u5AhXzk=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
+It may make more sense to include those patches one by one instead of doing this. We can have a helper function like [this](https://github.com/NixOS/mobile-nixos/blob/b34d0923aaaabe39240bdcdbfe05b08457211e5d/devices/pine64-pinephone/u-boot/default.nix#L14-L18) to make it cleaner.
+
+For the patch that updates the submodule pin, we can probably move the edited patch in-tree since it's tiny anyways.
