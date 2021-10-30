@@ -1,15 +1,15 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] invidious: init
-Date: Sat, 30 Oct 2021 14:33:06 +0000
-Message-ID: <136993.c955243185@nixpkgs.nixlore.dev>
+Date: Sat, 30 Oct 2021 15:01:01 +0000
+Message-ID: <136993.c955279583@nixpkgs.nixlore.dev>
 In-Reply-To: <136993@nixpkgs.nixlore.dev>
 References: <136993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993#issuecomment-955243185
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993#issuecomment-955279583
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased onto the latest master and removed the release note entry (also squashed the init and update commit of the package)
+@ofborg test invidious
