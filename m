@@ -1,48 +1,54 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] ocamlPackages.twt: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 14:59:35 +0000
-Message-ID: <143850.patch.dd637fc58aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] ocamlPackages.sqlite3EZ: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 14:59:36 +0000
+Message-ID: <143850.patch.50659a3fcac6@nixpkgs.nixlore.dev>
 In-Reply-To: <143850@nixpkgs.nixlore.dev>
 References: <143850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/dd637fc58aa623c0c00271b6369b4e312085bedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143850/commits/50659a3fcac6eaf8c85ae8627dae9be652000deb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/twt/default.nix | 17 ++++++++++-------
+ .../ocaml-modules/sqlite3EZ/default.nix         | 17 ++++++++++-------
  1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/twt/default.nix b/pkgs/development/ocaml-modules/twt/default.nix
-index f9af4ab8ca05..407601c7a46c 100644
---- a/pkgs/development/ocaml-modules/twt/default.nix
-+++ b/pkgs/development/ocaml-modules/twt/default.nix
-@@ -1,11 +1,14 @@
--{ lib, stdenv, fetchzip, ocaml, findlib }:
-+{ lib, stdenv, fetchFromGitHub, ocaml, findlib }:
+diff --git a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix b/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
+index b6a5dc5ecaad..02a281740b9f 100644
+--- a/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
++++ b/pkgs/development/ocaml-modules/sqlite3EZ/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, twt, ocaml_sqlite3 }:
++{ lib, stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, twt, ocaml_sqlite3 }:
+ 
+ assert lib.versionAtLeast (lib.getVersion ocaml) "3.12";
+ 
+@@ -6,12 +6,15 @@ if lib.versionAtLeast ocaml.version "4.06"
+ then throw "sqlite3EZ is not available for OCaml ${ocaml.version}"
+ else
  
 -stdenv.mkDerivation {
--  name = "ocaml${ocaml.version}-twt-0.94.0";
+-  name = "ocaml-sqlite3EZ-0.1.0";
 +stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-twt";
-+  version = "0.94.0";
++  pname = "ocaml-sqlite3EZ";
++  version = "0.1.0";
  
--  src = fetchzip {
--    url = "https://github.com/mlin/twt/archive/v0.94.0.tar.gz";
--    sha256 = "0298gdgzl4cifxnc1d8sbrvz1lkiq5r5ifkq1fparm6gvqywpf65";
+-  src = fetchurl {
+-    url = "https://github.com/mlin/ocaml-sqlite3EZ/archive/v0.1.0.tar.gz";
+-    sha256 = "8ed2c5d5914a65cbd95589ef11bfb8b38a020eb850cdd49b8adce7ee3a563748";
 +  src = fetchFromGitHub {
 +    owner = "mlin";
-+    repo = "twt";
++    repo = "ocaml-sqlite3EZ";
 +    rev = "v${version}";
-+    sha256 = "sha256-xbjLPd7P1KyuC3i6WHLBcdLwd14atcBsd5ER+l97KAk=";
++    sha256 = "sha256-pKysvth0efxJeyJQY2Dnqarg7OtsKyyLnFV/1ZhsfDY=";
    };
  
-   buildInputs = [ ocaml findlib ];
-@@ -26,6 +29,6 @@ stdenv.mkDerivation {
-     description = "“The Whitespace Thing” for OCaml";
+   buildInputs = [ ocaml findlib ocamlbuild twt ];
+@@ -25,6 +28,6 @@ stdenv.mkDerivation {
+     description = "A thin wrapper for sqlite3-ocaml with a simplified interface";
      license = licenses.mit;
      maintainers = [ maintainers.vbgl ];
 -    platforms = ocaml.meta.platforms or [];
