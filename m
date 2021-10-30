@@ -1,23 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland by default now on KDE (??) + clock broken
-Date: Sat, 30 Oct 2021 11:12:00 +0000
-Message-ID: <143272.c955192377@nixpkgs.nixlore.dev>
-In-Reply-To: <143272@nixpkgs.nixlore.dev>
-References: <143272@nixpkgs.nixlore.dev>
+Subject: Re: swaylock isn't added to `/etc/pam.d` by default
+Date: Sat, 30 Oct 2021 11:29:19 +0000
+Message-ID: <143365.c955194368@nixpkgs.nixlore.dev>
+In-Reply-To: <143365@nixpkgs.nixlore.dev>
+References: <143365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143272#issuecomment-955192377
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143365#issuecomment-955194368
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I made a few changes to security.wrappers in fedd7cd6.
-
-That may be unrelated.
-
-I found the related upstream issue https://bugs.kde.org/show_bug.cgi?id=400451
-The cause here is that `ld.so` rejects `TMPDIR`, `TZDIR` and some other env vars in secure-excution mode, including programs with `setuid` or capabilities. See [ld.so(8)](https://man7.org/linux/man-pages/man8/ld.so.8.html#ENVIRONMENT) In our case, `kwin_wayland` has capabilities set. 
-
-But I'm still not sure how we could workaround this. Currently my thought is to patch `kwin_wayland_wrapper` and `kwin_wayland` to let the wrapper pass these envvars in other ways, like renaming envvar name or passing through arguments.
-If there's a better way to workaround, please point it out.
+Modules have the advantage that they isolate the implementation, e.g if the pam thing will work differently in the future we could just change it there. Still probably not worth in in this case and fixing the module evaluation slowdown is probably not happening soon.
