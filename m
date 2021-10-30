@@ -1,15 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Slava Gorbunov" <slava@fizlesh.org.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] Merge pull request #302810 from isabelroses/freeze-update
-Date: Sat, 30 Oct 2021 16:26:19 +0000
-Message-ID: <143862.patch.9a7094de993c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] pkgsCross.ghcjs.ghc: make EM_CACHE absolute
+Date: Sat, 30 Oct 2021 16:26:20 +0000
+Message-ID: <143862.patch.867727144e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/9a7094de993c07accd9c7f03019c35259ab72819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/867727144e8ebe66dd5fdbac86a783e2f2ec5ed9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9a7094de993c07accd9c7f03019c35259ab72819 is a merge and has no patch of its own.]
+emscripten-3.1.51 fails to compile code (with cache locking problems) if
+EM_CACHE is relative.
+---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 465db3a25296..b201379668b1 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -350,10 +350,10 @@ stdenv.mkDerivation ({
+                     '*-android*|*-gnueabi*|*-musleabi*)'
+       done
+   ''
+-  # Need to make writable EM_CACHE for emscripten
++  # Need to make writable EM_CACHE for emscripten. The path in EM_CACHE must be absolute.
+   # https://gitlab.haskell.org/ghc/ghc/-/wikis/javascript-backend#configure-fails-with-sub-word-sized-atomic-operations-not-available
+   + lib.optionalString targetPlatform.isGhcjs ''
+-    export EM_CACHE="$(mktemp -d emcache.XXXXXXXXXX)"
++    export EM_CACHE="$(realpath $(mktemp -d emcache.XXXXXXXXXX))"
+     cp -Lr ${targetCC /* == emscripten */}/share/emscripten/cache/* "$EM_CACHE/"
+     chmod u+rwX -R "$EM_CACHE"
+   ''
