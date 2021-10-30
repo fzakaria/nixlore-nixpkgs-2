@@ -1,42 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] uni: 2.6.0 -> 2.7.0
-Date: Sat, 30 Oct 2021 09:57:46 +0000
-Message-ID: <143820.patch.7fa095b537bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] atlantis: 0.27.3 -> 0.28.0
+Date: Sat, 30 Oct 2021 09:57:47 +0000
+Message-ID: <143820.patch.cf7a6c10aae3@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/7fa095b537bd839015348d361e12bebbf505375b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/cf7a6c10aae3cabe9043e767fb908a63b140cc2e
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/uni/default.nix | 6 +++---
+ pkgs/applications/networking/cluster/atlantis/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/uni/default.nix b/pkgs/applications/misc/uni/default.nix
-index 57f88ab6eafe..5773c13ae68e 100644
---- a/pkgs/applications/misc/uni/default.nix
-+++ b/pkgs/applications/misc/uni/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/applications/networking/cluster/atlantis/default.nix b/pkgs/applications/networking/cluster/atlantis/default.nix
+index 799633712128..0f1eb350b9fe 100644
+--- a/pkgs/applications/networking/cluster/atlantis/default.nix
++++ b/pkgs/applications/networking/cluster/atlantis/default.nix
+@@ -2,20 +2,20 @@
  
  buildGoModule rec {
-   pname = "uni";
--  version = "2.6.0";
-+  version = "2.7.0";
+   pname = "atlantis";
+-  version = "0.27.3";
++  version = "0.28.0";
  
    src = fetchFromGitHub {
-     owner = "arp242";
-     repo = "uni";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ij/jUbXl3GkeNZmGJ82i++6VkOW46YFI9m83otY6M7Q=";
-+    hash = "sha256-ociPkuRtpBS+x1zSVNYk8oqAsJZGv31/TUUUlBOYhJA=";
+     owner = "runatlantis";
+     repo = "atlantis";
+     rev = "v${version}";
+-    hash = "sha256-BC4WSyKnDM9RhM+2iU9dBZLbtxDM/UoMmIDTP6DB3no=";
++    hash = "sha256-ROve0R2k65CChu1nlkObvipxi66TA2XTTRmQ8qpJLO8=";
    };
- 
--  vendorHash = "sha256-88SSrGvZSs6Opi3IKSNNqptuOWMmtTQ4ZDR7ViuGugk=";
-+  vendorHash = "sha256-/PvBn2RRYuVpjnrIL1xAcVqAKZuIV2KTSyVtBW1kqj4=";
- 
    ldflags = [
-     "-s"
+     "-X=main.version=${version}"
+     "-X=main.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  vendorHash = "sha256-6Di8XLX1rOjVnIA+5kQB59aZ3qRmkjciWD0+GD9Lpzw=";
++  vendorHash = "sha256-eYS7dO9BCnn9p1HgDOt4vliPYLsR0TaNwSpUoMO6eAk=";
+ 
+   subPackages = [ "." ];
+ 
