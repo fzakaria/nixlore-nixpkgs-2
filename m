@@ -1,36 +1,38 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tangram: add SSL support
-Date: Sat, 30 Oct 2021 06:35:41 +0000
-Message-ID: <143806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tangram: add SSL support
+Date: Sat, 30 Oct 2021 06:35:42 +0000
+Message-ID: <143806.patch.2e016d8482c8@nixpkgs.nixlore.dev>
+In-Reply-To: <143806@nixpkgs.nixlore.dev>
+References: <143806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143806/commits/2e016d8482c85bd6280d8d977cc77b4f0e10bb58
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Opening any https URL shows this error:
-`TLS/SSL support not available; install glib-networking`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143806
-base-commit: 2ec0c698eaf3e7a4d13988538f08d65b3d006f40
+ .../networking/instant-messengers/tangram/default.nix           | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+index 7cb9798517db..71cfc64eb9c4 100644
+--- a/pkgs/applications/networking/instant-messengers/tangram/default.nix
++++ b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, appstream-glib, desktop-file-utils, gdk-pixbuf
+ , gettext, gjs, glib, gobject-introspection, gsettings-desktop-schemas, gtk3
+ , hicolor-icon-theme, meson, ninja, pkg-config, python3, webkitgtk, wrapGAppsHook
++, glib-networking
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,6 +29,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     wrapGAppsHook
++    glib-networking
+   ];
+ 
+   dontWrapGApps = true;
