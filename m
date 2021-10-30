@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] oxker: 0.6.3 -> 0.6.4
-Date: Sat, 30 Oct 2021 09:58:21 +0000
-Message-ID: <143820.patch.e039bd64de37@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] openxr-loader: 1.1.36 -> 1.1.37
+Date: Sat, 30 Oct 2021 09:58:22 +0000
+Message-ID: <143820.patch.c2b19fde53f4@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/e039bd64de3788f7b16d5439d42c85c0fb67c30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/c2b19fde53f4c0651c9904daf2320ed979714588
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/oxker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/openxr-loader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
-index 9e7c983d4801..081240b155d5 100644
---- a/pkgs/applications/misc/oxker/default.nix
-+++ b/pkgs/applications/misc/oxker/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/libraries/openxr-loader/default.nix b/pkgs/development/libraries/openxr-loader/default.nix
+index ec4c327d784b..f153d7f2f18b 100644
+--- a/pkgs/development/libraries/openxr-loader/default.nix
++++ b/pkgs/development/libraries/openxr-loader/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "oxker";
--  version = "0.6.3";
-+  version = "0.6.4";
+ stdenv.mkDerivation rec {
+   pname = "openxr-loader";
+-  version = "1.1.36";
++  version = "1.1.37";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-L03r4PHCu+jsUC5vVSG77SR2ak/AsuVAhTd7P1WibAk=";
-+    sha256 = "sha256-dBehxqr/UCXIQDMrGFN6ID+v0NYi50JTHuML3su2O0A=";
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "OpenXR-SDK-Source";
+     rev = "release-${version}";
+-    sha256 = "sha256-Ki2tp8a67AjIMIGDpWWqCnpMmeZpJ8uPezKE2KWrOjA=";
++    sha256 = "sha256-J9IfhTFFSY+rK0DqFdXtINo7nlGUcy2Lljq81T417qc=";
    };
  
--  cargoHash = "sha256-5UxbZZdVioy1OZCbE6qESGKVnVT6TS4VHzsKlQ8XP2c=";
-+  cargoHash = "sha256-wI7yqRvaszBP4OtlWbWIZ9RLf5y7dx2KufYLaK+PWps=";
- 
-   meta = with lib; {
-     description = "A simple tui to view & control docker containers";
+   nativeBuildInputs = [ cmake python3 pkg-config ];
