@@ -1,56 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pyright: 1.1.362 -> 1.1.364
-Date: Sat, 30 Oct 2021 09:58:52 +0000
-Message-ID: <143820.patch.eebd3f374bfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] geos: disable failing test in geos_3_11
+Date: Sat, 30 Oct 2021 09:58:53 +0000
+Message-ID: <143820.patch.f36397c53ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/eebd3f374bfbaff96c31cd42fade3bb88209173a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/f36397c53ca5f46550de31cb471b1b2211bb0a2a
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyright/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/geos/3.11.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/py/pyright/package.nix b/pkgs/by-name/py/pyright/package.nix
-index 1f91e91abba0..12e7bebed001 100644
---- a/pkgs/by-name/py/pyright/package.nix
-+++ b/pkgs/by-name/py/pyright/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildNpmPackage, fetchFromGitHub, runCommand, jq }:
+diff --git a/pkgs/development/libraries/geos/3.11.nix b/pkgs/development/libraries/geos/3.11.nix
+index 90bdfdb0d605..dd18855508d1 100644
+--- a/pkgs/development/libraries/geos/3.11.nix
++++ b/pkgs/development/libraries/geos/3.11.nix
+@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
  
- let
--  version = "1.1.362";
-+  version = "1.1.364";
+   nativeBuildInputs = [ cmake ];
  
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "pyright";
-     rev = "${version}";
--    hash = "sha256-sz+Om2bfsJJTe2W8l49pI+K9phCTwoczeG1Q7qlMIig=";
-+    hash = "sha256-7XQ/DGba00sEg/DxcKuX2ehc4V96557yvtGXFFyHD74=";
-   };
++  # https://github.com/libgeos/geos/issues/930
++  cmakeFlags = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;unit-geom-Envelope"
++  ];
++
+   doCheck = true;
  
-   patchedPackageJSON = runCommand "package.json" { } ''
-@@ -37,7 +37,7 @@ let
-     pname = "pyright-internal";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/pyright-internal";
--    npmDepsHash = "sha256-xcr9j5/90gfV/r0yI9ifj6Nrr9WrawwvukuVkl387r4=";
-+    npmDepsHash = "sha256-ce3338ugei4R7CYKn3676ijpgYKcuyY8CgkWbf8unKw=";
-     dontNpmBuild = true;
-     installPhase = ''
-       runHook preInstall
-@@ -51,7 +51,7 @@ buildNpmPackage rec {
-   inherit version src;
- 
-   sourceRoot = "${src.name}/packages/pyright";
--  npmDepsHash = "sha256-79tXMdOt1XH3KTT46bq35J4AcCVyoB2d4KEkr9EjqVY=";
-+  npmDepsHash = "sha256-E6txhG+1DNcAR9Nia8ggWL0tDaTXs9sF4je5nDqroys=";
- 
-   postPatch = ''
-     chmod +w ../../
+   passthru.tests = {
