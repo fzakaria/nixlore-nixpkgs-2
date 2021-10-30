@@ -1,42 +1,42 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] libxml2: FreeBSD is no longer an impure platform
-Date: Sat, 30 Oct 2021 09:58:38 +0000
-Message-ID: <143820.patch.75829eeda01b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] gum: 0.14.0 -> 0.14.1
+Date: Sat, 30 Oct 2021 09:58:39 +0000
+Message-ID: <143820.patch.0275186ffe74@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/75829eeda01b25856b45bf7ed9fd9db3d3195b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/0275186ffe74858fb3d9efb373b5be7147f2a99c
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxml2/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/applications/misc/gum/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 9be18b2f5d62..79fe8c9f52da 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -4,7 +4,6 @@
- , zlib
- , pkg-config
- , autoreconfHook
--, xz
- , libintl
- , python
- , gettext
-@@ -57,11 +56,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-     ncurses
-   ] ++ lib.optionals (stdenv.isDarwin && pythonSupport && python?isPy2 && python.isPy2) [
-     libintl
--  ] ++ lib.optionals stdenv.isFreeBSD [
--    # Libxml2 has an optional dependency on liblzma.  However, on impure
--    # platforms, it may end up using that from /usr/lib, and thus lack a
--    # RUNPATH for that, leading to undefined references for its users.
--    xz
-   ];
+diff --git a/pkgs/applications/misc/gum/default.nix b/pkgs/applications/misc/gum/default.nix
+index 258079f61c93..d4a67e5f8a87 100644
+--- a/pkgs/applications/misc/gum/default.nix
++++ b/pkgs/applications/misc/gum/default.nix
+@@ -2,16 +2,16 @@
  
-   propagatedBuildInputs = [
+ buildGoModule rec {
+   pname = "gum";
+-  version = "0.14.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-TpLaZ/935S57K60NdgJXVY+YQEedralZMoQHWRgkH+A=";
++    hash = "sha256-rQSSbDHMSWJDSxn/SNNMaOrdZJUhQPnZutmpY9828t0=";
+   };
+ 
+-  vendorHash = "sha256-UgpOHZ/CEnGsmUTyNrhh+qDmKEplr18b/OrO2qcIhF4=";
++  vendorHash = "sha256-pkQ8UvWLIWH8gXux/dd0HLdiz7RDrmFJ8SX63Q+nNyw=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
