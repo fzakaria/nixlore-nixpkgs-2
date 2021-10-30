@@ -1,15 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_Merge_pull_request_#302864_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python312Package=E2=80=A6?=
-Date: Sat, 30 Oct 2021 16:26:38 +0000
-Message-ID: <143862.patch.d038af2af8b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] xwayland: 23.2.5 -> 23.2.6
+Date: Sat, 30 Oct 2021 16:26:39 +0000
+Message-ID: <143862.patch.46d323f23d63@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/d038af2af8b29f4eeb9cb6e94defa36b6ed25f93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/46d323f23d63ab5484cb87754c19407ec7342c1c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d038af2af8b29f4eeb9cb6e94defa36b6ed25f93 is a merge and has no patch of its own.]
+Changes: https://lists.x.org/archives/xorg-announce/2024-April/003503.html
+---
+ pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index 125b6cb78b9b..a34e1285e307 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -46,11 +46,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xwayland";
+-  version = "23.2.5";
++  version = "23.2.6";
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
+-    hash = "sha256-M+x/8mh6WfqqUrmwmqjK8Rjn7Lau2JU/UmpiX/n0vZA=";
++    hash = "sha256-HJo2a058ytug+b0xPFnq4S0jvXJUOyKibq+LIINc/G0=";
+   };
+ 
+   depsBuildBuild = [
