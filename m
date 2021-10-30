@@ -1,39 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] ocamlPackages.ocplib-endian: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 17:15:58 +0000
-Message-ID: <143870.patch.fa8d1b35aa1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] ocamlPackages.markup: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 17:15:59 +0000
+Message-ID: <143870.patch.8889d3c96887@nixpkgs.nixlore.dev>
 In-Reply-To: <143870@nixpkgs.nixlore.dev>
 References: <143870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/fa8d1b35aa1f80d0d48557b31ab6faf92f426afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870/commits/8889d3c9688709712050944bff0fa3e38b6072ae
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocplib-endian/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/markup/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocplib-endian/default.nix b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-index f2cf4acbf27b..c0bccbd65a65 100644
---- a/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-+++ b/pkgs/development/ocaml-modules/ocplib-endian/default.nix
-@@ -1,11 +1,13 @@
--{ lib, buildDunePackage, fetchzip, cppo }:
-+{ lib, buildDunePackage, fetchFromGitHub, cppo }:
+diff --git a/pkgs/development/ocaml-modules/markup/default.nix b/pkgs/development/ocaml-modules/markup/default.nix
+index a8246e1cc7e8..8d35ae641a6a 100644
+--- a/pkgs/development/ocaml-modules/markup/default.nix
++++ b/pkgs/development/ocaml-modules/markup/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildDunePackage, fetchzip, ocaml, uchar, uutf, ounit2 }:
++{ lib, buildDunePackage, fetchFromGitHub, ocaml, uchar, uutf, ounit2 }:
  
  buildDunePackage rec {
-   version = "1.1";
-   pname = "ocplib-endian";
+   pname = "markup";
+@@ -6,9 +6,11 @@ buildDunePackage rec {
+ 
+   useDune2 = true;
  
 -  src = fetchzip {
--    url = "https://github.com/OCamlPro/ocplib-endian/archive/${version}.tar.gz";
+-    url = "https://github.com/aantron/markup.ml/archive/${version}.tar.gz";
+-    sha256 = "09hkrf9pw6hpb9j06p5bddklpnjwdjpqza3bx2179l970yl67an9";
 +  src = fetchFromGitHub {
-+    owner = "OCamlPro";
-+    repo = "ocplib-endian";
++    owner = "aantron";
++    repo = "markup.ml";
 +    rev = version;
-     sha256 = "sha256-zKsSkhlZBXSqPtw+/WN3pwo9plM9rDZfMbGVfosqb10=";
++    sha256 = "sha256-yapjqAcn0XSC6Guoj69sXNpLZ2urXANkWhcafpPLEyY=";
    };
  
+   propagatedBuildInputs = [ uchar uutf ];
