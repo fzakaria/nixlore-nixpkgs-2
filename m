@@ -1,34 +1,39 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] geos: disable failing test in geos_3_11
-Date: Sat, 30 Oct 2021 09:58:53 +0000
-Message-ID: <143820.patch.f36397c53ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] klipper: 0.12.0-unstable-2024-05-16 -> 0.12.0-unstable-2024-05-25
+Date: Sat, 30 Oct 2021 09:58:54 +0000
+Message-ID: <143820.patch.12009b15b6d4@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/f36397c53ca5f46550de31cb471b1b2211bb0a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/12009b15b6d46e89e4755ad395b8c473b963e558
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geos/3.11.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/klipper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/geos/3.11.nix b/pkgs/development/libraries/geos/3.11.nix
-index 90bdfdb0d605..dd18855508d1 100644
---- a/pkgs/development/libraries/geos/3.11.nix
-+++ b/pkgs/development/libraries/geos/3.11.nix
-@@ -29,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index cb8e81a6853c..10732156ada4 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -8,13 +8,13 @@
  
-   nativeBuildInputs = [ cmake ];
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+-  version = "0.12.0-unstable-2024-05-16";
++  version = "0.12.0-unstable-2024-05-25";
  
-+  # https://github.com/libgeos/geos/issues/930
-+  cmakeFlags = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;unit-geom-Envelope"
-+  ];
-+
-   doCheck = true;
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "b7f7b8a346388cc32d80b6e6f60e5fdb4cbd3ce6";
+-    sha256 = "sha256-TkhDLy7H1U2tjLJikkOgP+2apRJtZe9EIsNHzzljiB4=";
++    rev = "3078912f1d9e063906b9b40eda73d63065900212";
++    sha256 = "sha256-DvGxsUJ24yfbSR8gNA6vBBSw72VIOr1R6mGXzcpQZ7I=";
+   };
  
-   passthru.tests = {
+   sourceRoot = "${src.name}/klippy";
