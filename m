@@ -1,39 +1,62 @@
-From: "nicoo" <nicoo@mur.at>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] formats.javaProperties: Don't set `!allowSubstitutes` in `generate` builder
-Date: Sat, 30 Oct 2021 09:58:31 +0000
-Message-ID: <143820.patch.6475c4c4b032@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] corretto: 17.0.8.8.1 -> 17.0.11.9.1
+Date: Sat, 30 Oct 2021 09:58:32 +0000
+Message-ID: <143820.patch.09b0b53e3cce@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/6475c4c4b032dcc3fe5d7c4f38ae29c4b43b2737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/09b0b53e3ccef45457a5d2d248067e5d0d5b7693
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Removes the FixNullPtrCast patch, as it failed to apply.
+Need to investigate whether the patch needs to be updated for this
+version, or if the patch was backported into corretto's JDK source.
 ---
- pkgs/pkgs-lib/formats/java-properties/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/corretto/17.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/pkgs-lib/formats/java-properties/default.nix b/pkgs/pkgs-lib/formats/java-properties/default.nix
-index d3a4761f0f80..50eabb8cf3f3 100644
---- a/pkgs/pkgs-lib/formats/java-properties/default.nix
-+++ b/pkgs/pkgs-lib/formats/java-properties/default.nix
-@@ -46,7 +46,7 @@ in
-       in attrsOf elemType;
+diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
+index be79aef0c244..c3c55a93f020 100644
+--- a/pkgs/development/compilers/corretto/17.nix
++++ b/pkgs/development/compilers/corretto/17.nix
+@@ -1,4 +1,5 @@
+ { fetchFromGitHub
++, fetchurl
+ , gradle_7
+ , jdk17
+ , lib
+@@ -9,17 +10,25 @@
+ }:
  
-     generate = name: value:
--      pkgs.runCommandLocal name
-+      pkgs.runCommand name
-         {
-           # Requirements
-           # ============
-@@ -80,6 +80,7 @@ in
-           #    libraries, but we can't rely on this in
-           #    general.
- 
-+          preferLocalBuild = true;
-           passAsFile = [ "value" ];
-           value = builtins.toJSON value;
-           nativeBuildInputs = [
+ let
+-  corretto = import ./mk-corretto.nix {
++  corretto = import ./mk-corretto.nix rec {
+     inherit lib stdenv rsync runCommand testers;
+     jdk = jdk17;
+     gradle = gradle_7;
+-    version = "17.0.8.8.1";
++    version = "17.0.11.9.1";
+     src = fetchFromGitHub {
+       owner = "corretto";
+       repo = "corretto-17";
+-      rev = "9a3cc984f76cb5f90598bdb43215bad20e0f7319";
+-      sha256 = "sha256-/VuB3ocD5VvDqCU7BoTG+fQ0aKvK1TejegRYmswInqQ=";
++      rev = version;
++      sha256 = "sha256-LxZSFILFfyh8oBiYEnuBQ0Og2i713qdK2jIiCBnrlj0=";
+     };
+   };
+ in
+-corretto
++corretto.overrideAttrs (final: prev: {
++  # HACK: Removes the FixNullPtrCast patch, as it fails to apply. Need to figure out what causes it to fail to apply.
++  patches = lib.remove
++    (fetchurl {
++      url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
++      sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
++    })
++    prev.patches;
++})
