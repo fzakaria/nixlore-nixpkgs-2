@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dwf" <dwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 0.36.0 -> 0.37.0
-Date: Sat, 30 Oct 2021 21:00:33 +0000
-Message-ID: <143902.patch.8fc33bcd28ce@nixpkgs.nixlore.dev>
-In-Reply-To: <143902@nixpkgs.nixlore.dev>
-References: <143902@nixpkgs.nixlore.dev>
+Subject: libselinux doesn't cross-compile from i686
+Date: Sat, 30 Oct 2021 21:22:03 +0000
+Message-ID: <143903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143902/commits/8fc33bcd28ce64f1db429de3c445a4559f629077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143903
+X-GitHub-Login: dwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Cross-compiling libselinux from i686 currently fails.
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index 4f739769807b..345b87a911d4 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "gcsfuse";
--  version = "0.36.0";
-+  version = "0.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    sha256 = "sha256-qsvHqSvMG7VwRtNmyun2oO+ZRZ1D1spefTeUXrWGSNk=";
-+    sha256 = "sha256-X7EZKHdSWQ9HKaXtoeDGNnzsBmffqHvZ6rfQXpjYTB8=";
-   };
- 
-   goPackagePath = "github.com/googlecloudplatform/gcsfuse";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build -A pkgsi686Linux.pkgsCross.raspberryPi.libselinux '<nixpkgs>'`
+
+### Expected behavior
+The derivation builds successfully.
+
+### Additional context
+The build fails with
+```
+armv6l-unknown-linux-gnueabihf-gcc: error: unrecognized command-line option '-mno-tls-direct-seg-refs'
+```
+This boils down to a line in the Makefile using `uname -m` to detect the architecture, which gives the wrong answer for cross-compiles. This should be fixed upstream too, but could be fixed by patching the Makefile in the meantime.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[nix-shell:~/cross-system]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.74, NixOS, 21.05.3892.70904d4a992 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.16`
+ - channels(root): `"nixos-21.05.3892.70904d4a992, unstable-21.11pre323695.9aeeb7574fb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143903
