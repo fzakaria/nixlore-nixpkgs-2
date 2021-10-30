@@ -1,27 +1,19 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_power-profiles-daemon:_0.8.1_=E2=86=92_0.10.1?=
-Date: Sat, 30 Oct 2021 12:32:13 +0000
-Message-ID: <143620.rc739649511@nixpkgs.nixlore.dev>
-In-Reply-To: <143620.patch.bb9ea6763d1e@nixpkgs.nixlore.dev>
-References: <143620@nixpkgs.nixlore.dev> <143620.patch.bb9ea6763d1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Expand list of supported platforms
+Date: Sat, 30 Oct 2021 12:38:47 +0000
+Message-ID: <143732.c955203047@nixpkgs.nixlore.dev>
+In-Reply-To: <143732@nixpkgs.nixlore.dev>
+References: <143732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143620#discussion_r739649511
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143732#issuecomment-955203047
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
-> @@ -43,26 +68,101 @@ stdenv.mkDerivation rec {
-> [...]
-> +    addToSearchPath GI_TYPELIB_PATH "${testTypelibPath}"
-> +    GI_TYPELIB_PATH_original=$GI_TYPELIB_PATH
-> +  '';
-> +
-> +  postConfigure = ''
-> +    GI_TYPELIB_PATH=$GI_TYPELIB_PATH_original
-> +    unset GI_TYPELIB_PATH_original
-> +  '';
+@Ericson2314, is that file more authoritative and are the doubles enough information to disambiguate between the platforms or do we need `triples.nix`?
 
-What is this for? It doesn't make a difference in the output.
+@r-burns, this is exactly intended to start this discussion. I did note the relative lack of information currently in `supported.nix` and in the diff you can see I'm including the compiler, linker, etc. However, this is not in a structured way because I'm not sure whether doubles or triples would be enough or whether we should simply give up strings altogether and make an attrset for each platform.
+
+You say `supported.nix` should be generated from "the platform list" but that list doesn't exist and since the list is all about which platforms are supported at what tiers in Nixpkgs this file looks like the best candidate so far to be augmented into being the official "platform list."
