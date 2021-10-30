@@ -1,52 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] zoom-us: 6.0.2.4680 -> 6.0.10.5325
-Date: Sat, 30 Oct 2021 09:58:55 +0000
-Message-ID: <143820.patch.6fbe8ce16bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] earthly: 0.8.11 -> 0.8.12
+Date: Sat, 30 Oct 2021 09:58:56 +0000
+Message-ID: <143820.patch.b2b8177d9a28@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/6fbe8ce16bfcaaf6227f8ea5851ea58010d6893b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/b2b8177d9a283ca19781a4a5a68ab767d3f54a01
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/earthly/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index c6de2bc44cee..2fe3b8b7a3f4 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -48,23 +48,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "6.0.2.33403";
--  versions.x86_64-darwin = "6.0.2.33403";
--  versions.x86_64-linux = "6.0.2.4680";
-+  versions.aarch64-darwin = "6.0.11.35001";
-+  versions.x86_64-darwin = "6.0.11.35001";
-+  versions.x86_64-linux = "6.0.10.5325";
+diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
+index 0a266560d559..6662cf4e3765 100644
+--- a/pkgs/development/tools/earthly/default.nix
++++ b/pkgs/development/tools/earthly/default.nix
+@@ -2,16 +2,16 @@
  
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-2JQf+gvMUUBsPuiP0VKkX9UR6IqL0NK0gtG4TdugJQ4=";
-+      hash = "sha256-U8CdizMicbBLrKWYSRYl8u5tD/1276HwdHlr4kVHbiQ=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-M6JsABqbzvj6rlHI2QyqRH6R+hQkf0yx10t4lDVppso=";
-+      hash = "sha256-iAETUWviaaQeEg6/FM1GWSJ3Qyvc0zBfuqOfA6X7HpY=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-027oAblhH8EJWRXKIEs9upNvjsSFkA0wxK1t8m8nwj8=";
-+      hash = "sha256-EStiiTUwSZFM9hyYXHDErlb0m6yjRwNl7O7XLXtkvjI=";
-     };
+ buildGoModule rec {
+   pname = "earthly";
+-  version = "0.8.11";
++  version = "0.8.12";
+ 
+   src = fetchFromGitHub {
+     owner = "earthly";
+     repo = "earthly";
+     rev = "v${version}";
+-    hash = "sha256-73Ftm5/eGqgjtYcvKcRuHGzKnKYdCJ5WqDBsMSSiMuA=";
++    hash = "sha256-9yo2LgZ/c23FcZuOxUTlp1CfwFmg6yvhlOsDpY71Pic=";
    };
  
+-  vendorHash = "sha256-Uj7GGRknXtcu64rzS7SSnwQyE84hnGAyiT62vyppDE4=";
++  vendorHash = "sha256-OuZypIUIUDG1Gipg4RYkQZVUD8+G/U3N2VkbP+rnbkc=";
+   subPackages = [ "cmd/earthly" "cmd/debugger" ];
+ 
+   CGO_ENABLED = 0;
