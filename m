@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] komikku: 1.46.0 -> 1.47.0
-Date: Sat, 30 Oct 2021 09:58:07 +0000
-Message-ID: <143820.patch.739d6f8f9189@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pm2: 5.3.1 -> 5.4.0
+Date: Sat, 30 Oct 2021 09:58:08 +0000
+Message-ID: <143820.patch.37ca6684af8e@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/739d6f8f91896f14b5c01853c68202f6d3f12bb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/37ca6684af8ea44479796701dea3c35aa02d1ff3
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/komikku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pm/pm2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index bdc81a532fdc..ffc612a33bfc 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/pm/pm2/package.nix b/pkgs/by-name/pm/pm2/package.nix
+index 1b29f2fa52dc..12473ffc2196 100644
+--- a/pkgs/by-name/pm/pm2/package.nix
++++ b/pkgs/by-name/pm/pm2/package.nix
+@@ -5,16 +5,16 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.46.0";
-+  version = "1.47.0";
+ buildNpmPackage rec {
+   pname = "pm2";
+-  version = "5.3.1";
++  version = "5.4.0";
  
-   format = "other";
- 
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
+   src = fetchFromGitHub {
+     owner = "Unitech";
+     repo = "pm2";
      rev = "v${version}";
--    hash = "sha256-0yobGclfZzv0S0HtqeTr4vzK5d6PTQNWMszP0B4k770=";
-+    hash = "sha256-ZYQjH3NUPeq5XgCZ6L78lJpgbK69ZMf2AzztbCgbYBo=";
+-    hash = "sha256-thShqrnM5S3/IImEm+2vHVRLCsLJN5NGaSRYubtULW0=";
++    hash = "sha256-hmciDjlmlIaqOWl9rYWQ6muq6LFzQb5tfpdzL0vV/ZM=";
    };
  
-   nativeBuildInputs = [
+-  npmDepsHash = "sha256-6M8kwiCHaQzcFyUUx7Yax/dobATWXG0Di7enEzlO8YE=";
++  npmDepsHash = "sha256-je+GwPkUiGPWgKQgSPlx2OEWMbDKdwEM/idTjgINLHY=";
+ 
+   dontNpmBuild = true;
+ 
