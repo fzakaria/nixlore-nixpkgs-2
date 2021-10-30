@@ -1,37 +1,49 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.hierarchy-builder: etc
-Date: Sat, 30 Oct 2021 03:32:26 +0000
-Message-ID: <143793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.hierarchy-builder: etc
+Date: Sat, 30 Oct 2021 03:32:27 +0000
+Message-ID: <143793.patch.314e64e4676b@nixpkgs.nixlore.dev>
+In-Reply-To: <143793@nixpkgs.nixlore.dev>
+References: <143793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143793/commits/314e64e4676baa1aa15b2b043cea9bdf4d665d2d
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes a regression introduced by PR #143130 which was not properly
-tested for coqPackages_8_12
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143793
-base-commit: 461db988aff6441a71d47e9be0e5be2865bd2cc7
+ .../coq-modules/hierarchy-builder/default.nix          | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+index 1feb873908a7..e950741d81ca 100644
+--- a/pkgs/development/coq-modules/hierarchy-builder/default.nix
++++ b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+@@ -1,6 +1,6 @@
+ { lib, mkCoqDerivation, which, coq, coq-elpi, version ? null }:
+ 
+-with lib; mkCoqDerivation {
++with lib; let hb = mkCoqDerivation {
+   pname = "hierarchy-builder";
+   owner = "math-comp";
+   inherit version;
+@@ -21,8 +21,6 @@ with lib; mkCoqDerivation {
+ 
+   mlPlugin = true;
+ 
+-  buildPhase = "make build";
+-
+   installFlags = [ "DESTDIR=$(out)" "COQMF_COQLIB=lib/coq/${coq.coq-version}" ];
+   extraInstallFlags = [ "VFILES=structures.v" ];
+ 
+@@ -31,4 +29,8 @@ with lib; mkCoqDerivation {
+     maintainers = with maintainers; [ cohencyril siraben ];
+     license = licenses.mit;
+   };
+-}
++}; in
++hb.overrideAttrs (o:
++  optionalAttrs (versions.isGe "1.2.0" o.version || o.version == "dev")
++    { buildPhase = "make build"; }
++)
