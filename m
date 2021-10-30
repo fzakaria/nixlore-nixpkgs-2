@@ -1,83 +1,56 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] ocamlPackages.eliom: switch to fetchFromGitHub
-Date: Sat, 30 Oct 2021 20:53:37 +0000
-Message-ID: <143900.patch.0affb60221f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] ocamlPackages.easy-format: switch to fetchFromGitHub
+Date: Sat, 30 Oct 2021 20:53:38 +0000
+Message-ID: <143900.patch.65055e3c8425@nixpkgs.nixlore.dev>
 In-Reply-To: <143900@nixpkgs.nixlore.dev>
 References: <143900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/0affb60221f2389ea53a3bc2b9c59d88ad67c229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143900/commits/65055e3c8425590fa048b49c4fd939a4fb9c2c61
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/eliom/default.nix           | 39 +++++++++++++------
- 1 file changed, 27 insertions(+), 12 deletions(-)
+ .../ocaml-modules/easy-format/default.nix     | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-index 4e2714fedd26..69ac628d2014 100644
---- a/pkgs/development/ocaml-modules/eliom/default.nix
-+++ b/pkgs/development/ocaml-modules/eliom/default.nix
-@@ -1,25 +1,40 @@
--{ stdenv, lib, fetchzip, which, ocsigen_server, ocaml,
--  lwt_react,
--  opaline, ppx_deriving, findlib
--, js_of_ocaml-ocamlbuild, js_of_ocaml-ppx, js_of_ocaml-ppx_deriving_json
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, which
-+, ocsigen_server
-+, ocaml
-+, lwt_react
-+, opaline
-+, ppx_deriving
-+, findlib
-+, js_of_ocaml-ocamlbuild
-+, js_of_ocaml-ppx
-+, js_of_ocaml-ppx_deriving_json
- , js_of_ocaml-lwt
- , js_of_ocaml-tyxml
- , lwt_ppx
- , ocamlnet
- }:
- 
--stdenv.mkDerivation rec
--{
+diff --git a/pkgs/development/ocaml-modules/easy-format/default.nix b/pkgs/development/ocaml-modules/easy-format/default.nix
+index 161e263e129b..a6e78977846c 100644
+--- a/pkgs/development/ocaml-modules/easy-format/default.nix
++++ b/pkgs/development/ocaml-modules/easy-format/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, stdenv, fetchzip, ocaml, findlib }:
+-let
++{ lib, stdenv, fetchFromGitHub, ocaml, findlib }:
++
 +stdenv.mkDerivation rec {
-   pname = "eliom";
-   version = "8.9.0";
++
+   pname = "easy-format";
+   version = "1.2.0";
+-in
+-stdenv.mkDerivation {
+-
+-  name = "${pname}-${version}";
  
 -  src = fetchzip {
--    url = "https://github.com/ocsigen/eliom/archive/${version}.tar.gz";
--    sha256 = "sha256:1b1vb3ilb54ffzb98mqa6zggqchsnjspbni8qxi6j42pbajp7p2l";
+-    url = "https://github.com/mjambon/${pname}/archive/v${version}.tar.gz";
+-    sha256 = "00ga7mrlycjc99gzp3bgx6iwhf7i6j8856f8xzrf1yas7zwzgzm9";
 +  src = fetchFromGitHub {
-+    owner = "ocsigen";
-+    repo = "eliom";
-+    rev = version;
-+    sha256 = "sha256-VNxzpVpXEGlixyjadbW0GjL83jcKV5TWd46UReNYO6w=";
++    owner = "mjambon";
++    repo = "easy-format";
++    rev = "v${version}";
++    sha256 = "sha256-qf73+T9a+eDy78iZgpA08TjIo+lvjftfSkwyT3M96gE=";
    };
  
--  buildInputs = [ ocaml which findlib js_of_ocaml-ocamlbuild
--    js_of_ocaml-ppx_deriving_json opaline
-+  buildInputs = [
-+    ocaml
-+    which
-+    findlib
-+    js_of_ocaml-ocamlbuild
-+    js_of_ocaml-ppx_deriving_json
-+    opaline
-     ocamlnet
-   ];
+   nativeBuildInputs = [ ocaml findlib ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
  
-@@ -41,7 +56,7 @@ stdenv.mkDerivation rec
-     homepage = "http://ocsigen.org/eliom/";
-     description = "OCaml Framework for programming Web sites and client/server Web applications";
- 
--    longDescription =''Eliom is a framework for programming Web sites
-+    longDescription = ''Eliom is a framework for programming Web sites
-     and client/server Web applications. It introduces new concepts to
-     simplify programming common behaviours and uses advanced static
-     typing features of OCaml to check many properties of the Web site
+   meta = with lib; {
+     description = "A high-level and functional interface to the Format module of the OCaml standard library";
+-    homepage = "https://github.com/ocaml-community/${pname}";
++    homepage = "https://github.com/ocaml-community/easy-format";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.vbgl ];
+   };
