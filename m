@@ -1,176 +1,42 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] felix-fm: 2.12.1 -> 2.13.0
-Date: Sat, 30 Oct 2021 09:58:24 +0000
-Message-ID: <143820.patch.8c168ae5568e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] tflint-plugins.tflint-ruleset-google: 0.28.0 -> 0.29.0
+Date: Sat, 30 Oct 2021 09:58:25 +0000
+Message-ID: <143820.patch.7b0d41e80230@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/8c168ae5568e2d2dde78d639a3ac40270a3ca42c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/7b0d41e8023085d843b3dfa77929479e63da4db9
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- .../file-managers/felix-fm/default.nix        | 59 ----------------
- pkgs/by-name/fe/felix-fm/package.nix          | 69 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 69 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/applications/file-managers/felix-fm/default.nix
- create mode 100644 pkgs/by-name/fe/felix-fm/package.nix
+ .../tools/analysis/tflint-plugins/tflint-ruleset-google.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/file-managers/felix-fm/default.nix b/pkgs/applications/file-managers/felix-fm/default.nix
-deleted file mode 100644
-index 37f03349a47e..000000000000
---- a/pkgs/applications/file-managers/felix-fm/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, bzip2
--, libgit2
--, nix-update-script
--, zlib
--, zstd
--, zoxide
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "felix";
--  version = "2.12.1";
--
--  src = fetchFromGitHub {
--    owner = "kyoheiu";
--    repo = "felix";
--    rev = "v${version}";
--    hash = "sha256-M+auLJeD5rDk5LJfTBg9asZ3J4DHsZG4UGRhXdZZVkc=";
--  };
--
--  cargoHash = "sha256-GzaBaaGjBCz+xd1bpU2cebQvg5DO0qipHwhOerbq+ow=";
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [
--    bzip2
--    libgit2
--    zlib
--    zstd
--  ];
--
--  nativeCheckInputs = [ zoxide ];
--
--  env = {
--    ZSTD_SYS_USE_PKG_CONFIG = true;
--  };
--
--  buildFeatures = [ "zstd/pkg-config" ];
--
--  checkFlags = [
--    # extra test files not shipped with the repository
--    "--skip=functions::tests::test_list_up_contents"
--    "--skip=state::tests::test_has_write_permission"
--  ];
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = with lib; {
--    description = "A tui file manager with vim-like key mapping";
--    homepage = "https://github.com/kyoheiu/felix";
--    changelog = "https://github.com/kyoheiu/felix/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
--    mainProgram = "fx";
--  };
--}
-diff --git a/pkgs/by-name/fe/felix-fm/package.nix b/pkgs/by-name/fe/felix-fm/package.nix
-new file mode 100644
-index 000000000000..728b3aba99a2
---- /dev/null
-+++ b/pkgs/by-name/fe/felix-fm/package.nix
-@@ -0,0 +1,69 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, fetchpatch2
-+, pkg-config
-+, bzip2
-+, libgit2
-+, nix-update-script
-+, zlib
-+, zstd
-+, zoxide
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "felix";
-+  version = "2.13.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kyoheiu";
-+    repo = "felix";
-+    rev = "v${version}";
-+    hash = "sha256-7KuL3YkKhjcZSMSipbNITaA9/MGo54f3lz3fVOgy52s=";
-+  };
-+
-+  cargoPatches = [
-+    # https://github.com/kyoheiu/felix/pull/292
-+    (fetchpatch2 {
-+      name = "update-cargo.lock-for-2.13.0.patch";
-+      url = "https://github.com/kyoheiu/felix/commit/5085b147103878ee8138d4fcf7b204223ba2c3eb.patch";
-+      hash = "sha256-7Bga9hcJCXExA/jnrR/HuZgOOVBbWs1tdTwxldcvdU8=";
-+    })
-+  ];
-+
-+  cargoHash = "sha256-FX3AsahU5ZLMuylwo1jihP9G4Dw1SFv1oMXcuOqDTF8=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    bzip2
-+    libgit2
-+    zlib
-+    zstd
-+  ];
-+
-+  nativeCheckInputs = [ zoxide ];
-+
-+  env = {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  buildFeatures = [ "zstd/pkg-config" ];
-+
-+  checkFlags = [
-+    # extra test files not shipped with the repository
-+    "--skip=functions::tests::test_list_up_contents"
-+    "--skip=state::tests::test_has_write_permission"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "A tui file manager with vim-like key mapping";
-+    homepage = "https://github.com/kyoheiu/felix";
-+    changelog = "https://github.com/kyoheiu/felix/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "fx";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b7444e309a67..efefc4419105 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2897,8 +2897,6 @@ with pkgs;
-     inherit (qt5) wrapQtAppsHook;
+diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+index 5dd442928060..5fa8efd23a1c 100644
+--- a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
++++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "tflint-ruleset-google";
+-  version = "0.28.0";
++  version = "0.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-9/JCpT7zwuT8Tf8Pa2cj/pVlowFbQ8kv2XPvwJf/b10=";
++    hash = "sha256-cflmuvILMJX7jsz6OKPcaN/KezvWiqiv20Sw4vJ/mUk=";
    };
  
--  felix-fm = callPackage ../applications/file-managers/felix-fm { };
--
-   krusader = libsForQt5.callPackage ../applications/file-managers/krusader { };
+-  vendorHash = "sha256-mh8RXD+RD8juhSY2jWGsmwqAnnudIZIZmq8JjHh/eNQ=";
++  vendorHash = "sha256-xxSOjnzqESCOWtXsAGuTwVEoinvBNuJFaxDrIVc1O08=";
  
-   lesscpy = callPackage ../development/compilers/lesscpy { };
+   # upstream Makefile also does a go test $(go list ./... | grep -v integration)
+   preCheck = ''
