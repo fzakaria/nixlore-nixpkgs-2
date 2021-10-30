@@ -1,49 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] scala-cli: 1.3.1 -> 1.3.2
-Date: Sat, 30 Oct 2021 09:58:33 +0000
-Message-ID: <143820.patch.23ad9b70cf7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gnome.gnome-remote-desktop: 46.1 -> 46.2
+Date: Sat, 30 Oct 2021 09:58:34 +0000
+Message-ID: <143820.patch.092ca8d1cff1@nixpkgs.nixlore.dev>
 In-Reply-To: <143820@nixpkgs.nixlore.dev>
 References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/23ad9b70cf7c808e4c6c8cff9c7dfc94e639b456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820/commits/092ca8d1cff1543fd9e6f2bff29f9e136eed053f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/scala-cli/sources.json        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Fixes CVE-2024-5148.
+https://security.opensuse.org/2024/05/22/gnome-remote-desktop-system-dbus.html
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index aa8a580f45ac..27db1b9db55e 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "1.3.1",
-+  "version": "1.3.2",
-   "assets": {
-     "aarch64-darwin": {
-       "asset": "scala-cli-aarch64-apple-darwin.gz",
--      "sha256": "04piwgd7jy7m4mx263lmlxfwh839q02b9jzycrr9bydqgfx7i0sk"
-+      "sha256": "0xs60pnqsxxkamcq0n0am4jbnx4lgnr91ngcwxk0ccfpqf24jpk8"
-     },
-     "aarch64-linux": {
-       "asset": "scala-cli-aarch64-pc-linux.gz",
--      "sha256": "0f01ilxr7zc0p6jcmn034j16ynjv1r2miik25pqlhcafjhv9sp20"
-+      "sha256": "1419s6dnwk703mkp209m5fxqphx8g65h0b2kam3zs9z9rii3mjvs"
-     },
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1yj49fskajf1fffkxh5hyg3vcrxyhjgcha1hj61dw0iblazfa440"
-+      "sha256": "0ms7yggldckkyayz8wksyg79kgk6xl13g47a2jc7q66syzr495yw"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "1kr035l4vwv76041yy82347f01kvbl8n676jd3dayzw48xg6j5l2"
-+      "sha256": "1jy5xz8n79ck8gxcmy14ldsaj7dfrwrqgdfhp5h39hzvgcs1mjvl"
-     }
-   }
- }
+Changes:
+https://gitlab.gnome.org/GNOME/gnome-remote-desktop/-/blob/46.2/NEWS?ref_type=tags
+---
+ pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+index abd6d2102679..e7a70f2369e4 100644
+--- a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+@@ -30,11 +30,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-remote-desktop";
+-  version = "46.1";
++  version = "46.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-fGKkKB/fqVIhEK/7910JlzA18q3H+kV3UR1zMYa+to8=";
++    hash = "sha256-l0Q+r/5LGmliaIakHSXL6ywUjT/tQ9khFcG30g1SOKs=";
+   };
+ 
+   nativeBuildInputs = [
