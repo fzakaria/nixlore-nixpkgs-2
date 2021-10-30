@@ -1,30 +1,22 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seafile-client: take over maintenance of this package
-Date: Sat, 30 Oct 2021 21:36:54 +0000
-Message-ID: <143904.patch.cd959648e51f@nixpkgs.nixlore.dev>
-In-Reply-To: <143904@nixpkgs.nixlore.dev>
-References: <143904@nixpkgs.nixlore.dev>
+Subject: Re: gcc cross-compiles from i686 don't support LTO? (efibootmgr fails to cross-compile from i686)
+Date: Sat, 30 Oct 2021 21:48:04 +0000
+Message-ID: <143901.c955597813@nixpkgs.nixlore.dev>
+In-Reply-To: <143901@nixpkgs.nixlore.dev>
+References: <143901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143904/commits/cd959648e51ffd3e33714796ed52c6cd837761b3
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143901#issuecomment-955597813
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/seafile-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It looks like LTO availability depends on this setting:
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 2783373ef322..b0975c56b059 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -29,6 +29,6 @@ mkDerivation rec {
-     description = "Desktop client for Seafile, the Next-generation Open Source Cloud Storage";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ schmittlauch ];
-   };
- }
+https://github.com/NixOS/nixpkgs/blob/86661be08742ffe5270395d3938e0b3a68a68e96/pkgs/top-level/all-packages.nix#L11691-L11697
+
+So immediately I have a few thoughts:
+
+* We should consolidate these definitions and make them available via e.g. gcc.passthru so that packages can check whether they are allowed to use LTO in a non ad-hoc way
+* Your buildPlatform modification appears to be correct, as the enableLTO setting depends on gcc's hostPlatform rather than its targetPlatform
