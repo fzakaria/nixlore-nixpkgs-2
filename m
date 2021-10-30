@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.13.10 -> 0.13.11
-Date: Sat, 30 Oct 2021 18:48:59 +0000
-Message-ID: <143879.patch.07f4d8f59ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <143879@nixpkgs.nixlore.dev>
-References: <143879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: etc
+Date: Sat, 30 Oct 2021 19:01:19 +0000
+Message-ID: <143793.merged.1635620479@nixpkgs.nixlore.dev>
+In-Reply-To: <143793@nixpkgs.nixlore.dev>
+References: <143793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143879/commits/07f4d8f59ce7af1b726db03db5f88bae35eff88a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143793
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 0ab2735ecb77..33e3e11f4770 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.13.10";
-+  version = "0.13.11";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "sha256-RWt8PevKpn/HUX7FUsIxLwmkSyvtVCTyGEWxci7ZVMY=";
-+    sha256 = "sha256-QaSH3TgUgfBrmryAFwxjqCMORu3VwcDkqEHNQ0nX73o=";
-   };
- 
-   vendorSha256 = "sha256-QPkBR+FscUc3jOvH7olcGUhM6OW4vxawmNJuRQxPuGs=";
+Merged into master as 054bac1eca0f242f226bace4568a4f98df180c7d.
