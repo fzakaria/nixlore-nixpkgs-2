@@ -1,48 +1,56 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] sourcehut.metasrht: 0.68.5 -> 0.69.8
-Date: Sat, 30 Oct 2021 16:27:06 +0000
-Message-ID: <143862.patch.579b692d6109@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] sponsorblock-minimal: replace sha256sum with nix store path
+Date: Sat, 30 Oct 2021 16:27:07 +0000
+Message-ID: <143862.patch.b98497145c31@nixpkgs.nixlore.dev>
 In-Reply-To: <143862@nixpkgs.nixlore.dev>
 References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/579b692d61095e2409dcca2fe2f010927a34ec46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862/commits/b98497145c31cdf05635b4ef2816eb335284db00
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also format the file with nixfmt and replace `--replace` option with
+`--replace-fail`.
 ---
- pkgs/applications/version-management/sourcehut/meta.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../video/mpv/scripts/sponsorblock-minimal.nix    | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/meta.nix b/pkgs/applications/version-management/sourcehut/meta.nix
-index c2b835c2d53d..8ae078bea5f1 100644
---- a/pkgs/applications/version-management/sourcehut/meta.nix
-+++ b/pkgs/applications/version-management/sourcehut/meta.nix
-@@ -18,21 +18,21 @@
- , setuptools
- }:
- let
--  version = "0.68.5";
--  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.36"; };
-+  version = "0.69.8";
-+  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.43"; };
+diff --git a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
+index 841fc8eb9b4f..7ea503ddd62c 100644
+--- a/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
++++ b/pkgs/applications/video/mpv/scripts/sponsorblock-minimal.nix
+@@ -1,9 +1,4 @@
+-{ lib
+-, buildLua
+-, fetchFromGitea
+-, unstableGitUpdater
+-, curl
+-}:
++{ lib, buildLua, fetchFromGitea, unstableGitUpdater, curl, coreutils }:
  
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "meta.sr.ht";
-     rev = version;
--    hash = "sha256-mwUqBzi7nMTZL7uwv7hBjGkO8U3krXXpvfUCaYHgHBU=";
-+    hash = "sha256-K7p6cytkPYgUuYr7BVfU/+sVbSr2YEmreIDnTatUMyk=";
+ buildLua {
+   pname = "mpv_sponsorblock_minimal";
+@@ -17,15 +12,17 @@ buildLua {
+     rev = "ca2844b8cf7674bfccd282d389a50427742251d3";
+     hash = "sha256-28HWZ6nOhKiE+5Ya1N3Vscd8aeH9OKS0t72e/xPfFQQ=";
    };
+-  passthru.updateScript = unstableGitUpdater {};
++  passthru.updateScript = unstableGitUpdater { };
  
-   metasrht-api = buildGoModule ({
-     inherit src version;
-     pname = "metasrht-api";
-     modRoot = "api";
--    vendorHash = "sha256-4T1xnHDjxsIyddA51exNwwz6ZWeuT7N8LBsCJ7c8sRI=";
-+    vendorHash = "sha256-vIkUK1pigVU8vZL5xpHLeinOga5eXXHTuDkHxwUz6uM=";
-   } // gqlgen);
- in
- buildPythonPackage rec {
+   preInstall = ''
+     substituteInPlace sponsorblock_minimal.lua \
+-      --replace "curl" "${lib.getExe curl}"
++      --replace-fail "curl" "${lib.getExe curl}" \
++      --replace-fail "sha256sum" "${lib.getExe' coreutils "sha256sum"}"
+   '';
+ 
+   meta = with lib; {
+-    description = "A minimal script to skip sponsored segments of YouTube videos";
++    description =
++      "A minimal script to skip sponsored segments of YouTube videos";
+     homepage = "https://codeberg.org/jouni/mpv_sponsorblock_minimal";
+     license = licenses.gpl3Only;
+     platforms = platforms.all;
