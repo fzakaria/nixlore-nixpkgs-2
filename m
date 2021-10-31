@@ -1,35 +1,38 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numix-icon-theme: 21.04.14 -> 21.10.31
-Date: Sun, 31 Oct 2021 11:10:05 +0000
-Message-ID: <143977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numix-icon-theme: 21.04.14 -> 21.10.31
+Date: Sun, 31 Oct 2021 11:10:06 +0000
+Message-ID: <143977.patch.1e715d10b2e3@nixpkgs.nixlore.dev>
+In-Reply-To: <143977@nixpkgs.nixlore.dev>
+References: <143977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143977/commits/1e715d10b2e31b67453aa4469c0eb40f4fed9903
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[update](https://github.com/numixproject/numix-icon-theme/releases/tag/21.10.31)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143977
-base-commit: 052231cf798f01507be526d8c97772a0b54b9407
+ pkgs/data/icons/numix-icon-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
+index 194a36021a94..c46cc0a6ec9a 100644
+--- a/pkgs/data/icons/numix-icon-theme/default.nix
++++ b/pkgs/data/icons/numix-icon-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "numix-icon-theme";
+-  version = "21.04.14";
++  version = "21.10.31";
+ 
+   src = fetchFromGitHub {
+     owner = "numixproject";
+     repo = pname;
+     rev = version;
+-    sha256 = "1ilzqh9f7skdfg5sl97zfgwrzvwa1zna22dpq0954gyyzvy7k7lg";
++    sha256 = "sha256-wyVvXifdbKR2aiBMrki8y/H0khH4eFD1RHVSC+jAT28=";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
