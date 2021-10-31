@@ -1,31 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kaffeine: init at 2.0.18
-Date: Sun, 31 Oct 2021 13:08:01 +0000
-Message-ID: <143985.rc739808811@nixpkgs.nixlore.dev>
-In-Reply-To: <143985.patch.eec72430631c@nixpkgs.nixlore.dev>
-References: <143985@nixpkgs.nixlore.dev> <143985.patch.eec72430631c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
+Date: Sun, 31 Oct 2021 13:11:48 +0000
+Message-ID: <143870.rc739809288@nixpkgs.nixlore.dev>
+In-Reply-To: <143870.patch.9ebeffd3c68a@nixpkgs.nixlore.dev>
+References: <143870@nixpkgs.nixlore.dev> <143870.patch.9ebeffd3c68a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143985#discussion_r739808811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r739809288
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kaffeine/default.nix b/pkgs/applications/video/kaffeine/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, libX11
-> +, kidletime
-> +, kdelibs4support
-> +, libXScrnSaver
-> +, wrapQtAppsHook
-> +, qtx11extras
-> +}:
-> +stdenv.mkDerivation rec{
+> diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
+> @@ -1,18 +1,18 @@
+> -{ lib, buildOcaml, ocaml, fetchurl, ounit }:
+> -
+> -if lib.versionAtLeast ocaml.version "4.06"
+> -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
+> -else
 
-```suggestion
-}:
-
-stdenv.mkDerivation rec {
-```
+i do not know for sure if added line 14 provides the same
