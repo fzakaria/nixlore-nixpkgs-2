@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.19.2 -> 4.20
-Date: Sun, 31 Oct 2021 21:47:54 +0000
-Message-ID: <143865.merged.1635716874@nixpkgs.nixlore.dev>
-In-Reply-To: <143865@nixpkgs.nixlore.dev>
-References: <143865@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_power-profiles-daemon:_0.8.1_=E2=86=92_0.10.1?=
+Date: Sun, 31 Oct 2021 21:48:45 +0000
+Message-ID: <143620.merged.1635716925@nixpkgs.nixlore.dev>
+In-Reply-To: <143620@nixpkgs.nixlore.dev>
+References: <143620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143865
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4664fd4d70cac9f78f276cb23473c9677905f84.
+Merged into master as 33f7dd3cfdce60f9614dca6034f441baf687b091.
