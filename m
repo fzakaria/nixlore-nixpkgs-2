@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntp: remove seccomp support
-Date: Sun, 31 Oct 2021 22:37:15 +0000
-Message-ID: <144049.rc739886075@nixpkgs.nixlore.dev>
-In-Reply-To: <144049.patch.fd86d63e2f79@nixpkgs.nixlore.dev>
-References: <144049@nixpkgs.nixlore.dev> <144049.patch.fd86d63e2f79@nixpkgs.nixlore.dev>
+Subject: Re: Rakudo >= 2021.07 does not build successfully on Darwin
+Date: Sun, 31 Oct 2021 22:37:38 +0000
+Message-ID: <143908.closed.1635719858@nixpkgs.nixlore.dev>
+In-Reply-To: <143908@nixpkgs.nixlore.dev>
+References: <143908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144049#discussion_r739886075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143908
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-> @@ -1,11 +1,6 @@
-> -{ stdenv, lib, fetchurl, openssl, perl, libcap ? null, libseccomp ? null, pps-tools }:
-> +{ stdenv, lib, fetchurl, openssl, perl, pps-tools, libcap ? null, }:
->  
->  assert stdenv.isLinux -> libcap != null;
-
-```suggestion
-```
+Closed.
