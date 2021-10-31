@@ -1,27 +1,22 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: ensure tests run
-Date: Sun, 31 Oct 2021 17:13:47 +0000
-Message-ID: <138034.rc739851295@nixpkgs.nixlore.dev>
-In-Reply-To: <138034.rc711611807@nixpkgs.nixlore.dev>
-References: <138034@nixpkgs.nixlore.dev> <138034.rc711611807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obitools3: fix build on aarch64 + formatting
+Date: Sun, 31 Oct 2021 17:23:14 +0000
+Message-ID: <137636.c955760139@nixpkgs.nixlore.dev>
+In-Reply-To: <137636@nixpkgs.nixlore.dev>
+References: <137636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#discussion_r739851295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137636#issuecomment-955760139
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
-> @@ -21,17 +24,17 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    nativeBuildInputs = [
->      pkg-config unixtools.netstat expect socat
->      perl # for pod2man
->      autoreconfHook
-> +
-> +    # tests
-> +    python3 which
+please use substituteInPlace
 
-still doesn't build with `doCheck = false`
+```
+    postPatch = lib.optionalString stdenv.isAarch64 ''
+      substituteInPlace setup.py \
+        --replace "-msse2" ""
+    '';
+```
