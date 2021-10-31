@@ -1,24 +1,24 @@
 From: "revol-xut" <revol-xut@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vimPlugins.lingua-franca-vim: init with 2021-9-5
-Date: Sun, 31 Oct 2021 21:06:56 +0000
-Message-ID: <144040.patch.310a22b633f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vimPlugins.lingua-franca-vim: init with 2021-9-5
+Date: Sun, 31 Oct 2021 21:06:57 +0000
+Message-ID: <144040.patch.f9ee79e6cdad@nixpkgs.nixlore.dev>
 In-Reply-To: <144040@nixpkgs.nixlore.dev>
 References: <144040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144040/commits/310a22b633f0185879478b16bbdeca0027452f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144040/commits/f9ee79e6cdad76b9c819a1e76f561dacfb00d530
 X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 1168 +++++++++++++-----------
+ pkgs/misc/vim-plugins/generated.nix    | 1170 +++++++++++++-----------
  pkgs/misc/vim-plugins/vim-plugin-names |   19 +-
- 2 files changed, 665 insertions(+), 522 deletions(-)
+ 2 files changed, 666 insertions(+), 523 deletions(-)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index bf296ff5e479..0abf7fdc02ba 100644
+index bf296ff5e479..e4df5a8446e4 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
 @@ -41,12 +41,12 @@ final: prev:
@@ -967,6 +967,15 @@ index bf296ff5e479..0abf7fdc02ba 100644
    lean-vim = buildVimPluginFrom2Nix {
      pname = "lean.vim";
      version = "2021-09-29";
+@@ -2842,7 +2926,7 @@ final: prev:
+     meta.homepage = "https://github.com/cohama/lexima.vim/";
+   };
+ 
+-  lingua-franca-vim = pkgs.vimUtils.buildVimPluginFrom2Nix {
++  lingua-franca-vim = buildVimPluginFrom2Nix {
+     pname = "lingua-franca";
+     version = "2021-9-5";
+     src = fetchFromGitHub {
 @@ -2940,12 +3024,12 @@ final: prev:
  
    lightspeed-nvim = buildVimPluginFrom2Nix {
