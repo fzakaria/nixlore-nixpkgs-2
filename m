@@ -1,30 +1,19 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/borgbackup: specify systemd WorkingDirectory
-Date: Sun, 31 Oct 2021 12:48:06 +0000
-Message-ID: <143995.patch.62ab77a32251@nixpkgs.nixlore.dev>
-In-Reply-To: <143995@nixpkgs.nixlore.dev>
-References: <143995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Qt 5.15.3
+Date: Sun, 31 Oct 2021 12:51:27 +0000
+Message-ID: <143852.rc739806547@nixpkgs.nixlore.dev>
+In-Reply-To: <143852.patch.965fcab96939@nixpkgs.nixlore.dev>
+References: <143852@nixpkgs.nixlore.dev> <143852.patch.965fcab96939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143995/commits/62ab77a322514cfcd24d7cfd41c7e00c9a20f0b8
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852#discussion_r739806547
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgbackup.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/qt-5/5.15/srcs/default.nix b/pkgs/development/libraries/qt-5/5.15/srcs/default.nix
+> @@ -0,0 +1,43 @@
+> +{
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 220c571b927e..b2147c1bbfc9 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -152,6 +152,7 @@ let
-       serviceConfig = {
-         # The service's only task is to ensure that the specified path exists
-         Type = "oneshot";
-+        WorkingDirectory = cfg.path;
-       };
-       wantedBy = [ "multi-user.target" ];
-     };
+I don't think we need this file anymore. The framework name always maps to the name with json and the version is the same across.
