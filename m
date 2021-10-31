@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.4.2 -> 0.4.5
-Date: Sun, 31 Oct 2021 17:48:39 +0000
-Message-ID: <144017.closed.1635702519@nixpkgs.nixlore.dev>
-In-Reply-To: <144017@nixpkgs.nixlore.dev>
-References: <144017@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixosTest:_Fix_infinite_recursion_involving_has?= =?utf-8?q?Context_testScript_whe=E2=80=A6?=
+Date: Sun, 31 Oct 2021 17:48:56 +0000
+Message-ID: <144014.c955764036@nixpkgs.nixlore.dev>
+In-Reply-To: <144014@nixpkgs.nixlore.dev>
+References: <144014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144017
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144014#issuecomment-955764036
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+So ofborg has a build failure in these tests, but that doesn't matter. They now evaluate, unblocking the channel.
