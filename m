@@ -1,34 +1,38 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: =?utf-8?q?R=C3=A9my_Gr=C3=BCnblatt?= <remy@grunblatt.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ns-3: 3.34 -> 3.35
-Date: Sun, 31 Oct 2021 20:00:21 +0000
-Message-ID: <144034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ns-3: 3.34 -> 3.35
+Date: Sun, 31 Oct 2021 20:00:22 +0000
+Message-ID: <144034.patch.e6d698ac8164@nixpkgs.nixlore.dev>
+In-Reply-To: <144034@nixpkgs.nixlore.dev>
+References: <144034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144034/commits/e6d698ac8164d2641e430a9c73b1dc8a2f0fddf8
 X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144034
-base-commit: 30faf91c093f0a0949c7d196c9fc494e5310b0e9
+ .../development/libraries/science/networking/ns-3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/networking/ns-3/default.nix b/pkgs/development/libraries/science/networking/ns-3/default.nix
+index 1419a154d90e..3f0d50fd32be 100644
+--- a/pkgs/development/libraries/science/networking/ns-3/default.nix
++++ b/pkgs/development/libraries/science/networking/ns-3/default.nix
+@@ -38,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "ns-3";
+-  version = "34";
++  version = "35";
+ 
+   src = fetchFromGitLab {
+     owner = "nsnam";
+     repo   = "ns-3-dev";
+     rev    = "ns-3.${version}";
+-    sha256 = "sha256-udP7U+pHnNUdo35d9sN1o+aR9ctw9fgU3UunCjisGUI=";
++    sha256 = "sha256-3w+lCWWra9sndL8+vkGfH5plrDYYCMFi1PzwIVRku6I=";
+   };
+ 
+   nativeBuildInputs = [ wafHook python ];
