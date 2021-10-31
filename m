@@ -1,73 +1,53 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python39Packages.livestreamer: cleanup, remove python2
-Date: Sun, 31 Oct 2021 21:34:06 +0000
-Message-ID: <144042.patch.955a657de420@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python39Packages.pep257: cleanup
+Date: Sun, 31 Oct 2021 21:34:07 +0000
+Message-ID: <144042.patch.7bbd7efdcb03@nixpkgs.nixlore.dev>
 In-Reply-To: <144042@nixpkgs.nixlore.dev>
 References: <144042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144042/commits/955a657de4206c4270182ca6468c2dfbebd7415b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144042/commits/7bbd7efdcb03379dea0a42aeafc25b06508cc336
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/livestreamer/default.nix   | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/pep257/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/livestreamer/default.nix b/pkgs/development/python-modules/livestreamer/default.nix
-index 03ab7ebd8327..66f2540bfc30 100644
---- a/pkgs/development/python-modules/livestreamer/default.nix
-+++ b/pkgs/development/python-modules/livestreamer/default.nix
-@@ -1,42 +1,37 @@
- { lib
- , buildPythonPackage
--, pkgs
- , fetchFromGitHub
- , isPyPy
-+, makeWrapper
-+, rtmpdump
- , pycrypto
- , requests
--, singledispatch ? null
--, futures ? null
- , isPy27
- }:
- 
+diff --git a/pkgs/development/python-modules/pep257/default.nix b/pkgs/development/python-modules/pep257/default.nix
+index e2bcd8e90b44..c168e087fc5c 100644
+--- a/pkgs/development/python-modules/pep257/default.nix
++++ b/pkgs/development/python-modules/pep257/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pytest, mock }:
++{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, mock }:
++
  buildPythonPackage rec {
--  version = "1.12.2";
-   pname = "livestreamer";
-+  version = "1.12.2";
-   disabled = isPyPy;
- 
+   pname = "pep257";
+   version = "0.7.0";
+@@ -6,20 +7,17 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "chrippa";
-     repo = "livestreamer";
--    rev = "v1.12.2";
-+    rev = "v${version}";
-     sha256 = "sha256-PqqyBh+oMmu7Ynly3fqx/+6mQYX+6SpI0Okj2O+YLz0=";
+     owner = "GreenSteam";
+     repo = "pep257";
+-    rev = "0.7.0";
++    rev = version;
+     sha256 = "sha256-RkE9kkNkRTmZ8zJVwQzMsxU1hcjlxX6UA+ehnareynQ=";
    };
  
--  nativeBuildInputs = [ pkgs.makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
--  propagatedBuildInputs = [ pkgs.rtmpdump pycrypto requests ]
--    ++ lib.optionals isPy27 [ singledispatch futures ];
-+  propagatedBuildInputs = [ rtmpdump pycrypto requests ];
- 
-   postInstall = ''
--    wrapProgram $out/bin/livestreamer --prefix PATH : ${pkgs.rtmpdump}/bin
-+    wrapProgram $out/bin/livestreamer --prefix PATH : ${lib.makeBinPath [ rtmpdump ]}
-   '';
+-  checkInputs = [ pytest mock ];
+-
+-  checkPhase = ''
+-    py.test
+-  '';
++  checkInputs = [ pytestCheckHook mock ];
  
    meta = with lib; {
-     homepage = "http://livestreamer.tanuki.se";
--    description = ''
--      Livestreamer is CLI program that extracts streams from various
--      services and pipes them into a video player of choice.
--    '';
-+    description = "Livestreamer is CLI program that extracts streams from various services and pipes them into a video player of choice";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ ];
+     homepage = "https://github.com/GreenSteam/pep257/";
+     description = "Python docstring style checker";
+     longDescription = "Static analysis tool for checking compliance with Python PEP 257.";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
    };
+ }
