@@ -1,31 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] why3: remove spurious camlp5 dependency
-Date: Sun, 31 Oct 2021 07:06:34 +0000
-Message-ID: <143946.patch.bf7c3557447b@nixpkgs.nixlore.dev>
-In-Reply-To: <143946@nixpkgs.nixlore.dev>
-References: <143946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regenmaschine: 3.2.0 -> 2021.10.0
+Date: Sun, 31 Oct 2021 07:10:33 +0000
+Message-ID: <143869.merged.1635664233@nixpkgs.nixlore.dev>
+In-Reply-To: <143869@nixpkgs.nixlore.dev>
+References: <143869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143946/commits/bf7c3557447bb1385a767093a76fd7e1407e36c0
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143869
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index b9f14332f9d8..78631486554a 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     # S-expression output for why3pp
-     ppx_deriving ppx_sexp_conv
-     # Coq Support
--    coqPackages.coq coqPackages.flocq ocamlPackages.camlp5
-+    coqPackages.coq coqPackages.flocq
-   ];
- 
-   propagatedBuildInputs = with ocamlPackages; [ camlzip num re sexplib ];
+Merged into master as 054eb58b78f8f2ebb60bba3319b1ebf548f7055a.
