@@ -1,31 +1,27 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rakudo: fix darwin sharedLibrary path
-Date: Sun, 31 Oct 2021 22:19:04 +0000
-Message-ID: <144048.patch.4bdb1450539b@nixpkgs.nixlore.dev>
-In-Reply-To: <144048@nixpkgs.nixlore.dev>
-References: <144048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenJDK: expose more versions
+Date: Sun, 31 Oct 2021 22:19:39 +0000
+Message-ID: <143836.rc739884146@nixpkgs.nixlore.dev>
+In-Reply-To: <143836.patch.b96fe51e0887@nixpkgs.nixlore.dev>
+References: <143836@nixpkgs.nixlore.dev> <143836.patch.b96fe51e0887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144048/commits/4bdb1450539bc8da526be187153b3c1fa8339e42
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143836#discussion_r739884146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11142,113 +11142,47 @@ with pkgs;
+> [...]
+> -  adoptopenjdk-openj9-bin-8 = if stdenv.isLinux
+> -    then callPackage adoptopenjdk-bin-8-packages-linux.jdk-openj9 {}
+> -    else callPackage adoptopenjdk-bin-8-packages-darwin.jdk-openj9 {};
+> -
+> -  adoptopenjdk-jre-openj9-bin-8 = if stdenv.isLinux
+> -    then callPackage adoptopenjdk-bin-8-packages-linux.jre-openj9 {}
+> -    else callPackage adoptopenjdk-bin-8-packages-darwin.jre-openj9 {};
+> +  adoptopenjdk-bin-8-packages-linux  = javaPackages.compiler.adoptopenjdk-8.package-linux;
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index 0597c7585368..ede9fe0bed0b 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   disallowedReferences = [ stdenv.cc.cc ];
-   postFixup = ''
--    remove-references-to -t ${stdenv.cc.cc} "$(readlink -f $out/share/perl6/runtime/dynext/libperl6_ops_moar.so)"
-+    remove-references-to -t ${stdenv.cc.cc} "$(readlink -f $out/share/perl6/runtime/dynext/libperl6_ops_moar${stdenv.hostPlatform.extensions.sharedLibrary})"
-   '';
- 
-   meta = with lib; {
+Can we move this to an extra file and inherit everything that is in it?
