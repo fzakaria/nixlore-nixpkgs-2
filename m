@@ -1,22 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
-Date: Sun, 31 Oct 2021 06:19:01 +0000
-Message-ID: <141959.rc739763208@nixpkgs.nixlore.dev>
-In-Reply-To: <141959.rc739762394@nixpkgs.nixlore.dev>
-References: <141959@nixpkgs.nixlore.dev> <141959.rc739762394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOps test
+Date: Sun, 31 Oct 2021 12:20:45 +0000
+Message-ID: <142035.rc739802948@nixpkgs.nixlore.dev>
+In-Reply-To: <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
+References: <142035@nixpkgs.nixlore.dev> <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#discussion_r739763208
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142035#discussion_r739802948
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-> @@ -115,6 +117,10 @@ stdenv.mkDerivation {
->    # See https://github.com/Homebrew/homebrew-core/commit/dfa3ccf1e7d3901e371b5140b935839ba9d8b706
->    ++ lib.optional stdenv.isDarwin "TKFRAMEWORK=/nonexistent";
->  
-> +  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +      deployer = { config, lib, nodes, pkgs, ... }: {
+> +        imports = [ ../../modules/installer/cd-dvd/channel.nix ];
+> +        environment.systemPackages = [ nixopsPkg ];
+> +        nix.binaryCaches = lib.mkForce [ ];
+> +        users.users.person.isNormalUser = true;
+> +        virtualisation.writableStore = true;
+> +        virtualisation.memorySize = 1024 /*MiB*/;
+> +        virtualisation.pathsInNixDB = [
 
-Thanks, that's the reason. I will update this PR tomorrow.
+This was since renamed (in #140792) to `virtualisation.additionalPaths`.
