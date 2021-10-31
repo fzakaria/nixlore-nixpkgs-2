@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Sun, 31 Oct 2021 13:37:30 +0000
-Message-ID: <143981.rc739812491@nixpkgs.nixlore.dev>
-In-Reply-To: <143981.patch.b45b4b016027@nixpkgs.nixlore.dev>
-References: <143981@nixpkgs.nixlore.dev> <143981.patch.b45b4b016027@nixpkgs.nixlore.dev>
+Subject: Re: yarn2nix breaks with packages pinned to a commit
+Date: Sun, 31 Oct 2021 13:37:51 +0000
+Message-ID: <143828.closed.1635687471@nixpkgs.nixlore.dev>
+In-Reply-To: <143828@nixpkgs.nixlore.dev>
+References: <143828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r739812491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143828
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -147,6 +147,11 @@ let
->             + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
->             + optionalString (dev.header != null) " --header=${dev.header}";
->      cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
-> +    fifo_tmp_fido_pin = "/dev/temporary_fido_pin";
-
-Can we use mktemp here?
+Closed.
