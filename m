@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "remexre" <remexre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixosTest:_Fix_infinite_recursion_involving_has?= =?utf-8?q?Context_testScript_whe=E2=80=A6?=
-Date: Sun, 31 Oct 2021 17:33:35 +0000
-Message-ID: <144014.c955761769@nixpkgs.nixlore.dev>
-In-Reply-To: <144014@nixpkgs.nixlore.dev>
-References: <144014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pulsectl-asyncio: init at 0.2.0
+Date: Sun, 31 Oct 2021 17:35:56 +0000
+Message-ID: <143906.c955762163@nixpkgs.nixlore.dev>
+In-Reply-To: <143906@nixpkgs.nixlore.dev>
+References: <143906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144014#issuecomment-955761769
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143906#issuecomment-955762163
+X-GitHub-Login: remexre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.nextcloud nixosTests.gitlab
-
-nextcloud: offending evaluation
-gitlab: example of a test that uses `useNixStoreImage`
+@dali99 Thanks for the review! I think I have the first two resolved exactly as you intend. The tests require access to a running pulseaudio server though, so I think it probably doesn't make sense to run them. I added the module to `pythonImportsCheck`, which should hopefully prevent basic breakage.
