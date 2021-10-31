@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: 0.13.1 -> 0.14.0
-Date: Sun, 31 Oct 2021 11:38:43 +0000
-Message-ID: <143975.c955683646@nixpkgs.nixlore.dev>
-In-Reply-To: <143975@nixpkgs.nixlore.dev>
-References: <143975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme: 21.04.14 -> 21.10.31
+Date: Sun, 31 Oct 2021 11:40:08 +0000
+Message-ID: <143977.r793697235@nixpkgs.nixlore.dev>
+In-Reply-To: <143977@nixpkgs.nixlore.dev>
+References: <143977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143975#issuecomment-955683646
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143977#pullrequestreview-793697235
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- sniffglue
+Reviewed-by: romildo <romildo@users.noreply.github.com>
