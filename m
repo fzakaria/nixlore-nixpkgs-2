@@ -1,42 +1,36 @@
-From: "idx" <moveq@riseup.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leftwm: 0.2.8 -> 0.2.9
-Date: Sun, 31 Oct 2021 10:34:23 +0000
-Message-ID: <143971.patch.169a096d26ae@nixpkgs.nixlore.dev>
-In-Reply-To: <143971@nixpkgs.nixlore.dev>
-References: <143971@nixpkgs.nixlore.dev>
+Subject: `openvino` will fail the build with gcc-11: error: 'tmp' is used uninitialized
+Date: Sun, 31 Oct 2021 10:34:26 +0000
+Message-ID: <143972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143971/commits/169a096d26ae7430ded196ecd75ae06c339cf4e6
-X-GitHub-Login: braaandon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143972
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/leftwm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`gcc-11` improved slightly detection of uninitialzed variables:
+```
+$ nix-build -E 'with import <nixpkgs> {}; openvino.override { stdenv = gcc11Stdenv; }'
+...
+/build/source/ngraph/core/src/type/bfloat16.cpp: In member function 'ngraph::bfloat16::operator float() const':
+/build/source/ngraph/core/src/type/bfloat16.cpp:81:13: error: 'tmp' is used uninitialized [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wuninitialized-Werror=uninitialized8;;]
+   81 |     return *f;
+      |             ^
+/build/source/ngraph/core/src/type/bfloat16.cpp:79:14: note: 'tmp' declared here
+   79 |     uint32_t tmp = (static_cast<uint32_t>(m_value) << 16);
+      |              ^~~
+```
+### Notify maintainers
 
-diff --git a/pkgs/applications/window-managers/leftwm/default.nix b/pkgs/applications/window-managers/leftwm/default.nix
-index e8330ee29368..9379fb358b35 100644
---- a/pkgs/applications/window-managers/leftwm/default.nix
-+++ b/pkgs/applications/window-managers/leftwm/default.nix
-@@ -6,16 +6,16 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leftwm";
--  version = "0.2.8";
-+  version = "0.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "leftwm";
-     repo = "leftwm";
-     rev = version;
--    sha256 = "sha256-T4A9NGT6sUSTKmLcAWjcp3Y8QQzZFAVSXevXtGm3szY=";
-+    sha256 = "sha256:0w4afhrp2cxz0nmpvalyaxz1dpywajjj2wschw8dpkvgxqs64gd5";
-   };
- 
--  cargoSha256 = "sha256-2prRtdBxpYc2xI/bLZNlqs3mxESfO9GhNUSlKFF//eE=";
-+  cargoSha256 = "sha256:0r0smpv50gim2naaa0qf6yhvqvsa2f40rkgiryi686y69m5ii7mv";
- 
-   buildInputs = rpathLibs;
- 
+@tfmoraes
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: openvino
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143972
