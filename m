@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.PyChromecast: 9.2.0 -> 9.2.1
-Date: Thu, 28 Oct 2021 19:52:31 +0000
-Message-ID: <138262.closed.1635450751@nixpkgs.nixlore.dev>
-In-Reply-To: <138262@nixpkgs.nixlore.dev>
-References: <138262@nixpkgs.nixlore.dev>
+Subject: Re: python39Packages.nbval fails build/test:
+Date: Sun, 31 Oct 2021 13:42:57 +0000
+Message-ID: <138338.c955703555@nixpkgs.nixlore.dev>
+In-Reply-To: <138338@nixpkgs.nixlore.dev>
+References: <138338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138262
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138338#issuecomment-955703555
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as INVALID
