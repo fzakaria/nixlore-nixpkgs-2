@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.zfs is broken
-Date: Sun, 31 Oct 2021 14:49:47 +0000
-Message-ID: <143872.c955714225@nixpkgs.nixlore.dev>
-In-Reply-To: <143872@nixpkgs.nixlore.dev>
-References: <143872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Adapt cron frequency to changed upstream requirement
+Date: Sun, 31 Oct 2021 14:50:47 +0000
+Message-ID: <143840.merged.1635691847@nixpkgs.nixlore.dev>
+In-Reply-To: <143840@nixpkgs.nixlore.dev>
+References: <143840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143872#issuecomment-955714225
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143840
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same happens in the build of `liburing`.
+Merged into master as aaeba3c577b40fb12e2c1ee1044636093111b612.
