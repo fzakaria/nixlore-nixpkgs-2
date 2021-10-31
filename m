@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `exempi` will fail the build with gcc-11: error: static assertion failed: comparison object must be invocable as const
-Date: Sun, 31 Oct 2021 13:21:43 +0000
-Message-ID: <143966.closed.1635686503@nixpkgs.nixlore.dev>
-In-Reply-To: <143966@nixpkgs.nixlore.dev>
-References: <143966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pulsectl-asyncio: init at 0.2.0
+Date: Sun, 31 Oct 2021 13:21:45 +0000
+Message-ID: <143906.r793706983@nixpkgs.nixlore.dev>
+In-Reply-To: <143906@nixpkgs.nixlore.dev>
+References: <143906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143966
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143906#pullrequestreview-793706983
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
