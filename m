@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nixops: Fix deprecation warning
-Date: Sun, 31 Oct 2021 13:46:54 +0000
-Message-ID: <143993.merged.1635688014@nixpkgs.nixlore.dev>
-In-Reply-To: <143993@nixpkgs.nixlore.dev>
-References: <143993@nixpkgs.nixlore.dev>
+Subject: Re: mrsh fails tests: 22/22 word.sh FAIL 0.05s exit status 1
+Date: Sun, 31 Oct 2021 13:48:26 +0000
+Message-ID: <143686.c955704389@nixpkgs.nixlore.dev>
+In-Reply-To: <143686@nixpkgs.nixlore.dev>
+References: <143686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143993
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143686#issuecomment-955704389
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6351a0f88f8945b00fa3f593858e901e956ceaf.
+Closing as INVALID
