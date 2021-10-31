@@ -1,33 +1,45 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Sun, 31 Oct 2021 09:31:28 +0000
-Message-ID: <141883.rc739783315@nixpkgs.nixlore.dev>
-In-Reply-To: <141883.rc731594435@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev> <141883.rc731594435@nixpkgs.nixlore.dev>
+Subject: Re: (luksroot.nix) Add an option to request a pin when unlocking FIDO2 authenticator
+Date: Sun, 31 Oct 2021 10:18:10 +0000
+Message-ID: <141824.c955672628@nixpkgs.nixlore.dev>
+In-Reply-To: <141824@nixpkgs.nixlore.dev>
+References: <141824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#discussion_r739783315
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141824#issuecomment-955672628
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -181,6 +181,10 @@ stdenv.mkDerivation {
->      done
->    '';
->  
-> +  preBuild = ''
-> +    echo 'note: the build is silent. please wait'
+> ### Describe the bug
+>
+> The NixOS module for LUKS partitions currently uses [this line](https://github.com/NixOS/nixpkgs/blob/61d49535d870c7f777f3b09ead65afec40c8e4a6/nixos/modules/system/boot/luksroot.nix#L434) when unlocking a FIDO2 authenticator. This clearly works for the majority of cases, but unfortunately some authenticators _require_ a separate pin for unlocking (e.g. yubikey 5). Acquiring this pin before unlocking can be as easy as adding the `-P` or `--pin` flag after `fido2luks open`. Therefore I am requesting that this option be added to the module.
+> ### Steps To Reproduce
+>
+>     1. Configure your LUKS partition as outlined in the [NixOS manual ](https://nixos.org/manual/nixos/stable/#sec-luks-file-systems-fido2)(except adding -P after `command` for every `fido2luks [command]` and typing in the appropriate pin).
+>
+>     2. Reboot and enter the salt value if one has been configured.
+>
+>     3. Receive the following error:
+>
+>
+> ```
+> Authentication Error { cause: FidoError(
+> 
+> This operating requires a PIN but none was provided.) }
+> No FIDO2 key found, falling back to normal open procedure.
+> ```
+>
+> ### Expected behavior
+>
+> I expect there to be an option to require this pin in my NixOS configuration. Perhaps it could be named something like `boot.initrd.luks.devices.<name>.fido2.requiresPin`?
 
-edit: no, `ninja -d explain` is too verbose
+Hi there. I faced the same problem (and thought of the same solution).
+I posted the fix here: https://github.com/peterwilli/nixpkgs/tree/fido2luks-requires-pin
 
-`ninja -d explain` could be another "reasonable default" for ninja
+However, I can't get my YubiKey 5 NFC to be recognized at boot. Using `fido2luks` in my running desktop to add a key works fine, for some reason.
 
-this makes ninja explain the "why?" of its actions
-for example
-```
-ninja -d explain install
-ninja explain: output build.ninja older than most recent input CMakeFiles/3.21.2/CMakeCCompiler.cmake (1635672439927832152 vs 1635672447966884550)
-[0/1] Re-running CMake...
-```
+I think that maybe it has to do that I had to use the unstable fido2luks to get it recognized in the running desktop. I'll start fiddling with that.
+
+In the meantime, can others chip in and try it out? Also let me know if it's good for making a PR.
