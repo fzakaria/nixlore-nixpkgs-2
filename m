@@ -1,42 +1,79 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "Peter Willemsen" <peter@codebuffet.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Sun, 31 Oct 2021 11:42:12 +0000
-Message-ID: <143981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] (nixos/luksroot): added requiresPin option for fido2luks. Fido2luks cant work on its own without a tty, using read and named pipes to safely pass on the pin
+Date: Sun, 31 Oct 2021 11:42:13 +0000
+Message-ID: <143981.patch.61d27441df00@nixpkgs.nixlore.dev>
+In-Reply-To: <143981@nixpkgs.nixlore.dev>
+References: <143981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981/commits/61d27441df0017612105ccad1f46bc3fe096b0f8
 X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fido2Luks allows you to unlock a LUKS partition using a SHA256-HMAC handshake. For devices that require a pin number (Trezor, Yubikey, Nitrokey?) this can prove difficult to operate. Therefore, I made a change that allows people to set `boot.initrd.luks.devices.<name>.fido2.requiresPin` as mentioned in the issue here: https://github.com/NixOS/nixpkgs/issues/141824#issue-1027903851
-
-Due to issues with fido2luks requiring a working TTY (which isn't available in initrd), and with files being the only other option to supply a pin to fido2luks non-interactively (source: https://github.com/shimunn/fido2luks/issues/14#issuecomment-683430118), I used named pipes and in-memory variables (which I delete instantly after they have been used).
-
-**This is according to my knowledge and experience the safest way to approach pin-based FIDO2 authentication on fully encrypted disks, and no harm was intended with this change.**
-
-For people that use fido2luks already and have it working, nothing will change, as the default value to `requiresPin` will be false, which will make sure the behavior will not change for existing users.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143981
-base-commit: 806535d54f4cbfa5222b8b4eba55f99fc7a6d8c0
+ nixos/modules/system/boot/luksroot.nix | 27 ++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index f0d3170dc5ac..b09fc14d3a40 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -147,6 +147,11 @@ let
+            + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
+            + optionalString (dev.header != null) " --header=${dev.header}";
+     cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
++    fifo_tmp_fido_pin = "/dev/temporary_fido_pin";
++    f2lopen = "fido2luks open ${dev.device} ${dev.name}"
++              + " ${dev.fido2.credential}"
++              + optionalString dev.fido2.requiresPin " --pin --pin-source ${fifo_tmp_fido_pin}"
++              + " --await-dev ${toString dev.fido2.gracePeriod}";
+   in ''
+     # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+     # if on a USB drive.
+@@ -420,7 +425,6 @@ let
+ 
+     open_with_hardware() {
+       local passsphrase
+-
+         ${if dev.fido2.passwordLess then ''
+           export passphrase=""
+         '' else ''
+@@ -430,9 +434,22 @@ let
+         ${optionalString (lib.versionOlder kernelPackages.kernel.version "5.4") ''
+           echo "On systems with Linux Kernel < 5.4, it might take a while to initialize the CRNG, you might want to use linuxPackages_latest."
+           echo "Please move your mouse to create needed randomness."
++        ''}
++        ${if dev.fido2.requiresPin then ''
++          mkfifo ${fifo_tmp_fido_pin}
++          read -rsp "FIDO2 pin for ${dev.device}: " fido_pin
++        '' else ''
++          # Dont make a fifo queue or ask for pin since no pin entry is required
+         ''}
+           echo "Waiting for your FIDO2 device..."
+-          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
++          ${f2lopen} --salt string:$passphrase &
++          f2lopen_pid=$!
++          echo -n $fido_pin > ${fifo_tmp_fido_pin}
++          # Clean up after ourselves
++          unset fido_pin
++          rm ${fifo_tmp_fido_pin}
++          # Wait for the key to open the disk
++          wait $f2lopen_pid
+         if [ $? -ne 0 ]; then
+           echo "No FIDO2 key found, falling back to normal open procedure"
+           open_normally
+@@ -684,6 +701,12 @@ in
+               description = "The FIDO2 credential ID.";
+             };
+ 
++            requiresPin = mkOption {
++              default = false;
++              type = types.bool;
++              description = "If the device requires a pin number (Yubikey, Trezor), set this to true.";
++            };
++
+             gracePeriod = mkOption {
+               default = 10;
+               type = types.int;
