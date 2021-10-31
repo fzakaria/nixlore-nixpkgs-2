@@ -1,80 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.importlib-resources: 5.2.2 -> 5.4.0
-Date: Sun, 31 Oct 2021 21:37:35 +0000
-Message-ID: <143909.c955795925@nixpkgs.nixlore.dev>
-In-Reply-To: <143909@nixpkgs.nixlore.dev>
-References: <143909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elan: 1.1.0 -> 1.2.0
+Date: Sun, 31 Oct 2021 21:38:18 +0000
+Message-ID: <144043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143909#issuecomment-955795925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144043
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
 
-Result of `nixpkgs-review pr 143909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The move to 1.1.0 broke Darwin: the patch introduced during that move is also required on Darwin, but is hidden behind a Linux-specific optional. The patch has since made it upstream, so the easiest fix is simply to upgrade Elan.
 
-2 packages marked as broken and skipped:
+###### Things done
 
-- python38Packages.mlflow
-- python38Packages.optuna
+I've built on x86_64-darwin and checked that the resulting `elan --help` and `elan toolchain install stable` runs with output roughly as I would expect; I've done no further testing.
 
-  8 packages failed to build and already failed to build on hydra master:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- mailman: log was empty
-- paperless-ng: log was empty
-- python38Packages.mailman: log was empty
-- python38Packages.mailman-hyperkitty: log was empty
-- python38Packages.mayavi: log was empty
-- python39Packages.mailman: log was empty
-- python39Packages.mailman-hyperkitty: log was empty
-- python39Packages.mayavi: log was empty
-
-  1 package failed to build and are new build failure:
-
-- python38Packages.hydra: log was empty
-
-40 packages built:
-
-- apache-airflow (python39Packages.apache-airflow)
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- mycli
-- ocrmypdf (python39Packages.ocrmypdf)
-- python38Packages.alembic
-- python38Packages.apache-airflow
-- python38Packages.apptools
-- python38Packages.asdf
-- python38Packages.batchspawner
-- python38Packages.bedup
-- python38Packages.desktop-notifier
-- python38Packages.dockerspawner
-- python38Packages.flask_migrate
-- python38Packages.glasgow
-- python38Packages.ihatemoney
-- python38Packages.importlib-resources
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.maestral
-- python38Packages.nmigen
-- python38Packages.nmigen-boards
-- python38Packages.nmigen-soc
-- python38Packages.oauthenticator
-- python38Packages.ocrmypdf
-- python38Packages.oslo-db
-- python38Packages.pyface
-- python38Packages.pysaml2
-- python38Packages.scikit-hep-testdata
-- python38Packages.subunit2sql
-- python38Packages.sunpy
-- python38Packages.traitsui
-- python38Packages.uproot
-- python39Packages.apptools
-- python39Packages.importlib-resources
-- python39Packages.pyface
-- python39Packages.pysaml2
-- python39Packages.traitsui
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144043
+base-commit: 072b37ff3662b05cba712b455523c0da429a8e7d
