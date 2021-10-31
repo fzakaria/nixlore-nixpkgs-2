@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draco: 1.4.1 -> 1.4.3
-Date: Sun, 31 Oct 2021 15:46:01 +0000
-Message-ID: <143782.merged.1635695161@nixpkgs.nixlore.dev>
-In-Reply-To: <143782@nixpkgs.nixlore.dev>
-References: <143782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39Packages.influxdb-client: 1.21.0 -> 1.23.0
+Date: Sun, 31 Oct 2021 15:51:35 +0000
+Message-ID: <143753.c955732906@nixpkgs.nixlore.dev>
+In-Reply-To: <143753@nixpkgs.nixlore.dev>
+References: <143753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143782
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143753#issuecomment-955732906
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53963a8801bfc32b714176f03f9ff182ce459666.
+Home Assistant pins 1.14.0. Guess we just need a pin on home-assistant.
