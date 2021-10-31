@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tools: 1.6 -> 1.7
-Date: Sun, 31 Oct 2021 20:19:19 +0000
-Message-ID: <144032.merged.1635711559@nixpkgs.nixlore.dev>
-In-Reply-To: <144032@nixpkgs.nixlore.dev>
-References: <144032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ucg: rewrite tests
+Date: Sun, 31 Oct 2021 20:22:30 +0000
+Message-ID: <143708.r793756281@nixpkgs.nixlore.dev>
+In-Reply-To: <143708@nixpkgs.nixlore.dev>
+References: <143708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143708#pullrequestreview-793756281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2aa37c51adec5878c8558726411fdd57a2bfb1b.
+Test fails with ``/nix/store/qcq1y0nfxv8za7w6c682s93gk87r2xy1-stdenv-linux/setup: eval: line 1356: syntax error: unexpected end of file``.
