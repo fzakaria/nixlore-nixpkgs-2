@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sedutil: 1.15.1 -> 1.20.0
-Date: Sun, 31 Oct 2021 13:48:47 +0000
-Message-ID: <143979.c955704425@nixpkgs.nixlore.dev>
-In-Reply-To: <143979@nixpkgs.nixlore.dev>
-References: <143979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dask, python3Packages.distributed: 2021.09.1 -> 2021.10.0
+Date: Sun, 31 Oct 2021 13:49:02 +0000
+Message-ID: <143924.c955704457@nixpkgs.nixlore.dev>
+In-Reply-To: <143924@nixpkgs.nixlore.dev>
+References: <143924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143979#issuecomment-955704425
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143924#issuecomment-955704457
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sedutil
+Am getting a failure with the tests of `streamz` very similar in nature to those fixed in `dask` in https://github.com/dask/dask/pull/8298
