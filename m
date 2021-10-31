@@ -1,13 +1,13 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOps test
-Date: Sun, 31 Oct 2021 12:20:45 +0000
-Message-ID: <142035.rc739802948@nixpkgs.nixlore.dev>
-In-Reply-To: <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
-References: <142035@nixpkgs.nixlore.dev> <142035.patch.c64881b6da47@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 12:40:07 +0000
+Message-ID: <142035.rc739805056@nixpkgs.nixlore.dev>
+In-Reply-To: <142035.rc739802948@nixpkgs.nixlore.dev>
+References: <142035@nixpkgs.nixlore.dev> <142035.rc739802948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142035#discussion_r739802948
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142035#discussion_r739805056
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        virtualisation.memorySize = 1024 /*MiB*/;
 > +        virtualisation.pathsInNixDB = [
 
-This was since renamed (in #140792) to `virtualisation.additionalPaths`.
+These PRs overlapped, so I couldn't apply the change in advance. Thanks for the reminder. Opened #143993.
