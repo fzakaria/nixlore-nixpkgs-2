@@ -1,19 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] librsvg: fix darwin build
-Date: Sun, 31 Oct 2021 08:21:35 +0000
-Message-ID: <143945.r793678936@nixpkgs.nixlore.dev>
-In-Reply-To: <143945@nixpkgs.nixlore.dev>
-References: <143945@nixpkgs.nixlore.dev>
+Subject: `rapidsvn` will fail the build with `gcc-11`: error: ISO C++17 does not allow dynamic exception specifications
+Date: Sun, 31 Oct 2021 08:24:06 +0000
+Message-ID: <143949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143945#pullrequestreview-793678936
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143949
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+```
+$ nix-build -E 'with import <nixpkgs> {}; rapidsvn.override { stdenv = gcc11Stdenv; }'
+...
+In file included from client.cpp:29:
+/build/rapidsvn-0.12.1/include/svncpp/client.hpp:160:49: error: ISO C++17 does not allow dynamic exception specifications
+  160 |            const bool ignore_externals = false) throw(ClientException);
+      |                                                 ^~~~~
+```
+Upstream already ported to `gcc-11` with https://github.com/RapidSVN/RapidSVN/commit/9571e7d5375a5acefe10d7a71c8c8a55380407c9.patch but I did not able to apply it as is as files were moved around.
 
-Looks reasonable
+### Notify maintainers
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@viric
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: rapidsvn
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143949
