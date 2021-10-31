@@ -1,39 +1,42 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] librsvg: fix darwin build
-Date: Sun, 31 Oct 2021 07:03:06 +0000
-Message-ID: <143945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librsvg: fix darwin build
+Date: Sun, 31 Oct 2021 07:03:07 +0000
+Message-ID: <143945.patch.b1a8accc1452@nixpkgs.nixlore.dev>
+In-Reply-To: <143945@nixpkgs.nixlore.dev>
+References: <143945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143945/commits/b1a8accc14522298bbba4c957f001b84c19cf519
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Needed now that strictDeps is enabled
-
-###### Motivation for this change
-
-Fixup https://github.com/NixOS/nixpkgs/pull/136231
-For https://github.com/NixOS/nixpkgs/pull/141684
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143945
-base-commit: e4e8cd182e2f8dd9ee201bf2c466a6222f6d3799
+ pkgs/development/libraries/librsvg/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 3abcdb1ee8c4..6610d55b37ae 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -48,9 +48,6 @@ stdenv.mkDerivation rec {
+     rustPlatform.cargoSetupHook
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    ApplicationServices
+-    Foundation
+   ];
+ 
+   buildInputs = [
+@@ -61,6 +58,8 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals withIntrospection [
+     gobject-introspection
+   ] ++ lib.optionals stdenv.isDarwin [
++    ApplicationServices
++    Foundation
+     libobjc
+   ];
+ 
