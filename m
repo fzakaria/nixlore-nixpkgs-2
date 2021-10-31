@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ralfbiedert" <ralfbiedert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Sun, 31 Oct 2021 19:42:05 +0000
-Message-ID: <143981.rc739867478@nixpkgs.nixlore.dev>
-In-Reply-To: <143981.rc739812634@nixpkgs.nixlore.dev>
-References: <143981@nixpkgs.nixlore.dev> <143981.rc739812634@nixpkgs.nixlore.dev>
+Subject: Re: service.cfdyndns fails to apply IP with "Invalid format for X-Auth-Key header"
+Date: Sun, 31 Oct 2021 19:44:42 +0000
+Message-ID: <144030.c955780496@nixpkgs.nixlore.dev>
+In-Reply-To: <144030@nixpkgs.nixlore.dev>
+References: <144030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r739867478
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144030#issuecomment-955780496
+X-GitHub-Login: ralfbiedert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -430,9 +434,22 @@ let
-> [...]
-> +          # Dont make a fifo queue or ask for pin since no pin entry is required
->          ''}
->            echo "Waiting for your FIDO2 device..."
-> -          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
-> +          ${f2lopen} --salt string:$passphrase &
-> +          f2lopen_pid=$!
-> +          echo -n $fido_pin > ${fifo_tmp_fido_pin}
-> +          # Clean up after ourselves
+Ah, just found how to search for maintainers @colemickens 
 
-It is very obvious that unset and rm clears up after you and obvious comments should be avoided.
+My apologies for the spam.
