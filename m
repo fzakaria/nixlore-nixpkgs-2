@@ -1,39 +1,60 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.dask, python3Packages.distributed: 2021.09.1 -> 2021.10.0
-Date: Sun, 31 Oct 2021 01:26:14 +0000
-Message-ID: <143924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.dask: 2021.09.1 -> 2021.10.0
+Date: Sun, 31 Oct 2021 01:26:15 +0000
+Message-ID: <143924.patch.5d121b52ebc4@nixpkgs.nixlore.dev>
+In-Reply-To: <143924@nixpkgs.nixlore.dev>
+References: <143924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143924/commits/5d121b52ebc4f34f8d5b6fb8a466068767945272
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-42343
-
-Patch (https://github.com/dask/distributed/commit/afce4be8e05fb180e50a9d9e38465f1a82295e1b) looks trivially backportable so I'll probably do that for 21.05.
-
-~Not fully tested yet.~
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143924
-base-commit: 50029ed89ce5e38f0b893689762c7ead26c2f678
+ pkgs/development/python-modules/dask/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 68e5304932df..39d01559d460 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -5,6 +5,7 @@
+ , cloudpickle
+ , distributed
+ , fetchFromGitHub
++, fetchpatch
+ , fsspec
+ , jinja2
+ , numpy
+@@ -22,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "2021.09.1";
++  version = "2021.10.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -31,9 +32,19 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-+UkbXbWV5R/QtVb5rWm/5SA+IoWsIfBciL3vg138jkc=";
++    sha256 = "07ysrs46x5w8rc2df0j06rsw58ahcysd6lwjk5riqpjlpwdfmg7p";
+   };
+ 
++  patches = [
++    # remove with next bump
++    (fetchpatch {
++      name = "fix-tests-against-distributed-2021.10.0.patch";
++      url = "https://github.com/dask/dask/commit/cd65507841448ad49001cf27564102e2fb964d0a.patch";
++      includes = [ "dask/tests/test_distributed.py" ];
++      sha256 = "1i4i4k1lzxcydq9l80jyifq21ny0j3i47rviq07ai488pvx1r2al";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     cloudpickle
+     fsspec
