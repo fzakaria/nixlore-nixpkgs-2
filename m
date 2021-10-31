@@ -1,19 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Qt 5.15.3
-Date: Sun, 31 Oct 2021 13:24:18 +0000
-Message-ID: <143852.rc739810764@nixpkgs.nixlore.dev>
-In-Reply-To: <143852.rc739806547@nixpkgs.nixlore.dev>
-References: <143852@nixpkgs.nixlore.dev> <143852.rc739806547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
+Date: Sun, 31 Oct 2021 13:24:32 +0000
+Message-ID: <143870.rc739810792@nixpkgs.nixlore.dev>
+In-Reply-To: <143870.rc739809288@nixpkgs.nixlore.dev>
+References: <143870@nixpkgs.nixlore.dev> <143870.rc739809288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852#discussion_r739810764
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r739810792
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/srcs/default.nix b/pkgs/development/libraries/qt-5/5.15/srcs/default.nix
-> @@ -0,0 +1,43 @@
-> +{
+> diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
+> @@ -1,18 +1,18 @@
+> -{ lib, buildOcaml, ocaml, fetchurl, ounit }:
+> -
+> -if lib.versionAtLeast ocaml.version "4.06"
+> -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
+> -else
 
-The version is _not_ the same for all of them, because upstream has bumped the versions differently. :stuck_out_tongue_winking_eye:
+It does :smile:
