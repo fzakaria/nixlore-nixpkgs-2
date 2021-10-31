@@ -1,34 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `doctest` will fail the build with gcc-11: error: variable 'bla2' set but not used
-Date: Sun, 31 Oct 2021 09:46:14 +0000
-Message-ID: <143965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profiles/all-hardware.nix: add reset-raspberry for USB on RPi 4
+Date: Sun, 31 Oct 2021 09:47:21 +0000
+Message-ID: <143885.c955668467@nixpkgs.nixlore.dev>
+In-Reply-To: <143885@nixpkgs.nixlore.dev>
+References: <143885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143965
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143885#issuecomment-955668467
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gcc-11` improved unused variable detection. Blanket `-Werror` tripped over it:
-```
-$ nix-build -E 'with import <nixpkgs> {}; doctest.override { stdenv = gcc11Stdenv; }'
-...
-[ 43%] Building CXX object examples/all_features/CMakeFiles/disabled.dir/namespace4.cpp.o
-/build/source/examples/all_features/stringification.cpp: In function 'void _DOCTEST_ANON_FUNC_20()':
-/build/source/examples/all_features/stringification.cpp:106:26: error: variable 'bla2' set but not used [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-but-set-variable-Werror=unused-but-set-variable8;;]
-  106 |     MyTypeInherited<int> bla2;
-      |                          ^~~~
-```
-### Notify maintainers
+I've also tested building the LTS kernel variant of the image. It builds, as `modules-closure.sh` handles built-in vs. module. However, you would be right that it'll break if using older kernel (the option seems to be added in 5.10). Is it a supported usecase of `all-hardware.nix` profile?
 
-@davidtwco
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: doctest
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143965
+As for the name of thing: well, it seems like the sole purpose of the module at the moment is to trigger USB chip firmware load, so I guess it's fine under this category. Alternatively, I guess we could call it "platform driver"?
