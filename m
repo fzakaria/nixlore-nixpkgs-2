@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mailman related updates
-Date: Sun, 31 Oct 2021 13:27:01 +0000
-Message-ID: <142153.rc739811092@nixpkgs.nixlore.dev>
-In-Reply-To: <142153@nixpkgs.nixlore.dev>
-References: <142153@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 13:28:06 +0000
+Message-ID: <142153.rc739811278@nixpkgs.nixlore.dev>
+In-Reply-To: <142153.rc739787542@nixpkgs.nixlore.dev>
+References: <142153@nixpkgs.nixlore.dev> <142153.rc739787542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153#discussion_r739811092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142153#discussion_r739811278
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
-> @@ -6,6 +6,16 @@
->  , mock
->  , numpy
->  }:
-> +let
-> +  falcon' = falcon.overridePythonAttrs (oldAttrs: rec {
+> diff --git a/pkgs/development/python-modules/mujson/default.nix b/pkgs/development/python-modules/mujson/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  # https://github.com/mattgiles/mujson/issues/8
+> +  postPatch = ''
+> +    substituteInPlace setup.cfg \
+> +      --replace "license_file = LICENSE" ""
+> +  '';
+> +
+> +  # No tests
+> +  doCheck = false;
 
-That is not allowed to be done in pythonPackages. Please move that to mailman.
+This is actually a hard requirement and not only nice to have.
