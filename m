@@ -1,79 +1,22 @@
-From: =?utf-8?q?Mihai-Drosi_C=C3=A2ju?= <cajum.bugs@yandex.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyclip: init at 0.5.4
-Date: Sun, 31 Oct 2021 19:47:48 +0000
-Message-ID: <144031.patch.5d70e696220d@nixpkgs.nixlore.dev>
-In-Reply-To: <144031@nixpkgs.nixlore.dev>
-References: <144031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-option: init at 1.0
+Date: Sun, 31 Oct 2021 19:50:52 +0000
+Message-ID: <143999.rc739868271@nixpkgs.nixlore.dev>
+In-Reply-To: <143999.rc739838212@nixpkgs.nixlore.dev>
+References: <143999@nixpkgs.nixlore.dev> <143999.rc739838212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144031/commits/5d70e696220d12ca4c99c1b776a337f806935620
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143999#discussion_r739868271
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyclip/default.nix         | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyclip/default.nix
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32359,6 +32359,8 @@ with pkgs;
+>      (import ../../nixos/lib/make-options-doc/default.nix)
+>      ({ inherit pkgs lib; } // attrs);
+>  
+> +  options = callPackage ../tools/nix/options {};
 
-diff --git a/pkgs/development/python-modules/pyclip/default.nix b/pkgs/development/python-modules/pyclip/default.nix
-new file mode 100644
-index 000000000000..ac79eb8293f4
---- /dev/null
-+++ b/pkgs/development/python-modules/pyclip/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildPythonPackage
-+, pytest
-+, xclip
-+, xvfb-run
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyclip";
-+  version = "0.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "spyoungtech";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "19ff9cgnfx03mbmy5zpbdi986ppx38a5jf97vkqnic4g5sd1qyrn";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace docs/README.md README.md
-+  '';
-+
-+  checkInputs = [ pytest ] ++ lib.optionals stdenv.isLinux [ xclip xvfb-run ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${lib.optionalString stdenv.isLinux "xvfb-run -s '-screen 0 800x600x24'"} pytest tests
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-+    description = "Cross-platform clipboard utilities supporting both binary and text data";
-+    homepage = "https://github.com/spyoungtech/pyclip";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ mcaju ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 702d88725fff..53db0da02e68 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6176,6 +6176,8 @@ in {
- 
-   pyclimacell = callPackage ../development/python-modules/pyclimacell { };
- 
-+  pyclip = callPackage ../development/python-modules/pyclip { };
-+
-   pyclipper = callPackage ../development/python-modules/pyclipper { };
- 
-   pycm = callPackage ../development/python-modules/pycm { };
+changed to nix-option
