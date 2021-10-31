@@ -1,33 +1,33 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `armips` will fail the build with gcc-11: error: 'numeric_limits' is not a member of 'std'
-Date: Sun, 31 Oct 2021 08:42:28 +0000
-Message-ID: <143953@nixpkgs.nixlore.dev>
+Subject: `perseus`: will fail the build with gcc-11: error: static assertion failed: comparison object must be invocable as const
+Date: Sun, 31 Oct 2021 08:47:11 +0000
+Message-ID: <143954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143954
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due headers changes `gcc-11` fails to build `armips`:
+`gcc-11` now enforces comparators to be invocable as `const`:
 ```
-$ nix-build -E 'with import <nixpkgs> {}; armips.override { stdenv = gcc11Stdenv; }'
+$ nix-build -E 'with import <nixpkgs> {}; perseus.override { stdenv = gcc11Stdenv; }'
 ...
-/build/source/Core/ExpressionFunctions.cpp: In function 'ExpressionValue expFuncMin(const wstring&, const std::vector<ExpressionValue>&)':
-/build/source/Core/ExpressionFunctions.cpp:219:36: error: 'numeric_limits' is not a member of 'std'
-  219 |         floatCur = floatMin = std::numeric_limits<double>::max();
-      |                                    ^~~~~~~~~~~~~~
+Pers.cpp:317:20:   required from here
+/nix/store/rcnyjn7ar46jsd5dcmfdckc4kr47qja9-gcc-11.1.0/include/c++/11.1.0/bits/stl_tree.h:770:15: error: static assertion failed: comparison object must be invocable as const
+  770 |               is_invocable_v<const _Compare&, const _Key&, const _Key&>,
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
 ### Notify maintainers
 
-@marius851000
+@erikryb
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: armips
+attribute: perseus
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143953
+GitHub: https://github.com/NixOS/nixpkgs/issues/143954
