@@ -1,36 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `smesh` will fail the build with gcc-11: error: ISO C++17 does not allow dynamic exception specifications
-Date: Sun, 31 Oct 2021 10:40:45 +0000
-Message-ID: <143973@nixpkgs.nixlore.dev>
+Subject: Re: ocaml doesn't build for buildPlatform when a crossSystem exists
+Date: Sun, 31 Oct 2021 10:44:03 +0000
+Message-ID: <143883.c955676129@nixpkgs.nixlore.dev>
+In-Reply-To: <143883@nixpkgs.nixlore.dev>
+References: <143883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143973
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143883#issuecomment-955676129
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gcc-11` switched to `gnu++17 ` standard by default:
-```
-$ nix-build -E 'with import <nixpkgs> {}; smesh.override { stdenv = gcc11Stdenv; }'
-...
-In file included from /build/source/src/SMDS/SMDS_Mesh.cpp:29:
-/build/source/inc/SMDS_Mesh.hxx:501:55: error: ISO C++17 does not allow dynamic exception specifications
-  501 |   static int CheckMemory(const bool doNotRaise=false) throw (std::bad_alloc);
-      |                                                       ^~~~~
-/build/source/src/SMDS/SMDS_Mesh.cpp:62:51: error: ISO C++17 does not allow dynamic exception specifications
-   62 | int SMDS_Mesh::CheckMemory(const bool doNotRaise) throw (std::bad_alloc)
-      |                                                   ^~~~~
-```
-### Notify maintainers
+Ocaml does not support cross compilation at all: https://dune.readthedocs.io/en/latest/cross-compilation.html
+pkgsStatic works somehow because it's possible to execute one platform to another, so it's not really cross.
 
-@gebner
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: smesh
+If I try to reproduce your example with gcc I build a cross gcc:
+```nix
+with import <nixpkgs> {
+  crossSystem = { config = "aarch64-unknown-linux-gnu";};
+};
+buildPackages.gcc6
 ```
+```commands
+$  nix-build test.nix
+these derivations will be built:
+  /nix/store/kpywzl8vim82vlc0ifqdzkd982mdh9vd-aarch64-unknown-linux-gnu-stage-final-gcc-debug-6.5.0.drv
+  /nix/store/m78hsx56y1izf4pimcjlfj0dxgdqw3ck-aarch64-unknown-linux-gnu-stage-final-gcc-debug-wrapper-6.5.0.drv
+```
+buildPackages contains compilers that can be executed on the buildMachine, but which produce executable of the target machine. So buildPackages.ocaml fails, and it's normal.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/143973
+If your goal is to build coccinelle to patch a crosscompiled kernel, you want an ocaml that builds for the build architecture. So probably you want `pkgsBuildBuild.ocaml`:
+```nix
+with import <nixpkgs> {
+  crossSystem = { config = "aarch64-unknown-linux-gnu";};
+};
+pkgsBuildBuild.ocaml
+```
+and this builds :)
