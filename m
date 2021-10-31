@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.pex: 2.1.52 -> 2.1.53
-Date: Sun, 31 Oct 2021 07:39:45 +0000
-Message-ID: <143932.merged.1635665985@nixpkgs.nixlore.dev>
-In-Reply-To: <143932@nixpkgs.nixlore.dev>
-References: <143932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: switch to version 9 for darwin
+Date: Sun, 31 Oct 2021 07:46:44 +0000
+Message-ID: <143800.c955652859@nixpkgs.nixlore.dev>
+In-Reply-To: <143800@nixpkgs.nixlore.dev>
+References: <143800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143932
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143800#issuecomment-955652859
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 951b524adf3d020766ba188d9a2d52e9e504ed87.
+I'm going to say let's merge this one, the build queue is almost empty, and it removes weird logic that is unecessary.
