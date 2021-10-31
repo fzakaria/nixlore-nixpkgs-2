@@ -1,25 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodi.packages.libretro-snes9x: init at 1.60.0.29
-Date: Sun, 31 Oct 2021 20:38:09 +0000
-Message-ID: <143891.rc739873257@nixpkgs.nixlore.dev>
-In-Reply-To: <143891.patch.81429ebd17ca@nixpkgs.nixlore.dev>
-References: <143891@nixpkgs.nixlore.dev> <143891.patch.81429ebd17ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble-marcher: init at unstable-2019-04-22
+Date: Sun, 31 Oct 2021 20:38:12 +0000
+Message-ID: <144037.c955787637@nixpkgs.nixlore.dev>
+In-Reply-To: <144037@nixpkgs.nixlore.dev>
+References: <144037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143891#discussion_r739873257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144037#issuecomment-955787637
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
-> @@ -28,7 +29,10 @@ toKodiAddon (stdenv.mkDerivation ({
->      runHook preInstall
->  
->      make install
-> -    ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version}
-> +
-> +    test -f $out/lib/addons/${n}/${n}.so && ln -s $out/lib/addons/${n}/${n}.so $out${addonDir}/${n}/${n}.so || true
-> +    test -f $out/lib/addons/${n}/${n}.so.${version} && ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version} || true
-
-I would prefer the [[ ... ]] syntax here.
+From the `nixpkgs` repo directory I can build and play the game:
+``` console
+$ nix-build -E 'with import ./. { config.allowUnfree = true; }; MarbleMarcher' -o result-MM
+/nix/store/pfxp69n3bi9kq2clb824i4n6x2iyzga2-MarbleMarcher-git-2019-04-22
+$ result-MM/bin/MarbleMarcher
+```
