@@ -1,27 +1,24 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
-Date: Sun, 31 Oct 2021 17:18:07 +0000
-Message-ID: <143400.rc739851770@nixpkgs.nixlore.dev>
-In-Reply-To: <143400.rc738550923@nixpkgs.nixlore.dev>
-References: <143400@nixpkgs.nixlore.dev> <143400.rc738550923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.7.0 -> 1.7.8
+Date: Sun, 31 Oct 2021 17:54:35 +0000
+Message-ID: <143176.rc739855568@nixpkgs.nixlore.dev>
+In-Reply-To: <143176.rc737765566@nixpkgs.nixlore.dev>
+References: <143176@nixpkgs.nixlore.dev> <143176.rc737765566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r739851770
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143176#discussion_r739855568
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-> @@ -1,30 +1,82 @@
-> [...]
-> +          url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.macOS.tar.gz";
-> +          sha256 = "1489pgp1y77crpnnm5mfwvz81400hm3cnv0fq753wfpmgm9g4d4q";
-> +        }
-> +    else
-> +      fetchurl {
-> +        url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.LinuxAMDx64.tar.gz";
-> +        sha256 = "0dfxnkql7l6dpyqiwd9al8a0nr93s5avb7k7pj0mlq8q38lb8bfk";
-> +      };
+> diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+> @@ -1,16 +1,16 @@
+>  { fetchFromGitHub, gperf, openssl, readline, zlib, cmake, lib, stdenv }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "1.7.0";
+> +  version = "1.7.8";
+>    pname = "tdlib";
 
-@SuperSandro2000
+I don‘t have permission to commit suggestion，need help  @veprbl
