@@ -1,65 +1,60 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lib/modules: Short-circuit unmatchedDefns earlier
-Date: Sun, 31 Oct 2021 18:16:02 +0000
-Message-ID: <144022.patch.bfaa9426c0e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib/tests/modules: Test non-strictness some more
+Date: Sun, 31 Oct 2021 18:16:03 +0000
+Message-ID: <144022.patch.e8d61a25fcb5@nixpkgs.nixlore.dev>
 In-Reply-To: <144022@nixpkgs.nixlore.dev>
 References: <144022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144022/commits/bfaa9426c0e70b387f58bce6248b454b556018c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144022/commits/e8d61a25fcb5e11da8af0792da27a896bf87ba65
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Doesn't seem to have been a problem actually, but now it won't
+regress.
 ---
- lib/modules.nix | 31 ++++++++++++++++---------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ lib/tests/modules/declare-attrsOf.nix | 9 ++++++++-
+ lib/tests/modules/freeform-nested.nix | 9 ++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index b2ae51c8e618..4bbf2947bc4e 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -430,26 +430,27 @@ rec {
- 
-       # an attrset 'name' => list of unmatched definitions for 'name'
-       unmatchedDefnsByName =
-+        # Propagate all unmatched definitions from nested option sets
-+        mapAttrs (n: v: v.unmatchedDefns) resultsByName
-+        # Plus the definitions for the current prefix that don't have a matching option
-+        // removeAttrs defnsByName' (attrNames matchedOptions);
-+    in {
-+      inherit matchedOptions;
-+
-+      # Transforms unmatchedDefnsByName into a list of definitions
-+      unmatchedDefns =
-         if configs == []
-         then
-           # When no config values exist, there can be no unmatched config, so
-           # we short circuit and avoid evaluating more _options_ than necessary.
--          {}
-+          []
-         else
--          # Propagate all unmatched definitions from nested option sets
--          mapAttrs (n: v: v.unmatchedDefns) resultsByName
--          # Plus the definitions for the current prefix that don't have a matching option
--          // removeAttrs defnsByName' (attrNames matchedOptions);
--    in {
--      inherit matchedOptions;
--
--      # Transforms unmatchedDefnsByName into a list of definitions
--      unmatchedDefns = concatLists (mapAttrsToList (name: defs:
--        map (def: def // {
--          # Set this so we know when the definition first left unmatched territory
--          prefix = [name] ++ (def.prefix or []);
--        }) defs
--      ) unmatchedDefnsByName);
-+          concatLists (mapAttrsToList (name: defs:
-+            map (def: def // {
-+              # Set this so we know when the definition first left unmatched territory
-+              prefix = [name] ++ (def.prefix or []);
-+            }) defs
-+          ) unmatchedDefnsByName);
-     };
- 
-   /* Merge multiple option declarations into a single declaration.  In
+diff --git a/lib/tests/modules/declare-attrsOf.nix b/lib/tests/modules/declare-attrsOf.nix
+index b3999de7e5fb..d19964064b21 100644
+--- a/lib/tests/modules/declare-attrsOf.nix
++++ b/lib/tests/modules/declare-attrsOf.nix
+@@ -1,6 +1,13 @@
+-{ lib, ... }: {
++{ lib, ... }:
++let
++  deathtrapArgs = lib.mapAttrs
++    (k: _: throw "The module system is too strict, accessing an unused option's ${k} mkOption-attribute.")
++    (lib.functionArgs lib.mkOption);
++in
++{
+   options.value = lib.mkOption {
+     type = lib.types.attrsOf lib.types.str;
+     default = {};
+   };
++  options.testing-laziness-so-don't-read-me = lib.mkOption deathtrapArgs;
+ }
+diff --git a/lib/tests/modules/freeform-nested.nix b/lib/tests/modules/freeform-nested.nix
+index 5da27f5a8b4f..b81fa7f0d222 100644
+--- a/lib/tests/modules/freeform-nested.nix
++++ b/lib/tests/modules/freeform-nested.nix
+@@ -1,7 +1,14 @@
+-{ lib, ... }: {
++{ lib, ... }:
++let
++  deathtrapArgs = lib.mapAttrs
++    (k: _: throw "The module system is too strict, accessing an unused option's ${k} mkOption-attribute.")
++    (lib.functionArgs lib.mkOption);
++in
++{
+   options.nest.foo = lib.mkOption {
+     type = lib.types.bool;
+     default = false;
+   };
++  options.nest.unused = lib.mkOption deathtrapArgs;
+   config.nest.bar = "bar";
+ }
