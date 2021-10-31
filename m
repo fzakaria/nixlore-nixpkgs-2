@@ -1,47 +1,57 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python39Packages.pycangjie: fix version format
-Date: Sun, 31 Oct 2021 12:30:52 +0000
-Message-ID: <143990.patch.ee62f3ea0a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python39Packages.pyspotify: cleanup
+Date: Sun, 31 Oct 2021 12:30:53 +0000
+Message-ID: <143990.patch.c1a746083b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <143990@nixpkgs.nixlore.dev>
 References: <143990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143990/commits/ee62f3ea0a1375ec16f5e91eb9d5ab1259951936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143990/commits/c1a746083b6dde8859cd5184f30045d98617d7d0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycangjie/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyspotify/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycangjie/default.nix b/pkgs/development/python-modules/pycangjie/default.nix
-index 5896de49eeb7..24c73a152d76 100644
---- a/pkgs/development/python-modules/pycangjie/default.nix
-+++ b/pkgs/development/python-modules/pycangjie/default.nix
-@@ -11,22 +11,18 @@
- , cython
+diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
+index 80865d77ff78..ae7e7468db95 100644
+--- a/pkgs/development/python-modules/pyspotify/default.nix
++++ b/pkgs/development/python-modules/pyspotify/default.nix
+@@ -3,7 +3,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , cffi
+-, pkgs
++, libspotify
  }:
  
--let
--  rev = "361bb413203fd43bab624d98edf6f7d20ce6bfd3";
--in
- buildPythonPackage {
-   pname = "pycangjie";
--  version = "1.3_rev_${rev}";
-+  version = "unstable-2015-05-03";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "Cangjians";
-     repo = "pycangjie";
--    inherit rev;
-+    rev = "361bb413203fd43bab624d98edf6f7d20ce6bfd3";
-     sha256 = "sha256-sS0Demzm89WtEIN4Efz0OTsUQ/c3gIX+/koekQGOca4=";
+ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    };
  
--
-   nativeBuildInputs = [ pkg-config libtool autoconf automake cython ];
-   buildInputs = [ libcangjie sqlite ];
+   propagatedBuildInputs = [ cffi ];
+-  buildInputs = [ pkgs.libspotify ];
++  buildInputs = [ libspotify ];
  
+   # python zip complains about old timestamps
+   preConfigure = ''
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     find "$out" -name _spotify.so -exec \
+         install_name_tool -change \
+         @loader_path/../Frameworks/libspotify.framework/libspotify \
+-        ${pkgs.libspotify}/lib/libspotify.dylib \
++        ${libspotify}/lib/libspotify.dylib \
+         {} \;
+   '';
+ 
+@@ -41,7 +41,5 @@ buildPythonPackage rec {
+     description = "A Python interface to Spotify’s online music streaming service";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ lovek323 ];
+-    platforms = platforms.unix;
+   };
+-
+ }
