@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add matrix id for ekleog
-Date: Sun, 31 Oct 2021 23:28:19 +0000
-Message-ID: <144050.merged.1635722899@nixpkgs.nixlore.dev>
-In-Reply-To: <144050@nixpkgs.nixlore.dev>
-References: <144050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qimgv: 1.0.1 -> 1.0.2
+Date: Sun, 31 Oct 2021 23:28:40 +0000
+Message-ID: <143598.r793772636@nixpkgs.nixlore.dev>
+In-Reply-To: <143598@nixpkgs.nixlore.dev>
+References: <143598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144050
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143598#pullrequestreview-793772636
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a13b5c3ecb96c0332017fa01eb3a6e3a83711fc2.
+Approved.
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
