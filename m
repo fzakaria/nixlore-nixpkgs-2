@@ -1,63 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.upass: add pythonImportsCheck
-Date: Sun, 31 Oct 2021 07:02:13 +0000
-Message-ID: <143944.patch.f136a08a3bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <143944@nixpkgs.nixlore.dev>
-References: <143944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn2nix: no sha1 for github tarballs
+Date: Sun, 31 Oct 2021 07:02:15 +0000
+Message-ID: <143890.c955647942@nixpkgs.nixlore.dev>
+In-Reply-To: <143890@nixpkgs.nixlore.dev>
+References: <143890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143944/commits/f136a08a3bfa2cc6fb7d969fbcfa583a95ec0bf0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143890#issuecomment-955647942
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/upass/default.nix          | 20 ++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+[On your branch](https://i.ckie.dev/vdIIdDj.txt):
+```console
+ckie@cookiemonster /tmp -> ((z nixpkgs && git reflog | head) && NIX_PATH=nixpkgs=/home/ckie/git/nixpkgs nix-shell -p yarn2nix '(yarn.override { nodejs = nodejs_latest; })' --run 'yarn init -y && yarn add discordjs/discord.js#d0bc4d7ff037035d4f315a0286b06f0a1ade29c1 && yarn2nix' 2>&1) | bokpa
+https://i.ckie.dev/vdIIdDj.txt
+```
+[Upstream, on the commit your branch is based on](https://i.ckie.dev/PeXd5SD.txt):
+```console
+ckie@cookiemonster /tmp -> ((z nixpkgs && git reflog | head) && NIX_PATH=nixpkgs=/home/ckie/git/nixpkgs nix-shell -p yarn2nix '(yarn.override { nodejs = nodejs_latest; })' --run 'yarn init -y && yarn add discordjs/discord.js#d0bc4d7ff037035d4f315a0286b06f0a1ade29c1 && yarn2nix' 2>&1) | bokpa
+https://i.ckie.dev/PeXd5SD.txt
+```
+<hr>
 
-diff --git a/pkgs/development/python-modules/upass/default.nix b/pkgs/development/python-modules/upass/default.nix
-index f68a42443b5a..342cd79e6837 100644
---- a/pkgs/development/python-modules/upass/default.nix
-+++ b/pkgs/development/python-modules/upass/default.nix
-@@ -6,8 +6,9 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.2.1";
-   pname = "upass";
-+  version = "0.2.1";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Kwpolska";
-@@ -16,14 +17,27 @@ buildPythonPackage rec {
-     sha256 = "0bgplq07dmlld3lp6jag1w055glqislfgwwq2k7cb2bzjgvysdnj";
-   };
- 
--  propagatedBuildInputs = [ pyperclip urwid ];
-+  propagatedBuildInputs = [
-+    pyperclip
-+    urwid
-+  ];
- 
-+  # Projec thas no tests
-   doCheck = false;
- 
-+  postInstall = ''
-+    export HOME=$(mktemp -d);
-+    mkdir $HOME/.config
-+  '';
-+
-+  pythonImportsCheck = [
-+    "upass"
-+  ];
-+
-   meta = with lib; {
-     description = "Console UI for pass";
-     homepage = "https://github.com/Kwpolska/upass";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
--
- }
+(For anyone else reading, this PR does not yet resolve the issue it intends to)
