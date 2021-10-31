@@ -1,28 +1,32 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation error blocking nixos-unstable
-Date: Sun, 31 Oct 2021 10:26:04 +0000
-Message-ID: <143937.c955673643@nixpkgs.nixlore.dev>
-In-Reply-To: <143937@nixpkgs.nixlore.dev>
-References: <143937@nixpkgs.nixlore.dev>
+Subject: `stuntrally` will fail the build with gcc-11: error: reference to 'optional' is ambiguous
+Date: Sun, 31 Oct 2021 10:27:54 +0000
+Message-ID: <143970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143937#issuecomment-955673643
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143970
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linked hydra logs include this:
-
+`gcc-11` rearranged something in it's headers to expose `std::optional` to clash with local definition:
 ```
-error: value is a function while a set was expected
+nix-build -E 'with import <nixpkgs> {}; stuntrally.override { stdenv = gcc11Stdenv; }'
+....
+/build/source/source/vdrift/track.cpp:186:1: error: reference to 'optional' is ambiguous
+  186 | optional <const BEZIER *> ROADSTRIP::FindBezierAtOffset(const BEZIER * bezier, int offset) const
+      | ^~~~~~~~
+```
+### Notify maintainers
 
-       at /nix/store/apli94zyi7haaygpj3xdy0qaiw7zx35x-source/lib/attrsets.nix:381:46:
+@pSub
 
-          380|   */
-          381|   zipAttrsWith = f: sets: zipAttrsWithNames (concatMap attrNames sets) f sets;
-             |                                              ^
-          382|   /* Like `zipAttrsWith' with `(name: values: values)' as the function.
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: stuntrally
 ```
 
-It's somewhere in the middle of the log, so it is easily overlooked. Is there a way to run the job with the equivalent of `--show-trace` to see where the error comes from?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143970
