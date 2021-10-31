@@ -1,21 +1,25 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix CVE-2021-3713
-Date: Sun, 31 Oct 2021 00:55:16 +0000
-Message-ID: <143296.r793657640@nixpkgs.nixlore.dev>
-In-Reply-To: <143296@nixpkgs.nixlore.dev>
-References: <143296@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dump1090:_5.0_=E2=86=92_6.1?=
+Date: Sun, 31 Oct 2021 01:36:41 +0000
+Message-ID: <143327.r793659711@nixpkgs.nixlore.dev>
+In-Reply-To: <143327@nixpkgs.nixlore.dev>
+References: <143327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143296#pullrequestreview-793657640
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143327#pullrequestreview-793659711
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+Looks like aarch64 has passed
 
-Patch reviewed in #143303
+Result of `nixpkgs-review pr 143327` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+  1 package built:
+
+- dump1090
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
