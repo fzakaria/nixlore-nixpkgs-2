@@ -1,38 +1,34 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heisenbridge: 1.4.0 -> 1.4.1
-Date: Sun, 31 Oct 2021 01:04:13 +0000
-Message-ID: <143920.patch.2ffa278547e5@nixpkgs.nixlore.dev>
-In-Reply-To: <143920@nixpkgs.nixlore.dev>
-References: <143920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 6.1.26 -> 6.1.28
+Date: Sun, 31 Oct 2021 01:08:35 +0000
+Message-ID: <143921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143920/commits/2ffa278547e50091c091cd4abdc8c7ac827e0f2c
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143921
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/heisenbridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
-index fda9841cbbf7..67f6b976a079 100644
---- a/pkgs/servers/heisenbridge/default.nix
-+++ b/pkgs/servers/heisenbridge/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "heisenbridge";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   # Use the release tarball because it has the version set correctly using the
-   # version.txt file.
-   src = fetchurl {
-     url = "https://github.com/hifi/heisenbridge/releases/download/v${version}/heisenbridge-${version}.tar.gz";
--    sha256 = "sha256-Br+7ykTtVYC7KIhikmgS9wbQdJFHFezlVre8cUBzAx8=";
-+    sha256 = "sha256-+FnpECMDu7d7IM6vmiqP2mA/WJx2WVSzI01tLzkrvpk=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143921
+base-commit: 59e7e8dc84e89b670053f00a01160940bf7d4ed5
