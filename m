@@ -1,36 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: 1.8.17 -> 1.8.18
-Date: Sun, 31 Oct 2021 11:46:39 +0000
-Message-ID: <143982.patch.e198a1d720dc@nixpkgs.nixlore.dev>
-In-Reply-To: <143982@nixpkgs.nixlore.dev>
-References: <143982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix warnings during tests
+Date: Sun, 31 Oct 2021 11:47:41 +0000
+Message-ID: <143833.c955684734@nixpkgs.nixlore.dev>
+In-Reply-To: <143833@nixpkgs.nixlore.dev>
+References: <143833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143982/commits/e198a1d720dcebce24b136effd009dcebdfbec0c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143833#issuecomment-955684734
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/msmtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 884e5a644fc0..d87d23be429c 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "msmtp";
--  version = "1.8.17";
-+  version = "1.8.18";
- 
-   src = fetchurl {
-     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-D92+dMGp3PZGG0obDbPk00JmGEUAxAPX8QetQttOxNM=";
-+    sha256 = "sha256-FPxirzfr3MXtGaJFoF64N27+cBYRjwDJxZS8mZ1VYKU=";
-   };
- 
-   patches = [
+A commit fixing the issue with HOME is now in kitty. You can either fetch https://github.com/kovidgoyal/kitty/commit/99d9cb0b0d6498d678de426a81e622dd3e3750d6 as a patch or ignore the error and wait til the next release.
