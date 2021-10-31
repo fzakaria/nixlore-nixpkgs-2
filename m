@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: 5.0.0 -> 6.0.0
-Date: Sun, 31 Oct 2021 20:22:57 +0000
-Message-ID: <143422.rc739871563@nixpkgs.nixlore.dev>
-In-Reply-To: <143422.patch.fd75b651a447@nixpkgs.nixlore.dev>
-References: <143422@nixpkgs.nixlore.dev> <143422.patch.fd75b651a447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan.arcan: fix static openal issues
+Date: Sun, 31 Oct 2021 20:35:22 +0000
+Message-ID: <143294.rc739872890@nixpkgs.nixlore.dev>
+In-Reply-To: <143294.patch.59af9bd85580@nixpkgs.nixlore.dev>
+References: <143294@nixpkgs.nixlore.dev> <143294.patch.59af9bd85580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r739871563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143294#discussion_r739872890
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -117,7 +119,10 @@ in stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
->    ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
->  
-> -  ARROW_XSIMD_URL = xsimd.src;
-> +  ARROW_XSIMD_URL = fetchurl {
-> +    url = "https://github.com/xtensor-stack/xsimd/archive/aeec9c872c8b475dedd7781336710f2dd2666cb2.tar.gz";
-> +    sha256 = "09kvl962c6b0wnb7pb2n9dhvkflzwalgq6gwwi8628fgi9n1x10a";
+> diff --git a/pkgs/desktops/arcan/arcan/default.nix b/pkgs/desktops/arcan/arcan/default.nix
+> @@ -121,11 +101,54 @@ stdenv.mkDerivation rec {
+> [...]
+> +    + (lib.optionalString useStaticLibuvc ''
+> +      cp -a ${libuvc-src}/ libuvc
+> +      chmod --recursive 744 libuvc
+> +    '')
+> +    + (lib.optionalString useBuiltinLua ''
+> +      cp -a ${luajit-src}/ luajit
+> +      chmod --recursive 744 luajit
+> +    '') +
 
-This should be in a let in.
+The () here are optional and not required.
