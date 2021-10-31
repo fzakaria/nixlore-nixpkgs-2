@@ -1,17 +1,37 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_scalafmt:_3.0.0_=E2=86=92_3.0.8?=
-Date: Sun, 31 Oct 2021 08:34:01 +0000
-Message-ID: <143766.r793680012@nixpkgs.nixlore.dev>
-In-Reply-To: <143766@nixpkgs.nixlore.dev>
-References: <143766@nixpkgs.nixlore.dev>
+Subject: `libbitcoin` will fail the build with gcc-11: dictionary.hpp:32:21: error: 'size_t' does not name a type
+Date: Sun, 31 Oct 2021 08:38:21 +0000
+Message-ID: <143952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143766#pullrequestreview-793680012
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143952
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Due headers changes `gcc-11` fails to build `libbitcoin`:
+```
+$ nix-build -E 'with import <nixpkgs> {}; libbitcoin.override { stdenv = gcc11Stdenv; }'
+...
+In file included from src/wallet/dictionary.cpp:19:
+./include/bitcoin/bitcoin/wallet/dictionary.hpp:32:21: error: 'size_t' does not name a type
+   32 | static BC_CONSTEXPR size_t dictionary_size = 2048;
+      |                     ^~~~~~
+./include/bitcoin/bitcoin/wallet/dictionary.hpp:25:1: note: 'size_t' is defined in header '<cstddef>'; did you forget to '#include <cstddef>'?
+   24 | #include <bitcoin/bitcoin/compat.hpp>
+  +++ |+#include <cstddef>
+   25 |
+```
+### Notify maintainers
 
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+None.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: libbitcoin
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143952
