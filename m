@@ -1,15 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.26 -> 6.1.28
-Date: Sun, 31 Oct 2021 21:14:36 +0000
-Message-ID: <143921.merged.1635714876@nixpkgs.nixlore.dev>
-In-Reply-To: <143921@nixpkgs.nixlore.dev>
-References: <143921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z & nixos/programs.z: init at 1622481819
+Date: Sun, 31 Oct 2021 21:14:41 +0000
+Message-ID: <143756.rc739877067@nixpkgs.nixlore.dev>
+In-Reply-To: <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
+References: <143756@nixpkgs.nixlore.dev> <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143921
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143756#discussion_r739877067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8987918e0479261322e7757f4f33c7acc2159523.
+> diff --git a/pkgs/tools/misc/z/default.nix b/pkgs/tools/misc/z/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +          { owner = "rupa";
+> +            repo = "z";
+> +            rev = "b82ac78a2d4457d2ca09973332638f123f065fd1";
+> +            sha256 = "0phk9lswwxsypchb11qsnxy1pv5xg1zkrqj8im6x2icma63hfcz2";
+> +          };
+> +
+> +      phases = [ "unpackPhase" "installPhase" ];
+> +
+
+```suggestion
+```
+This is forbidden for leaf packages.
