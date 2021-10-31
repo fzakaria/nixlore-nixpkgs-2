@@ -1,31 +1,20 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.nixops: Fix deprecation warning
-Date: Sun, 31 Oct 2021 12:38:16 +0000
-Message-ID: <143993.patch.78cf2dda334e@nixpkgs.nixlore.dev>
-In-Reply-To: <143993@nixpkgs.nixlore.dev>
-References: <143993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibis: 1.6.0 -> 3.2.0
+Date: Sun, 31 Oct 2021 12:39:14 +0000
+Message-ID: <143991.c955692923@nixpkgs.nixlore.dev>
+In-Reply-To: <143991@nixpkgs.nixlore.dev>
+References: <143991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143993/commits/78cf2dda334ec1ed52bd81d62f10f153bad89a31
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143991#issuecomment-955692923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nixops/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 143991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
-index 4520b426849b..a5c4a82be91d 100644
---- a/nixos/tests/nixops/default.nix
-+++ b/nixos/tests/nixops/default.nix
-@@ -27,7 +27,7 @@ let
-         users.users.person.isNormalUser = true;
-         virtualisation.writableStore = true;
-         virtualisation.memorySize = 1024 /*MiB*/;
--        virtualisation.pathsInNixDB = [
-+        virtualisation.additionalPaths = [
-           pkgs.hello
-           pkgs.figlet
- 
+  2 packages built:
+
+- python38Packages.ibis
+- python39Packages.ibis
