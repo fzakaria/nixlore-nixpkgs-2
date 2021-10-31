@@ -1,35 +1,38 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freeswitch: 1.10.6 -> 1.10.7
-Date: Sun, 31 Oct 2021 10:51:45 +0000
-Message-ID: <143974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sofia-sip: 1.13.3 -> 1.13.6
+Date: Sun, 31 Oct 2021 10:51:46 +0000
+Message-ID: <143974.patch.a74bb811a11a@nixpkgs.nixlore.dev>
+In-Reply-To: <143974@nixpkgs.nixlore.dev>
+References: <143974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143974/commits/a74bb811a11a18d576397411ec24b0c20f974ec0
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/signalwire/freeswitch/releases/tag/v1.10.7
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143974
-base-commit: 052231cf798f01507be526d8c97772a0b54b9407
+ pkgs/development/libraries/sofia-sip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
+index c9db54fd59c4..bbee609eb267 100644
+--- a/pkgs/development/libraries/sofia-sip/default.nix
++++ b/pkgs/development/libraries/sofia-sip/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sofia-sip";
+-  version = "1.13.3";
++  version = "1.13.6";
+ 
+   src = fetchFromGitHub {
+     owner = "freeswitch";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-qMgZpLo/BHGJbJ0DDN8COHAhU3ujWgVK9oZOnnMwKas=";
++    sha256 = "0b1gq499ksgsi16f5nf3dzbj6s8knwkiak5j810jzdfm7vkm0vvm";
+   };
+ 
+   buildInputs = [ glib openssl ] ++ lib.optional stdenv.isDarwin SystemConfiguration;
