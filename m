@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.async-upnp-client: 0.22.8 -> 0.22.10
-Date: Sun, 31 Oct 2021 06:03:57 +0000
-Message-ID: <143939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.python-didl-lite: 1.3.0 -> 1.3.1
+Date: Sun, 31 Oct 2021 06:03:58 +0000
+Message-ID: <143939.patch.a839f10be8fd@nixpkgs.nixlore.dev>
+In-Reply-To: <143939@nixpkgs.nixlore.dev>
+References: <143939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143939/commits/a839f10be8fd6c2720a37460fc7bb20d9c9d7f72
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.22.10
-
-Change log: https://github.com/StevenLooman/async_upnp_client/blob/development/CHANGES.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143939
-base-commit: 44883e70cc9b40d104d3a1cbdd7b576815aa08e0
+ pkgs/development/python-modules/python-didl-lite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-didl-lite/default.nix b/pkgs/development/python-modules/python-didl-lite/default.nix
+index cab8bc0c0b0c..a564968f4924 100644
+--- a/pkgs/development/python-modules/python-didl-lite/default.nix
++++ b/pkgs/development/python-modules/python-didl-lite/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-didl-lite";
+-  version = "1.3.0";
++  version = "1.3.1";
+   disabled = pythonOlder "3.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "StevenLooman";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-NsZ/VQlKEp4p3JRSNQKTGvzLrKgDCkkT81NzgS3UHos=";
++    sha256 = "sha256-qOhpS53isHP0IuM0E0oh2pm2naQjVU6MPHVUcI3vKo8=";
+   };
+ 
+   propagatedBuildInputs = [
