@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] librsvg: fix darwin build
-Date: Sun, 31 Oct 2021 09:31:22 +0000
-Message-ID: <143945.c955666530@nixpkgs.nixlore.dev>
-In-Reply-To: <143945@nixpkgs.nixlore.dev>
-References: <143945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.brotlicffi: fix for python < 3.6 the same way the upstream does
+Date: Sun, 31 Oct 2021 09:36:39 +0000
+Message-ID: <143758.c955667180@nixpkgs.nixlore.dev>
+In-Reply-To: <143758@nixpkgs.nixlore.dev>
+References: <143758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143945#issuecomment-955666530
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143758#issuecomment-955667180
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, you checked `x86_64-darwin`?  There librsvg didn't build on Hydra because of a dependency: https://hydra.nixos.org/build/156658115   Either way, I hope this PR (also) solves the `aarch64-darwin` build.
+There are still some applications that need the Python 2 machinery like
+Natron (I know it's somewhat their problem).
+
+And since brotlicffi explicitly has enum34 as a dependency for old Python
+versions, it made sense to me to do it in nixpkgs as well. Otherwise we
+could drop enum34 from nixpkgs completely.
