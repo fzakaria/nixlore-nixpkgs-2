@@ -1,137 +1,59 @@
 From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pipewire-media-session: init at 0.4.0
-Date: Sun, 31 Oct 2021 16:38:37 +0000
-Message-ID: <144009.patch.15aca14b461e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pipewire: 0.3.38 -> 0.3.39
+Date: Sun, 31 Oct 2021 16:38:38 +0000
+Message-ID: <144009.patch.24e5cb9ba579@nixpkgs.nixlore.dev>
 In-Reply-To: <144009@nixpkgs.nixlore.dev>
 References: <144009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144009/commits/15aca14b461e047427103f22a8bea60ec7c7a545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144009/commits/24e5cb9ba5790473795c914c99b9b5dabc7ed519
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Split pipewire-media-session into its own package
 ---
- .../desktops/pipewire/alsa-monitor.conf.json  | 34 -------
- .../desktops/pipewire/bluez-monitor.conf.json | 36 -------
- .../desktops/pipewire/media-session.conf.json | 68 --------------
- .../media-session/alsa-monitor.conf.json      | 34 +++++++
- .../media-session/bluez-monitor.conf.json     | 36 +++++++
- .../media-session/media-session.conf.json     | 68 ++++++++++++++
- .../media-session/v4l2-monitor.conf.json      | 30 ++++++
- .../pipewire/pipewire-media-session.nix       | 20 ++--
- .../desktops/pipewire/v4l2-monitor.conf.json  | 30 ------
- .../libraries/pipewire/media-session.nix      | 93 +++++++++++++++++++
- .../libraries/pipewire/test-paths.nix         |  7 +-
- pkgs/development/libraries/pipewire/update.sh | 21 ++++-
- pkgs/top-level/all-packages.nix               |  1 +
- 13 files changed, 292 insertions(+), 186 deletions(-)
- delete mode 100644 nixos/modules/services/desktops/pipewire/alsa-monitor.conf.json
- delete mode 100644 nixos/modules/services/desktops/pipewire/bluez-monitor.conf.json
- delete mode 100644 nixos/modules/services/desktops/pipewire/media-session.conf.json
- create mode 100644 nixos/modules/services/desktops/pipewire/media-session/alsa-monitor.conf.json
- create mode 100644 nixos/modules/services/desktops/pipewire/media-session/bluez-monitor.conf.json
- create mode 100644 nixos/modules/services/desktops/pipewire/media-session/media-session.conf.json
- create mode 100644 nixos/modules/services/desktops/pipewire/media-session/v4l2-monitor.conf.json
- delete mode 100644 nixos/modules/services/desktops/pipewire/v4l2-monitor.conf.json
- create mode 100644 pkgs/development/libraries/pipewire/media-session.nix
+ .../desktops/pipewire/client-rt.conf.json     | 39 --------
+ .../desktops/pipewire/client.conf.json        | 31 -------
+ .../pipewire/daemon/client-rt.conf.json       | 39 ++++++++
+ .../desktops/pipewire/daemon/client.conf.json | 31 +++++++
+ .../desktops/pipewire/daemon/jack.conf.json   | 38 ++++++++
+ .../pipewire/daemon/pipewire-pulse.conf.json  | 42 +++++++++
+ .../pipewire/daemon/pipewire.conf.json        | 93 +++++++++++++++++++
+ .../services/desktops/pipewire/jack.conf.json | 38 --------
+ .../pipewire/pipewire-pulse.conf.json         | 42 ---------
+ .../desktops/pipewire/pipewire.conf.json      | 93 -------------------
+ .../services/desktops/pipewire/pipewire.nix   | 11 +--
+ .../pipewire/0050-pipewire-pulse-path.patch   |  8 +-
+ .../0055-pipewire-media-session-path.patch    | 24 -----
+ .../libraries/pipewire/default.nix            | 58 +++++-------
+ 14 files changed, 275 insertions(+), 312 deletions(-)
+ delete mode 100644 nixos/modules/services/desktops/pipewire/client-rt.conf.json
+ delete mode 100644 nixos/modules/services/desktops/pipewire/client.conf.json
+ create mode 100644 nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
+ create mode 100644 nixos/modules/services/desktops/pipewire/daemon/client.conf.json
+ create mode 100644 nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
+ create mode 100644 nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
+ create mode 100644 nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
+ delete mode 100644 nixos/modules/services/desktops/pipewire/jack.conf.json
+ delete mode 100644 nixos/modules/services/desktops/pipewire/pipewire-pulse.conf.json
+ delete mode 100644 nixos/modules/services/desktops/pipewire/pipewire.conf.json
+ delete mode 100644 pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
 
-diff --git a/nixos/modules/services/desktops/pipewire/alsa-monitor.conf.json b/nixos/modules/services/desktops/pipewire/alsa-monitor.conf.json
+diff --git a/nixos/modules/services/desktops/pipewire/client-rt.conf.json b/nixos/modules/services/desktops/pipewire/client-rt.conf.json
 deleted file mode 100644
-index 53fc9cc96343..000000000000
---- a/nixos/modules/services/desktops/pipewire/alsa-monitor.conf.json
+index 284d8c394a61..000000000000
+--- a/nixos/modules/services/desktops/pipewire/client-rt.conf.json
 +++ /dev/null
-@@ -1,34 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
--  "properties": {},
--  "rules": [
--    {
--      "matches": [
--        {
--          "device.name": "~alsa_card.*"
--        }
--      ],
--      "actions": {
--        "update-props": {
--          "api.alsa.use-acp": true,
--          "api.acp.auto-profile": false,
--          "api.acp.auto-port": false
--        }
--      }
--    },
--    {
--      "matches": [
--        {
--          "node.name": "~alsa_input.*"
--        },
--        {
--          "node.name": "~alsa_output.*"
--        }
--      ],
--      "actions": {
--        "update-props": {
--          "node.pause-on-idle": false
--        }
--      }
--    }
--  ]
--}
-diff --git a/nixos/modules/services/desktops/pipewire/bluez-monitor.conf.json b/nixos/modules/services/desktops/pipewire/bluez-monitor.conf.json
-deleted file mode 100644
-index 6d1c23e82569..000000000000
---- a/nixos/modules/services/desktops/pipewire/bluez-monitor.conf.json
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  "properties": {},
--  "rules": [
--    {
--      "matches": [
--        {
--          "device.name": "~bluez_card.*"
--        }
--      ],
--      "actions": {
--        "update-props": {
--          "bluez5.auto-connect": [
--            "hfp_hf",
--            "hsp_hs",
--            "a2dp_sink"
--          ]
--        }
--      }
--    },
--    {
--      "matches": [
--        {
--          "node.name": "~bluez_input.*"
--        },
--        {
--          "node.name": "~bluez_output.*"
--        }
--      ],
--      "actions": {
--        "update-props": {
--          "node.pause-on-idle": false
--        }
--      }
--    }
--  ]
--}
-diff --git a/nixos/modules/services/desktops/pipewire/media-session.conf.json b/nixos/modules/services/desktops/pipewire/media-session.conf.json
-deleted file mode 100644
-index 4b4e302af387..000000000000
---- a/nixos/modules/services/desktops/pipewire/media-session.conf.json
-+++ /dev/null
-@@ -1,68 +0,0 @@
--{
--  "context.properties": {},
+-  "context.properties": {
+-    "log.level": 0
+-  },
 -  "context.spa-libs": {
--    "api.bluez5.*": "bluez5/libspa-bluez5",
--    "api.alsa.*": "alsa/libspa-alsa",
--    "api.v4l2.*": "v4l2/libspa-v4l2",
--    "api.libcamera.*": "libcamera/libspa-libcamera"
+-    "audio.convert.*": "audioconvert/libspa-audioconvert",
+-    "support.*": "support/libspa-support"
 -  },
 -  "context.modules": [
 -    {
@@ -161,133 +83,59 @@ index 4b4e302af387..000000000000
 -      "name": "libpipewire-module-session-manager"
 -    }
 -  ],
--  "session.modules": {
--    "default": [
--      "flatpak",
--      "portal",
--      "v4l2",
--      "suspend-node",
--      "policy-node"
--    ],
--    "with-audio": [
--      "metadata",
--      "default-nodes",
--      "default-profile",
--      "default-routes",
--      "alsa-seq",
--      "alsa-monitor"
--    ],
--    "with-alsa": [
--      "with-audio"
--    ],
--    "with-jack": [
--      "with-audio"
--    ],
--    "with-pulseaudio": [
--      "with-audio",
--      "bluez5",
--      "bluez5-autoswitch",
--      "logind",
--      "restore-stream",
--      "streams-follow-default"
--    ]
--  }
+-  "filter.properties": {},
+-  "stream.properties": {}
 -}
-diff --git a/nixos/modules/services/desktops/pipewire/media-session/alsa-monitor.conf.json b/nixos/modules/services/desktops/pipewire/media-session/alsa-monitor.conf.json
+diff --git a/nixos/modules/services/desktops/pipewire/client.conf.json b/nixos/modules/services/desktops/pipewire/client.conf.json
+deleted file mode 100644
+index 71294a0e78a2..000000000000
+--- a/nixos/modules/services/desktops/pipewire/client.conf.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "context.properties": {
+-    "log.level": 0
+-  },
+-  "context.spa-libs": {
+-    "audio.convert.*": "audioconvert/libspa-audioconvert",
+-    "support.*": "support/libspa-support"
+-  },
+-  "context.modules": [
+-    {
+-      "name": "libpipewire-module-protocol-native"
+-    },
+-    {
+-      "name": "libpipewire-module-client-node"
+-    },
+-    {
+-      "name": "libpipewire-module-client-device"
+-    },
+-    {
+-      "name": "libpipewire-module-adapter"
+-    },
+-    {
+-      "name": "libpipewire-module-metadata"
+-    },
+-    {
+-      "name": "libpipewire-module-session-manager"
+-    }
+-  ],
+-  "filter.properties": {},
+-  "stream.properties": {}
+-}
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
 new file mode 100644
-index 000000000000..53fc9cc96343
+index 000000000000..284d8c394a61
 --- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/media-session/alsa-monitor.conf.json
-@@ -0,0 +1,34 @@
++++ b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
+@@ -0,0 +1,39 @@
 +{
-+  "properties": {},
-+  "rules": [
-+    {
-+      "matches": [
-+        {
-+          "device.name": "~alsa_card.*"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "api.alsa.use-acp": true,
-+          "api.acp.auto-profile": false,
-+          "api.acp.auto-port": false
-+        }
-+      }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "node.name": "~alsa_input.*"
-+        },
-+        {
-+          "node.name": "~alsa_output.*"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "node.pause-on-idle": false
-+        }
-+      }
-+    }
-+  ]
-+}
-diff --git a/nixos/modules/services/desktops/pipewire/media-session/bluez-monitor.conf.json b/nixos/modules/services/desktops/pipewire/media-session/bluez-monitor.conf.json
-new file mode 100644
-index 000000000000..6d1c23e82569
---- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/media-session/bluez-monitor.conf.json
-@@ -0,0 +1,36 @@
-+{
-+  "properties": {},
-+  "rules": [
-+    {
-+      "matches": [
-+        {
-+          "device.name": "~bluez_card.*"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "bluez5.auto-connect": [
-+            "hfp_hf",
-+            "hsp_hs",
-+            "a2dp_sink"
-+          ]
-+        }
-+      }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "node.name": "~bluez_input.*"
-+        },
-+        {
-+          "node.name": "~bluez_output.*"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "node.pause-on-idle": false
-+        }
-+      }
-+    }
-+  ]
-+}
-diff --git a/nixos/modules/services/desktops/pipewire/media-session/media-session.conf.json b/nixos/modules/services/desktops/pipewire/media-session/media-session.conf.json
-new file mode 100644
-index 000000000000..4b4e302af387
---- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/media-session/media-session.conf.json
-@@ -0,0 +1,68 @@
-+{
-+  "context.properties": {},
++  "context.properties": {
++    "log.level": 0
++  },
 +  "context.spa-libs": {
-+    "api.bluez5.*": "bluez5/libspa-bluez5",
-+    "api.alsa.*": "alsa/libspa-alsa",
-+    "api.v4l2.*": "v4l2/libspa-v4l2",
-+    "api.libcamera.*": "libcamera/libspa-libcamera"
++    "audio.convert.*": "audioconvert/libspa-audioconvert",
++    "support.*": "support/libspa-support"
 +  },
 +  "context.modules": [
 +    {
@@ -317,342 +165,651 @@ index 000000000000..4b4e302af387
 +      "name": "libpipewire-module-session-manager"
 +    }
 +  ],
-+  "session.modules": {
-+    "default": [
-+      "flatpak",
-+      "portal",
-+      "v4l2",
-+      "suspend-node",
-+      "policy-node"
-+    ],
-+    "with-audio": [
-+      "metadata",
-+      "default-nodes",
-+      "default-profile",
-+      "default-routes",
-+      "alsa-seq",
-+      "alsa-monitor"
-+    ],
-+    "with-alsa": [
-+      "with-audio"
-+    ],
-+    "with-jack": [
-+      "with-audio"
-+    ],
-+    "with-pulseaudio": [
-+      "with-audio",
-+      "bluez5",
-+      "bluez5-autoswitch",
-+      "logind",
-+      "restore-stream",
-+      "streams-follow-default"
-+    ]
-+  }
++  "filter.properties": {},
++  "stream.properties": {}
 +}
-diff --git a/nixos/modules/services/desktops/pipewire/media-session/v4l2-monitor.conf.json b/nixos/modules/services/desktops/pipewire/media-session/v4l2-monitor.conf.json
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/client.conf.json b/nixos/modules/services/desktops/pipewire/daemon/client.conf.json
 new file mode 100644
-index 000000000000..b08cba1b604b
+index 000000000000..71294a0e78a2
 --- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/media-session/v4l2-monitor.conf.json
-@@ -0,0 +1,30 @@
++++ b/nixos/modules/services/desktops/pipewire/daemon/client.conf.json
+@@ -0,0 +1,31 @@
 +{
-+  "properties": {},
-+  "rules": [
++  "context.properties": {
++    "log.level": 0
++  },
++  "context.spa-libs": {
++    "audio.convert.*": "audioconvert/libspa-audioconvert",
++    "support.*": "support/libspa-support"
++  },
++  "context.modules": [
++    {
++      "name": "libpipewire-module-protocol-native"
++    },
++    {
++      "name": "libpipewire-module-client-node"
++    },
++    {
++      "name": "libpipewire-module-client-device"
++    },
++    {
++      "name": "libpipewire-module-adapter"
++    },
++    {
++      "name": "libpipewire-module-metadata"
++    },
++    {
++      "name": "libpipewire-module-session-manager"
++    }
++  ],
++  "filter.properties": {},
++  "stream.properties": {}
++}
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
+new file mode 100644
+index 000000000000..128178bfa027
+--- /dev/null
++++ b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
+@@ -0,0 +1,38 @@
++{
++  "context.properties": {
++    "log.level": 0
++  },
++  "context.spa-libs": {
++    "support.*": "support/libspa-support"
++  },
++  "context.modules": [
++    {
++      "name": "libpipewire-module-rt",
++      "args": {},
++      "flags": [
++        "ifexists",
++        "nofail"
++      ]
++    },
++    {
++      "name": "libpipewire-module-protocol-native"
++    },
++    {
++      "name": "libpipewire-module-client-node"
++    },
++    {
++      "name": "libpipewire-module-metadata"
++    }
++  ],
++  "jack.properties": {},
++  "jack.rules": [
 +    {
 +      "matches": [
-+        {
-+          "device.name": "~v4l2_device.*"
-+        }
++        {}
 +      ],
 +      "actions": {
 +        "update-props": {}
 +      }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "node.name": "~v4l2_input.*"
-+        },
-+        {
-+          "node.name": "~v4l2_output.*"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "node.pause-on-idle": false
-+        }
-+      }
 +    }
 +  ]
 +}
-diff --git a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
-index 17a2d49bb1f3..8fec8b06fc8d 100644
---- a/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
-+++ b/nixos/modules/services/desktops/pipewire/pipewire-media-session.nix
-@@ -13,10 +13,10 @@ let
-   # Use upstream config files passed through spa-json-dump as the base
-   # Patched here as necessary for them to work with this module
-   defaults = {
--    alsa-monitor = (builtins.fromJSON (builtins.readFile ./alsa-monitor.conf.json));
--    bluez-monitor = (builtins.fromJSON (builtins.readFile ./bluez-monitor.conf.json));
--    media-session = (builtins.fromJSON (builtins.readFile ./media-session.conf.json));
--    v4l2-monitor = (builtins.fromJSON (builtins.readFile ./v4l2-monitor.conf.json));
-+    alsa-monitor = (builtins.fromJSON (builtins.readFile ./media-session/alsa-monitor.conf.json));
-+    bluez-monitor = (builtins.fromJSON (builtins.readFile ./media-session/bluez-monitor.conf.json));
-+    media-session = (builtins.fromJSON (builtins.readFile ./media-session/media-session.conf.json));
-+    v4l2-monitor = (builtins.fromJSON (builtins.readFile ./media-session/v4l2-monitor.conf.json));
-   };
- 
-   configs = {
-@@ -43,8 +43,8 @@ in {
- 
-       package = mkOption {
-         type = types.package;
--        default = pkgs.pipewire.mediaSession;
--        example = literalExample "pkgs.pipewire.mediaSession";
-+        default = pkgs.pipewire-media-session;
-+        defaultText = literalExpression "pkgs.pipewire-media-session";
-         description = ''
-           The pipewire-media-session derivation to use.
-         '';
-@@ -55,7 +55,7 @@ in {
-           type = json.type;
-           description = ''
-             Configuration for the media session core. For details see
--            https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/${cfg.package.version}/src/daemon/media-session.d/media-session.conf
-+            https://gitlab.freedesktop.org/pipewire/media-session/-/blob/${cfg.package.version}/src/daemon/media-session.d/media-session.conf
-           '';
-           default = {};
-         };
-@@ -64,7 +64,7 @@ in {
-           type = json.type;
-           description = ''
-             Configuration for the alsa monitor. For details see
--            https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/${cfg.package.version}/src/daemon/media-session.d/alsa-monitor.conf
-+            https://gitlab.freedesktop.org/pipewire/media-session/-/blob/${cfg.package.version}/src/daemon/media-session.d/alsa-monitor.conf
-           '';
-           default = {};
-         };
-@@ -73,7 +73,7 @@ in {
-           type = json.type;
-           description = ''
-             Configuration for the bluez5 monitor. For details see
--            https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/${cfg.package.version}/src/daemon/media-session.d/bluez-monitor.conf
-+            https://gitlab.freedesktop.org/pipewire/media-session/-/blob/${cfg.package.version}/src/daemon/media-session.d/bluez-monitor.conf
-           '';
-           default = {};
-         };
-@@ -82,7 +82,7 @@ in {
-           type = json.type;
-           description = ''
-             Configuration for the V4L2 monitor. For details see
--            https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/${cfg.package.version}/src/daemon/media-session.d/v4l2-monitor.conf
-+            https://gitlab.freedesktop.org/pipewire/media-session/-/blob/${cfg.package.version}/src/daemon/media-session.d/v4l2-monitor.conf
-           '';
-           default = {};
-         };
-diff --git a/nixos/modules/services/desktops/pipewire/v4l2-monitor.conf.json b/nixos/modules/services/desktops/pipewire/v4l2-monitor.conf.json
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
+new file mode 100644
+index 000000000000..3ed994f11145
+--- /dev/null
++++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
+@@ -0,0 +1,42 @@
++{
++  "context.properties": {},
++  "context.spa-libs": {
++    "audio.convert.*": "audioconvert/libspa-audioconvert",
++    "support.*": "support/libspa-support"
++  },
++  "context.modules": [
++    {
++      "name": "libpipewire-module-rtkit",
++      "args": {},
++      "flags": [
++        "ifexists",
++        "nofail"
++      ]
++    },
++    {
++      "name": "libpipewire-module-protocol-native"
++    },
++    {
++      "name": "libpipewire-module-client-node"
++    },
++    {
++      "name": "libpipewire-module-adapter"
++    },
++    {
++      "name": "libpipewire-module-metadata"
++    },
++    {
++      "name": "libpipewire-module-protocol-pulse",
++      "args": {
++        "server.address": [
++          "unix:native"
++        ],
++        "vm.overrides": {
++          "pulse.min.quantum": "1024/48000"
++        }
++      }
++    }
++  ],
++  "context.exec": [],
++  "stream.properties": {}
++}
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
+new file mode 100644
+index 000000000000..a923ab4db235
+--- /dev/null
++++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
+@@ -0,0 +1,93 @@
++{
++  "context.properties": {
++    "link.max-buffers": 16,
++    "core.daemon": true,
++    "core.name": "pipewire-0",
++    "vm.overrides": {
++      "default.clock.min-quantum": 1024
++    }
++  },
++  "context.spa-libs": {
++    "audio.convert.*": "audioconvert/libspa-audioconvert",
++    "api.alsa.*": "alsa/libspa-alsa",
++    "api.v4l2.*": "v4l2/libspa-v4l2",
++    "api.libcamera.*": "libcamera/libspa-libcamera",
++    "api.bluez5.*": "bluez5/libspa-bluez5",
++    "api.vulkan.*": "vulkan/libspa-vulkan",
++    "api.jack.*": "jack/libspa-jack",
++    "support.*": "support/libspa-support"
++  },
++  "context.modules": [
++    {
++      "name": "libpipewire-module-rtkit",
++      "args": {},
++      "flags": [
++        "ifexists",
++        "nofail"
++      ]
++    },
++    {
++      "name": "libpipewire-module-protocol-native"
++    },
++    {
++      "name": "libpipewire-module-profiler"
++    },
++    {
++      "name": "libpipewire-module-metadata"
++    },
++    {
++      "name": "libpipewire-module-spa-device-factory"
++    },
++    {
++      "name": "libpipewire-module-spa-node-factory"
++    },
++    {
++      "name": "libpipewire-module-client-node"
++    },
++    {
++      "name": "libpipewire-module-client-device"
++    },
++    {
++      "name": "libpipewire-module-portal",
++      "flags": [
++        "ifexists",
++        "nofail"
++      ]
++    },
++    {
++      "name": "libpipewire-module-access",
++      "args": {}
++    },
++    {
++      "name": "libpipewire-module-adapter"
++    },
++    {
++      "name": "libpipewire-module-link-factory"
++    },
++    {
++      "name": "libpipewire-module-session-manager"
++    }
++  ],
++  "context.objects": [
++    {
++      "factory": "spa-node-factory",
++      "args": {
++        "factory.name": "support.node.driver",
++        "node.name": "Dummy-Driver",
++        "node.group": "pipewire.dummy",
++        "priority.driver": 20000
++      }
++    },
++    {
++      "factory": "spa-node-factory",
++      "args": {
++        "factory.name": "support.node.driver",
++        "node.name": "Freewheel-Driver",
++        "priority.driver": 19000,
++        "node.group": "pipewire.freewheel",
++        "node.freewheel": true
++      }
++    }
++  ],
++  "context.exec": []
++}
+diff --git a/nixos/modules/services/desktops/pipewire/jack.conf.json b/nixos/modules/services/desktops/pipewire/jack.conf.json
 deleted file mode 100644
-index b08cba1b604b..000000000000
---- a/nixos/modules/services/desktops/pipewire/v4l2-monitor.conf.json
+index 128178bfa027..000000000000
+--- a/nixos/modules/services/desktops/pipewire/jack.conf.json
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,38 +0,0 @@
 -{
--  "properties": {},
--  "rules": [
+-  "context.properties": {
+-    "log.level": 0
+-  },
+-  "context.spa-libs": {
+-    "support.*": "support/libspa-support"
+-  },
+-  "context.modules": [
+-    {
+-      "name": "libpipewire-module-rt",
+-      "args": {},
+-      "flags": [
+-        "ifexists",
+-        "nofail"
+-      ]
+-    },
+-    {
+-      "name": "libpipewire-module-protocol-native"
+-    },
+-    {
+-      "name": "libpipewire-module-client-node"
+-    },
+-    {
+-      "name": "libpipewire-module-metadata"
+-    }
+-  ],
+-  "jack.properties": {},
+-  "jack.rules": [
 -    {
 -      "matches": [
--        {
--          "device.name": "~v4l2_device.*"
--        }
+-        {}
 -      ],
 -      "actions": {
 -        "update-props": {}
 -      }
--    },
--    {
--      "matches": [
--        {
--          "node.name": "~v4l2_input.*"
--        },
--        {
--          "node.name": "~v4l2_output.*"
--        }
--      ],
--      "actions": {
--        "update-props": {
--          "node.pause-on-idle": false
--        }
--      }
 -    }
 -  ]
 -}
-diff --git a/pkgs/development/libraries/pipewire/media-session.nix b/pkgs/development/libraries/pipewire/media-session.nix
-new file mode 100644
-index 000000000000..37daffe5c88a
---- /dev/null
-+++ b/pkgs/development/libraries/pipewire/media-session.nix
-@@ -0,0 +1,93 @@
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, doxygen
-+, graphviz
-+, systemd
-+, pipewire
-+, glib
-+, dbus
-+, alsa-lib
-+, callPackage
-+}:
-+
-+let
-+  mesonEnable = b: if b then "enabled" else "disabled";
-+  mesonList = l: "[" + lib.concatStringsSep "," l + "]";
-+
-+  self = stdenv.mkDerivation rec {
-+    pname = "pipewire-media-session";
-+    version = "0.4.0";
-+
-+    src = fetchFromGitLab {
-+      domain = "gitlab.freedesktop.org";
-+      owner = "pipewire";
-+      repo = "media-session";
-+      rev = version;
-+      sha256 = "sha256-zhOvBlG7DuQkJ+ZZBhBhfKwk+bbLljpt3w4JlK3cJLk=";
-+    };
-+
-+    nativeBuildInputs = [
-+      doxygen
-+      graphviz
-+      meson
-+      ninja
-+      pkg-config
-+    ];
-+
-+    buildInputs = [
-+      alsa-lib
-+      dbus
-+      glib
-+      pipewire
-+      systemd
-+    ];
-+
-+    mesonFlags = [
-+      "-Ddocs=enabled"
-+      # We generate these empty files from the nixos module, don't bother installing them
-+      "-Dwith-module-sets=[]"
-+    ];
-+
-+    postUnpack = ''
-+      patchShebangs source/doc/input-filter-h.sh
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire-pulse.conf.json b/nixos/modules/services/desktops/pipewire/pipewire-pulse.conf.json
+deleted file mode 100644
+index 3ed994f11145..000000000000
+--- a/nixos/modules/services/desktops/pipewire/pipewire-pulse.conf.json
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  "context.properties": {},
+-  "context.spa-libs": {
+-    "audio.convert.*": "audioconvert/libspa-audioconvert",
+-    "support.*": "support/libspa-support"
+-  },
+-  "context.modules": [
+-    {
+-      "name": "libpipewire-module-rtkit",
+-      "args": {},
+-      "flags": [
+-        "ifexists",
+-        "nofail"
+-      ]
+-    },
+-    {
+-      "name": "libpipewire-module-protocol-native"
+-    },
+-    {
+-      "name": "libpipewire-module-client-node"
+-    },
+-    {
+-      "name": "libpipewire-module-adapter"
+-    },
+-    {
+-      "name": "libpipewire-module-metadata"
+-    },
+-    {
+-      "name": "libpipewire-module-protocol-pulse",
+-      "args": {
+-        "server.address": [
+-          "unix:native"
+-        ],
+-        "vm.overrides": {
+-          "pulse.min.quantum": "1024/48000"
+-        }
+-      }
+-    }
+-  ],
+-  "context.exec": [],
+-  "stream.properties": {}
+-}
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.conf.json b/nixos/modules/services/desktops/pipewire/pipewire.conf.json
+deleted file mode 100644
+index a923ab4db235..000000000000
+--- a/nixos/modules/services/desktops/pipewire/pipewire.conf.json
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{
+-  "context.properties": {
+-    "link.max-buffers": 16,
+-    "core.daemon": true,
+-    "core.name": "pipewire-0",
+-    "vm.overrides": {
+-      "default.clock.min-quantum": 1024
+-    }
+-  },
+-  "context.spa-libs": {
+-    "audio.convert.*": "audioconvert/libspa-audioconvert",
+-    "api.alsa.*": "alsa/libspa-alsa",
+-    "api.v4l2.*": "v4l2/libspa-v4l2",
+-    "api.libcamera.*": "libcamera/libspa-libcamera",
+-    "api.bluez5.*": "bluez5/libspa-bluez5",
+-    "api.vulkan.*": "vulkan/libspa-vulkan",
+-    "api.jack.*": "jack/libspa-jack",
+-    "support.*": "support/libspa-support"
+-  },
+-  "context.modules": [
+-    {
+-      "name": "libpipewire-module-rtkit",
+-      "args": {},
+-      "flags": [
+-        "ifexists",
+-        "nofail"
+-      ]
+-    },
+-    {
+-      "name": "libpipewire-module-protocol-native"
+-    },
+-    {
+-      "name": "libpipewire-module-profiler"
+-    },
+-    {
+-      "name": "libpipewire-module-metadata"
+-    },
+-    {
+-      "name": "libpipewire-module-spa-device-factory"
+-    },
+-    {
+-      "name": "libpipewire-module-spa-node-factory"
+-    },
+-    {
+-      "name": "libpipewire-module-client-node"
+-    },
+-    {
+-      "name": "libpipewire-module-client-device"
+-    },
+-    {
+-      "name": "libpipewire-module-portal",
+-      "flags": [
+-        "ifexists",
+-        "nofail"
+-      ]
+-    },
+-    {
+-      "name": "libpipewire-module-access",
+-      "args": {}
+-    },
+-    {
+-      "name": "libpipewire-module-adapter"
+-    },
+-    {
+-      "name": "libpipewire-module-link-factory"
+-    },
+-    {
+-      "name": "libpipewire-module-session-manager"
+-    }
+-  ],
+-  "context.objects": [
+-    {
+-      "factory": "spa-node-factory",
+-      "args": {
+-        "factory.name": "support.node.driver",
+-        "node.name": "Dummy-Driver",
+-        "node.group": "pipewire.dummy",
+-        "priority.driver": 20000
+-      }
+-    },
+-    {
+-      "factory": "spa-node-factory",
+-      "args": {
+-        "factory.name": "support.node.driver",
+-        "node.name": "Freewheel-Driver",
+-        "priority.driver": 19000,
+-        "node.group": "pipewire.freewheel",
+-        "node.freewheel": true
+-      }
+-    }
+-  ],
+-  "context.exec": []
+-}
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index bc75aa2717a9..fb5a27a50d64 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -22,12 +22,11 @@ let
+   # Use upstream config files passed through spa-json-dump as the base
+   # Patched here as necessary for them to work with this module
+   defaults = {
+-    client = builtins.fromJSON (builtins.readFile ./client.conf.json);
+-    client-rt = builtins.fromJSON (builtins.readFile ./client-rt.conf.json);
+-    jack = builtins.fromJSON (builtins.readFile ./jack.conf.json);
+-    # Remove session manager invocation from the upstream generated file, it points to the wrong path
+-    pipewire = builtins.fromJSON (builtins.readFile ./pipewire.conf.json);
+-    pipewire-pulse = builtins.fromJSON (builtins.readFile ./pipewire-pulse.conf.json);
++    client = builtins.fromJSON (builtins.readFile ./daemon/client.conf.json);
++    client-rt = builtins.fromJSON (builtins.readFile ./daemon/client-rt.conf.json);
++    jack = builtins.fromJSON (builtins.readFile ./daemon/jack.conf.json);
++    pipewire = builtins.fromJSON (builtins.readFile ./daemon/pipewire.conf.json);
++    pipewire-pulse = builtins.fromJSON (builtins.readFile ./daemon/pipewire-pulse.conf.json);
+   };
+ 
+   configs = {
+diff --git a/pkgs/development/libraries/pipewire/0050-pipewire-pulse-path.patch b/pkgs/development/libraries/pipewire/0050-pipewire-pulse-path.patch
+index fd7d031ee0fe..84238bf6e5aa 100644
+--- a/pkgs/development/libraries/pipewire/0050-pipewire-pulse-path.patch
++++ b/pkgs/development/libraries/pipewire/0050-pipewire-pulse-path.patch
+@@ -1,8 +1,8 @@
+ diff --git a/meson_options.txt b/meson_options.txt
+-index 66791f3a..93b5e2a9 100644
++index 71c2e35e9..a0f380c04 100644
+ --- a/meson_options.txt
+ +++ b/meson_options.txt
+-@@ -172,6 +172,9 @@ option('udev',
++@@ -176,6 +176,9 @@ option('udev',
+  option('udevrulesdir',
+         type : 'string',
+         description : 'Directory for udev rules (defaults to /lib/udev/rules.d)')
+@@ -13,7 +13,7 @@ index 66791f3a..93b5e2a9 100644
+         type : 'string',
+         description : 'Directory for user systemd units (defaults to /usr/lib/systemd/user)')
+ diff --git a/src/daemon/systemd/user/meson.build b/src/daemon/systemd/user/meson.build
+-index aa30a86f..1edebb2d 100644
++index 5bd134537..5a3ca9ed5 100644
+ --- a/src/daemon/systemd/user/meson.build
+ +++ b/src/daemon/systemd/user/meson.build
+ @@ -9,7 +9,7 @@ install_data(
+@@ -22,6 +22,6 @@ index aa30a86f..1edebb2d 100644
+  systemd_config.set('PW_BINARY', pipewire_bindir / 'pipewire')
+ -systemd_config.set('PW_PULSE_BINARY', pipewire_bindir / 'pipewire-pulse')
+ +systemd_config.set('PW_PULSE_BINARY', get_option('pipewire_pulse_prefix') / 'bin/pipewire-pulse')
+- systemd_config.set('PW_MEDIA_SESSION_BINARY', pipewire_bindir / 'pipewire-media-session')
+  
+  configure_file(input : 'pipewire.service.in',
++                output : 'pipewire.service',
+diff --git a/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch b/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
+deleted file mode 100644
+index 8290aec5dfc4..000000000000
+--- a/pkgs/development/libraries/pipewire/0055-pipewire-media-session-path.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git a/meson_options.txt b/meson_options.txt
+-index 93b5e2a9..1b915ac3 100644
+---- a/meson_options.txt
+-+++ b/meson_options.txt
+-@@ -200,3 +200,6 @@ option('media-session',
+-        type: 'feature',
+-        value: 'auto')
+-+option('media-session-prefix',
+-+       description: 'Install directory for pipewire-media-session and its support files',
+-+       type: 'string')
+- option('session-managers',
+-diff --git a/src/daemon/systemd/user/meson.build b/src/daemon/systemd/user/meson.build
+-index 1edebb2d..251270eb 100644
+---- a/src/daemon/systemd/user/meson.build
+-+++ b/src/daemon/systemd/user/meson.build
+-@@ -10,7 +10,7 @@ install_data(
+- systemd_config = configuration_data()
+- systemd_config.set('PW_BINARY', pipewire_bindir / 'pipewire')
+- systemd_config.set('PW_PULSE_BINARY', get_option('pipewire_pulse_prefix') / 'bin/pipewire-pulse')
+--systemd_config.set('PW_MEDIA_SESSION_BINARY', pipewire_bindir / 'pipewire-media-session')
+-+systemd_config.set('PW_MEDIA_SESSION_BINARY', get_option('media-session-prefix') / 'bin/pipewire-media-session')
+- 
+- configure_file(input : 'pipewire.service.in',
+-                output : 'pipewire.service',
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 86a3517ba54d..8070222b9e1d 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
++, fetchpatch
+ , removeReferencesTo
+ , python3
+ , meson
+@@ -59,7 +60,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.38";
++    version = "0.3.39";
+ 
+     outputs = [
+       "out"
+@@ -69,7 +70,6 @@ let
+       "dev"
+       "doc"
+       "man"
+-      "mediaSession"
+       "installedTests"
+     ];
+ 
+@@ -78,7 +78,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-QENz4MVyKuPJynA+NBdmKa6g1GrcRg9vzXLJ1/i3VJU=";
++      sha256 = "sha256-peTS1+NuQxZg1rrv8DrnJW5BR9yReleqooIwhZWHLjM=";
+     };
+ 
+     patches = [
+@@ -86,8 +86,6 @@ let
+       ./0040-alsa-profiles-use-libdir.patch
+       # Change the path of the pipewire-pulse binary in the service definition.
+       ./0050-pipewire-pulse-path.patch
+-      # Change the path of the pipewire-media-session binary in the service definition.
+-      ./0055-pipewire-media-session-path.patch
+       # Move installed tests into their own output.
+       ./0070-installed-tests-path.patch
+       # Add option for changing the config install directory
+@@ -96,6 +94,12 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
++      # Fix compilation on some architectures
++      # XXX: REMOVE ON NEXT RELEASE
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/651f0decea5f83730c271e9bed03cdd0048fcd49.diff";
++        sha256 = "1bmpi5qn750mcspaw7m57ww0503sl9781jswqby4gr0f7c5wmqvj";
++      })
+     ];
+ 
+     nativeBuildInputs = [
+@@ -136,7 +140,6 @@ let
+       "-Dinstalled_tests=enabled"
+       "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+       "-Dpipewire_pulse_prefix=${placeholder "pulse"}"
+-      "-Dmedia-session-prefix=${placeholder "mediaSession"}"
+       "-Dlibjack-path=${placeholder "jack"}/lib"
+       "-Dlibcamera=disabled"
+       "-Droc=disabled"
+@@ -151,7 +154,8 @@ let
+       "-Dbluez5-backend-hsphfpd=${mesonEnable hsphfpdSupport}"
+       "-Dsysconfdir=/etc"
+       "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
+-      "-Dsession-managers=${mesonList (lib.optional withMediaSession "media-session")}"
++      "-Dsession-managers="
++      "-Dvulkan=enabled"
+     ];
+ 
+     FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
+@@ -160,29 +164,20 @@ let
+ 
+     postUnpack = ''
+       patchShebangs source/doc/strip-static.sh
 +      patchShebangs source/doc/input-filter.sh
-+    '';
-+
-+    postInstall = ''
++      patchShebangs source/doc/input-filter-h.sh
+       patchShebangs source/spa/tests/gen-cpp-test.py
+     '';
+ 
+     postInstall = ''
+-      pushd $lib/share
+-      mkdir -p $out/nix-support/etc/pipewire
+-      for f in pipewire/*.conf; do
 +      mkdir $out/nix-support
-+      cd $out/share/pipewire/media-session.d
++      pushd $lib/share/pipewire
 +      for f in *.conf; do
-+        echo "Generating JSON from $f"
-+        ${pipewire}/bin/spa-json-dump "$f" > "$out/nix-support/$f.json"
-+      done
-+    '';
-+
-+    passthru = {
-+      tests = {
+         echo "Generating JSON from $f"
+-        $out/bin/spa-json-dump "$f" > "$out/nix-support/etc/$f.json"
+-      done
+-
+-      mkdir -p $mediaSession/nix-support/etc/pipewire/media-session.d
+-      for f in pipewire/media-session.d/*.conf; do
+-        echo "Generating JSON from $f"
+-        $out/bin/spa-json-dump "$f" > "$mediaSession/nix-support/etc/$f.json"
++        $out/bin/spa-json-dump "$f" > "$out/nix-support/$f.json"
+       done
+       popd
+ 
+-      moveToOutput "share/pipewire/media-session.d/*.conf" "$mediaSession"
+-      moveToOutput "share/systemd/user/pipewire-media-session.*" "$mediaSession"
+-      moveToOutput "lib/systemd/user/pipewire-media-session.*" "$mediaSession"
+-      moveToOutput "bin/pipewire-media-session" "$mediaSession"
+-
+       moveToOutput "share/systemd/user/pipewire-pulse.*" "$pulse"
+       moveToOutput "lib/systemd/user/pipewire-pulse.*" "$pulse"
+       moveToOutput "bin/pipewire-pulse" "$pulse"
+@@ -194,21 +189,14 @@ let
+         installedTests = nixosTests.installed-tests.pipewire;
+ 
+         # This ensures that all the paths used by the NixOS module are found.
+-        test-paths = callPackage ./test-paths.nix {
 +        test-paths = callPackage ./test-paths.nix { package = self; } {
-+          paths-out = [
-+            "nix-support/alsa-monitor.conf.json"
-+            "nix-support/bluez-monitor.conf.json"
-+            "nix-support/media-session.conf.json"
-+            "nix-support/v4l2-monitor.conf.json"
-+          ];
-+          paths-lib = [];
-+        };
-+      };
-+    };
-+
-+    meta = with lib; {
-+      description = "Example session manager for PipeWire";
-+      homepage = "https://pipewire.org";
-+      license = licenses.mit;
-+      platforms = platforms.linux;
-+      maintainers = with maintainers; [ jtojnar kranzes ];
-+    };
-+  };
-+
-+in
-+self
-diff --git a/pkgs/development/libraries/pipewire/test-paths.nix b/pkgs/development/libraries/pipewire/test-paths.nix
-index 939b79686e3f..1e3e5fef3a6e 100644
---- a/pkgs/development/libraries/pipewire/test-paths.nix
-+++ b/pkgs/development/libraries/pipewire/test-paths.nix
-@@ -1,4 +1,4 @@
--{ lib, runCommand, pipewire, paths-out, paths-lib, paths-out-media-session }:
-+{ lib, runCommand, package, paths-out, paths-lib }:
- 
- let
-   check-path = output: path: ''
-@@ -14,9 +14,8 @@ let
- in runCommand "pipewire-test-paths" { } ''
-   touch $out
- 
--  ${check-output pipewire.mediaSession paths-out-media-session}
--  ${check-output pipewire.lib paths-lib}
--  ${check-output pipewire paths-out}
-+  ${check-output package.lib paths-lib}
-+  ${check-output package paths-out}
- 
-   if [[ -n "$error" ]]; then
-     exit 1
-diff --git a/pkgs/development/libraries/pipewire/update.sh b/pkgs/development/libraries/pipewire/update.sh
-index 6d0088c206cb..9fc466276672 100755
---- a/pkgs/development/libraries/pipewire/update.sh
-+++ b/pkgs/development/libraries/pipewire/update.sh
-@@ -11,14 +11,27 @@ NIXPKGS_ROOT="$(git rev-parse --show-toplevel)"
- 
- cd "$NIXPKGS_ROOT"
- nix-update pipewire
--outputs=$(nix-build . -A pipewire -A pipewire.mediaSession)
-+outputs=$(nix-build . -A pipewire)
- for p in $outputs; do
--    conf_files=$(find "$p/nix-support/etc/pipewire/" -name '*.conf.json')
-+    conf_files=$(find "$p/nix-support/" -name '*.conf.json')
-     for c in $conf_files; do
-         file_name=$(basename "$c")
--        if [[ ! -e "nixos/modules/services/desktops/pipewire/$file_name" ]]; then
-+        if [[ ! -e "nixos/modules/services/desktops/pipewire/daemon/$file_name" ]]; then
-             echo "New file $file_name found! Add it to the module config and passthru tests!"
-         fi
--        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/"
-+        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/daemon/"
-+    done
-+done
-+
-+nix-update pipewire-media-session
-+outputs=$(nix-build . -A pipewire-media-session)
-+for p in $outputs; do
-+    conf_files=$(find "$p/nix-support/" -name '*.conf.json')
-+    for c in $conf_files; do
-+        file_name=$(basename "$c")
-+        if [[ ! -e "nixos/modules/services/desktops/pipewire/media-session/$file_name" ]]; then
-+            echo "New file $file_name found! Add it to the module config and passthru tests!"
-+        fi
-+        install -m 0644 "$c" "nixos/modules/services/desktops/pipewire/media-session/"
-     done
- done
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 683acfa23fe0..22158b387ab8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12385,6 +12385,7 @@ in
-   pipenv = callPackage ../development/tools/pipenv {};
- 
-   pipewire = callPackage ../development/libraries/pipewire {};
-+  pipewire-media-session = callPackage ../development/libraries/pipewire/media-session.nix {};
-   pipewire_0_2 = callPackage ../development/libraries/pipewire/0.2.nix {};
- 
-   pyradio = callPackage ../applications/radio/pyradio {};
+           paths-out = [
+             "share/alsa/alsa.conf.d/50-pipewire.conf"
+-            "nix-support/etc/pipewire/client-rt.conf.json"
+-            "nix-support/etc/pipewire/client.conf.json"
+-            "nix-support/etc/pipewire/jack.conf.json"
+-            "nix-support/etc/pipewire/pipewire.conf.json"
+-            "nix-support/etc/pipewire/pipewire-pulse.conf.json"
+-          ];
+-          paths-out-media-session = [
+-            "nix-support/etc/pipewire/media-session.d/alsa-monitor.conf.json"
+-            "nix-support/etc/pipewire/media-session.d/bluez-monitor.conf.json"
+-            "nix-support/etc/pipewire/media-session.d/bluez-hardware.conf.json"
+-            "nix-support/etc/pipewire/media-session.d/media-session.conf.json"
+-            "nix-support/etc/pipewire/media-session.d/v4l2-monitor.conf.json"
++            "nix-support/client-rt.conf.json"
++            "nix-support/client.conf.json"
++            "nix-support/jack.conf.json"
++            "nix-support/pipewire.conf.json"
++            "nix-support/pipewire-pulse.conf.json"
+           ];
+           paths-lib = [
+             "lib/alsa-lib/libasound_module_pcm_pipewire.so"
