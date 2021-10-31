@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.30.5 -> 2.33.1
-Date: Sun, 31 Oct 2021 16:35:52 +0000
-Message-ID: <136763.c955746382@nixpkgs.nixlore.dev>
-In-Reply-To: <136763@nixpkgs.nixlore.dev>
-References: <136763@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_goverlay:_0.6_=E2=86=92_0.6.3?=
+Date: Sun, 31 Oct 2021 17:32:52 +0000
+Message-ID: <137011.merged.1635701572@nixpkgs.nixlore.dev>
+In-Reply-To: <137011@nixpkgs.nixlore.dev>
+References: <137011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136763#issuecomment-955746382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137011
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-other faust related packages should be updated in this pr too (probably)
+Merged into master as 50f4571c35af36ddcb1f0776ca0c683411139be4.
