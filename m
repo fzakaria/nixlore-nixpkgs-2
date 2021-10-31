@@ -1,17 +1,31 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobuilder: 1.3 -> 2.0
-Date: Sun, 31 Oct 2021 13:06:45 +0000
-Message-ID: <143623.r793706079@nixpkgs.nixlore.dev>
-In-Reply-To: <143623@nixpkgs.nixlore.dev>
-References: <143623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kaffeine: init at 2.0.18
+Date: Sun, 31 Oct 2021 13:07:13 +0000
+Message-ID: <143985.rc739808648@nixpkgs.nixlore.dev>
+In-Reply-To: <143985.patch.eec72430631c@nixpkgs.nixlore.dev>
+References: <143985@nixpkgs.nixlore.dev> <143985.patch.eec72430631c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143623#pullrequestreview-793706079
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143985#discussion_r739808648
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/kaffeine/default.nix b/pkgs/applications/video/kaffeine/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    libvlc
+> +    libX11
+> +    kidletime
+> +    qtx11extras
+> +    kdelibs4support
+> +    libXScrnSaver
+> +  ];
+> +  meta = with lib; {
 
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+```suggestion
+  ];
+
+  meta = with lib; {
+```
