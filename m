@@ -1,15 +1,26 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quaternion: 0.0.95.0 -> 0.0.95.1
-Date: Sun, 31 Oct 2021 05:03:21 +0000
-Message-ID: <143583.merged.1635656601@nixpkgs.nixlore.dev>
-In-Reply-To: <143583@nixpkgs.nixlore.dev>
-References: <143583@nixpkgs.nixlore.dev>
+Subject: Evaluation error blocking nixos-unstable
+Date: Sun, 31 Oct 2021 05:52:03 +0000
+Message-ID: <143937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143583
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143937
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44883e70cc9b40d104d3a1cbdd7b576815aa08e0.
+An eval error is failing hydra evals of nixos-unstable (trunk-combined), preventing channel updates:
+
+https://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors
+
+The last successful eval was 2 days ago, on commit 2deb07f3ac4eeb5de1c12c4ba2911a2eb1f6ed61
+
+The error is masked by a Hydra bug (https://github.com/NixOS/hydra/issues/822) so the only error message we get is
+
+```
+error: unexpected EOF reading a line
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143937
