@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] qemu: fix CVE-2021-3527, CVE-2021-3682, CVE-2021-3713
-Date: Sun, 31 Oct 2021 16:09:31 +0000
-Message-ID: <143303.merged.1635696571@nixpkgs.nixlore.dev>
-In-Reply-To: <143303@nixpkgs.nixlore.dev>
-References: <143303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jackett: 0.18.925 -> 0.19.147
+Date: Sun, 31 Oct 2021 17:17:50 +0000
+Message-ID: <143400.rc739851742@nixpkgs.nixlore.dev>
+In-Reply-To: <143400.rc738548167@nixpkgs.nixlore.dev>
+References: <143400@nixpkgs.nixlore.dev> <143400.rc738548167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143303
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143400#discussion_r739851742
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3c0f229486b1c51100a6f89d768273257817dbd1.
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,30 +1,82 @@
+> [...]
+>    meta = with lib; {
+>      description = "API Support for your favorite torrent trackers";
+>      homepage = "https://github.com/Jackett/Jackett/";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ edwtjo nyanloutre purcell ];
+> -    platforms = platforms.all;
+> +    maintainers = with maintainers; [ edwtjo nyanloutre purcell flexagoon ];
+> +    platforms = with platforms; [ "x86_64-linux" "aarch64-linux" "armv7a-linux" "armv7l-linux" "x86_64-darwin" ];
+
+@SuperSandro2000
