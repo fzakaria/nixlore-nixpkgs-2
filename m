@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python39Packages.lammps-cython: normalise name; python aliases
-Date: Sun, 31 Oct 2021 13:34:16 +0000
-Message-ID: <143998.c955702204@nixpkgs.nixlore.dev>
-In-Reply-To: <143998@nixpkgs.nixlore.dev>
-References: <143998@nixpkgs.nixlore.dev>
+Subject: Re: [invalid] Update default gcc from 10 to 11
+Date: Sun, 31 Oct 2021 13:37:01 +0000
+Message-ID: <143950.c955702657@nixpkgs.nixlore.dev>
+In-Reply-To: <143950@nixpkgs.nixlore.dev>
+References: <143950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143998#issuecomment-955702204
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143950#issuecomment-955702657
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143998` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.python-mimeparse
-- python39Packages.python-mimeparse
+I'd probably involve them e.g. in case it seemed that an update of the package would be the best solution.
