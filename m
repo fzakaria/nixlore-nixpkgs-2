@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pulsectl-asyncio: init at 0.2.0
-Date: Sun, 31 Oct 2021 13:21:45 +0000
-Message-ID: <143906.r793706983@nixpkgs.nixlore.dev>
-In-Reply-To: <143906@nixpkgs.nixlore.dev>
-References: <143906@nixpkgs.nixlore.dev>
+Subject: Re: `doctest` will fail the build with gcc-11: error: variable 'bla2' set but not used
+Date: Sun, 31 Oct 2021 13:21:48 +0000
+Message-ID: <143965.c955699948@nixpkgs.nixlore.dev>
+In-Reply-To: <143965@nixpkgs.nixlore.dev>
+References: <143965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143906#pullrequestreview-793706983
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143965#issuecomment-955699948
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closing as INVALID.
