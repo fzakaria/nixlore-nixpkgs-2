@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] libselinux: fix cross-compilation from x86_32
-Date: Sun, 31 Oct 2021 00:00:50 +0000
-Message-ID: <143914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libselinux: fix cross-compilation from x86_32
+Date: Sun, 31 Oct 2021 00:00:51 +0000
+Message-ID: <143914.patch.e6ca3a37f13a@nixpkgs.nixlore.dev>
+In-Reply-To: <143914@nixpkgs.nixlore.dev>
+References: <143914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143914/commits/e6ca3a37f13ab997bf66e3f00af01ee9851ba00e
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,19 @@ libselinux incorrectly initializes the host platform's arch using uname -m,
 which actually returns the build platform's arch. This results in an invalid
 compile flag (-mno-tls-direct-seg-refs) when compiling from x86_32.
 So we need to set the host arch variable explicitly.
-
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/143903 (cc @dwf)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143914
-base-commit: f0bb568b74c4a5fe2b897286fe05c10a9b929075
+ pkgs/os-specific/linux/libselinux/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
+index fbf7e4bd995a..fcea787ed79c 100644
+--- a/pkgs/os-specific/linux/libselinux/default.nix
++++ b/pkgs/os-specific/linux/libselinux/default.nix
+@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
+     "SHLIBDIR=$(out)/lib"
+ 
+     "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
++    "ARCH=${stdenv.hostPlatform.linuxArch}"
+   ] ++ optionals enablePython [
+     "PYTHON=${python3.pythonForBuild.interpreter}"
+     "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
