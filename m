@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Sun, 31 Oct 2021 19:41:22 +0000
-Message-ID: <143981.rc739867378@nixpkgs.nixlore.dev>
-In-Reply-To: <143981.rc739812491@nixpkgs.nixlore.dev>
-References: <143981@nixpkgs.nixlore.dev> <143981.rc739812491@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 19:42:05 +0000
+Message-ID: <143981.rc739867478@nixpkgs.nixlore.dev>
+In-Reply-To: <143981.rc739812634@nixpkgs.nixlore.dev>
+References: <143981@nixpkgs.nixlore.dev> <143981.rc739812634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r739867378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r739867478
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -147,6 +147,11 @@ let
->             + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
->             + optionalString (dev.header != null) " --header=${dev.header}";
->      cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
-> +    fifo_tmp_fido_pin = "/dev/temporary_fido_pin";
+> @@ -430,9 +434,22 @@ let
+> [...]
+> +          # Dont make a fifo queue or ask for pin since no pin entry is required
+>          ''}
+>            echo "Waiting for your FIDO2 device..."
+> -          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
+> +          ${f2lopen} --salt string:$passphrase &
+> +          f2lopen_pid=$!
+> +          echo -n $fido_pin > ${fifo_tmp_fido_pin}
+> +          # Clean up after ourselves
 
-mktemp is mainly used to avoid collisions because you can always use globs to read the file anyway.
-
-> However, wouldn't mktemp create a file on-disk and not in-memory?
-
-Yes it would.
+It is very obvious that unset and rm clears up after you and obvious comments should be avoided.
