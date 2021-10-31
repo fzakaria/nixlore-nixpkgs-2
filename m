@@ -1,15 +1,15 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `perseus`: will fail the build with gcc-11: error: static assertion failed: comparison object must be invocable as const
-Date: Sun, 31 Oct 2021 13:22:25 +0000
-Message-ID: <143954.closed.1635686545@nixpkgs.nixlore.dev>
-In-Reply-To: <143954@nixpkgs.nixlore.dev>
-References: <143954@nixpkgs.nixlore.dev>
+Subject: Re: `armips` will fail the build with gcc-11: error: 'numeric_limits' is not a member of 'std'
+Date: Sun, 31 Oct 2021 13:22:29 +0000
+Message-ID: <143953.c955700080@nixpkgs.nixlore.dev>
+In-Reply-To: <143953@nixpkgs.nixlore.dev>
+References: <143953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143953#issuecomment-955700080
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as INVALID.
