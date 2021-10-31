@@ -1,35 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sedutil: 1.15.1 -> 1.20.0
-Date: Sun, 31 Oct 2021 11:26:12 +0000
-Message-ID: <143979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sedutil: 1.15.1 -> 1.20.0
+Date: Sun, 31 Oct 2021 11:26:13 +0000
+Message-ID: <143979.patch.0182d4040348@nixpkgs.nixlore.dev>
+In-Reply-To: <143979@nixpkgs.nixlore.dev>
+References: <143979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143979/commits/0182d4040348dbe481bc5e897cc504e0134fd6e3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.20.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/143979
-base-commit: 052231cf798f01507be526d8c97772a0b54b9407
+ pkgs/tools/security/sedutil/default.nix | 26 +++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/security/sedutil/default.nix b/pkgs/tools/security/sedutil/default.nix
+index 6ed4a23af1dd..cb0e367fa2cc 100644
+--- a/pkgs/tools/security/sedutil/default.nix
++++ b/pkgs/tools/security/sedutil/default.nix
+@@ -1,28 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sedutil";
+-  version = "1.15.1";
++  version = "1.20.0";
+ 
+   src = fetchFromGitHub {
+-    owner  = "Drive-Trust-Alliance";
+-    repo   = "sedutil";
+-    rev    = version;
+-    sha256 = "0zg5v27vbrzzl2vqzks91zj48z30qgcshkqkm1g8ycnhi145l0mf";
++    owner = "Drive-Trust-Alliance";
++    repo = "sedutil";
++    rev = version;
++    sha256 = "sha256-NG/7aqe48ShHWW5hW8axYWV4+zX0dBE7Wy9q58l0S3E=";
+   };
+ 
+   postPatch = ''
+     patchShebangs .
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "DTA sedutil Self encrypting drive software";
+-    homepage    = "https://www.drivetrust.com";
+-    license     = licenses.gpl3;
+-    platforms   = platforms.linux;
++    homepage = "https://www.drivetrust.com";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
+   };
+ }
