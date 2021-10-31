@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qimgv: 1.0.1 -> 1.0.2
-Date: Sun, 31 Oct 2021 23:28:47 +0000
-Message-ID: <143598.merged.1635722927@nixpkgs.nixlore.dev>
-In-Reply-To: <143598@nixpkgs.nixlore.dev>
-References: <143598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spirv-tools: 2020.2 -> 2021.3
+Date: Sun, 31 Oct 2021 23:38:50 +0000
+Message-ID: <143786.c955813502@nixpkgs.nixlore.dev>
+In-Reply-To: <143786@nixpkgs.nixlore.dev>
+References: <143786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143598
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143786#issuecomment-955813502
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 714db3b557bf98498143a4ac4d9e68f66817bec6.
+Yeah, ultimately this is on upstream for not bothering to have/use well-defined releases.
