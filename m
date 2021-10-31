@@ -1,35 +1,52 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `rapidsvn` will fail the build with `gcc-11`: error: ISO C++17 does not allow dynamic exception specifications
-Date: Sun, 31 Oct 2021 08:24:06 +0000
-Message-ID: <143949@nixpkgs.nixlore.dev>
+Subject: [invalid] Update default gcc from 10 to 11
+Date: Sun, 31 Oct 2021 08:24:16 +0000
+Message-ID: <143950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143950
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+`gcc-11` is already in `nixpkgs` as a `gcc11`  and `gcc11Stdenv` attribute, but it's not enabled by default yet. `gcc-11` has a few breaking changes that require gcc porting: https://gcc.gnu.org/gcc-11/porting_to.html. Let's track and fix them explicitly:
+
+How to test a package:
 ```
 $ nix-build -E 'with import <nixpkgs> {}; rapidsvn.override { stdenv = gcc11Stdenv; }'
-...
-In file included from client.cpp:29:
-/build/rapidsvn-0.12.1/include/svncpp/client.hpp:160:49: error: ISO C++17 does not allow dynamic exception specifications
-  160 |            const bool ignore_externals = false) throw(ClientException);
-      |                                                 ^~~~~
 ```
-Upstream already ported to `gcc-11` with https://github.com/RapidSVN/RapidSVN/commit/9571e7d5375a5acefe10d7a71c8c8a55380407c9.patch but I did not able to apply it as is as files were moved around.
+# Default standard is now GNU++17
+- [ ] rapidsvn: https://github.com/NixOS/nixpkgs/issues/143949
+- [ ] liblastfm: https://github.com/NixOS/nixpkgs/issues/143956
+- [ ] smesh: https://github.com/NixOS/nixpkgs/issues/143973
 
-### Notify maintainers
+# Warning changes break `-Werror=...`
+- [ ] edk2: https://github.com/NixOS/nixpkgs/issues/143951
+- [ ] doctest: https://github.com/NixOS/nixpkgs/issues/143965
+- [ ] openvino: https://github.com/NixOS/nixpkgs/issues/143972
 
-@viric
+# Header dependency changes
+- [ ] libbitcoin: https://github.com/NixOS/nixpkgs/issues/143952
+- [ ] armips: https://github.com/NixOS/nixpkgs/issues/143953
+- [ ] crc32c: https://github.com/NixOS/nixpkgs/issues/143957
+- [ ] faust: https://github.com/NixOS/nixpkgs/issues/143958
+- [ ] intel-graphics-compiler: https://github.com/NixOS/nixpkgs/issues/143959
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: rapidsvn
-```
+#  GCC 11 now enforces that comparison objects be invocable as const.
+- [ ] perseus: https://github.com/NixOS/nixpkgs/issues/143954
+- [ ] exempi: https://github.com/NixOS/nixpkgs/issues/143966
+
+# Ordered pointer comparison with integer
+- [ ] mimetic: https://github.com/NixOS/nixpkgs/issues/143955
+- [ ] hashdeep: https://github.com/NixOS/nixpkgs/issues/143968
+
+# Unclear
+- [ ] monkeysAudio: https://github.com/NixOS/nixpkgs/issues/143960
+- [ ] stuntrally: https://github.com/NixOS/nixpkgs/issues/143970
+
+# Explicit porting needed due to gcc version change
+- [ ] itk, c3d: https://github.com/NixOS/nixpkgs/issues/143963
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143949
+GitHub: https://github.com/NixOS/nixpkgs/issues/143950
