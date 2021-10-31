@@ -1,36 +1,41 @@
 From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] Call to pre and post check hooks
-Date: Sun, 31 Oct 2021 16:49:01 +0000
-Message-ID: <144010.patch.83ea1277bcb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] Default to fetch NFD submodules
+Date: Sun, 31 Oct 2021 16:49:02 +0000
+Message-ID: <144010.patch.c2f444376023@nixpkgs.nixlore.dev>
 In-Reply-To: <144010@nixpkgs.nixlore.dev>
 References: <144010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010/commits/83ea1277bcb642dfafd1697f6524ee65248f5ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010/commits/c2f444376023159f7cb9a4325a3ba33b1689e8aa
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ryan Burns <52847440+r-burns@users.noreply.github.com>
 ---
- pkgs/servers/nfd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/nfd/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-index 96d7e35af01f..e3f7c84b82db 100644
+index e3f7c84b82db..567b407b8117 100644
 --- a/pkgs/servers/nfd/default.nix
 +++ b/pkgs/servers/nfd/default.nix
-@@ -37,10 +37,12 @@ stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     repo = lib.toUpper pname;
+     rev = "NFD-${version}";
+     sha256 = "1l9bchj8c68r6qw4vr1kc96jgxl0vpqa2vjkvy1xmhz92sivr6gi";
+-    fetchSubmodules = withWebSocket;
++    fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ pkg-config sphinx wafHook ];
+@@ -33,7 +33,8 @@ stdenv.mkDerivation rec {
+     "--boost-includes=${boost.dev}/include"
+     "--boost-libs=${boost.out}/lib"
+     "--with-tests"
+-  ] ++ lib.optional (!withWebSocket) "--without-websocket";
++    (lib.optionalString (!withWebSocket) "--without-websocket")
++  ];
  
    doCheck = true;
    checkPhase = ''
-+    runHook preCheck
-     build/unit-tests-core
-     # build/unit-tests-daemon # 3 tests fail
-     build/unit-tests-rib
-     build/unit-tests-tools
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
