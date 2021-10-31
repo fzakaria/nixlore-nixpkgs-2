@@ -1,49 +1,41 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lib/modules: Remove a lib.flip
-Date: Sun, 31 Oct 2021 18:16:04 +0000
-Message-ID: <144022.patch.8b584158a5cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lib/modules: Fix import* comments
+Date: Sun, 31 Oct 2021 18:16:05 +0000
+Message-ID: <144022.patch.541ce53a3bfa@nixpkgs.nixlore.dev>
 In-Reply-To: <144022@nixpkgs.nixlore.dev>
 References: <144022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144022/commits/8b584158a5cf3f00ee87297030874dbe35373037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144022/commits/541ce53a3bfa9c769ce4aa755d1c452cb3bdc2dd
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In hot code, the overhead (envs, applies) can matter.
+Very confusing otherwise.
 ---
- lib/modules.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ lib/modules.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 4bbf2947bc4e..fd90c51b9425 100644
+index fd90c51b9425..99f51d22dcd1 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -13,7 +13,6 @@ let
-     elem
-     filter
-     findFirst
--    flip
-     foldl
-     foldl'
-     getAttrFromPath
-@@ -403,7 +402,7 @@ rec {
-           [{ inherit (module) file; inherit value; }]
-         ) configs;
+@@ -947,7 +947,7 @@ rec {
  
--      resultsByName = flip mapAttrs declsByName (name: decls:
-+      resultsByName = mapAttrs (name: decls:
-         # We're descending into attribute ‘name’.
-         let
-           loc = prefix ++ [name];
-@@ -424,7 +423,7 @@ rec {
-             in
-               throw "The option `${showOption loc}' in `${firstOption._file}' is a prefix of options in `${firstNonOption._file}'."
-           else
--            mergeModules' loc decls defns);
-+            mergeModules' loc decls defns) declsByName;
+   /* Use this function to import a JSON file as NixOS configuration.
  
-       matchedOptions = mapAttrs (n: v: v.matchedOptions) resultsByName;
+-     importJSON -> path -> attrs
++     modules.importJSON :: path -> attrs
+   */
+   importJSON = file: {
+     _file = file;
+@@ -956,7 +956,7 @@ rec {
  
+   /* Use this function to import a TOML file as NixOS configuration.
+ 
+-     importTOML -> path -> attrs
++     modules.importTOML :: path -> attrs
+   */
+   importTOML = file: {
+     _file = file;
