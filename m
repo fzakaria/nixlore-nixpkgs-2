@@ -1,39 +1,38 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.cifs-utils: remove
-Date: Sun, 31 Oct 2021 20:53:15 +0000
-Message-ID: <144039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.cifs-utils: remove
+Date: Sun, 31 Oct 2021 20:53:16 +0000
+Message-ID: <144039.patch.4fa7ac22c48d@nixpkgs.nixlore.dev>
+In-Reply-To: <144039@nixpkgs.nixlore.dev>
+References: <144039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144039/commits/4fa7ac22c48d78b8cbdd931adcb728289a76a1d8
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 It was broken on all counts and not included in all-tests.nix, so it was never really executed anyways.
-
-Part of https://github.com/NixOS/nixpkgs/issues/143681
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144039
-base-commit: fa62029dc2c47cc50fe82bb8d0bf2b7c193fdd83
+ nixos/tests/cifs-utils.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
+ delete mode 100644 nixos/tests/cifs-utils.nix
+
+diff --git a/nixos/tests/cifs-utils.nix b/nixos/tests/cifs-utils.nix
+deleted file mode 100644
+index 98587b10d941..000000000000
+--- a/nixos/tests/cifs-utils.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
+-  name = "cifs-utils";
+-
+-  machine = { pkgs, ... }: { environment.systemPackages = [ pkgs.cifs-utils ]; };
+-
+-  testScript = ''
+-    machine.succeed("smbinfo -h")
+-    machine.succeed("smb2-quota -h")
+-    assert "${pkgs.cifs-utils.version}" in machine.succeed("cifs.upcall -v")
+-    assert "${pkgs.cifs-utils.version}" in machine.succeed("mount.cifs -V")
+-  '';
+-})
