@@ -1,34 +1,77 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Cleanup
-Date: Sun, 31 Oct 2021 21:34:03 +0000
-Message-ID: <144042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python39Packages.audiotools: cleanup
+Date: Sun, 31 Oct 2021 21:34:04 +0000
+Message-ID: <144042.patch.205903c99288@nixpkgs.nixlore.dev>
+In-Reply-To: <144042@nixpkgs.nixlore.dev>
+References: <144042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144042/commits/205903c9928856e698a1c6660531972f6346bf63
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144042
-base-commit: 5a314fb4476bd99fa41b8a87ee9b0a2df910301f
+ .../python-modules/audiotools/default.nix         | 15 +++++++++------
+ pkgs/top-level/python-packages.nix                |  4 +++-
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/audiotools/default.nix b/pkgs/development/python-modules/audiotools/default.nix
+index a470150b9582..d008498117b6 100644
+--- a/pkgs/development/python-modules/audiotools/default.nix
++++ b/pkgs/development/python-modules/audiotools/default.nix
+@@ -2,29 +2,32 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , stdenv
+-, darwin
++, AudioToolbox
++, AudioUnit
++, CoreServices
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "audiotools";
+   version = "3.1.1";
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++  buildInputs = lib.optionals stdenv.isDarwin [
+     AudioToolbox
+     AudioUnit
+     CoreServices
+-  ]);
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "tuffy";
+     repo = "python-audio-tools";
+-    rev = "v3.1.1";
++    rev = "v${version}";
+     sha256 = "sha256-y+EiK9BktyTWowOiJvOb2YjtbPa7R62Wb5zinkyt1OM=";
+   };
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Utilities and Python modules for handling audio";
+     homepage = "http://audiotools.sourceforge.net/";
+-    license = lib.licenses.gpl2Plus;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a02dec7e1c74..319b83c1e52b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -695,7 +695,9 @@ in {
+ 
+   audioread = callPackage ../development/python-modules/audioread { };
+ 
+-  audiotools = callPackage ../development/python-modules/audiotools { };
++  audiotools = callPackage ../development/python-modules/audiotools {
++    inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox AudioUnit CoreServices;
++  };
+ 
+   augeas = callPackage ../development/python-modules/augeas {
+     inherit (pkgs) augeas;
