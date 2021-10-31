@@ -1,27 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-cpp: 0.14.0 -> 1.32.1
-Date: Sun, 31 Oct 2021 21:15:55 +0000
-Message-ID: <143693.rc739877233@nixpkgs.nixlore.dev>
-In-Reply-To: <143693.rc739870486@nixpkgs.nixlore.dev>
-References: <143693@nixpkgs.nixlore.dev> <143693.rc739870486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z & nixos/programs.z: init at 1622481819
+Date: Sun, 31 Oct 2021 21:16:05 +0000
+Message-ID: <143756.rc739877246@nixpkgs.nixlore.dev>
+In-Reply-To: <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
+References: <143756@nixpkgs.nixlore.dev> <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143693#discussion_r739877233
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143756#discussion_r739877246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/google-cloud-cpp/default.nix b/pkgs/development/libraries/google-cloud-cpp/default.nix
-> @@ -1,76 +1,88 @@
+> diff --git a/pkgs/tools/misc/z/default.nix b/pkgs/tools/misc/z/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +  '';
->  
->    postPatch = ''
-> -    sed -e 's,https://github.com/nlohmann/json/releases/download/v3.4.0/json.hpp,file://${_nlohmann_json},' \
-> -    -i cmake/DownloadNlohmannJson.cmake
-> +    sed \
-> +      -e 's,https://github.com/googleapis/googleapis/archive/${googleapisRev}.tar.gz,file://${googleapis},' \
-> +      -i external/googleapis/CMakeLists.txt
+> +
+> +      installPhase =
+> +        ''
+> +        mkdir -p $out/share/man/man1
+> +        cp z.1 $out/share/man/man1
+> +        cp z.sh $out
+> +        # ^ for use in the module
+> +        '';
 
-That's what was here before, I can change it.
+Please use installManPage and comments go before the line they are about. Then the ^ is also not required. Also We don't install anything to /. Either use /bin or /share/z/ or similar.
