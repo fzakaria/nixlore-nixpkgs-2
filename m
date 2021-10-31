@@ -1,29 +1,32 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] thunderbird: mark 78.14.0 insecure
-Date: Sun, 31 Oct 2021 06:44:31 +0000
-Message-ID: <143942.patch.5f60ed2d7c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] thunderbird: 78.x -> 91.x
+Date: Sun, 31 Oct 2021 06:44:32 +0000
+Message-ID: <143942.patch.440d437c82ac@nixpkgs.nixlore.dev>
 In-Reply-To: <143942@nixpkgs.nixlore.dev>
 References: <143942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143942/commits/5f60ed2d7c49564c3949eb7de28e7a208d8c0bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143942/commits/440d437c82acd4141cf05bdb2c6e81505ef4c85d
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+.. as we consider 78.x insecure.
 ---
- pkgs/applications/networking/mailreaders/thunderbird/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 5c566514e41a..c5c75c79ba85 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -351,5 +351,6 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = platforms.linux;
-     license = licenses.mpl20;
-+    knownVulnerabilities = ["EOL.  Firefox 78.15 fixes some vulnerabilities: https://www.mozilla.org/en-US/security/advisories/mfsa2021-44/"];
-   };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 683acfa23fe0..5e19215657fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26799,7 +26799,7 @@ in
+ 
+   thonny = callPackage ../applications/editors/thonny { };
+ 
+-  thunderbird = thunderbird-78;
++  thunderbird = thunderbird-91;
+ 
+   thunderbird-78 = callPackage ../applications/networking/mailreaders/thunderbird {
+     # Using older Rust for workaround:
