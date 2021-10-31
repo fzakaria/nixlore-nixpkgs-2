@@ -1,32 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z & nixos/programs.z: init at 1622481819
-Date: Sun, 31 Oct 2021 21:13:27 +0000
-Message-ID: <143756.rc739876961@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 21:14:26 +0000
+Message-ID: <143756.rc739877042@nixpkgs.nixlore.dev>
 In-Reply-To: <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
 References: <143756@nixpkgs.nixlore.dev> <143756.patch.0f8c463466e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143756#discussion_r739876961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143756#discussion_r739877042
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/z.nix b/nixos/modules/programs/z.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      }
-> +      // make-bool-options bool-options
-> +      // make-str-options str-options;
-> +
-> +    config =
-> +      let cfg = config.programs.z; in
-> +      { environment =
-> +          { interactiveShellInit =
+> diff --git a/pkgs/tools/misc/z/default.nix b/pkgs/tools/misc/z/default.nix
+> @@ -0,0 +1,45 @@
+> +{ fetchFromGitHub, lib, stdenv }:
+> +  stdenv.mkDerivation
+> +    { pname = "z";
+> +      version = "1622481819";
+> +      # ^ there isn't a version, so the UNIX time of the commit is used
 
 ```suggestion
-      let cfg = config.programs.z; in
-      {
-        environment = {
-          interactiveShellInit =
+{ fetchFromGitHub, lib, stdenv }:
+
+stdenv.mkDerivation {
+  pname = "z";
+  version = "unstable-XXXX-XX-XX";
 ```
+
+please fill in the iso date. We don't use unix time for such things.
