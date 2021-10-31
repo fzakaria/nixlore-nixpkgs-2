@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Sun, 31 Oct 2021 13:38:37 +0000
-Message-ID: <143981.rc739812634@nixpkgs.nixlore.dev>
-In-Reply-To: <143981.patch.b45b4b016027@nixpkgs.nixlore.dev>
-References: <143981@nixpkgs.nixlore.dev> <143981.patch.b45b4b016027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: Disallow output changes in installCheck
+Date: Sun, 31 Oct 2021 13:42:23 +0000
+Message-ID: <143862.c955703467@nixpkgs.nixlore.dev>
+In-Reply-To: <143862@nixpkgs.nixlore.dev>
+References: <143862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r739812634
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143862#issuecomment-955703467
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-> @@ -430,9 +434,22 @@ let
-> [...]
-> +          # Dont make a fifo queue or ask for pin since no pin entry is required
->          ''}
->            echo "Waiting for your FIDO2 device..."
-> -          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
-> +          ${f2lopen} --salt string:$passphrase &
-> +          f2lopen_pid=$!
-> +          echo -n $fido_pin > ${fifo_tmp_fido_pin}
-> +          # Clean up after ourselves
-
-```suggestion
-```
+@symphorien I think we should, but it's not as simple as that because we'll have to restore the permissions, as `distPhase` needs to write to outputs again. I'd like to keep it simple for now.
