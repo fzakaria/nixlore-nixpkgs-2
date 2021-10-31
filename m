@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.google-cloud-trace: 1.4.0 -> 1.5.0
-Date: Sun, 31 Oct 2021 22:58:14 +0000
-Message-ID: <143246.merged.1635721094@nixpkgs.nixlore.dev>
-In-Reply-To: <143246@nixpkgs.nixlore.dev>
-References: <143246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.google-cloud-texttospeech: 2.6.0 -> 2.7.0
+Date: Sun, 31 Oct 2021 22:58:26 +0000
+Message-ID: <143244.merged.1635721106@nixpkgs.nixlore.dev>
+In-Reply-To: <143244@nixpkgs.nixlore.dev>
+References: <143244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143244
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 862dee7db7a3f13a410be939dae2b10790bf901d.
+Merged into master as 6a2ab0654ab7bae9ef56439d1db37c4ca0660cb3.
