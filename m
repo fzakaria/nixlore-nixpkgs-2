@@ -1,37 +1,41 @@
 From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] Update pkgs/tools/networking/ndn-tools/default.nix
-Date: Sun, 31 Oct 2021 17:19:39 +0000
-Message-ID: <144012.patch.0869977774e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] Switch to pkg-config
+Date: Sun, 31 Oct 2021 17:19:40 +0000
+Message-ID: <144012.patch.35a43522f2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <144012@nixpkgs.nixlore.dev>
 References: <144012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144012/commits/0869977774e7eaab3f86a08044976c284abb2f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144012/commits/35a43522f2cc8bfbce992c1734ba35d02b64f1b9
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+`pkgconfig` is a compatibility alias to `pkg-config`
 ---
- pkgs/tools/networking/ndn-tools/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/tools/networking/ndn-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/ndn-tools/default.nix b/pkgs/tools/networking/ndn-tools/default.nix
-index 6dacbd6b4bc3..72cf46a8b161 100644
+index 72cf46a8b161..93b5ac2a9b8b 100644
 --- a/pkgs/tools/networking/ndn-tools/default.nix
 +++ b/pkgs/tools/networking/ndn-tools/default.nix
-@@ -12,12 +12,9 @@
- , libpcap
- , fetchFromGitHub
- }:
--let
-+stdenv.mkDerivation rec {
-   pname = "ndn-tools";
-   version = "0.7.1";
--in
--stdenv.mkDerivation {
--  inherit pname version;
+@@ -5,7 +5,7 @@
+ , doxygen
+ , boost
+ , sqlite
+-, pkgconfig
++, pkg-config
+ , python3
+ , python3Packages
+ , wafHook
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1q2d0v8srqjbvigr570qw6ia0d9f88aj26ccyxkzjjwwqdx3y4fy";
+   };
  
-   src = fetchFromGitHub {
-     owner = "named-data";
+-  nativeBuildInputs = [ pkgconfig wafHook doxygen python3 python3Packages.sphinx ];
++  nativeBuildInputs = [ pkg-config wafHook doxygen python3 python3Packages.sphinx ];
+   buildInputs = [ ndn-cxx boost libpcap openssl ];
+ 
+   wafConfigureFlags = [
