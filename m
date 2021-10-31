@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert backport bump
-Date: Sun, 31 Oct 2021 18:01:26 +0000
-Message-ID: <144015.merged.1635703286@nixpkgs.nixlore.dev>
-In-Reply-To: <144015@nixpkgs.nixlore.dev>
-References: <144015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixosTest:_Fix_infinite_recursion_involving_has?= =?utf-8?q?Context_testScript_whe=E2=80=A6?=
+Date: Sun, 31 Oct 2021 18:02:26 +0000
+Message-ID: <144014.c955766131@nixpkgs.nixlore.dev>
+In-Reply-To: <144014@nixpkgs.nixlore.dev>
+References: <144014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144015
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144014#issuecomment-955766131
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 322c20a56f26064be8aafe96087a7b8889871fe7.
+The tests pass locally, so that's another reason to ignore ofborg's build failures.
