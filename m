@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SHADERed: 1.4.1 -> 1.5.6
-Date: Sun, 31 Oct 2021 22:25:27 +0000
-Message-ID: <143915.merged.1635719127@nixpkgs.nixlore.dev>
-In-Reply-To: <143915@nixpkgs.nixlore.dev>
-References: <143915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lf: 25 -> 26
+Date: Sun, 31 Oct 2021 22:27:26 +0000
+Message-ID: <143817.merged.1635719246@nixpkgs.nixlore.dev>
+In-Reply-To: <143817@nixpkgs.nixlore.dev>
+References: <143817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143817
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1bbe1306e4d09567d50b8b4ab5bcfbf43743b4e.
+Merged into master as 767947fcd1c73550df7061dde17bda647ef55095.
