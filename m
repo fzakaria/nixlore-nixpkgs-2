@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
-Date: Sun, 31 Oct 2021 06:08:58 +0000
-Message-ID: <141959.rc739762394@nixpkgs.nixlore.dev>
-In-Reply-To: <141959.patch.7bfd3a845483@nixpkgs.nixlore.dev>
-References: <141959@nixpkgs.nixlore.dev> <141959.patch.7bfd3a845483@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 06:10:59 +0000
+Message-ID: <141959.rc739762569@nixpkgs.nixlore.dev>
+In-Reply-To: <141959.rc739762394@nixpkgs.nixlore.dev>
+References: <141959@nixpkgs.nixlore.dev> <141959.rc739762394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#discussion_r739762394
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959#discussion_r739762569
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-This is causing rebuilds
+The change to the makeFlags as well, I think.
