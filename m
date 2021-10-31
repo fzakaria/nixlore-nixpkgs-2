@@ -1,22 +1,37 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-option: init at 1.0
-Date: Sun, 31 Oct 2021 15:23:46 +0000
-Message-ID: <143999.rc739838212@nixpkgs.nixlore.dev>
-In-Reply-To: <143999.patch.576b42290034@nixpkgs.nixlore.dev>
-References: <143999@nixpkgs.nixlore.dev> <143999.patch.576b42290034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zeroconf: 0.36.9 -> 0.36.11
+Date: Sun, 31 Oct 2021 15:26:43 +0000
+Message-ID: <144004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143999#discussion_r739838212
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144004
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32359,6 +32359,8 @@ with pkgs;
->      (import ../../nixos/lib/make-options-doc/default.nix)
->      ({ inherit pkgs lib; } // attrs);
->  
-> +  options = callPackage ../tools/nix/options {};
+###### Motivation for this change
+Update to latest upstream release 0.36.11
 
-Not sure about his name, wouldn't it be better to call it `nixos-options-flake` or something :thinking: ?
+Change log: https://github.com/jstasiak/python-zeroconf/releases/tag/0.36.11
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144004
+base-commit: 64e6b57f3d7d9e215436f0dd1c9024db766cf637
