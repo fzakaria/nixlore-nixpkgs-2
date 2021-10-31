@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.flask-paginate: 2021.10.26 -> 2021.10.29
-Date: Sun, 31 Oct 2021 20:36:17 +0000
-Message-ID: <143893.merged.1635712577@nixpkgs.nixlore.dev>
-In-Reply-To: <143893@nixpkgs.nixlore.dev>
-References: <143893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.libretro-snes9x: init at 1.60.0.29
+Date: Sun, 31 Oct 2021 20:37:49 +0000
+Message-ID: <143891.rc739873223@nixpkgs.nixlore.dev>
+In-Reply-To: <143891.patch.020738a1fb53@nixpkgs.nixlore.dev>
+References: <143891@nixpkgs.nixlore.dev> <143891.patch.020738a1fb53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143891#discussion_r739873223
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa6d216d7632d26314dbb2725a16ed0623abb454.
+> diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+> @@ -1,7 +1,11 @@
+> -{ lib, newScope, kodi }:
+> +{ lib, newScope, kodi, libretro }:
+>  
+>  with lib;
+>  
+> +let
+> +  inherit (libretro) snes9x;
+> +in
+
+If this is only used once we might as well move it to the package.
