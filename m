@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Qt 5.15.3
-Date: Sun, 31 Oct 2021 12:52:29 +0000
-Message-ID: <143852.rc739806653@nixpkgs.nixlore.dev>
-In-Reply-To: <143852.patch.965fcab96939@nixpkgs.nixlore.dev>
-References: <143852@nixpkgs.nixlore.dev> <143852.patch.965fcab96939@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation error blocking nixos-unstable
+Date: Sun, 31 Oct 2021 12:53:55 +0000
+Message-ID: <143937.c955695193@nixpkgs.nixlore.dev>
+In-Reply-To: <143937@nixpkgs.nixlore.dev>
+References: <143937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852#discussion_r739806653
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143937#issuecomment-955695193
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/srcs/qt3d.json b/pkgs/development/libraries/qt-5/5.15/srcs/qt3d.json
-> @@ -0,0 +1,9 @@
-> +{
-> +  "url": "https://invent.kde.org/qt/qt/qt3d.git",
-> +  "rev": "7edec6e014de27b9dd03f63875c471aac606a918",
-> +  "sha256": "0qv4vhciigqd8bnqzrs7y71ls7jx1p9cal2rh78m42qgskk1ci59",
-> +  "fetchLFS": false,
-> +  "fetchSubmodules": false,
-> +  "deepClone": false,
-> +  "leaveDotGit": false
+I don't think I can do the bisection properly.  On `bffe6436` it ran relatively normally for about 80 minutes and then suddenly started to consume way too much RAM.  When I killed it, it used 16G RSS + 17G swap (compressed in zram but still).
 
-If all of those are false we could also omit them.
+Well, I could assume that these explosions only happen in `bad` cases (or that the waste is bad in itself), though it's still quite annoying.  If someone can do this with more RAM, it might work better.
