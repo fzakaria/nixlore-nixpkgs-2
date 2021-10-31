@@ -1,72 +1,41 @@
 From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] Applied revision suggestions
-Date: Sun, 31 Oct 2021 16:48:56 +0000
-Message-ID: <144010.patch.ba4354d54aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] Add fetchSubmodules
+Date: Sun, 31 Oct 2021 16:48:57 +0000
+Message-ID: <144010.patch.cf28a0a735f7@nixpkgs.nixlore.dev>
 In-Reply-To: <144010@nixpkgs.nixlore.dev>
 References: <144010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010/commits/ba4354d54aaaa5eb42023ebb45d8c07c2d2c5228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010/commits/cf28a0a735f775f1b8d22d17c6c4de19acc39b35
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+NFD uses websocket++ 0.8.1-hotfix in their stable release so that it can be built with boost 175.
+ndn-cxx is built with boost 169 in nixpkgs, although it could use the newest version, so I'm matching the same version.
 ---
- pkgs/servers/nfd/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/servers/nfd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-index 9d505331db2b..4cceb17fa9f9 100644
+index 4cceb17fa9f9..ba3716bfd204 100644
 --- a/pkgs/servers/nfd/default.nix
 +++ b/pkgs/servers/nfd/default.nix
-@@ -4,41 +4,39 @@
- , libpcap
- , fetchFromGitHub
- , boost
--, pkgconfig
-+, pkg-config
- , openssl
- , doxygen
- , wafHook
- , systemd
- , python3
- , python3Packages
--, withSystemd ? true
-+, websocketpp
-+, withSystemd ? stdenv.isLinux
- , withWebSocket ? true
- }:
- let
--  pname = "nfd";
--  version = "0.7.1";
-   pythonPackages = p: with p; [ sphinx ];
- in
--stdenv.mkDerivation {
--  inherit pname version;
-+stdenv.mkDerivation rec {
-+  pname = "nfd";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "named-data";
+@@ -27,6 +27,7 @@ stdenv.mkDerivation rec {
      repo = lib.toUpper pname;
      rev = "${lib.toUpper pname}-${version}";
      sha256 = "1l9bchj8c68r6qw4vr1kc96jgxl0vpqa2vjkvy1xmhz92sivr6gi";
--    fetchSubmodules = withWebSocket;
++    fetchSubmodules = withWebSocket; # uses websocket++ 0.8.1-hotfix, nixpkgs contains old version 0.8.1
    };
  
--  nativeBuildInputs = [ wafHook doxygen pkgconfig python3 python3Packages.sphinx ];
--  buildInputs = [ libpcap boost openssl ndn-cxx ] ++ lib.optional withSystemd systemd;
-+  nativeBuildInputs = [ wafHook doxygen pkg-config (python3.withPackages pythonPackages) ];
-+  buildInputs = [ libpcap boost openssl ndn-cxx ] ++ lib.optional withSystemd systemd ++ lib.optional withSystemd websocketpp;
- 
-   wafConfigureFlags = [
-     "--boost-includes=${boost.dev}/include"
-     "--boost-libs=${boost.out}/lib"
-   ] ++ lib.optional (!withWebSocket) "--without-websocket";
- 
--  outputs = [ "out" "dev" ];
-   meta = with lib; {
+   nativeBuildInputs = [ wafHook doxygen pkg-config (python3.withPackages pythonPackages) ];
+@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
      homepage = "http://named-data.net/";
      description = "Named Data Neworking (NDN) Forwarding Daemon";
+     license = licenses.gpl3;
+-    platforms = lib.platforms.unix;
++    platforms = platforms.unix;
+     maintainers = [ maintainers.bertof ];
+   };
+ }
