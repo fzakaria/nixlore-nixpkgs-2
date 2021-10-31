@@ -1,28 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nfd: init at 0.7.1
-Date: Sun, 31 Oct 2021 20:13:20 +0000
-Message-ID: <144010.rc739870546@nixpkgs.nixlore.dev>
-In-Reply-To: <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
-References: <144010@nixpkgs.nixlore.dev> <144010.patch.47087065bcbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.base58: 2.1.0 -> 2.1.1
+Date: Sun, 31 Oct 2021 20:15:30 +0000
+Message-ID: <143948.merged.1635711330@nixpkgs.nixlore.dev>
+In-Reply-To: <143948@nixpkgs.nixlore.dev>
+References: <143948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010#discussion_r739870546
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143948
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib
-> +, stdenv
-> +, ndn-cxx
-> +, libpcap
-> +, fetchFromGitHub
-> +, boost
-> +, pkgconfig
-
-```suggestion
-, pkg-config
-```
-pkgconfig is a compatibility alias (an artifact from before the nix language supported hyphens in names), pkg-config is preferred
+Merged into master as 48cf1ddb3698940dd909c51949e405b010af3668.
