@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Sun, 31 Oct 2021 11:28:18 +0000
-Message-ID: <108338.rc739796430@nixpkgs.nixlore.dev>
-In-Reply-To: <108338.patch.13fad0f81b2b@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev> <108338.patch.13fad0f81b2b@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 11:35:46 +0000
+Message-ID: <108338.rc739797444@nixpkgs.nixlore.dev>
+In-Reply-To: <108338.rc739796430@nixpkgs.nixlore.dev>
+References: <108338@nixpkgs.nixlore.dev> <108338.rc739796430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#discussion_r739796430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#discussion_r739797444
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,8 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +def get_specialisations(profile, generation, _):
 
-I just guessed types here. Please fill in the correct ones:
-
-```suggestion
-def get_specialisations(profile: str, generation: int, _) -> List[Tuple[str, int, ?]]:
-```
+`gen` is a `Tuple[Optional[str], int]`, where does third variable comes from?
