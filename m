@@ -1,15 +1,33 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn2nix: no sha1 for github tarballs
-Date: Sun, 31 Oct 2021 08:41:02 +0000
-Message-ID: <143890.c955659709@nixpkgs.nixlore.dev>
-In-Reply-To: <143890@nixpkgs.nixlore.dev>
-References: <143890@nixpkgs.nixlore.dev>
+Subject: `armips` will fail the build with gcc-11: error: 'numeric_limits' is not a member of 'std'
+Date: Sun, 31 Oct 2021 08:42:28 +0000
+Message-ID: <143953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143890#issuecomment-955659709
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143953
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we didn't add nix-prefetch-git to the PATH of yarn2nix. Please try again with the latest commit.
+Due headers changes `gcc-11` fails to build `armips`:
+```
+$ nix-build -E 'with import <nixpkgs> {}; armips.override { stdenv = gcc11Stdenv; }'
+...
+/build/source/Core/ExpressionFunctions.cpp: In function 'ExpressionValue expFuncMin(const wstring&, const std::vector<ExpressionValue>&)':
+/build/source/Core/ExpressionFunctions.cpp:219:36: error: 'numeric_limits' is not a member of 'std'
+  219 |         floatCur = floatMin = std::numeric_limits<double>::max();
+      |                                    ^~~~~~~~~~~~~~
+```
+### Notify maintainers
+
+@marius851000
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: armips
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/143953
