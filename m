@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ucg: rewrite tests
-Date: Sun, 31 Oct 2021 20:22:30 +0000
-Message-ID: <143708.r793756281@nixpkgs.nixlore.dev>
-In-Reply-To: <143708@nixpkgs.nixlore.dev>
-References: <143708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: enable linkable runtime on aarch64-linux
+Date: Sun, 31 Oct 2021 20:24:53 +0000
+Message-ID: <144025.c955785899@nixpkgs.nixlore.dev>
+In-Reply-To: <144025@nixpkgs.nixlore.dev>
+References: <144025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143708#pullrequestreview-793756281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144025#issuecomment-955785899
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test fails with ``/nix/store/qcq1y0nfxv8za7w6c682s93gk87r2xy1-stdenv-linux/setup: eval: line 1356: syntax error: unexpected end of file``.
+Hmm, I see. Will investigate this further, but closing this atm. 
+
+Seems like this feature is working on aarch64, but SBCL have to be patched in order to make it compile. The best approach is probably to wait for this to be fixed upstream. Patching it here would probably just result in a lot of future headache etc.
