@@ -1,35 +1,39 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-basic-release-checks: check for use of url literals
-Date: Sun, 31 Oct 2021 17:57:35 +0000
-Message-ID: <144019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-basic-release-checks: check for use of url literals
+Date: Sun, 31 Oct 2021 17:57:36 +0000
+Message-ID: <144019.patch.16f44b24f8d1@nixpkgs.nixlore.dev>
+In-Reply-To: <144019@nixpkgs.nixlore.dev>
+References: <144019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144019/commits/16f44b24f8d1c1136f27b588a234b7393a6465b8
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Nixpkgs should not rely on that deprecated feature.
-See https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md for the rfc.
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144019
-base-commit: a9705406f487418c906cb664aaa25f21240152aa
+ pkgs/top-level/nixpkgs-basic-release-checks.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/nixpkgs-basic-release-checks.nix b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+index 350dd273fe2e..758c8bf06c36 100644
+--- a/pkgs/top-level/nixpkgs-basic-release-checks.nix
++++ b/pkgs/top-level/nixpkgs-basic-release-checks.nix
+@@ -36,6 +36,7 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+         nix-env -f $src \
+             --show-trace --argstr system "$platform" \
+             --arg config '{ allowAliases = false; }' \
++            --option experimental-features 'no-url-literals' \
+             -qa --drv-path --system-filter \* --system \
+             "''${opts[@]}" 2>&1 >/dev/null | tee eval-warnings.log
+ 
+@@ -48,6 +49,7 @@ pkgs.runCommand "nixpkgs-release-checks" { src = nixpkgs; buildInputs = [nix]; }
+         nix-env -f $src \
+             --show-trace --argstr system "$platform" \
+             --arg config '{ allowAliases = false; }' \
++            --option experimental-features 'no-url-literals' \
+             -qa --drv-path --system-filter \* --system --meta --xml \
+             "''${opts[@]}" > /dev/null
+     done
