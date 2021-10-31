@@ -1,26 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-boot: create boot entries for specialisations
-Date: Sun, 31 Oct 2021 11:35:46 +0000
-Message-ID: <108338.rc739797444@nixpkgs.nixlore.dev>
-In-Reply-To: <108338.rc739796430@nixpkgs.nixlore.dev>
-References: <108338@nixpkgs.nixlore.dev> <108338.rc739796430@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 11:37:13 +0000
+Message-ID: <108338.c955683453@nixpkgs.nixlore.dev>
+In-Reply-To: <108338@nixpkgs.nixlore.dev>
+References: <108338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#discussion_r739797444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108338#issuecomment-955683453
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-> @@ -145,7 +159,15 @@ def get_generations(profile: Optional[str] = None) -> List[Tuple[Optional[str],
->      gen_lines.pop()
->  
->      configurationLimit = @configurationLimit@
-> -    return [ (profile, int(line.split()[0])) for line in gen_lines ][-configurationLimit:]
-> +    return [ (profile, int(line.split()[0]), None) for line in gen_lines ][-configurationLimit:]
-> +
-> +
-> +def get_specialisations(profile, generation, _):
-
-`gen` is a `Tuple[Optional[str], int]`, where does third variable comes from?
+Looks good to me except the comment above. I have not tested it yet.
