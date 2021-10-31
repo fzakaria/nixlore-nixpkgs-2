@@ -1,25 +1,27 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] arrow-cpp: 5.0.0 -> 6.0.0
-Date: Sun, 31 Oct 2021 22:29:39 +0000
-Message-ID: <143422.rc739885201@nixpkgs.nixlore.dev>
-In-Reply-To: <143422.rc739871563@nixpkgs.nixlore.dev>
-References: <143422@nixpkgs.nixlore.dev> <143422.rc739871563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible: 1.3.0 -> 1.4.0
+Date: Sun, 31 Oct 2021 22:29:52 +0000
+Message-ID: <143345.rc739885233@nixpkgs.nixlore.dev>
+In-Reply-To: <143345.patch.9c71958cfa5a@nixpkgs.nixlore.dev>
+References: <143345@nixpkgs.nixlore.dev> <143345.patch.9c71958cfa5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143422#discussion_r739885201
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143345#discussion_r739885233
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -117,7 +119,10 @@ in stdenv.mkDerivation rec {
->      "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
->    ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
->  
-> -  ARROW_XSIMD_URL = xsimd.src;
-> +  ARROW_XSIMD_URL = fetchurl {
-> +    url = "https://github.com/xtensor-stack/xsimd/archive/aeec9c872c8b475dedd7781336710f2dd2666cb2.tar.gz";
-> +    sha256 = "09kvl962c6b0wnb7pb2n9dhvkflzwalgq6gwwi8628fgi9n1x10a";
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -231,49 +222,52 @@ in {
+> [...]
+>          };
+>        }
+>        (mkIf cfg.database.postgres.setup {
+>          # `plausible' requires the `citext'-extension.
+>          plausible-postgres = {
+>            after = [ "postgresql.service" ];
+> -          bindsTo = [ "postgresql.service" ];
+> -          requiredBy = [ "plausible.service" ];
 
-Alternatively, I can refactor it to use `fetchFromGitHub` in a follow up.
+Hmm, whyis this not needed anymore?
