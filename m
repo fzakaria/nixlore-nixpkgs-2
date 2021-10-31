@@ -1,27 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Sun, 31 Oct 2021 10:11:17 +0000
-Message-ID: <142602.rc739787918@nixpkgs.nixlore.dev>
-In-Reply-To: <142602.rc739726886@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev> <142602.rc739726886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update manuskript to 0.12, add desktop file
+Date: Sun, 31 Oct 2021 10:17:00 +0000
+Message-ID: <142710.rc739788524@nixpkgs.nixlore.dev>
+In-Reply-To: <142710.patch.4fe974795d6a@nixpkgs.nixlore.dev>
+References: <142710@nixpkgs.nixlore.dev> <142710.patch.4fe974795d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r739787918
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142710#discussion_r739788524
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-> @@ -58,7 +62,18 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
+> @@ -1,62 +1,73 @@
 > [...]
-> +    fixDarwinDylibNames
-> +  ] ++ lib.optionals withIntrospection [
-> +    gobject-introspection
-> +  ];
-> +
-> +  buildInputs = [
-> +    python3
-> +    gi-docgen
+> -    you questions to go deeper. While writing, keep track of notes
+> -    about every characters, plot, event, place in your story.
+> -
+> -    Develop complex characters and keep track of all useful infos.
+> -    Create intricate plots, linked to your characters, and use them to
+> -    outline your story. Organize your ideas about the world your
+> -    characters live in.
+> +    installPhase = ''
 
-just found out that only pkg-config has to be in depsBuildBuild and "it just works"
+i'd put the `let desktopItem ... in ...` here directly, which would also avoid reformatting the whole file.
