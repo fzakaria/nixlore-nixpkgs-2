@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NixOps test
-Date: Sun, 31 Oct 2021 12:40:07 +0000
-Message-ID: <142035.rc739805056@nixpkgs.nixlore.dev>
-In-Reply-To: <142035.rc739802948@nixpkgs.nixlore.dev>
-References: <142035@nixpkgs.nixlore.dev> <142035.rc739802948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drogon: 1.7.2 -> 1.7.3
+Date: Sun, 31 Oct 2021 20:39:01 +0000
+Message-ID: <142021.merged.1635712741@nixpkgs.nixlore.dev>
+In-Reply-To: <142021@nixpkgs.nixlore.dev>
+References: <142021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142035#discussion_r739805056
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142021
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixops/default.nix b/nixos/tests/nixops/default.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +      deployer = { config, lib, nodes, pkgs, ... }: {
-> +        imports = [ ../../modules/installer/cd-dvd/channel.nix ];
-> +        environment.systemPackages = [ nixopsPkg ];
-> +        nix.binaryCaches = lib.mkForce [ ];
-> +        users.users.person.isNormalUser = true;
-> +        virtualisation.writableStore = true;
-> +        virtualisation.memorySize = 1024 /*MiB*/;
-> +        virtualisation.pathsInNixDB = [
-
-These PRs overlapped, so I couldn't apply the change in advance. Thanks for the reminder. Opened #143993.
+Merged into master as fa62029dc2c47cc50fe82bb8d0bf2b7c193fdd83.
