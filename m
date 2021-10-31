@@ -1,15 +1,15 @@
-From: "storvik" <storvik@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: enable linkable runtime on aarch64-linux
-Date: Sun, 31 Oct 2021 20:24:53 +0000
-Message-ID: <144025.closed.1635711893@nixpkgs.nixlore.dev>
-In-Reply-To: <144025@nixpkgs.nixlore.dev>
-References: <144025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] abseil-cpp: remove cxx standard flag
+Date: Sun, 31 Oct 2021 20:25:30 +0000
+Message-ID: <143967.c955785991@nixpkgs.nixlore.dev>
+In-Reply-To: <143967@nixpkgs.nixlore.dev>
+References: <143967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144025
-X-GitHub-Login: storvik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143967#issuecomment-955785991
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`grpc` builds successfully, macos 10.15.
