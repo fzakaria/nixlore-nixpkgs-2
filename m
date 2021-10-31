@@ -1,37 +1,90 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] nfd: init at 0.7.1
-Date: Sun, 31 Oct 2021 16:48:54 +0000
-Message-ID: <144010@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] nfd: init at version 0.7.1
+Date: Sun, 31 Oct 2021 16:48:55 +0000
+Message-ID: <144010.patch.0b0f2ab08c0e@nixpkgs.nixlore.dev>
+In-Reply-To: <144010@nixpkgs.nixlore.dev>
+References: <144010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144010/commits/0b0f2ab08c0ee4dbaa17860c9251630ee3247fff
 X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package the named Data Networking Forwarder Daemon (NFD)
-
-###### Things done
 - Add NFD derivation
 - Link NFD derivation as a top-level package
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144010
-base-commit: f513127ffe5e3f5225d814933d554488c9f33c5c
+ pkgs/servers/nfd/default.nix    | 49 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/servers/nfd/default.nix
+
+diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+new file mode 100644
+index 000000000000..9d505331db2b
+--- /dev/null
++++ b/pkgs/servers/nfd/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, ndn-cxx
++, libpcap
++, fetchFromGitHub
++, boost
++, pkgconfig
++, openssl
++, doxygen
++, wafHook
++, systemd
++, python3
++, python3Packages
++, withSystemd ? true
++, withWebSocket ? true
++}:
++let
++  pname = "nfd";
++  version = "0.7.1";
++  pythonPackages = p: with p; [ sphinx ];
++in
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "named-data";
++    repo = lib.toUpper pname;
++    rev = "${lib.toUpper pname}-${version}";
++    sha256 = "1l9bchj8c68r6qw4vr1kc96jgxl0vpqa2vjkvy1xmhz92sivr6gi";
++    fetchSubmodules = withWebSocket;
++  };
++
++  nativeBuildInputs = [ wafHook doxygen pkgconfig python3 python3Packages.sphinx ];
++  buildInputs = [ libpcap boost openssl ndn-cxx ] ++ lib.optional withSystemd systemd;
++
++  wafConfigureFlags = [
++    "--boost-includes=${boost.dev}/include"
++    "--boost-libs=${boost.out}/lib"
++  ] ++ lib.optional (!withWebSocket) "--without-websocket";
++
++  outputs = [ "out" "dev" ];
++  meta = with lib; {
++    homepage = "http://named-data.net/";
++    description = "Named Data Neworking (NDN) Forwarding Daemon";
++    license = licenses.gpl3;
++    platforms = lib.platforms.unix;
++    maintainers = [ maintainers.bertof ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d245531054d..bc99b80f2dad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15725,6 +15725,8 @@ with pkgs;
+ 
+   ndn-tools = callPackage ../tools/networking/ndn-tools { };
+ 
++  nfd = callPackage ../servers/nfd { };
++
+   cddlib = callPackage ../development/libraries/cddlib {};
+ 
+   cdk = callPackage ../development/libraries/cdk {};
