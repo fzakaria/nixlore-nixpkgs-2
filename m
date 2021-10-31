@@ -1,30 +1,19 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --install-bootloader does not reinstall the bootloader
-Date: Sun, 31 Oct 2021 16:27:11 +0000
-Message-ID: <144007.c955745053@nixpkgs.nixlore.dev>
-In-Reply-To: <144007@nixpkgs.nixlore.dev>
-References: <144007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Qt 5.15.3
+Date: Sun, 31 Oct 2021 16:37:06 +0000
+Message-ID: <143852.rc739847052@nixpkgs.nixlore.dev>
+In-Reply-To: <143852.rc739806937@nixpkgs.nixlore.dev>
+References: <143852@nixpkgs.nixlore.dev> <143852.rc739806937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144007#issuecomment-955745053
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852#discussion_r739847052
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 198a6eae600..6928a4734bb 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -127,7 +127,7 @@ while [ "$#" -gt 0 ]; do
- done
- 
- if [ -n "$SUDO_USER" ]; then
--    maybeSudo=(sudo --)
-+    maybeSudo=(sudo --preserve-env=NIXOS_INSTALL_BOOTLOADER --)
- fi
- 
- if [ -z "$buildHost" -a -n "$targetHost" ]; then
-```
-That will fix the issue for local builds. I'm not sure if `maybeSudo` also needs to be changed when `--use-remote-sudo` is set and have to way to test it at the moment.
+> diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
+> @@ -1,342 +0,0 @@
+> -# DO NOT EDIT! This file is generated automatically.
+
+I'm not sure what it means to "manage" a generated file, but I concatenated them per your request.
