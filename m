@@ -1,33 +1,34 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `liblastfm` will fail the build with gcc-11: error: ISO C++17 does not allow dynamic exception specifications
-Date: Sun, 31 Oct 2021 08:57:36 +0000
-Message-ID: <143956@nixpkgs.nixlore.dev>
+Subject: `crc32c` will fail the build with gcc-11: error: 'numeric_limits' is not a member of 'std'
+Date: Sun, 31 Oct 2021 09:00:35 +0000
+Message-ID: <143957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143957
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gcc-11` switched to g++17 standard by default:
+`gcc-11` slightly change headers layout and exposed missing includes:
 ```
-$ nix-build -E 'with import <nixpkgs> {}; liblastfm.override { stdenv = gcc11Stdenv; }'
+$ nix-build -E 'with import <nixpkgs> {}; crc32c.override { stdenv = gcc11Stdenv; }'
 ...
-In file included from /build/source/src/fingerprint/Fingerprint.cpp:21:
-/build/source/src/fingerprint/Fingerprint.h:74:49: error: ISO C++17 does not allow dynamic exception specifications
-   74 |         void generate( FingerprintableSource* ) throw( Error );
-      |                                                 ^~~~~
+In file included from /build/source/third_party/benchmark/src/benchmark_register.cc:15:
+/build/source/third_party/benchmark/src/benchmark_register.h: In function 'typename std::vector<T>::iterator benchmark::internal::AddPowers(std::vector<T>*, T, T, int)':
+/build/source/third_party/benchmark/src/benchmark_register.h:22:30: error: 'numeric_limits' is not a member of 'std'
+   22 |   static const T kmax = std::numeric_limits<T>::max();
+      |                              ^~~~~~~~~~~~~~
 ```
 ### Notify maintainers
 
-@phreedom
+@andir
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute: liblastfm
+attribute: crc32c
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/143956
+GitHub: https://github.com/NixOS/nixpkgs/issues/143957
