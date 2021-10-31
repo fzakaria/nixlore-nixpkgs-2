@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.aioesphomeapi: 10.0.3 -> 10.2.0
-Date: Sun, 31 Oct 2021 06:12:39 +0000
-Message-ID: <143940.patch.3028fed8e735@nixpkgs.nixlore.dev>
-In-Reply-To: <143940@nixpkgs.nixlore.dev>
-References: <143940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.pex: 2.1.52 -> 2.1.53
+Date: Sun, 31 Oct 2021 06:25:18 +0000
+Message-ID: <143932.c955644572@nixpkgs.nixlore.dev>
+In-Reply-To: <143932@nixpkgs.nixlore.dev>
+References: <143932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143940/commits/3028fed8e735c830bafeb0ae5bb9176049047ee3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143932#issuecomment-955644572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 143932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 890d43b01ff5..1733d4209c4a 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "10.0.3";
-+  version = "10.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-9K67vmPaPSR6ODl3tpwwfRMY9DDD/2cCaDRRO38mHVU=";
-+    sha256 = "00dpjcwn9zqld2ggl9hrb4vnqgmi1hn2wg6w03b74gx6p8zkshs9";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python38Packages.pex
+- python39Packages.pex
