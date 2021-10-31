@@ -1,52 +1,38 @@
-From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rbw: Add git-credential-helper
-Date: Sun, 31 Oct 2021 06:32:12 +0000
-Message-ID: <143941.patch.130706b23ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <143941@nixpkgs.nixlore.dev>
-References: <143941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [21.05] thunderbird, thunderbird-bin: 91.1.1 -> 91.2.1, thunderbird: mark 78.14.0 insecure
+Date: Sun, 31 Oct 2021 06:44:27 +0000
+Message-ID: <143942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143941/commits/130706b23ce9eb8b0a6992ab6bb98c72a9724dda
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143942
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rbw/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-index 0b291afd7eff..3a8af973cf7a 100644
---- a/pkgs/tools/security/rbw/default.nix
-+++ b/pkgs/tools/security/rbw/default.nix
-@@ -22,6 +22,9 @@
-   # pass-import
- , withPass ? false
- , pass
-+
-+  # git-credential-helper
-+, withGitCredential ? false
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -58,6 +61,10 @@ rustPlatform.buildRustPackage rec {
-     patchShebangs bin/pass-import
-     substituteInPlace bin/pass-import \
-         --replace pass ${pass}/bin/pass
-+  '' + lib.optionalString withGitCredential ''
-+    patchShebangs bin/git-credential-rbw
-+    substituteInPlace bin/git-credential-rbw \
-+        --replace rbw $out/bin/rbw
-   '';
- 
-   preConfigure = ''
-@@ -76,6 +83,8 @@ rustPlatform.buildRustPackage rec {
-     cp bin/rbw-rofi $out/bin
-   '' + lib.optionalString withPass ''
-     cp bin/pass-import $out/bin
-+  '' + lib.optionalString withGitCredential ''
-+    cp bin/git-credential-rbw $out/bin
-   '';
- 
-   meta = with lib; {
+#139840, #140810, and #142638 for `release-21.05`.
+
+This also mark 78.14.0 insecure. [78.14.0 is the final 78.x release](https://www.thunderbird.net/en-US/thunderbird/78.14.0/releasenotes/), and [Firefox 78.15 fixes some vulnerabilities](https://www.mozilla.org/en-US/security/advisories/mfsa2021-44/). 78.x should be removed from the next release branch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143942
+base-commit: e3699f9a4be7f9e12e697e7dc8ee6a0ec790e9e1
