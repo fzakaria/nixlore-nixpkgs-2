@@ -1,15 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-enter: bind mount /etc/resolv.conf to chroot
-Date: Sat, 30 Oct 2021 16:27:30 +0000
-Message-ID: <137677.merged.1635611250@nixpkgs.nixlore.dev>
-In-Reply-To: <137677@nixpkgs.nixlore.dev>
-References: <137677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swtpm: ensure tests run
+Date: Sun, 31 Oct 2021 17:13:47 +0000
+Message-ID: <138034.rc739851295@nixpkgs.nixlore.dev>
+In-Reply-To: <138034.rc711611807@nixpkgs.nixlore.dev>
+References: <138034@nixpkgs.nixlore.dev> <138034.rc711611807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138034#discussion_r739851295
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 564ea1b19a8f44c4a57c7f02681d3911c623f3e5.
+> diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
+> @@ -21,17 +24,17 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    nativeBuildInputs = [
+>      pkg-config unixtools.netstat expect socat
+>      perl # for pod2man
+>      autoreconfHook
+> +
+> +    # tests
+> +    python3 which
+
+still doesn't build with `doCheck = false`
