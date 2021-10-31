@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.10.3.998 -> 1.10.3.1013
-Date: Sun, 31 Oct 2021 01:02:19 +0000
-Message-ID: <143919.patch.6eea30763280@nixpkgs.nixlore.dev>
-In-Reply-To: <143919@nixpkgs.nixlore.dev>
-References: <143919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heisenbridge: 1.4.0 -> 1.4.1
+Date: Sun, 31 Oct 2021 01:04:12 +0000
+Message-ID: <143920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143919/commits/6eea3076328065cfcb08daf48f196280d05a6da3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143920
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 4a6a82e1aa21..2a44ca4161c3 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.10.3.998";
-+  version = "1.10.3.1013";
- 
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "zvIgswjAGfvaTKRb29KGKETqggjmOToCBzb99/C7chA=";
-+    sha256 = "EmIdcQ7ANbDjOBUX/UQwdd1C+JzeCZaC4XaNdW49E/A=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/hifi/heisenbridge/releases/tag/v1.4.1
+
+###### Things done
+
+running on my server with no issues
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/143920
+base-commit: c713c5d261be7849dab40f4c635abde82eab2ffd
