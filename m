@@ -1,12 +1,12 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] schildichat-web, schildichat-desktop: init at 1.9.0-sc.1
-Date: Sun, 31 Oct 2021 13:53:49 +0000
-Message-ID: <142662.rc739814346@nixpkgs.nixlore.dev>
+Date: Sun, 31 Oct 2021 13:56:44 +0000
+Message-ID: <142662.rc739814719@nixpkgs.nixlore.dev>
 In-Reply-To: <142662.rc738706217@nixpkgs.nixlore.dev>
 References: <142662@nixpkgs.nixlore.dev> <142662.rc738706217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142662#discussion_r739814346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142662#discussion_r739814719
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    npx tsc
 > +    yarn run i18n
 
-Or this:
-
-![image](https://user-images.githubusercontent.com/86169957/139586942-3ea622ea-b53a-41b8-bae6-c9cb058ac9a2.png)
+Or is it just about the electron app?
