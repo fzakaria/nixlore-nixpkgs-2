@@ -1,38 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/13]_dleyna-renderer:_0.7.1_=E2=86=92_0.7.2?=
-Date: Sun, 31 Oct 2021 11:20:09 +0000
-Message-ID: <143978.patch.f270c529ce51@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] maintainers/scripts/update.nix: Support committing with nix-update-script
+Date: Sun, 31 Oct 2021 11:20:10 +0000
+Message-ID: <143978.patch.a20a4af62aee@nixpkgs.nixlore.dev>
 In-Reply-To: <143978@nixpkgs.nixlore.dev>
 References: <143978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143978/commits/f270c529ce51cb462db2331629dcee64879dfdf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143978/commits/a20a4af62aee6f338f81cd16e988bea3878adf59
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dleyna-renderer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When updating a package using nix-update-script with `--argstr commit true`,
+update.nix would not detect the changes because nix-update would stage them
+and `git diff` would be empty.
 
-diff --git a/pkgs/development/libraries/dleyna-renderer/default.nix b/pkgs/development/libraries/dleyna-renderer/default.nix
-index 4c2fb00857e4..6daade555317 100644
---- a/pkgs/development/libraries/dleyna-renderer/default.nix
-+++ b/pkgs/development/libraries/dleyna-renderer/default.nix
-@@ -18,13 +18,13 @@
+We now detect both staged and unstaged changes to handle this use case.
+---
+ maintainers/scripts/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index eb26a472e926..06b12a0ee04e 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -114,7 +114,7 @@ async def check_changes(package: Dict, worktree: str, update_info: str):
+             changes[0]['newVersion'] = json.loads((await obtain_new_version_process.stdout.read()).decode('utf-8'))
  
- stdenv.mkDerivation rec {
-   pname = "dleyna-renderer";
--  version = "0.7.1";
-+  version = "0.7.2";
+         if 'files' not in changes[0]:
+-            changed_files_process = await check_subprocess('git', 'diff', '--name-only', stdout=asyncio.subprocess.PIPE, cwd=worktree)
++            changed_files_process = await check_subprocess('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
+             changed_files = (await changed_files_process.stdout.read()).splitlines()
+             changes[0]['files'] = changed_files
  
-   src = fetchFromGitHub {
-     owner = "phako";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "EaTE5teMkVDHoJuTLdqcsIL7OyM+tOz85T5D9V3KDoo=";
-+    sha256 = "sha256-bGasT3XCa7QHV3D7z59TSHoqWksNSIgaO0z9zYfHHuw=";
-   };
- 
-   nativeBuildInputs = [
