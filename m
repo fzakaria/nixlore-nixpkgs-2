@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] invidious: init
-Date: Sat, 30 Oct 2021 15:32:58 +0000
-Message-ID: <136993.merged.1635607978@nixpkgs.nixlore.dev>
-In-Reply-To: <136993@nixpkgs.nixlore.dev>
-References: <136993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.30.5 -> 2.33.1
+Date: Sun, 31 Oct 2021 16:35:52 +0000
+Message-ID: <136763.c955746382@nixpkgs.nixlore.dev>
+In-Reply-To: <136763@nixpkgs.nixlore.dev>
+References: <136763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136993
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136763#issuecomment-955746382
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14b348faf96bd9144ef3edd96ec453cb5adc5fd5.
+other faust related packages should be updated in this pr too (probably)
