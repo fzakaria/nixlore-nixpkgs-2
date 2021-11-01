@@ -1,31 +1,53 @@
 From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux_latest: 5.14 -> 5.15
-Date: Mon, 01 Nov 2021 07:36:57 +0000
-Message-ID: <144079.patch.4fb4b64362d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/kernel: test all upstream kernels, reference linuxKernel directly
+Date: Mon, 01 Nov 2021 07:36:58 +0000
+Message-ID: <144079.patch.256a798f8266@nixpkgs.nixlore.dev>
 In-Reply-To: <144079@nixpkgs.nixlore.dev>
 References: <144079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144079/commits/4fb4b64362d0e00d2fb496626279f88b6255d26d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144079/commits/256a798f826696ba7babda4cd150cb952519ff29
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/linux-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/kernel-generic.nix | 24 ++++++++----------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d43ccde1a4b6..6d8ad33ce2df 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -520,7 +520,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_5_10;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_5_14;
-+    linux_latest = packages.linux_5_15;
-     linux_mptcp = packages.linux_mptcp_95;
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_5_11;
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 192dc810d7ad..3fdd3995b7aa 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -23,22 +23,14 @@ let
+         assert "${linuxPackages.kernel.modDirVersion}" in machine.succeed("uname -a")
+       '';
+   }) args);
+-  kernels = {
+-    inherit (pkgs)
+-      linuxPackages_4_4
+-      linuxPackages_4_9
+-      linuxPackages_4_14
+-      linuxPackages_4_19
+-      linuxPackages_5_4
+-      linuxPackages_5_10
+-      linuxPackages_5_14
+-
+-      linuxPackages_4_14_hardened
+-      linuxPackages_4_19_hardened
+-      linuxPackages_5_4_hardened
+-      linuxPackages_5_10_hardened
+-
+-      linuxPackages_testing;
++  kernels = pkgs.linuxKernel.vanillaPackages // {
++    inherit (pkgs.linuxKernel.packages)
++      linux_4_14_hardened
++      linux_4_19_hardened
++      linux_5_4_hardened
++      linux_5_10_hardened
++
++      linux_testing;
+   };
+ 
+ in mapAttrs (_: lP: testsForLinuxPackages lP) kernels // {
