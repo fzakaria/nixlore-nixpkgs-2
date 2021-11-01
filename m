@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd-boot fails to recognize keyboard input on some systems
-Date: Mon, 01 Nov 2021 07:48:46 +0000
-Message-ID: <143847.c956006957@nixpkgs.nixlore.dev>
-In-Reply-To: <143847@nixpkgs.nixlore.dev>
-References: <143847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writers: fix writeHaskell* for darwin, bintools-related cleanup
+Date: Mon, 01 Nov 2021 07:54:57 +0000
+Message-ID: <143629.r793935415@nixpkgs.nixlore.dev>
+In-Reply-To: <143629@nixpkgs.nixlore.dev>
+References: <143629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143847#issuecomment-956006957
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143629#pullrequestreview-793935415
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anund with https://github.com/systemd/systemd/issues/19191 merged, did this end up getting fixed upstream (with https://github.com/systemd/systemd/commit/e98d271e57f3d0356e444b6ea2d48836ee2769b0)?
+Approved.
 
-If so, has it been cherry-picked to systemd-stable?
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
