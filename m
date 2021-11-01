@@ -1,39 +1,37 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.xdis: 5.0.11 -> 6.0.2
-Date: Mon, 01 Nov 2021 01:14:38 +0000
-Message-ID: <144059.patch.a45bb60ece91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.uncompyle6: 3.7.4 -> 3.8.0
+Date: Mon, 01 Nov 2021 01:14:39 +0000
+Message-ID: <144059.patch.d68cb2ac457f@nixpkgs.nixlore.dev>
 In-Reply-To: <144059@nixpkgs.nixlore.dev>
 References: <144059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144059/commits/a45bb60ece9107def5e054eb7cbb3fcd38e49860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144059/commits/d68cb2ac457f31462af65c34308c4797db4f4965
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xdis/default.nix | 4 ++--
+ pkgs/development/python-modules/uncompyle6/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-index 81b8e146d9bb..c916f8d7ec2a 100644
---- a/pkgs/development/python-modules/xdis/default.nix
-+++ b/pkgs/development/python-modules/xdis/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
+index 31095fcd50e6..15c7322fb3c3 100644
+--- a/pkgs/development/python-modules/uncompyle6/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
+@@ -12,12 +12,12 @@
  
  buildPythonPackage rec {
-   pname = "xdis";
--  version = "5.0.11";
-+  version = "6.0.2";
-   disabled = isPy27;
+   pname = "uncompyle6";
+-  version = "3.7.4";
++  version = "3.8.0";
+   disabled = pythonAtLeast "3.9"; # See: https://github.com/rocky/python-uncompyle6/issues/331
  
-   src = fetchFromGitHub {
-     owner = "rocky";
-     repo = "python-xdis";
-     rev = version;
--    sha256 = "sha256-KTPu0+bERLRCVESqJgBPtcftlniWl2+C9GDcf84ssiA=";
-+    sha256 = "sha256-P8mUkAO3usFCE+E9cna2x1iA2uyHVPX9FHDpX+kTFWQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "af8330861bf940e7a3ae0f06d129b8e645191a36bf73ca15ff51997a837d41f8";
++    sha256 = "sha256-YgYzYY9t/B8+eBh+Igk014/8Y5wOOdrsofxTWquBcBQ=";
    };
  
-   checkInputs = [ pytest ];
+   checkInputs = [ nose pytest hypothesis six ];
