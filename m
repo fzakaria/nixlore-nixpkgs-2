@@ -1,45 +1,42 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/smokeping: Remove partOf to ensure restarts work.
-Date: Mon, 01 Nov 2021 15:01:37 +0000
-Message-ID: <144127.patch.3f944a2c901d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/smokeping: Use requiredBy instead of wantedBy.
+Date: Mon, 01 Nov 2021 15:01:38 +0000
+Message-ID: <144127.patch.992b9a059ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <144127@nixpkgs.nixlore.dev>
 References: <144127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144127/commits/3f944a2c901d720ccad9a5cf414143ac9230b7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144127/commits/992b9a059cccb2a7d88b1039286c42851fc1ce43
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Details on https://github.com/NixOS/nixops/issues/1063#issuecomment-453253666.
-
-`partOf` makes that if `smokeping.service` is stopped, `thttpd.service` will
-be stopped as well.
-(But not that `thttpd` will be started when `smokeping` is started).
-
-Once `thttpd.service` is stopped that way, `Restart = always` will not apply.
-
-When the smokeping config options are changed, NixOS's `switch-configuration.pl`
-will stop `smokeping` (whit shuts down thttpd due to `partOf`), and then restart
-smokeping; but this does not start thttpd.
-As a result, thttpd will be off after changing the config, which isn't desired.
-
-This commit fixes it by removing the `partOf`, which makes `Restart` work
-as expected.
+This makes switch-configuration fail if something is wrong with it,
+which is desired especially for NixOps deployments.
 ---
- nixos/modules/services/networking/smokeping.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/services/networking/smokeping.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
-index 675da281c919..a94dd3cf38e5 100644
+index a94dd3cf38e5..bc52d35c730c 100644
 --- a/nixos/modules/services/networking/smokeping.nix
 +++ b/nixos/modules/services/networking/smokeping.nix
-@@ -332,7 +332,6 @@ in
+@@ -313,7 +313,7 @@ in
+     };
+     users.groups.${cfg.user} = {};
+     systemd.services.smokeping = {
+-      wantedBy = [ "multi-user.target"];
++      requiredBy = [ "multi-user.target"];
+       serviceConfig = {
+         User = cfg.user;
+         Restart = "on-failure";
+@@ -330,7 +330,7 @@ in
+       '';
+     };
      systemd.services.thttpd = mkIf cfg.webService {
-       wantedBy = [ "multi-user.target"];
+-      wantedBy = [ "multi-user.target"];
++      requiredBy = [ "multi-user.target"];
        requires = [ "smokeping.service"];
--      partOf = [ "smokeping.service"];
        path = with pkgs; [ bash rrdtool smokeping thttpd ];
        serviceConfig = {
-         Restart = "always";
