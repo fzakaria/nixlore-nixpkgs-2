@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanup kernel options
-Date: Mon, 01 Nov 2021 07:29:12 +0000
-Message-ID: <141505.c955998145@nixpkgs.nixlore.dev>
-In-Reply-To: <141505@nixpkgs.nixlore.dev>
-References: <141505@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages_hardened.kernel fails to build
+Date: Mon, 01 Nov 2021 08:57:37 +0000
+Message-ID: <141097.c956049925@nixpkgs.nixlore.dev>
+In-Reply-To: <141097@nixpkgs.nixlore.dev>
+References: <141097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141505#issuecomment-955998145
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141097#issuecomment-956049925
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dropped the commit that updates the testing kernel, this pr now does cleanup only.
+Fixed by #141681
