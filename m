@@ -1,55 +1,27 @@
-From: "Thomas" <twatson52@icloud.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencv{3,4}: move cudatoolkit to propagatedBuildInputs
-Date: Mon, 01 Nov 2021 21:43:52 +0000
-Message-ID: <144157.patch.fbab2e0927e4@nixpkgs.nixlore.dev>
-In-Reply-To: <144157@nixpkgs.nixlore.dev>
-References: <144157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
+Date: Mon, 01 Nov 2021 21:44:33 +0000
+Message-ID: <144078.rc740550534@nixpkgs.nixlore.dev>
+In-Reply-To: <144078.rc740269055@nixpkgs.nixlore.dev>
+References: <144078@nixpkgs.nixlore.dev> <144078.rc740269055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144157/commits/fbab2e0927e47def6a6b1084158ebb4b64dcde39
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740550534
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencv/3.x.nix | 4 ++--
- pkgs/development/libraries/opencv/4.x.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +    libpthreadstubs
+> +    libxkbcommon
+> +    libselinux
+> +    libsepol
+> +    util-linux
+> +  ];
+> +
+> +  doCheck = false; # Test fails
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index dfb67b6a12a7..00c595d1d2da 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -213,11 +213,11 @@ stdenv.mkDerivation {
-     # tesseract & leptonica.
-     ++ lib.optionals enableTesseract [ tesseract leptonica ]
-     ++ lib.optional enableTbb tbb
--    ++ lib.optional enableCuda cudatoolkit
-     ++ lib.optionals stdenv.isDarwin [ bzip2 AVFoundation Cocoa VideoDecodeAcceleration ]
-     ++ lib.optionals enableDocs [ doxygen graphviz-nox ];
- 
--  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
-+  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy
-+    ++ lib.optional enableCuda cudatoolkit;
- 
-   nativeBuildInputs = [ cmake pkg-config unzip ];
- 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 548b0df096bc..10459d959b29 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -269,11 +269,11 @@ stdenv.mkDerivation {
-     # tesseract & leptonica.
-     ++ lib.optionals enableTesseract [ tesseract leptonica ]
-     ++ lib.optional enableTbb tbb
--    ++ lib.optionals enableCuda [ cudatoolkit nvidia-optical-flow-sdk ]
-     ++ lib.optionals stdenv.isDarwin [ bzip2 AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox ]
-     ++ lib.optionals enableDocs [ doxygen graphviz-nox ];
- 
--  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
-+  propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy
-+    ++ lib.optionals enableCuda [ cudatoolkit nvidia-optical-flow-sdk ];
- 
-   nativeBuildInputs = [ cmake pkg-config unzip ];
- 
+I have no idea, this is a part that was in the Audacity package. I have to admit that I haven't tried running these tests before, so I'm not sure which test it even refers to. Do you know how to run that test, by any chance? I'd be happy to try it out if so.
