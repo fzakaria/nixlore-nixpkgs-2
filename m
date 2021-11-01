@@ -1,27 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cachecontrol: 0.12.6 -> 0.12.8
-Date: Mon, 01 Nov 2021 09:41:03 +0000
-Message-ID: <143986.rc740074586@nixpkgs.nixlore.dev>
-In-Reply-To: <143986.rc739808359@nixpkgs.nixlore.dev>
-References: <143986@nixpkgs.nixlore.dev> <143986.rc739808359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Add systemd-userdbd.service
+Date: Mon, 01 Nov 2021 09:41:43 +0000
+Message-ID: <143988.c956080305@nixpkgs.nixlore.dev>
+In-Reply-To: <143988@nixpkgs.nixlore.dev>
+References: <143988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143986#discussion_r740074586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143988#issuecomment-956080305
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cachecontrol/default.nix b/pkgs/development/python-modules/cachecontrol/default.nix
-> @@ -1,34 +1,46 @@
-> [...]
-> +, requests
->  }:
->  
->  buildPythonPackage rec {
-> -  version = "0.12.6";
-> -  pname = "CacheControl";
-> +  version = "0.12.8";
-> +  pname = "cachecontrol";
+No.  The socket gets pulled in by sockets.target only.
 
-Updated, thanks.
+It will be started as soon as somebody wants to query the API.
+
+On Mon, 1 Nov 2021, 10:33 Florian Klink, ***@***.***> wrote:
+
+> Also needs release notes. Does this service get pulled in on boot?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/143988#issuecomment-956075451>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAEZNIZVE3C2SJ2NG6BOAI3UJZNGVANCNFSM5HCHOXAA>
+> .
+>
