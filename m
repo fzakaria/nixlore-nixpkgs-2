@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.github3_py: 2.0.0 -> 3.0.0
-Date: Mon, 01 Nov 2021 13:27:28 +0000
-Message-ID: <144112.patch.c166beb8e571@nixpkgs.nixlore.dev>
-In-Reply-To: <144112@nixpkgs.nixlore.dev>
-References: <144112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainer: sort
+Date: Mon, 01 Nov 2021 13:27:35 +0000
+Message-ID: <144113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144112/commits/c166beb8e5710c51b6a6e638dbdf9a6b54e8edf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/github3_py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/github3_py/default.nix b/pkgs/development/python-modules/github3_py/default.nix
-index 68e277d0b1a5..1f5c983e14f3 100644
---- a/pkgs/development/python-modules/github3_py/default.nix
-+++ b/pkgs/development/python-modules/github3_py/default.nix
-@@ -18,11 +18,11 @@
- 
- buildPythonPackage rec {
-   pname = "github3.py";
--  version = "2.0.0";
-+  version = "3.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8dd4ac612fd60cb277eaf6e2ce02f68dda54aba06870ca6fa2b28369bf39aa14";
-+    sha256 = "a9134cb9efd334b1644ad7c5ee3ff3ff488317c4549ffc0e8d82e4d63383a1a4";
-   };
- 
-   checkInputs = [ betamax pytest betamax-matchers ]
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144113
+base-commit: 6a1312549f5d2c4158e7fcc2e4cb05d1a8e836ec
