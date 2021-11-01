@@ -1,20 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hadoop doesn't build: can't find file to patch at input line 16
-Date: Mon, 01 Nov 2021 14:15:33 +0000
-Message-ID: <139690.c956271573@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 14:18:04 +0000
+Message-ID: <139690.c956273902@nixpkgs.nixlore.dev>
 In-Reply-To: <139690@nixpkgs.nixlore.dev>
 References: <139690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139690#issuecomment-956271573
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/139690#issuecomment-956273902
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ### Notify maintainers
-> > @volth
-> 
-> I can hover @volth's user name to show the usual Github info, but clicking it produces a Github 404 page.
-
-Me too :/
+Yeah, their github account seems to be deleted. They are active on the forum, so I'll send them a message.
