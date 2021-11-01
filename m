@@ -1,22 +1,22 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mingw cross-compiler is broken when invoked outside of nix
-Date: Mon, 01 Nov 2021 15:47:48 +0000
-Message-ID: <144126.c956348295@nixpkgs.nixlore.dev>
-In-Reply-To: <144126@nixpkgs.nixlore.dev>
-References: <144126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.isbnlib: 3.10.8 -> 3.10.9
+Date: Mon, 01 Nov 2021 15:47:55 +0000
+Message-ID: <144132.c956348389@nixpkgs.nixlore.dev>
+In-Reply-To: <144132@nixpkgs.nixlore.dev>
+References: <144132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144126#issuecomment-956348295
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144132#issuecomment-956348389
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that the problem is that some bit of state is set by `gcc`'s `setupHook`:
-```
-$ nix-shell -A pkgsCross.mingwW64.hello
-echo 'int main(void) {}' | NIX_DEBUG=0 $CC -x c -
-```
-appears to work.
+Result of `nixpkgs-review pr 144132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This seems quite unfortunate and is IMHO this a sign of an abuse of `setupHook`s as it should always be possible to `nix run` a toolchain's  executables and have something vaguely sensible happen as a result. These paths really should be set by the wrapper if at all possible.
+  4 packages built:
+
+- papis (python39Packages.papis)
+- python38Packages.isbnlib
+- python38Packages.papis
+- python39Packages.isbnlib
