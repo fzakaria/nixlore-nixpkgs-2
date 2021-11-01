@@ -1,75 +1,53 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] dhallPackages.generateDhallDirectoryPackage: init
-Date: Mon, 01 Nov 2021 06:19:12 +0000
-Message-ID: <144076.patch.a1933f6a9d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] tests.dhall.generateDhallDirectoryPackage: init
+Date: Mon, 01 Nov 2021 06:19:13 +0000
+Message-ID: <144076.patch.cfb2fd768ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <144076@nixpkgs.nixlore.dev>
 References: <144076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076/commits/a1933f6a9d0605cc3de49cd34eec6e47fad0789a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076/commits/cfb2fd768ee71c68312a2fd02dcda10cdb2d43ad
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../generate-dhall-directory-package.nix      | 27 +++++++++++++++++++
- pkgs/top-level/dhall-packages.nix             |  4 +++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/interpreters/dhall/generate-dhall-directory-package.nix
+ pkgs/test/dhall/default.nix                     |  1 +
+ .../generateDhallDirectoryPackage/default.nix   | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
 
-diff --git a/pkgs/development/interpreters/dhall/generate-dhall-directory-package.nix b/pkgs/development/interpreters/dhall/generate-dhall-directory-package.nix
+diff --git a/pkgs/test/dhall/default.nix b/pkgs/test/dhall/default.nix
+index bdb33acf0238..4c7eba6c9579 100644
+--- a/pkgs/test/dhall/default.nix
++++ b/pkgs/test/dhall/default.nix
+@@ -2,4 +2,5 @@
+ 
+ lib.recurseIntoAttrs {
+   buildDhallUrl = callPackage ./buildDhallUrl { };
++  generateDhallDirectoryPackage = callPackage ./generateDhallDirectoryPackage { };
+ }
+diff --git a/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix b/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
 new file mode 100644
-index 000000000000..03dfb72d7aba
+index 000000000000..4771e1629806
 --- /dev/null
-+++ b/pkgs/development/interpreters/dhall/generate-dhall-directory-package.nix
-@@ -0,0 +1,27 @@
-+{ dhall-nixpkgs, lib, stdenv }:
++++ b/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
+@@ -0,0 +1,17 @@
++{ dhallPackages, fetchFromGitHub }:
 +
-+# This function calls `dhall-to-nixpkgs directory --fixed-output-derivations`
-+# within a Nix derivation.
++# This file tests that dhallPackages.generateDhallDirectoryPackage works.
 +#
-+# This is possible because
-+# `dhall-to-nixpkgs directory --fixed-output-derivations` will turn remote
-+# Dhall imports protected with Dhall integrity checksinto fixed-output
-+# derivations (with the `buildDhallUrl` function), so no unrestricted network
-+# access is necessary.
-+lib.makePackageOverridable
-+  ( { src
-+    , # The file to import, relative to the root directory
-+      file ? "package.dhall"
-+    , # Set to `true` to generate documentation for the package
-+      document ? false
-+    }:
-+    stdenv.mkDerivation {
-+      name = "dhall-directory-package.nix";
++# TODO: It would be nice to extend this test to make sure that the resulting
++# Nix file has the expected contents, but it might be tough to do that easily
++# without IFD.
 +
-+      buildCommand = ''
-+        dhall-to-nixpkgs directory --fixed-output-derivations --file "${file}" "${src}" ${if document then "--document" else ""} > $out
-+      '';
-+
-+      nativeBuildInputs = [ dhall-nixpkgs ];
-+    }
-+  )
-diff --git a/pkgs/top-level/dhall-packages.nix b/pkgs/top-level/dhall-packages.nix
-index 1910cb372741..646f2b7e9d39 100644
---- a/pkgs/top-level/dhall-packages.nix
-+++ b/pkgs/top-level/dhall-packages.nix
-@@ -20,6 +20,9 @@ let
-       buildDhallUrl =
-         callPackage ../development/interpreters/dhall/build-dhall-url.nix { };
- 
-+      generateDhallDirectoryPackage =
-+        callPackage ../development/interpreters/dhall/generate-dhall-directory-package.nix { };
-+
-     in
-       { inherit
-           callPackage
-@@ -27,6 +30,7 @@ let
-           buildDhallGitHubPackage
-           buildDhallDirectoryPackage
-           buildDhallUrl
-+          generateDhallDirectoryPackage
-         ;
- 
-         lib = import ../development/dhall-modules/lib.nix { inherit lib; };
++dhallPackages.generateDhallDirectoryPackage {
++  src = fetchFromGitHub {
++    owner = "cdepillabout";
++    repo = "example-dhall-nix";
++    rev = "e6a675c72ecd4dd23d254a02aea8181fe875747f";
++    sha256 = "sha256-c/EZq76s/+hmLkaeJWKqgh2KrHuJRYI6kWry0E0YQ6s=";
++  };
++  file = "mydhallfile.dhall";
++}
