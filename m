@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fclones: 0.17.0 -> 0.17.1
-Date: Mon, 01 Nov 2021 22:49:00 +0000
-Message-ID: <144150.merged.1635806940@nixpkgs.nixlore.dev>
-In-Reply-To: <144150@nixpkgs.nixlore.dev>
-References: <144150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Kernels 2021-11-02
+Date: Mon, 01 Nov 2021 22:49:59 +0000
+Message-ID: <144058.c956800586@nixpkgs.nixlore.dev>
+In-Reply-To: <144058@nixpkgs.nixlore.dev>
+References: <144058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144150
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144058#issuecomment-956800586
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf873fbb2f461f1897335debcffbde67e3e83f44.
+@TredwellGit, https://www.kernel.org/ 5.15 was released yesterday. :3
+
+(Didn't notice until today)
