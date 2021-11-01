@@ -1,39 +1,37 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] linux/hardened/patches/5.4: 5.4.155-hardened1 -> 5.4.157-hardened1
-Date: Mon, 01 Nov 2021 00:58:03 +0000
-Message-ID: <144058.patch.5564761e1e12@nixpkgs.nixlore.dev>
-In-Reply-To: <144058@nixpkgs.nixlore.dev>
-References: <144058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.{xdis,uncompyle6}: bump to latest to support python 3.8.12
+Date: Mon, 01 Nov 2021 01:14:37 +0000
+Message-ID: <144059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144058/commits/5564761e1e12083b88e60d0f034337a5ed0ee719
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144059
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+* xdis needs a bump to support python 3.8.12 (currently in staging-next https://github.com/NixOS/nixpkgs/pull/141684/)
+* uncompyle6 needs bump to support newer xdis
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 0572739303fc..822ab6e0dddd 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -42,11 +42,11 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.155-hardened1.patch",
--            "sha256": "0l8h9i6asiypgbxl90370kzfsyyc3f4vwl2r191arvrsgw863bid",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.155-hardened1/linux-hardened-5.4.155-hardened1.patch"
-+            "name": "linux-hardened-5.4.157-hardened1.patch",
-+            "sha256": "0651l6qambsdy7p1jry2ylf806gr66v6zrfz8lk0dndlhsgbb3dq",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.157-hardened1/linux-hardened-5.4.157-hardened1.patch"
-         },
--        "sha256": "0f2hfz76rnhmv99zhbh7n1z48316ilxrxrnh4b5m3lj84y80y36c",
--        "version": "5.4.155"
-+        "sha256": "0jl62j22vs59bc90mvzavv0ii9hvk436pbnrpqf3x9f8nfybngwz",
-+        "version": "5.4.157"
-     }
- }
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144059
+base-commit: bd0051cd54a18cbb4e3c7af4715a9a936818c0ef
