@@ -1,119 +1,40 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] ogre: switch to fetchFromGitHub
-Date: Mon, 01 Nov 2021 15:11:29 +0000
-Message-ID: <144128.patch.6a66defae05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] netcdf-fortran: switch to fetchFromGitHub
+Date: Mon, 01 Nov 2021 15:11:30 +0000
+Message-ID: <144128.patch.ac38bd869e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <144128@nixpkgs.nixlore.dev>
 References: <144128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/6a66defae05eb72ff4dadb41d937430378086f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/ac38bd869e5c7431f888ef3ea3cbb2efaa3950ce
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ogre/default.nix | 76 +++++++++++++++------
- 1 file changed, 56 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/netcdf-fortran/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
-index d097dc623e76..e5e6f5f7ce71 100644
---- a/pkgs/development/libraries/ogre/default.nix
-+++ b/pkgs/development/libraries/ogre/default.nix
-@@ -1,40 +1,76 @@
--{ fetchurl, stdenv, lib
--, cmake, libGLU, libGL
--, freetype, freeimage, zziplib, xorgproto, libXrandr
--, libXaw, freeglut, libXt, libpng, boost, ois
--, libX11, libXmu, libSM, pkg-config
--, libXxf86vm, libICE
-+{ fetchFromGitHub
-+, stdenv
-+, lib
-+, cmake
-+, libGLU
-+, libGL
-+, freetype
-+, freeimage
-+, zziplib
-+, xorgproto
-+, libXrandr
-+, libXaw
-+, freeglut
-+, libXt
-+, libpng
-+, boost
-+, ois
-+, libX11
-+, libXmu
-+, libSM
-+, pkg-config
-+, libXxf86vm
-+, libICE
- , unzip
- , libXrender
- , SDL2
--, withNvidiaCg ? false, nvidia_cg_toolkit
--, withSamples ? false }:
-+, withNvidiaCg ? false
-+, nvidia_cg_toolkit
-+, withSamples ? false
-+}:
- 
+diff --git a/pkgs/development/libraries/netcdf-fortran/default.nix b/pkgs/development/libraries/netcdf-fortran/default.nix
+index 503226ddcbb3..fc13fbe85bfd 100644
+--- a/pkgs/development/libraries/netcdf-fortran/default.nix
++++ b/pkgs/development/libraries/netcdf-fortran/default.nix
+@@ -1,11 +1,13 @@
+-{ lib, stdenv, fetchurl, netcdf, hdf5, curl, gfortran }:
++{ lib, stdenv, fetchFromGitHub, netcdf, hdf5, curl, gfortran }:
  stdenv.mkDerivation rec {
-   pname = "ogre";
-   version = "1.12.1";
+   pname = "netcdf-fortran";
+   version = "4.4.5";
  
 -  src = fetchurl {
--     url = "https://github.com/OGRECave/ogre/archive/v${version}.zip";
--     sha256 = "1iv6k0dwdzg5nnzw2mcgcl663q4f7p2kj7nhs8afnsikrzxxgsi4";
+-    url = "https://github.com/Unidata/netcdf-fortran/archive/v${version}.tar.gz";
+-    sha256 = "00qwg4v250yg8kxp68srrnvfbfim241fnlm071p9ila2mihk8r01";
 +  src = fetchFromGitHub {
-+    owner = "OGRECave";
-+    repo = "ogre";
++    owner = "Unidata";
++    repo = "netcdf-fortran";
 +    rev = "v${version}";
-+    sha256 = "sha256-FHW0+DZhw6MLlhjh4DRYhA+6vBBXMN9K6GEVoR6P5kM=";
++    sha256 = "sha256-nC93NcA4VJbrqaLwyhjP10j/t6rQSYcAzKBxclpZVe0=";
    };
  
-   cmakeFlags = [ "-DOGRE_BUILD_DEPENDENCIES=OFF" "-DOGRE_BUILD_SAMPLES=${toString withSamples}" ]
-     ++ map (x: "-DOGRE_BUILD_PLUGIN_${x}=on")
--           ([ "BSP" "OCTREE" "PCZ" "PFX" ] ++ lib.optional withNvidiaCg "CG")
-+    ([ "BSP" "OCTREE" "PCZ" "PFX" ] ++ lib.optional withNvidiaCg "CG")
-     ++ map (x: "-DOGRE_BUILD_RENDERSYSTEM_${x}=on") [ "GL" ];
- 
- 
-   nativeBuildInputs = [ cmake unzip pkg-config ];
-   buildInputs =
--   [ cmake libGLU libGL
--     freetype freeimage zziplib xorgproto libXrandr
--     libXaw freeglut libXt libpng boost ois
--     libX11 libXmu libSM
--     libXxf86vm libICE
--     libXrender
--     SDL2
--   ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
-+    [
-+      cmake
-+      libGLU
-+      libGL
-+      freetype
-+      freeimage
-+      zziplib
-+      xorgproto
-+      libXrandr
-+      libXaw
-+      freeglut
-+      libXt
-+      libpng
-+      boost
-+      ois
-+      libX11
-+      libXmu
-+      libSM
-+      libXxf86vm
-+      libICE
-+      libXrender
-+      SDL2
-+    ] ++ lib.optional withNvidiaCg nvidia_cg_toolkit;
- 
-   meta = {
-     description = "A 3D engine";
+   nativeBuildInputs = [ gfortran ];
