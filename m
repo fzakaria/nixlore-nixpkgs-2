@@ -1,42 +1,81 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plasma-workspace: fix systemd unit detection and `plasma5.runUsingSystemd`
-Date: Mon, 01 Nov 2021 10:52:05 +0000
-Message-ID: <144098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTest/plasma5-systemd-start: init
+Date: Mon, 01 Nov 2021 10:52:06 +0000
+Message-ID: <144098.patch.bea375067127@nixpkgs.nixlore.dev>
+In-Reply-To: <144098@nixpkgs.nixlore.dev>
+References: <144098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144098/commits/bea37506712743f854850f6e0d053012a4203caf
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Our units are links in systemd unit directory, which reports state `linked` or `linked-runtime`.
-This fixes systemdBoot config and the option `services.xserver.desktopManager.plasma5.runUsingSystemd` for plasma 5.23.
-I'll consider upstream the patch later.
-
-The breakage is introduced in 5.23.1  https://github.com/NixOS/nixpkgs/pull/139657#issuecomment-950325378
-
-This can be an alternative fix for #143272, since `plasmashell` started by systemd will have `TZDIR` correctly set.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-file))
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144098
-base-commit: f8232491252438cd70b93554e31fe8238a573636
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/plasma5-systemd-start.nix | 43 +++++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 nixos/tests/plasma5-systemd-start.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8ecd9d0337c9..49a94239ae98 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -353,6 +353,7 @@ in
+   php80 = handleTest ./php { php = pkgs.php80; };
+   pinnwand = handleTest ./pinnwand.nix {};
+   plasma5 = handleTest ./plasma5.nix {};
++  plasma5-systemd-start = handleTest ./plasma5-systemd-start.nix {};
+   plausible = handleTest ./plausible.nix {};
+   pleroma = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./pleroma.nix {};
+   plikd = handleTest ./plikd.nix {};
+diff --git a/nixos/tests/plasma5-systemd-start.nix b/nixos/tests/plasma5-systemd-start.nix
+new file mode 100644
+index 000000000000..ac6fad7da6c6
+--- /dev/null
++++ b/nixos/tests/plasma5-systemd-start.nix
+@@ -0,0 +1,43 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++
++{
++  name = "plasma5-systemd-start";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ oxalica ];
++  };
++
++  machine = { ... }:
++
++  {
++    imports = [ ./common/user-account.nix ];
++    services.xserver = {
++      enable = true;
++      displayManager.sddm.enable = true;
++      displayManager.defaultSession = "plasma";
++      desktopManager.plasma5.enable = true;
++      desktopManager.plasma5.runUsingSystemd = true;
++      displayManager.autoLogin = {
++        enable = true;
++        user = "alice";
++      };
++    };
++    virtualisation.memorySize = 1024;
++  };
++
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.users.alice;
++  in ''
++    with subtest("Wait for login"):
++        start_all()
++        machine.wait_for_file("${user.home}/.Xauthority")
++        machine.succeed("xauth merge ${user.home}/.Xauthority")
++
++    with subtest("Check plasmashell started"):
++        machine.wait_until_succeeds("pgrep plasmashell")
++        machine.wait_for_window("^Desktop ")
++
++    status, result = machine.systemctl('--no-pager show plasma-plasmashell.service', user='alice')
++    assert status == 0, 'Service not found'
++    assert 'ActiveState=active' in result.split('\n'), 'Systemd service not active'
++  '';
++})
