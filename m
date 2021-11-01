@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] pidgin: use system certificates to fix letsencrypt
-Date: Mon, 01 Nov 2021 11:30:18 +0000
-Message-ID: <144101.c956156777@nixpkgs.nixlore.dev>
-In-Reply-To: <144101@nixpkgs.nixlore.dev>
-References: <144101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
+Date: Mon, 01 Nov 2021 11:38:05 +0000
+Message-ID: <144078.rc740147124@nixpkgs.nixlore.dev>
+In-Reply-To: <144078.rc740140620@nixpkgs.nixlore.dev>
+References: <144078@nixpkgs.nixlore.dev> <144078.rc740140620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144101#issuecomment-956156777
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740147124
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this can't cause issues e.g. on darwin.
+> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +
+> +  doCheck = false; # Test fails
+> +
+> +  meta = with lib; {
+> +    description = "Sound editor with graphical UI";
+> +    homepage = "https://tenacityaudio.org/";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ irenes ];
+
+Thanks for raising that! I'm in favor if so.
