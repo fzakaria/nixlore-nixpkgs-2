@@ -1,30 +1,59 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: I'd like to request the Plaidml python package.
-Date: Mon, 01 Nov 2021 16:33:54 +0000
-Message-ID: <144140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] smokeping service improvements
+Date: Mon, 01 Nov 2021 16:34:54 +0000
+Message-ID: <144127.rc740355955@nixpkgs.nixlore.dev>
+In-Reply-To: <144127.rc740322019@nixpkgs.nixlore.dev>
+References: <144127@nixpkgs.nixlore.dev> <144127.rc740322019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144140
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144127#discussion_r740355955
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+> @@ -311,15 +328,23 @@ in
+> [...]
+>        requires = [ "smokeping.service"];
+> -      partOf = [ "smokeping.service"];
+>        path = with pkgs; [ bash rrdtool smokeping thttpd ];
+> -      script = ''thttpd -u ${cfg.user} -c "**.fcgi" -d ${smokepingHome} -p ${builtins.toString cfg.port} -D -nos'';
+> -      serviceConfig.Restart = "always";
+> +      serviceConfig = {
+> +        Restart = "always";
+> +        ExecStart = lib.concatStringsSep " " (lib.concatLists [
 
-**Project description**
-The [PlaidML](https://github.com/plaidml/plaidml) project is an advanced and portable tensor compiler for enabling deep learning on laptops, embedded devices, or other devices where the available computing hardware is not well supported or the available software stack contains unpalatable license restrictions. 
+It allows to do things like I did below,
 
-In summary, it is a Keras backend that uses OpenCL instead of Cuda for GPU acceleration. Making it portable across a plethora of devices. I'd like it to be available on the nix repository so that I can use it on reproducible builds.
+```
+(lib.optional (cfg.host != null) "-h ${cfg.host}")
+```
 
-**Metadata**
+which itself is a list (either `[]` or one with contents) without having to use `++`, which is not `diff` / merge conflict avoidance friendly:
 
-* homepage URL: https://plaidml.github.io/plaidml/
-* source URL: https://github.com/plaidml/plaidml
-* license: Apache-2.0 License
-* platforms: Linux, macOS, and Windows
+In the below you can delete any line (including the first or last) and have it be a single-line diff.
 
-Thx!
+The closest to it without `concat` is
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/144140
+```
+      (
+        [
+          "${pkgs.thttpd}/bin/thttpd"
+          "-u ${cfg.user}"
+          ''-c "**.fcgi"''
+          "-d ${smokepingHome}"
+        ]
+        ++ (lib.optional (cfg.host != null) "-h ${cfg.host}")
+        ++ [
+          "-p ${builtins.toString cfg.port}"
+          "-D -nos"
+        ]
+      )
+```
+
+which doesn't allow deleting the first `[]` block without also having to touch the `++` on the next line, because `++` is a binary operator and list elements aren't. `++`-based syntax tends to introduce merge conflicts in nixpkgs.
+
+So it's a tradeoff between slight structural wrapping, and slightly improved merge conflict avoidance.
+
+I don't' have a big preference either way.
