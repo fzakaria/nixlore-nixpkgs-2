@@ -1,36 +1,42 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lean: 3.33.0 -> 3.35.0
-Date: Mon, 01 Nov 2021 18:16:22 +0000
-Message-ID: <144145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lean: 3.33.0 -> 3.34.0
+Date: Mon, 01 Nov 2021 18:16:23 +0000
+Message-ID: <144145.patch.c707a468a472@nixpkgs.nixlore.dev>
+In-Reply-To: <144145@nixpkgs.nixlore.dev>
+References: <144145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144145/commits/c707a468a47286deb290956de5a91d25686fbe6b
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144145
-base-commit: 404254c829ff2e2e87acd5943ce178ec7d753ceb
+ pkgs/applications/science/logic/lean/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index 0c21ce109b8f..ed2c456c3691 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lean";
+-  version = "3.33.0";
++  version = "3.34.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "leanprover-community";
+@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
+     # from. this is then used to check whether an olean file should be
+     # rebuilt. don't use a tag as rev because this will get replaced into
+     # src/githash.h.in in preConfigure.
+-    rev    = "a0fb1e8c7ac81dfd2e80ad0de08f4e57ee853d82";
+-    sha256 = "03xz3c3dzjhvjzpa8811cgzzqzw8fpajmspykavmb259i391w0y7";
++    rev    = "ad324bbc96bfe9cb4169100d23803223a7b59534";
++    sha256 = "0xg9ah5l04bhd2hk9j52cg42xpnzhljwmczl8kq0cjy1yjdm6yh0";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
