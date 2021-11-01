@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyclip: init at 0.5.4
-Date: Mon, 01 Nov 2021 20:31:12 +0000
-Message-ID: <144031.rc740509838@nixpkgs.nixlore.dev>
-In-Reply-To: <144031.rc740197339@nixpkgs.nixlore.dev>
-References: <144031@nixpkgs.nixlore.dev> <144031.rc740197339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] abseil-cpp: remove cxx standard flag
+Date: Mon, 01 Nov 2021 20:31:34 +0000
+Message-ID: <143967.c956567827@nixpkgs.nixlore.dev>
+In-Reply-To: <143967@nixpkgs.nixlore.dev>
+References: <143967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144031#discussion_r740509838
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143967#issuecomment-956567827
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyclip/default.nix b/pkgs/development/python-modules/pyclip/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    sed -i 's@docs/README.md@README.md@g' setup.py
-> +  '';
-> +
-> +  checkInputs = [ pytest ] ++ lib.optionals stdenv.isLinux [ xclip xvfb-run ];
-> +
-> +  checkPhase = ''
-> +    ${lib.optionalString stdenv.isLinux "xvfb-run -s '-screen 0 800x600x24'"} pytest tests
-> +  '';
+@veprbl @SuperSandro2000 I'm not totally following what's breaking here. It looks like a few google-cloud packages are breaking, but they all seem to be broken on master too.
 
-I think setting it up in preCheck might actually be nicer. We don't need to tear it down, that should be done automatically.
-
-Anyway not that important right now.
+How can I tell what's newly breaking in this PR vs master?
