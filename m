@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.pex: 2.1.53 -> 2.1.54
-Date: Mon, 01 Nov 2021 20:07:05 +0000
-Message-ID: <144151.patch.f048f4a32990@nixpkgs.nixlore.dev>
-In-Reply-To: <144151@nixpkgs.nixlore.dev>
-References: <144151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] edk2: pull upstream brotli fix for gcc-11
+Date: Mon, 01 Nov 2021 20:07:52 +0000
+Message-ID: <144137.rc740496117@nixpkgs.nixlore.dev>
+In-Reply-To: <144137.rc740369046@nixpkgs.nixlore.dev>
+References: <144137@nixpkgs.nixlore.dev> <144137.rc740369046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144151/commits/f048f4a329900a2494f732d893fdff32eafa5626
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740496117
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+> @@ -45,6 +45,18 @@ edk2 = buildStdenv.mkDerivation {
+> [...]
+> +    # Pull upstream fix for gcc-11 build.
+> +    (fetchpatch {
+> +      name = "gcc-11-vla.patch";
+> +      url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
+> +      sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
+> +      # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
+> +      stripLen = 1;
+> +      extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index f89132ac30f2..92ea0ddfca9a 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "pex";
--  version = "2.1.53";
-+  version = "2.1.54";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "802cd39468b4bf27ff23d9911f76a6c66689cc906e12b9102aeace6491a8d084";
-+    sha256 = "5878d97e4b6df920cb7b4a45254501746945193289c934c707e36107594c0982";
-   };
- 
-   nativeBuildInputs = [
+> Not sure if it's a bug or feature. Probably a feature given that edk2 is a toolchain to generate PE-COFFs with 16-bit wchar string ABI.
+
+Oh, then it could be a bit tricky.
+
+> We could probably reuse brotli attribute's .src and .patch inputs (is it something that occasionally doe in nixpkgs? I'm curious to look at the example).
+
+Yeah, we can do that. It would probably make it easier to keep brotli close to the normal nixpkgs version.
+
+Not sure what the best option is here, you decide.
