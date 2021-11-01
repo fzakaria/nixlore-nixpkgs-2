@@ -1,22 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: make sure that src/version actually refer to the declaring file
-Date: Sun, 31 Oct 2021 23:36:01 +0000
-Message-ID: <143234.rc739892715@nixpkgs.nixlore.dev>
-In-Reply-To: <143234.rc738786303@nixpkgs.nixlore.dev>
-References: <143234@nixpkgs.nixlore.dev> <143234.rc738786303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible: 1.3.0 -> 1.4.0
+Date: Mon, 01 Nov 2021 00:07:00 +0000
+Message-ID: <143345.rc739896426@nixpkgs.nixlore.dev>
+In-Reply-To: <143345.rc739885233@nixpkgs.nixlore.dev>
+References: <143345@nixpkgs.nixlore.dev> <143345.rc739885233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143234#discussion_r739892715
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143345#discussion_r739896426
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -70,6 +70,18 @@
->  assert stdenv.isLinux;
->  
->  let
-> +  # Dirty hack to make sure that `version` & `src` have
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -231,49 +222,52 @@ in {
+> [...]
+>          };
+>        }
+>        (mkIf cfg.database.postgres.setup {
+>          # `plausible' requires the `citext'-extension.
+>          plausible-postgres = {
+>            after = [ "postgresql.service" ];
+> -          bindsTo = [ "postgresql.service" ];
+> -          requiredBy = [ "plausible.service" ];
 
-Some ofborg behaviors rely on the old version to be set up correctly. Could that be the case with this?
+My bad for not detailing a bit more.
+bindsTo is just a strong form of requires, where if the required dependency stops, then the dependency stops as well. It doesn't really make sense for a setup script that just runs for several seconds (IMO). Open to discussion of course.
+requiredBy, is usually never used in the configuration settings directly and is just the symetric of required.
+https://www.freedesktop.org/software/systemd/man/systemd.unit.html#Mapping%20of%20unit%20properties%20to%20their%20inverses
+(from the Note section).
+Perhaps I read that in the wrong way. Open for discussions as well.
