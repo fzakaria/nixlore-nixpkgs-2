@@ -1,27 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Mon, 01 Nov 2021 08:51:18 +0000
-Message-ID: <142942.rc740045942@nixpkgs.nixlore.dev>
-In-Reply-To: <142942.rc739872501@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev> <142942.rc739872501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20210724 -> 20211016
+Date: Mon, 01 Nov 2021 09:08:34 +0000
+Message-ID: <142650.rc740055453@nixpkgs.nixlore.dev>
+In-Reply-To: <142650.rc737367045@nixpkgs.nixlore.dev>
+References: <142650@nixpkgs.nixlore.dev> <142650.rc737367045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#discussion_r740045942
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142650#discussion_r740055453
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -101,8 +101,21 @@ let
-> [...]
-> +        # We override these to make it build deterministically.
-> +        # Very much inspired by what Debian did for reproducibility: https://salsa.debian.org/perl-team/interpreter/perl/blob/debian-5.26/debian/config.over
-> +        # other distro solutions
-> +        # https://github.com/bmwiedemann/openSUSE/blob/master/packages/p/perl/perl-reproducible.patch
-> +        # https://github.com/archlinux/svntogit-packages/blob/packages/perl/trunk/config.over
-> +        # A ticket has been opened upstream to possibly clean some of this up: https://rt.perl.org/Public/Bug/Display.html?id=133452
-> +        cat > config.over <<EOF
-> +        ${if stdenv.hostPlatform.isLinux then ''osvers="4.14.0"'' else "" }
+> diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
+> @@ -4,11 +4,11 @@
+>  }:
+>  python2.pkgs.buildPythonApplication rec {
 
-removed that line as it seems that the build script can do the right thing by itself
+No, there is a `py3` branch, but this is not what upstream releases.
