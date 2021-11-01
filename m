@@ -1,12 +1,12 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dhallPackages.buildDhallUrl: add function for easily building dhall remote imports
-Date: Mon, 01 Nov 2021 04:38:14 +0000
-Message-ID: <142825.rc739952136@nixpkgs.nixlore.dev>
-In-Reply-To: <142825.rc739223358@nixpkgs.nixlore.dev>
-References: <142825@nixpkgs.nixlore.dev> <142825.rc739223358@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 04:38:37 +0000
+Message-ID: <142825.rc739952220@nixpkgs.nixlore.dev>
+In-Reply-To: <142825.rc739223751@nixpkgs.nixlore.dev>
+References: <142825@nixpkgs.nixlore.dev> <142825.rc739223751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825#discussion_r739952136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142825#discussion_r739952220
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/interpreters/dhall/build-dhall-url.nix b/pkgs/development/interpreters/dhall/build-dhall-url.nix
 > @@ -0,0 +1,98 @@
 > [...]
-> +  runCommand name { } (''
-> +    set -eu
+> +    HASH_FILE="''${SHA_HASH/sha256:/1220}"
 > +
-> +    mkdir -p ${cacheDhall}
+> +    cp ${downloadedEncodedFile} $out/${cacheDhall}/$HASH_FILE
 > +
-> +    export XDG_CACHE_HOME=$PWD/${cache}
-> +
-> +    mkdir -p $out/${cacheDhall}
+> +    echo "missing $SHA_HASH" > $out/binary.dhall
+> +  '' +
+> +  lib.optionalString source ''
+> +    ${dhallNoHTTP}/bin/dhall decode --file ${downloadedEncodedFile} > $out/${sourceFile}
 
-Good call!
+I assume it does, but see my response about this in another comment.
