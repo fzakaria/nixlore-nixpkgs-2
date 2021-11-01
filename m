@@ -1,27 +1,25 @@
-From: "dguenther" <dguenther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 3.9.0 -> 3.12.0
-Date: Mon, 01 Nov 2021 06:25:42 +0000
-Message-ID: <143930.rc739981461@nixpkgs.nixlore.dev>
-In-Reply-To: <143930.rc739883520@nixpkgs.nixlore.dev>
-References: <143930@nixpkgs.nixlore.dev> <143930.rc739883520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PULL_REQUEST_TEMPLATE.md: Elaborate on testing
+Date: Mon, 01 Nov 2021 06:35:39 +0000
+Message-ID: <144033.rc739984894@nixpkgs.nixlore.dev>
+In-Reply-To: <144033.patch.c7043de51d0f@nixpkgs.nixlore.dev>
+References: <144033@nixpkgs.nixlore.dev> <144033.patch.c7043de51d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#discussion_r739981461
-X-GitHub-Login: dguenther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144033#discussion_r739984894
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-> @@ -151,40 +154,80 @@ in stdenv.mkDerivation rec {
-> [...]
->  
-> -    # install vscode dependencies without running script for all vscode packages
-> -    # that require patching for postinstall scripts to succeed
-> -    for d in lib/vscode lib/vscode/build; do
-> -      yarn --offline --cwd $d --offline --ignore-scripts
-> -    done
-> +    # patch shebangs of everything, also cached files, as otherwise postinstall
-> +    # will not be able to find /usr/bin/env, as it does not exist in sandbox
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -21,9 +21,13 @@ Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-
+>    - [ ] x86_64-darwin
+>    - [ ] aarch64-darwin
+>  - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+> -- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+> +- [ ] Tested, as applicable:
+> +  - [ ] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+> +  - [ ] and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
 
-I removed the reference to `/usr/bin/env` from the comment on this, let me know if it needs additional changes.
+Both kinds of tests end up inside `foo.tests` nowadays, right?  So I might be inclined to formulate it that way, though I suspect that in many packages `passthru.tests` still isn't populated.
