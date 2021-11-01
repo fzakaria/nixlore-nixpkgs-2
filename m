@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: fix send e-mail notifications
-Date: Wed, 27 Oct 2021 18:20:19 +0000
-Message-ID: <113198.merged.1635358819@nixpkgs.nixlore.dev>
-In-Reply-To: <113198@nixpkgs.nixlore.dev>
-References: <113198@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 99: glibc-2.31-74: 5 advisories [7.5]
+Date: Mon, 01 Nov 2021 08:24:12 +0000
+Message-ID: <113442.c956031417@nixpkgs.nixlore.dev>
+In-Reply-To: <113442@nixpkgs.nixlore.dev>
+References: <113442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113198
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113442#issuecomment-956031417
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6faa5581fd15f789c191998407fcdef8c3af076a.
+20.09 is EOL.
