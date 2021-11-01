@@ -1,35 +1,32 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wlroots: move to new home on freedesktop
-Date: Mon, 01 Nov 2021 16:55:36 +0000
-Message-ID: <144142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchFromGitHub: add meta.changelog
+Date: Mon, 01 Nov 2021 16:55:37 +0000
+Message-ID: <144142.patch.10e597c111fe@nixpkgs.nixlore.dev>
+In-Reply-To: <144142@nixpkgs.nixlore.dev>
+References: <144142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144142/commits/10e597c111fe899ee1ab7cb1fa0c5e4769e4e428
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Depends on #144141.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144142
-base-commit: d917b8cdb3f692e604594d7732acd88eb684c3d1
+ pkgs/build-support/fetchgithub/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index ea95bbb47931..937fe6ec8b12 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -36,4 +36,8 @@ let
+   ) // privateAttrs // passthruAttrs // { inherit name; };
+ in
+ 
+-fetcher fetcherArgs // { meta.homepage = baseUrl; inherit rev; }
++fetcher fetcherArgs // {
++  meta.homepage = baseUrl;
++  meta.changelog = "${baseUrl}/releases/tag/${rev}";
++  inherit rev;
++}
