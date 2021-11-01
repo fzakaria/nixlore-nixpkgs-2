@@ -1,42 +1,26 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-twirp_php: 0.7.5 -> 0.8.0
-Date: Mon, 01 Nov 2021 19:16:07 +0000
-Message-ID: <144148.patch.2628350c274d@nixpkgs.nixlore.dev>
-In-Reply-To: <144148@nixpkgs.nixlore.dev>
-References: <144148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] rPackages: package updates
+Date: Mon, 01 Nov 2021 19:21:01 +0000
+Message-ID: <144149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144148/commits/2628350c274d6290cfb000e2970ad46168d86742
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144149
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protoc-gen-twirp_php/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Last package set bump before transitioning to R 4.1.2.
 
-diff --git a/pkgs/development/tools/protoc-gen-twirp_php/default.nix b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-index 62d0274bf073..a978c2866504 100644
---- a/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-+++ b/pkgs/development/tools/protoc-gen-twirp_php/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "protoc-gen-twirp_php";
--  version = "0.7.5";
-+  version = "0.8.0";
- 
-   # fetchFromGitHub currently not possible, because go.mod and go.sum are export-ignored
-   src = fetchgit {
-     url = "https://github.com/twirphp/twirp.git";
-     rev = "v${version}";
--    sha256 = "sha256-pHGGZaMBggBUu2CZCxWrZ592K5V93vPI2sZnFkqku2k=";
-+    sha256 = "sha256-TaHfyYoWsA/g5xZFxIMNwE1w6Dd9Cq5bp1gpQudYLs0=";
-   };
- 
--  vendorSha256 = "sha256-p7t+2QgPkcTmsK+jKcPCPDCchNup9F326yKc6JbJHOE=";
-+  vendorSha256 = "sha256-z3Yp+Yy03g2DAvWUZXaOxQWONjnYUl69eTpYIDPhsqc=";
- 
-   subPackages = [ "protoc-gen-twirp_php" ];
- 
+﻿- rPackages: update CRAN and BIOC package sets
+- fix httpgd cairo dependency missing
+- rPackages: fix packages requiring home during build
+- rPackages: fix compression library dependencies
+- rPackages.BayesXsrc: fix build
+- rPackages.RoBMA: fix missing dependency
+- rPackages: fix builds requiring home
+- rPackages: fix builds requiring gsl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144149
+base-commit: b165ce0c4efbb74246714b5c66b6bcdce8cde175
