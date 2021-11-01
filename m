@@ -1,37 +1,42 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crowdin-cli: Add passthru.tests.version
-Date: Mon, 01 Nov 2021 09:43:13 +0000
-Message-ID: <144088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crowdin-cli: Add passthru.tests.version
+Date: Mon, 01 Nov 2021 09:43:14 +0000
+Message-ID: <144088.patch.d2d72356b9a1@nixpkgs.nixlore.dev>
+In-Reply-To: <144088@nixpkgs.nixlore.dev>
+References: <144088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144088/commits/d2d72356b9a189d29aca59c680ac08da5523950f
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Add automated testing to crowdin-cli package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144088
-base-commit: 6d7a5212c5c2cb8a873477927078ed53a028307b
+ pkgs/tools/text/crowdin-cli/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
+index 36b359365d54..72c7eccf1ad9 100644
+--- a/pkgs/tools/text/crowdin-cli/default.nix
++++ b/pkgs/tools/text/crowdin-cli/default.nix
+@@ -7,6 +7,8 @@
+ , installShellFiles
+ , jre
+ , makeWrapper
++, crowdin-cli
++, testVersion
+ , unzip
+ }:
+ 
+@@ -36,7 +38,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests.version = testVersion { package = crowdin-cli; };
++
+   meta = with lib; {
++    mainProgram = "crowdin";
+     homepage = "https://github.com/crowdin/crowdin-cli/";
+     description = "A command-line client for the Crowdin API";
+     license = licenses.mit;
