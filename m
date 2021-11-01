@@ -1,27 +1,19 @@
-From: "osintowl" <osintowl@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Mon, 01 Nov 2021 16:03:11 +0000
-Message-ID: <143683.rc740331488@nixpkgs.nixlore.dev>
-In-Reply-To: <143683.rc739469025@nixpkgs.nixlore.dev>
-References: <143683@nixpkgs.nixlore.dev> <143683.rc739469025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] abseil-cpp: remove cxx standard flag
+Date: Mon, 01 Nov 2021 16:23:36 +0000
+Message-ID: <143967.r794400279@nixpkgs.nixlore.dev>
+In-Reply-To: <143967@nixpkgs.nixlore.dev>
+References: <143967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683#discussion_r740331488
-X-GitHub-Login: osintowl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143967#pullrequestreview-794400279
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-> @@ -5,14 +5,14 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "symless";
->      repo = "synergy-core";
->      rev = "${version}-stable";
->      fetchSubmodules = true;
-> -    sha256 = "1phg0szc9g018zxs5wbys4drzq1cdhyzajfg45l6a3fmi6qdi1kw";
-> +    sha256 = "1hb62znagdbgs2yf9fp6mb7ixqya6lc4hjk2fhrfi07qy18dh537";
+Approved.
 
-how did you get this hash? I run  nix-prefetch-git --url https://github.com/symless/synergy-core.git --rev 1.14.1.32-stable and get the hash 1hb62znagdbgs2yf9fp6mb7ixqya6lc4hjk2fhrfi07qy18dh537
+Adding a whole new option is a bit of an overkill – an `overrideAttrs` would be enough, IMO, but this is a very reasonable change, nevertheless.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
