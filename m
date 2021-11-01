@@ -1,40 +1,35 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-daemon: fix collision warning of bash completions
-Date: Mon, 01 Nov 2021 21:00:10 +0000
-Message-ID: <144154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-daemon: fix collision warning of bash completions
+Date: Mon, 01 Nov 2021 21:00:11 +0000
+Message-ID: <144154.patch.8fb606c8a89e@nixpkgs.nixlore.dev>
+In-Reply-To: <144154@nixpkgs.nixlore.dev>
+References: <144154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144154/commits/8fb606c8a89ea087b8297a8cfe12a96add0c132b
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bash completions installed by nix-bash-completions and nixos-container try to install "/share/bash-completion/completions/nixos-container".
-
-Log messages like
-```
-collision between `/nix/store/xzp8yxv1m4i3n5ghiddvgv38q2aivbn6-nixos-container/share/bash-completion/completions/nixos-container' and `/nix/store/ii06nl46nlpzar1zwrywhfwr4yzaj7av-nix-bash-completions-0.6.8/share/bash-completion/completions/nixos-container'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Bash completions installed by nix-bash-completions and nixos-container
+try to install "/share/bash-completion/completions/nixos-container".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144154
-base-commit: bdfe7f369b111107ce366b77cce1db6ff9bd3160
+ nixos/modules/services/misc/nix-daemon.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index d04937004777..ebe2b57fe3e2 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -529,7 +529,9 @@ in
+       [ nix
+         pkgs.nix-info
+       ]
+-      ++ optional (config.programs.bash.enableCompletion && !versionAtLeast nixVersion "2.4pre") pkgs.nix-bash-completions;
++      ++ optional
++        (config.programs.bash.enableCompletion && !versionAtLeast nixVersion "2.4pre")
++        (mkAfter pkgs.nix-bash-completions);
+ 
+     environment.etc."nix/nix.conf".source = nixConf;
+ 
