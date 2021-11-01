@@ -1,96 +1,18 @@
-From: =?utf-8?b?RmFiaWFuIEcuIERyw7ZnZQ==?= <fabian.g.droege@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qutip: init at 4.6.2
-Date: Mon, 01 Nov 2021 11:40:42 +0000
-Message-ID: <144102.patch.906f63375853@nixpkgs.nixlore.dev>
-In-Reply-To: <144102@nixpkgs.nixlore.dev>
-References: <144102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
+Date: Mon, 01 Nov 2021 11:41:41 +0000
+Message-ID: <144078.c956162811@nixpkgs.nixlore.dev>
+In-Reply-To: <144078@nixpkgs.nixlore.dev>
+References: <144078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144102/commits/906f6337585384e676cbf898d8b7434ea0d7359a
-X-GitHub-Login: FabianGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#issuecomment-956162811
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qutip/default.nix          | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/qutip/default.nix
+confirmed working with basic filtering/plugins/imports, however there is a small problem that has nothing to do with the derivation:
+![image](https://user-images.githubusercontent.com/82953136/139666152-5e7e2d35-6b5d-48b7-9e3d-e29d29f29838.png)
 
-diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-new file mode 100644
-index 000000000000..38cf79e19049
---- /dev/null
-+++ b/pkgs/development/python-modules/qutip/default.nix
-@@ -0,0 +1,57 @@
-+{ lib, stdenv, fetchFromGitHub, buildPythonPackage, python, packaging, numpy
-+, cython, scipy, matplotlib, pytestCheckHook, pytest-rerunfailures }:
-+
-+buildPythonPackage rec {
-+  pname = "qutip";
-+  version = "4.6.2";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "04g7ixq1yrrid4lliqbcamnzyw5r0fjbl8ipklps234hvsjfwmxb";
-+  };
-+
-+  # QuTiP says it needs specific (old) Numpy versions. We overwrite them here
-+  # as the tests work perfectly fine with up-to-date packages.
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "numpy>=1.16.6,<1.20" "numpy>=1.16.6"
-+  '';
-+
-+  # Disabling OpenMP support on Darwin.
-+  setupPyGlobalFlags = lib.optional (!stdenv.isDarwin) "--with-openmp";
-+
-+  propagatedBuildInputs = [
-+    packaging
-+    numpy
-+    cython
-+    scipy
-+    matplotlib
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-rerunfailures
-+  ];
-+
-+  # - QuTiP tries to access the home directory to create an rc file for us.
-+  # This of course fails and therefore, we provide a writable temp dir as HOME.
-+  # - We need to go to another directory to run the tests from there.
-+  # This is due to the Cython-compiled modules not being in the correct location
-+  # of the source tree.
-+  # - For running tests, see:
-+  # https://qutip.org/docs/latest/installation.html#verifying-the-installation
-+  checkPhase = ''
-+    export OMP_NUM_THREADS=$NIX_BUILD_CORES
-+    export HOME=$(mktemp -d)
-+    mkdir -p test && cd test
-+    ${python.interpreter} -c "import qutip.testing; qutip.testing.run()"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Open-source software for simulating the dynamics of closed and open quantum systems";
-+    homepage = "https://qutip.org/";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.fabiangd ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 319b83c1e52b..33e279b988ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7894,6 +7894,8 @@ in {
- 
-   queuelib = callPackage ../development/python-modules/queuelib { };
- 
-+  qutip = callPackage ../development/python-modules/qutip { };
-+
-   qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict { };
- 
-   r2pipe = callPackage ../development/python-modules/r2pipe { };
+tenacity seems to keep a plugin registry that references store paths, presumably until they are gc'ed
