@@ -1,34 +1,39 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.dbus-python: 1.2.16 -> 1.2.18
-Date: Mon, 01 Nov 2021 10:13:07 +0000
-Message-ID: <144095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.dbus-python: 1.2.16 -> 1.2.18
+Date: Mon, 01 Nov 2021 10:13:08 +0000
+Message-ID: <144095.patch.a7d8b01b8214@nixpkgs.nixlore.dev>
+In-Reply-To: <144095@nixpkgs.nixlore.dev>
+References: <144095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144095/commits/a7d8b01b8214cce2332f6f91b668187ea4e96034
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144095
-base-commit: c28d0ceedad12a7adaf71b26d22b50b54d9ec596
+ pkgs/development/python-modules/dbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
+index 8c9eb476fe08..23fcf511187e 100644
+--- a/pkgs/development/python-modules/dbus/default.nix
++++ b/pkgs/development/python-modules/dbus/default.nix
+@@ -3,14 +3,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dbus-python";
+-  version = "1.2.16";
++  version = "1.2.18";
+   format = "other";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "196m5rk3qzw5nkmgzjl7wmq0v7vpwfhh8bz2sapdi5f9hqfqy8qi";
++    sha256 = "0q3jrw515z98mqdk9x822nd95rky455zz9876f1nqna5igkd3gcj";
+   };
+ 
+   patches = [
