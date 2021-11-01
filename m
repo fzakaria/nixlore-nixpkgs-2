@@ -1,20 +1,17 @@
-From: "billewanick" <billewanick@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update lemmy UI
-Date: Mon, 01 Nov 2021 00:29:35 +0000
-Message-ID: <143611.r793780664@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 00:33:59 +0000
+Message-ID: <143611.c955825387@nixpkgs.nixlore.dev>
 In-Reply-To: <143611@nixpkgs.nixlore.dev>
 References: <143611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611#pullrequestreview-793780664
-X-GitHub-Login: billewanick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143611#issuecomment-955825387
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Such an elegant way to update!
-:shipit:
-
-Reviewed-by: billewanick <billewanick@users.noreply.github.com>
+I also love this trick!
+The ci seems to have the same problem with the package.json as it did before. We need to include it in the repo.
+Last update hopefully.
