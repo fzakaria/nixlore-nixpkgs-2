@@ -1,53 +1,75 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] tests.dhall.generateDhallDirectoryPackage: init
-Date: Mon, 01 Nov 2021 06:19:13 +0000
-Message-ID: <144076.patch.cfb2fd768ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] dhallPackageToNix: function for turning Nixpkgs Dhall package into Nix code
+Date: Mon, 01 Nov 2021 06:19:14 +0000
+Message-ID: <144076.patch.599e3c2e8370@nixpkgs.nixlore.dev>
 In-Reply-To: <144076@nixpkgs.nixlore.dev>
 References: <144076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076/commits/cfb2fd768ee71c68312a2fd02dcda10cdb2d43ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144076/commits/599e3c2e8370752f84bd985af5b1d36d304768d5
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/dhall/default.nix                     |  1 +
- .../generateDhallDirectoryPackage/default.nix   | 17 +++++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
+ pkgs/build-support/dhall/package-to-nix.nix | 36 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/build-support/dhall/package-to-nix.nix
 
-diff --git a/pkgs/test/dhall/default.nix b/pkgs/test/dhall/default.nix
-index bdb33acf0238..4c7eba6c9579 100644
---- a/pkgs/test/dhall/default.nix
-+++ b/pkgs/test/dhall/default.nix
-@@ -2,4 +2,5 @@
- 
- lib.recurseIntoAttrs {
-   buildDhallUrl = callPackage ./buildDhallUrl { };
-+  generateDhallDirectoryPackage = callPackage ./generateDhallDirectoryPackage { };
- }
-diff --git a/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix b/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
+diff --git a/pkgs/build-support/dhall/package-to-nix.nix b/pkgs/build-support/dhall/package-to-nix.nix
 new file mode 100644
-index 000000000000..4771e1629806
+index 000000000000..301501ad49df
 --- /dev/null
-+++ b/pkgs/test/dhall/generateDhallDirectoryPackage/default.nix
-@@ -0,0 +1,17 @@
-+{ dhallPackages, fetchFromGitHub }:
++++ b/pkgs/build-support/dhall/package-to-nix.nix
+@@ -0,0 +1,36 @@
 +
-+# This file tests that dhallPackages.generateDhallDirectoryPackage works.
++# `dhallPackageToNix` is a utility function to take a Nixpkgs Dhall package
++# (created with a function like `dhallPackages.buildDhallDirectoryPackage`)
++# and read it in as a Nix expression.
 +#
-+# TODO: It would be nice to extend this test to make sure that the resulting
-+# Nix file has the expected contents, but it might be tough to do that easily
-+# without IFD.
++# This function is similar to `dhallToNix`, but takes a Nixpkgs Dhall package
++# as input instead of raw Dhall code.
++#
++# Note that this uses "import from derivation" (IFD), meaning that Nix will
++# perform a build during the evaluation phase if you use this
++# `dhallPackageToNix` utility.  It is not possible to use `dhallPackageToNix`
++# in Nixpkgs, since the Nixpkgs Hydra doesn't allow IFD.
 +
-+dhallPackages.generateDhallDirectoryPackage {
-+  src = fetchFromGitHub {
-+    owner = "cdepillabout";
-+    repo = "example-dhall-nix";
-+    rev = "e6a675c72ecd4dd23d254a02aea8181fe875747f";
-+    sha256 = "sha256-c/EZq76s/+hmLkaeJWKqgh2KrHuJRYI6kWry0E0YQ6s=";
-+  };
-+  file = "mydhallfile.dhall";
-+}
++{ stdenv, dhall-nix }:
++
++dhallPackage:
++  let
++    drv = stdenv.mkDerivation {
++      name = "dhall-compiled-package.nix";
++
++      buildCommand = ''
++        # Dhall requires that the cache is writable, even if it is never written to.
++        # We copy the cache from the input package to the current directory and
++        # set the cache as writable.
++        cp -r "${dhallPackage}/.cache" ./
++        export XDG_CACHE_HOME=$PWD/.cache
++        chmod -R +w ./.cache
++
++        dhall-to-nix <<< "${dhallPackage}/binary.dhall" > $out
++      '';
++
++      nativeBuildInputs = [ dhall-nix ];
++    };
++
++  in
++    import drv
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4b7c07fc2e3..663c40b25eea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -301,6 +301,8 @@ with pkgs;
+ 
+   crow-translate = libsForQt5.callPackage ../applications/misc/crow-translate { };
+ 
++  dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
++
+   dhallToNix = callPackage ../build-support/dhall/to-nix.nix { };
+ 
+   deadcode = callPackage ../development/tools/deadcode { };
