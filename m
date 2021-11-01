@@ -1,19 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zabbixWeb could not connect to a database
-Date: Mon, 01 Nov 2021 22:23:32 +0000
-Message-ID: <144104.c956749704@nixpkgs.nixlore.dev>
-In-Reply-To: <144104@nixpkgs.nixlore.dev>
-References: <144104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
+Date: Mon, 01 Nov 2021 22:29:15 +0000
+Message-ID: <144078.rc740570581@nixpkgs.nixlore.dev>
+In-Reply-To: <144078.rc740269687@nixpkgs.nixlore.dev>
+References: <144078@nixpkgs.nixlore.dev> <144078.rc740269687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144104#issuecomment-956749704
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740570581
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh... I reviewed the code:
+> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "tenacity";
+> +
+> +  # This version number is a placeholder; upstream hasn't done a full
+> +  # release yet.
+> +  version = "0.0.1";
+> +
+> +  src = fetchgit {
 
-`$DB['PASSWORD'] = ${if cfg.database.passwordFile != null then "file_get_contents('${cfg.database.passwordFile}')" else "''"};`
-
-You mean that you put a newline in your password file? Just remove the newline in the password file.
+Done.
