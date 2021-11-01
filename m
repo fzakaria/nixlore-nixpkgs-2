@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: set electron version on top-level
-Date: Mon, 01 Nov 2021 14:56:50 +0000
-Message-ID: <143071.merged.1635778610@nixpkgs.nixlore.dev>
-In-Reply-To: <143071@nixpkgs.nixlore.dev>
-References: <143071@nixpkgs.nixlore.dev>
+Subject: Re: Rust dependencies report hash mismatch
+Date: Mon, 01 Nov 2021 17:23:29 +0000
+Message-ID: <143461.c956428959@nixpkgs.nixlore.dev>
+In-Reply-To: <143461@nixpkgs.nixlore.dev>
+References: <143461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143071
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143461#issuecomment-956428959
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd92b903012d97235bfecc7b24397850daa365ab.
+Reverting has fixed this. Hopefully the right solution can be found :).
