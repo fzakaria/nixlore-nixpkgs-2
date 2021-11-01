@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pidgin doesn't connect to jabber servers with letsencrypt certificates
-Date: Mon, 01 Nov 2021 09:51:07 +0000
-Message-ID: <141537.closed.1635760267@nixpkgs.nixlore.dev>
-In-Reply-To: <141537@nixpkgs.nixlore.dev>
-References: <141537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcs3: 0.0.16-12235-a4f4b81e6 -> 0.0.19-12975-37383f421
+Date: Mon, 01 Nov 2021 11:55:23 +0000
+Message-ID: <141296.c956170045@nixpkgs.nixlore.dev>
+In-Reply-To: <141296@nixpkgs.nixlore.dev>
+References: <141296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/141537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141296#issuecomment-956170045
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ping again...
