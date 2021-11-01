@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.10.1 -> 2021.11.1
-Date: Mon, 01 Nov 2021 16:11:19 +0000
-Message-ID: <144130.merged.1635783079@nixpkgs.nixlore.dev>
-In-Reply-To: <144130@nixpkgs.nixlore.dev>
-References: <144130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] edk2: pull upstream brotli fix for gcc-11
+Date: Mon, 01 Nov 2021 16:11:31 +0000
+Message-ID: <144137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144130
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5626d1c78cc68331c867f94c81b9a4f67f2ce24.
+Before the patch build on gcc-11 failed as:
+
+    $ nix build --impure --expr 'with import <nixpkgs> {}; edk2.override { stdenv = gcc11Stdenv; }'
+    brotli/c/dec/decode.c:2034:14: error:
+      argument 4 of type 'uint8_t *' {aka 'unsigned char *'} declared as a pointer [-Werror=vla-parameter]
+      2034 |     uint8_t* decoded_buffer) {
+           |     ~~~~~~~~~^~~~~~~~~~~~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144137
+base-commit: b165ce0c4efbb74246714b5c66b6bcdce8cde175
