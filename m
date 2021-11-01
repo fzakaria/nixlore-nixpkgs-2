@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20211022 -> 20211029
-Date: Mon, 01 Nov 2021 09:30:56 +0000
-Message-ID: <143641.merged.1635759056@nixpkgs.nixlore.dev>
-In-Reply-To: <143641@nixpkgs.nixlore.dev>
-References: <143641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Add systemd-userdbd.service
+Date: Mon, 01 Nov 2021 09:33:18 +0000
+Message-ID: <143988.c956075451@nixpkgs.nixlore.dev>
+In-Reply-To: <143988@nixpkgs.nixlore.dev>
+References: <143988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143988#issuecomment-956075451
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd451b02181b3bd6ce357c20eaec997e93696dbf.
+Also needs release notes. Does this service get pulled in on boot?
