@@ -1,19 +1,26 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 1.2.1 -> 2.0.1
-Date: Mon, 01 Nov 2021 00:42:44 +0000
-Message-ID: <144055.c955827817@nixpkgs.nixlore.dev>
-In-Reply-To: <144055@nixpkgs.nixlore.dev>
-References: <144055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenJDK: expose more versions
+Date: Mon, 01 Nov 2021 00:42:54 +0000
+Message-ID: <143836.rc739901868@nixpkgs.nixlore.dev>
+In-Reply-To: <143836.patch.b96fe51e0887@nixpkgs.nixlore.dev>
+References: <143836@nixpkgs.nixlore.dev> <143836.patch.b96fe51e0887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144055#issuecomment-955827817
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143836#discussion_r739901868
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+> @@ -1666,6 +1666,12 @@ Superuser created successfully.
+>            better user experience and benefit from this change.
+>          </para>
+>        </listitem>
+> +      <listitem>
+> +        <para>
+> +          More jdk and jre versions are versions are now exposed via
 
-  1 package built:
-
-- kooha
+```suggestion
+          More jdk and jre versions are now exposed via
+```
