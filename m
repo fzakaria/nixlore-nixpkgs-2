@@ -1,41 +1,51 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] imgpatchtools: switch to fetchFromGitHub
-Date: Mon, 01 Nov 2021 15:11:19 +0000
-Message-ID: <144128.patch.596f47648ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] vo-amrwbenc: switch to fetchFromGitHub
+Date: Mon, 01 Nov 2021 15:11:20 +0000
+Message-ID: <144128.patch.cc8f33e08fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <144128@nixpkgs.nixlore.dev>
 References: <144128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/596f47648ed594d0ad35c871b3ba8c9176ad3442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/cc8f33e08fc23f5f31974e12429fa278e4229628
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/imgpatchtools/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../libraries/vo-amrwbenc/default.nix         | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/mobile/imgpatchtools/default.nix b/pkgs/development/mobile/imgpatchtools/default.nix
-index c45e4973f564..2b746423cfe9 100644
---- a/pkgs/development/mobile/imgpatchtools/default.nix
-+++ b/pkgs/development/mobile/imgpatchtools/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchzip, bzip2, openssl, zlib }:
-+{ lib, stdenv, fetchFromGitHub, bzip2, openssl, zlib }:
+diff --git a/pkgs/development/libraries/vo-amrwbenc/default.nix b/pkgs/development/libraries/vo-amrwbenc/default.nix
+index dccbd1349d2c..8ad78703d531 100644
+--- a/pkgs/development/libraries/vo-amrwbenc/default.nix
++++ b/pkgs/development/libraries/vo-amrwbenc/default.nix
+@@ -1,17 +1,18 @@
+-{ lib, stdenv, fetchurl, autoreconfHook }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
  
- stdenv.mkDerivation rec {
-   pname = "imgpatchtools";
-   version = "0.3";
- 
--  src = fetchzip {
--    url = "https://github.com/erfanoabdi/imgpatchtools/archive/${version}.tar.gz";
--    sha256 = "1cwp1hfhip252dz0mbkhrsrkws6m15k359n4amw2vfnglnls8czd";
+-let
+-    version = "0.1.3";
+-in
+-stdenv.mkDerivation {
+-  name = "vo-amrwbenc-${version}";
++stdenv.mkDerivation rec{
++  pname = "vo-amrwbenc";
+   version = "0.1.3";
+-  buildInputs = [ autoreconfHook ];
+-  src = fetchurl {
+-    url = "https://github.com/mstorsjo/vo-amrwbenc/archive/v${version}.tar.gz";
+-    sha256 = "85c79997ba7ddb9c95b5ddbe9ea032e27595390f3cbd686ed46a69e485cc053c";
++
 +  src = fetchFromGitHub {
-+    owner = "erfanoabdi";
-+    repo = "imgpatchtools";
-+    rev = version;
-+    sha256 = "sha256-7TOkqaXPui14VcSmMmYJ1Wg+s85wrgp+E0XcCB0Ml7M=";
++    owner = "mstorsjo";
++    repo = "vo-amrwbenc";
++    rev = "v${version}";
++    sha256 = "sha256-oHhoJAI47VqBGk9cO3G5oqnHpWxA2jnJs103MwcYj+w=";
    };
  
-   buildInputs = [ bzip2 openssl zlib ];
++  nativeBuildInputs = [ autoreconfHook ];
++
+   meta = {
+     homepage = "https://sourceforge.net/projects/opencore-amr/";
+     description = "VisualOn Adaptive Multi Rate Wideband (AMR-WB) encoder";
