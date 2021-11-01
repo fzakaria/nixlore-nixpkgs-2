@@ -1,35 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] edk2: pull upstream brotli fix for gcc-11
-Date: Mon, 01 Nov 2021 20:07:52 +0000
-Message-ID: <144137.rc740496117@nixpkgs.nixlore.dev>
-In-Reply-To: <144137.rc740369046@nixpkgs.nixlore.dev>
-References: <144137@nixpkgs.nixlore.dev> <144137.rc740369046@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 20:08:09 +0000
+Message-ID: <144137.rc740496284@nixpkgs.nixlore.dev>
+In-Reply-To: <144137.patch.2e131af5fae3@nixpkgs.nixlore.dev>
+References: <144137@nixpkgs.nixlore.dev> <144137.patch.2e131af5fae3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740496117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740496284
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-> @@ -45,6 +45,18 @@ edk2 = buildStdenv.mkDerivation {
-> [...]
-> +    # Pull upstream fix for gcc-11 build.
-> +    (fetchpatch {
-> +      name = "gcc-11-vla.patch";
-> +      url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
-> +      sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
-> +      # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
-> +      stripLen = 1;
-> +      extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
+> @@ -39,12 +39,27 @@ edk2 = buildStdenv.mkDerivation {
+>    version = "202108";
+>  
+>    # submodules
+> -  src = fetchgit {
+> +  src = fetchFromGitHub {
+>      url = "https://github.com/tianocore/edk2";
 
-> Not sure if it's a bug or feature. Probably a feature given that edk2 is a toolchain to generate PE-COFFs with 16-bit wchar string ABI.
-
-Oh, then it could be a bit tricky.
-
-> We could probably reuse brotli attribute's .src and .patch inputs (is it something that occasionally doe in nixpkgs? I'm curious to look at the example).
-
-Yeah, we can do that. It would probably make it easier to keep brotli close to the normal nixpkgs version.
-
-Not sure what the best option is here, you decide.
+```suggestion
+```
