@@ -1,42 +1,31 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fclones: 0.17.0 -> 0.17.1
-Date: Mon, 01 Nov 2021 19:41:50 +0000
-Message-ID: <144150.patch.0348755e33e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/tools/misc/fclones/default.nix
+Date: Mon, 01 Nov 2021 19:41:51 +0000
+Message-ID: <144150.patch.fb2e909bba9b@nixpkgs.nixlore.dev>
 In-Reply-To: <144150@nixpkgs.nixlore.dev>
 References: <144150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144150/commits/0348755e33e29b5727ee6a626ee08e5a01031bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144150/commits/fb2e909bba9b65c6264450b2c247745d32e2bf3f
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fclones/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/fclones/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-index 52ff0cc9021c..d780e65ffe68 100644
+index d780e65ffe68..1b35fe0f67b7 100644
 --- a/pkgs/tools/misc/fclones/default.nix
 +++ b/pkgs/tools/misc/fclones/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fclones";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
      owner = "pkolaczk";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-JygW1Ri9BA4Qssu6MlQCCjnAok9OD2pcGdavOyHxbIo=";
-+    sha256 = "04zajrxz2c0dn98503w3r0cznasm8aqm0bxvvxbsps6k67lkwlwk";
+-    sha256 = "04zajrxz2c0dn98503w3r0cznasm8aqm0bxvvxbsps6k67lkwlwk";
++    sha256 = "0d5an35fnz9rdr2ssm952zpzn4jynpvbfyidnqcmp0lclr60c2ir";
    };
  
--  cargoSha256 = "sha256-sDHsj0qxKW5JJCI9H0WytgugtEmLaLU2EIgCcXdfQH0=";
-+  cargoSha256 = "sha256-CtQ4grQqgMUYzPDw2Qankl8jmqwwCrawNCmaY97JPkQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     AppKit
+   cargoSha256 = "sha256-CtQ4grQqgMUYzPDw2Qankl8jmqwwCrawNCmaY97JPkQ=";
