@@ -1,15 +1,35 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{xdis,uncompyle6}: bump to latest to support python 3.8.12
-Date: Mon, 01 Nov 2021 19:13:19 +0000
-Message-ID: <144059.c956513813@nixpkgs.nixlore.dev>
-In-Reply-To: <144059@nixpkgs.nixlore.dev>
-References: <144059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-twirp_php: 0.7.5 -> 0.8.0
+Date: Mon, 01 Nov 2021 19:16:06 +0000
+Message-ID: <144148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144059#issuecomment-956513813
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144148
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, done.
+###### Motivation for this change
+Update to latest release https://github.com/twirphp/twirp/blob/master/CHANGELOG.md#080---2021-11-01
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144148
+base-commit: b165ce0c4efbb74246714b5c66b6bcdce8cde175
