@@ -1,27 +1,51 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
-Date: Mon, 01 Nov 2021 11:57:26 +0000
-Message-ID: <144078.rc740157187@nixpkgs.nixlore.dev>
-In-Reply-To: <144078.rc740151331@nixpkgs.nixlore.dev>
-References: <144078@nixpkgs.nixlore.dev> <144078.rc740151331@nixpkgs.nixlore.dev>
+Subject: zabbixWeb could not connect to a database
+Date: Mon, 01 Nov 2021 11:57:29 +0000
+Message-ID: <144104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740157187
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144104
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +, lilv
-> +, makeWrapper
-> +, serd
-> +, sord
-> +, sqlite
-> +, sratom
-> +, suil
-> +, alsaLib
+Nix tells ZabbixWeb to use file_get_contents function for retrieving DB password from file. And seems that it adds a newline symbol to a password string so auth failing.
+```
+        services.zabbixWeb = {
+                enable = true;
+                virtualHost = {
+                        hostName = "zabbix.localhost";
+                        adminAddr = "webmaster@localhost";
+                };
+                server.address = "localhost";
 
-Thanks, fixed.
+                database.type = "mysql";
+                database.host = "127.0.0.1";
+                database.name = "zabbix";
+                database.user = "zabbix";
+                database.passwordFile = zbxMysqlPassFile;
+```
+zabbix.conf:
+```
+<?php
+// Zabbix GUI configuration file.
+global $DB;
+$DB['TYPE'] = 'MYSQL';
+$DB['SERVER'] = '127.0.0.1';
+$DB['PORT'] = '3306';
+$DB['DATABASE'] = 'zabbix';
+$DB['USER'] = 'zabbix';
+$DB['PASSWORD'] = file_get_contents('/etc/nixos/creds/mysql-zabbix');
+```
+[root@box:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.71, NixOS, 21.05.3834.88b914e7e43 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixos-21.05.3834.88b914e7e43, nixos-unstable-21.11pre323079.2cf9db0e3d4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144104
