@@ -1,34 +1,64 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fortran-language-server: init at 1.12.0
-Date: Mon, 01 Nov 2021 14:27:35 +0000
-Message-ID: <144121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fortran-language-server: init at 1.12.0
+Date: Mon, 01 Nov 2021 14:27:36 +0000
+Message-ID: <144121.patch.d86143af529b@nixpkgs.nixlore.dev>
+In-Reply-To: <144121@nixpkgs.nixlore.dev>
+References: <144121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144121/commits/d86143af529b03cf432e7ef9cc6e2e2e761e97a0
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds the Fortran-Language-Server, which adds editor integration for Fortran developers.
+fortran-language-server: add pythonImportsCheck and a `--help`cli interaction
 
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
+fortran-language-server: do not discard errors
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144121
-base-commit: 0ef92e89b3fc07cae0d0a5013835f05f3ae1c66a
+ .../tools/fortran-language-server/default.nix | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/tools/fortran-language-server/default.nix
+
+diff --git a/pkgs/development/tools/fortran-language-server/default.nix b/pkgs/development/tools/fortran-language-server/default.nix
+new file mode 100644
+index 000000000000..2c606ab715b5
+--- /dev/null
++++ b/pkgs/development/tools/fortran-language-server/default.nix
+@@ -0,0 +1,21 @@
++{ lib, fetchPypi, buildPythonApplication }:
++
++buildPythonApplication rec {
++  pname = "fortran-language-server";
++  version = "1.12.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "7Dkh7yPX4rULkzfJFxg47YxrCaxuHk+k3TOINHS9T5A=";
++  };
++
++  checkPhase = "$out/bin/fortls --help 1>/dev/null";
++  pythonImportsCheck = [ "fortls" ];
++
++  meta = with lib; {
++    description = "FORTRAN Language Server for the Language Server Protocol";
++    homepage = "https://pypi.org/project/fortran-language-server/";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers.sheepforce ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b7caf86fe49f..22ca08896ae5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14439,6 +14439,8 @@ with pkgs;
+ 
+   fprettify = callPackage ../development/tools/fprettify { };
+ 
++  fortran-language-server = python3.pkgs.callPackage ../development/tools/fortran-language-server { };
++
+   framac = callPackage ../development/tools/analysis/frama-c { };
+ 
+   frame = callPackage ../development/libraries/frame { };
