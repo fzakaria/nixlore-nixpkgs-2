@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: gtk3-x11 is built without X11 support
-Date: Mon, 01 Nov 2021 13:52:18 +0000
-Message-ID: <132259.c956251903@nixpkgs.nixlore.dev>
-In-Reply-To: <132259@nixpkgs.nixlore.dev>
-References: <132259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk3: restore x11 support on darwin
+Date: Mon, 01 Nov 2021 14:17:45 +0000
+Message-ID: <132239.c956273638@nixpkgs.nixlore.dev>
+In-Reply-To: <132239@nixpkgs.nixlore.dev>
+References: <132239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132259#issuecomment-956251903
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132239#issuecomment-956273638
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #132239
+Unless something changed, explicitly enabling X11 will not do anything as https://gitlab.gnome.org/GNOME/gtk/-/commit/9109efb19e4bc92a81ad972f938856c6d6bf01f8 disables it unconditionally on Darwin.
