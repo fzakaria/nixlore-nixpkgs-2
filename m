@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "haizaar" <haizaar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_goverlay:_0.6_=E2=86=92_0.6.3?=
-Date: Sun, 31 Oct 2021 17:32:52 +0000
-Message-ID: <137011.merged.1635701572@nixpkgs.nixlore.dev>
-In-Reply-To: <137011@nixpkgs.nixlore.dev>
-References: <137011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: add support for command line arguments
+Date: Mon, 01 Nov 2021 15:31:45 +0000
+Message-ID: <136591.c956335659@nixpkgs.nixlore.dev>
+In-Reply-To: <136591@nixpkgs.nixlore.dev>
+References: <136591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137011
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/136591#issuecomment-956335659
+X-GitHub-Login: haizaar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50f4571c35af36ddcb1f0776ca0c683411139be4.
+@michaeladler @r-ryantm I noticed you've contributed to Brave recently. Tagging you in hopes you can review this PR.
