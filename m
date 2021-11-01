@@ -1,70 +1,30 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rust-analyzer: 2021-09-20 -> 2021-10-25 and fix build
-Date: Mon, 01 Nov 2021 18:36:25 +0000
-Message-ID: <142851.c956487230@nixpkgs.nixlore.dev>
-In-Reply-To: <142851@nixpkgs.nixlore.dev>
-References: <142851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whalebird: init at 4.4.5
+Date: Mon, 01 Nov 2021 19:49:41 +0000
+Message-ID: <142885.rc740485064@nixpkgs.nixlore.dev>
+In-Reply-To: <142885.patch.7debd6df3a80@nixpkgs.nixlore.dev>
+References: <142885@nixpkgs.nixlore.dev> <142885.patch.7debd6df3a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142851#issuecomment-956487230
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142885#discussion_r740485064
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/whalebird/default.nix b/pkgs/applications/misc/whalebird/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    mkdir $out
+> +    mv usr/share opt $out
+> +
+> +    substituteInPlace $out/share/applications/whalebird.desktop \
+> +      --replace '/opt/Whalebird' $out/bin
+> +    makeWrapper ${electron}/bin/electron \
+> +      $out/bin/whalebird \
+> +      --add-flags $out/opt/Whalebird/resources/app.asar
 
-  2 packages marked as broken and skipped:
-
-- dat
-- hyperspace-cli
-
-  47 packages built:
-
-- balanceofsatoshis
-- bitwarden-cli
-- commitlint
-- create-cycle-app
-- deltachat-desktop (deltachat-electron)
-- epgstation
-- fast-cli
-- gtop
-- joplin
-- lumo
-- mastodon-bot
-- pm2
-- postcss-cli
-- pyright
-- python38Packages.batchspawner
-- python38Packages.dockerspawner
-- python38Packages.jupyterhub
-- python38Packages.jupyterhub-ldapauthenticator
-- python38Packages.jupyterhub-systemdspawner
-- python38Packages.jupyterhub-tmpauthenticator
-- python38Packages.oauthenticator
-- python39Packages.batchspawner
-- python39Packages.dockerspawner
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.oauthenticator
-- redoc-cli
-- rust-analyzer
-- rust-analyzer-unwrapped
-- shepherd
-- thelounge
-- vimPlugins.coc-explorer
-- vimPlugins.coc-go
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-vetur
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- yaml-language-server
-- zx
+```suggestion
+    makeWrapper ${electron}/bin/electron $out/bin/whalebird \
+      --add-flags $out/opt/Whalebird/resources/app.asar
+```
