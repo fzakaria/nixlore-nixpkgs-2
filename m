@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] edk2: pull upstream brotli fix for gcc-11
-Date: Mon, 01 Nov 2021 16:48:34 +0000
-Message-ID: <144137.rc740366176@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 16:52:25 +0000
+Message-ID: <144137.rc740369046@nixpkgs.nixlore.dev>
 In-Reply-To: <144137.patch.2e131af5fae3@nixpkgs.nixlore.dev>
 References: <144137@nixpkgs.nixlore.dev> <144137.patch.2e131af5fae3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740366176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740369046
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
 > @@ -45,6 +45,18 @@ edk2 = buildStdenv.mkDerivation {
->      sha256 = "1ps244f7y43afxxw6z95xscy24f9mpp8g0mfn90rd4229f193ba2";
+> [...]
+> +    # Pull upstream fix for gcc-11 build.
+> +    (fetchpatch {
+> +      name = "gcc-11-vla.patch";
+> +      url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
+> +      sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
+> +      # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
+> +      stripLen = 1;
+> +      extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
 
-This should be using fetchFromGitHub.
+I think it would be a much better idea to devendor brotli together with openssl and jansson if possible.
