@@ -1,27 +1,25 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marble-marcher: init at unstable-2019-04-22
-Date: Sun, 31 Oct 2021 23:50:33 +0000
-Message-ID: <144037.rc739894379@nixpkgs.nixlore.dev>
-In-Reply-To: <144037.rc739887293@nixpkgs.nixlore.dev>
-References: <144037@nixpkgs.nixlore.dev> <144037.rc739887293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodi.packages.libretro-snes9x: init at 1.60.0.29
+Date: Mon, 01 Nov 2021 00:01:54 +0000
+Message-ID: <143891.rc739895876@nixpkgs.nixlore.dev>
+In-Reply-To: <143891.rc739873257@nixpkgs.nixlore.dev>
+References: <143891@nixpkgs.nixlore.dev> <143891.rc739873257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144037#discussion_r739894379
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143891#discussion_r739895876
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/MarbleMarcher/default.nix b/pkgs/games/MarbleMarcher/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +      # - Vertex and fragment shaders under GNU/GPLv2 and later
-> +      # - Images (png, ico) with not clear license
-> +      # - Audio files (wav, ogg) with not clear license
-> +      license = licenses.unfree;
-> +    };
-> +  };
+> diff --git a/pkgs/applications/video/kodi/build-kodi-binary-addon.nix b/pkgs/applications/video/kodi/build-kodi-binary-addon.nix
+> @@ -28,7 +29,10 @@ toKodiAddon (stdenv.mkDerivation ({
+>      runHook preInstall
+>  
+>      make install
+> -    ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version}
 > +
-> +  unwrappedName = "${pname}-unwrapped";
+> +    test -f $out/lib/addons/${n}/${n}.so && ln -s $out/lib/addons/${n}/${n}.so $out${addonDir}/${n}/${n}.so || true
+> +    test -f $out/lib/addons/${n}/${n}.so.${version} && ln -s $out/lib/addons/${n}/${n}.so.${version} $out${addonDir}/${n}/${n}.so.${version} || true
 
-Now replaced with `wrapProgram`
+Changed as requested.
