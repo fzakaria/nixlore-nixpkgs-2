@@ -1,8 +1,8 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Kernels 2021-11-02
-Date: Mon, 01 Nov 2021 04:01:01 +0000
-Message-ID: <144058.closed.1635739261@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 04:01:04 +0000
+Message-ID: <144058.reopened.1635739264@nixpkgs.nixlore.dev>
 In-Reply-To: <144058@nixpkgs.nixlore.dev>
 References: <144058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
