@@ -1,15 +1,16 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
-Date: Mon, 01 Nov 2021 08:53:59 +0000
-Message-ID: <143820.c956047969@nixpkgs.nixlore.dev>
-In-Reply-To: <143820@nixpkgs.nixlore.dev>
-References: <143820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PULL_REQUEST_TEMPLATE.md: Elaborate on testing
+Date: Mon, 01 Nov 2021 08:57:40 +0000
+Message-ID: <144033.c956049960@nixpkgs.nixlore.dev>
+In-Reply-To: <144033@nixpkgs.nixlore.dev>
+References: <144033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-956047969
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144033#issuecomment-956049960
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the token loss problem could be solved on linux with a little fuse filesystem that emulates pipes, tracks how many tokens were taken from each file description of a pipe, and returns missing tokens when a pipe file description is released. darwin also has a fuse implementation, so there may just be a chance that if this works on linux it could also work reasonably well on darwin at some point.
+Do all of the sub-bullets need checkboxes? I feel like the desire to check all the boxes is what lead to excessive VM tests.
+Can the top level have the checkbox and the bullet points explain the appropriate tests for particular circumstances? The downside is that if multiple sub-bullets are required you wouldn't see if they're individually checked off anymore
