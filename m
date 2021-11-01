@@ -1,50 +1,45 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wlroots: move to new home on freedesktop
-Date: Mon, 01 Nov 2021 16:55:39 +0000
-Message-ID: <144142.patch.185e70d09fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <144142@nixpkgs.nixlore.dev>
-References: <144142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc: Add `notify` option to make the systemd service of type "notify"
+Date: Mon, 01 Nov 2021 16:58:19 +0000
+Message-ID: <144118.c956406822@nixpkgs.nixlore.dev>
+In-Reply-To: <144118@nixpkgs.nixlore.dev>
+References: <144118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144142/commits/185e70d09fe6462f0de85d444eb8dcf0f2910518
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144118#issuecomment-956406822
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wlroots/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Interestingly, the issue I referred to in the issue description seems to have been addressed in systemd:
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index cf188756ffde..07e71a2da854 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, wayland-scanner
-+{ lib, stdenv, fetchFromGitLab, meson, ninja, pkg-config, wayland-scanner
- , libGL, wayland, wayland-protocols, libinput, libxkbcommon, pixman
- , xcbutilwm, libX11, libcap, xcbutilimage, xcbutilerrors, mesa
- , libpng, ffmpeg, xcbutilrenderutil, seatd
-@@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
-   pname = "wlroots";
-   version = "0.14.1";
- 
--  src = fetchFromGitHub {
--    owner = "swaywm";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "wlroots";
-     repo = "wlroots";
-     rev = version;
-     sha256 = "1sshp3lvlkl1i670kxhwsb4xzxl8raz6769kqvgmxzcb63ns9ay1";
-@@ -54,8 +55,7 @@ stdenv.mkDerivation rec {
-       Pluggable, composable, unopinionated modules for building a Wayland
-       compositor; or about 50,000 lines of code you were going to write anyway.
-     '';
--    inherit (src.meta) homepage;
--    changelog = "https://github.com/swaywm/wlroots/releases/tag/${version}";
-+    inherit (src.meta) homepage changelog;
-     license     = licenses.mit;
-     platforms   = platforms.linux;
-     maintainers = with maintainers; [ primeos synthetica ];
+> ```nix
+>         ${pkgs.systemd}/bin/systemd-notify --ready
+>         # Have to sleep here because systemd cannot act on notify messages
+>         # if the sending process (this script) has exited;
+>         # see section `NotifyAccess=` from
+>         #   https://www.freedesktop.org/software/systemd/man/systemd.service.html
+>         # Of course this is racy, but 100ms should be enough for
+>         # systemd to process the notification.
+>         sleep 0.1
+> ```
+
+The new feature and default in `systemd-notify` (`--no-block` to turn it off) added in https://github.com/systemd/systemd/commit/4f07ddfa9bc2242eaa6c288a15b8bce4e4383931 seems to address exactly that.
+
+So this should be enough now:
+
+```nix
+{
+    environment.etc."tinc-${cfg.vpnNetworkName}-tincUp" = mkIf cfg.enable {
+      target = "tinc/${cfg.vpnNetworkName}/tinc-up";
+      # Note $INTERFACE is a magic tinc keyword.
+      text = ''
+        #!/usr/bin/env sh
+        ${pkgs.nettools}/bin/ifconfig $INTERFACE ${cfg.vpnIPAddress} netmask 255.255.0.0
+        ${pkgs.systemd}/bin/systemd-notify --ready
+      '';
+      mode = "0555";
+    };
+}
+```
