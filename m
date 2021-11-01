@@ -1,16 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "peterwilli" <peterwilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] PULL_REQUEST_TEMPLATE.md: Elaborate on testing
-Date: Mon, 01 Nov 2021 08:57:40 +0000
-Message-ID: <144033.c956049960@nixpkgs.nixlore.dev>
-In-Reply-To: <144033@nixpkgs.nixlore.dev>
-References: <144033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
+Date: Mon, 01 Nov 2021 09:01:08 +0000
+Message-ID: <143981.rc740051466@nixpkgs.nixlore.dev>
+In-Reply-To: <143981.rc739812634@nixpkgs.nixlore.dev>
+References: <143981@nixpkgs.nixlore.dev> <143981.rc739812634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144033#issuecomment-956049960
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#discussion_r740051466
+X-GitHub-Login: peterwilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do all of the sub-bullets need checkboxes? I feel like the desire to check all the boxes is what lead to excessive VM tests.
-Can the top level have the checkbox and the bullet points explain the appropriate tests for particular circumstances? The downside is that if multiple sub-bullets are required you wouldn't see if they're individually checked off anymore
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -430,9 +434,22 @@ let
+> [...]
+> +          # Dont make a fifo queue or ask for pin since no pin entry is required
+>          ''}
+>            echo "Waiting for your FIDO2 device..."
+> -          fido2luks open ${dev.device} ${dev.name} ${dev.fido2.credential} --await-dev ${toString dev.fido2.gracePeriod} --salt string:$passphrase
+> +          ${f2lopen} --salt string:$passphrase &
+> +          f2lopen_pid=$!
+> +          echo -n $fido_pin > ${fifo_tmp_fido_pin}
+> +          # Clean up after ourselves
+
+Thanks, that makes sense.
