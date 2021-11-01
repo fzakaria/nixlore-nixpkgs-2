@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hd-idle: package rewrite
-Date: Mon, 01 Nov 2021 06:46:05 +0000
-Message-ID: <143976.c955975312@nixpkgs.nixlore.dev>
-In-Reply-To: <143976@nixpkgs.nixlore.dev>
-References: <143976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_hydra-unstable:_2021-08-11_=E2=86=92_2021-10-27?=
+Date: Mon, 01 Nov 2021 07:16:02 +0000
+Message-ID: <144044.c955991478@nixpkgs.nixlore.dev>
+In-Reply-To: <144044@nixpkgs.nixlore.dev>
+References: <144044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143976#issuecomment-955975312
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144044#issuecomment-955991478
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea, done
+#143216, but I'm fine if you push this over the finish line too.
+
+Been running that other PR for a few days already and haven't noticed any issues. Not sure about the missing / incorrect deps (eg Slurp -> Slurper) here. Make sure to a least test this lightly.
