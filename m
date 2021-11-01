@@ -1,15 +1,21 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin aiounifi to v28
-Date: Mon, 01 Nov 2021 16:46:01 +0000
-Message-ID: <144119.c956397508@nixpkgs.nixlore.dev>
-In-Reply-To: <144119@nixpkgs.nixlore.dev>
-References: <144119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iceportal: init at 2021-11-15
+Date: Mon, 01 Nov 2021 16:46:05 +0000
+Message-ID: <144131.rc740364325@nixpkgs.nixlore.dev>
+In-Reply-To: <144131.patch.a6a21f9e2685@nixpkgs.nixlore.dev>
+References: <144131@nixpkgs.nixlore.dev> <144131.patch.a6a21f9e2685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144119#issuecomment-956397508
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144131#discussion_r740364325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am overriding the package to add the mysql driver, which removes the default `doInstallCheck = false;` I was thinking that it only builds the package with the components that are needed, but it looks like it always builds with everything from component-packages.nix anyways.
+> diff --git a/pkgs/tools/misc/iceportal/default.nix b/pkgs/tools/misc/iceportal/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+
+Please use buildGoModule so that the package is not added to the deprecation pile immediately.
