@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyclip: init at 0.5.4
-Date: Mon, 01 Nov 2021 20:37:23 +0000
-Message-ID: <144031.merged.1635799043@nixpkgs.nixlore.dev>
-In-Reply-To: <144031@nixpkgs.nixlore.dev>
-References: <144031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Package.panda3d: init at 1.10.10
+Date: Mon, 01 Nov 2021 20:51:29 +0000
+Message-ID: <143874.rc740521974@nixpkgs.nixlore.dev>
+In-Reply-To: <143874.rc739876679@nixpkgs.nixlore.dev>
+References: <143874@nixpkgs.nixlore.dev> <143874.rc739876679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144031
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143874#discussion_r740521974
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd70eae72fddf2f7e1556c7705d3ad4bb97cb551.
+> diff --git a/pkgs/development/python-modules/panda3d/binary-hashes.nix b/pkgs/development/python-modules/panda3d/binary-hashes.nix
+> @@ -0,0 +1,19 @@
+> +version : builtins.getAttr version {
+
+yeah that's fine
