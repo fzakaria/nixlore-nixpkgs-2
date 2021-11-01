@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sedutil: 1.15.1 -> 1.20.0
-Date: Mon, 01 Nov 2021 09:52:03 +0000
-Message-ID: <143979.merged.1635760323@nixpkgs.nixlore.dev>
-In-Reply-To: <143979@nixpkgs.nixlore.dev>
-References: <143979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ruamel-yaml-clib: 0.2.0 -> 0.2.4 (fix python3.10 build)
+Date: Mon, 01 Nov 2021 10:23:28 +0000
+Message-ID: <143640.c956112570@nixpkgs.nixlore.dev>
+In-Reply-To: <143640@nixpkgs.nixlore.dev>
+References: <143640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143979
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143640#issuecomment-956112570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d7a5212c5c2cb8a873477927078ed53a028307b.
+I just pushed some cleanups to the PR. I will probably do more in another one later.
