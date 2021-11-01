@@ -1,27 +1,204 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z & nixos/programs.z: init at 1622481819
-Date: Mon, 01 Nov 2021 17:22:16 +0000
-Message-ID: <143756.rc740390543@nixpkgs.nixlore.dev>
-In-Reply-To: <143756.rc739877246@nixpkgs.nixlore.dev>
-References: <143756@nixpkgs.nixlore.dev> <143756.rc739877246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] abseil-cpp: remove cxx standard flag
+Date: Mon, 01 Nov 2021 17:42:15 +0000
+Message-ID: <143967.c956442607@nixpkgs.nixlore.dev>
+In-Reply-To: <143967@nixpkgs.nixlore.dev>
+References: <143967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143756#discussion_r740390543
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143967#issuecomment-956442607
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/z/default.nix b/pkgs/tools/misc/z/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +      installPhase =
-> +        ''
-> +        mkdir -p $out/share/man/man1
-> +        cp z.1 $out/share/man/man1
-> +        cp z.sh $out
-> +        # ^ for use in the module
-> +        '';
+Result of `nixpkgs-review pr 143967` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Well it's not an executable, that's the thing. It's a file that is sourced in a shell init script. I'm only putting it in the derivation so the module can get a hold of it easily.
+  23 packages marked as broken and skipped:
+
+- ledger2beancount
+- python38Packages.arviz
+- python38Packages.einops
+- python38Packages.graph_nets
+- python38Packages.mask-rcnn
+- python38Packages.oauthenticator
+- python38Packages.optuna
+- python38Packages.pymc3
+- python38Packages.rl-coach
+- python38Packages.spacy-transformers
+- python38Packages.tensorflow-probability
+- python39Packages.arviz
+- python39Packages.einops
+- python39Packages.graph_nets
+- python39Packages.mask-rcnn
+- python39Packages.oauthenticator
+- python39Packages.optuna
+- python39Packages.pymc3
+- python39Packages.rl-coach
+- python39Packages.spacy-transformers
+- python39Packages.tensorflow-probability
+- sysdig
+- tts
+
+  52 packages failed to build:
+
+- beancount (python39Packages.beancount)
+- duplicity
+- duply
+- dvc-with-remotes
+- fava
+- libtensorflow
+- lieer
+- python38Packages.baselines
+- python38Packages.beancount
+- python38Packages.beancount_docverif
+- python38Packages.cirq
+- python38Packages.cirq-google
+- python38Packages.edward
+- python38Packages.gcsfs
+- python38Packages.gensim
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-bigquery
+- python38Packages.google-cloud-error-reporting
+- python38Packages.google-cloud-logging
+- python38Packages.google-cloud-monitoring
+- python38Packages.google-cloud-storage
+- python38Packages.pathy
+- python38Packages.scikit-tda
+- python38Packages.smart-open
+- python38Packages.spacy
+- python38Packages.tensorflow (python38Packages.tensorflow-build ,python38Packages.tensorflow-build_2 ,python38Packages.tensorflowWithoutCuda ,python38Packages.tensorflow_2)
+- python38Packages.textacy
+- python38Packages.tflearn
+- python38Packages.umap-learn
+- python39Packages.baselines
+- python39Packages.beancount_docverif
+- python39Packages.cirq
+- python39Packages.cirq-google
+- python39Packages.edward
+- python39Packages.gcsfs
+- python39Packages.gensim
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-error-reporting
+- python39Packages.google-cloud-logging
+- python39Packages.google-cloud-monitoring
+- python39Packages.google-cloud-storage
+- python39Packages.pathy
+- python39Packages.scikit-tda
+- python39Packages.smart-open
+- python39Packages.spacy
+- python39Packages.tensorflow (python39Packages.tensorflow-build ,python39Packages.tensorflow-build_2 ,python39Packages.tensorflowWithoutCuda ,python39Packages.tensorflow_2)
+- python39Packages.textacy
+- python39Packages.tflearn
+- python39Packages.umap-learn
+- qv2ray
+- snakemake
+
+  105 packages built:
+
+- abseil-cpp
+- bear
+- charge-lnd
+- gcalcli
+- git-annex-remote-googledrive
+- grpc
+- lndmanage
+- python38Packages.certbot-dns-google
+- python38Packages.chirpstack-api
+- python38Packages.drivelib
+- python38Packages.goobook
+- python38Packages.google-api-core
+- python38Packages.google-api-python-client
+- python38Packages.google-cloud-access-context-manager
+- python38Packages.google-cloud-appengine-logging
+- python38Packages.google-cloud-asset
+- python38Packages.google-cloud-audit-log
+- python38Packages.google-cloud-bigquery-datatransfer
+- python38Packages.google-cloud-bigquery-logging
+- python38Packages.google-cloud-bigtable
+- python38Packages.google-cloud-container
+- python38Packages.google-cloud-core
+- python38Packages.google-cloud-datacatalog
+- python38Packages.google-cloud-dataproc
+- python38Packages.google-cloud-datastore
+- python38Packages.google-cloud-dlp
+- python38Packages.google-cloud-dns
+- python38Packages.google-cloud-firestore
+- python38Packages.google-cloud-iam
+- python38Packages.google-cloud-iam-logging
+- python38Packages.google-cloud-iot
+- python38Packages.google-cloud-kms
+- python38Packages.google-cloud-language
+- python38Packages.google-cloud-org-policy
+- python38Packages.google-cloud-os-config
+- python38Packages.google-cloud-pubsub
+- python38Packages.google-cloud-redis
+- python38Packages.google-cloud-resource-manager
+- python38Packages.google-cloud-runtimeconfig
+- python38Packages.google-cloud-secret-manager
+- python38Packages.google-cloud-securitycenter
+- python38Packages.google-cloud-spanner
+- python38Packages.google-cloud-speech
+- python38Packages.google-cloud-tasks
+- python38Packages.google-cloud-texttospeech
+- python38Packages.google-cloud-trace
+- python38Packages.google-cloud-translate
+- python38Packages.google-cloud-videointelligence
+- python38Packages.google-cloud-vision
+- python38Packages.google-cloud-websecurityscanner
+- python38Packages.googleapis-common-protos
+- python38Packages.grpc-google-iam-v1
+- python38Packages.proto-plus
+- python38Packages.pydrive
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.certbot-dns-google
+- python39Packages.chirpstack-api
+- python39Packages.drivelib
+- python39Packages.goobook
+- python39Packages.google-api-core
+- python39Packages.google-api-python-client
+- python39Packages.google-cloud-access-context-manager
+- python39Packages.google-cloud-appengine-logging
+- python39Packages.google-cloud-asset
+- python39Packages.google-cloud-audit-log
+- python39Packages.google-cloud-bigquery-datatransfer
+- python39Packages.google-cloud-bigquery-logging
+- python39Packages.google-cloud-bigtable
+- python39Packages.google-cloud-container
+- python39Packages.google-cloud-core
+- python39Packages.google-cloud-datacatalog
+- python39Packages.google-cloud-dataproc
+- python39Packages.google-cloud-datastore
+- python39Packages.google-cloud-dlp
+- python39Packages.google-cloud-dns
+- python39Packages.google-cloud-firestore
+- python39Packages.google-cloud-iam
+- python39Packages.google-cloud-iam-logging
+- python39Packages.google-cloud-iot
+- python39Packages.google-cloud-kms
+- python39Packages.google-cloud-language
+- python39Packages.google-cloud-org-policy
+- python39Packages.google-cloud-os-config
+- python39Packages.google-cloud-pubsub
+- python39Packages.google-cloud-redis
+- python39Packages.google-cloud-resource-manager
+- python39Packages.google-cloud-runtimeconfig
+- python39Packages.google-cloud-secret-manager
+- python39Packages.google-cloud-securitycenter
+- python39Packages.google-cloud-spanner
+- python39Packages.google-cloud-speech
+- python39Packages.google-cloud-tasks
+- python39Packages.google-cloud-texttospeech
+- python39Packages.google-cloud-trace
+- python39Packages.google-cloud-translate
+- python39Packages.google-cloud-videointelligence
+- python39Packages.google-cloud-vision
+- python39Packages.google-cloud-websecurityscanner
+- python39Packages.googleapis-common-protos
+- python39Packages.grpc-google-iam-v1
+- python39Packages.proto-plus
+- python39Packages.pydrive
+- python39Packages.weboob
+- python39Packages.woob
