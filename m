@@ -1,20 +1,22 @@
 From: "dguenther" <dguenther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: 3.9.0 -> 3.12.0
-Date: Mon, 01 Nov 2021 05:31:11 +0000
-Message-ID: <143930.c955946109@nixpkgs.nixlore.dev>
-In-Reply-To: <143930@nixpkgs.nixlore.dev>
-References: <143930@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 06:23:06 +0000
+Message-ID: <143930.rc739980582@nixpkgs.nixlore.dev>
+In-Reply-To: <143930.rc739883416@nixpkgs.nixlore.dev>
+References: <143930@nixpkgs.nixlore.dev> <143930.rc739883416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#issuecomment-955946109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#discussion_r739980582
 X-GitHub-Login: dguenther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason it seems to ignore `"terminal.integrated.shell.linux"` and I have to explicitly override the zsh profile.
-> 
+> diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+> @@ -43,12 +43,43 @@ in stdenv.mkDerivation rec {
+>      '';
+>    };
+>  
+> +  esbuild-code-server-build = buildGoModule rec {
 
-It looks like `terminal.integrated.shell.linux` has been deprecated sometime in between code-server 3.9.0 (VS Code v1.52.1) and (VS Code v1.60.0), so I wouldn't be surprised if it got broken somewhere upstream: https://github.com/microsoft/vscode/blob/621f3bcc0b604901566daa7885c5546413bff4ea/src/vs/platform/terminal/common/terminalPlatformConfiguration.ts#L73
-
-It looks like the workaround you found is the intended replacement, potentially setting `terminal.integrated.defaultProfile.linux` to your "zsh" profile too.
+👍 Updated this to use the nixpkgs one and patch the JS client with the version of the nixpkgs esbuild.
