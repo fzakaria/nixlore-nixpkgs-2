@@ -1,52 +1,25 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinc: Add `notify` option to make the systemd service of type "notify"
-Date: Mon, 01 Nov 2021 14:07:42 +0000
-Message-ID: <144118.patch.db3cf50b8fbf@nixpkgs.nixlore.dev>
-In-Reply-To: <144118@nixpkgs.nixlore.dev>
-References: <144118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qutip: init at 4.6.2
+Date: Mon, 01 Nov 2021 14:13:05 +0000
+Message-ID: <144102.rc740242825@nixpkgs.nixlore.dev>
+In-Reply-To: <144102.patch.906f63375853@nixpkgs.nixlore.dev>
+References: <144102@nixpkgs.nixlore.dev> <144102.patch.906f63375853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144118/commits/db3cf50b8fbfd9b0edbb7090eedfc682b880cfec
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144102#discussion_r740242825
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/tinc.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+> @@ -0,0 +1,57 @@
+> +{ lib, fetchFromGitHub, python3Packages }:
 
-diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
-index 7db83e6a584b..0fff3d48951c 100644
---- a/nixos/modules/services/networking/tinc.nix
-+++ b/nixos/modules/services/networking/tinc.nix
-@@ -279,6 +279,16 @@ in
-               '';
-             };
- 
-+            notify = mkOption {
-+              default = false;
-+              type = types.bool;
-+              description = lib.mdDoc ''
-+                Whether to set the system service type to "notify"; enable this if you want
-+                to use system-notify in your tinc-up hook to tell systemd when the VPN interface
-+                is up.
-+              '';
-+            };
-+
-             package = mkOption {
-               type = types.package;
-               default = pkgs.tinc_pre;
-@@ -378,7 +388,11 @@ in
-           reloadTriggers = mkIf (versionAtLeast version "1.1pre") [ (builtins.toJSON etcConfig) ];
-           restartTriggers = mkIf (versionOlder version "1.1pre") [ (builtins.toJSON etcConfig) ];
-           serviceConfig = {
--            Type = "simple";
-+            Type = if data.notify then "notify" else "simple";
-+            NotifyAccess = "all";
-+            # systemd docs do not state whether `PIDFile` is used when `Type != forking`,
-+            # but since we know where Tinc puts its PID file, we might as well set that here.
-+            PIDFile = "/run/tinc.${network}.pid";
-             Restart = "always";
-             RestartSec = "3";
-             ExecReload = mkIf (versionAtLeast version "1.1pre") "${data.package}/bin/tinc -n ${network} reload";
+```suggestion
+{ lib, fetchFromGitHub, buildPythonPackage, packaging, numpy, cython, scipy, matplotlib, pytest, pytest-rerunfailures }:
+```
+Passing the entire python package set as dependencies make the override mechanism more difficult to use, e.g. you can't simpy 
+```
+qutip = qutip.override { numpy = myNumpy };
+```
