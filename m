@@ -1,41 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] vaapi-intel-hybrid: switch to fetchFromGitHub
-Date: Mon, 01 Nov 2021 15:11:22 +0000
-Message-ID: <144128.patch.258b28b03e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] stxxl: switch to fetchFromGitHub
+Date: Mon, 01 Nov 2021 15:11:23 +0000
+Message-ID: <144128.patch.512b6d19df1c@nixpkgs.nixlore.dev>
 In-Reply-To: <144128@nixpkgs.nixlore.dev>
 References: <144128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/258b28b03e3d2414cc9121209c5da1057344daf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144128/commits/512b6d19df1cf8ab47625b552c7f885a4d001545
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vaapi-intel-hybrid/default.nix           | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/stxxl/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/vaapi-intel-hybrid/default.nix b/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-index 00e9a2042b7a..e137f97698eb 100644
---- a/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-+++ b/pkgs/development/libraries/vaapi-intel-hybrid/default.nix
-@@ -1,12 +1,14 @@
--{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, cmrt, libdrm, libva, libX11, libGL, wayland }:
-+{ lib, stdenv, fetchurl, fetchFromGitHub, autoreconfHook, pkg-config, cmrt, libdrm, libva, libX11, libGL, wayland }:
+diff --git a/pkgs/development/libraries/stxxl/default.nix b/pkgs/development/libraries/stxxl/default.nix
+index eec4f722d411..5cc0e6037a23 100644
+--- a/pkgs/development/libraries/stxxl/default.nix
++++ b/pkgs/development/libraries/stxxl/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, stdenv, fetchurl, cmake
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
+ , parallel ? true
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "intel-hybrid-driver";
-   version = "1.0.2";
+@@ -10,9 +13,11 @@ stdenv.mkDerivation rec {
+   pname = "stxxl";
+   version = "1.4.1";
  
 -  src = fetchurl {
--    url = "https://github.com/01org/intel-hybrid-driver/archive/${version}.tar.gz";
--    sha256 = "0ywdhbvzwzzrq4qhylnw1wc8l3j67h26l0cs1rncwhw05s3ndk8n";
+-    url = "https://github.com/stxxl/stxxl/archive/${version}.tar.gz";
+-    sha256 = "54006a5fccd1435abc2f3ec201997a4d7dacddb984d2717f62191798e5372f6c";
 +  src = fetchFromGitHub {
-+    owner = "01org";
-+    repo = "intel-hybrid-driver";
++    owner = "stxxl";
++    repo = "stxxl";
 +    rev = version;
-+    sha256 = "sha256-uYX7RoU1XVzcC2ea3z/VBjmT47xmzK67Y4LaiFXyJZ8=";
++    sha256 = "sha256-U6DQ5mI83pyTmq5/ga5rI8v0h2/iEnNl8mxhIOpbF1I=";
    };
  
-   patches = [
+   nativeBuildInputs = [ cmake ];
