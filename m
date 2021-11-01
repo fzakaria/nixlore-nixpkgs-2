@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] abseil-cpp: remove cxx standard flag
-Date: Mon, 01 Nov 2021 16:23:36 +0000
-Message-ID: <143967.r794400279@nixpkgs.nixlore.dev>
-In-Reply-To: <143967@nixpkgs.nixlore.dev>
-References: <143967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ruamel-yaml-clib: 0.2.0 -> 0.2.4 (fix python3.10 build)
+Date: Mon, 01 Nov 2021 16:31:40 +0000
+Message-ID: <143640.merged.1635784300@nixpkgs.nixlore.dev>
+In-Reply-To: <143640@nixpkgs.nixlore.dev>
+References: <143640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143967#pullrequestreview-794400279
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143640
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Adding a whole new option is a bit of an overkill – an `overrideAttrs` would be enough, IMO, but this is a very reasonable change, nevertheless.
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Merged into staging as b8314a334697090d9ffe94c36c8dd41c7933d54f.
