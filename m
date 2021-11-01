@@ -1,23 +1,34 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Octave: improve package building function and update packages
-Date: Mon, 01 Nov 2021 22:41:03 +0000
-Message-ID: <144155.c956783691@nixpkgs.nixlore.dev>
-In-Reply-To: <144155@nixpkgs.nixlore.dev>
-References: <144155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash-preexec: fix build with Bats 1.5.0
+Date: Mon, 01 Nov 2021 22:46:32 +0000
+Message-ID: <144161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144155#issuecomment-956783691
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144161
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-3 packages marked as broken and skipped:
-octavePackages.fem-fenics octavePackages.vibes octavePackages.vrml
+###### Motivation for this change
 
-64 packages built:
-octavePackages.arduino octavePackages.audio octavePackages.bim octavePackages.bsltl octavePackages.cgi octavePackages.communications octavePackages.control octavePackages.data-smoothing octavePackages.database octavePackages.dataframe octavePackages.dicom octavePackages.divand octavePackages.doctest octavePackages.econometrics octavePackages.financial octavePackages.fits octavePackages.fpl octavePackages.fuzzy-logic-toolkit octavePackages.ga octavePackages.general octavePackages.generate_html octavePackages.geometry octavePackages.gsl octavePackages.image octavePackages.image-acquisition octavePackages.instrument-control octavePackages.interval octavePackages.io octavePackages.level-set octavePackages.linear-algebra octavePackages.lssa octavePackages.ltfat octavePackages.mapping octavePackages.matgeom octavePackages.miscellaneous octavePackages.msh octavePackages.mvn octavePackages.nan octavePackages.ncarray octavePackages.netcdf octavePackages.nurbs octavePackages.ocl octavePackages.octclip octavePackages.octproj octavePackages.optics octavePackages.optim octavePackages.optiminterp octavePackages.parallel octavePackages.quaternion octavePackages.queueing octavePackages.signal octavePackages.sockets octavePackages.sparsersb octavePackages.splines octavePackages.statistics octavePackages.stk octavePackages.strings octavePackages.struct octavePackages.symbolic octavePackages.tisean octavePackages.tsa octavePackages.video octavePackages.windows octavePackages.zeromq
-```
+Fix build until fix exist upstream.
 
-On NixOS x86_64
+Fixes https://github.com/nix-community/home-manager/issues/2437
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144161
+base-commit: 29f4f7110c7d454eddf11199f750fc99bc03cc83
