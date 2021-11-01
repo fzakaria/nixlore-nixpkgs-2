@@ -1,65 +1,66 @@
 From: "ayazhafiz" <ayaz.hafiz.1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] wheel-filename: init at 1.3.0
-Date: Mon, 01 Nov 2021 02:12:29 +0000
-Message-ID: <144064.patch.f5014e47feea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] headerparser: init at 0.4.0
+Date: Mon, 01 Nov 2021 02:12:30 +0000
+Message-ID: <144064.patch.97452c285cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <144064@nixpkgs.nixlore.dev>
 References: <144064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144064/commits/f5014e47feea55c2b15af3570c5e9df54e3c8263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144064/commits/97452c285cb2b36455ca37dd101cc33d12f24b4e
 X-GitHub-Login: ayazhafiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wheel-filename/default.nix | 26 +++++++++++++++++++
+ .../python-modules/headerparser/default.nix   | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/wheel-filename/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/headerparser/default.nix
 
-diff --git a/pkgs/development/python-modules/wheel-filename/default.nix b/pkgs/development/python-modules/wheel-filename/default.nix
+diff --git a/pkgs/development/python-modules/headerparser/default.nix b/pkgs/development/python-modules/headerparser/default.nix
 new file mode 100644
-index 000000000000..d1db6af025c9
+index 000000000000..8e7ddbb0c2c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/wheel-filename/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/headerparser/default.nix
+@@ -0,0 +1,27 @@
 +{ lib
 +, buildPythonPackage
-+, fetchurl
-+, attrs
++, fetchPypi
++, entry-points-txt
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wheel-filename";
-+  version = "1.3.0";
-+  format = "wheel";
++  pname = "headerparser";
++  version = "0.4.0";
 +
-+  src = fetchurl {
-+    url = "https://github.com/jwodder/wheel-filename/releases/download/v1.1.0/wheel_filename-1.1.0-py3-none-any.whl";
-+    sha256 = "0aee45553f34e3a1b8a5db64aa832326f13c138b7f925a53daf96f984f9e6a38";
++  src = fetchPypi{
++    inherit pname;
++    inherit version;
++    sha256 = "b8ceae4c5e6133fda666d022684e93f9b3d45815c2c7881018123c71ff28c5cc";
 +  };
 +
 +  buildInputs = [
-+    attrs
++    six
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/jwodder/wheel-filename";
-+    description = "Parse wheel filenames";
++    homepage = "https://github.com/jwodder/headerparser";
++    description = "argparse for mail-style headers";
 +    license = with licenses; [ mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 319b83c1e52b..240da76ca4fb 100644
+index 240da76ca4fb..d0416bf6b367 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9793,6 +9793,8 @@ in {
+@@ -3434,6 +3434,8 @@ in {
  
-   wheel = callPackage ../development/python-modules/wheel { };
+   hdmedians = callPackage ../development/python-modules/hdmedians { };
  
-+  wheel-filename = callPackage ../development/python-modules/wheel-filename { };
++  headerparser = callPackage ../development/python-modules/headerparser { };
 +
-   whichcraft = callPackage ../development/python-modules/whichcraft { };
+   heapdict = callPackage ../development/python-modules/heapdict { };
  
-   whirlpool-sixth-sense = callPackage ../development/python-modules/whirlpool-sixth-sense { };
+   helpdev = callPackage ../development/python-modules/helpdev { };
