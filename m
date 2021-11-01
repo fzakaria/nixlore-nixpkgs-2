@@ -1,37 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] SDL2_ttf: fix cross
-Date: Mon, 01 Nov 2021 09:55:47 +0000
-Message-ID: <144092.patch.255413b15a53@nixpkgs.nixlore.dev>
-In-Reply-To: <144092@nixpkgs.nixlore.dev>
-References: <144092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spice: fix cross
+Date: Mon, 01 Nov 2021 10:05:18 +0000
+Message-ID: <144093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144092/commits/255413b15a53ea12d4e437fa696909b2d7a2343f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144093
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2_ttf/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
-index e23b3fb92150..a5057c0fbec8 100644
---- a/pkgs/development/libraries/SDL2_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL2_ttf/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, darwin, fetchurl, SDL2, freetype, libGL }:
-+{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2, freetype, libGL }:
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2_ttf";
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ SDL2 freetype libGL ]
-     ++ lib.optional stdenv.isDarwin darwin.libobjc;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144093
+base-commit: 6d7a5212c5c2cb8a873477927078ed53a028307b
