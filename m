@@ -1,53 +1,23 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/kernel: test all upstream kernels, reference linuxKernel directly
-Date: Mon, 01 Nov 2021 07:36:58 +0000
-Message-ID: <144079.patch.256a798f8266@nixpkgs.nixlore.dev>
-In-Reply-To: <144079@nixpkgs.nixlore.dev>
-References: <144079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtr: fix build against upcoming ncurses-6.3
+Date: Mon, 01 Nov 2021 07:44:24 +0000
+Message-ID: <144080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144079/commits/256a798f826696ba7babda4cd150cb952519ff29
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144080
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kernel-generic.nix | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+On ncurses-6.3 with extra printf() annotations gcc now detects
+use of user input in place of format strings:
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 192dc810d7ad..3fdd3995b7aa 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -23,22 +23,14 @@ let
-         assert "${linuxPackages.kernel.modDirVersion}" in machine.succeed("uname -a")
-       '';
-   }) args);
--  kernels = {
--    inherit (pkgs)
--      linuxPackages_4_4
--      linuxPackages_4_9
--      linuxPackages_4_14
--      linuxPackages_4_19
--      linuxPackages_5_4
--      linuxPackages_5_10
--      linuxPackages_5_14
--
--      linuxPackages_4_14_hardened
--      linuxPackages_4_19_hardened
--      linuxPackages_5_4_hardened
--      linuxPackages_5_10_hardened
--
--      linuxPackages_testing;
-+  kernels = pkgs.linuxKernel.vanillaPackages // {
-+    inherit (pkgs.linuxKernel.packages)
-+      linux_4_14_hardened
-+      linux_4_19_hardened
-+      linux_5_4_hardened
-+      linux_5_10_hardened
-+
-+      linux_testing;
-   };
- 
- in mapAttrs (_: lP: testsForLinuxPackages lP) kernels // {
+    ui/curses.c:765:42:
+      error: format not a string literal and no format arguments [-Werror=format-security]
+      765 |         mvprintw(rowstat - 1, startstat, msg);
+          |                                          ^~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144080
+base-commit: f4b6e97c0d58feeba0d82c76f52cf9cb4db51a22
