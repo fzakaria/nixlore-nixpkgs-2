@@ -1,27 +1,21 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: init at 2.6.5
-Date: Mon, 01 Nov 2021 00:55:34 +0000
-Message-ID: <142708.rc739903908@nixpkgs.nixlore.dev>
-In-Reply-To: <142708.rc739880111@nixpkgs.nixlore.dev>
-References: <142708@nixpkgs.nixlore.dev> <142708.rc739880111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: init at 2.3.2
+Date: Mon, 01 Nov 2021 03:18:06 +0000
+Message-ID: <142697.c955893625@nixpkgs.nixlore.dev>
+In-Reply-To: <142697@nixpkgs.nixlore.dev>
+References: <142697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142708#discussion_r739903908
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142697#issuecomment-955893625
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gaphas/default.nix b/pkgs/development/python-modules/gaphas/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pythonImportsCheck = [ "gaphas" ];
-> +
-> +  meta = with lib; {
-> +    description = "GTK+ based diagramming widget";
-> +    maintainers = with maintainers; [ wolfangaukang ];
-> +    homepage = "https://github.com/gaphor/gaphas";
-> +    license = licenses.asl20;
-> +    platforms = platforms.unix;
+**Reminder: Please review!**
 
-Done
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
