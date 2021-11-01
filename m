@@ -1,31 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
-Date: Mon, 01 Nov 2021 14:47:14 +0000
-Message-ID: <144078.rc740270021@nixpkgs.nixlore.dev>
-In-Reply-To: <144078.patch.37b409929a1d@nixpkgs.nixlore.dev>
-References: <144078@nixpkgs.nixlore.dev> <144078.patch.37b409929a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] plasma5: 5.23.1 -> 5.23.2
+Date: Mon, 01 Nov 2021 14:50:10 +0000
+Message-ID: <144124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740270021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144124
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +, util-linux
-> +}:
-> +
-> +let
-> +  inherit (lib) optionals;
-> +
-> +in
-> +stdenv.mkDerivation rec {
+###### Motivation for this change
 
-```suggestion
+This is a routine minor release.
 
-stdenv.mkDerivation rec {
-```
-Please use lib.optionals.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144124
+base-commit: fd00c4aae1be18cd1680d66ddb3a91e88d9902b2
