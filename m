@@ -1,12 +1,12 @@
 From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Package.panda3d: init at 1.10.10
-Date: Mon, 01 Nov 2021 22:37:37 +0000
-Message-ID: <143874.rc740574043@nixpkgs.nixlore.dev>
+Date: Mon, 01 Nov 2021 22:44:35 +0000
+Message-ID: <143874.rc740577052@nixpkgs.nixlore.dev>
 In-Reply-To: <143874.rc739876679@nixpkgs.nixlore.dev>
 References: <143874@nixpkgs.nixlore.dev> <143874.rc739876679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143874#discussion_r740574043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143874#discussion_r740577052
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,19 @@
 > +version : builtins.getAttr version {
 
-that makefile looks pretty hairy
-```
-elif target == 'linux' and (os.path.isfile("/lib/libc-2.17.so") or os.path.isfile("/lib64/libc-2.17.so")) and os.path.isdir("/opt/python"):
-```
-If i had seen that, and if fetching the wheel like you do currently works, I don't think I personally would put energy into building it from source.
+Generally though you can find information on what buildPythonPackage does in the nixpkgs manual: https://nixos.org/manual/nixpkgs/stable/#python
 
-@SuperSandro2000 What do you think
+>  In the buildPhase, it calls ${python.interpreter} setup.py bdist_wheel to build a wheel binary zipfile.
+> 
+> In the installPhase, it installs the wheel file using pip install *.whl.
+> 
+> In the postFixup phase, the wrapPythonPrograms bash function is called to wrap all programs in the $out/bin/* directory to include $PATH environment variable and add dependent libraries to script’s sys.path. 
+
+I hope that helps :)
