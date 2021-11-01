@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] imagemagick: 7.1.0-8 -> 7.1.0-9
-Date: Mon, 01 Nov 2021 09:38:55 +0000
-Message-ID: <140646.merged.1635759535@nixpkgs.nixlore.dev>
-In-Reply-To: <140646@nixpkgs.nixlore.dev>
-References: <140646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Mon, 01 Nov 2021 11:17:29 +0000
+Message-ID: <140792.c956146615@nixpkgs.nixlore.dev>
+In-Reply-To: <140792@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140646
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-956146615
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9fe53aefc9eece8c3deba9da68d47539100a3360.
+@roberth It seems like hydra doesn't want to build the disk images due to their size. Raising the `max_output_size` is probably the solution. Do you know if this is doable? Also, do you know if the disk image would end up in the cache even though it's not part of the final closure?
