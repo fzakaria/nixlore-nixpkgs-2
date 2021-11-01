@@ -1,15 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OpenJDK: expose more versions
-Date: Mon, 01 Nov 2021 00:43:16 +0000
-Message-ID: <143836.r793782831@nixpkgs.nixlore.dev>
-In-Reply-To: <143836@nixpkgs.nixlore.dev>
-References: <143836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel-hardened: update patches
+Date: Mon, 01 Nov 2021 00:58:38 +0000
+Message-ID: <144041.c955833474@nixpkgs.nixlore.dev>
+In-Reply-To: <144041@nixpkgs.nixlore.dev>
+References: <144041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143836#pullrequestreview-793782831
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144041#issuecomment-955833474
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/pull/144058
