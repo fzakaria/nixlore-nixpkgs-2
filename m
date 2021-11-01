@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.django_3: 3.2.8 -> 3.2.9
-Date: Mon, 01 Nov 2021 12:05:34 +0000
-Message-ID: <144107.patch.07b54fd95d87@nixpkgs.nixlore.dev>
-In-Reply-To: <144107@nixpkgs.nixlore.dev>
-References: <144107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backscrub: init at 0.3.0 (WIP)
+Date: Mon, 01 Nov 2021 12:07:31 +0000
+Message-ID: <144105.c956178461@nixpkgs.nixlore.dev>
+In-Reply-To: <144105@nixpkgs.nixlore.dev>
+References: <144105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144107/commits/07b54fd95d8751a9701b0586ecc8135d4a968373
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144105#issuecomment-956178461
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index d95449ab043e..cfe9f451ef65 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.8";
-+  version = "3.2.9";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f6d2c4069c9b9bfac03bedff927ea1f9e0d29e34525cec8a68fd28eb2a8df7af";
-+    sha256 = "51284300f1522ffcdb07ccbdf676a307c6678659e1284f0618e5a774127a6a08";
-   };
- 
-   patches = lib.optional withGdal
+https://discourse.nixos.org/t/backscrub-depends-on-tensorflow-lite-sources-cmake-does-not-help/15809/1
