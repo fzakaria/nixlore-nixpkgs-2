@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/workflows/format-comment: init
-Date: Sun, 31 Oct 2021 12:51:03 +0000
-Message-ID: <121379.c955694744@nixpkgs.nixlore.dev>
-In-Reply-To: <121379@nixpkgs.nixlore.dev>
-References: <121379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add support for Plasma Mobile
+Date: Mon, 01 Nov 2021 03:43:51 +0000
+Message-ID: <121345.c955902209@nixpkgs.nixlore.dev>
+In-Reply-To: <121345@nixpkgs.nixlore.dev>
+References: <121345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121379#issuecomment-955694744
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121345#issuecomment-955902209
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should also use `on:dispatch` or whatever it's called.
+The most recent push is a rebase on top of current `nixos-unstable`.
