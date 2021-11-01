@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_polkit:_0.119_=E2=86=92_0.120?=
-Date: Mon, 01 Nov 2021 12:56:39 +0000
-Message-ID: <143834.rc740190161@nixpkgs.nixlore.dev>
-In-Reply-To: <143834.rc740189309@nixpkgs.nixlore.dev>
-References: <143834@nixpkgs.nixlore.dev> <143834.rc740189309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] crc32c: 1.1.0 -> 1.1.2
+Date: Mon, 01 Nov 2021 12:59:03 +0000
+Message-ID: <143839.c956210509@nixpkgs.nixlore.dev>
+In-Reply-To: <143839@nixpkgs.nixlore.dev>
+References: <143839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143834#discussion_r740190161
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143839#issuecomment-956210509
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-> @@ -12,22 +33,25 @@
-> [...]
-> +    sha256 = "oEaRf1g13zKMD+cP1iwIA6jaCDwvNfGy2i8xY8vuVSo=";
->    };
->  
-> -  patches = [
-> +  patches = lib.optionals stdenv.hostPlatform.isMusl [
->      # Make netgroup support optional (musl does not have it)
->      # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
->      # We use the version of the patch that Alpine uses successfully.
-
-Yes, it does, it breaks build and tests.
+The tests should be fully enabled in the `installCheckPhase`, it's just that when tests are enabled the library builds and install gtest libraries which causes issues if dependents are using the nixpkgs version of gtest since the `crc32c` version would get picked up first in some cases.
