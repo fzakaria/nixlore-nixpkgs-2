@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Whalebird
-Date: Mon, 01 Nov 2021 20:17:47 +0000
-Message-ID: <142874.closed.1635797867@nixpkgs.nixlore.dev>
-In-Reply-To: <142874@nixpkgs.nixlore.dev>
-References: <142874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] NixOS: Document impurity issues with boot.binfmt.emulatedSystems
+Date: Mon, 01 Nov 2021 20:41:24 +0000
+Message-ID: <142778.rc740515911@nixpkgs.nixlore.dev>
+In-Reply-To: <142778.patch.18f515bee79e@nixpkgs.nixlore.dev>
+References: <142778@nixpkgs.nixlore.dev> <142778.patch.18f515bee79e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142778#discussion_r740515911
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+> @@ -248,6 +248,8 @@ in {
+>          description = ''
+>            List of systems to emulate. Will also configure Nix to
+>            support your new systems.
+> +          Be careful as a build can execute all emulated systems at the same time.
+
+Maybe this is better:
+```suggestion
+          Warning: the builder can execute all emulated systems within the same build, which introduces impurities in the case of cross compilation.
+```
