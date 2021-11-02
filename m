@@ -1,15 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: add m2_home and m2 variable
-Date: Tue, 02 Nov 2021 18:01:04 +0000
-Message-ID: <141142.r795754439@nixpkgs.nixlore.dev>
-In-Reply-To: <141142@nixpkgs.nixlore.dev>
-References: <141142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: improve Rust language guide
+Date: Tue, 02 Nov 2021 21:07:21 +0000
+Message-ID: <141288.rc741462515@nixpkgs.nixlore.dev>
+In-Reply-To: <141288.rc730271416@nixpkgs.nixlore.dev>
+References: <141288@nixpkgs.nixlore.dev> <141288.rc730271416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141142#pullrequestreview-795754439
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141288#discussion_r741462515
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if this is applicable to all jetbrains products, then we should probably add this to `jetbrains/common.nix`, as there's already a makeWrapper invocation there
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -930,33 +921,4 @@ Note that this will fetch the latest overlay version when rebuilding your system
+>  
+>  ### Rust overlay usage {#rust-overlay-usage}
+>  
+> -The overlay contains attribute sets corresponding to different versions of the rust toolchain, such as:
+
+Grand, thanks.
+
+I added an example and how to see it works with `buildRustPackage` in 2b6e40d.
+This example is contrived but hopefully saves someone a few hours jumping through the internet weeds. I have not actually packaged Rust programs in nixpkgs and am just diving into learning the nix expression language :)
