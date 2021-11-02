@@ -1,24 +1,39 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux 5.15
-Date: Tue, 02 Nov 2021 19:41:57 +0000
-Message-ID: <144079.c958110904@nixpkgs.nixlore.dev>
-In-Reply-To: <144079@nixpkgs.nixlore.dev>
-References: <144079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.sunpy: upgrade and fix build
+Date: Tue, 02 Nov 2021 19:44:40 +0000
+Message-ID: <144276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144079#issuecomment-958110904
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144276
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Princemachiavelli:
+###### Motivation for this change
+Noticed it was broken in #144219 and fixed alot of packages along the way.
 
- - https://www.phoronix.com/scan.php?page=news_item&px=Linux-5.15-Werror
- - https://www.phoronix.com/scan.php?page=news_item&px=GNU-Linux-Libre-5.15
- 
- AFAIK
- 
- > Then brought up in this heated conversation by Marco Elver was the idea of just enabling "-Werror" when doing a "COMPILE_TEST" kernel build for wanting to push the warning-as-error reporting to those compile testing the kernels. That path seems to be gaining ground and Linus calling it as "reasonable" change. That COMPILE_TEST approach for -Werror seems to be gaining ground as other upstream developers voice their opinion how they've also had to resort to disabling the new behavior to provide successful kernel builds. 
- 
- This became the case and 5.15 has `-Werror` only on `COMPILE_TEST`.
+We are also lacking two dependencies, so I disabled a few test paths.
+
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144276
+base-commit: 79be4cb011363dad056024932c9f77211b48f4ca
