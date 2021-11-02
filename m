@@ -1,34 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ib-controller: remove phases
-Date: Tue, 02 Nov 2021 14:41:14 +0000
-Message-ID: <144251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ib-controller: remove phases
+Date: Tue, 02 Nov 2021 14:41:15 +0000
+Message-ID: <144251.patch.c9e98b6c6aa0@nixpkgs.nixlore.dev>
+In-Reply-To: <144251@nixpkgs.nixlore.dev>
+References: <144251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144251/commits/c9e98b6c6aa044ed04f9bfc8a9566dc0e63482d5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144251
-base-commit: bea9bfbb5c68aae2bcdfcb6f215da394dcdde477
+ pkgs/applications/office/ib/controller/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/applications/office/ib/controller/default.nix b/pkgs/applications/office/ib/controller/default.nix
+index 0815dfc8982f..8d241ea8303f 100644
+--- a/pkgs/applications/office/ib/controller/default.nix
++++ b/pkgs/applications/office/ib/controller/default.nix
+@@ -9,8 +9,6 @@ stdenv.mkDerivation rec {
+     sha256 = "17a8bcgg9z3b4y38k035hm2lgvhmf8srlz59c7n2q3fdw2i95i68";
+   };
+ 
+-  phases = [ "unpackPhase" "installPhase" ];
+-
+   nativeBuildInputs = [ unzip ];
+   buildInputs = [ jdk ib-tws ];
+ 
