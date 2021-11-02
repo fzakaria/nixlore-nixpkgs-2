@@ -1,27 +1,39 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Tue, 02 Nov 2021 20:47:40 +0000
-Message-ID: <144253.rc741450744@nixpkgs.nixlore.dev>
-In-Reply-To: <144253.patch.938a9e00c5b2@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev> <144253.patch.938a9e00c5b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ouch: 0.2.0 -> 0.3.1
+Date: Tue, 02 Nov 2021 20:49:32 +0000
+Message-ID: <144281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r741450744
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144281
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/cppe/default.nix b/pkgs/development/libraries/science/chemistry/cppe/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  propagatedBuildInputs = lib.optional enablePython pythonWP;
-> +
-> +  #pythonSitePackages = "lib/${pythonWP.executable}/site-packages";
-> +  #setupHooks = lib.optional enablePython ./pythonBindingsHook.sh;
+###### Motivation for this change
 
-These lines can be removed?
+Also adds me as a maintainer
+
+https://github.com/ouch-org/ouch/releases
+https://github.com/ouch-org/ouch/compare/0.2.0...0.3.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144281
+base-commit: a72f1d209514470de70936887b284fa753306d4a
