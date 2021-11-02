@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2021-10-15
-Date: Tue, 02 Nov 2021 06:40:35 +0000
-Message-ID: <141684.merged.1635835235@nixpkgs.nixlore.dev>
-In-Reply-To: <141684@nixpkgs.nixlore.dev>
-References: <141684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.databricks-connect: 8.1.14 -> 9.1.1
+Date: Tue, 02 Nov 2021 12:20:46 +0000
+Message-ID: <141642.c957432865@nixpkgs.nixlore.dev>
+In-Reply-To: <141642@nixpkgs.nixlore.dev>
+References: <141642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141684
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141642#issuecomment-957432865
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d91a448b87a70204485bd768977c07575911e8.
+Replaced by #144233 and #143187
