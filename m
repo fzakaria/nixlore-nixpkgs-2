@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.23 -> 0.1.24
-Date: Tue, 02 Nov 2021 12:30:43 +0000
-Message-ID: <143574.merged.1635856243@nixpkgs.nixlore.dev>
-In-Reply-To: <143574@nixpkgs.nixlore.dev>
-References: <143574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: refactor source fetching
+Date: Tue, 02 Nov 2021 12:32:41 +0000
+Message-ID: <144051.c957458704@nixpkgs.nixlore.dev>
+In-Reply-To: <144051@nixpkgs.nixlore.dev>
+References: <144051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143574
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144051#issuecomment-957458704
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43d49e60e4bb9bc627f590d05906f1d503ad3685.
+@veprbl Any chance you'd be able to review this? I am working on a couple follow ups that will enable some of the additional features (Flight, S3, and GCS support) in Arrow.
