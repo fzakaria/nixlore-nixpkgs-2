@@ -1,12 +1,12 @@
 From: "simonkampe" <simonkampe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snapmaker-luban: init at 4.0.3
-Date: Tue, 02 Nov 2021 19:53:10 +0000
-Message-ID: <144156.rc741417169@nixpkgs.nixlore.dev>
-In-Reply-To: <144156.rc741390549@nixpkgs.nixlore.dev>
-References: <144156@nixpkgs.nixlore.dev> <144156.rc741390549@nixpkgs.nixlore.dev>
+Date: Tue, 02 Nov 2021 19:53:24 +0000
+Message-ID: <144156.rc741417299@nixpkgs.nixlore.dev>
+In-Reply-To: <144156.rc741390796@nixpkgs.nixlore.dev>
+References: <144156@nixpkgs.nixlore.dev> <144156.rc741390796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r741417169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r741417299
 X-GitHub-Login: simonkampe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,5 @@ Content-Transfer-Encoding: 8bit
 >    prusa-slicer = callPackage ../applications/misc/prusa-slicer { };
 >  
 > +  snapmaker-luban = callPackage ../applications/misc/snapmaker-luban {
-> +    branch = "stable";
 
-Ah, I was using discords derivation as an example. Anyways, since we should not package betas this file is removed.
+It's moved now.
