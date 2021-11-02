@@ -1,70 +1,58 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] hydrogen0: switch to fetchFromGitHub
-Date: Tue, 02 Nov 2021 13:24:57 +0000
-Message-ID: <144241.patch.221ec72f0ed9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] ladspa-plugins: switch to fetchFromGitHub
+Date: Tue, 02 Nov 2021 13:24:58 +0000
+Message-ID: <144241.patch.fb1cc88a084a@nixpkgs.nixlore.dev>
 In-Reply-To: <144241@nixpkgs.nixlore.dev>
 References: <144241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/221ec72f0ed9a12dc035a9e8137b8abd456ef1eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/fb1cc88a084a1c1e4dcf12116ec9dfe4030ca827
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/hydrogen/0.nix | 34 +++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ .../audio/ladspa-plugins/default.nix          | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/hydrogen/0.nix b/pkgs/applications/audio/hydrogen/0.nix
-index ad3566571b0c..aa1821657867 100644
---- a/pkgs/applications/audio/hydrogen/0.nix
-+++ b/pkgs/applications/audio/hydrogen/0.nix
-@@ -1,19 +1,41 @@
--{ lib, stdenv, fetchurl, pkg-config, cmake
--, alsa-lib, boost, glib, lash, libjack2, libarchive, libsndfile, lrdf, qt4
+diff --git a/pkgs/applications/audio/ladspa-plugins/default.nix b/pkgs/applications/audio/ladspa-plugins/default.nix
+index fe8e9f323a57..491a18bba3ea 100644
+--- a/pkgs/applications/audio/ladspa-plugins/default.nix
++++ b/pkgs/applications/audio/ladspa-plugins/default.nix
+@@ -1,18 +1,28 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, automake, fftw, ladspaH, libxml2, pkg-config
+-, perlPackages }:
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, autoreconfHook
++, automake
++, fftw
++, ladspaH
++, libxml2
 +, pkg-config
-+, cmake
-+, alsa-lib
-+, boost
-+, glib
-+, lash
-+, libjack2
-+, libarchive
-+, libsndfile
-+, lrdf
-+, qt4
- }:
++, perlPackages
++}:
  
  stdenv.mkDerivation rec {
-   version = "0.9.7";
-   pname = "hydrogen";
+   pname = "swh-plugins";
+   version = "0.4.17";
  
+-
 -  src = fetchurl {
--    url = "https://github.com/hydrogen-music/hydrogen/archive/${version}.tar.gz";
--    sha256 = "1dy2jfkdw0nchars4xi4isrz66fqn53a9qk13bqza7lhmsg3s3qy";
+-    url = "https://github.com/swh/ladspa/archive/v${version}.tar.gz";
+-    sha256 = "1rqwh8xrw6hnp69dg4gy336bfbfpmbx4fjrk0nb8ypjcxkz91c6i";
 +  src = fetchFromGitHub {
-+    owner = "hydrogen-music";
-+    repo = "hydrogen";
-+    rev = version;
-+    sha256 = "sha256-6ycNUcumtAEl/6XbIpW6JglGv4nNOdMrOJ1nvJg3z/c=";
++    owner = "swh";
++    repo = "ladspa";
++    rev = "v${version}";
++    sha256 = "sha256-eOtIhNcuItREUShI8JRlBVKfMfovpdfIYu+m37v4KLE=";
    };
  
-   nativeBuildInputs = [ pkg-config cmake ];
-   buildInputs = [
--    alsa-lib boost glib lash libjack2 libarchive libsndfile lrdf qt4
-+    alsa-lib
-+    boost
-+    glib
-+    lash
-+    libjack2
-+    libarchive
-+    libsndfile
-+    lrdf
-+    qt4
-   ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ fftw ladspaH libxml2 perlPackages.perl  perlPackages.XMLParser ];
++  buildInputs = [ fftw ladspaH libxml2 perlPackages.perl perlPackages.XMLParser ];
  
-   meta = with lib; {
+   patchPhase = ''
+     patchShebangs .
