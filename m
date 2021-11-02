@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Qt 5.15.3
-Date: Tue, 02 Nov 2021 10:53:16 +0000
-Message-ID: <143852.merged.1635850396@nixpkgs.nixlore.dev>
-In-Reply-To: <143852@nixpkgs.nixlore.dev>
-References: <143852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapper: 0.5.6 -> 0.5.7
+Date: Tue, 02 Nov 2021 11:31:53 +0000
+Message-ID: <143616.merged.1635852713@nixpkgs.nixlore.dev>
+In-Reply-To: <143616@nixpkgs.nixlore.dev>
+References: <143616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143852
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143616
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as de72551e2285aca512ef69b2d06b71d8cd6e42bd.
+Merged into master as 435a33a9b1a63db1d2a5fb74e04cd563cd2c6882.
