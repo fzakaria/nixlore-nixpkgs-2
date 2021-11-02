@@ -1,63 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 18:59:56 +0000
-Message-ID: <144197.c958070724@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.transformers: 4.4.2 -> 4.12.2
+Date: Tue, 02 Nov 2021 19:00:52 +0000
+Message-ID: <144269.r795811433@nixpkgs.nixlore.dev>
+In-Reply-To: <144269@nixpkgs.nixlore.dev>
+References: <144269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958070724
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269#pullrequestreview-795811433
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144197` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages failed to build:
+LGTM
 
-- dydisnix
-- nix-du
-- nix-serve
-- nix-simple-deploy
-- nix-template
+Result of nixpkgs-review pr 144269 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages failed to build:
 
-  37 packages built:
+- python38Packages.spacy-transformers
+- python39Packages.spacy-transformers    8 packages built:
 
-- bundix
-- cabal2nix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- go2nix
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixFlakes ,nixStable ,nix_2_4)
-- nix-bundle
-- nix-direnv
-- nix-index
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-update
-- nix-update-source
-- nix_2_3
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nvfetcher
-- prefetch-yarn-deps
-- python38Packages.nix-kernel
-- python39Packages.nix-kernel
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
+- python38Packages.datasets
+- python38Packages.huggingface-hub
+- python38Packages.tokenizers
+- python38Packages.transformers
+- python39Packages.datasets
+- python39Packages.huggingface-hub
+- python39Packages.tokenizers
+- python39Packages.transformers
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
