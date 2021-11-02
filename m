@@ -1,25 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Atlassian security updates 21.05
-Date: Tue, 02 Nov 2021 18:55:14 +0000
-Message-ID: <144247.r795805601@nixpkgs.nixlore.dev>
-In-Reply-To: <144247@nixpkgs.nixlore.dev>
-References: <144247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.transformers: 4.4.2 -> 4.12.2
+Date: Tue, 02 Nov 2021 18:56:35 +0000
+Message-ID: <144269.c958063624@nixpkgs.nixlore.dev>
+In-Reply-To: <144269@nixpkgs.nixlore.dev>
+References: <144269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144247#pullrequestreview-795805601
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269#issuecomment-958063624
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  10 packages built:
 
-Result of nixpkgs-review pr 144247 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- atlassian-confluence
-- atlassian-crowd
-- atlassian-jira
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- python38Packages.datasets
+- python38Packages.huggingface-hub
+- python38Packages.spacy-transformers
+- python38Packages.tokenizers
+- python38Packages.transformers
+- python39Packages.datasets
+- python39Packages.huggingface-hub
+- python39Packages.spacy-transformers
+- python39Packages.tokenizers
+- python39Packages.transformers
