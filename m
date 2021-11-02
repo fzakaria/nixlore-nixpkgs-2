@@ -1,71 +1,69 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3.pkgs.inotify: init at 0.2.4
-Date: Tue, 02 Nov 2021 01:10:37 +0000
-Message-ID: <144174.patch.d5315c6a78b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3.pkgs.confight: init at 1.3.1
+Date: Tue, 02 Nov 2021 01:10:38 +0000
+Message-ID: <144174.patch.1cc3c4506448@nixpkgs.nixlore.dev>
 In-Reply-To: <144174@nixpkgs.nixlore.dev>
 References: <144174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174/commits/d5315c6a78b612e3ab91c42b5ecc81914c987177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174/commits/1cc3c4506448f6decf27eabfe1303105c40de628
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inotify/default.nix        | 32 +++++++++++++++++++
+ .../python-modules/confight/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/inotify/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/confight/default.nix
 
-diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
+diff --git a/pkgs/development/python-modules/confight/default.nix b/pkgs/development/python-modules/confight/default.nix
 new file mode 100644
-index 000000000000..3590f53e1ecd
+index 000000000000..ff07a0f8b646
 --- /dev/null
-+++ b/pkgs/development/python-modules/inotify/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/confight/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, nose
++, fetchPypi
++, toml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "inotify";
-+  version = "unstable-2020-08-27";
++  pname = "confight";
++  version = "1.3.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "dsoprea";
-+    repo = "PyInotify";
-+    rev = "f77596ae965e47124f38d7bd6587365924dcd8f7";
-+    sha256 = "X0gu4s1R/Kg+tmf6s8SdZBab2HisJl4FxfdwKktubVc=";
-+    fetchSubmodules = false;
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-fJr7f9Y/zEpCedWYd04AMuhkOFqZLJOw4sDiz8SDQ/Y=";
 +  };
 +
-+  checkInputs = [
-+    nose
++  propagatedBuildInputs = [
++    toml
 +  ];
 +
-+  # dunno what's wrong but the module works regardless
++  pythonImportsCheck = [ "confight" ];
++
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/dsoprea/PyInotify";
-+    description = "Monitor filesystems events on Linux platforms with inotify";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
++    description = "Python context manager for managing pid files";
++    homepage = "https://github.com/avature/confight";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ mkg20001 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a94b532bfd71..9f4a5c8fed5c 100644
+index 9f4a5c8fed5c..8a6691cf2705 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3770,6 +3770,8 @@ in {
+@@ -1705,6 +1705,8 @@ in {
  
-   inkex = callPackage ../development/python-modules/inkex { };
+   confuse = callPackage ../development/python-modules/confuse { };
  
-+  inotify = callPackage ../development/python-modules/inotify { };
++  confight = callPackage ../development/python-modules/confight { };
 +
-   inotify-simple = callPackage ../development/python-modules/inotify-simple { };
+   connexion = callPackage ../development/python-modules/connexion { };
  
-   inotifyrecursive = callPackage ../development/python-modules/inotifyrecursive { };
+   consonance = callPackage ../development/python-modules/consonance { };
