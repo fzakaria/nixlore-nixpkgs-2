@@ -1,23 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "DerickEddington" <DerickEddington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: restore x11 support on darwin
-Date: Mon, 01 Nov 2021 15:39:09 +0000
-Message-ID: <132239.rc740311399@nixpkgs.nixlore.dev>
-In-Reply-To: <132239.rc740293130@nixpkgs.nixlore.dev>
-References: <132239@nixpkgs.nixlore.dev> <132239.rc740293130@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Tuxedo Control Center
+Date: Tue, 02 Nov 2021 05:46:57 +0000
+Message-ID: <132206.c957119203@nixpkgs.nixlore.dev>
+In-Reply-To: <132206@nixpkgs.nixlore.dev>
+References: <132206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132239#discussion_r740311399
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132206#issuecomment-957119203
+X-GitHub-Login: DerickEddington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -159,6 +161,9 @@ stdenv.mkDerivation rec {
->    NIX_CFLAGS_COMPILE = "-DG_ENABLE_DEBUG -DG_DISABLE_CAST_CHECKS";
->  
->    postPatch = ''
-> +    # See https://github.com/NixOS/nixpkgs/issues/132259
-> +    sed -i "0,/x11_enabled = false/s///" meson.build
+I'd like to thank you all for working on this and I hope it gets merged.
 
-alright. substituteInPlace will also remove the flag for windows but that probably wont matter https://gitlab.gnome.org/GNOME/gtk/-/blob/gtk-3-24/meson.build#L164
+I have a new Clevo NH55EJQ laptop (from DreamMachines.io) running NixOS 21.05 (soon to be 21.11), and this `tuxedo-control-center` package (currently installed following https://github.com/blitz/tuxedo-nixos#usage) is the only thing I've found that allows control over my laptop's performance profile.  Without it, the CPU GHz, boost, and fan speed were below expected, but with it I'm able to change the profile to achieve maximum performance (or choose a quiet profile).
+
+Tuxedo laptops are (usually? always?) Clevo models (I heard), and I learned from the Arch Linux wiki (I think it was) that the Tuxedo Control Center often works for other Clevos.  There is an official Control Center app for Windows for Clevos that is mentioned in my laptop's User's Manual.  It's great to have something like it for Linux.
+
+I can confirm that, without `prime-select` and `prime-supported`, this `tuxedo-control-center` package still works for CPU and fan control.  My laptop does have an Nvidia dGPU but I haven't gotten into enabling it yet.
+
+I'd be glad to help further test this package if needed (within my limited familiarity with Nix and Electron).
