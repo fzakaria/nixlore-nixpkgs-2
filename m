@@ -1,34 +1,23 @@
-From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.spacy-transformers: ignore transformers version
-Date: Tue, 02 Nov 2021 18:08:36 +0000
-Message-ID: <144269.patch.c4817b912819@nixpkgs.nixlore.dev>
-In-Reply-To: <144269@nixpkgs.nixlore.dev>
-References: <144269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: update FOD hash after dependency changes
+Date: Tue, 02 Nov 2021 18:09:11 +0000
+Message-ID: <144255.r795762297@nixpkgs.nixlore.dev>
+In-Reply-To: <144255@nixpkgs.nixlore.dev>
+References: <144255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269/commits/c4817b912819e193c3a6e5901d0e9e43309b6d36
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144255#pullrequestreview-795762297
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
----
- .../development/python-modules/spacy-transformers/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
-index de085f20209c..9d930e58fa13 100644
---- a/pkgs/development/python-modules/spacy-transformers/default.nix
-+++ b/pkgs/development/python-modules/spacy-transformers/default.nix
-@@ -21,6 +21,10 @@ buildPythonPackage rec {
-     sha256 = "b84c195dc21a28582579dea3f76c90222e29ee0d99b6adf38ade75646ed2746e";
-   };
- 
-+  postPatch = ''
-+    sed -i 's/transformers>=3.4.0,<4.12.0/transformers/' setup.cfg
-+  '';
-+
-   propagatedBuildInputs = [
-     pytorch
-     spacy
+LGTM
+
+Result of nixpkgs-review pr 144255 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- metals
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
