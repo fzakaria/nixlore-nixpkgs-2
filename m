@@ -1,58 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] particl-core: switch to fetchFromGitHub
-Date: Tue, 02 Nov 2021 13:25:00 +0000
-Message-ID: <144241.patch.2a8a50b45731@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] fme: switch to fetchFromGitHub
+Date: Tue, 02 Nov 2021 13:25:01 +0000
+Message-ID: <144241.patch.a1cea09cd57f@nixpkgs.nixlore.dev>
 In-Reply-To: <144241@nixpkgs.nixlore.dev>
 References: <144241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/2a8a50b45731921aa9c1c60bb6d461ec18354626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/a1cea09cd57f7f0a6733bed3f2759449e6ca607e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/particl-core/default.nix          | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/fme/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/particl-core/default.nix b/pkgs/applications/blockchains/particl-core/default.nix
-index d5838a4f4f28..c9fb1a458692 100644
---- a/pkgs/applications/blockchains/particl-core/default.nix
-+++ b/pkgs/applications/blockchains/particl-core/default.nix
-@@ -1,8 +1,9 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , autoreconfHook
- , boost
- , db48
+diff --git a/pkgs/applications/misc/fme/default.nix b/pkgs/applications/misc/fme/default.nix
+index 6f6a143ae8e0..03a9f875a793 100644
+--- a/pkgs/applications/misc/fme/default.nix
++++ b/pkgs/applications/misc/fme/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
 -, fetchurl
 +, fetchFromGitHub
- , libevent
- , miniupnpc
- , openssl
-@@ -19,9 +20,11 @@ stdenv.mkDerivation rec {
-   pname = "particl-core";
-   version = "0.19.2.14";
+ , autoconf
+ , automake
+ , bc
+@@ -17,9 +17,11 @@ stdenv.mkDerivation rec {
+   pname = "fme";
+   version = "1.1.3";
  
 -  src = fetchurl {
--    url = "https://github.com/particl/particl-core/archive/v${version}.tar.gz";
--    sha256 = "sha256-UMU3384r4RGVl0/7OPwdDva09vhQr+9Lqb1oD/PTva8=";
+-    url = "https://github.com/rdehouss/fme/archive/v${version}.tar.gz";
+-    hash = "sha256-0cgaajjA+q0ClDrWXW0DFL0gXG3oQWaaLv5D5MUD5j0=";
 +  src = fetchFromGitHub {
-+    owner = "particl";
-+    repo = "particl-core";
++    owner = "rdehouss";
++    repo = "fme";
 +    rev = "v${version}";
-+    sha256 = "sha256-gJLEMfEvQ35xjKt8iN/FXi2T/GBMSS7eUqOC8XHKPBg=";
++    sha256 = "sha256-P67OmExBdWM6NZhDyYceVJOZiy8RC+njk/QvgQcWZeQ=";
    };
  
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-@@ -41,7 +44,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Privacy-Focused Marketplace & Decentralized Application Platform";
--    longDescription= ''
-+    longDescription = ''
-       An open source, decentralized privacy platform built for global person to person eCommerce.
-       RPC daemon and CLI client only.
-     '';
+   nativeBuildInputs = [
