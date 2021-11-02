@@ -1,110 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] rust_1_55: init
+Subject: [PATCH 1/1] mate.mate-panel: 1.26.0 -> 1.26.1
 Date: Tue, 02 Nov 2021 22:48:16 +0000
-Message-ID: <144296.patch.28d980df026a@nixpkgs.nixlore.dev>
-In-Reply-To: <144296@nixpkgs.nixlore.dev>
-References: <144296@nixpkgs.nixlore.dev>
+Message-ID: <144297.patch.f129ece35366@nixpkgs.nixlore.dev>
+In-Reply-To: <144297@nixpkgs.nixlore.dev>
+References: <144297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296/commits/28d980df026af90bd0872b82dc9a652e0485c78e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144297/commits/f129ece35366c9144dd03a8ac53d3dc4af19148f
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for the latest Firefox builds.
 ---
- pkgs/development/compilers/rust/1_55.nix | 60 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  5 ++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/1_55.nix
+ pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/1_55.nix b/pkgs/development/compilers/rust/1_55.nix
-new file mode 100644
-index 000000000000..715a82de5adf
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1_55.nix
-@@ -0,0 +1,60 @@
-+# New rust versions should first go to staging.
-+# Things to check after updating:
-+# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
-+#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
-+#    This testing can be also done by other volunteers as part of the pull
-+#    request review, in case platforms cannot be covered.
-+# 2. The LLVM version used for building should match with rust upstream.
-+#    Check the version number in the src/llvm-project git submodule in:
-+#    https://github.com/rust-lang/rust/blob/<version-tag>/.gitmodules
-+# 3. Firefox and Thunderbird should still build on x86_64-linux.
-+
-+{ stdenv, lib
-+, buildPackages
-+, newScope, callPackage
-+, CoreFoundation, Security
-+, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
-+, makeRustPlatform
-+, llvmPackages_11
-+, llvmPackages_12, llvm_12
-+} @ args:
-+
-+import ./default.nix {
-+  rustcVersion = "1.55.0";
-+  rustcSha256 = "07l28f7grdmi65naq71pbmvdd61hwcpi40ry7kp7dy7m233rldxj";
-+
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+
-+  llvmBootstrapForDarwin = llvmPackages_11;
-+
-+  # For use at runtime
-+  llvmShared = llvm_12.override { enableSharedLibraries = true; };
-+
-+  # Note: the version MUST be one version prior to the version we're
-+  # building
-+  bootstrapVersion = "1.54.0";
-+
-+  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
-+  bootstrapHashes = {
-+    i686-unknown-linux-gnu = "1cd06090463711d50d98374ef52c1a84b9f4e3e35febaaef4890fb10536ceb3a";
-+    x86_64-unknown-linux-gnu = "350354495b1d4b6dd2ec7cf96aa9bc61d031951cf667a31e8cf401dc508639e6";
-+    x86_64-unknown-linux-musl = "3571db0018fcd32f3b579a32b2301826dbd1cce44b373aed8e8a31c2a6f52fe8";
-+    arm-unknown-linux-gnueabihf = "77f4e4c2195f75466c6de0b1d8fd7fb8cef3d12666e3aae777dcfd0d71d080ca";
-+    armv7-unknown-linux-gnueabihf = "dd01ccb6a53d5e895a6755a78c213ae601a347366688941d5c543b5af5835d6d";
-+    aarch64-unknown-linux-gnu = "33a50c5366a57aaab43c1c19e4a49ab7d8ffcd99a72925c315fb1f9389139e6f";
-+    aarch64-unknown-linux-musl = "49d94116a357ea13f5a3231de2472f59210028c3cf81f158b8a367c3155ac544";
-+    x86_64-apple-darwin = "5eb27a4f5f7a4699bc70cf1848e340ddd74e151488bfcb26853fd584958e3d33";
-+    aarch64-apple-darwin = "801b3b15b992b0321261de8b8ea2728e9a74822c6cb99bf978b34e217c7825ba";
-+    powerpc64le-unknown-linux-gnu = "67cadf7ac5bd2e3d5fb4baede69846059f17c4e099f771329b266d08b875ed71";
-+    riscv64gc-unknown-linux-gnu = "6113a6cce3500033d0dc0d170b54c5f22562ef3025fd58d804c822a2499c74d7";
-+  };
-+
-+  selectRustPackage = pkgs: pkgs.rust_1_55;
-+
-+  rustcPatches = [
-+  ];
-+}
-+
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_12" "llvm_12"])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eaa2b6c03b2a..d52e5b7b8ef6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11654,6 +11654,10 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-     llvm_12 = llvmPackages_12.libllvm;
+diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
+index 8da5f8939231..7c1be60b20db 100644
+--- a/pkgs/desktops/mate/mate-panel/default.nix
++++ b/pkgs/desktops/mate/mate-panel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-panel";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0r7a8wy9p2x6r0c4qaa81qhhjc080rxnc6fznz7i6fkv2z91wbh9";
++    sha256 = "038irkjl9ap7kqacf1c0i74h0rwkcpaw685vyml50vj5hg23hc38";
    };
-+  rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+    llvm_12 = llvmPackages_12.libllvm;
-+  };
-   rust = rust_1_52;
  
-   mrustc = callPackage ../development/compilers/mrustc { };
-@@ -11662,6 +11666,7 @@ in
- 
-   rustPackages_1_45 = rust_1_45.packages.stable;
-   rustPackages_1_52 = rust_1_52.packages.stable;
-+  rustPackages_1_55 = rust_1_55.packages.stable;
-   rustPackages = rustPackages_1_52;
- 
-   inherit (rustPackages) cargo clippy rustc rustPlatform;
+   nativeBuildInputs = [
