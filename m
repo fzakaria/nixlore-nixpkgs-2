@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss: 3.71 -> 3.72
-Date: Tue, 02 Nov 2021 09:44:20 +0000
-Message-ID: <144218.patch.f0b1f93f1d89@nixpkgs.nixlore.dev>
-In-Reply-To: <144218@nixpkgs.nixlore.dev>
-References: <144218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 09:51:25 +0000
+Message-ID: <144197.c957278674@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144218/commits/f0b1f93f1d89222a9ffb960113c28f141fa90521
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957278674
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lovesegfault See https://github.com/NixOS/nixpkgs/pull/144153 for the updated fallback paths.
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 9d85515e2faf..ad212e1b1d78 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -27,7 +27,7 @@ let
-   #       It will rebuild itself using the version of this package (NSS) and if
-   #       an update is required do the required changes to the expression.
-   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
--  version = "3.71";
-+  version = "3.72";
- 
- in
- stdenv.mkDerivation rec {
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings [ "." ] [ "_" ] version}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
-+    sha256 = "bqYKn/ET5JPqKrJfQep1qfvRCveQPyb3A9rIaAcy0C4=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+There is talk about having a Nix package with some experimental features enabled, see https://github.com/NixOS/rfcs/pull/96#issuecomment-893580817.
