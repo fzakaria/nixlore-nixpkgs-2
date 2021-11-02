@@ -1,47 +1,34 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/hadoop: fix errors in HTTPFS
-Date: Tue, 02 Nov 2021 13:16:57 +0000
-Message-ID: <144239.patch.57225575dfa9@nixpkgs.nixlore.dev>
-In-Reply-To: <144239@nixpkgs.nixlore.dev>
-References: <144239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] README: sync package count with https://search.nixos.org/packages
+Date: Tue, 02 Nov 2021 13:19:19 +0000
+Message-ID: <144240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239/commits/57225575dfa9f3630ba495a9fa9c57b576a23dff
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144240
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/cluster/hadoop/hdfs.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
-index 2b8c29b04f86..be667aa82d8a 100644
---- a/nixos/modules/services/cluster/hadoop/hdfs.nix
-+++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
-@@ -72,6 +72,13 @@ in
-         '';
-       };
-       inherit restartIfChanged;
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Open firewall ports for HTTPFS
-+        '';
-+      };
-     };
-   };
- 
-@@ -159,9 +166,7 @@ in
-         wantedBy = [ "multi-user.target" ];
-         inherit (cfg.hdfs.httpfs) restartIfChanged;
- 
--        environment = {
--          HTTPFS_TEMP = cfg.hdfs.httpfs.tempPath;
--        };
-+        environment.HTTPFS_TEMP = cfg.hdfs.httpfs.tempPath;
- 
-         preStart = ''
-           mkdir -p $HTTPFS_TEMP
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144240
+base-commit: 38ff77cfbb93085fbbd6553b6c1cbdc761b4b57f
