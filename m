@@ -1,31 +1,35 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] nixFlakes: nix_2_4 -> nixStable
-Date: Tue, 02 Nov 2021 07:00:53 +0000
-Message-ID: <144197.patch.1f63465879d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] nix-fallback-paths.nix: Update to 2.4
+Date: Tue, 02 Nov 2021 07:00:54 +0000
+Message-ID: <144197.patch.58a9cca8cdc8@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/1f63465879d26c1db04dacaa5af22fbe79eb937f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/58a9cca8cdc8072634e42895c360bb0a49da79ca
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a320f6a29a29..399d424c59c0 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -590,7 +590,7 @@ mapAliases ({
-   nginxUnstable = nginxMainline; # added 2018-04-25
-   nilfs_utils = nilfs-utils; # added 2018-04-25
-   nix-review = nixpkgs-review; # added 2019-12-22
--  nixFlakes = nix_2_4; # added 2021-05-21
-+  nixFlakes = nixStable; # added 2021-05-21
-   nmap_graphical = nmap-graphical;  # added 2017-01-19
-   nmap-unfree = nmap; # added 2021-04-06
-   nologin = shadow; # added 2018-04-25
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index cb509b7340bd..065cea470fbb 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,7 +1,7 @@
+ {
+-  x86_64-linux = "/nix/store/nzp4m3cmm7wawk031byh8jg4cdzjq212-nix-2.3.16";
+-  i686-linux = "/nix/store/zsaza9pwim617ak15fsc31lv65b9w3in-nix-2.3.16";
+-  aarch64-linux = "/nix/store/7f6z40gyd405yd50qkyzwilnqw106bx8-nix-2.3.16";
+-  x86_64-darwin = "/nix/store/c43kyri67ia8mibs0id5ara7gqwlkybf-nix-2.3.16";
+-  aarch64-darwin = "/nix/store/6jwhak3cvsgnbqs540n27g8pxnk427fr-nix-2.3.16";
++  x86_64-linux = "/nix/store/hapw7q1fkjxvprnkcgw9ppczavg4daj2-nix-2.4";
++  i686-linux = "/nix/store/8qlvh8pp5j8wgrzj3is2jlbhgrwgsiy9-nix-2.4";
++  aarch64-linux = "/nix/store/h48lkygcqj4hdibbdnpl67q7ks6vkrd6-nix-2.4";
++  x86_64-darwin = "/nix/store/c3mvzszvyzakvcp9spnjvsb8m2bpjk7m-nix-2.4";
++  aarch64-darwin = "/nix/store/hbfqs62r0hga2yr4zi5kc7fzhf71bq9n-nix-2.4";
+ }
