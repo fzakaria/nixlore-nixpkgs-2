@@ -1,15 +1,22 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Atlassian security updates 21.05
-Date: Tue, 02 Nov 2021 14:42:59 +0000
-Message-ID: <144247.c957727759@nixpkgs.nixlore.dev>
-In-Reply-To: <144247@nixpkgs.nixlore.dev>
-References: <144247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 14:49:04 +0000
+Message-ID: <144197.c957740413@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144247#issuecomment-957727759
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957740413
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an additional commit here, that's why I already had created this...
+I tried running `nixpkgs-review pr 144197` on Darwin (both x86_64 and aarch64), but I’m getting a merge conflict (I think due to 81640c0d8cbc719c079dca6f24c420f1cfea9c82, which updated these files).
+
+```
+Auto-merging nixos/doc/manual/release-notes/rl-2111.section.md
+CONFLICT (content): Merge conflict in nixos/doc/manual/release-notes/rl-2111.section.md
+Auto-merging nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+CONFLICT (content): Merge conflict in nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+```
