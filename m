@@ -1,58 +1,36 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tty-solitaire: fix build against upcoming ncurses-6.3
-Date: Tue, 02 Nov 2021 23:32:25 +0000
-Message-ID: <144304.patch.0a0a4402de6a@nixpkgs.nixlore.dev>
-In-Reply-To: <144304@nixpkgs.nixlore.dev>
-References: <144304@nixpkgs.nixlore.dev>
+Subject: Double Commander: open source file manager inspired by Total Commander.
+Date: Tue, 02 Nov 2021 23:34:49 +0000
+Message-ID: <144305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144304/commits/0a0a4402de6adb622faf0734b4511455f701c604
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144305
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On ncurses-6.3 with extra printf() annotations gcc now detects
-use of user input in place of format strings:
+**Project description**
+Double Commander is a free cross platform open source file manager with two panels side by side. It is inspired by Total Commander and features some new ideas.
 
-    src/gui.c:48:13: error: format not a string literal and no format arguments [-Werror=format-security]
-       48 |             card_suits[card->suit]);
-          |             ^~~~~~~~~~
+
+Some key features
+
+    Internal text editor (F4)  with syntax hightlighting
+    Built in file viewer (F3) to view files of in hex, binary or text format
+    Archives are handled like subdirectories. You can easily copy files to and from archives. Supported archive types: ZIP, TAR, GZ, BZ2, XZ, LZMA, 7Z and also RPM, CPIO, DEB, RAR, ZIPX
+    Extended  search function with full text search in any files
+    Configurable button bar to start external programs or internal menu commands
+    Total Commander WCX, WDX, WFX and WLX plug-ins support
+
+
+
+**Metadata**
+
+* homepage URL: https://doublecmd.sourceforge.io/index.php?lang=eng
+* source URL: https://github.com/doublecmd/doublecmd
+* license:  gpl3.
+* platforms: linux, darwin
+
 ---
- .../misc/tty-solitaire/default.nix             | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/tty-solitaire/default.nix b/pkgs/applications/misc/tty-solitaire/default.nix
-index 708596d40747..b390c7bf9d14 100644
---- a/pkgs/applications/misc/tty-solitaire/default.nix
-+++ b/pkgs/applications/misc/tty-solitaire/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, ncurses }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, ncurses }:
- 
- stdenv.mkDerivation rec {
-   pname = "tty-solitaire";
-@@ -11,9 +11,21 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-zMLNWJieHxHALFQoSkdAxGbUBGuZnznLX86lI3P21F0=";
-   };
- 
--  buildInputs = [ ncurses ];
-+  patches = [
-+    # Patch pending upstream inclusion to support ncurses-6.3:
-+    #  https://github.com/mpereira/tty-solitaire/pull/61
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/mpereira/tty-solitaire/commit/4d066c564d086ce272b78cb8f80717a7fb83c261.patch";
-+      sha256 = "sha256-E1XVG0be6JH3K1y7UPap93s8xk8Nk0dKLdKHcJ7mA8E=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    sed -i -e '/^CFLAGS *?= *-g *$/d' Makefile
-+  '';
- 
--  patchPhase = "sed -i -e '/^CFLAGS *?= *-g *$/d' Makefile";
-+  buildInputs = [ ncurses ];
- 
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "PREFIX=${placeholder "out"}" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/144305
