@@ -1,20 +1,17 @@
-From: "osintowl" <osintowl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Tue, 02 Nov 2021 20:54:39 +0000
-Message-ID: <144267.rc741455080@nixpkgs.nixlore.dev>
-In-Reply-To: <144267.rc741390470@nixpkgs.nixlore.dev>
-References: <144267@nixpkgs.nixlore.dev> <144267.rc741390470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0 -> 91.3.0; firefox-esr-78: drop; thunderbird-78: drop
+Date: Tue, 02 Nov 2021 20:55:49 +0000
+Message-ID: <144219.r795907454@nixpkgs.nixlore.dev>
+In-Reply-To: <144219@nixpkgs.nixlore.dev>
+References: <144219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144267#discussion_r741455080
-X-GitHub-Login: osintowl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219#pullrequestreview-795907454
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
->  
->    cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
+Approved.
 
-i'll see what I can do here, i'm amazed at everything you all do! Thank you for putting up with me!
+Reviewed-by: andir <andir@users.noreply.github.com>
