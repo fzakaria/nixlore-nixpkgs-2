@@ -1,94 +1,70 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] hybridreverb2: switch to fetchFromGitHub
-Date: Tue, 02 Nov 2021 13:24:56 +0000
-Message-ID: <144241.patch.82bb0302ca82@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] hydrogen0: switch to fetchFromGitHub
+Date: Tue, 02 Nov 2021 13:24:57 +0000
+Message-ID: <144241.patch.221ec72f0ed9@nixpkgs.nixlore.dev>
 In-Reply-To: <144241@nixpkgs.nixlore.dev>
 References: <144241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/82bb0302ca8203bbf947a4ec8ea66140f1e6a1e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/221ec72f0ed9a12dc035a9e8137b8abd456ef1eb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../audio/hybridreverb2/default.nix           | 53 +++++++++++++++----
- 1 file changed, 44 insertions(+), 9 deletions(-)
+ pkgs/applications/audio/hydrogen/0.nix | 34 +++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/hybridreverb2/default.nix b/pkgs/applications/audio/hybridreverb2/default.nix
-index c539a316422a..b83eb591d813 100644
---- a/pkgs/applications/audio/hybridreverb2/default.nix
-+++ b/pkgs/applications/audio/hybridreverb2/default.nix
-@@ -1,6 +1,24 @@
--{ lib, stdenv, fetchFromGitHub, fetchzip, cmake, pkg-config, lv2, alsa-lib, libjack2,
--  freetype, libX11, gtk3, pcre, libpthreadstubs, libXdmcp, libxkbcommon,
--  epoxy, at-spi2-core, dbus, curl, fftwFloat }:
+diff --git a/pkgs/applications/audio/hydrogen/0.nix b/pkgs/applications/audio/hydrogen/0.nix
+index ad3566571b0c..aa1821657867 100644
+--- a/pkgs/applications/audio/hydrogen/0.nix
++++ b/pkgs/applications/audio/hydrogen/0.nix
+@@ -1,19 +1,41 @@
+-{ lib, stdenv, fetchurl, pkg-config, cmake
+-, alsa-lib, boost, glib, lash, libjack2, libarchive, libsndfile, lrdf, qt4
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, cmake
 +, pkg-config
-+, lv2
++, cmake
 +, alsa-lib
++, boost
++, glib
++, lash
 +, libjack2
-+, freetype
-+, libX11
-+, gtk3
-+, pcre
-+, libpthreadstubs
-+, libXdmcp
-+, libxkbcommon
-+, epoxy
-+, at-spi2-core
-+, dbus
-+, curl
-+, fftwFloat
-+}:
- 
- let
-   pname = "HybridReverb2";
-@@ -10,11 +28,13 @@ let
- in
++, libarchive
++, libsndfile
++, lrdf
++, qt4
+ }:
  
  stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  inherit pname version;
+   version = "0.9.7";
+   pname = "hydrogen";
  
--  impulseDB = fetchzip {
--    url = "https://github.com/${owner}/${pname}-impulse-response-database/archive/v${DBversion}.zip";
--    sha256 = "1hlfxbbkahm1k2sk3c3n2mjaz7k80ky3r55xil8nfbvbv0qan89z";
-+  impulseDB = fetchFromGitHub {
-+    inherit owner;
-+    repo = "HybridReverb2-impulse-response-database";
-+    rev = "v${DBversion}";
-+    sha256 = "sha256-PyGrMNhrL2cRjb2UPPwEaJ6vZBV2sDG1mKFCNdfqjsI=";
-   };
- 
-   src = fetchFromGitHub {
-@@ -26,8 +46,23 @@ stdenv.mkDerivation rec {
+-  src = fetchurl {
+-    url = "https://github.com/hydrogen-music/hydrogen/archive/${version}.tar.gz";
+-    sha256 = "1dy2jfkdw0nchars4xi4isrz66fqn53a9qk13bqza7lhmsg3s3qy";
++  src = fetchFromGitHub {
++    owner = "hydrogen-music";
++    repo = "hydrogen";
++    rev = version;
++    sha256 = "sha256-6ycNUcumtAEl/6XbIpW6JglGv4nNOdMrOJ1nvJg3z/c=";
    };
  
    nativeBuildInputs = [ pkg-config cmake ];
--  buildInputs = [ lv2 alsa-lib libjack2 freetype libX11 gtk3 pcre
--    libpthreadstubs libXdmcp libxkbcommon epoxy at-spi2-core dbus curl fftwFloat ];
-+  buildInputs = [
-+    lv2
+   buildInputs = [
+-    alsa-lib boost glib lash libjack2 libarchive libsndfile lrdf qt4
 +    alsa-lib
++    boost
++    glib
++    lash
 +    libjack2
-+    freetype
-+    libX11
-+    gtk3
-+    pcre
-+    libpthreadstubs
-+    libXdmcp
-+    libxkbcommon
-+    epoxy
-+    at-spi2-core
-+    dbus
-+    curl
-+    fftwFloat
-+  ];
++    libarchive
++    libsndfile
++    lrdf
++    qt4
+   ];
  
-   cmakeFlags = [
-     "-DHybridReverb2_AdvancedJackStandalone=ON"
+   meta = with lib; {
