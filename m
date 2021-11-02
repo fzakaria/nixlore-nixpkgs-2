@@ -1,15 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.45.1 -> 1.46.0
-Date: Tue, 02 Nov 2021 19:15:26 +0000
-Message-ID: <143177.c958092743@nixpkgs.nixlore.dev>
-In-Reply-To: <143177@nixpkgs.nixlore.dev>
-References: <143177@nixpkgs.nixlore.dev>
+Subject: Re: makeWrapper produces wrapper script with bad interpreter?
+Date: Tue, 02 Nov 2021 19:16:27 +0000
+Message-ID: <143323.c958093463@nixpkgs.nixlore.dev>
+In-Reply-To: <143323@nixpkgs.nixlore.dev>
+References: <143323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143177#issuecomment-958092743
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143323#issuecomment-958093463
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #144274 for `release-21.05`.
+>  Generally this is because an older version of glibc is loaded by your system, then the binary wants the version that it was built against.
+
+But why isn't the GLIBC in the dependencies? Isn't that the exact thing that nix
+"solved"?
