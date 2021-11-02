@@ -1,27 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "osintowl" <osintowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 20:51:47 +0000
-Message-ID: <144197.rc741453281@nixpkgs.nixlore.dev>
-In-Reply-To: <144197.rc741039389@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev> <144197.rc741039389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synergy: 1.13.1.41 -> 1.14.1.32
+Date: Tue, 02 Nov 2021 20:54:39 +0000
+Message-ID: <144267.rc741455080@nixpkgs.nixlore.dev>
+In-Reply-To: <144267.rc741390470@nixpkgs.nixlore.dev>
+References: <144267@nixpkgs.nixlore.dev> <144267.rc741390470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741453281
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144267#discussion_r741455080
+X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -218,7 +218,9 @@ in rec {
+> diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
 >  
->    nix = nixStable;
->  
-> -  nixStable = callPackage common (rec {
-> +  nixStable = nix_2_4;
-> +
-> +  nix_2_3 = callPackage common (rec {
+>    cmakeFlags = lib.optional (!withGUI) "-DSYNERGY_BUILD_LEGACY_GUI=OFF";
 
-The problem is using the `nix_2_3` package name in a config that's used for both 21.05 and 21.11. I'd have to create a workaround for 21.05.
-
-I guess an overlay would solved this but better do this upstream.
+i'll see what I can do here, i'm amazed at everything you all do! Thank you for putting up with me!
