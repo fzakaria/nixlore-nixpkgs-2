@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python39Packages.ansible-runner fails build/test: === 91 failed, 1837 passed
-Date: Tue, 02 Nov 2021 09:19:14 +0000
-Message-ID: <138381.c957253148@nixpkgs.nixlore.dev>
-In-Reply-To: <138381@nixpkgs.nixlore.dev>
-References: <138381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.asyncssh: 2.7.1 -> 2.7.2
+Date: Tue, 02 Nov 2021 13:16:34 +0000
+Message-ID: <138212.c957549316@nixpkgs.nixlore.dev>
+In-Reply-To: <138212@nixpkgs.nixlore.dev>
+References: <138212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138381#issuecomment-957253148
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138212#issuecomment-957549316
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I understood (from other issues) the issues related to regressions need to be reported as comments to the PRs that introduce regressions. And maintainers are not normally expected to deal with them. Thus most of my reports against already failing packages are not acted on.
-
-I don't have the time to debug or fix each of them myself. Hence the INVALID (as in invalid process of getting it fixed).
+2.7.2 already in master, see https://github.com/NixOS/nixpkgs/commit/f106d8f3ae5d6dfb051b77a2e58c0c9b5aefa03f
