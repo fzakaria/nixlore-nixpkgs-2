@@ -1,36 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-cpugraph-plugin: 1.2.3 -> 1.2.5
-Date: Tue, 02 Nov 2021 22:32:37 +0000
-Message-ID: <144293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-cpugraph-plugin: 1.2.3 -> 1.2.5
+Date: Tue, 02 Nov 2021 22:32:38 +0000
+Message-ID: <144293.patch.b5e270bf175b@nixpkgs.nixlore.dev>
+In-Reply-To: <144293@nixpkgs.nixlore.dev>
+References: <144293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144293/commits/b5e270bf175b5818ba97aa23e982871f5525f8f9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.2.5](https://gitlab.xfce.org/panel-plugins/xfce4-cpugraph-plugin/-/blob/master/NEWS)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144293
-base-commit: b47fcee2a51de6e5c8a9a8d4535a6a96f2bc9316
+ .../xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+index 1a8842f5c86e..f475793f2968 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-cpugraph-plugin/default.nix
+@@ -20,11 +20,11 @@ let
+   category = "panel-plugins";
+ in stdenv.mkDerivation rec {
+   pname  = "xfce4-cpugraph-plugin";
+-  version = "1.2.3";
++  version = "1.2.5";
+ 
+   src = fetchurl {
+     url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-+wzM2aZ4E2JW7dDwT5ReYRqwqpEoN/V0E+87sPUVYIw=";
++    sha256 = "sha256-wvbb1/g8ebY7g8mCMsedBQ4YZA6CRkueyNNkOpLDobA=";
+   };
+ 
+   nativeBuildInputs = [
