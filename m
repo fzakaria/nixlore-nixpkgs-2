@@ -1,34 +1,103 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] haskellPackages.hercules-ci-agent: pin to nix_2_3
-Date: Tue, 02 Nov 2021 07:01:02 +0000
-Message-ID: <144197.patch.32c35c516473@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] lib/tests/modules.sh: update to Nix 2.4 syntax
+Date: Tue, 02 Nov 2021 07:01:03 +0000
+Message-ID: <144197.patch.fd4390146e2c@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/32c35c516473bc7c33b570f85ade213d0ae44fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/fd4390146e2ccb043bbb0a07c1cd89fe01ee1315
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/tests/modules.sh | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index cf78adc61d1b..1418a8d6fe82 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -937,9 +937,9 @@ self: super: builtins.intersectAttrs super {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 49fc8bcbafc4..aba3f08122f5 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -62,17 +62,17 @@ checkConfigError() {
  
-   cachix = generateOptparseApplicativeCompletion "cachix" (super.cachix.override { nix = pkgs.nix_2_3; });
+ # Check boolean option.
+ checkConfigOutput "false" config.enable ./declare-enable.nix
+-checkConfigError 'The option .* does not exist. Definition values:\n- In .*: true' config.enable ./define-enable.nix
++checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./define-enable.nix
  
--  hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_3; };
--
-+  hercules-ci-agent = super.hercules-ci-agent.override { nix = pkgs.nix_2_3; };
-   hercules-ci-cnix-expr = super.hercules-ci-cnix-expr.override { nix = pkgs.nix_2_3; };
-+  hercules-ci-cnix-store = super.hercules-ci-cnix-store.override { nix = pkgs.nix_2_3; };
+ # Check integer types.
+ # unsigned
+ checkConfigOutput "42" config.value ./declare-int-unsigned-value.nix ./define-value-int-positive.nix
+-checkConfigError 'A definition for option .* is not of type.*unsigned integer.*. Definition values:\n- In .*: -23' config.value ./declare-int-unsigned-value.nix ./define-value-int-negative.nix
++checkConfigError 'A definition for option .* is not of type.*unsigned integer.*. Definition values:\n\s*- In .*: -23' config.value ./declare-int-unsigned-value.nix ./define-value-int-negative.nix
+ # positive
+-checkConfigError 'A definition for option .* is not of type.*positive integer.*. Definition values:\n- In .*: 0' config.value ./declare-int-positive-value.nix ./define-value-int-zero.nix
++checkConfigError 'A definition for option .* is not of type.*positive integer.*. Definition values:\n\s*- In .*: 0' config.value ./declare-int-positive-value.nix ./define-value-int-zero.nix
+ # between
+ checkConfigOutput "42" config.value ./declare-int-between-value.nix ./define-value-int-positive.nix
+-checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43.*inclusive.*. Definition values:\n- In .*: -23' config.value ./declare-int-between-value.nix ./define-value-int-negative.nix
++checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43.*inclusive.*. Definition values:\n\s*- In .*: -23' config.value ./declare-int-between-value.nix ./define-value-int-negative.nix
  
-   # Enable extra optimisations which increase build time, but also
-   # later compiler performance, so we should do this for user's benefit.
+ # Check either types
+ # types.either
+@@ -125,7 +125,7 @@ checkConfigOutput 'true' "$@" ./define-enable.nix ./define-attrsOfSub-foo-enable
+ set -- config.enable ./define-enable.nix ./declare-enable.nix
+ checkConfigOutput "true" "$@"
+ checkConfigOutput "false" "$@" ./disable-define-enable.nix
+-checkConfigError "The option .*enable.* does not exist. Definition values:\n- In .*: true" "$@" ./disable-declare-enable.nix
++checkConfigError "The option .*enable.* does not exist. Definition values:\n\s*- In .*: true" "$@" ./disable-declare-enable.nix
+ checkConfigError "attribute .*enable.* in selection path .*config.enable.* not found" "$@" ./disable-define-enable.nix ./disable-declare-enable.nix
+ checkConfigError "attribute .*enable.* in selection path .*config.enable.* not found" "$@" ./disable-enable-modules.nix
+ 
+@@ -142,18 +142,18 @@ checkConfigError 'infinite recursion encountered' "$@"
+ 
+ # Check _module.check.
+ set -- config.enable ./declare-enable.nix ./define-enable.nix ./define-attrsOfSub-foo.nix
+-checkConfigError 'The option .* does not exist. Definition values:\n- In .*' "$@"
++checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*' "$@"
+ checkConfigOutput "true" "$@" ./define-module-check.nix
+ 
+ # Check coerced value.
+ checkConfigOutput "\"42\"" config.value ./declare-coerced-value.nix
+ checkConfigOutput "\"24\"" config.value ./declare-coerced-value.nix ./define-value-string.nix
+-checkConfigError 'A definition for option .* is not.*string or signed integer convertible to it.*. Definition values:\n- In .*: \[ \]' config.value ./declare-coerced-value.nix ./define-value-list.nix
++checkConfigError 'A definition for option .* is not.*string or signed integer convertible to it.*. Definition values:\n\s*- In .*: \[ \]' config.value ./declare-coerced-value.nix ./define-value-list.nix
+ 
+ # Check coerced value with unsound coercion
+ checkConfigOutput "12" config.value ./declare-coerced-value-unsound.nix
+-checkConfigError 'A definition for option .* is not of type .*. Definition values:\n- In .*: "1000"' config.value ./declare-coerced-value-unsound.nix ./define-value-string-bigint.nix
+-checkConfigError 'unrecognised JSON value' config.value ./declare-coerced-value-unsound.nix ./define-value-string-arbitrary.nix
++checkConfigError 'A definition for option .* is not of type .*. Definition values:\n\s*- In .*: "1000"' config.value ./declare-coerced-value-unsound.nix ./define-value-string-bigint.nix
++checkConfigError 'json.exception.parse_error' config.value ./declare-coerced-value-unsound.nix ./define-value-string-arbitrary.nix
+ 
+ # Check mkAliasOptionModule.
+ checkConfigOutput "true" config.enable ./alias-with-priority.nix
+@@ -169,7 +169,7 @@ checkConfigOutput "foo" config.submodule.foo ./declare-submoduleWith-special.nix
+ ## shorthandOnlyDefines config behaves as expected
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigError 'is not of type `boolean' config.submodule.config ./declare-submoduleWith-shorthand.nix ./define-submoduleWith-noshorthand.nix
+-checkConfigError "You're trying to declare a value of type \`bool'\nrather than an attribute-set for the option" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
++checkConfigError "You're trying to declare a value of type \`bool'\n\s*rather than an attribute-set for the option" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-shorthand.nix
+ checkConfigOutput "true" config.submodule.config ./declare-submoduleWith-noshorthand.nix ./define-submoduleWith-noshorthand.nix
+ 
+ ## submoduleWith should merge all modules in one swoop
+@@ -193,7 +193,7 @@ checkConfigOutput "true" config.submodule.enable ./declare-submoduleWith-path.ni
+ checkConfigOutput "true" config.enable ./disable-recursive/main.nix
+ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-foo.nix}
+ checkConfigOutput "true" config.enable ./disable-recursive/{main.nix,disable-bar.nix}
+-checkConfigError 'The option .* does not exist. Definition values:\n- In .*: true' config.enable ./disable-recursive/{main.nix,disable-foo.nix,disable-bar.nix}
++checkConfigError 'The option .* does not exist. Definition values:\n\s*- In .*: true' config.enable ./disable-recursive/{main.nix,disable-foo.nix,disable-bar.nix}
+ 
+ # Check that imports can depend on derivations
+ checkConfigOutput "true" config.enable ./import-from-store.nix
+@@ -277,7 +277,7 @@ checkConfigOutput baz config.value.nested.bar.baz ./types-anything/mk-mods.nix
+ ## types.functionTo
+ checkConfigOutput "input is input" config.result ./functionTo/trivial.nix
+ checkConfigOutput "a b" config.result ./functionTo/merging-list.nix
+-checkConfigError 'A definition for option .fun.\[function body\]. is not of type .string.. Definition values:\n- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
++checkConfigError 'A definition for option .fun.\[function body\]. is not of type .string.. Definition values:\n\s*- In .*wrong-type.nix' config.result ./functionTo/wrong-type.nix
+ checkConfigOutput "b a" config.result ./functionTo/list-order.nix
+ checkConfigOutput "a c" config.result ./functionTo/merging-attrs.nix
+ 
