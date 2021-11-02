@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use qemu_kvm
-Date: Tue, 02 Nov 2021 17:18:27 +0000
-Message-ID: <144106.c957962499@nixpkgs.nixlore.dev>
-In-Reply-To: <144106@nixpkgs.nixlore.dev>
-References: <144106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyinsteon: 1.0.12 -> 1.0.13
+Date: Tue, 02 Nov 2021 17:24:05 +0000
+Message-ID: <144232.r795715854@nixpkgs.nixlore.dev>
+In-Reply-To: <144232@nixpkgs.nixlore.dev>
+References: <144232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144106#issuecomment-957962499
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144232#pullrequestreview-795715854
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Definitely the latter, because you'd have to cross-compile all the programs that run in the VM.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 144232 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant
+- python38Packages.pyinsteon
+- python39Packages.pyinsteon
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
