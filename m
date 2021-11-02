@@ -1,16 +1,45 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: add 7.3-rc-3, 6.8 -> 6.9.1
-Date: Tue, 02 Nov 2021 17:11:06 +0000
-Message-ID: <143152.c957956365@nixpkgs.nixlore.dev>
-In-Reply-To: <143152@nixpkgs.nixlore.dev>
-References: <143152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Package up netbox dependencies
+Date: Tue, 02 Nov 2021 17:43:27 +0000
+Message-ID: <143112.c957982565@nixpkgs.nixlore.dev>
+In-Reply-To: <143112@nixpkgs.nixlore.dev>
+References: <143112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143152#issuecomment-957956365
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143112#issuecomment-957982565
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+  29 packages built:
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+- paperless (paperless-ng)
+- python38Packages.django-filter
+- python38Packages.django-graphiql-debug-toolbar
+- python38Packages.django-js-asset
+- python38Packages.django-mptt
+- python38Packages.django-prometheus
+- python38Packages.django-redis (python38Packages.django_redis)
+- python38Packages.django-rq
+- python38Packages.django-tables2
+- python38Packages.django-taggit (python38Packages.django_taggit)
+- python38Packages.django-timezone-field
+- python38Packages.graphene-django
+- python38Packages.markdown-include
+- python38Packages.svgwrite
+- python38Packages.wavedrom
+- python39Packages.django-filter
+- python39Packages.django-graphiql-debug-toolbar
+- python39Packages.django-js-asset
+- python39Packages.django-mptt
+- python39Packages.django-prometheus
+- python39Packages.django-redis (python39Packages.django_redis)
+- python39Packages.django-rq
+- python39Packages.django-tables2
+- python39Packages.django-taggit (python39Packages.django_taggit)
+- python39Packages.django-timezone-field
+- python39Packages.graphene-django
+- python39Packages.markdown-include
+- python39Packages.svgwrite
+- python39Packages.wavedrom
