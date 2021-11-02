@@ -1,35 +1,37 @@
-From: "bikallem" <bikallem@users.noreply.github.com>
+From: "Bikal Lem" <315907+bikallem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] OCaml opam: respect dontPatchShebangs variable
-Date: Tue, 02 Nov 2021 11:21:47 +0000
-Message-ID: <144229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] respect dontPatchShebangs variable
+Date: Tue, 02 Nov 2021 11:21:48 +0000
+Message-ID: <144229.patch.2f6737e717b3@nixpkgs.nixlore.dev>
+In-Reply-To: <144229@nixpkgs.nixlore.dev>
+References: <144229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144229/commits/2f6737e717b37acda943bc67e115354ef94cdc0a
 X-GitHub-Login: bikallem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-NixPkg OCaml opam doesn't respect `dontPatchShebangs` environment setting correctly.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144229
-base-commit: 3a3655912d5e7780e620ba4497880dbb22e3c5da
+ pkgs/development/tools/ocaml/opam/opam-shebangs.patch | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/opam/opam-shebangs.patch b/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
+index 72efec0a9105..ac82c07aa9b5 100644
+--- a/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
++++ b/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
+@@ -67,7 +67,7 @@ index 00000000..3ea84e2d
+ +header() { echo "$1"; }
+ +stopNest() { true; }
+ +
+-+fixupOutputHooks+=('if [ -z "${dontPatchShebangs-}" -a -e "$prefix" ]; then patchShebangs "$prefix"; fi')
+++fixupOutputHooks+=('if [ -z "${dontPatchShebangs}" -a -e "$prefix" ]; then patchShebangs "$prefix"; fi')
+ +
+ +patchShebangs() {
+ +    local dir="$1"
+@@ -127,5 +127,3 @@ index 00000000..3ea84e2d
+ +
+ +    stopNest
+ +}
+-+
+-+patchShebangs .
