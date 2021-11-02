@@ -1,39 +1,28 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grapejuice: 3.60.14 -> 3.64.16
-Date: Tue, 02 Nov 2021 13:34:02 +0000
-Message-ID: <144243.patch.436b0623681f@nixpkgs.nixlore.dev>
-In-Reply-To: <144243@nixpkgs.nixlore.dev>
-References: <144243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0 -> 91.3.0; firefox-esr-78: drop; thunderbird-78: drop
+Date: Tue, 02 Nov 2021 13:42:46 +0000
+Message-ID: <144219.c957601783@nixpkgs.nixlore.dev>
+In-Reply-To: <144219@nixpkgs.nixlore.dev>
+References: <144219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144243/commits/436b0623681fecc54e7e2be8c4af2cb225593ba9
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219#issuecomment-957601783
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/grapejuice/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Dropped `rust_1_45` and migrated firefox to `llvmPackages_12` (up from `llvmPackages_10`). Because
 
-diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-index 35a55ba307ed..4c360b2040ad 100644
---- a/pkgs/games/grapejuice/default.nix
-+++ b/pkgs/games/grapejuice/default.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec  {
-   pname = "grapejuice";
--  version = "3.60.14";
-+  version = "3.64.16";
- 
-   src = fetchFromGitLab {
-     owner = "BrinkerVII";
-     repo = "grapejuice";
--    rev = "8a86aa31444f6afa97e4ab4cc2c651b1243b8349";
--    sha256 = "sha256-2+zG0O5ZW3rA4c83HXWsQ/V72KwHgrynDH0i3rLBWwU=";
-+    rev = "a5bc65e094bbfb86e6142ac1da59017ddccff69e";
-+    sha256 = "sha256-3+5LWn+UBgLAX683MPHRHQMpW+gC5hGIwTtRVJHRWeE=";
-   };
- 
-   nativeBuildInputs = [
+```
+❯ nix-build -A rustPackages.rustc
+/nix/store/xb2mi732gsbwjwj2pmpadyk0zii15g0a-rustc-1.55.0
+❯ result/bin/rustc -vV
+rustc 1.53.0
+binary: rustc
+commit-hash: unknown
+commit-date: unknown
+host: x86_64-unknown-linux-gnu
+release: 1.53.0
+LLVM version: 12.0.1
+```
