@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antiprism: 0.26 -> 0.29
-Date: Tue, 02 Nov 2021 11:10:02 +0000
-Message-ID: <144226.patch.253e9ecfab22@nixpkgs.nixlore.dev>
-In-Reply-To: <144226@nixpkgs.nixlore.dev>
-References: <144226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
+Date: Tue, 02 Nov 2021 11:13:13 +0000
+Message-ID: <144078.rc740955287@nixpkgs.nixlore.dev>
+In-Reply-To: <144078.rc740140620@nixpkgs.nixlore.dev>
+References: <144078@nixpkgs.nixlore.dev> <144078.rc740140620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144226/commits/253e9ecfab22da400e118f3fdaed730a6649deb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740955287
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/geometry/antiprism/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +
+> +  doCheck = false; # Test fails
+> +
+> +  meta = with lib; {
+> +    description = "Sound editor with graphical UI";
+> +    homepage = "https://tenacityaudio.org/";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ irenes ];
 
-diff --git a/pkgs/applications/science/geometry/antiprism/default.nix b/pkgs/applications/science/geometry/antiprism/default.nix
-index 8dee645646c5..e5779478936e 100644
---- a/pkgs/applications/science/geometry/antiprism/default.nix
-+++ b/pkgs/applications/science/geometry/antiprism/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "antiprism";
--  version = "0.26";
-+  version = "0.29";
- 
-   src = fetchFromGitHub {
-     owner = "antiprism";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-5FE6IbYKk7eMT985R9NCX3GDXE8SrdVHFcCpKeJvKtQ=";
-+    sha256 = "sha256-MHzetkmRDLBXq3KrfXmUhxURY60/Y8z5zQsExT6N4cY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Sure, thanks for the highlight :) not sure how actively I'll be able to contribute but I'm happy to get pings for whatever might be up with the package.
