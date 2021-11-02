@@ -1,17 +1,62 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchhelfHook: call addToDepCache recursive
-Date: Tue, 02 Nov 2021 18:11:31 +0000
-Message-ID: <144270.c958003864@nixpkgs.nixlore.dev>
-In-Reply-To: <144270@nixpkgs.nixlore.dev>
-References: <144270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 18:18:17 +0000
+Message-ID: <144197.c958010444@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144270#issuecomment-958003864
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958010444
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 144197` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/autopatchhelfhook-could-not-satisfy-dependencies/13745/5
+  5 packages failed to build:
+
+- dydisnix
+- nix-du
+- nix-index
+- nix-serve
+- nix-simple-deploy
+
+  36 packages built:
+
+- bundix
+- cabal2nix
+- common-updater-scripts
+- crate2nix
+- dep2nix
+- go2nix
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixFlakes ,nixStable ,nix_2_4)
+- nix-bundle
+- nix-direnv
+- nix-pin
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-template
+- nix-update
+- nix-update-source
+- nix_2_3
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nvfetcher
+- prefetch-yarn-deps
+- python38Packages.nix-kernel
+- python39Packages.nix-kernel
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+- yarn2nix
