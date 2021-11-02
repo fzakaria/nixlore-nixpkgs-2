@@ -1,17 +1,63 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 08:23:35 +0000
-Message-ID: <144197.c957197552@nixpkgs.nixlore.dev>
+Date: Tue, 02 Nov 2021 08:28:01 +0000
+Message-ID: <144197.c957205497@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957197552
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957205497
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixos-install-tools false-positive
+Result of `nixpkgs-review pr 144197` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/Mic92/nixpkgs-review/issues/200
+  1 package failed to build:
+
+- nixos-install-tools
+
+  41 packages built:
+
+- bundix
+- cabal2nix
+- common-updater-scripts
+- crate2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixFlakes ,nixStable ,nix_2_4)
+- nix-binary-cache
+- nix-bundle
+- nix-direnv
+- nix-du
+- nix-index
+- nix-pin
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nix_2_3
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nvfetcher
+- prefetch-yarn-deps
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+- yarn2nix
