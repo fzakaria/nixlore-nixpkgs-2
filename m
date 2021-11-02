@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "robbins" <robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.zfs is broken
-Date: Tue, 02 Nov 2021 20:53:11 +0000
-Message-ID: <143872.c958157887@nixpkgs.nixlore.dev>
-In-Reply-To: <143872@nixpkgs.nixlore.dev>
-References: <143872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin: bypass environment variables from ld.so
+Date: Tue, 02 Nov 2021 21:06:37 +0000
+Message-ID: <143842.c958166578@nixpkgs.nixlore.dev>
+In-Reply-To: <143842@nixpkgs.nixlore.dev>
+References: <143842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143872#issuecomment-958157887
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143842#issuecomment-958166578
+X-GitHub-Login: robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix was for the kernel part. The userspace part with the same error as liburing isn't even diagnosed yet AFAIK.
+Same, just tested, both the clock and the calendar now work.
