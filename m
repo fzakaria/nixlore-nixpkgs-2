@@ -1,33 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simplify RFC42 settings declarations using circular programs
-Date: Tue, 02 Nov 2021 17:51:27 +0000
-Message-ID: <144216.c957988706@nixpkgs.nixlore.dev>
-In-Reply-To: <144216@nixpkgs.nixlore.dev>
-References: <144216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: add libXtst and libXrandr to lib path
+Date: Tue, 02 Nov 2021 17:59:23 +0000
+Message-ID: <144259.r795752666@nixpkgs.nixlore.dev>
+In-Reply-To: <144259@nixpkgs.nixlore.dev>
+References: <144259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144216#issuecomment-957988706
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144259#pullrequestreview-795752666
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this is a bit too unintuitive. How about just
-```nix
-let
-  settingsFormat = pkgs.formats.json {};
-  configFile = settingsFormat.generate "foo-config.json" cfg.settings;
-in
-{
-  options = {
-    settings = lib.mkOption {
-      type = lib.types.submodule {
+Approved.
 
-        # Declare that the settings option supports arbitrary format values, json here
-        freeformType = settingsFormat.type;
-      };
-    };
-  };
-  config.environment.etc."foo.json".source = configFile;
-}
-```
+LGTM
+
+Result of nixpkgs-review pr 144259 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+
+- dropbox
+- dropbox-cli
+- firefox-beta-bin
+- firefox-beta-bin-unwrapped
+- firefox-bin
+- firefox-bin-unwrapped
+- firefox-devedition-bin
+- firefox-devedition-bin-unwrapped
+- mate.caja-dropbox
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
