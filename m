@@ -1,10 +1,12 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "Akshat Agarwal" <humancalico@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-kernel: enable BPF_LSM
-Date: Tue, 02 Nov 2021 11:16:37 +0000
-Message-ID: <144227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-kernel: enable BPF_LSM
+Date: Tue, 02 Nov 2021 11:16:38 +0000
+Message-ID: <144227.patch.972d7e74f61e@nixpkgs.nixlore.dev>
+In-Reply-To: <144227@nixpkgs.nixlore.dev>
+References: <144227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144227/commits/972d7e74f61e2ded43e8ff998c1b8678c14f8e49
 X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,36 @@ Content-Transfer-Encoding: 8bit
 Enables instrumentation of the security hooks with BPF programs for
 implementing dynamic MAC and Audit Policies.
 
-###### Motivation for this change
+The BPF LSM was merged into the Linux kernel 5.7
 
-###### Things done
+This has already been enabled in Fedora (version 33 onwards), Ubuntu
+(Hirsute Hippo), Flatcar Linux, Arch Linux.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Distros like Ubuntu don't enable bpf in CONFIG_LSM by default to avoid
+any performance penalty so similar to that this commit enables
+CONFIG_BPF_LSM but doesn't add bpf to the default list in CONFIG_LSM,
+users willing to use this feature could boot with the lsm=...bpf
+parameter on the kernel
 
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=641cd7b06c911c5935c34f24850ea18690649917
+https://outflux.net/blog/archives/2020/09/21/security-things-in-linux-v5-7/
+https://lwn.net/Articles/813057/
+https://github.com/flatcar-linux/Flatcar/issues/343
+https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1905975
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=983329
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144227
-base-commit: 3ce3e50053b5b3a512b6ea528826c104ddf296fa
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 207396b7d772..961d01b71fcc 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -41,6 +41,7 @@ let
+         (whenAtLeast "5.2" yes)
+       ];
+       DEBUG_INFO_BTF            = whenAtLeast "5.2" (option yes);
++      BPF_LSM                   = whenAtLeast "5.7" (option yes);
+       DEBUG_KERNEL              = yes;
+       DEBUG_DEVRES              = no;
+       DYNAMIC_DEBUG             = yes;
