@@ -1,34 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] README: sync package count with https://search.nixos.org/packages
-Date: Tue, 02 Nov 2021 13:19:19 +0000
-Message-ID: <144240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] README: sync package count with https://search.nixos.org/packages
+Date: Tue, 02 Nov 2021 13:19:20 +0000
+Message-ID: <144240.patch.90ffe4ea8ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <144240@nixpkgs.nixlore.dev>
+References: <144240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144240/commits/90ffe4ea8ae200829aafca5fe9b8704f6251ff53
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144240
-base-commit: 38ff77cfbb93085fbbd6553b6c1cbdc761b4b57f
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 0b76b4bcdcae..c8aef8515749 100644
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,7 @@
+ </p>
+ 
+ [Nixpkgs](https://github.com/nixos/nixpkgs) is a collection of over
+-60,000 software packages that can be installed with the
++80,000 software packages that can be installed with the
+ [Nix](https://nixos.org/nix/) package manager. It also implements
+ [NixOS](https://nixos.org/nixos/), a purely-functional Linux distribution.
+ 
