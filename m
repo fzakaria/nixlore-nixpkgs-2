@@ -1,12 +1,12 @@
 From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.transformers: 4.4.2 -> 4.12.2
-Date: Tue, 02 Nov 2021 18:08:35 +0000
-Message-ID: <144269.patch.14a5d61b6baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.spacy-transformers: ignore transformers version
+Date: Tue, 02 Nov 2021 18:08:36 +0000
+Message-ID: <144269.patch.c4817b912819@nixpkgs.nixlore.dev>
 In-Reply-To: <144269@nixpkgs.nixlore.dev>
 References: <144269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269/commits/14a5d61b6baa0daafbec1dc9fb8e384779d68c25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269/commits/c4817b912819e193c3a6e5901d0e9e43309b6d36
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
- pkgs/development/python-modules/transformers/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../development/python-modules/spacy-transformers/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 9c9490bd8853..6bf5c069c64a 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -4,12 +4,14 @@
- , pythonOlder
- , cookiecutter
- , filelock
-+, huggingface-hub
- , importlib-metadata
- , regex
- , requests
- , numpy
- , packaging
- , protobuf
-+, pyyaml
- , sacremoses
- , tokenizers
- , tqdm
-@@ -17,13 +19,13 @@
- 
- buildPythonPackage rec {
-   pname = "transformers";
--  version = "4.4.2";
-+  version = "4.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kl1Z2FBo+yqVXUqLaUtet6IycmdcAtfydNTI4MNNrkc=";
-+    sha256 = "sha256-SndnMiXWiDW+E1G+WaUTVv3lySavJWF0nFDZLOxzObc=";
+diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
+index de085f20209c..9d930e58fa13 100644
+--- a/pkgs/development/python-modules/spacy-transformers/default.nix
++++ b/pkgs/development/python-modules/spacy-transformers/default.nix
+@@ -21,6 +21,10 @@ buildPythonPackage rec {
+     sha256 = "b84c195dc21a28582579dea3f76c90222e29ee0d99b6adf38ade75646ed2746e";
    };
  
-   nativeBuildInputs = [ packaging ];
-@@ -31,8 +33,10 @@ buildPythonPackage rec {
++  postPatch = ''
++    sed -i 's/transformers>=3.4.0,<4.12.0/transformers/' setup.cfg
++  '';
++
    propagatedBuildInputs = [
-     cookiecutter
-     filelock
-+    huggingface-hub
-     numpy
-     protobuf
-+    pyyaml
-     regex
-     requests
-     sacremoses
+     pytorch
+     spacy
