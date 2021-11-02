@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 1.6.1 -> 1.6.2
-Date: Tue, 02 Nov 2021 17:04:18 +0000
-Message-ID: <144237.r795693974@nixpkgs.nixlore.dev>
-In-Reply-To: <144237@nixpkgs.nixlore.dev>
-References: <144237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 17:06:20 +0000
+Message-ID: <144197.rc741299958@nixpkgs.nixlore.dev>
+In-Reply-To: <144197.rc741039389@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev> <144197.rc741039389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144237#pullrequestreview-795693974
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741299958
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -218,7 +218,9 @@ in rec {
+>  
+>    nix = nixStable;
+>  
+> -  nixStable = callPackage common (rec {
+> +  nixStable = nix_2_4;
+> +
+> +  nix_2_3 = callPackage common (rec {
 
-LGTM
+Well, 2.4 is the new stable nix, so I think `nixStable` should point to it.
 
-Result of nixpkgs-review pr 144237 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.pyturbojpeg
-- python39Packages.pyturbojpeg
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You don't need any weird hacks to use `nix_2_3` though?
