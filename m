@@ -1,19 +1,29 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: add 7.3-rc-3, 6.8 -> 6.9.1
-Date: Tue, 02 Nov 2021 09:07:41 +0000
-Message-ID: <143152.r795044296@nixpkgs.nixlore.dev>
-In-Reply-To: <143152@nixpkgs.nixlore.dev>
-References: <143152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/binfmt: Add QEMU wrapper to preserve argv[0]
+Date: Tue, 02 Nov 2021 09:52:16 +0000
+Message-ID: <143060.rc740886479@nixpkgs.nixlore.dev>
+In-Reply-To: <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
+References: <143060@nixpkgs.nixlore.dev> <143060.patch.3011531cf955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143152#pullrequestreview-795044296
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143060#discussion_r740886479
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c b/pkgs/applications/virtualization/qemu/binfmt-p-wrapper.c
+> @@ -0,0 +1,91 @@
+> [...]
+> +        abort();
+> +    }
+> +
+> +    new_argv[0] = TARGET_QEMU;
+> +    new_argv[1] = "-0";
+> +    new_argv[2] = argv[2];
+> +
+> +    // Pass all LD_ env variables as -E and unset in environ
 
-ok for mindustry (though the package is broken until the next stable release anyway)
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+```suggestion
+    // Pass all LD_ env variables as -E and strip them in `new_environ`
+```
