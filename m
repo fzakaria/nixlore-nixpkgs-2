@@ -1,24 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapmaker-luban: init at 4.0.3
-Date: Tue, 02 Nov 2021 19:07:20 +0000
-Message-ID: <144156.rc741388219@nixpkgs.nixlore.dev>
-In-Reply-To: <144156.patch.74551fd199c4@nixpkgs.nixlore.dev>
-References: <144156@nixpkgs.nixlore.dev> <144156.patch.74551fd199c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 19:07:37 +0000
+Message-ID: <144197.c958086989@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r741388219
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958086989
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27989,6 +27989,16 @@ with pkgs;
->  
->    prusa-slicer = callPackage ../applications/misc/prusa-slicer { };
->  
-> +  snapmaker-luban = callPackage ../applications/misc/snapmaker-luban {
-> +    branch = "stable";
-> +    inherit pkgs;
+> > ```
+> > + nix-build check.nix -A fetchurl --no-out-link --check
+> > error: unexpected EOF reading a line
+> > ```
+> 
+> This sounds like [NixOS/nix#3605](https://github.com/NixOS/nix/issues/3605); was it the source of all of the failures?
 
-You're using callPackage so you don't need to `inherit pkgs;`
+Yeah. Nix 2.4 failed to build, so it cascaded and caused almost everything else to fail. That the problem is transient (per that issue) is probably why running it again succeeded. I may have gotten lucky my first time on aarch64-darwin.
