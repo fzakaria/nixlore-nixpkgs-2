@@ -1,17 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0 -> 91.3.0; firefox-esr-78: drop; thunderbird-78: drop
-Date: Tue, 02 Nov 2021 22:15:59 +0000
-Message-ID: <144219.r795963760@nixpkgs.nixlore.dev>
-In-Reply-To: <144219@nixpkgs.nixlore.dev>
-References: <144219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 22:18:49 +0000
+Message-ID: <144197.c958265827@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219#pullrequestreview-795963760
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958265827
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+I can confirm that `nix-du` also builds on aarch64-darwin using that patch.
