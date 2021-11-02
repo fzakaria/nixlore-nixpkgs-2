@@ -1,31 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "osintowl" <osintowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: add libXtst and libXrandr to lib path
-Date: Tue, 02 Nov 2021 17:59:23 +0000
-Message-ID: <144259.r795752666@nixpkgs.nixlore.dev>
-In-Reply-To: <144259@nixpkgs.nixlore.dev>
-References: <144259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synergy: 1.13.1.41 -> 1.14.1.32
+Date: Tue, 02 Nov 2021 18:00:02 +0000
+Message-ID: <144267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144259#pullrequestreview-795752666
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144267
+X-GitHub-Login: osintowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 144259 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+###### Things done
 
-- dropbox
-- dropbox-cli
-- firefox-beta-bin
-- firefox-beta-bin-unwrapped
-- firefox-bin
-- firefox-bin-unwrapped
-- firefox-devedition-bin
-- firefox-devedition-bin-unwrapped
-- mate.caja-dropbox
+- Built on platform(s)
+  - [ x] x86_64-linux
+  - [ x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144267
+base-commit: cbb7455d73fe8c249862ccaf3850c7b9a9680360
