@@ -1,36 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] firefox-esr-78: mark as vulnerable
-Date: Tue, 02 Nov 2021 22:48:14 +0000
-Message-ID: <144296.patch.2d8962498371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] firefox-esr: migrate to firefox-esr-91
+Date: Tue, 02 Nov 2021 22:48:15 +0000
+Message-ID: <144296.patch.11b021c67e16@nixpkgs.nixlore.dev>
 In-Reply-To: <144296@nixpkgs.nixlore.dev>
 References: <144296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296/commits/2d896249837112122725fd2642b2cbd88326d671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296/commits/11b021c67e16fc281f59c4c4f24abaf4deea0a07
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a browser, the 78 ESR series is end of life, so we can expect
-this browser to be a security vulnerability any day.
-
-Recommend everyone to move to ESR 91.
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 23126d1eec06..ae27cf85f6c6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -73,6 +73,9 @@ rec {
-       badPlatforms = lib.platforms.darwin;
-       broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+      knownVulnerabilities = [
-+        "Firefox ESR 78 has reached its end of life. Migrate to Firefox ESR 91 (`firefox-esr` or `firefox-esr-91`)."
-+      ];
-       license = lib.licenses.mpl20;
-     };
-     tests = [ nixosTests.firefox-esr-78 ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22158b387ab8..eaa2b6c03b2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23704,7 +23704,7 @@ in
+   firefox-esr-wayland = wrapFirefox firefox-esr-91-unwrapped { forceWayland = true; };
+   firefox-esr-78 = wrapFirefox firefox-esr-78-unwrapped { };
+   firefox-esr-91 = wrapFirefox firefox-esr-91-unwrapped { };
+-  firefox-esr = firefox-esr-78;
++  firefox-esr = firefox-esr-91;
+ 
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     channel = "release";
