@@ -1,62 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 18:18:17 +0000
-Message-ID: <144197.c958010444@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] SDL2_*: fix cross
+Date: Tue, 02 Nov 2021 18:19:21 +0000
+Message-ID: <144092.c958011244@nixpkgs.nixlore.dev>
+In-Reply-To: <144092@nixpkgs.nixlore.dev>
+References: <144092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958010444
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144092#issuecomment-958011244
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144197` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- dydisnix
-- nix-du
-- nix-index
-- nix-serve
-- nix-simple-deploy
-
-  36 packages built:
-
-- bundix
-- cabal2nix
-- common-updater-scripts
-- crate2nix
-- dep2nix
-- go2nix
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixFlakes ,nixStable ,nix_2_4)
-- nix-bundle
-- nix-direnv
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-template
-- nix-update
-- nix-update-source
-- nix_2_3
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nvfetcher
-- prefetch-yarn-deps
-- python38Packages.nix-kernel
-- python39Packages.nix-kernel
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
+pkgsCross.aarch64-multiplatform.SDL_image fails to build:
+```
+checking for SDL - version >= 1.2.10... no
+*** The sdl-config script installed by SDL could not be found
+*** If SDL was installed in PREFIX, make sure PREFIX/bin is in
+*** your path, or set the SDL_CONFIG environment variable to the
+*** full path to sdl-config.
+configure: error: *** SDL version 1.2.10 not found!
+builder for '/nix/store/ad597w9lpyz4pyjifc2whbfc99vp8v9c-SDL_image-aarch64-unknown-linux-gnu-1.2.12.drv' failed with exit code 1
+```
