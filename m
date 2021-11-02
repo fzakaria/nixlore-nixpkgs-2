@@ -1,37 +1,43 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.blspy: unbreak
-Date: Tue, 02 Nov 2021 11:24:04 +0000
-Message-ID: <144230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.blspy: unbreak
+Date: Tue, 02 Nov 2021 11:24:05 +0000
+Message-ID: <144230.patch.a956e7bda4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <144230@nixpkgs.nixlore.dev>
+References: <144230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144230/commits/a956e7bda4ee01e91cc84bd1257aa493b258ac0a
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#144209
-https://github.com/Chia-Network/bls-signatures/issues/286
-
-###### Things done
-Submit patch upstream
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144230
-base-commit: 16ab20685faa40672e146a4e28c5d6e99f24e1c3
+ pkgs/development/python-modules/blspy/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
+index 1c5363ed7afe..72ba6c38f847 100644
+--- a/pkgs/development/python-modules/blspy/default.nix
++++ b/pkgs/development/python-modules/blspy/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , fetchFromGitHub
++, fetchpatch
+ , setuptools-scm
+ , substituteAll
+ , cmake
+@@ -40,6 +41,12 @@ buildPythonPackage rec {
+         fetchSubmodules = true;
+       };
+     })
++
++    # avoid dynamic linking error at import time
++    (fetchpatch {
++      url = "https://github.com/Chia-Network/bls-signatures/pull/287/commits/797241e9dae1c164c862cbdb38c865d4b124a601.patch";
++      sha256 = "sha256-tlc4aA75gUxt5OaSNZqIlO//PXjmddVgVLYuVEFNmkE=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake setuptools-scm ];
