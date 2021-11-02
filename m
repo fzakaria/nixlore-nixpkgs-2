@@ -1,27 +1,19 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "t0yv0" <t0yv0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: refactor source fetching
-Date: Tue, 02 Nov 2021 18:22:06 +0000
-Message-ID: <144051.rc741358055@nixpkgs.nixlore.dev>
-In-Reply-To: <144051.rc741322797@nixpkgs.nixlore.dev>
-References: <144051@nixpkgs.nixlore.dev> <144051.rc741322797@nixpkgs.nixlore.dev>
+Subject: Re: pulumi-bin: 3.14.0 -> 3.16.0
+Date: Tue, 02 Nov 2021 18:23:08 +0000
+Message-ID: <143837.c958015009@nixpkgs.nixlore.dev>
+In-Reply-To: <143837@nixpkgs.nixlore.dev>
+References: <143837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144051#discussion_r741358055
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143837#issuecomment-958015009
+X-GitHub-Login: t0yv0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -31,22 +31,23 @@ in stdenv.mkDerivation rec {
-> [...]
-> -  ARROW_MIMALLOC_URL = fetchurl {
-> -    # From
-> -    # ./cpp/cmake_modules/ThirdpartyToolchain.cmake
-> -    # ./cpp/thirdparty/versions.txt
-> -    url =
-> -      "https://github.com/microsoft/mimalloc/archive/v1.7.2.tar.gz";
-> -    hash = "sha256-sZEuNUVlpLaYQQ91g8D4OTSm27Ot5Uq33csVaTIJNr0=";
-> +  ARROW_XSIMD_URL = fetchFromGitHub {
+I'm trying here but cannot repro, maybe `sleep 1` around this line? We already have `sleep 1` in the script around GH APIs.
 
-I assumed it was the nix store. Can derivations point to some other location?
+```
+        sha256=$(nix-prefetch-url "$url")
+```
