@@ -1,52 +1,31 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] nixos/doc/manual/release-notes/rl-2111: Nix 2.4
-Date: Tue, 02 Nov 2021 07:00:52 +0000
-Message-ID: <144197.patch.8aa7ae22b8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] nixFlakes: nix_2_4 -> nixStable
+Date: Tue, 02 Nov 2021 07:00:53 +0000
+Message-ID: <144197.patch.1f63465879d2@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/8aa7ae22b8ca565d7dffbf64a9d47e17eb0d1cd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/1f63465879d26c1db04dacaa5af22fbe79eb937f
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md        | 2 ++
- 2 files changed, 11 insertions(+)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index d7dfcb5381cc..d0521f2db4df 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -15,6 +15,15 @@
-   <section xml:id="sec-release-21.11-highlights">
-     <title>Highlights</title>
-     <itemizedlist>
-+      <listitem>
-+        <para>
-+          Nix has been updated to version 2.4, reference its
-+          <link xlink:href="https://discourse.nixos.org/t/nix-2-4-released/15822">release
-+          notes</link> for more information on what has changed. The
-+          previous version of Nix, 2.3.16, remains available for the
-+          time being in the <literal>nix_2_3</literal> package.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>iptables</literal> now uses
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 1c737542e7d2..d957cf4ac0e0 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -6,6 +6,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- ## Highlights {#sec-release-21.11-highlights}
- 
-+- Nix has been updated to version 2.4, reference its [release notes](https://discourse.nixos.org/t/nix-2-4-released/15822) for more information on what has changed. The previous version of Nix, 2.3.16, remains available for the time being in the `nix_2_3` package.
-+
- - `iptables` now uses `nf_tables` backend.
- 
- - PHP now defaults to PHP 8.0, updated from 7.4.
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a320f6a29a29..399d424c59c0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -590,7 +590,7 @@ mapAliases ({
+   nginxUnstable = nginxMainline; # added 2018-04-25
+   nilfs_utils = nilfs-utils; # added 2018-04-25
+   nix-review = nixpkgs-review; # added 2019-12-22
+-  nixFlakes = nix_2_4; # added 2021-05-21
++  nixFlakes = nixStable; # added 2021-05-21
+   nmap_graphical = nmap-graphical;  # added 2017-01-19
+   nmap-unfree = nmap; # added 2021-04-06
+   nologin = shadow; # added 2018-04-25
