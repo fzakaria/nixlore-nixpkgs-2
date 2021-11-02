@@ -1,31 +1,28 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "ckoparkar" <ckoparkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: update FOD hash after dependency changes
-Date: Tue, 02 Nov 2021 15:47:38 +0000
-Message-ID: <144255.patch.cd97a3b4dae5@nixpkgs.nixlore.dev>
-In-Reply-To: <144255@nixpkgs.nixlore.dev>
-References: <144255@nixpkgs.nixlore.dev>
+Subject: Package request: OpenCilk
+Date: Tue, 02 Nov 2021 15:56:28 +0000
+Message-ID: <144256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144255/commits/cd97a3b4dae5df4863e7c49bd1f236595d5eea5a
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144256
+X-GitHub-Login: ckoparkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 0746f27fc6fd..fc074da137ac 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "sha256-xTJ+N/aYMEzAQnu1wwWQ/nGRMYiEMfNPiuUFHcFbU4c=";
-+    outputHash     = "sha256-K/Pjo5VD9w4knelK0YwXFoZOzJDzjzlMjHF6fJZo524=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+[OpenCilk](https://cilk.mit.edu/) develops and maintains OpenCilk, an open-source implementation of the Cilk concurrency platform. OpenCilk is largely compatible with the Cilk Plus language extension to C and C++. OpenCilk incorporates several enhancements to the Cilk platform, the main one being compilation with Tapir/LLVM.
+
+**Metadata**
+
+* homepage URL: https://cilk.mit.edu/
+* source URL: https://github.com/OpenCilk/opencilk-project
+* license: MIT or LLVM license
+* platforms: linux, darwin
+
+
+I'm willing to work on a patch to add this package. I'm thinking of using the binary [releases](https://github.com/OpenCilk/opencilk-project/releases). Does it sound like a good idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144256
