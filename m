@@ -1,36 +1,35 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Double Commander: open source file manager inspired by Total Commander.
-Date: Tue, 02 Nov 2021 23:34:49 +0000
-Message-ID: <144305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] findimagedupes: init at 2.19.1
+Date: Tue, 02 Nov 2021 23:42:03 +0000
+Message-ID: <144306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144305
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144306
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Double Commander is a free cross platform open source file manager with two panels side by side. It is inspired by Total Commander and features some new ideas.
+###### Motivation for this change
+the goal is to add the package `findimagedupes`. Therefore the `GraphicsMagick`-perl-bindings have to enabled.
 
+###### Things done
 
-Some key features
-
-    Internal text editor (F4)  with syntax hightlighting
-    Built in file viewer (F3) to view files of in hex, binary or text format
-    Archives are handled like subdirectories. You can easily copy files to and from archives. Supported archive types: ZIP, TAR, GZ, BZ2, XZ, LZMA, 7Z and also RPM, CPIO, DEB, RAR, ZIPX
-    Extended  search function with full text search in any files
-    Configurable button bar to start external programs or internal menu commands
-    Total Commander WCX, WDX, WFX and WLX plug-ins support
-
-
-
-**Metadata**
-
-* homepage URL: https://doublecmd.sourceforge.io/index.php?lang=eng
-* source URL: https://github.com/doublecmd/doublecmd
-* license:  gpl3.
-* platforms: linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/144305
+GitHub: https://github.com/NixOS/nixpkgs/pull/144306
+base-commit: c1d884944e08c8e9b49de6037394f0ac1847bf71
