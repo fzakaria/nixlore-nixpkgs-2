@@ -1,36 +1,71 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "Lionello Lunesu" <lio+git@lunesu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-snap: init at 1.7.3
-Date: Tue, 02 Nov 2021 01:50:21 +0000
-Message-ID: <144177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-snap: init at 1.7.3
+Date: Tue, 02 Nov 2021 01:50:22 +0000
+Message-ID: <144177.patch.b930e3fe5265@nixpkgs.nixlore.dev>
+In-Reply-To: <144177@nixpkgs.nixlore.dev>
+References: <144177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144177/commits/b930e3fe52657cb58ebbf4fcb91030151fbd4f14
 X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Nixpkgs was missing a `btrfs-snap` derivation, from https://github.com/jf647/btrfs-snap. This is a bash script, only depends on `btrfs-progs`.
-
-###### Things done
-Adding a new derivation for `btrfs-snap`.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144177
-base-commit: 5d6a70c260cc0eae4ec096ae62e889ea2128b4c4
+ pkgs/tools/filesystems/btrfs-snap/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/btrfs-snap/default.nix
+
+diff --git a/pkgs/tools/filesystems/btrfs-snap/default.nix b/pkgs/tools/filesystems/btrfs-snap/default.nix
+new file mode 100644
+index 000000000000..e43380e6792e
+--- /dev/null
++++ b/pkgs/tools/filesystems/btrfs-snap/default.nix
+@@ -0,0 +1,32 @@
++{ bash, btrfs-progs, coreutils, fetchFromGitHub, gnugrep, lib, makeWrapper, stdenvNoCC, util-linuxMinimal }:
++stdenvNoCC.mkDerivation rec {
++  pname = "btrfs-snap";
++  version = "1.7.3";
++  src = fetchFromGitHub {
++    owner = "jf647";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-SDzLjgNRuR9XpmcYCD9T10MLS+//+pWFGDiTAb8NiLQ=";
++  };
++  buildInputs = [ bash ];
++  nativeBuildInputs = [ makeWrapper ];
++  dontConfigure = true;
++  dontBuild = true;
++  installPhase = ''
++    mkdir -p $out/bin
++    cp btrfs-snap $out/bin/
++    wrapProgram $out/bin/btrfs-snap --prefix PATH : ${lib.makeBinPath [
++      btrfs-progs       # btrfs
++      coreutils         # cut, date, head, ls, mkdir, readlink, stat, tail, touch, test, [
++      gnugrep           # grep
++      util-linuxMinimal # logger, mount
++    ]}
++  '';
++  meta = with lib; {
++    description = "btrfs-snap creates and maintains the history of snapshots of btrfs filesystems.";
++    homepage = "https://github.com/jf647/btrfs-snap";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ lionello ];
++    platforms = platforms.linux;
++ };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf51b1df7af8..e594b0f83df9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2280,6 +2280,8 @@ with pkgs;
+ 
+   btrfs-progs = callPackage ../tools/filesystems/btrfs-progs { };
+ 
++  btrfs-snap = callPackage ../tools/filesystems/btrfs-snap { };
++
+   btlejack = python3Packages.callPackage ../applications/radio/btlejack { };
+ 
+   btrbk = callPackage ../tools/backup/btrbk {
