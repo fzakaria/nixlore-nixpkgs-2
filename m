@@ -1,27 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: init at 0.0.1
-Date: Tue, 02 Nov 2021 11:13:13 +0000
-Message-ID: <144078.rc740955287@nixpkgs.nixlore.dev>
-In-Reply-To: <144078.rc740140620@nixpkgs.nixlore.dev>
-References: <144078@nixpkgs.nixlore.dev> <144078.rc740140620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0 -> 91.3.0; firefox-esr-78: drop; thunderbird-78: drop
+Date: Tue, 02 Nov 2021 11:14:24 +0000
+Message-ID: <144219.c957343573@nixpkgs.nixlore.dev>
+In-Reply-To: <144219@nixpkgs.nixlore.dev>
+References: <144219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144078#discussion_r740955287
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219#issuecomment-957343573
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
-> @@ -0,0 +1,156 @@
-> [...]
-> +
-> +  doCheck = false; # Test fails
-> +
-> +  meta = with lib; {
-> +    description = "Sound editor with graphical UI";
-> +    homepage = "https://tenacityaudio.org/";
-> +    license = licenses.gpl2Plus;
-> +    maintainers = with maintainers; [ irenes ];
-
-Sure, thanks for the highlight :) not sure how actively I'll be able to contribute but I'm happy to get pings for whatever might be up with the package.
+Tested:
+- firefox-wayland (sway, pipewire)
+  - [x] YouTube
+  - [x] YouTube Live
+  - [x] Webcam
+  - [x] Microphone
+  - [x] Screensharing (xdg-portal-wlroots)
+- firefox-esr-wayland (sway, pipewire)
+  - [x] YouTube
+  - [x] YouTube Live
+  - [x] Webcam
+  - [x] Microphone
+  - [x] Screensharing (xdg-portal-wlroots)
