@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pontos: 21.10.2 -> 21.11.0
-Date: Tue, 02 Nov 2021 08:59:47 +0000
-Message-ID: <144214.patch.5231171b0388@nixpkgs.nixlore.dev>
-In-Reply-To: <144214@nixpkgs.nixlore.dev>
-References: <144214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use qemu_kvm
+Date: Tue, 02 Nov 2021 08:59:51 +0000
+Message-ID: <144106.c957238082@nixpkgs.nixlore.dev>
+In-Reply-To: <144106@nixpkgs.nixlore.dev>
+References: <144106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144214/commits/5231171b03881c8a5b432b947d91f819309d901c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144106#issuecomment-957238082
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> so maybe we could have the host platform be the platform qemu is run on, and use the target platform for the virtualized arch?
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 427c5088675a..955b384ed727 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "21.10.2";
-+  version = "21.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-RSv0s8Qk5E1CJsmeT7ESIMQ4llsFER8N0AOyEjGpdsQ=";
-+    sha256 = "sha256-uP4M1ShhKsvqnUixc3JUJVpNQOwYn8Gm2uWVcXhFKLg=";
-   };
- 
-   nativeBuildInputs = [
+Yes, that makes sense. I'm not sure how you'd implement this: add `hostPlatform` option to change the virtualised arch or somehow reuse the cross compilation infrastructure of Nixpkgs?
