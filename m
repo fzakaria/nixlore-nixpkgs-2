@@ -1,17 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 09:51:25 +0000
-Message-ID: <144197.c957278674@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.black: 21.9b0 -> 21.10b0
+Date: Tue, 02 Nov 2021 09:51:42 +0000
+Message-ID: <144213.rc740885707@nixpkgs.nixlore.dev>
+In-Reply-To: <144213.rc740871692@nixpkgs.nixlore.dev>
+References: <144213@nixpkgs.nixlore.dev> <144213.rc740871692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957278674
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144213#discussion_r740885707
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lovesegfault See https://github.com/NixOS/nixpkgs/pull/144153 for the updated fallback paths.
+> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+> @@ -20,13 +20,13 @@
+> [...]
+> +  version = "21.10b0";
+>  
+>    disabled = pythonOlder "3.6";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-feTPx+trcQ3jJXEtQBJWiRAdIdJSg+7X6ZmHIs8Q65E=";
+> +    sha256 = "sha256:0cqg0f32hjvyjj0hg17b65qkzcirys0nvrfsygjmycif14lj55d9";
 
-There is talk about having a Nix package with some experimental features enabled, see https://github.com/NixOS/rfcs/pull/96#issuecomment-893580817.
+or remove the sha256: prefix. Doesn't really matter which one you use.
