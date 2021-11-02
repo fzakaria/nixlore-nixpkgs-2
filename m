@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Tue, 02 Nov 2021 07:08:29 +0000
-Message-ID: <135789.c957153303@nixpkgs.nixlore.dev>
-In-Reply-To: <135789@nixpkgs.nixlore.dev>
-References: <135789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rover: init at 0.1.10
+Date: Tue, 02 Nov 2021 11:30:33 +0000
+Message-ID: <135778.rc740967306@nixpkgs.nixlore.dev>
+In-Reply-To: <135778.rc713319705@nixpkgs.nixlore.dev>
+References: <135778@nixpkgs.nixlore.dev> <135778.rc713319705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-957153303
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135778#discussion_r740967306
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/development/web/rover/default.nix b/pkgs/development/web/rover/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    owner = "apollographql";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0vmm35b9d7xw160pn797z78vj8jaav0qb6dw7n4ld8ssj076dsrh";
+> +  };
+> +
+> +  nativeBuildInputs = [ perl pkg-config ];
+> +  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+okay if that's the convention :+1: done in babbdbb2859be8949249cd17c22168a3b581c7a3
