@@ -1,44 +1,51 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Update default.nix
-Date: Tue, 02 Nov 2021 16:04:00 +0000
-Message-ID: <144257.patch.4a2508965b3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] Update default.nix
+Date: Tue, 02 Nov 2021 16:04:01 +0000
+Message-ID: <144257.patch.d74dff6db6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <144257@nixpkgs.nixlore.dev>
 References: <144257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144257/commits/4a2508965b3c48d6a7f911d49f1e0397c82d67f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144257/commits/d74dff6db6e46bc407fb20ac450c6960c3a09cee
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/openshot-qt/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/video/openshot-qt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-index 698c7632ca9c..daaebdfbfbab 100644
+index daaebdfbfbab..b6e61a380757 100644
 --- a/pkgs/applications/video/openshot-qt/default.nix
 +++ b/pkgs/applications/video/openshot-qt/default.nix
-@@ -62,11 +62,6 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+@@ -7,7 +7,7 @@
+ , gtk3
+ , libopenshot
+ , python3Packages
+-, qtsvg 
++, qtsvg
+ , wrapGAppsHook
+ }:
  
-   doCheck = false;
- 
--  passthru = {
--    inherit libopenshot;
--    inherit (libopenshot) libopenshot-audio;
--  };
--
-   meta = with lib; {
-     homepage = "http://openshot.org/";
-     description = "Free, open-source video editor";
-@@ -81,4 +76,9 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = with platforms; unix;
+@@ -22,16 +22,16 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     sha256 = "0pa8iwl217503bjlqg2zlrw5lxyq5hvxrf5apxrh3843hj1w1myv";
    };
-+
-+  passthru = {
-+    inherit libopenshot;
-+    inherit (libopenshot) libopenshot-audio;
-+  };
- }
+ 
+-  nativeBuildInputs = [ 
++  nativeBuildInputs = [
+     doxygen
+     wrapGAppsHook
+   ];
+ 
+-  buildInputs = [ 
++  buildInputs = [
+     gtk3
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [ 
++  propagatedBuildInputs = with python3Packages; [
+     httplib2
+     libopenshot
+     pyqt5_with_qtwebkit
