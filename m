@@ -1,19 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchYarnDeps: git fetch not working on specific lockfile
-Date: Tue, 02 Nov 2021 10:22:14 +0000
-Message-ID: <144200.c957305825@nixpkgs.nixlore.dev>
-In-Reply-To: <144200@nixpkgs.nixlore.dev>
-References: <144200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: add release notes
+Date: Tue, 02 Nov 2021 10:29:49 +0000
+Message-ID: <144168.merged.1635848989@nixpkgs.nixlore.dev>
+In-Reply-To: <144168@nixpkgs.nixlore.dev>
+References: <144168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144200#issuecomment-957305825
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144168
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The magic seems to be here https://github.com/yarnpkg/yarn/tree/master/src/resolvers/exotics
-
-It doesn't seem like a lot so it would be worth implementing it (or possibly just using that code directly)
-
-I'll try git+https patching for now
+Merged into master as 81640c0d8cbc719c079dca6f24c420f1cfea9c82.
