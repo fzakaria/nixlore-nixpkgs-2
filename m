@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
-Date: Tue, 02 Nov 2021 13:51:50 +0000
-Message-ID: <142747.merged.1635861110@nixpkgs.nixlore.dev>
-In-Reply-To: <142747@nixpkgs.nixlore.dev>
-References: <142747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rust-analyzer: 2021-09-20 -> 2021-10-25 and fix build
+Date: Tue, 02 Nov 2021 13:58:11 +0000
+Message-ID: <142851.c957634165@nixpkgs.nixlore.dev>
+In-Reply-To: <142851@nixpkgs.nixlore.dev>
+References: <142851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142851#issuecomment-957634165
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ba07329882495ba2f9ca3def8b1c3d2d33c4e37.
+Builds for me, seems to work (`x86_64-darwin`)
