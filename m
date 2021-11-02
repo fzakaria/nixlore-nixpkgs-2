@@ -1,36 +1,46 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libyaml-cpp: Fix wrong paths in pkg-config .pc file.
-Date: Tue, 02 Nov 2021 00:43:12 +0000
-Message-ID: <144169.patch.e068dbd97702@nixpkgs.nixlore.dev>
-In-Reply-To: <144169@nixpkgs.nixlore.dev>
-References: <144169@nixpkgs.nixlore.dev>
+Subject: CMake incorrect absolute include/lib paths tracking issue
+Date: Tue, 02 Nov 2021 00:47:51 +0000
+Message-ID: <144170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144169/commits/e068dbd97702ec6d0b3da6c45b273fbb9c336889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144170
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as in #71669.
----
- pkgs/development/libraries/libyaml-cpp/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+There are various issues where `cmake` does not work with nix store paths given as `prefix`es, generating invalid paths into `pkg-config` `.pc` files and others.
 
-diff --git a/pkgs/development/libraries/libyaml-cpp/default.nix b/pkgs/development/libraries/libyaml-cpp/default.nix
-index 0c3eb363a6bc..28156e3e205f 100644
---- a/pkgs/development/libraries/libyaml-cpp/default.nix
-+++ b/pkgs/development/libraries/libyaml-cpp/default.nix
-@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/jbeder/yaml-cpp/commit/4f48727b365962e31451cd91027bd797bc7d2ee7.patch";
-       sha256 = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
-     })
-+    # TODO: Remove with the next release, when https://github.com/jbeder/yaml-cpp/pull/1058 is available
-+    (fetchpatch {
-+      name = "libyaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patchj";
-+      url = "https://github.com/jbeder/yaml-cpp/commit/328d2d85e833be7cb5a0ab246cc3f5d7e16fc67a.patch";
-+      sha256 = "12g5h7lxzd5v16ykay03zww5g28j3k69k228yr3v8fnmyv2spkfl";
-+    })
-   ];
- 
-   nativeBuildInputs = [ cmake ];
+This issue is to track such cases and their workarounds, so that we can ideally find a general solution, and to figure out whether it's the cmake usage in the upstream packages that's wrong, or something else.
+
+If you find such a case, please post here.
+
+The wrong paths look like this:
+
+```sh
+NIX_PATH=nixpkgs=. nix-shell -p libyamlcpp -p pkg-config --run 'pkg-config --cflags yaml-cpp'
+```
+```
+-I/nix/store/bq106wng1cqk8r4y1y7yh5h7cz49jxpv-libyaml-cpp-0.7.0//nix/store/bq106wng1cqk8r4y1y7yh5h7cz49jxpv-libyaml-cpp-0.7.0/include
+```
+
+Note the concatenation of a store path `/nix/store/bq106wng1cqk8r4y1y7yh5h7cz49jxpv-libyaml-cpp-0.7.0/` and the same store path again, and then `/include`.
+
+## Cases
+
+Include/library paths:
+
+* `hhvm`: https://github.com/NixOS/nixpkgs/commit/029c3f917edbe4a53fdd17cd797ca6ff9e8a7615
+* `srt`: #71669
+* `exiv2`: #81091
+
+`.cmake` paths (see https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-960302417):
+
+* [`bpp-seq`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-seq/default.nix#L22-L28)
+* [`bpp-core`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-core/default.nix#L19-L25)
+* [`bpp-phyl`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-phyl/default.nix#L23-L24)
+* [`bpp-popgen`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-popgen/default.nix#L22-L28)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144170
