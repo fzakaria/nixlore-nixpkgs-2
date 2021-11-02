@@ -1,19 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 18:28:00 +0000
-Message-ID: <144197.c958020472@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: CI for static builds
+Date: Tue, 02 Nov 2021 18:28:16 +0000
+Message-ID: <144207.c958020670@nixpkgs.nixlore.dev>
+In-Reply-To: <144207@nixpkgs.nixlore.dev>
+References: <144207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958020472
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144207#issuecomment-958020670
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 144197` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 41 packages failed to build:
-> 1 package built:
-
-Sheesh, we're going to need someone with Darwin systems to debug these builds
+add a `passthru.tests.static = pkgsStatic.openssl` would probably help. At least ofborg would at least error if the build broke.
