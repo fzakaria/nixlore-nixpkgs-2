@@ -1,34 +1,36 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Atlassian security updates
-Date: Tue, 02 Nov 2021 14:22:42 +0000
-Message-ID: <144246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] atlassian-confluence: 7.12.2 -> 7.14.1
+Date: Tue, 02 Nov 2021 14:22:43 +0000
+Message-ID: <144246.patch.2aaf958e3f96@nixpkgs.nixlore.dev>
+In-Reply-To: <144246@nixpkgs.nixlore.dev>
+References: <144246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144246/commits/2aaf958e3f96fbb486e20228e608bdb6c7450720
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- n/a For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- n/a Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - n/a (Package updates) Added a release notes entry if the change is major or breaking
-  - n/a (Module updates) Added a release notes entry if the change is significant
-  - n/a (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144246
-base-commit: 6aa2086c9d4c63d68fc3e9f6f34e1f019b692d6b
+ pkgs/servers/atlassian/confluence.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/atlassian/confluence.nix b/pkgs/servers/atlassian/confluence.nix
+index 2928688e5ddd..f580abc18781 100644
+--- a/pkgs/servers/atlassian/confluence.nix
++++ b/pkgs/servers/atlassian/confluence.nix
+@@ -8,11 +8,11 @@ assert withMysql -> (mysql_jdbc != null);
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "atlassian-confluence";
+-  version = "7.12.2";
++  version = "7.14.1";
+ 
+   src = fetchurl {
+     url = "https://product-downloads.atlassian.com/software/confluence/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-SZFyHU6Uy/opwfW0B+hnp+3wQkf+6w2/P25JH+BfLGY=";
++    sha256 = "1lcwdjby18xr54i408kncfhlizf18xcrnhfgsvhx5m02arid7mk7";
+   };
+ 
+   buildPhase = ''
