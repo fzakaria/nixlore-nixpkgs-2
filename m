@@ -1,12 +1,12 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 23:50:38 +0000
-Message-ID: <144197.rc741537763@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Date: Tue, 02 Nov 2021 23:51:07 +0000
+Message-ID: <144197.rc741537912@nixpkgs.nixlore.dev>
+In-Reply-To: <144197.rc741537763@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev> <144197.rc741537763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741537763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741537912
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      platforms = platforms.unix;
 > +    broken = lib.isDarwin;
 
-Are you sure this is correct? I get `error: attribute 'isDarwin' missing` here.
+Other places use `stdenv.isDarwin`, not `lib.isDarwin`.
