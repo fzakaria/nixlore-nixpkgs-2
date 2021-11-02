@@ -1,21 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 1.6.1 -> 1.6.2
-Date: Tue, 02 Nov 2021 14:38:29 +0000
-Message-ID: <144237.c957718508@nixpkgs.nixlore.dev>
-In-Reply-To: <144237@nixpkgs.nixlore.dev>
-References: <144237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs/applications: switch to fetchFromGitHub part 1
+Date: Tue, 02 Nov 2021 14:38:42 +0000
+Message-ID: <144241.rc741128837@nixpkgs.nixlore.dev>
+In-Reply-To: <144241.patch.51d7d7620660@nixpkgs.nixlore.dev>
+References: <144241@nixpkgs.nixlore.dev> <144241.patch.51d7d7620660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144237#issuecomment-957718508
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241#discussion_r741128837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/scudcloud/default.nix b/pkgs/applications/networking/instant-messengers/scudcloud/default.nix
+> @@ -1,12 +1,15 @@
+> -{ lib, fetchurl, python3Packages }:
+> +{ lib, fetchFromGitHub, python3Packages }:
+>  
+>  let version = "1.63";
+> -in python3Packages.buildPythonPackage {
+> +in
+> +python3Packages.buildPythonPackage {
+>    name = "scudcloud-${version}";
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.pyturbojpeg
-- python39Packages.pyturbojpeg
+```suggestion
+python3Packages.buildPythonPackage {
+  pname = "scudcloud";
+  version = "1.63";
+```
