@@ -1,12 +1,12 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] nixos-option: pin to nix_2_3
-Date: Tue, 02 Nov 2021 07:00:57 +0000
-Message-ID: <144197.patch.a6453a0f5d2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] nix-doc: pin to nix_2_3
+Date: Tue, 02 Nov 2021 07:00:58 +0000
+Message-ID: <144197.patch.6e4c52f19927@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/a6453a0f5d2ff11b5d817760362728d420ce2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/6e4c52f199271715fbcab3dbc2f1b21f3cf48ca4
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b3731e3f72a..36189747769c 100644
+index 36189747769c..e2a6f1fa42ee 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32453,7 +32453,7 @@ with pkgs;
+@@ -32431,7 +32431,7 @@ with pkgs;
  
-   nix-linter = haskell.lib.justStaticExecutables (haskellPackages.nix-linter);
+   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs { };
  
--  nixos-option = callPackage ../tools/nix/nixos-option { };
-+  nixos-option = callPackage ../tools/nix/nixos-option { nix = nix_2_3; };
+-  nix-doc = callPackage ../tools/package-management/nix-doc { };
++  nix-doc = callPackage ../tools/package-management/nix-doc { nix = nix_2_3; };
  
-   nix-pin = callPackage ../tools/package-management/nix-pin { };
+   nix-bundle = callPackage ../tools/package-management/nix-bundle { };
  
