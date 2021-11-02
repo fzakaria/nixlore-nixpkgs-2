@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.commoncode: 21.8.31 -> 30.0.0
-Date: Tue, 02 Nov 2021 14:19:30 +0000
-Message-ID: <139381.closed.1635862770@nixpkgs.nixlore.dev>
-In-Reply-To: <139381@nixpkgs.nixlore.dev>
-References: <139381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.line_profiler: 3.3.0 -> 3.3.1
+Date: Tue, 02 Nov 2021 14:21:07 +0000
+Message-ID: <139379.c957683039@nixpkgs.nixlore.dev>
+In-Reply-To: <139379@nixpkgs.nixlore.dev>
+References: <139379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139379#issuecomment-957683039
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+3.3.1 already in master, see https://github.com/NixOS/nixpkgs/commit/60bea085f33499ac0da0ac69945dafcd64b9a4bc
