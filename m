@@ -1,20 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meshcentral: 0.8.98 -> 0.9.50
-Date: Tue, 02 Nov 2021 11:05:47 +0000
-Message-ID: <143504.rc740950016@nixpkgs.nixlore.dev>
-In-Reply-To: <143504.rc739630946@nixpkgs.nixlore.dev>
-References: <143504@nixpkgs.nixlore.dev> <143504.rc739630946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_metals:_0.10.7_=E2=86=92_0.10.8?=
+Date: Tue, 02 Nov 2021 12:04:17 +0000
+Message-ID: <143510.c957397840@nixpkgs.nixlore.dev>
+In-Reply-To: <143510@nixpkgs.nixlore.dev>
+References: <143510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143504#discussion_r740950016
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143510#issuecomment-957397840
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/meshcentral/yarn.nix b/pkgs/tools/admin/meshcentral/yarn.nix
-> @@ -1,60 +1,148 @@
-> -{ fetchurl, fetchgit, linkFarm, runCommand, gnutar }: rec {
-> +{ fetchurl, fetchgit, linkFarm, runCommandNoCC, gnutar }: rec {
-
-Fixed, thanks!
+Also failed on github actions runner (https://github.com/contrun/infra/runs/4076462708?check_suite_focus=true) with the same hash `sha256-K/Pjo5VD9w4knelK0YwXFoZOzJDzjzlMjHF6fJZo524=`. Maybe it's not mac os specific or file system-related.
