@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scala-cli: init at 0.0.7
-Date: Tue, 02 Nov 2021 09:07:57 +0000
-Message-ID: <142850.c957244445@nixpkgs.nixlore.dev>
-In-Reply-To: <142850@nixpkgs.nixlore.dev>
-References: <142850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coqeal: master, add dependency
+Date: Tue, 02 Nov 2021 09:46:31 +0000
+Message-ID: <142858.c957275081@nixpkgs.nixlore.dev>
+In-Reply-To: <142858@nixpkgs.nixlore.dev>
+References: <142858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142850#issuecomment-957244445
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142858#issuecomment-957275081
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@supersandro2000 @AndersonTorres is this okay to merge?
+Let's try that
