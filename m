@@ -1,37 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyturbojpeg: 1.6.1 -> 1.6.2
-Date: Tue, 02 Nov 2021 13:14:06 +0000
-Message-ID: <144237.patch.87ab66ba44d1@nixpkgs.nixlore.dev>
-In-Reply-To: <144237@nixpkgs.nixlore.dev>
-References: <144237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F13:_2.13.6_=E2=86=92_2.13.7?=
+Date: Tue, 02 Nov 2021 13:15:50 +0000
+Message-ID: <144159.merged.1635858950@nixpkgs.nixlore.dev>
+In-Reply-To: <144159@nixpkgs.nixlore.dev>
+References: <144159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144237/commits/87ab66ba44d1e610c6d2d4404b382806be0f0ca1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144159
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyturbojpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyturbojpeg/default.nix b/pkgs/development/python-modules/pyturbojpeg/default.nix
-index eeffd6809bc8..84b3a9bc5e9c 100644
---- a/pkgs/development/python-modules/pyturbojpeg/default.nix
-+++ b/pkgs/development/python-modules/pyturbojpeg/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyturbojpeg";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchPypi {
-     pname = "PyTurboJPEG";
-     inherit version;
--    sha256 = "sha256-RiWkDoBETMYigAdbxdj5xb5ht9mQ5qzifE1omqTVZlo=";
-+    sha256 = "sha256-gOf/i2OyNtB3oIATXzijRUnhEaMlHRvwWXPguqHDG1A=";
-   };
- 
-   patches = [
+Merged into master as 38ff77cfbb93085fbbd6553b6c1cbdc761b4b57f.
