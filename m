@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] synergy: 1.13.1.41 -> 1.14.1.32
-Date: Tue, 02 Nov 2021 18:40:30 +0000
-Message-ID: <143683.c958029334@nixpkgs.nixlore.dev>
-In-Reply-To: <143683@nixpkgs.nixlore.dev>
-References: <143683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writers: fix writeHaskell* for darwin, bintools-related cleanup
+Date: Tue, 02 Nov 2021 19:21:00 +0000
+Message-ID: <143629.merged.1635880860@nixpkgs.nixlore.dev>
+In-Reply-To: <143629@nixpkgs.nixlore.dev>
+References: <143629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143683#issuecomment-958029334
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143629
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to rebase:
-
-```
-# finding the common merge base will avoid pinging all CODEOWNERs
-common=$(git merge-base origin/master origin/staging)
-git rebase --onto=$common HEAD~1 # or however many commits you want to pull
-git push .. ... --force
-```
-then change the base branch in the github PR from `master` -> `staging`
-
-See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
+Merged into master as 33f0c518f706d8985d1cdac7df2aed1d0a6149fc.
