@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0 -> 91.3.0; firefox-esr-78: drop; thunderbird-78: drop
-Date: Tue, 02 Nov 2021 15:19:45 +0000
-Message-ID: <144219.c957805551@nixpkgs.nixlore.dev>
-In-Reply-To: <144219@nixpkgs.nixlore.dev>
-References: <144219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: build LS using the same Elixir version that is used to run LS
+Date: Tue, 02 Nov 2021 15:23:04 +0000
+Message-ID: <144244.c957812641@nixpkgs.nixlore.dev>
+In-Reply-To: <144244@nixpkgs.nixlore.dev>
+References: <144244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219#issuecomment-957805551
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144244#issuecomment-957812641
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, according to https://github.com/NixOS/nixpkgs/blob/26a56abd090ec5c8f4c6c9e1189fbfa4bcb8db3f/pkgs/applications/networking/browsers/firefox/common.nix#L100.
+Hey, thanks for this!
+It's looking good to me on first look, I'm going to let it sync in for a day and try to run a nixpkgs-review just to be sure.
