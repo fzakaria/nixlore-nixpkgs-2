@@ -1,23 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 16:59:20 +0000
-Message-ID: <144197.rc741294337@nixpkgs.nixlore.dev>
-In-Reply-To: <144197.rc740894090@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev> <144197.rc740894090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyturbojpeg: 1.6.1 -> 1.6.2
+Date: Tue, 02 Nov 2021 17:04:18 +0000
+Message-ID: <144237.r795693974@nixpkgs.nixlore.dev>
+In-Reply-To: <144237@nixpkgs.nixlore.dev>
+References: <144237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741294337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144237#pullrequestreview-795693974
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-> @@ -486,3 +486,5 @@ In addition to numerous new and upgraded packages, this release has the followin
->      - custom OVMF package (e.g.: `pkgs.OVMFFull` with HTTP, CSM and Secure Boot support) ([`virtualisation.libvirtd.qemu.ovmf.package`](options.html#opt-virtualisation.libvirtd.qemu.ovmf.package)).
->  
->  - The `cawbird` Twitter client now uses its own API keys to count as different application than upstream builds. This is done to evade application-level rate limiting. While existing accounts continue to work, users may want to remove and re-register their account in the client to enjoy a better user experience and benefit from this change.
-> +
-> +- Nix has been updated to version 2.4, reference its [release notes](https://discourse.nixos.org/t/nix-2-4-released/15822) for more information on what has changed. The previous version of Nix, 2.3.16, remains available for the time being in the `nix_2_3` package.
+Approved.
 
-The bump  should go under "highlights"
+LGTM
+
+Result of nixpkgs-review pr 144237 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- home-assistant
+- python38Packages.pyturbojpeg
+- python39Packages.pyturbojpeg
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
