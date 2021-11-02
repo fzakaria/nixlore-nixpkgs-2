@@ -1,17 +1,35 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citra: 2020-12-07 -> 2021-11-01 & fix qt interface
-Date: Tue, 02 Nov 2021 21:35:57 +0000
-Message-ID: <144191.c958185470@nixpkgs.nixlore.dev>
-In-Reply-To: <144191@nixpkgs.nixlore.dev>
-References: <144191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 21:36:58 +0000
+Message-ID: <144197.c958186022@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144191#issuecomment-958185470
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958186022
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I am not a maintainer) You missed #142700 (by me) and #128541. Since your version is newer you could incorporate the extra changes I made in the former. The maintainers probably won't merge this in this state, since the package has too much vendoring (which is what they said in both PRs). Don't ask me how to devendor though, I don't know,
+> thanks @thiagokokada Can you try [symphorien/nix-du@c1ee088](https://github.com/symphorien/nix-du/commit/c1ee0883ae318964136a75e32ba57fac70cc48b1) ? Otherwise, setting doCheck = stdenv.isLinux should be enough.
 
-i apologize for not searching for existing prs (i was just trying to get a few changes i made locally to get the package running upstream), but it seems mine has been merged already.
+With the following diff `nix-du` now builds fine with this branch on `x86_64-darwin`:
+
+```diff
+diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
+index 09a5ddbe872..3cb9ea87260 100644
+--- a/pkgs/tools/package-management/nix-du/default.nix
++++ b/pkgs/tools/package-management/nix-du/default.nix
+@@ -17,8 +17,8 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "symphorien";
+     repo = "nix-du";
+-    rev = "v${version}";
+-    sha256 = "0nl451xfby8krxl2wyn91mm0rvacj1718qbqw6k56dwsqlnnxmx0";
++    rev = "c1ee0883ae318964136a75e32ba57fac70cc48b1";
++    sha256 = "sha256-Z4Kz+DCUTTmODAMEbVxSdR1ksCWoy2xMC3ir3eEJzzY=";
+   };
+
+   cargoSha256 = "0swdlp3qdisr8gxihg5syplzssggx9avmdb2w70056436046gs1r";
+```
