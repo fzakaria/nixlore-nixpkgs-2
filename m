@@ -1,15 +1,27 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_metals:_0.10.7_=E2=86=92_0.10.8?=
-Date: Tue, 02 Nov 2021 12:04:17 +0000
-Message-ID: <143510.c957397840@nixpkgs.nixlore.dev>
-In-Reply-To: <143510@nixpkgs.nixlore.dev>
-References: <143510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.piaf: init 0.1.0
+Date: Tue, 02 Nov 2021 13:02:02 +0000
+Message-ID: <143129.rc741032526@nixpkgs.nixlore.dev>
+In-Reply-To: <143129.rc740757725@nixpkgs.nixlore.dev>
+References: <143129@nixpkgs.nixlore.dev> <143129.rc740757725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143510#issuecomment-957397840
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143129#discussion_r741032526
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also failed on github actions runner (https://github.com/contrun/infra/runs/4076462708?check_suite_focus=true) with the same hash `sha256-K/Pjo5VD9w4knelK0YwXFoZOzJDzjzlMjHF6fJZo524=`. Maybe it's not mac os specific or file system-related.
+> diff --git a/pkgs/development/ocaml-modules/gluten/default.nix b/pkgs/development/ocaml-modules/gluten/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  doCheck = false; # No tests
+> +
+> +  meta = {
+> +    description = "An implementation of a platform specific runtime code for driving network libraries based on state machines, such as http/af, h2 and websocketaf";
+> +    license = lib.licenses.bsd3;
+> +    homepage = "https://github.com/anmonteiro/gluten";
+> +    maintainers = with lib.maintainers; [ anmonteiro superherointj ];
+
+I have an agreement with @anmonteiro that every time I package one of his packages I should add him as maintainer. I have been porting the packages from [his overlay](https://github.com/anmonteiro/nix-overlays).
