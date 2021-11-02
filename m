@@ -1,27 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 19:25:13 +0000
-Message-ID: <144197.rc741399494@nixpkgs.nixlore.dev>
-In-Reply-To: <144197.rc741373214@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev> <144197.rc741373214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-astropy: fix build, add missing dep
+Date: Tue, 02 Nov 2021 19:25:20 +0000
+Message-ID: <144260.merged.1635881120@nixpkgs.nixlore.dev>
+In-Reply-To: <144260@nixpkgs.nixlore.dev>
+References: <144260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741399494
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32253,10 +32253,11 @@ with pkgs;
-> [...]
->      nix
->      nixStable
-> +    nix_2_3
->      nix_2_4
->      nixUnstable;
->  
-> -  nixStatic = pkgsStatic.nix;
-> +  nixStatic = pkgsStatic.nix_2_3;
-
-I couldn't get them to build on `x86_64-linux`, could you try?
+Merged into master as bd15ad900e7fd8e49dcc23c1ee8d663884b07339.
