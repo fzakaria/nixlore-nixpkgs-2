@@ -1,34 +1,28 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargoLock can't handle inkwell as git dependency
-Date: Tue, 02 Nov 2021 06:52:51 +0000
-Message-ID: <144195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kde-rounded-corners: init at unstable-2021-11-06
+Date: Tue, 02 Nov 2021 06:55:47 +0000
+Message-ID: <144196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144195
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144196
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a Rust software package uses inkwell as a git dependency in Cargo.toml, e.g.
-```
-inkwell = { git = "https://github.com/TheDan64/inkwell", branch = "master", features = ["llvm12-0"] }
-```
+###### Motivation for this change
+Package [KDE-Rounded-Corners](https://github.com/matinlotfali/KDE-Rounded-Corners)
 
-and ``cargoLock`` is used to build it with Nix, then the build fails with:
-```
-       > Finished cargoSetupPostPatchHook
-       > configuring
-       > building
-       > Executing cargoBuildHook
-       > ++ env CC_x86_64-unknown-linux-gnu=/nix/store/s5hkav7whndbfz0szshpb46h4idqdq9a-gcc-wrapper-10.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/s5hkav7whndbfz0szshpb46h4idqdq9a-gcc-wrapper-10.3.0/bin/c++ CC_x86_64-unknown-linux-gnu=/nix/store/s5hkav7whndbfz0szshpb46h4idqdq9a-gcc-wrapper-10.3.0/bin/cc CXX_x86_64-unknown-linux-gnu=/nix/store/s5hkav7whndbfz0szshpb46h4idqdq9a-gcc-wrapper-10.3.0/bin/c++ cargo build -j 4 --target x86_64-unknown-linux-gnu --frozen --release
-       > error: no matching package named `inkwell_internals` found
-```
+###### Things done
 
-The problem is not present if a crates.io version of inkwell is used instead.
-
-I'm attaching a minimal project that reproduces the issue (``nix build .#repro``).
-[lockbug.zip](https://github.com/NixOS/nixpkgs/files/7458398/lockbug.zip)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/144195
+GitHub: https://github.com/NixOS/nixpkgs/pull/144196
+base-commit: 6f4058961c65729877f7c34632cc4907e976a677
