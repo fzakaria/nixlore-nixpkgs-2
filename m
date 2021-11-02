@@ -1,23 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itm: init at 0.3.1
-Date: Tue, 02 Nov 2021 00:35:12 +0000
-Message-ID: <143750.c956999583@nixpkgs.nixlore.dev>
-In-Reply-To: <143750@nixpkgs.nixlore.dev>
-References: <143750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Package.panda3d: init at 1.10.10
+Date: Tue, 02 Nov 2021 01:05:14 +0000
+Message-ID: <143874.rc740652894@nixpkgs.nixlore.dev>
+In-Reply-To: <143874.rc739876679@nixpkgs.nixlore.dev>
+References: <143874@nixpkgs.nixlore.dev> <143874.rc739876679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143750#issuecomment-956999583
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143874#discussion_r740652894
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 143750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/panda3d/binary-hashes.nix b/pkgs/development/python-modules/panda3d/binary-hashes.nix
+> @@ -0,0 +1,19 @@
+> +version : builtins.getAttr version {
 
-  1 package failed to build:
-
-- itm
-
-error: hash mismatch in fixed-output derivation '/nix/store/cklr7y4bagvyhnk8d2f78rhz1fasy467-source.drv':
-         specified: sha256-UmWI3NOE8Lf8ICHOR8nNpbCP9+g3R8XHRX+nUJsH6pY=
-                     got:    sha256-mrUR84WY8BABb2+SqXJ/Q8ioIzvMgS9UZjzson5FPiU=
+Definitely. Thank you @dali99 !
