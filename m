@@ -1,36 +1,40 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.mate-panel: 1.26.0 -> 1.26.1
-Date: Tue, 02 Nov 2021 22:48:16 +0000
-Message-ID: <144297.patch.f129ece35366@nixpkgs.nixlore.dev>
-In-Reply-To: <144297@nixpkgs.nixlore.dev>
-References: <144297@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nss_latest: 3.70 -> 3.71
+Date: Tue, 02 Nov 2021 22:48:17 +0000
+Message-ID: <144296.patch.1652c3529117@nixpkgs.nixlore.dev>
+In-Reply-To: <144296@nixpkgs.nixlore.dev>
+References: <144296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144297/commits/f129ece35366c9144dd03a8ac53d3dc4af19148f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296/commits/1652c3529117aa924133b3683489de1f880188ad
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-panel/default.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-panel/default.nix b/pkgs/desktops/mate/mate-panel/default.nix
-index 8da5f8939231..7c1be60b20db 100644
---- a/pkgs/desktops/mate/mate-panel/default.nix
-+++ b/pkgs/desktops/mate/mate-panel/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 1d1c6a627399..21d4459a4f80 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -18,7 +18,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.70";
++  version = "3.71";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
- stdenv.mkDerivation rec {
-   pname = "mate-panel";
--  version = "1.26.0";
-+  version = "1.26.1";
+ in stdenv.mkDerivation rec {
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0r7a8wy9p2x6r0c4qaa81qhhjc080rxnc6fznz7i6fkv2z91wbh9";
-+    sha256 = "038irkjl9ap7kqacf1c0i74h0rwkcpaw685vyml50vj5hg23hc38";
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-K4mruGAe5AW+isW1cD1x8fs4pRw6ZKPYNDh/eLMlURs=";
++    sha256 = "0ly2l3dv6z5hlxs72h5x6796ni3x1bq60saavaf42ddgv4ax7b4r";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
