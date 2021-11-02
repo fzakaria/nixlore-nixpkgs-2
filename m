@@ -1,34 +1,58 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.transformers: 4.4.2 -> 4.12.2
-Date: Tue, 02 Nov 2021 18:08:33 +0000
-Message-ID: <144269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.huggingface-hub: 0.0.8 -> 0.0.18
+Date: Tue, 02 Nov 2021 18:08:34 +0000
+Message-ID: <144269.patch.cc8ce18644c8@nixpkgs.nixlore.dev>
+In-Reply-To: <144269@nixpkgs.nixlore.dev>
+References: <144269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269/commits/cc8ce18644c87ffbc388fa52facb4be51fc38363
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144269
-base-commit: 1b09b22b8c31f20d64cb69473a3b77c4652da161
+ .../python-modules/huggingface-hub/default.nix        | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index d5db12bd2d94..9744a7487300 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -4,25 +4,32 @@
+ , pythonOlder
+ , filelock
+ , importlib-metadata
++, packaging
+ , requests
++, ruamel-yaml
+ , tqdm
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "huggingface-hub";
+-  version = "0.0.6";
++  version = "0.0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "huggingface_hub";
+     rev = "v${version}";
+-    hash = "sha256-0DSgWmodeRmvGq2v3n86BzRx5Xdb8fIQh+G/2O2d+yo=";
++    sha256 = "sha256-SxA7rAdKuSrSYFIuxG81lblPJOL69Yx4rBccVrbQa/g=";
+   };
+ 
++  nativeBuildInputs = [ packaging ];
++
+   propagatedBuildInputs = [
+     filelock
+     requests
++    ruamel-yaml
+     tqdm
++    typing-extensions
+   ] ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ];
+ 
+   # Tests require network access.
