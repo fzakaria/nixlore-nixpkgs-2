@@ -1,45 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] mytetra: switch to fetchFromGitHub
-Date: Tue, 02 Nov 2021 13:25:05 +0000
-Message-ID: <144241.patch.3a2808eab1c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] svn2git: switch to fetchFromGitHub
+Date: Tue, 02 Nov 2021 13:25:06 +0000
+Message-ID: <144241.patch.7dfb853434b5@nixpkgs.nixlore.dev>
 In-Reply-To: <144241@nixpkgs.nixlore.dev>
 References: <144241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/3a2808eab1c3f9bc0d954464f3b3e32f59bf1caa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241/commits/7dfb853434b5a1124c664d3fdb6f28274e640956
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/mytetra/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../git-and-tools/svn2git/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/office/mytetra/default.nix b/pkgs/applications/office/mytetra/default.nix
-index cb90af5244c6..5ffd178b055d 100644
---- a/pkgs/applications/office/mytetra/default.nix
-+++ b/pkgs/applications/office/mytetra/default.nix
-@@ -1,13 +1,14 @@
--{ lib, mkDerivation, fetchurl, qmake, qtsvg, makeWrapper, xdg-utils }:
-+{ lib, mkDerivation, fetchFromGitHub, qmake, qtsvg, makeWrapper, xdg-utils }:
+diff --git a/pkgs/applications/version-management/git-and-tools/svn2git/default.nix b/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
+index 74f10a142883..562658a6e99f 100644
+--- a/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/svn2git/default.nix
+@@ -1,15 +1,14 @@
+-{ lib, stdenv, fetchurl, ruby, makeWrapper, git }:
++{ lib, stdenv, fetchFromGitHub, ruby, makeWrapper, git }:
  
 -let
--  version = "1.44.55";
--in mkDerivation {
-+mkDerivation rec {
-   pname = "mytetra";
+-  version = "2.4.0";
+-in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "svn2git";
 -  inherit version;
++  version = "2.4.0";
+ 
 -  src = fetchurl {
--    url = "https://github.com/xintrea/mytetra_dev/archive/v.${version}.tar.gz";
--    sha256 = "13lmfvschm1xwr0ys2ykhs0bb83m2f39rk1jdd7zf8yxlqki4i6l";
-+  version = "1.44.55";
-+
+-    url = "https://github.com/nirvdrum/svn2git/archive/v${version}.tar.gz";
+-    sha256 = "0ly2vrv6q31n0xhciwb7a1ilr5c6ndyi3bg81yfp4axiypps7l41";
 +  src = fetchFromGitHub {
-+    owner = "xintrea";
-+    repo = "mytetra_dev";
-+    rev = "v.${version}";
-+    sha256 = "sha256-jQXnDoLkqbDZxfsYKPDsTOE7p/BFeA8wEznpbkRVGdw=";
++    owner = "nirvdrum";
++    repo = "svn2git";
++    rev = "v${version}";
++    sha256 = "sha256-w649l/WO68vYYxZOBKzI8XhGFkaSwWx/O3oVOtnGg6w=";
    };
  
-   nativeBuildInputs = [ qmake makeWrapper ];
+   nativeBuildInputs = [ ruby makeWrapper ];
