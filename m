@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] edk2: pull upstream brotli fix for gcc-11
-Date: Tue, 02 Nov 2021 08:40:40 +0000
-Message-ID: <144137.rc740822543@nixpkgs.nixlore.dev>
-In-Reply-To: <144137.rc740369046@nixpkgs.nixlore.dev>
-References: <144137@nixpkgs.nixlore.dev> <144137.rc740369046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 08:41:28 +0000
+Message-ID: <144197.c957224836@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144137#discussion_r740822543
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957224836
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-> @@ -45,6 +45,18 @@ edk2 = buildStdenv.mkDerivation {
-> [...]
-> +    # Pull upstream fix for gcc-11 build.
-> +    (fetchpatch {
-> +      name = "gcc-11-vla.patch";
-> +      url = "https://github.com/google/brotli/commit/0a3944c8c99b8d10cc4325f721b7c273d2b41f7b.patch";
-> +      sha256 = "10c6ibnxh4f8lrh9i498nywgva32jxy2c1zzvr9mcqgblf9d19pj";
-> +      # Apply submodule patch to subdirectory: "a/" -> "BaseTools/Source/C/BrotliCompress/brotli/"
-> +      stripLen = 1;
-> +      extraPrefix = "BaseTools/Source/C/BrotliCompress/brotli/";
-
-I'd prefer keeping it as is for such a small change :)
+@GrahamcOfBorg eval
