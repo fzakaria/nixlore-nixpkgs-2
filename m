@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lean-nvim: add dependencies
-Date: Tue, 02 Nov 2021 23:17:57 +0000
-Message-ID: <144282.r795996196@nixpkgs.nixlore.dev>
-In-Reply-To: <144282@nixpkgs.nixlore.dev>
-References: <144282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: wrapper improvements
+Date: Tue, 02 Nov 2021 23:20:41 +0000
+Message-ID: <144134.c958390719@nixpkgs.nixlore.dev>
+In-Reply-To: <144134@nixpkgs.nixlore.dev>
+References: <144134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144282#pullrequestreview-795996196
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144134#issuecomment-958390719
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 144282 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- spacevim
-- vimPlugins.lean-nvim
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+ok didn't know that it was starting packages even with `-u` in which case adding `--clean` to the wrapper should be the default so no need to add clean as an argument. If you want to do some advanced stuff you can just modify the output of `makeNeovimConfig` with your own flags etc.
