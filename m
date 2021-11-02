@@ -1,177 +1,165 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/lxd-image-server: init
-Date: Tue, 02 Nov 2021 01:10:40 +0000
-Message-ID: <144174.patch.e7fd175e979f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixosTests.lxd-image-server: init
+Date: Tue, 02 Nov 2021 01:10:41 +0000
+Message-ID: <144174.patch.e1107898c87e@nixpkgs.nixlore.dev>
 In-Reply-To: <144174@nixpkgs.nixlore.dev>
 References: <144174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174/commits/e7fd175e979f509f407e06214cf69321eec93f03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174/commits/e1107898c87ee1ed00cda6d40f5eda5ed2c5c7fd
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aaron Andersen <aaron@fosslib.net>
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/networking/lxd-image-server.nix  | 138 ++++++++++++++++++
- 2 files changed, 139 insertions(+)
- create mode 100644 nixos/modules/services/networking/lxd-image-server.nix
+ nixos/tests/all-tests.nix        |   1 +
+ nixos/tests/lxd-image-server.nix | 127 +++++++++++++++++++++++++++++++
+ 2 files changed, 128 insertions(+)
+ create mode 100644 nixos/tests/lxd-image-server.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index eed0b802b95e..dc152848fb48 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -772,6 +772,7 @@
-   ./services/networking/libreswan.nix
-   ./services/networking/lldpd.nix
-   ./services/networking/logmein-hamachi.nix
-+  ./services/networking/lxd-image-server.nix
-   ./services/networking/mailpile.nix
-   ./services/networking/magic-wormhole-mailbox-server.nix
-   ./services/networking/matterbridge.nix
-diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 659e2f9e5699..a48dcda94d7e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -238,6 +238,7 @@ in
+   lxd = handleTest ./lxd.nix {};
+   lxd-image = handleTest ./lxd-image.nix {};
+   lxd-nftables = handleTest ./lxd-nftables.nix {};
++  lxd-image-server = handleTest ./lxd-image-server.nix {};
+   #logstash = handleTest ./logstash.nix {};
+   lorri = handleTest ./lorri/default.nix {};
+   magic-wormhole-mailbox-server = handleTest ./magic-wormhole-mailbox-server.nix {};
+diff --git a/nixos/tests/lxd-image-server.nix b/nixos/tests/lxd-image-server.nix
 new file mode 100644
-index 000000000000..5ec6cacffa49
+index 000000000000..9f060fed38d8
 --- /dev/null
-+++ b/nixos/modules/services/networking/lxd-image-server.nix
-@@ -0,0 +1,138 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
++++ b/nixos/tests/lxd-image-server.nix
+@@ -0,0 +1,127 @@
++import ./make-test-python.nix ({ pkgs, ...} :
 +
 +let
-+  cfg = config.services.lxd-image-server;
-+  format = pkgs.formats.toml {};
++  # Since we don't have access to the internet during the tests, we have to
++  # pre-fetch lxd containers beforehand.
++  #
++  # I've chosen to import Alpine Linux, because its image is turbo-tiny and,
++  # generally, sufficient for our tests.
++  alpine-meta = pkgs.fetchurl {
++    url = "https://tarballs.nixos.org/alpine/3.12/lxd.tar.xz";
++    hash = "sha256-1tcKaO9lOkvqfmG/7FMbfAEToAuFy2YMewS8ysBKuLA=";
++  };
 +
-+  location = "/var/www/simplestreams";
-+in
-+{
-+  options = {
++  alpine-rootfs = pkgs.fetchurl {
++    url = "https://tarballs.nixos.org/alpine/3.12/rootfs.tar.xz";
++    hash = "sha256-Tba9sSoaiMtQLY45u7p5DMqXTSDgs/763L/SQp0bkCA=";
++  };
++
++  lxd-config = pkgs.writeText "config.yaml" ''
++    storage_pools:
++      - name: default
++        driver: dir
++        config:
++          source: /var/lxd-pool
++
++    networks:
++      - name: lxdbr0
++        type: bridge
++        config:
++          ipv4.address: auto
++          ipv6.address: none
++
++    profiles:
++      - name: default
++        devices:
++          eth0:
++            name: eth0
++            network: lxdbr0
++            type: nic
++          root:
++            path: /
++            pool: default
++            type: disk
++  '';
++
++
++in {
++  name = "lxd-image-server";
++
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ mkg20001 ];
++  };
++
++  machine = { lib, ... }: {
++    virtualisation = {
++      cores = 2;
++
++      memorySize = 2048;
++      diskSize = 4096;
++
++      lxc.lxcfs.enable = true;
++      lxd.enable = true;
++    };
++
++    security.pki.certificates = [
++      (builtins.readFile ./common/acme/server/ca.cert.pem)
++    ];
++
++    services.nginx = {
++      enable = true;
++    };
++
 +    services.lxd-image-server = {
-+      enable = mkEnableOption "lxd-image-server";
-+
-+      group = mkOption {
-+        type = types.str;
-+        description = "Group assigned to the user and the webroot directory.";
-+        default = "nginx";
-+        example = "www-data";
-+      };
-+
-+      settings = mkOption {
-+        type = format.type;
-+        description = ''
-+          Configuration for lxd-image-server.
-+
-+          Example see <link xlink:href="https://github.com/Avature/lxd-image-server/blob/master/config.toml"/>.
-+        '';
-+        default = {};
-+      };
-+
++      enable = true;
 +      nginx = {
-+        enable = mkEnableOption "nginx";
-+        domain = mkOption {
-+          type = types.str;
-+          description = "Domain to use for nginx virtual host.";
-+          example = "images.example.org";
-+        };
++        enable = true;
++        domain = "acme.test";
 +      };
++    };
++
++    services.nginx.virtualHosts."acme.test" = {
++      enableACME = false;
++      sslCertificate = ./common/acme/server/acme.test.cert.pem;
++      sslCertificateKey = ./common/acme/server/acme.test.key.pem;
++    };
++
++    networking.hosts = {
++      "::1" = [ "acme.test" ];
 +    };
 +  };
 +
-+  config = mkMerge [
-+    (mkIf (cfg.enable) {
-+      users.users.lxd-image-server = {
-+        isSystemUser = true;
-+        group = cfg.group;
-+      };
-+      users.groups.${cfg.group} = {};
++  testScript = ''
++    machine.wait_for_unit("sockets.target")
++    machine.wait_for_unit("lxd.service")
++    machine.wait_for_file("/var/lib/lxd/unix.socket")
 +
-+      environment.etc."lxd-image-server/config.toml".source = format.generate "config.toml" cfg.settings;
++    # It takes additional second for lxd to settle
++    machine.sleep(1)
 +
-+      services.logrotate.paths.lxd-image-server = {
-+        path = "/var/log/lxd-image-server/lxd-image-server.log";
-+        frequency = "daily";
-+        keep = 21;
-+        user = "lxd-image-server";
-+        group = cfg.group;
-+        extraConfig = ''
-+          missingok
-+          compress
-+          delaycompress
-+          copytruncate
-+          notifempty
-+        '';
-+      };
++    # lxd expects the pool's directory to already exist
++    machine.succeed("mkdir /var/lxd-pool")
 +
-+      systemd.tmpfiles.rules = [
-+        "d /var/www/simplestreams 0755 lxd-image-server ${cfg.group}"
-+      ];
 +
-+      systemd.services.lxd-image-server = {
-+        wantedBy = [ "multi-user.target" ];
-+        after = [ "network.target" ];
++    machine.succeed(
++        "cat ${lxd-config} | lxd init --preseed"
++    )
 +
-+        description = "LXD Image Server";
++    machine.succeed(
++        "lxc image import ${alpine-meta} ${alpine-rootfs} --alias alpine"
++    )
 +
-+        script = ''
-+          ${pkgs.lxd-image-server}/bin/lxd-image-server init
-+          ${pkgs.lxd-image-server}/bin/lxd-image-server watch
-+        '';
++    loc = "/var/www/simplestreams/images/iats/alpine/amd64/default/v1"
 +
-+        serviceConfig = {
-+          User = "lxd-image-server";
-+          Group = cfg.group;
-+          DynamicUser = true;
-+          LogsDirectory = "lxd-image-server";
-+          RuntimeDirectory = "lxd-image-server";
-+          ExecReload = "${pkgs.lxd-image-server}/bin/lxd-image-server reload";
-+          ReadWritePaths = [ location ];
-+        };
-+      };
-+    })
-+    # this is seperate so it can be enabled on mirrored hosts
-+    (mkIf (cfg.nginx.enable) {
-+      # https://github.com/Avature/lxd-image-server/blob/master/resources/nginx/includes/lxd-image-server.pkg.conf
-+      services.nginx.virtualHosts = {
-+        "${cfg.nginx.domain}" = {
-+          forceSSL = true;
-+          enableACME = mkDefault true;
++    with subtest("push image to server"):
++        machine.succeed("lxc launch alpine test")
++        machine.succeed("lxc stop test")
++        machine.succeed("lxc publish --public test --alias=testimg")
++        machine.succeed("lxc image export testimg")
++        machine.succeed("ls >&2")
++        machine.succeed("mkdir -p " + loc)
++        machine.succeed("mv *.tar.gz " + loc)
 +
-+          root = location;
-+
-+          locations = {
-+            "/streams/v1/" = {
-+              index = "index.json";
-+            };
-+
-+            # Serve json files with content type header application/json
-+            "~ \.json$" = {
-+              extraConfig = ''
-+                add_header Content-Type application/json;
-+              '';
-+            };
-+
-+            "~ \.tar.xz$" = {
-+              extraConfig = ''
-+                add_header Content-Type application/octet-stream;
-+              '';
-+            };
-+
-+            "~ \.tar.gz$" = {
-+              extraConfig = ''
-+                add_header Content-Type application/octet-stream;
-+              '';
-+            };
-+
-+            # Deny access to document root and the images folder
-+            "~ ^/(images/)?$" = {
-+              return = "403";
-+            };
-+          };
-+        };
-+      };
-+    })
-+  ];
-+}
++    with subtest("pull image from server"):
++        machine.succeed("lxc remote add img https://acme.test --protocol=simplestreams")
++        machine.succeed("lxc image list img: >&2")
++  '';
++})
