@@ -1,34 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.google-cloud-datastore: disable tests which require credentials
-Date: Tue, 02 Nov 2021 14:36:25 +0000
-Message-ID: <144249.patch.6284048ca717@nixpkgs.nixlore.dev>
-In-Reply-To: <144249@nixpkgs.nixlore.dev>
-References: <144249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs/applications: switch to fetchFromGitHub part 1
+Date: Tue, 02 Nov 2021 14:37:21 +0000
+Message-ID: <144241.rc741126951@nixpkgs.nixlore.dev>
+In-Reply-To: <144241.patch.a76d49eaf8e4@nixpkgs.nixlore.dev>
+References: <144241@nixpkgs.nixlore.dev> <144241.patch.a76d49eaf8e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144249/commits/6284048ca717ee4b26f2b8672a3ac7cae0268600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144241#discussion_r741126951
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datastore/default.nix        | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/gitstats/default.nix b/pkgs/applications/version-management/gitstats/default.nix
+> @@ -1,13 +1,15 @@
+> [...]
+> -    url = "https://github.com/hoxu/gitstats/archive/55c5c285558c410bb35ebf421245d320ab9ee9fa.zip";
+> -    sha256 = "1bfcwhksylrpm88vyp33qjby4js31zcxy7w368dzjv4il3fh2i59";
+> +  src = fetchFromGitHub {
+> +    owner = "hoxu";
+> +    repo = "gitstats";
+> +    rev = "55c5c285558c410bb35ebf421245d320ab9ee9fa";
+> +    sha256 = "sha256-qUQB3aCRbPkbMoMf39kPQ0vil8RjXL8RqjdTryfkzK0=";
+>      name = "${pname}-${version}" + "-src";
 
-diff --git a/pkgs/development/python-modules/google-cloud-datastore/default.nix b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-index 84266540fd41..73edfd79353d 100644
---- a/pkgs/development/python-modules/google-cloud-datastore/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datastore/default.nix
-@@ -41,7 +41,10 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # Requires credentials
--    "tests/system/test_system.py"
-+    "tests/system/test_allocate_reserve_ids.py"
-+    "tests/system/test_query.py"
-+    "tests/system/test_put.py"
-+    "tests/system/test_transaction.py"
-   ];
- 
-   pythonImportsCheck = [
+```suggestion
+```
