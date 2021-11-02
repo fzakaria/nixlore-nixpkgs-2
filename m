@@ -1,191 +1,312 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/hadoop: add HTTPFS
-Date: Tue, 02 Nov 2021 13:16:51 +0000
-Message-ID: <144239.patch.9ca4363191f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/hadoop: replace "enabled" options with "enable" options
+Date: Tue, 02 Nov 2021 13:16:52 +0000
+Message-ID: <144239.patch.c3d147f507e8@nixpkgs.nixlore.dev>
 In-Reply-To: <144239@nixpkgs.nixlore.dev>
 References: <144239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239/commits/9ca4363191f05147d0bd23ffb61838d9c1ee890e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239/commits/c3d147f507e81455ae467f8aa589972af3449f77
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The module has been using "enabled" in place of enable since init ( 0c10b2baa6bf61c8ddaed7cdb6c2f2dbaab42662 )
 ---
- .../modules/services/cluster/hadoop/conf.nix  |  1 +
- .../services/cluster/hadoop/default.nix       | 14 +++++-
- .../modules/services/cluster/hadoop/hdfs.nix  | 50 ++++++++++++++++++-
- nixos/tests/hadoop/hdfs.nix                   | 23 ++++++---
- 4 files changed, 78 insertions(+), 10 deletions(-)
+ .../modules/services/cluster/hadoop/hdfs.nix  | 24 +++++++++----------
+ .../modules/services/cluster/hadoop/yarn.nix  | 10 ++++----
+ nixos/tests/hadoop/hadoop.nix                 | 22 ++++++++---------
+ nixos/tests/hadoop/hdfs.nix                   |  6 ++---
+ nixos/tests/hadoop/yarn.nix                   |  4 ++--
+ 5 files changed, 33 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/hadoop/conf.nix b/nixos/modules/services/cluster/hadoop/conf.nix
-index 69472408cabe..0caec5cfc203 100644
---- a/nixos/modules/services/cluster/hadoop/conf.nix
-+++ b/nixos/modules/services/cluster/hadoop/conf.nix
-@@ -35,6 +35,7 @@ pkgs.runCommand "hadoop-conf" {} ''
-   cp ${siteXml "hdfs-site.xml" cfg.hdfsSite}/* $out/
-   cp ${siteXml "mapred-site.xml" cfg.mapredSite}/* $out/
-   cp ${siteXml "yarn-site.xml" cfg.yarnSite}/* $out/
-+  cp ${siteXml "httpfs-site.xml" cfg.httpfsSite}/* $out/
-   cp ${cfgFile "container-executor.cfg" cfg.containerExecutorCfg}/* $out/
-   cp ${pkgs.writeTextDir "hadoop-user-functions.sh" userFunctions}/* $out/
-   cp ${pkgs.writeTextDir "hadoop-env.sh" hadoopEnv}/* $out/
-diff --git a/nixos/modules/services/cluster/hadoop/default.nix b/nixos/modules/services/cluster/hadoop/default.nix
-index da3e47b95d4d..e4dcfde80fba 100644
---- a/nixos/modules/services/cluster/hadoop/default.nix
-+++ b/nixos/modules/services/cluster/hadoop/default.nix
-@@ -70,6 +70,17 @@ with lib;
-       description = "Hadoop yarn-site.xml definition";
-     };
- 
-+    httpfsSite = mkOption {
-+      default = { };
-+      type = types.attrsOf types.anything;
-+      example = literalExpression ''
-+        {
-+          "hadoop.http.max.threads" = 500;
-+        }
-+      '';
-+      description = "Hadoop httpfs-site.xml definition";
-+    };
-+
-     log4jProperties = mkOption {
-       default = "${cfg.package}/lib/${cfg.package.untarDir}/etc/hadoop/log4j.properties";
-       type = types.path;
-@@ -118,7 +129,8 @@ with lib;
- 
-   config = mkMerge [
-     (mkIf (builtins.hasAttr "yarn" config.users.users ||
--           builtins.hasAttr "hdfs" config.users.users) {
-+           builtins.hasAttr "hdfs" config.users.users ||
-+           builtins.hasAttr "httpfs" config.users.users) {
-       users.groups.hadoop = {
-         gid = config.ids.gids.hadoop;
-       };
 diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
-index 961aa35a4b15..11b855b0c710 100644
+index 11b855b0c710..e2cd8bc6fbaa 100644
 --- a/nixos/modules/services/cluster/hadoop/hdfs.nix
 +++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
-@@ -86,6 +86,23 @@ in
+@@ -17,7 +17,7 @@ in
+ {
+   options.services.hadoop.hdfs = {
+     namenode = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -43,7 +43,7 @@ in
        };
+     };
+     datanode = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -60,7 +60,7 @@ in
+       };
+     };
+     journalnode = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -77,7 +77,7 @@ in
+       };
+     };
+     zkfc = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -87,7 +87,7 @@ in
        inherit restartIfChanged;
      };
-+    httpfs = {
-+      enabled = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to run the HDFS httpfs failover controller
-+        '';
-+      };
-+      tempPath = mkOption {
-+        type = types.path;
-+        default = "/tmp/hadoop/httpfs";
-+        description = ''
-+          HTTPFS_TEMP path used by HTTPFS
-+        '';
-+      };
-+      inherit restartIfChanged;
-+    };
+     httpfs = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -106,7 +106,7 @@ in
    };
  
    config = mkMerge [
-@@ -166,6 +183,31 @@ in
+-    (mkIf cfg.hdfs.namenode.enabled {
++    (mkIf cfg.hdfs.namenode.enable {
+       systemd.services.hdfs-namenode = {
+         description = "Hadoop HDFS NameNode";
+         wantedBy = [ "multi-user.target" ];
+@@ -130,7 +130,7 @@ in
+         8022 # namenode. servicerpc-address
+       ]);
+     })
+-    (mkIf cfg.hdfs.datanode.enabled {
++    (mkIf cfg.hdfs.datanode.enable {
+       systemd.services.hdfs-datanode = {
+         description = "Hadoop HDFS DataNode";
+         wantedBy = [ "multi-user.target" ];
+@@ -150,7 +150,7 @@ in
+         9867 # datanode.ipc.address
+       ]);
+     })
+-    (mkIf cfg.hdfs.journalnode.enabled {
++    (mkIf cfg.hdfs.journalnode.enable {
+       systemd.services.hdfs-journalnode = {
+         description = "Hadoop HDFS JournalNode";
+         wantedBy = [ "multi-user.target" ];
+@@ -169,7 +169,7 @@ in
+         8485 # dfs.journalnode.rpc-address
+       ]);
+     })
+-    (mkIf cfg.hdfs.zkfc.enabled {
++    (mkIf cfg.hdfs.zkfc.enable {
+       systemd.services.hdfs-zkfc = {
+         description = "Hadoop HDFS ZooKeeper failover controller";
+         wantedBy = [ "multi-user.target" ];
+@@ -183,7 +183,7 @@ in
          };
        };
      })
-+    (mkIf cfg.hdfs.httpfs.enabled {
-+      systemd.services.hdfs-httpfs = {
-+        description = "Hadoop httpfs";
-+        wantedBy = [ "multi-user.target" ];
-+        inherit (cfg.hdfs.httpfs) restartIfChanged;
-+
-+        environment = {
-+          HTTPFS_TEMP = cfg.hdfs.httpfs.tempPath;
-+        };
-+
-+        preStart = ''
-+          mkdir -p $HTTPFS_TEMP
-+        '';
-+
-+        serviceConfig = {
-+          User = "httpfs";
-+          SyslogIdentifier = "hdfs-httpfs";
-+          ExecStart = "${cfg.package}/bin/hdfs --config ${hadoopConf} httpfs";
-+          Restart = "always";
-+        };
-+      };
-+      networking.firewall.allowedTCPPorts = (mkIf cfg.hdfs.datanode.openFirewall [
-+        14000 # httpfs.http.port
-+      ]);
-+    })
+-    (mkIf cfg.hdfs.httpfs.enabled {
++    (mkIf cfg.hdfs.httpfs.enable {
+       systemd.services.hdfs-httpfs = {
+         description = "Hadoop httpfs";
+         wantedBy = [ "multi-user.target" ];
+@@ -209,7 +209,7 @@ in
+       ]);
+     })
      (mkIf (
-         cfg.hdfs.namenode.enabled || cfg.hdfs.datanode.enabled || cfg.hdfs.journalnode.enabled || cfg.hdfs.zkfc.enabled
+-        cfg.hdfs.namenode.enabled || cfg.hdfs.datanode.enabled || cfg.hdfs.journalnode.enabled || cfg.hdfs.zkfc.enabled
++        cfg.hdfs.namenode.enable || cfg.hdfs.datanode.enable || cfg.hdfs.journalnode.enable || cfg.hdfs.zkfc.enable
      ) {
-@@ -175,6 +217,12 @@ in
+       users.users.hdfs = {
+         description = "Hadoop HDFS user";
+@@ -217,7 +217,7 @@ in
          uid = config.ids.uids.hdfs;
        };
      })
--
-+    (mkIf cfg.hdfs.httpfs.enabled {
-+      users.users.httpfs = {
-+        description = "Hadoop HTTPFS user";
-+        group = "hadoop";
-+        isSystemUser = true;
-+      };
-+    })
-   ];
- }
+-    (mkIf cfg.hdfs.httpfs.enabled {
++    (mkIf cfg.hdfs.httpfs.enable {
+       users.users.httpfs = {
+         description = "Hadoop HTTPFS user";
+         group = "hadoop";
+diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
+index 3d27ad8b1099..b6d4dbe25c03 100644
+--- a/nixos/modules/services/cluster/hadoop/yarn.nix
++++ b/nixos/modules/services/cluster/hadoop/yarn.nix
+@@ -17,7 +17,7 @@ in
+ {
+   options.services.hadoop.yarn = {
+     resourcemanager = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -34,7 +34,7 @@ in
+       };
+     };
+     nodemanager = {
+-      enabled = mkOption {
++      enable = mkOption {
+         type = types.bool;
+         default = false;
+         description = ''
+@@ -62,7 +62,7 @@ in
+ 
+   config = mkMerge [
+     (mkIf (
+-        cfg.yarn.resourcemanager.enabled || cfg.yarn.nodemanager.enabled
++        cfg.yarn.resourcemanager.enable || cfg.yarn.nodemanager.enable
+     ) {
+ 
+       users.users.yarn = {
+@@ -72,7 +72,7 @@ in
+       };
+     })
+ 
+-    (mkIf cfg.yarn.resourcemanager.enabled {
++    (mkIf cfg.yarn.resourcemanager.enable {
+       systemd.services.yarn-resourcemanager = {
+         description = "Hadoop YARN ResourceManager";
+         wantedBy = [ "multi-user.target" ];
+@@ -95,7 +95,7 @@ in
+       ]);
+     })
+ 
+-    (mkIf cfg.yarn.nodemanager.enabled {
++    (mkIf cfg.yarn.nodemanager.enable {
+       # Needed because yarn hardcodes /bin/bash in container start scripts
+       # These scripts can't be patched, they are generated at runtime
+       systemd.tmpfiles.rules = [
+diff --git a/nixos/tests/hadoop/hadoop.nix b/nixos/tests/hadoop/hadoop.nix
+index 2a55c6fc3aa4..b4ed0e17a852 100644
+--- a/nixos/tests/hadoop/hadoop.nix
++++ b/nixos/tests/hadoop/hadoop.nix
+@@ -55,41 +55,41 @@ import ../make-test-python.nix ({pkgs, ...}: {
+     nn1 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.namenode.enabled = true;
+-        hdfs.zkfc.enabled = true;
++        hdfs.namenode.enable = true;
++        hdfs.zkfc.enable = true;
+       };
+     };
+     nn2 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.namenode.enabled = true;
+-        hdfs.zkfc.enabled = true;
++        hdfs.namenode.enable = true;
++        hdfs.zkfc.enable = true;
+       };
+     };
+ 
+     jn1 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.journalnode.enabled = true;
++        hdfs.journalnode.enable = true;
+       };
+     };
+     jn2 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.journalnode.enabled = true;
++        hdfs.journalnode.enable = true;
+       };
+     };
+     jn3 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.journalnode.enabled = true;
++        hdfs.journalnode.enable = true;
+       };
+     };
+ 
+     dn1 = {pkgs, options, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+-        hdfs.datanode.enabled = true;
++        hdfs.datanode.enable = true;
+       };
+     };
+ 
+@@ -99,7 +99,7 @@ import ../make-test-python.nix ({pkgs, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+         yarnSite = options.services.hadoop.yarnSite.default // yarnSiteHA;
+-        yarn.resourcemanager.enabled = true;
++        yarn.resourcemanager.enable = true;
+       };
+     };
+     rm2 = {pkgs, options, ...}: {
+@@ -107,7 +107,7 @@ import ../make-test-python.nix ({pkgs, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+         yarnSite = options.services.hadoop.yarnSite.default // yarnSiteHA;
+-        yarn.resourcemanager.enabled = true;
++        yarn.resourcemanager.enable = true;
+       };
+     };
+     nm1 = {pkgs, options, ...}: {
+@@ -115,7 +115,7 @@ import ../make-test-python.nix ({pkgs, ...}: {
+       services.hadoop = {
+         inherit package coreSite hdfsSite;
+         yarnSite = options.services.hadoop.yarnSite.default // yarnSiteHA;
+-        yarn.nodemanager.enabled = true;
++        yarn.nodemanager.enable = true;
+       };
+     };
+   };
 diff --git a/nixos/tests/hadoop/hdfs.nix b/nixos/tests/hadoop/hdfs.nix
-index 9bc32cc7f8ad..e2cef32d05dd 100644
+index e2cef32d05dd..360dbd60ed27 100644
 --- a/nixos/tests/hadoop/hdfs.nix
 +++ b/nixos/tests/hadoop/hdfs.nix
-@@ -2,19 +2,20 @@
- import ../make-test-python.nix ({...}: {
-   nodes = {
-     namenode = {pkgs, ...}: {
-+      virtualisation.memorySize = 1024;
+@@ -7,10 +7,10 @@ import ../make-test-python.nix ({...}: {
+         package = pkgs.hadoop;
+         hdfs = {
+           namenode = {
+-            enabled = true;
++            enable = true;
+             formatOnInit = true;
+           };
+-          httpfs.enabled = true;
++          httpfs.enable = true;
+         };
+         coreSite = {
+           "fs.defaultFS" = "hdfs://namenode:8020";
+@@ -22,7 +22,7 @@ import ../make-test-python.nix ({...}: {
+     datanode = {pkgs, ...}: {
        services.hadoop = {
          package = pkgs.hadoop;
--        hdfs.namenode = {
--          enabled = true;
--          formatOnInit = true;
-+        hdfs = {
-+          namenode = {
-+            enabled = true;
-+            formatOnInit = true;
-+          };
-+          httpfs.enabled = true;
-         };
+-        hdfs.datanode.enabled = true;
++        hdfs.datanode.enable = true;
          coreSite = {
            "fs.defaultFS" = "hdfs://namenode:8020";
--        };
--        hdfsSite = {
--          "dfs.replication" = 1;
--          "dfs.namenode.rpc-bind-host" = "0.0.0.0";
--          "dfs.namenode.http-bind-host" = "0.0.0.0";
-+          "hadoop.proxyuser.httpfs.groups" = "*";
-+          "hadoop.proxyuser.httpfs.hosts" = "*";
-         };
+           "hadoop.proxyuser.httpfs.groups" = "*";
+diff --git a/nixos/tests/hadoop/yarn.nix b/nixos/tests/hadoop/yarn.nix
+index 70367dfec183..09bdb35791c7 100644
+--- a/nixos/tests/hadoop/yarn.nix
++++ b/nixos/tests/hadoop/yarn.nix
+@@ -3,14 +3,14 @@ import ../make-test-python.nix ({...}: {
+   nodes = {
+     resourcemanager = {pkgs, ...}: {
+       services.hadoop.package = pkgs.hadoop;
+-      services.hadoop.yarn.resourcemanager.enabled = true;
++      services.hadoop.yarn.resourcemanager.enable = true;
+       services.hadoop.yarnSite = {
+         "yarn.resourcemanager.scheduler.class" = "org.apache.hadoop.yarn.server.resourcemanager.scheduler.fifo.FifoScheduler";
        };
      };
-@@ -24,6 +25,8 @@ import ../make-test-python.nix ({...}: {
-         hdfs.datanode.enabled = true;
-         coreSite = {
-           "fs.defaultFS" = "hdfs://namenode:8020";
-+          "hadoop.proxyuser.httpfs.groups" = "*";
-+          "hadoop.proxyuser.httpfs.hosts" = "*";
-         };
-       };
-     };
-@@ -49,5 +52,9 @@ import ../make-test-python.nix ({...}: {
-     datanode.succeed("sudo -u hdfs hdfs dfsadmin -safemode wait")
-     datanode.succeed("echo testfilecontents | sudo -u hdfs hdfs dfs -put - /testfile")
-     assert "testfilecontents" in datanode.succeed("sudo -u hdfs hdfs dfs -cat /testfile")
-+
-+    namenode.wait_for_unit("hdfs-httpfs")
-+    namenode.wait_for_open_port(14000)
-+    assert "testfilecontents" in datanode.succeed("curl -f \"http://namenode:14000/webhdfs/v1/testfile?user.name=hdfs&op=OPEN\" 2>&1")
-   '';
- })
+     nodemanager = {pkgs, ...}: {
+       services.hadoop.package = pkgs.hadoop;
+-      services.hadoop.yarn.nodemanager.enabled = true;
++      services.hadoop.yarn.nodemanager.enable = true;
+       services.hadoop.yarnSite = {
+         "yarn.resourcemanager.hostname" = "resourcemanager";
+         "yarn.nodemanager.log-dirs" = "/tmp/userlogs";
