@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "FabianGD" <FabianGD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: feature request for extraConfig option
-Date: Fri, 22 Oct 2021 10:07:45 +0000
-Message-ID: <103320.c949479681@nixpkgs.nixlore.dev>
-In-Reply-To: <103320@nixpkgs.nixlore.dev>
-References: <103320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.qutip: init at 4.5.2
+Date: Tue, 02 Nov 2021 09:13:06 +0000
+Message-ID: <103412.c957248516@nixpkgs.nixlore.dev>
+In-Reply-To: <103412@nixpkgs.nixlore.dev>
+References: <103412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103320#issuecomment-949479681
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103412#issuecomment-957248516
+X-GitHub-Login: FabianGD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closing this, as a newer version of the package is provided by #144102
