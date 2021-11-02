@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.env-canada: 0.5.14 -> 0.5.15
-Date: Tue, 02 Nov 2021 16:21:54 +0000
-Message-ID: <144238.r795642902@nixpkgs.nixlore.dev>
-In-Reply-To: <144238@nixpkgs.nixlore.dev>
-References: <144238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.dropbox: 11.21.0 -> 11.22.0
+Date: Tue, 02 Nov 2021 16:22:12 +0000
+Message-ID: <144236.r795643297@nixpkgs.nixlore.dev>
+In-Reply-To: <144236@nixpkgs.nixlore.dev>
+References: <144236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144238#pullrequestreview-795642902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144236#pullrequestreview-795643297
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,13 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 144238 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 144236 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-- python38Packages.env-canada
-- python39Packages.env-canada
+- git-annex-remote-dbx
+- maestral (python39Packages.maestral)
+- maestral-gui
+- python38Packages.dropbox
+- python38Packages.maestral
+- python39Packages.dropbox
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
