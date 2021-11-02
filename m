@@ -1,37 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zabbixWeb: remove added whitespace to the passwordFile option
-Date: Tue, 02 Nov 2021 14:37:24 +0000
-Message-ID: <144250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zabbixWeb: remove added whitespace to the passwordFile option
+Date: Tue, 02 Nov 2021 14:37:25 +0000
+Message-ID: <144250.patch.5d7683fcae9f@nixpkgs.nixlore.dev>
+In-Reply-To: <144250@nixpkgs.nixlore.dev>
+References: <144250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144250/commits/5d7683fcae9f3958bf5e200aeb5b0d0fb6c452dd
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-resolves #144104
-
-looking to @alsvartr for testing please
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144250
-base-commit: df5cc4518fc13623abfb19e50607a2058f917bb6
+ nixos/modules/services/web-apps/zabbix.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+index 21567896a89e..ff50b95254f9 100644
+--- a/nixos/modules/services/web-apps/zabbix.nix
++++ b/nixos/modules/services/web-apps/zabbix.nix
+@@ -21,7 +21,8 @@ let
+     $DB['PORT'] = '${toString cfg.database.port}';
+     $DB['DATABASE'] = '${cfg.database.name}';
+     $DB['USER'] = '${cfg.database.user}';
+-    $DB['PASSWORD'] = ${if cfg.database.passwordFile != null then "file_get_contents('${cfg.database.passwordFile}')" else "''"};
++    # NOTE: file_get_contents adds newline at the end of returned string
++    $DB['PASSWORD'] = ${if cfg.database.passwordFile != null then "trim(file_get_contents('${cfg.database.passwordFile}'), \"\\r\\n\")" else "''"};
+     // Schema name. Used for IBM DB2 and PostgreSQL.
+     $DB['SCHEMA'] = ''';
+     $ZBX_SERVER = '${cfg.server.address}';
