@@ -1,19 +1,15 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Package.panda3d: init at 1.10.10
-Date: Tue, 02 Nov 2021 01:05:14 +0000
-Message-ID: <143874.rc740652894@nixpkgs.nixlore.dev>
-In-Reply-To: <143874.rc739876679@nixpkgs.nixlore.dev>
-References: <143874@nixpkgs.nixlore.dev> <143874.rc739876679@nixpkgs.nixlore.dev>
+Subject: Re: Systemd-boot fails to recognize keyboard input on some systems
+Date: Tue, 02 Nov 2021 05:28:52 +0000
+Message-ID: <143847.c957113192@nixpkgs.nixlore.dev>
+In-Reply-To: <143847@nixpkgs.nixlore.dev>
+References: <143847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143874#discussion_r740652894
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143847#issuecomment-957113192
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panda3d/binary-hashes.nix b/pkgs/development/python-modules/panda3d/binary-hashes.nix
-> @@ -0,0 +1,19 @@
-> +version : builtins.getAttr version {
-
-Definitely. Thank you @dali99 !
+All three fixes work. Arch patch manually applied to fix line number differences, compiling with gcc11 the way indicated above, and manually back porting https://github.com/systemd/systemd/commit/e98d271e57f3d0356e444b6ea2d48836ee2769b0.
