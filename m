@@ -1,32 +1,63 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/black/default.nix
-Date: Tue, 02 Nov 2021 08:58:33 +0000
-Message-ID: <144213.patch.02541dc596e6@nixpkgs.nixlore.dev>
-In-Reply-To: <144213@nixpkgs.nixlore.dev>
-References: <144213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Tue, 02 Nov 2021 08:59:23 +0000
+Message-ID: <144197.c957237752@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144213/commits/02541dc596e63de90d957ec33da30f2d2a5544b0
-X-GitHub-Login: autophagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-957237752
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Phillip Cloud <417981+cpcloud@users.noreply.github.com>
----
- pkgs/development/python-modules/black/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 144197` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 98616cb6a1d5..ea4fb0b4a74d 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256:0cqg0f32hjvyjj0hg17b65qkzcirys0nvrfsygjmycif14lj55d9";
-+    sha256 = "sha256-qZUiKQkuMl/l89rlbYH2ObI/cTHrhAeBlH5LKIYDDzM=";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
+  1 package failed to build:
+
+- nixos-install-tools
+
+  41 packages built:
+
+- bundix
+- cabal2nix
+- common-updater-scripts
+- crate2nix
+- dep2nix
+- dydisnix
+- fusionInventory
+- go2nix
+- libnixxml
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- nix (nixFlakes ,nixStable ,nix_2_4)
+- nix-binary-cache
+- nix-bundle
+- nix-direnv
+- nix-du
+- nix-index
+- nix-pin
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-simple-deploy
+- nix-template
+- nix-update
+- nix-update-source
+- nix_2_3
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nvfetcher
+- prefetch-yarn-deps
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
+- yarn2nix
