@@ -1,27 +1,25 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Tue, 02 Nov 2021 18:44:47 +0000
-Message-ID: <144197.rc741373214@nixpkgs.nixlore.dev>
-In-Reply-To: <144197.patch.6e4c52f19927@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev> <144197.patch.6e4c52f19927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.transformers: 4.4.2 -> 4.12.2
+Date: Tue, 02 Nov 2021 18:45:32 +0000
+Message-ID: <144269.r795797032@nixpkgs.nixlore.dev>
+In-Reply-To: <144269@nixpkgs.nixlore.dev>
+References: <144269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r741373214
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269#pullrequestreview-795797032
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32253,10 +32253,11 @@ with pkgs;
-> [...]
->      nix
->      nixStable
-> +    nix_2_3
->      nix_2_4
->      nixUnstable;
->  
-> -  nixStatic = pkgsStatic.nix;
-> +  nixStatic = pkgsStatic.nix_2_3;
+looks like this breaks `spacy-transformers`, do you mind patching the version range.
 
-Is this required? nix 2.4 builds statically just fine here (`aarch64-linux`)
+```
+https://github.com/NixOS/nixpkgs/pull/144269
+
+2 packages failed to build:
+python38Packages.spacy-transformers python39Packages.spacy-transformers
+
+8 packages built:
+python38Packages.datasets python38Packages.huggingface-hub python38Packages.tokenizers python38Packages.transformers python39Packages.datasets python39Packages.huggingface-hub python39Packages.tokenizers python39Packages.transformers
+```
