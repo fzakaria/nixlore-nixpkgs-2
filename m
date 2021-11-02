@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.aiobotocore: 1.4.1 -> 1.4.2
-Date: Tue, 02 Nov 2021 14:10:11 +0000
-Message-ID: <140694.closed.1635862211@nixpkgs.nixlore.dev>
-In-Reply-To: <140694@nixpkgs.nixlore.dev>
-References: <140694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/qemu-vm: Allow building a Nix store image instead of relying on 9p + more
+Date: Tue, 02 Nov 2021 17:49:11 +0000
+Message-ID: <140792.c957986994@nixpkgs.nixlore.dev>
+In-Reply-To: <140792@nixpkgs.nixlore.dev>
+References: <140792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140694
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140792#issuecomment-957986994
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yep, everything ends up in the cache, it seems. At least I'm able to fetch stuff that shouldn't be referenced by any build's final closure. Unless the outputs are GCd at some point, they would eat up quite a lot of disk space and be essentially useless.
