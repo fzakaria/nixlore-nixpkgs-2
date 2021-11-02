@@ -1,15 +1,25 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd-boot fails to recognize keyboard input on some systems
-Date: Tue, 02 Nov 2021 05:28:52 +0000
-Message-ID: <143847.c957113192@nixpkgs.nixlore.dev>
-In-Reply-To: <143847@nixpkgs.nixlore.dev>
-References: <143847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: use CXX to compile C++, optimize and strip
+Date: Tue, 02 Nov 2021 06:23:36 +0000
+Message-ID: <143703.c957133943@nixpkgs.nixlore.dev>
+In-Reply-To: <143703@nixpkgs.nixlore.dev>
+References: <143703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143847#issuecomment-957113192
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143703#issuecomment-957133943
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All three fixes work. Arch patch manually applied to fix line number differences, compiling with gcc11 the way indicated above, and manually back porting https://github.com/systemd/systemd/commit/e98d271e57f3d0356e444b6ea2d48836ee2769b0.
+@thefloweringash
+
+That's unfortunate. But if darwin doesn't have `gcc` in the parser closure anyway, we could just use conditional strip,
+```nix
+# Strip failed on darwin: strip: error: symbols referenced by indirect symbol table entries that can't be stripped
+fixupPhase = lib.optionalString stdenv.isLinux ''
+  runHook preFixup
+  $STRIP $out/parser
+  runHook postFixup
+'';
+```
