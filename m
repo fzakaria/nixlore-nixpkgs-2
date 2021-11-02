@@ -1,220 +1,109 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] nss_3_53: drop
-Date: Tue, 02 Nov 2021 09:57:46 +0000
-Message-ID: <144219.patch.dff515718dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] rust_1_45: drop
+Date: Tue, 02 Nov 2021 09:57:47 +0000
+Message-ID: <144219.patch.3f9b49e0ec36@nixpkgs.nixlore.dev>
 In-Reply-To: <144219@nixpkgs.nixlore.dev>
 References: <144219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219/commits/dff515718dbfaee54a73959c094076de8c31fb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144219/commits/3f9b49e0ec36606a6987bb0d39b2967ec40aa2d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/3.53.nix | 180 ------------------------
- pkgs/top-level/all-packages.nix         |   3 -
- 2 files changed, 183 deletions(-)
- delete mode 100644 pkgs/development/libraries/nss/3.53.nix
+ pkgs/development/compilers/rust/1_45.nix | 54 ------------------------
+ pkgs/top-level/all-packages.nix          | 11 -----
+ 2 files changed, 65 deletions(-)
+ delete mode 100644 pkgs/development/compilers/rust/1_45.nix
 
-diff --git a/pkgs/development/libraries/nss/3.53.nix b/pkgs/development/libraries/nss/3.53.nix
+diff --git a/pkgs/development/compilers/rust/1_45.nix b/pkgs/development/compilers/rust/1_45.nix
 deleted file mode 100644
-index 2f18b466f981..000000000000
---- a/pkgs/development/libraries/nss/3.53.nix
+index 2c695f1844dc..000000000000
+--- a/pkgs/development/compilers/rust/1_45.nix
 +++ /dev/null
-@@ -1,180 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, nspr
--, perl
--, zlib
--, sqlite
--, darwin
--, fixDarwinDylibNames
+@@ -1,54 +0,0 @@
+-# New rust versions should first go to staging.
+-# Things to check after updating:
+-# 1. Rustc should produce rust binaries on x86_64-linux, aarch64-linux and x86_64-darwin:
+-#    i.e. nix-shell -p fd or @GrahamcOfBorg build fd on github
+-#    This testing can be also done by other volunteers as part of the pull
+-#    request review, in case platforms cannot be covered.
+-# 2. The LLVM version used for building should match with rust upstream.
+-# 3. Firefox and Thunderbird should still build on x86_64-linux.
+-
+-{ stdenv, lib
 -, buildPackages
--, ninja
--, # allow FIPS mode. Note that this makes the output non-reproducible.
--  # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
--  enableFIPS ? false
--}:
+-, newScope, callPackage
+-, CoreFoundation, Security, SystemConfiguration
+-, pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
+-, makeRustPlatform
+-, llvmPackages_5, llvm_10
+-} @ args:
 -
--let
--  nssPEM = fetchurl {
--    url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
--    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+-import ./default.nix {
+-  rustcVersion = "1.45.2";
+-  rustcSha256 = "0273a1g3f59plyi1n0azf21qjzwml1yqdnj5z472crz37qggr8xp";
+-
+-  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForHost = pkgsBuildHost.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_10.libllvm.override { enableSharedLibraries = true; };
+-
+-  llvmBootstrapForDarwin = llvmPackages_5;
+-
+-  # For use at runtime
+-  llvmShared = llvm_10.override { enableSharedLibraries = true; };
+-
+-  # Note: the version MUST be one version prior to the version we're
+-  # building
+-  bootstrapVersion = "1.44.1";
+-
+-  # fetch hashes by running `print-hashes.sh ${bootstrapVersion}`
+-  bootstrapHashes = {
+-    i686-unknown-linux-gnu = "e69689b0a1b66599cf83e7dd54f839419007e44376195e93e301a3175da3d854";
+-    x86_64-unknown-linux-gnu = "a41df89a461a580536aeb42755e43037556fba2e527dd13a1e1bb0749de28202";
+-    x86_64-unknown-linux-musl = "7eeef2b7488ee96015db10bc52c43f6e023debc9a955ccb8efb382522bf35be9";
+-    arm-unknown-linux-gnueabihf = "ea18ccdfb62a153c2d43d013fdec56993cc9267f1cdc6f3834df8a2b9b468f08";
+-    armv7-unknown-linux-gnueabihf = "d44294732cf268ea84908f1135f574ab9489132a332eaa9d5bda547374b15d54";
+-    aarch64-unknown-linux-gnu = "a2d74ebeec0b6778026b6c37814cdc91d14db3b0d8b6d69d036216f4d9cf7e49";
+-    x86_64-apple-darwin = "a5464e7bcbce9647607904a4afa8362382f1fc55d39e7bbaf4483ac00eb5d56a";
+-    powerpc64le-unknown-linux-gnu = "22deeca259459db31065af7c862fcab7fbfb623200520c65002ed2ba93d87ad2";
 -  };
--in
--stdenv.mkDerivation rec {
--  pname = "nss";
--  version = "3.53.1";
 -
--  src = fetchurl {
--    url = "mirror://mozilla/security/nss/releases/NSS_${lib.replaceStrings ["."] ["_"] version}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "05jk65x3zy6q8lx2djj8ik7kg741n88iy4n3bblw89cv0xkxxk1d";
--  };
+-  selectRustPackage = pkgs: pkgs.rust_1_45;
 -
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--
--  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.cctools fixDarwinDylibNames ];
--
--  buildInputs = [ zlib sqlite ];
--
--  propagatedBuildInputs = [ nspr ];
--
--  prePatch = ''
--    # strip the trailing whitespace from the patch line and the renamed CKO_NETSCAPE_ enum to CKO_NSS_
--    xz -d < ${nssPEM} | sed \
--       -e 's/-DIRS = builtins $/-DIRS = . builtins/g' \
--       -e 's/CKO_NETSCAPE_/CKO_NSS_/g' \
--       -e 's/CKT_NETSCAPE_/CKT_NSS_/g' \
--       | patch -p1
--
--    patchShebangs nss
--
--    for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
--      substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
--    done
--
--    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
--  '';
--
--  patches = [
--    # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
--    ./85_security_load.patch
--    ./ckpem.patch
--    ./fix-cross-compilation.patch
+-  rustcPatches = [
 -  ];
--
--  patchFlags = [ "-p0" ];
--
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
--    substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
--  '';
--
--  outputs = [ "out" "dev" "tools" ];
--
--  preConfigure = "cd nss";
--
--  buildPhase =
--    let
--      getArch = platform:
--        if platform.isx86_64 then "x64"
--        else if platform.isx86_32 then "ia32"
--        else if platform.isAarch32 then "arm"
--        else if platform.isAarch64 then "arm64"
--        else if platform.isPower && platform.is64bit then
--          (
--            if platform.isLittleEndian then "ppc64le" else "ppc64"
--          )
--        else platform.parsed.cpu.name;
--      # yes, this is correct. nixpkgs uses "host" for the platform the binary will run on whereas nss uses "host" for the platform that the build is running on
--      target = getArch stdenv.hostPlatform;
--      host = getArch stdenv.buildPlatform;
--    in
--    ''
--      runHook preBuild
--
--      sed -i 's|nss_dist_dir="$dist_dir"|nss_dist_dir="'$out'"|;s|nss_dist_obj_dir="$obj_dir"|nss_dist_obj_dir="'$out'"|' build.sh
--      ./build.sh -v --opt \
--        --with-nspr=${nspr.dev}/include:${nspr.out}/lib \
--        --system-sqlite \
--        --enable-legacy-db \
--        --target ${target} \
--        -Dhost_arch=${host} \
--        -Duse_system_zlib=1 \
--        --enable-libpkix \
--        ${lib.optionalString enableFIPS "--enable-fips"} \
--        ${lib.optionalString stdenv.isDarwin "--clang"} \
--        ${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-tests"}
--
--      runHook postBuild
--    '';
--
--  NIX_CFLAGS_COMPILE = "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\"";
--
--  installPhase = ''
--    runHook preInstall
--
--    rm -rf $out/private
--    find $out -name "*.TOC" -delete
--    mv $out/public $out/include
--
--    ln -s lib $out/lib64
--
--    # Upstream issue: https://bugzilla.mozilla.org/show_bug.cgi?id=530672
--    # https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/nss/files/nss-3.32-gentoo-fixups.patch?id=af1acce6c6d2c3adb17689261dfe2c2b6771ab8a
--    NSS_MAJOR_VERSION=`grep "NSS_VMAJOR" lib/nss/nss.h | awk '{print $3}'`
--    NSS_MINOR_VERSION=`grep "NSS_VMINOR" lib/nss/nss.h | awk '{print $3}'`
--    NSS_PATCH_VERSION=`grep "NSS_VPATCH" lib/nss/nss.h | awk '{print $3}'`
--    PREFIX="$out"
--
--    mkdir -p $out/lib/pkgconfig
--    sed -e "s,%prefix%,$PREFIX," \
--        -e "s,%exec_prefix%,$PREFIX," \
--        -e "s,%libdir%,$PREFIX/lib64," \
--        -e "s,%includedir%,$dev/include/nss," \
--        -e "s,%NSS_VERSION%,$NSS_MAJOR_VERSION.$NSS_MINOR_VERSION.$NSS_PATCH_VERSION,g" \
--        -e "s,%NSPR_VERSION%,4.16,g" \
--        pkg/pkg-config/nss.pc.in > $out/lib/pkgconfig/nss.pc
--    chmod 0644 $out/lib/pkgconfig/nss.pc
--
--    sed -e "s,@prefix@,$PREFIX," \
--        -e "s,@MOD_MAJOR_VERSION@,$NSS_MAJOR_VERSION," \
--        -e "s,@MOD_MINOR_VERSION@,$NSS_MINOR_VERSION," \
--        -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
--        pkg/pkg-config/nss-config.in > $out/bin/nss-config
--    chmod 0755 $out/bin/nss-config
--  '';
--
--  postFixup =
--    let
--      isCross = stdenv.hostPlatform != stdenv.buildPlatform;
--      nss = if isCross then buildPackages.nss.tools else "$out";
--    in
--    (lib.optionalString enableFIPS (''
--      for libname in freebl3 nssdbm3 softokn3
--      do libfile="$out/lib/lib$libname${stdenv.hostPlatform.extensions.sharedLibrary}"'' +
--    (if stdenv.isDarwin
--    then ''
--      DYLD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
--    '' else ''
--      LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
--    '') + ''
--          ${nss}/bin/shlibsign -v -i "$libfile"
--      done
--    '')) +
--    ''
--      moveToOutput bin "$tools"
--      moveToOutput bin/nss-config "$dev"
--      moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
--      rm -f "$out"/lib/*.a
--
--      runHook postInstall
--    '';
--
--  meta = with lib; {
--    homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
--    description = "A set of libraries for development of security-enabled client and server applications";
--    maintainers = with maintainers; [ ];
--    license = licenses.mpl20;
--    platforms = platforms.all;
--  };
 -}
+-
+-(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_5" "llvm_10" ])
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d8a81bbaefa..d7b3cdcc4c1a 100644
+index d7b3cdcc4c1a..12b5fce87cdf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18666,9 +18666,6 @@ with pkgs;
-   nss = lowPrio (callPackage ../development/libraries/nss { });
-   nssTools = nss.tools;
+@@ -12678,16 +12678,6 @@ with pkgs;
+     inherit (darwin) apple_sdk;
+   };
  
--  # required for stable thunderbird and firefox-esr-78
--  nss_3_53 = lowPrio (callPackage ../development/libraries/nss/3.53.nix { });
--
-   nss_wrapper = callPackage ../development/libraries/nss_wrapper { };
+-  # Because rustc-1.46.0 enables static PIE by default for
+-  # `x86_64-unknown-linux-musl` this release will suffer from:
+-  #
+-  # https://github.com/NixOS/nixpkgs/issues/94228
+-  #
+-  # So this commit doesn't remove the 1.45.2 release.
+-  rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+-    llvm_10 = llvmPackages_10.libllvm;
+-  };
+   rust_1_55 = callPackage ../development/compilers/rust/1_55.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
+     llvm_12 = llvmPackages_12.libllvm;
+@@ -12698,7 +12688,6 @@ with pkgs;
+   mrustc-minicargo = callPackage ../development/compilers/mrustc/minicargo.nix { };
+   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
  
-   nsss = skawarePackages.nsss;
+-  rustPackages_1_45 = rust_1_45.packages.stable;
+   rustPackages_1_55 = rust_1_55.packages.stable;
+   rustPackages = rustPackages_1_55;
+ 
