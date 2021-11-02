@@ -1,35 +1,31 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixFlakes: change from nixUnstable to nix_2_4
-Date: Tue, 02 Nov 2021 01:26:02 +0000
-Message-ID: <144176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixFlakes: change from nixUnstable to nix_2_4
+Date: Tue, 02 Nov 2021 01:26:03 +0000
+Message-ID: <144176.patch.c72eca350e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <144176@nixpkgs.nixlore.dev>
+References: <144176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144176/commits/c72eca350e8a295a595939e9ee2f286c15482d75
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-nixFlakes points to nixUnstable, which changed from 2.4 to 2.5 recently. Both these versions support flakes, but 2.4 is more stable, so it seems to me like tracking 2.4 would make the most sense.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144176
-base-commit: 1380230a378043ecd55c3d50a0bfa1f401d80efc
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fc822f809e5a..8f3da9f6c9b2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -586,7 +586,7 @@ mapAliases ({
+   nginxUnstable = nginxMainline; # added 2018-04-25
+   nilfs_utils = nilfs-utils; # added 2018-04-25
+   nix-review = nixpkgs-review; # added 2019-12-22
+-  nixFlakes = nixUnstable; # added 2021-05-21
++  nixFlakes = nix_2_4; # added 2021-05-21
+   nmap_graphical = nmap-graphical;  # added 2017-01-19
+   nmap-unfree = nmap; # added 2021-04-06
+   nologin = shadow; # added 2018-04-25
