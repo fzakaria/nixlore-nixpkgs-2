@@ -1,29 +1,15 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ArchiSteamFarm Out-of-date: 4.3.1.0 -> 5.1.5.2
-Date: Tue, 02 Nov 2021 02:25:21 +0000
-Message-ID: <144183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin aiounifi to v28
+Date: Tue, 02 Nov 2021 02:31:18 +0000
+Message-ID: <144119.c957042695@nixpkgs.nixlore.dev>
+In-Reply-To: <144119@nixpkgs.nixlore.dev>
+References: <144119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144183
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144119#issuecomment-957042695
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-current version: 4.3.1.0
-desired version: 5.1.5.2
-
-###### Notify maintainers
-maintainers: @SuperSandro2000 
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/144183
+I have the same, without the patches, and I'm building it through `nixos-rebuild build`.  I added a trace in `useComponent`, and unifi component isn't used. just enabled autoExtraComponents, and it works, even though that option is default true and nothing else affects it?
