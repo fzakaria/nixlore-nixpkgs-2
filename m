@@ -1,31 +1,30 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nix-plugins: pin to nix_2_3
-Date: Tue, 02 Nov 2021 07:00:55 +0000
-Message-ID: <144197.patch.d42768c8a82a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python3Packages.pythonix: pin to nix_2_3
+Date: Tue, 02 Nov 2021 07:00:56 +0000
+Message-ID: <144197.patch.797e7d839369@nixpkgs.nixlore.dev>
 In-Reply-To: <144197@nixpkgs.nixlore.dev>
 References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/d42768c8a82a40f740bcbecc6cbded1ec0af4a84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197/commits/797e7d839369985867c13a1091a55f1548a35d8d
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 035c937afc88..7b3731e3f72a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18661,7 +18661,7 @@ with pkgs;
-   nghttp2 = callPackage ../development/libraries/nghttp2 { };
-   libnghttp2 = nghttp2.lib;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e38e93e1dc1d..b2cb8b9f631e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7492,6 +7492,7 @@ in {
+   };
  
--  nix-plugins = callPackage ../development/libraries/nix-plugins {};
-+  nix-plugins = callPackage ../development/libraries/nix-plugins { nix = nix_2_3; };
- 
-   nika-fonts = callPackage ../data/fonts/nika-fonts { };
+   pythonix = callPackage ../development/python-modules/pythonix {
++    nix = pkgs.nix_2_3;
+     meson = pkgs.meson.override { python3 = self.python; };
+   };
  
