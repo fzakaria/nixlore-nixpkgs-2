@@ -1,45 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.pytest-astropy: fix build
-Date: Tue, 02 Nov 2021 19:44:44 +0000
-Message-ID: <144276.patch.e1f76eeb6464@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.sunpy: 3.0.2 -> 3.1.0
+Date: Tue, 02 Nov 2021 19:44:45 +0000
+Message-ID: <144276.patch.7c6bf2334f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <144276@nixpkgs.nixlore.dev>
 References: <144276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144276/commits/e1f76eeb6464a21731f05ec2681dd561c5f67efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144276/commits/7c6bf2334f1d7e9c0e2ddf7aa42b9730632fea9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-astropy/default.nix            | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../python-modules/sunpy/default.nix           | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-astropy/default.nix b/pkgs/development/python-modules/pytest-astropy/default.nix
-index 02b521fff4de..9a3f46d476c2 100644
---- a/pkgs/development/python-modules/pytest-astropy/default.nix
-+++ b/pkgs/development/python-modules/pytest-astropy/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
+index 943bbd22c7fb..8101986f854f 100644
+--- a/pkgs/development/python-modules/sunpy/default.nix
++++ b/pkgs/development/python-modules/sunpy/default.nix
+@@ -31,12 +31,12 @@
+ 
  buildPythonPackage rec {
-   pname = "pytest-astropy";
-   version = "0.9.0";
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+   pname = "sunpy";
+-  version = "3.0.2";
++  version = "3.1.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
-@@ -43,11 +43,8 @@ buildPythonPackage rec {
-     pytest-remotedata
+-    sha256 = "5dcd2c5cbf2f419da00abde00798d067b515c2f082ce63f4fbe1de47682c1c41";
++    sha256 = "sha256-0DF+/lQpsQKO5omBKJAe3gBjQ6QQb50IdRSacIRL/JA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -86,6 +86,20 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     "sunpy/io/special/asdf/schemas/sunpy.org/sunpy/coordinates/frames/helioprojective-1.0.0.yaml"
+     "sunpy/io/special/asdf/schemas/sunpy.org/sunpy/coordinates/frames/heliocentric-1.0.0.yaml"
++    # requires mpl-animators package
++    "sunpy/map/tests/test_compositemap.py"
++    "sunpy/map/tests/test_mapbase.py"
++    "sunpy/map/tests/test_mapsequence.py"
++    "sunpy/map/tests/test_plotting.py"
++    "sunpy/map/tests/test_reproject_to.py"
++    "sunpy/net/tests/test_helioviewer.py"
++    "sunpy/timeseries/tests/test_timeseriesbase.py"
++    "sunpy/visualization/animator/tests/test_basefuncanimator.py"
++    "sunpy/visualization/animator/tests/test_mapsequenceanimator.py"
++    "sunpy/visualization/animator/tests/test_wcs.py"
++    "sunpy/visualization/colormaps/tests/test_cm.py"
++    # requires cdflib package
++    "sunpy/timeseries/tests/test_timeseries_factory.py"
    ];
  
--  # pytest-astropy is a meta package and has no tests
--  #doCheck = false;
--  checkPhase = ''
--    # 'doCheck = false;' still invokes the pytestCheckPhase which makes the build fail
--  '';
-+  # pytest-astropy is a meta package that only propagates requirements
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "Meta-package containing dependencies for testing";
+   pytestFlagsArray = [
