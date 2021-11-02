@@ -1,128 +1,69 @@
 From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/hadoop: replace enable = mkoption bools with mkEnableOption
-Date: Tue, 02 Nov 2021 13:16:53 +0000
-Message-ID: <144239.patch.42e14ff69ff5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/hadoop: release notes
+Date: Tue, 02 Nov 2021 13:16:54 +0000
+Message-ID: <144239.patch.0bd4b60a42a8@nixpkgs.nixlore.dev>
 In-Reply-To: <144239@nixpkgs.nixlore.dev>
 References: <144239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239/commits/42e14ff69ff52c74f5ccbb37b7954ef4dea7bf5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239/commits/0bd4b60a42a84dab321ee6ca61ff3bcf2d27e9fd
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/cluster/hadoop/hdfs.nix  | 40 +++----------------
- .../modules/services/cluster/hadoop/yarn.nix  | 16 +-------
- 2 files changed, 7 insertions(+), 49 deletions(-)
+ .../from_md/release-notes/rl-2111.section.xml | 23 +++++++++++++++++++
+ .../manual/release-notes/rl-2111.section.md   |  5 ++++
+ 2 files changed, 28 insertions(+)
 
-diff --git a/nixos/modules/services/cluster/hadoop/hdfs.nix b/nixos/modules/services/cluster/hadoop/hdfs.nix
-index e2cd8bc6fbaa..52f951a6c5f4 100644
---- a/nixos/modules/services/cluster/hadoop/hdfs.nix
-+++ b/nixos/modules/services/cluster/hadoop/hdfs.nix
-@@ -17,13 +17,7 @@ in
- {
-   options.services.hadoop.hdfs = {
-     namenode = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the HDFS NameNode
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the HDFS NameNode";
-       formatOnInit = mkOption {
-         type = types.bool;
-         default = false;
-@@ -43,13 +37,7 @@ in
-       };
-     };
-     datanode = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the HDFS DataNode
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the HDFS DataNode";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -60,13 +48,7 @@ in
-       };
-     };
-     journalnode = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the HDFS JournalNode
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the HDFS JournalNode";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -77,23 +59,11 @@ in
-       };
-     };
-     zkfc = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the HDFS ZooKeeper failover controller
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the HDFS ZooKeeper failover controller";
-       inherit restartIfChanged;
-     };
-     httpfs = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the HDFS httpfs failover controller
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the HDFS HTTPfs server";
-       tempPath = mkOption {
-         type = types.path;
-         default = "/tmp/hadoop/httpfs";
-diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
-index b6d4dbe25c03..37c26ea10f76 100644
---- a/nixos/modules/services/cluster/hadoop/yarn.nix
-+++ b/nixos/modules/services/cluster/hadoop/yarn.nix
-@@ -17,13 +17,7 @@ in
- {
-   options.services.hadoop.yarn = {
-     resourcemanager = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the Hadoop YARN ResourceManager
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the Hadoop YARN ResourceManager";
-       inherit restartIfChanged;
-       openFirewall = mkOption {
-         type = types.bool;
-@@ -34,13 +28,7 @@ in
-       };
-     };
-     nodemanager = {
--      enable = mkOption {
--        type = types.bool;
--        default = false;
--        description = ''
--          Whether to run the Hadoop YARN NodeManager
--        '';
--      };
-+      enable = mkEnableOption "Whether to run the Hadoop YARN NodeManager";
-       inherit restartIfChanged;
-       addBinBash = mkOption {
-         type = types.bool;
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 4a134e42a0f9..2692415174c5 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+@@ -50,6 +50,29 @@
+           guide</link> is available.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          Improvements have been made to the Hadoop module and package:
++        </para>
++        <itemizedlist spacing="compact">
++          <listitem>
++            <para>
++              HDFS and YARN now support production-ready highly
++              available deployments with automatic failover.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              Hadoop now defaults to Hadoop 3, updated from 2.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              JournalNode, ZKFS and HTTPFS services have been added.
++            </para>
++          </listitem>
++        </itemizedlist>
++      </listitem>
+       <listitem>
+         <para>
+           Activation scripts can now opt int to be run when running
+diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
+index 1e815616f201..04566980c30d 100644
+--- a/nixos/doc/manual/release-notes/rl-2111.section.md
++++ b/nixos/doc/manual/release-notes/rl-2111.section.md
+@@ -18,6 +18,11 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - spark now defaults to spark 3, updated from 2. A [migration guide](https://spark.apache.org/docs/latest/core-migration-guide.html#upgrading-from-core-24-to-30) is available.
+ 
++- Improvements have been made to the Hadoop module and package:
++  - HDFS and YARN now support production-ready highly available deployments with automatic failover.
++  - Hadoop now defaults to Hadoop 3, updated from 2.
++  - JournalNode, ZKFS and HTTPFS services have been added.
++
+ - Activation scripts can now opt int to be run when running `nixos-rebuild dry-activate` and detect the dry activation by reading `$NIXOS_ACTION`.
+   This allows activation scripts to output what they would change if the activation was really run.
+   The users/modules activation script supports this and outputs some of is actions.
