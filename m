@@ -1,15 +1,41 @@
-From: "endorama" <endorama@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] Merge pull request #141560 from kanashimia/lowdown-0.9.2-backport
-Date: Wed, 03 Nov 2021 17:52:51 +0000
-Message-ID: <144499.patch.170a9678c78e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] linux-libre: unbreak
+Date: Wed, 03 Nov 2021 17:52:52 +0000
+Message-ID: <144499.patch.f1e8a51254b1@nixpkgs.nixlore.dev>
 In-Reply-To: <144499@nixpkgs.nixlore.dev>
 References: <144499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144499/commits/170a9678c78ebe3dc0eaab909888abdc020c0780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144499/commits/f1e8a51254b159d9edf07dacbe7e6388f08833d1
 X-GitHub-Login: endorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 170a9678c78ebe3dc0eaab909888abdc020c0780 is a merge and has no patch of its own.]
+(cherry picked from commit a8498f08bf29c129d91978aaedf60877f0047553)
+---
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index d8d9edcf4af7..8ee8c663b3b5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -16,7 +16,7 @@ let
+ 
+ in linux.override {
+   argsOverride = {
+-    modDirVersion = "${linux.modDirVersion}-gnu";
++    modDirVersion = "${linux.modDirVersion}-gnu1";
+     isLibre = true;
+ 
+     src = stdenv.mkDerivation {
+@@ -35,8 +35,6 @@ in linux.override {
+       '';
+     };
+ 
+-    extraMeta.broken = true;
+-
+     passthru.updateScript = ./update-libre.sh;
+ 
+     maintainers = [ lib.maintainers.qyliss ];
