@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iptstate: 2.2.6 -> 2.2.7
-Date: Wed, 03 Nov 2021 05:36:13 +0000
-Message-ID: <144348.patch.fc04ef07be15@nixpkgs.nixlore.dev>
-In-Reply-To: <144348@nixpkgs.nixlore.dev>
-References: <144348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 93.0 -> 94.0 [High security fixes]
+Date: Wed, 03 Nov 2021 05:37:10 +0000
+Message-ID: <144349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144348/commits/fc04ef07be15e2d4257143b289cad5032c8b43ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144349
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iptstate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/iptstate/default.nix b/pkgs/os-specific/linux/iptstate/default.nix
-index 94693f1559e5..4e3693aba6f1 100644
---- a/pkgs/os-specific/linux/iptstate/default.nix
-+++ b/pkgs/os-specific/linux/iptstate/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iptstate";
--  version = "2.2.6";
-+  version = "2.2.7";
- 
-   src = fetchurl {
-     url = "https://github.com/jaymzh/iptstate/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "bef8eb67a4533e53079f397b71e91dd34da23f8cbd65cb2d5b67cb907b00c068";
-+    sha256 = "sha256-iW3wYCiFRWomMfeV1jT8ITEeUF+MkQNI5jEoYPIJeVU=";
-   };
- 
-   buildInputs = [ libnetfilter_conntrack ncurses ];
+- High security fixes.
+- Other updates and fixes.
+
+https://www.mozilla.org/en-US/firefox/94.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2021-48/
+
+Related: #144219
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144349
+base-commit: 80d32401eec6dae300aa5225e8e96b617044a45b
