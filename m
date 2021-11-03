@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnatcoll-core: 21.0.0 -> 22.0.0
-Date: Wed, 03 Nov 2021 09:27:31 +0000
-Message-ID: <144341.c958776965@nixpkgs.nixlore.dev>
-In-Reply-To: <144341@nixpkgs.nixlore.dev>
-References: <144341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [21.05] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0esr -> 91.3.0esr; firefox-esr-78: mark insecure; firefox-esr: redirect to firefox-esr-91]
+Date: Wed, 03 Nov 2021 09:28:29 +0000
+Message-ID: <144296.c958777637@nixpkgs.nixlore.dev>
+In-Reply-To: <144296@nixpkgs.nixlore.dev>
+References: <144296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144341#issuecomment-958776965
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296#issuecomment-958777637
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #144108.
+`firefox-esr` works for me as committed.
