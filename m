@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 03 Nov 2021 23:00:44 +0000
-Message-ID: <144197.c960266221@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant: 2021.10.7 -> 2021.11.0
+Date: Wed, 03 Nov 2021 23:05:26 +0000
+Message-ID: <144540.merged.1635980726@nixpkgs.nixlore.dev>
+In-Reply-To: <144540@nixpkgs.nixlore.dev>
+References: <144540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-960266221
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144540
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fixing the lib tests, but it's going to be a journey
+Merged into master as 288f4238fbd104e4bc9268bb75d1cd375345a3e2.
