@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: Add passthru.tests.version
-Date: Wed, 03 Nov 2021 10:05:17 +0000
-Message-ID: <144088.merged.1635933917@nixpkgs.nixlore.dev>
-In-Reply-To: <144088@nixpkgs.nixlore.dev>
-References: <144088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 5.9.1 -> 5.9.3
+Date: Wed, 03 Nov 2021 10:05:33 +0000
+Message-ID: <144315.merged.1635933933@nixpkgs.nixlore.dev>
+In-Reply-To: <144315@nixpkgs.nixlore.dev>
+References: <144315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144088
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144315
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5588b702e5ada901d1982343271ccffc55b9da86.
+Merged into master as 8cafc548457ffac57e413e3b516f54021956232a.
