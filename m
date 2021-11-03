@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nwipe: 0.31 -> 0.32
-Date: Wed, 03 Nov 2021 19:30:58 +0000
-Message-ID: <144491.c959859797@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 19:31:46 +0000
+Message-ID: <144491.r797008356@nixpkgs.nixlore.dev>
 In-Reply-To: <144491@nixpkgs.nixlore.dev>
 References: <144491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144491#issuecomment-959859797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144491#pullrequestreview-797008356
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- nwipe
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
