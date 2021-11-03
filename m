@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10339 -> 9.0.10409
-Date: Wed, 03 Nov 2021 14:31:47 +0000
-Message-ID: <144413.c959256879@nixpkgs.nixlore.dev>
-In-Reply-To: <144413@nixpkgs.nixlore.dev>
-References: <144413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGit{Hub,Lab}: add meta.changelog
+Date: Wed, 03 Nov 2021 14:33:04 +0000
+Message-ID: <144141.c959261319@nixpkgs.nixlore.dev>
+In-Reply-To: <144141@nixpkgs.nixlore.dev>
+References: <144141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144413#issuecomment-959256879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144141#issuecomment-959261319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Please, consider documenting the `meta` output in the "fetches" chapter. I had no idea this was even a thing.
 
-  16 packages built:
-
-- python38Packages.ailment
-- python38Packages.angr
-- python38Packages.angrcli
-- python38Packages.angrop
-- python38Packages.archinfo
-- python38Packages.claripy
-- python38Packages.cle
-- python38Packages.pyvex
-- python39Packages.ailment
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.archinfo
-- python39Packages.claripy
-- python39Packages.cle
-- python39Packages.pyvex
+That would encourage people to add more occurrences of this which I am against. As hexa- already wrote using inherit is pretty bad for the review experience and copying URLs together is just annoying. If I have a direct link to the source I usually do more research myself to give better review comments. If there is no such link I put the extra work on the contributor.
