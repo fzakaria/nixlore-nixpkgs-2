@@ -1,19 +1,19 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.76.0 -> 0.85.0
-Date: Wed, 03 Nov 2021 22:12:31 +0000
-Message-ID: <144546.r797156231@nixpkgs.nixlore.dev>
-In-Reply-To: <144546@nixpkgs.nixlore.dev>
-References: <144546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-emoji-blob-bin: 2019-06-14-Emoji-12 -> 14.0.1
+Date: Wed, 03 Nov 2021 22:15:04 +0000
+Message-ID: <144550.c960225595@nixpkgs.nixlore.dev>
+In-Reply-To: <144550@nixpkgs.nixlore.dev>
+References: <144550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144546#pullrequestreview-797156231
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144550#issuecomment-960225595
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thank you.
+  1 package built:
 
-Reviewed-by: pimeys <pimeys@users.noreply.github.com>
+- noto-fonts-emoji-blob-bin
