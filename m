@@ -1,15 +1,21 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py3c: 1.3.1 -> 1.4
-Date: Wed, 03 Nov 2021 23:34:00 +0000
-Message-ID: <144555.merged.1635982440@nixpkgs.nixlore.dev>
-In-Reply-To: <144555@nixpkgs.nixlore.dev>
-References: <144555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 23:44:26 +0000
+Message-ID: <144197.c960298865@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144555
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-960298865
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457162595b91b62ce0203024fe1382c037536309.
+I really don't understand the last remaining error. To reproduce:
+
+```
+$ nix-build pkgs/top-level/release.nix -A tarball.nixpkgs-basic-release-checks 
+```
+
+Help wanted.
