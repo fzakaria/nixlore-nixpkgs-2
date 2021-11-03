@@ -1,8 +1,8 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Wed, 03 Nov 2021 19:41:59 +0000
-Message-ID: <142602.closed.1635968519@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 19:42:02 +0000
+Message-ID: <142602.reopened.1635968522@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
