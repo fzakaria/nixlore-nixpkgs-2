@@ -1,19 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.3.1.0 -> 5.1.5.3, use buildDotnetModule
-Date: Wed, 03 Nov 2021 21:45:22 +0000
-Message-ID: <144424.c960147862@nixpkgs.nixlore.dev>
-In-Reply-To: <144424@nixpkgs.nixlore.dev>
-References: <144424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-emoji: 2.028 -> 2.034
+Date: Wed, 03 Nov 2021 21:47:17 +0000
+Message-ID: <144298.rc742362872@nixpkgs.nixlore.dev>
+In-Reply-To: <144298.patch.748543bfd773@nixpkgs.nixlore.dev>
+References: <144298@nixpkgs.nixlore.dev> <144298.patch.748543bfd773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144424#issuecomment-960147862
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144298#discussion_r742362872
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like I've accidentally pushed an old version of this commit, which uses an outdated release. It's now actually using the latest version, and also running unit tests :)
+> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+> @@ -110,12 +110,12 @@ in
+> [...]
+>    noto-fonts-emoji = let
+> -    version = "2.028";
+> +    version = "2.034";
+>      emojiPythonEnv =
+>        python3.withPackages (p: with p; [ fonttools nototools ]);
+>    in stdenv.mkDerivation {
+>      pname = "noto-fonts-emoji";
+> -    version = builtins.replaceStrings [ "_" ] [ "." ] version;
 
-> One question though, would it be possible to add an update script? ASF updates rater often, and it does not have a maintainer. Upstream is very hostile towards people using outdated versions of asf.
-
-That sounds like a good idea, I've included one :+1:
+The last time a version had an underscore in it was 20th Sept 2020 `2020-09-16-unicode13_1` so I guess this can be dropped. But is there any point defining the version in the let section anymore?
