@@ -1,29 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "dcbaker" <dcbaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerd-font-patcher: init at 2.1.0
-Date: Wed, 03 Nov 2021 16:42:14 +0000
-Message-ID: <142695.rc742134833@nixpkgs.nixlore.dev>
-In-Reply-To: <142695.rc735371020@nixpkgs.nixlore.dev>
-References: <142695@nixpkgs.nixlore.dev> <142695.rc735371020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update manuskript to 0.12, add desktop file
+Date: Wed, 03 Nov 2021 18:41:09 +0000
+Message-ID: <142710.rc742232655@nixpkgs.nixlore.dev>
+In-Reply-To: <142710.rc739788524@nixpkgs.nixlore.dev>
+References: <142710@nixpkgs.nixlore.dev> <142710.rc739788524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142695#discussion_r742134833
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142710#discussion_r742232655
+X-GitHub-Login: dcbaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nerd-font-patcher/default.nix b/pkgs/applications/misc/nerd-font-patcher/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/applications/editors/manuskript/default.nix b/pkgs/applications/editors/manuskript/default.nix
+> @@ -1,62 +1,73 @@
 > [...]
-> +
-> +  propagatedBuildInputs = with python3Packages; [ fontforge ];
-> +
-> +  format = "other";
-> +
-> +  patchPhase = ''
-> +    sed -i font-patcher \
-> +      -e 's,__dir__ + "/src,"'$out'/share/${pname},'
+> -    you questions to go deeper. While writing, keep track of notes
+> -    about every characters, plot, event, place in your story.
+> -
+> -    Develop complex characters and keep track of all useful infos.
+> -    Create intricate plots, linked to your characters, and use them to
+> -    outline your story. Organize your ideas about the world your
+> -    characters live in.
+> +    installPhase = ''
 
-I understand your point. From my perspective, I had a different feeling while writing the code, since pname is quite long.
-
-Do we have a coding standard, where we can define and discuss such preferences?
+@steveeJ: okay, done.
