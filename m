@@ -1,25 +1,29 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "GKasparov" <GKasparov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: fix file dialog crashes
-Date: Wed, 03 Nov 2021 10:34:05 +0000
-Message-ID: <142195.rc741806507@nixpkgs.nixlore.dev>
-In-Reply-To: <142195.rc731776476@nixpkgs.nixlore.dev>
-References: <142195@nixpkgs.nixlore.dev> <142195.rc731776476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] picom-next: init at vNext
+Date: Wed, 03 Nov 2021 14:56:02 +0000
+Message-ID: <142171.c959336454@nixpkgs.nixlore.dev>
+In-Reply-To: <142171@nixpkgs.nixlore.dev>
+References: <142171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142195#discussion_r741806507
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#issuecomment-959336454
+X-GitHub-Login: GKasparov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -14,7 +15,7 @@ mkDerivation rec {
->      sha256 = "2c86d66ae427bdcd16d706b982cedaa669a27340f7819fc97a8e2b24c709e74f";
->    };
->  
-> -  nativeBuildInputs = [ qmake qttools ];
-> +  nativeBuildInputs = [ qmake qttools wrapGAppsHook ];
+> An example on how to override the version directly from `pkgs/top-level/all-packages.nix` (can't link directly to GitHub link since this file is too big to GitHub to render it):
+> 
+> ```nix
+>   libgit2_0_27 = libgit2.overrideAttrs (oldAttrs: rec {
+>     version = "0.27.10";
+>     src = fetchFromGitHub {
+>       owner = "libgit2";
+>       repo = "libgit2";
+>       rev = "v${version}";
+>       sha256 = "09jz2fzv0zl5058s0g1cpnw87a2rgg8wnjwlygi18i2n9nn6m0ad";
+>     };
+>   });
+> ```
 
-Sorry for the late response. No, I'm not running GNOME, but bspwm without a DE.
-Do you think the crashes I'm experiencing are just because I'm just missing some library on my system?
-Other applications (Qt and GTK) can launch file dialogs just fine...
+I've changed it to your suggestion, adding picom-next overrided with the next branch. Another way could be using the vNext tag rather than current committs, but I don't see the benefit in that
