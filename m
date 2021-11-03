@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark: 6.3 -> 6.4
-Date: Wed, 03 Nov 2021 13:42:18 +0000
-Message-ID: <144450.patch.21d8230c7748@nixpkgs.nixlore.dev>
-In-Reply-To: <144450@nixpkgs.nixlore.dev>
-References: <144450@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
+Date: Wed, 03 Nov 2021 13:43:02 +0000
+Message-ID: <144434.rc741950285@nixpkgs.nixlore.dev>
+In-Reply-To: <144434.rc741923942@nixpkgs.nixlore.dev>
+References: <144434@nixpkgs.nixlore.dev> <144434.rc741923942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144450/commits/21d8230c7748a6c8afb4bd3f936489e9befbb43a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r741950285
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -13,37 +13,36 @@
+> [...]
+>      fetchSubmodules = true;
+>    };
+>  
+>    postPatch = ''
+>      rm -r lib/fribidi lib/harfbuzz
+> +
+> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
+> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
 
-diff --git a/pkgs/tools/text/mark/default.nix b/pkgs/tools/text/mark/default.nix
-index b7a4537addaf..229be7448c52 100644
---- a/pkgs/tools/text/mark/default.nix
-+++ b/pkgs/tools/text/mark/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mark";
--  version = "6.3";
-+  version = "6.4";
- 
-   src = fetchFromGitHub {
-     owner  = "kovetskiy";
-     repo   = "mark";
-     rev    = version;
--    sha256 = "sha256-HKP8ZYhYDJizZ91q4MRwS00YIMvgB6EJ3au5rMg02hg=";
-+    sha256 = "sha256-Ti7qxNb+7S67bXdvEWPyi/v/OAsAI4pd41dlF7GFjjo=";
-   };
- 
-   vendorSha256 = "sha256-y3Q8UebNbLy1jmxUC37mv+2l8dCU3b/Fk8XHn5u57p0=";
+I hope `Depends.cmake` will be fixed in upstream anyway.
