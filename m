@@ -1,32 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lxd-image-server: init at 0.0.4
-Date: Wed, 03 Nov 2021 13:13:48 +0000
-Message-ID: <144174.rc741922906@nixpkgs.nixlore.dev>
-In-Reply-To: <144174.rc741854446@nixpkgs.nixlore.dev>
-References: <144174@nixpkgs.nixlore.dev> <144174.rc741854446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
+Date: Wed, 03 Nov 2021 13:15:04 +0000
+Message-ID: <144434.rc741923942@nixpkgs.nixlore.dev>
+In-Reply-To: <144434.patch.0d83270c4693@nixpkgs.nixlore.dev>
+References: <144434@nixpkgs.nixlore.dev> <144434.patch.0d83270c4693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174#discussion_r741922906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r741923942
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
-> @@ -0,0 +1,142 @@
+> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+> @@ -13,37 +13,36 @@
 > [...]
+>      fetchSubmodules = true;
+>    };
+>  
+>    postPatch = ''
+>      rm -r lib/fribidi lib/harfbuzz
 > +
-> +          ${pkgs.lxd-image-server}/bin/lxd-image-server init
-> +        '';
-> +
-> +        serviceConfig = {
-> +          User = "lxd-image-server";
-> +          Group = cfg.group;
-> +          PermissionsStartOnly = true;
+> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
+> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
 
-> tmpfiles "d" directive wants to cleanup the directory aswell... not sure if that's what i want
-
-`tempfiles.d` does not want to cleanup a directory unless you pass it a cleanup argument.
-
-
-Running a script as `root` is seldom needed. When there was a convenient option (`PermissionsStartOnly = true;`) almost **every single** NixOS module used it, even when there was absolutely no need to. Forcing developers to think and learn the proper way to do things seems like a good idea to me in exchange for 1 in 100 modules needing an inconvenient use of `ExecStartPre = "+" + (pkgs.writeScript "init.sh" "code to run as root")`. Additionally, `ExecStartPre` takes a list so you can combine `root` and non `root` scripts. Note that in your implementation you bunched everything together to run as `root`. See how convenient that was?
+Can we use substituteInPlace?
