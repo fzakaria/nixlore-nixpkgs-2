@@ -1,25 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 03 Nov 2021 23:48:33 +0000
-Message-ID: <144197.c960300367@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: CMake incorrect absolute include/lib paths tracking issue
+Date: Wed, 03 Nov 2021 23:53:47 +0000
+Message-ID: <144170.c960302417@nixpkgs.nixlore.dev>
+In-Reply-To: <144170@nixpkgs.nixlore.dev>
+References: <144170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-960300367
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-960302417
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really don't understand the last remaining error. To reproduce:
-> 
-> ```
-> $ nix-build pkgs/top-level/release.nix -A tarball.nixpkgs-basic-release-checks 
-> ```
-> 
-> Help wanted.
+I also found a similar issue in paths in `.cmake` files:
 
-Those seems the path validation errors that I was getting before.
+https://github.com/NixOS/nixpkgs/pull/144561#issuecomment-960296043
 
-CC @edolstra.
+* [`bpp-seq`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-seq/default.nix#L22-L28)
+* [`bpp-core`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-core/default.nix#L19-L25)
+* [`bpp-phyl`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-phyl/default.nix#L23-L24)
+* [`bpp-popgen`](https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-popgen/default.nix#L22-L28)
+
+I added these to the issue description.
