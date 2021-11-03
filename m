@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mattermost-desktop: 4.6.2 -> 5.0.3
-Date: Wed, 03 Nov 2021 09:57:07 +0000
-Message-ID: <144266.rc741769024@nixpkgs.nixlore.dev>
-In-Reply-To: <144266.patch.f13b40ab4eec@nixpkgs.nixlore.dev>
-References: <144266@nixpkgs.nixlore.dev> <144266.patch.f13b40ab4eec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma: 3.2.0 -> 3.4.0
+Date: Wed, 03 Nov 2021 09:59:23 +0000
+Message-ID: <144268.rc741771166@nixpkgs.nixlore.dev>
+In-Reply-To: <144268.patch.db3faeea8ee8@nixpkgs.nixlore.dev>
+References: <144268@nixpkgs.nixlore.dev> <144268.patch.db3faeea8ee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144266#discussion_r741769024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144268#discussion_r741771166
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-> @@ -1,105 +1,90 @@
+> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+> @@ -298,24 +298,22 @@ let
 > [...]
->            url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-ia32.tar.gz";
-> -          sha256 = "04jv9hkmkh0jipv0fjdprnp5kmkjvf3c0fah6ysi21wmnmp5ab3m";
-> +          sha256 = "0y48yd0qxkcz3vv62m9qg2qmji563nbpb17lragk1ykxvj32373g";
->          }
-> -      else
-> -        throw "Mattermost-Desktop is not currently supported on ${stdenv.hostPlatform.system}";
-> +    else
-> +      throw "Mattermost-Desktop is not currently supported on ${stdenv.hostPlatform.system}";
+> -          version = "3.2.0-34.afdab2f10860244038c4e32458134112852d4dad";
+> -          src = fetchurl {
+> -            url = "https://registry.npmjs.org/@prisma/engines/-/engines-3.2.0-34.afdab2f10860244038c4e32458134112852d4dad.tgz";
+> -            sha512 = "sha512-MiZORXXsGORXTF9RqqKIlN/2ohkaxAWTsS7qxDJTy5ThTYLrXSmzxTSohM4qN/AI616B+o5WV7XTBhjlPKSufg==";
+> -          };
+> -        }
+> -      ];
+> +      dependencies = [rec {
 
-Maybe we could use a set instead of an if else chain.
+```suggestion
+      dependencies = [ rec {
+```
