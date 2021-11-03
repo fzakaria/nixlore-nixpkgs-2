@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbtools: 0.9.4 -> 1.0.0
-Date: Wed, 03 Nov 2021 14:31:40 +0000
-Message-ID: <144459.patch.666e1579cc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <144459@nixpkgs.nixlore.dev>
-References: <144459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10339 -> 9.0.10409
+Date: Wed, 03 Nov 2021 14:31:47 +0000
+Message-ID: <144413.c959256879@nixpkgs.nixlore.dev>
+In-Reply-To: <144413@nixpkgs.nixlore.dev>
+References: <144413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144459/commits/666e1579cc4c946292d45d52aeca3a68ebfcd773
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144413#issuecomment-959256879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mdbtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 144413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/mdbtools/default.nix b/pkgs/tools/misc/mdbtools/default.nix
-index 7eb57863575f..b03ac6c785fe 100644
---- a/pkgs/tools/misc/mdbtools/default.nix
-+++ b/pkgs/tools/misc/mdbtools/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mdbtools";
--  version = "0.9.4";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mdbtools";
-     repo = "mdbtools";
-     rev = "v${version}";
--    sha256 = "sha256-Hnub8h0a3qx5cxVn1tp/IVbz9aORjGGWizD3Z4rPl2s=";
-+    sha256 = "sha256-e9rgTWu8cwuccpp/wAfas1ZeQPTpGcgE6YjLz7KRnhw=";
-   };
- 
-   configureFlags = [ "--disable-scrollkeeper" ];
+  16 packages built:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrcli
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
