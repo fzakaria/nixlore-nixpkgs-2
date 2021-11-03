@@ -1,36 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.pyvex: 9.0.10339 -> 9.0.10409
-Date: Wed, 03 Nov 2021 10:35:27 +0000
-Message-ID: <144413.patch.c79765456fac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.claripy: 9.0.10339 -> 9.0.10409
+Date: Wed, 03 Nov 2021 10:35:28 +0000
+Message-ID: <144413.patch.d77aade7bb85@nixpkgs.nixlore.dev>
 In-Reply-To: <144413@nixpkgs.nixlore.dev>
 References: <144413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144413/commits/c79765456fac6f1b9089fe22303d2fe435d73fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144413/commits/d77aade7bb857438c45bc0998f61afba678f21ba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 20e5b7a53365..f4af5d4f21eb 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index 097ff92258d6..8bbb26925b4f 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.0.10339";
 +  version = "9.0.10409";
+   disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Rf3G5qFisb/rTRswqCCGJNjjFbjUhIgKgbbZwicUJDo=";
-+    sha256 = "sha256-PEUNfitkbc0d306JzvYlM1/qwiwjPznpLHM/Zt1dUd0=";
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-pi/XMVk50zVCW+MLP1Dsm5amJ55PHE4Ey4nIvhCwiwk=";
++    sha256 = "sha256-tDlxeSBPvSGLPmvflMywxTieE9AgjrPb0IxeMkhqXpU=";
    };
  
-   postPatch = lib.optionalString stdenv.isDarwin ''
+   # Use upstream z3 implementation
