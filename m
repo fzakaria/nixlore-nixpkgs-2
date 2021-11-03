@@ -1,17 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libstrophe: 0.10.1 -> 0.11.0
-Date: Wed, 03 Nov 2021 11:57:04 +0000
-Message-ID: <144423.r796438403@nixpkgs.nixlore.dev>
-In-Reply-To: <144423@nixpkgs.nixlore.dev>
-References: <144423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.3.1.0 -> 5.1.5.3, use buildDotnetModule
+Date: Wed, 03 Nov 2021 11:58:45 +0000
+Message-ID: <144424.r796439917@nixpkgs.nixlore.dev>
+In-Reply-To: <144424@nixpkgs.nixlore.dev>
+References: <144424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144423#pullrequestreview-796438403
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144424#pullrequestreview-796439917
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+LGTM
