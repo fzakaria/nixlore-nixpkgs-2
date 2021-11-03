@@ -1,59 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.spiderpy: 1.5.0 -> 1.7.1
-Date: Wed, 03 Nov 2021 21:29:22 +0000
-Message-ID: <144540.patch.61e029317c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.xknx: 0.18.9 -> 0.18.12
+Date: Wed, 03 Nov 2021 21:29:23 +0000
+Message-ID: <144540.patch.baae6b9448d0@nixpkgs.nixlore.dev>
 In-Reply-To: <144540@nixpkgs.nixlore.dev>
 References: <144540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144540/commits/61e029317c31cdaa05f9027035a47287fdcaf16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144540/commits/baae6b9448d042f439f2ca96761805cb52199731
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spiderpy/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spiderpy/default.nix b/pkgs/development/python-modules/spiderpy/default.nix
-index 166f821fb3ee..7970bbb84783 100644
---- a/pkgs/development/python-modules/spiderpy/default.nix
-+++ b/pkgs/development/python-modules/spiderpy/default.nix
-@@ -2,12 +2,14 @@
- , buildPythonPackage
- , isPy27
- , fetchFromGitHub
-+, poetry-core
- , requests
- }:
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 336d39e3c956..f28a5c6a72a6 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "spiderpy";
--  version = "1.5.0";
-+  version = "1.7.1";
-+  format = "pyproject";
+   pname = "xknx";
+-  version = "0.18.9";
++  version = "0.18.12";
+   disabled = pythonOlder "3.7";
  
-   disabled = isPy27;
- 
-@@ -15,14 +17,18 @@ buildPythonPackage rec {
-     owner = "peternijssen";
-     repo = "spiderpy";
+   src = fetchFromGitHub {
+     owner = "XKNX";
+     repo = pname;
      rev = version;
--    sha256 = "1nbfjqwiyyl7lhkb4rvickxiy9nwynr2sxr1hpyv0vm09h6q8hsc";
-+    sha256 = "sha256-gQ/Y5c8+aSvoJzXI6eQ9rk0xDPxpi0xgO3xBKR+vVrY=";
+-    sha256 = "1dw1dqhd790wsa6v7bpcv921zf1y544ry7drwcfdcmprsm7hs42j";
++    sha256 = "sha256-Wk6+IRIGMaOPOEVEyzalBKyK88Y2yfKKo6T0fKxeOOE=";
    };
  
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
    propagatedBuildInputs = [
-     requests
-   ];
- 
--  # no unit tests implemented
-+  # tests don't mock remote resources
-   doCheck = false;
- 
-   pythonImportsCheck = [ "spiderpy.spiderapi" ];
