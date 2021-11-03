@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ricochet" <ricochet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.70.0 -> 0.71.0
-Date: Wed, 03 Nov 2021 01:47:47 +0000
-Message-ID: <144325.patch.4a49d5f72cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <144325@nixpkgs.nixlore.dev>
-References: <144325@nixpkgs.nixlore.dev>
+Subject: kube3d missing arm platforms
+Date: Wed, 03 Nov 2021 01:50:14 +0000
+Message-ID: <144326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144325/commits/4a49d5f72cd3cdddca80311020f731241452ab2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144326
+X-GitHub-Login: ricochet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
+k3d creates containerized k3s clusters. This means, that you can spin up a multi-node k3s cluster on a single machine using docker.
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 80e091845ce2..c7b459cb2b6c 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.70.0";
-+  version = "0.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-wBDG6um7HCFAEyiubnkCxg91sQ6HX0CTpYItwVkMx28=";
-+    sha256 = "sha256-tXsMBry7KtzIhKFOjx30YhyXo2T+oA2RiKf1Yr2uWOI=";
-   };
- 
--  vendorSha256 = "sha256-cUo+tcHhnbJbn3HS/I8lnkvfv+6+htIs1dMtKuEArQg=";
-+  vendorSha256 = "sha256-6egcoQEUe9OU5k0m8GVMU3EMStA9ICE7GiBSOj0olmY=";
- 
-   doCheck = false;
- 
+This package already exists in nix but is missing arm and darwin platforms.
+
+Rancher does support darwin and arm as a target: https://github.com/rancher/k3d/releases/tag/v5.0.3
+
+- k3d-darwin-amd64
+- k3d-linux-arm64
+
+https://github.com/NixOS/nixpkgs/blob/a0dbe47318bbab7559ffbfa7c4872a517833409f/pkgs/applications/networking/cluster/kube3d/default.nix
+
+Missing:
+
+- [ ] aarch64-linux
+- [ ] x86_64-darwin
+- [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144326
