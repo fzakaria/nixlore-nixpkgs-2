@@ -1,38 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pico-sdk: 1.2.0 -> 1.3.0
-Date: Wed, 03 Nov 2021 20:03:46 +0000
-Message-ID: <144530.patch.68808aa48999@nixpkgs.nixlore.dev>
-In-Reply-To: <144530@nixpkgs.nixlore.dev>
-References: <144530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 20:06:04 +0000
+Message-ID: <144197.c959929335@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144530/commits/68808aa489997ff63b6eca6abd2eefd12b6ab401
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-959929335
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pico-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Yeah, I was talking about eval breakages.
 
-diff --git a/pkgs/development/libraries/pico-sdk/default.nix b/pkgs/development/libraries/pico-sdk/default.nix
-index 3db4ff336ffb..eb98c2f9ef6b 100644
---- a/pkgs/development/libraries/pico-sdk/default.nix
-+++ b/pkgs/development/libraries/pico-sdk/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pico-sdk";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = pname;
-     rev = version;
--    sha256 = "00z160f7ypws5pzp1ql7xrs3gmjcbw6gywnnq2fiwl47940balns";
-+    sha256 = "sha256-cc1UTc1aswtJzuaUdYNcCzLtQ9+Wggiy/eRE+UoxSgE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I can reproduce the eval failures on `x86_64-linux` though:
+```
+checking Nixpkgs on x86_64-linux
+error: path '/nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source' is not valid
+
+       … while adding path '/nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/tools/misc/fx_cast'
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/build-support/nix-gitignore/default.nix:162:5:
+
+          161|   gitignoreFilterSourcePure = filter: patterns: root:
+          162|     filterSource (gitignoreFilterPure filter patterns root) root;
+             |     ^
+          163|
+
+       … while evaluating 'gitignoreFilterSourcePure'
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/build-support/nix-gitignore/default.nix:161:49:
+
+          160|
+          161|   gitignoreFilterSourcePure = filter: patterns: root:
+             |                                                 ^
+          162|     filterSource (gitignoreFilterPure filter patterns root) root;
+
+       … from call site
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/tools/misc/fx_cast/node-packages.nix:1697:13:
+
+         1696|       name = args.name + "-package-json";
+         1697|       src = nix-gitignore.gitignoreSourcePure [
+             |             ^
+         1698|         "*"
+
+       … while evaluating the attribute 'src' of the derivation 'fx_cast_bridge-package-json'
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let
+
+       … while evaluating the attribute 'installPhase' of the derivation 'node-dependencies-fx_cast_bridge-0.1.2'
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let
+
+       … while evaluating the attribute 'buildPhase' of the derivation 'fx_cast_bridge-0.1.2'
+
+       at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/stdenv/generic/make-derivation.nix:205:7:
+
+          204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+          205|       name =
+             |       ^
+          206|         let
+
+       … while querying the derivation named 'fx_cast_bridge-0.1.2'
+error: builder for '/nix/store/3qfcm8npk4hijcgv6z1rrd3drimiw345-nixpkgs-release-checks.drv' failed with exit code 1;
+       last 10 log lines:
+       >        … while evaluating the attribute 'buildPhase' of the derivation 'fx_cast_bridge-0.1.2'
+       >
+       >        at /nix/store/ih4335q2i0hlvw60i3aflhb2hp6vvg9j-source/pkgs/stdenv/generic/make-derivation.nix:205:7:
+       >
+       >           204|     // (lib.optionalAttrs (attrs ? name || (attrs ? pname && attrs ? version)) {
+       >           205|       name =
+       >              |       ^
+       >           206|         let
+       >
+       >        … while querying the derivation named 'fx_cast_bridge-0.1.2'
+       For full logs, run 'nix log /nix/store/3qfcm8npk4hijcgv6z1rrd3drimiw345-nixpkgs-release-checks.drv'.
+```
+This is why I think it is actually an issue with `nix`.
