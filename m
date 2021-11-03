@@ -1,17 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwipe: 0.31 -> 0.32
-Date: Wed, 03 Nov 2021 17:15:48 +0000
-Message-ID: <144491.r796870541@nixpkgs.nixlore.dev>
-In-Reply-To: <144491@nixpkgs.nixlore.dev>
-References: <144491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.71 -> 3.72
+Date: Wed, 03 Nov 2021 17:19:33 +0000
+Message-ID: <144218.c959750941@nixpkgs.nixlore.dev>
+In-Reply-To: <144218@nixpkgs.nixlore.dev>
+References: <144218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144491#pullrequestreview-796870541
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144218#issuecomment-959750941
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: woffs <woffs@users.noreply.github.com>
+`firefox` currently does not build on `staging`, so I can't really review this properly.
