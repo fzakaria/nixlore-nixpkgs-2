@@ -1,13 +1,13 @@
-From: "GKasparov" <GKasparov@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] picom-next: init at vNext
-Date: Wed, 03 Nov 2021 15:23:21 +0000
-Message-ID: <142171.rc742055453@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 15:29:59 +0000
+Message-ID: <142171.rc742062578@nixpkgs.nixlore.dev>
 In-Reply-To: <142171.rc742052837@nixpkgs.nixlore.dev>
 References: <142171@nixpkgs.nixlore.dev> <142171.rc742052837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r742055453
-X-GitHub-Login: GKasparov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r742062578
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +    maintainers = with maintainers; oldAttrs.maintainers ++ [ GKasparov ];
 
-Nws, my fault
+It is still missing the `meta` on `oldAttrs.meta.maintainers`.
