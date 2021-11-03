@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lokalise2-cli: 2.6.7 -> 2.6.8
-Date: Wed, 03 Nov 2021 12:42:38 +0000
-Message-ID: <144439.patch.eff5c3fea0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <144439@nixpkgs.nixlore.dev>
-References: <144439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_treewide:_switch_``builtins.fromJSON(builtins.readF?= =?utf-8?q?ile_./file.json)``=E2=80=A6?=
+Date: Wed, 03 Nov 2021 12:45:08 +0000
+Message-ID: <144440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144439/commits/eff5c3fea0c3f3a8408ca2fabb4539b5512a0408
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lokalise2-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+… to lib.importJSON ./file.json
 
-diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
-index 087a5ce7f9a3..85437e09efbb 100644
---- a/pkgs/tools/misc/lokalise2-cli/default.nix
-+++ b/pkgs/tools/misc/lokalise2-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "lokalise2-cli";
--  version = "2.6.7";
-+  version = "2.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "lokalise";
-     repo = "lokalise-cli-2-go";
-     rev = "v${version}";
--    sha256 = "sha256-p3JvaDDebbIgOvTh0e7yYe3qOXvj1pLSG95hpK62M7s=";
-+    sha256 = "sha256-U8XN7cH64ICVxcjmIWBeelOT3qQlGt6MhOPgUWkCPF0=";
-   };
- 
--  vendorSha256 = "sha256-KJ8haktP9qoG5QsKnTOkvE8L+SQ9Z6hrsjUeS0wrdLs=";
-+  vendorSha256 = "sha256-PM3Jjgq6mbM6iVCXRos9UsqqFNaXOqq713GZ2R9tQww=";
- 
-   doCheck = false;
- 
+###### Motivation for this change
+
+Prevent other people from adding more occurrences by copying code.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144440
+base-commit: 8429ae8722a319ebc26e9a38105e0797a824eb87
