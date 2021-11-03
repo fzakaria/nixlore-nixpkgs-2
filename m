@@ -1,40 +1,87 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreutils: drop upstreamed patch for armv7l
-Date: Wed, 03 Nov 2021 20:16:35 +0000
-Message-ID: <144533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: drop upstreamed patch for armv7l
+Date: Wed, 03 Nov 2021 20:16:36 +0000
+Message-ID: <144533.patch.34ceb8643cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <144533@nixpkgs.nixlore.dev>
+References: <144533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144533/commits/34ceb8643cf376cc11a64c91bc3ea3bb452a1528
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix armv7l build: https://hydra.cons.org.nz/build/18441
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [X] armv7l-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144533
-base-commit: fe630fcb1fbaa1ca740ab27327c4d893a003a3b8
+ pkgs/tools/misc/coreutils/default.nix         |  5 +--
+ .../misc/coreutils/fix-gnulib-tests-arm.patch | 45 -------------------
+ 2 files changed, 1 insertion(+), 49 deletions(-)
+ delete mode 100644 pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
+
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 0b8d61756bde..58421a50a19a 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -33,10 +33,7 @@ stdenv.mkDerivation (rec {
+     ./fix-chmod-exit-code.patch
+     # Workaround for https://debbugs.gnu.org/cgi/bugreport.cgi?bug=51433
+     ./disable-seek-hole.patch
+-  ] ++ optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch
+-    # fix gnulib tests on 32-bit ARM. Included on coreutils master.
+-    # https://lists.gnu.org/r/bug-gnulib/2020-08/msg00225.html
+-    ++ optional stdenv.hostPlatform.isAarch32 ./fix-gnulib-tests-arm.patch;
++  ] ++ optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+ 
+   postPatch = ''
+     # The test tends to fail on btrfs,f2fs and maybe other unusual filesystems.
+diff --git a/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch b/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
+deleted file mode 100644
+index 39bd29f8439e..000000000000
+--- a/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
++++ /dev/null
+@@ -1,45 +0,0 @@
+->From 175e0bc72808d564074c4adcc72aeadb74adfcc6 Mon Sep 17 00:00:00 2001
+-From: Paul Eggert <eggert@cs.ucla.edu>
+-Date: Thu, 27 Aug 2020 17:52:58 -0700
+-Subject: [PATCH] perror, strerror_r: remove unportable tests
+-
+-Problem reported by Florian Weimer in:
+-https://lists.gnu.org/r/bug-gnulib/2020-08/msg00220.html
+-* tests/test-perror2.c (main):
+-* tests/test-strerror_r.c (main): Omit unportable tests.
+----
+- tests/test-perror2.c    | 3 ---
+- tests/test-strerror_r.c | 3 ---
+- 2 files changed, 6 deletions(-)
+-
+-diff --git a/gnulib-tests/test-perror2.c b/gnulib-tests/test-perror2.c
+-index 1d14eda7b..c6214dd25 100644
+---- a/gnulib-tests/test-perror2.c
+-+++ b/gnulib-tests/test-perror2.c
+-@@ -79,9 +79,6 @@ main (void)
+-     errno = -5;
+-     perror ("");
+-     ASSERT (!ferror (stderr));
+--    ASSERT (msg1 == msg2 || msg1 == msg4 || STREQ (msg1, str1));
+--    ASSERT (msg2 == msg4 || STREQ (msg2, str2));
+--    ASSERT (msg3 == msg4 || STREQ (msg3, str3));
+-     ASSERT (STREQ (msg4, str4));
+- 
+-     free (str1);
+-diff --git a/gnulib-tests/test-strerror_r.c b/gnulib-tests/test-strerror_r.c
+-index b11d6fd9f..c1dbcf837 100644
+---- a/gnulib-tests/test-strerror_r.c
+-+++ b/gnulib-tests/test-strerror_r.c
+-@@ -165,9 +165,6 @@ main (void)
+- 
+-     strerror_r (EACCES, buf, sizeof buf);
+-     strerror_r (-5, buf, sizeof buf);
+--    ASSERT (msg1 == msg2 || msg1 == msg4 || STREQ (msg1, str1));
+--    ASSERT (msg2 == msg4 || STREQ (msg2, str2));
+--    ASSERT (msg3 == msg4 || STREQ (msg3, str3));
+-     ASSERT (STREQ (msg4, str4));
+- 
+-     free (str1);
+--- 
+-2.17.1
+-
