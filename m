@@ -1,70 +1,98 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] go-mk: init at 0.pre+date=2015-03-24
-Date: Wed, 03 Nov 2021 18:13:32 +0000
-Message-ID: <144507.patch.bd0b227bc917@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] msr: init at 20060208
+Date: Wed, 03 Nov 2021 18:13:33 +0000
+Message-ID: <144507.patch.49466be320a4@nixpkgs.nixlore.dev>
 In-Reply-To: <144507@nixpkgs.nixlore.dev>
 References: <144507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/bd0b227bc91738d7aed435111c78b2ff8b54c5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/49466be320a4a791d4c448656965fc139f1fb66f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/go-mk/default.nix    | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/go-mk/default.nix
+ .../linux/msr/000-include-sysmacros.patch     | 11 +++++
+ pkgs/os-specific/linux/msr/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/msr/000-include-sysmacros.patch
+ create mode 100644 pkgs/os-specific/linux/msr/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/go-mk/default.nix b/pkgs/development/tools/build-managers/go-mk/default.nix
+diff --git a/pkgs/os-specific/linux/msr/000-include-sysmacros.patch b/pkgs/os-specific/linux/msr/000-include-sysmacros.patch
 new file mode 100644
-index 000000000000..f543d60da957
+index 000000000000..5fa96cd14699
 --- /dev/null
-+++ b/pkgs/development/tools/build-managers/go-mk/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/os-specific/linux/msr/000-include-sysmacros.patch
+@@ -0,0 +1,11 @@
++diff -Naur msr-old/msr.c msr-20060208/msr.c
++--- msr-old/msr.c	1969-12-31 21:00:01.000000000 -0300
+++++ msr-20060208/msr.c	2021-11-02 21:19:34.576722617 -0300
++@@ -19,6 +19,7 @@
++ #include <stdio.h>
++ #include <sys/types.h>
++ #include <sys/stat.h>
+++#include <sys/sysmacros.h>
++ #include <fcntl.h>
++ #include <errno.h>
++ #include <unistd.h>
+diff --git a/pkgs/os-specific/linux/msr/default.nix b/pkgs/os-specific/linux/msr/default.nix
+new file mode 100644
+index 000000000000..0ffc46012096
+--- /dev/null
++++ b/pkgs/os-specific/linux/msr/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
-+, buildGoPackage
-+, fetchFromGitHub
++, stdenv
++, fetchzip
++, installShellFiles
 +}:
 +
-+buildGoPackage rec {
-+  pname = "go-mk";
-+  version = "0.pre+date=2015-03-24";
++stdenv.mkDerivation rec {
++  pname = "msr";
++  version = "20060208";
 +
-+  src = fetchFromGitHub {
-+    owner = "dcjones";
-+    repo = "mk";
-+    rev = "73d1b31466c16d0a13a220e5fad7cd8ef6d984d1";
-+    hash = "sha256-fk2Qd3LDMx+RapKi1M9yCuxpS0IB6xlbEWW+H6t94AI=";
++  src = fetchzip {
++    name = "${pname}-${version}";
++    url = "http://www.etallen.com/msr/${pname}-${version}.src.tar.gz";
++    hash = "sha256-e01qYWbOALkXp5NpexuVodMxA3EBySejJ6ZBpZjyT+E=";
 +  };
 +
-+  goPackagePath = "github.com/dcjones/mk";
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  patches = [
++    ./000-include-sysmacros.patch
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin/
++    cp msr $out/bin/
++    installManPage msr.man
++    runHook postInstall
++  '';
 +
 +  meta = with lib; {
-+    inherit (src.meta) homepage;
-+    description = "A reboot of Plan9's mk, written in Go";
-+    longDescription = ''
-+      Mk is a reboot of the Plan 9 mk command, which itself is a successor to
-+      make. This tool is for anyone who loves make, but hates all its stupid
-+      bullshit.
-+    '';
-+    license = licenses.bsd2;
++    homepage = "http://www.etallen.com/msr.html";
++    description = "Linux tool to display or modify x86 model-specific registers (MSRs)";
++    license = licenses.bsd0;
 +    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.unix;
++    platforms = [ "i686-linux" "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c5f284a71e6..657202c64a7b 100644
+index 657202c64a7b..5b3cf13146b3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2186,6 +2186,8 @@ with pkgs;
+@@ -1577,6 +1577,8 @@ with pkgs;
  
-   bmake = callPackage ../development/tools/build-managers/bmake { };
+   cpuid = callPackage ../os-specific/linux/cpuid { };
  
-+  go-mk = callPackage ../development/tools/build-managers/go-mk { };
++  msr = callPackage ../os-specific/linux/msr { };
 +
-   boca = callPackage ../development/libraries/boca { };
+   ctrtool = callPackage ../tools/archivers/ctrtool { };
  
-   bochs = callPackage ../applications/virtualization/bochs {
+   crowbar = callPackage ../tools/security/crowbar { };
