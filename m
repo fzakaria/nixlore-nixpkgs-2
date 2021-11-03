@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fonttools: 4.21.1 -> 4.26.2; psautohint: 2.3.0 -> 2.3.1; afdko: 3.5.1 -> 3.7.1; nototools: 0.2.13 -> 0.2.16
-Date: Tue, 02 Nov 2021 23:08:12 +0000
-Message-ID: <140650.c958365545@nixpkgs.nixlore.dev>
-In-Reply-To: <140650@nixpkgs.nixlore.dev>
-References: <140650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.mypy-zope: init 0.3.2
+Date: Wed, 03 Nov 2021 00:23:00 +0000
+Message-ID: <140627.c958510766@nixpkgs.nixlore.dev>
+In-Reply-To: <140627@nixpkgs.nixlore.dev>
+References: <140627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140650#issuecomment-958365545
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140627#issuecomment-958510766
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x86_64-darwin` is fine when disabling `utf8cpp`'s test suite, see <https://github.com/NixOS/nixpkgs/issues/144265>.
+> Hey @superherointj , just wanted to say thanks for your effort. I fell into a similar rabbit hole last time i tried to update "a small library" . Keep it up!
+
+@makefu, it seems your congratulation was too early. I haven't solved this. Someone will need to pick this up and fix the patch. Sorry for that.
