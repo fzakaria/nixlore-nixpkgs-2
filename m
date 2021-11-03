@@ -1,41 +1,81 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clightning: 0.10.1 -> 0.10.2
-Date: Wed, 03 Nov 2021 20:56:54 +0000
-Message-ID: <144537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mrkd: init at 0.2.0
+Date: Wed, 03 Nov 2021 20:56:55 +0000
+Message-ID: <144537.patch.fea921d1b595@nixpkgs.nixlore.dev>
+In-Reply-To: <144537@nixpkgs.nixlore.dev>
+References: <144537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144537/commits/fea921d1b595055f01fff22b36d4c3b70c1032d7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-- https://github.com/ElementsProject/lightning/releases/tag/v0.10.2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144537
-base-commit: bbce1d9d60eec70181687745e3990766666bb7af
+ .../python-modules/mrkd/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mrkd/default.nix
+
+diff --git a/pkgs/development/python-modules/mrkd/default.nix b/pkgs/development/python-modules/mrkd/default.nix
+new file mode 100644
+index 000000000000..22cd93910d6b
+--- /dev/null
++++ b/pkgs/development/python-modules/mrkd/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, jinja2
++, mistune
++, pygments
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "mrkd";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "456f8c1be99da268554b29c6b5383532e58119def5a65d85270bc6a0ecc26aaf";
++  };
++
++  propagatedBuildInputs = [ jinja2 mistune pygments setuptools ];
++
++  pythonImportsCheck = [ "mrkd" ];
++
++  meta = with lib; {
++    description = "Write man pages using Markdown, and convert them to Roff or HTML";
++    homepage = "https://github.com/refi64/mrkd";
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f110ba95290..c421404b8ba7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3321,6 +3321,8 @@ with pkgs;
+ 
+   mq-cli = callPackage ../tools/system/mq-cli { };
+ 
++  mrkd = with python3Packages; toPythonApplication mrkd;
++
+   n2n = callPackage ../tools/networking/n2n { };
+ 
+   nextdns = callPackage ../applications/networking/nextdns { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3d77ef2598c6..efd683cc3a66 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4874,6 +4874,8 @@ in {
+ 
+   mpyq = callPackage ../development/python-modules/mpyq { };
+ 
++  mrkd = callPackage ../development/python-modules/mrkd { };
++
+   ms-cv = callPackage ../development/python-modules/ms-cv { };
+ 
+   msal = callPackage ../development/python-modules/msal { };
