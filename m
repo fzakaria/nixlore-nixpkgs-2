@@ -1,38 +1,31 @@
-From: "jakobneufeld" <jakob.n.neufeld@gmail.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Updated Waybar
-Date: Wed, 03 Nov 2021 21:51:38 +0000
-Message-ID: <144545.patch.57f9dc88e509@nixpkgs.nixlore.dev>
-In-Reply-To: <144545@nixpkgs.nixlore.dev>
-References: <144545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clightning: 0.10.1 -> 0.10.2
+Date: Wed, 03 Nov 2021 21:51:40 +0000
+Message-ID: <144537.c960161560@nixpkgs.nixlore.dev>
+In-Reply-To: <144537@nixpkgs.nixlore.dev>
+References: <144537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144545/commits/57f9dc88e50946131d98fd3758dd7aae15db9cb5
-X-GitHub-Login: jakobneufeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144537#issuecomment-960161560
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 6a3f33db27e6..b44143b2434a 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "waybar";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     rev = version;
--    sha256 = "17cn4d3dx92v40jd9vl41smp8hh3gf5chd1j2f7l1lrpfpnllg5x";
-+    sha256 = "sha256-XOguhbvlO3iUyk5gWOvimipXV8yqnia0LKoSA1wiKoE=";
-   };
- 
-   nativeBuildInputs = [
+fails to build for me bacause of mrkd it looks like:
+` $ nixpkgs-review pr 144537`
+```
+builder for '/nix/store/dkivy7sslkc5rr1yb63df6hq25xk3lmz-clightning-0.10.2.drv' failed with exit code 2; last 10 log lines:
+  printgen wire/peer_printgen.c
+  tools/generate-wire.py --page impl tools/test/test_gen.h test_type < tools/test/test_cases > tools/test/test_gen.c.tmp.c
+  printgen wire/channel_type_printgen.c
+  echo '#include "test_gen.h"' > tools/test/print_gen.c
+  tools/generate-wire.py -P --page impl tools/test/print_gen.h test_type < tools/test/test_cases >> tools/test/print_gen.c
+  mrkd doc/lightning-cli.1.md
+  /nix/store/phqa311klldrcbwid1i22dwnpfc9dnma-bash-5.1-p8/bin/bash: line 1: mrkd: command not found
+  make: *** [doc/Makefile:107: doc/lightning-cli.1] Error 127
+  make: *** Waiting for unfinished jobs....
+  rm tools/test/test_gen.c.tmp.c
+cannot build derivation '/nix/store/g70vq1w5cmfcv9hds2i0qxj0bf7lzds5-review-shell.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/g70vq1w5cmfcv9hds2i0qxj0bf7lzds5-review-shell.drv' failed
+```
