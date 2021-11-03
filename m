@@ -1,67 +1,70 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] mk: remove
-Date: Wed, 03 Nov 2021 18:13:31 +0000
-Message-ID: <144507.patch.76041cb768b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] go-mk: init at 0.pre+date=2015-03-24
+Date: Wed, 03 Nov 2021 18:13:32 +0000
+Message-ID: <144507.patch.bd0b227bc917@nixpkgs.nixlore.dev>
 In-Reply-To: <144507@nixpkgs.nixlore.dev>
 References: <144507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/76041cb768b0e0a31f91a73a081b6dbf804db732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/bd0b227bc91738d7aed435111c78b2ff8b54c5e6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetch fails because the tarball is no longer saved on nixos servers.
 ---
- .../tools/build-managers/mk/builder.sh            |  4 ----
- .../tools/build-managers/mk/default.nix           | 15 ---------------
- pkgs/top-level/all-packages.nix                   |  2 --
- 3 files changed, 21 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/mk/builder.sh
- delete mode 100644 pkgs/development/tools/build-managers/mk/default.nix
+ .../tools/build-managers/go-mk/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/go-mk/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/mk/builder.sh b/pkgs/development/tools/build-managers/mk/builder.sh
-deleted file mode 100644
-index 73678ae9f5cc..000000000000
---- a/pkgs/development/tools/build-managers/mk/builder.sh
-+++ /dev/null
-@@ -1,4 +0,0 @@
--source $stdenv/setup
--installFlags="PREFIX=$out"
--preInstall="mkdir -p $out/man/man1 $out/bin"
--genericBuild
-diff --git a/pkgs/development/tools/build-managers/mk/default.nix b/pkgs/development/tools/build-managers/mk/default.nix
-deleted file mode 100644
-index afc0b6f1ec01..000000000000
---- a/pkgs/development/tools/build-managers/mk/default.nix
-+++ /dev/null
-@@ -1,15 +0,0 @@
--{lib, stdenv, fetchurl}:
--
--stdenv.mkDerivation rec {
--  pname = "mk";
--  version = "unstable-2006-01-31";
--  src = fetchurl {
--    url = "http://tarballs.nixos.org/${pname}-20060131.tar.gz";
--    sha256 = "0za8dp1211bdp4584xb59liqpww7w1ql0cmlv34p9y928nibcxsr";
--  };
--  builder = ./builder.sh;
--
--  meta = {
--    platforms = lib.platforms.unix;
--  };
--}
+diff --git a/pkgs/development/tools/build-managers/go-mk/default.nix b/pkgs/development/tools/build-managers/go-mk/default.nix
+new file mode 100644
+index 000000000000..f543d60da957
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/go-mk/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoPackage
++, fetchFromGitHub
++}:
++
++buildGoPackage rec {
++  pname = "go-mk";
++  version = "0.pre+date=2015-03-24";
++
++  src = fetchFromGitHub {
++    owner = "dcjones";
++    repo = "mk";
++    rev = "73d1b31466c16d0a13a220e5fad7cd8ef6d984d1";
++    hash = "sha256-fk2Qd3LDMx+RapKi1M9yCuxpS0IB6xlbEWW+H6t94AI=";
++  };
++
++  goPackagePath = "github.com/dcjones/mk";
++
++  meta = with lib; {
++    inherit (src.meta) homepage;
++    description = "A reboot of Plan9's mk, written in Go";
++    longDescription = ''
++      Mk is a reboot of the Plan 9 mk command, which itself is a successor to
++      make. This tool is for anyone who loves make, but hates all its stupid
++      bullshit.
++    '';
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f110ba95290..6c5f284a71e6 100644
+index 6c5f284a71e6..657202c64a7b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14800,8 +14800,6 @@ with pkgs;
-   minizinc = callPackage ../development/tools/minizinc { };
-   minizincide = qt514.callPackage ../development/tools/minizinc/ide.nix { };
+@@ -2186,6 +2186,8 @@ with pkgs;
  
--  mk = callPackage ../development/tools/build-managers/mk { };
--
-   mkcert = callPackage ../development/tools/misc/mkcert { };
+   bmake = callPackage ../development/tools/build-managers/bmake { };
  
-   mkdocs = callPackage ../development/tools/documentation/mkdocs { };
++  go-mk = callPackage ../development/tools/build-managers/go-mk { };
++
+   boca = callPackage ../development/libraries/boca { };
+ 
+   bochs = callPackage ../applications/virtualization/bochs {
