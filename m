@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmtp: 1.1.18 -> 1.1.19
-Date: Wed, 03 Nov 2021 12:24:30 +0000
-Message-ID: <144290.rc741884773@nixpkgs.nixlore.dev>
-In-Reply-To: <144290.patch.0d1e63dd1d06@nixpkgs.nixlore.dev>
-References: <144290@nixpkgs.nixlore.dev> <144290.patch.0d1e63dd1d06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-dotenv: init at 0.5.2
+Date: Wed, 03 Nov 2021 12:25:10 +0000
+Message-ID: <144314.rc741885281@nixpkgs.nixlore.dev>
+In-Reply-To: <144314.patch.5ac94c2958e7@nixpkgs.nixlore.dev>
+References: <144314@nixpkgs.nixlore.dev> <144314.patch.5ac94c2958e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144290#discussion_r741884773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144314#discussion_r741885281
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
-> @@ -24,30 +31,26 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/pytest-dotenv/default.nix b/pkgs/development/python-modules/pytest-dotenv/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  buildInputs = [ libiconv ];
->  
-> -  propagatedBuildInputs = [
-> -    libusb1
-> -  ];
-> +  propagatedBuildInputs = [ libusb1 ];
+> +  meta = with lib; {
+> +    description = "A py.test plugin that parses environment files before running tests";
+> +    homepage = "https://github.com/quiqua/pytest-dotenv";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ cleeyv ];
+> +  };
+> +}
 > +
-> +  preConfigure = "./autogen.sh";
 
-This should be a multiline string. Also maybe it can be replaced with autoreconfHook.
+One new line to much.
