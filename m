@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] picom-next: init at vNext
-Date: Wed, 03 Nov 2021 15:04:13 +0000
-Message-ID: <142171.rc742035264@nixpkgs.nixlore.dev>
-In-Reply-To: <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
-References: <142171@nixpkgs.nixlore.dev> <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 15:04:33 +0000
+Message-ID: <142171.rc742035583@nixpkgs.nixlore.dev>
+In-Reply-To: <142171.rc742035264@nixpkgs.nixlore.dev>
+References: <142171@nixpkgs.nixlore.dev> <142171.rc742035264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r742035264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r742035583
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  picom-next = picom.overrideAttrs (oldAttrs: rec {
 > +    version="vNext";
 
-```suggestion
-      version = "vNext";
-```
+Not sure if we want it to have a proper version instead.
