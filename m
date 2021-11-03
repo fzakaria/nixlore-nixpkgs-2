@@ -1,62 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 03 Nov 2021 19:32:25 +0000
-Message-ID: <144197.c959862741@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfsec: 0.58.14 -> 0.58.15
+Date: Wed, 03 Nov 2021 19:33:51 +0000
+Message-ID: <144504.c959865624@nixpkgs.nixlore.dev>
+In-Reply-To: <144504@nixpkgs.nixlore.dev>
+References: <144504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-959862741
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144504#issuecomment-959865624
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144197` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 144504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  42 packages built:
+  1 package built:
 
-- bundix
-- cabal2nix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- go2nix
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixFlakes ,nixStable ,nix_2_4)
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-index
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-simple-deploy
-- nix-template
-- nix-update
-- nix-update-source
-- nix_2_3
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nvfetcher
-- prefetch-yarn-deps
-- python38Packages.nix-kernel
-- python39Packages.nix-kernel
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-- yarn2nix
-
-:smile:
+- tfsec
