@@ -1,71 +1,36 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pop-shell-shortcuts: init at unstable-2021-10-02
-Date: Wed, 03 Nov 2021 10:31:02 +0000
-Message-ID: <144411.patch.23df5f564724@nixpkgs.nixlore.dev>
-In-Reply-To: <144411@nixpkgs.nixlore.dev>
-References: <144411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lowdown: 0.9.2 -> 0.10.0
+Date: Wed, 03 Nov 2021 10:33:02 +0000
+Message-ID: <144412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411/commits/23df5f56472414b00582fba0281021da6951fc7a
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144412
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../core/pop-shell-shortcuts/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
+https://github.com/kristapsdz/lowdown/blob/d8e4f9b35eaedc214784788d67abad64c33805de/versions.xml#L1208-L1226
 
-diff --git a/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix b/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
-new file mode 100644
-index 000000000000..27154c37c9b9
---- /dev/null
-+++ b/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, gtk3 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pop-shell-shortcuts";
-+  version = "unstable-2021-10-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "pop-os";
-+    repo = "shell-shortcuts";
-+    rev = "005f76c8e59d924a7edb59a2d08030d439b7fd45";
-+    sha256 = "sha256-/o6sQ/EieIbZrD7p1dwYOQ+uBsk+zf3vjnPXOcD890Q=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-SySh4/xjP+KnuL3x+IFQUyLgpI3hyshi3h8L5m5ZXOk=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config rustPlatform.cargoSetupHook rustPlatform.rust.cargo ];
-+  buildInputs = [ gtk3 ];
-+
-+  installFlags = [ "prefix=$(out)" "DESTDIR=" ];
-+
-+  meta = with lib; {
-+    description = "Application for displaying and demoing Pop Shell shortcuts";
-+    license = licenses.gpl3Only;
-+    homepage = "https://github.com/pop-os/shell-shortcuts";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ Enzime ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4f2870b3812..149729dc8940 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31242,6 +31242,8 @@ with pkgs;
- 
-   pop-launcher = callPackage ../desktops/gnome/core/pop-launcher { };
- 
-+  pop-shell-shortcuts = callPackage ../desktops/gnome/core/pop-shell-shortcuts { };
-+
-   latte-dock = libsForQt5.callPackage ../applications/misc/latte-dock { };
- 
-   gnome-themes-extra = gnome.gnome-themes-extra;
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144412
+base-commit: 0099cd62893572f70b6e59b70d0bfd0a27f0843e
