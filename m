@@ -1,18 +1,23 @@
-From: "elmarsto" <elmarsto@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: added requiresPin option for fido2luks
-Date: Wed, 03 Nov 2021 21:12:16 +0000
-Message-ID: <143981.c960078477@nixpkgs.nixlore.dev>
-In-Reply-To: <143981@nixpkgs.nixlore.dev>
-References: <143981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
+Date: Wed, 03 Nov 2021 23:19:50 +0000
+Message-ID: <143870.rc742418717@nixpkgs.nixlore.dev>
+In-Reply-To: <143870.rc739809288@nixpkgs.nixlore.dev>
+References: <143870@nixpkgs.nixlore.dev> <143870.rc739809288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143981#issuecomment-960078477
-X-GitHub-Login: elmarsto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r742418717
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 on this feature, the current 21.05 nixos handling of yubikeys with fido2 pins is a big PITA and made me very sad today. Is there any way I can help expedite?
+> diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
+> @@ -1,18 +1,18 @@
+> -{ lib, buildOcaml, ocaml, fetchurl, ounit }:
+> -
+> -if lib.versionAtLeast ocaml.version "4.06"
+> -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
+> -else
 
-[edit]
-Gosh, I love nixos, and while I'm frustrated about pins, I'm really grateful to everyone doing this work. Much love to you all.
+I wouldnt be opposed to it
