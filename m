@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Akshat Agarwal" <humancalico@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli: 5.2.1 -> 5.3.0
-Date: Wed, 03 Nov 2021 17:52:01 +0000
-Message-ID: <144500.patch.890322393e8f@nixpkgs.nixlore.dev>
-In-Reply-To: <144500@nixpkgs.nixlore.dev>
-References: <144500@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] tremor-rs: 0.11.2 -> 0.11.5
+Date: Wed, 03 Nov 2021 17:52:02 +0000
+Message-ID: <144499.patch.b6ffcd17f855@nixpkgs.nixlore.dev>
+In-Reply-To: <144499@nixpkgs.nixlore.dev>
+References: <144499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144500/commits/890322393e8f938e1809e1313d8b99eacef882b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144499/commits/b6ffcd17f8550a95c89bd4a42e9c04a4d8485fe9
+X-GitHub-Login: endorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 491994686fb797cb94f7a8bec3c5ba9cdb30f4e3)
 ---
- pkgs/tools/networking/openapi-generator-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/tremor-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
-index e3491460e0ae..c0aa6f097efe 100644
---- a/pkgs/tools/networking/openapi-generator-cli/default.nix
-+++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, lib, stdenv, fetchurl, jre, makeWrapper }:
+diff --git a/pkgs/tools/misc/tremor-rs/default.nix b/pkgs/tools/misc/tremor-rs/default.nix
+index 9c0a68805a6f..5f6acfd9696f 100644
+--- a/pkgs/tools/misc/tremor-rs/default.nix
++++ b/pkgs/tools/misc/tremor-rs/default.nix
+@@ -3,16 +3,16 @@
  
- let this = stdenv.mkDerivation rec {
--  version = "5.2.1";
-+  version = "5.3.0";
-   pname = "openapi-generator-cli";
+ rustPlatform.buildRustPackage rec {
+   pname = "tremor";
+-  version = "0.11.2";
++  version = "0.11.5";
  
-   jarfilename = "${pname}-${version}.jar";
-@@ -12,7 +12,7 @@ let this = stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://maven/org/openapitools/${pname}/${version}/${jarfilename}";
--    sha256 = "sha256-stRtSZCvPUQuTiKOHmJ7k8o3Gtly9Up+gicrDOeWjIs=";
-+    sha256 = "sha256-8p2dcVoNZ88UV9kYrn7TPwLX+ycwwBjSRqjUqT1bp+E=";
+   src = fetchFromGitHub {
+     owner = "tremor-rs";
+     repo = "tremor-runtime";
+     rev = "v${version}";
+-    sha256 = "sha256-FedRwFVc+m25+Elj1Vp/fInbK6DVsUpniw29/dtecWo=";
++    sha256 = "sha256-fE0f0tCI2V+HqHZwn9cO+xs0o3o6w0nrJg9Et0zJMOE=";
    };
  
-   dontUnpack = true;
+-  cargoSha256 = "sha256-jxXoFOwoBSkn7pv10ctLpD7ko8bokc1ADkB7NQFRC7c=";
++  cargoHash = "sha256-dky9ejzMgKXlzpg+9bmkd7th+EHBpNmZJkgYt2pjuuI=";
+ 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+ 
