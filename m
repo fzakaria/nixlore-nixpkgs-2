@@ -1,27 +1,23 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Wed, 03 Nov 2021 15:31:55 +0000
-Message-ID: <144253.rc742064445@nixpkgs.nixlore.dev>
-In-Reply-To: <144253.patch.938a9e00c5b2@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev> <144253.patch.938a9e00c5b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGit{Hub,Lab}: add meta.changelog
+Date: Wed, 03 Nov 2021 15:32:36 +0000
+Message-ID: <144141.rc742065143@nixpkgs.nixlore.dev>
+In-Reply-To: <144141.rc742036373@nixpkgs.nixlore.dev>
+References: <144141@nixpkgs.nixlore.dev> <144141.rc742036373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r742064445
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144141#discussion_r742065143
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/cppe/default.nix b/pkgs/development/libraries/science/chemistry/cppe/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    python
-> +    pybind11
-> +    numpy
-> +    h5py
-> +    numba
-> +    scipy
-> +    pandas
-> +    pytest
+> diff --git a/pkgs/os-specific/linux/fscryptctl/legacy.nix b/pkgs/os-specific/linux/fscryptctl/legacy.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>        As fscryptctl is intended for advanced users, you should read the kernel
+>        documentation for filesystem encryption before using fscryptctl.
+>      '';
+> -    inherit (src.meta) homepage;
+> +    inherit (src.meta) homepage changelog;
 
-This probably shouldn't be a ``propagatedBuildInput``, I'd expect it in ``checkInputs`` (and maybe use ``pytestCheckHook`` instead for auto-testing)
+Also this package should be dropped accoding to the comment?
