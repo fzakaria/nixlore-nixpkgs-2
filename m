@@ -1,38 +1,30 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "notquiteamonad" <44178347+notquiteamonad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pick up ghosted nodePackages PRs
-Date: Wed, 03 Nov 2021 03:24:45 +0000
-Message-ID: <144339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] markdownlint-cli2: init at 0.1.3
+Date: Wed, 03 Nov 2021 03:24:46 +0000
+Message-ID: <144339.patch.893f2ce061d7@nixpkgs.nixlore.dev>
+In-Reply-To: <144339@nixpkgs.nixlore.dev>
+References: <144339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144339/commits/893f2ce061d709b97071adeb016d5b310a2475f4
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've seen some stale nodePackages PRs that hang on the package set update https://github.com/NixOS/nixpkgs/pull/125275 https://github.com/NixOS/nixpkgs/pull/143447
-
-This adds their packages to the list
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144339
-base-commit: f8b452610f264d8fdefe8249198e682752f19a09
+ pkgs/development/node-packages/node-packages.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index a503974d5fca..474f50a032cb 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -177,6 +177,7 @@
+ , "lua-fmt"
+ , "madoko"
+ , "markdownlint-cli"
++, "markdownlint-cli2"
+ , "markdown-link-check"
+ , {"markdown-preview-nvim": "../../misc/vim-plugins/markdown-preview-nvim"}
+ , "mastodon-bot"
