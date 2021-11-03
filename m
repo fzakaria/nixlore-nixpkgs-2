@@ -1,34 +1,40 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_metals:_0.10.8_=E2=86=92_0.10.9?=
-Date: Wed, 03 Nov 2021 17:03:13 +0000
-Message-ID: <144489@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_metals:_0.10.8_=E2=86=92_0.10.9?=
+Date: Wed, 03 Nov 2021 17:03:14 +0000
+Message-ID: <144489.patch.60461a594b11@nixpkgs.nixlore.dev>
+In-Reply-To: <144489@nixpkgs.nixlore.dev>
+References: <144489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144489/commits/60461a594b1117da57d94da7f6eafba6b5d5aede
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144489
-base-commit: 0e6f0a39deae08abc8869a557078b4def2bf64cc
+ pkgs/development/tools/metals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
+index fc074da137ac..a5b8540db45a 100644
+--- a/pkgs/development/tools/metals/default.nix
++++ b/pkgs/development/tools/metals/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "0.10.8";
++  version = "0.10.9";
+ 
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "sha256-K/Pjo5VD9w4knelK0YwXFoZOzJDzjzlMjHF6fJZo524=";
++    outputHash     = "sha256-Z0wngo7FP5sHpmPkTwitqTvNL0IEqqWwccy3mZpTIKU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
