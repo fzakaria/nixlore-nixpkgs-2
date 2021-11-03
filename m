@@ -1,17 +1,17 @@
-From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oapi-codegen: 1.8.2 -> 1.8.3
-Date: Wed, 03 Nov 2021 18:33:03 +0000
-Message-ID: <144492.r796953027@nixpkgs.nixlore.dev>
-In-Reply-To: <144492@nixpkgs.nixlore.dev>
-References: <144492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Misc modifications
+Date: Wed, 03 Nov 2021 18:37:08 +0000
+Message-ID: <144507.c959814626@nixpkgs.nixlore.dev>
+In-Reply-To: <144507@nixpkgs.nixlore.dev>
+References: <144507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144492#pullrequestreview-796953027
-X-GitHub-Login: j4m3s-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507#issuecomment-959814626
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Am I reading correctly that you've replaced original `mk` with one that is a full reimplementation in Go, and isn't compatible? Why?
 
-Reviewed-by: j4m3s-s <j4m3s-s@users.noreply.github.com>
+The original `mk` is part of Plan9Ports now. Nothing was lost.
