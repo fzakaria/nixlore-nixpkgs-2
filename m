@@ -1,15 +1,22 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Wed, 03 Nov 2021 11:30:58 +0000
-Message-ID: <140168.c958944553@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Stdenv overhaul `broken` flag
+Date: Wed, 03 Nov 2021 23:39:05 +0000
+Message-ID: <140325.rc742425937@nixpkgs.nixlore.dev>
+In-Reply-To: <140325.rc730816781@nixpkgs.nixlore.dev>
+References: <140325@nixpkgs.nixlore.dev> <140325.rc730816781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-958944553
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140325#discussion_r742425937
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#142765 fixes a regression in a module rewrite (and adds a section to the manual, since at least one user was quite confused by the change)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -176,6 +170,7 @@ let
+>        # default to python's platforms
+>        platforms = python.meta.platforms;
+>        isBuildPythonPackage = python.meta.platforms;
+> +      broken = lib.optionalString disabled "interpreter ${python.executable} is not supported by this version";
+
+agreed, that was carried on from the original patch, I can revert.
