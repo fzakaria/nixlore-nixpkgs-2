@@ -1,17 +1,39 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: add new configuration options
-Date: Wed, 03 Nov 2021 12:13:43 +0000
-Message-ID: <142654.c958973339@nixpkgs.nixlore.dev>
-In-Reply-To: <142654@nixpkgs.nixlore.dev>
-References: <142654@nixpkgs.nixlore.dev>
+Subject: Re: proj.x86_64-darwin build failing
+Date: Wed, 03 Nov 2021 12:20:54 +0000
+Message-ID: <142875.c958979057@nixpkgs.nixlore.dev>
+In-Reply-To: <142875@nixpkgs.nixlore.dev>
+References: <142875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142654#issuecomment-958973339
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142875#issuecomment-958979057
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... There are still a few config options missing, I'll add the remaining ones and then undraft it.
+this is the tempfile creation logic in proj_context_test.cpp
+```
+static std::string createTempDict(std::string &dirname, const char *filename) {
+    const char *temp_dir = getenv("TEMP");
+    if (!temp_dir) {
+        temp_dir = getenv("TMP");
+    }
+#ifndef WIN32
+    if (!temp_dir) {
+        temp_dir = "/tmp";
+    }
+#endif
+    if (!temp_dir)
+        return std::string();
 
-Sounds good. At some point we should probably rewrite the prometheus module to use [freeform options](https://nixos.org/manual/nixos/stable/index.html#sec-freeform-modules) rather than explicitly syncing every upstream option. But let's do that in some future PR...
+    dirname = temp_dir;
+
+    std::string tmpFilename;
+    tmpFilename = temp_dir;
+    tmpFilename += DIR_CHAR;
+    tmpFilename += filename;
+
+    return createTmpFile(tmpFilename) ? tmpFilename : std::string();
+}
+```
