@@ -1,15 +1,30 @@
-From: "lostnet" <lostnet@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spidermonkey_*: updates and cleanup
-Date: Wed, 03 Nov 2021 09:22:59 +0000
-Message-ID: <141056.c958773682@nixpkgs.nixlore.dev>
-In-Reply-To: <141056@nixpkgs.nixlore.dev>
-References: <141056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.27.1 -> 2.30.3
+Date: Wed, 03 Nov 2021 12:06:20 +0000
+Message-ID: <141477.rc741871788@nixpkgs.nixlore.dev>
+In-Reply-To: <141477.rc734998942@nixpkgs.nixlore.dev>
+References: <141477@nixpkgs.nixlore.dev> <141477.rc734998942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141056#issuecomment-958773682
-X-GitHub-Login: lostnet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141477#discussion_r741871788
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-91.3.0 is now available ([releasenotes](https://www.mozilla.org/en-US/firefox/91.3.0/releasenotes/)) which I think is worth freshening. But this release [IMO](https://github.com/NixOS/nixpkgs/pull/143034#issuecomment-953343640) starts 78 down the path with older ESR versions drifting further into potential security issues as they are not analyzed in mozilla CVEs like current releases, but the analysis and code fixes for current releases reveal potential exploits in them.
+> diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+> @@ -9,27 +12,59 @@
+> [...]
+> -    sha256 = "0836ygyvld5skjycd7366i6vyf451s6cay5ng6c2fwq0skvp2gj2";
+> +    sha256 = "1as6x5bsp7mxa4rp7jhyjlpcvzqm1zngnwvp73rc4rwhz8w8vm3k";
+>    };
+>  
+>    goPackagePath = "github.com/prometheus/prometheus";
+>  
+> -  webui = mkYarnPackage {
+> +  codemirrorNode = import ./webui/codemirror-promql {
+
+I don't think we should stick with yarn, but move to npm.
+Looked at this thread here - https://github.com/prometheus/prometheus/pull/9198 which also links this https://github.com/thanos-io/thanos/issues/4562 and it seems to be a general move.
+
+There are some dependencies yarn can't handle as well, that npm handles well. So we could end up having a different set of dependencies than upstream, if we continue to use yarn.
