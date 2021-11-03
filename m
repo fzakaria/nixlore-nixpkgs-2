@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "rikhuijzer" <rikhuijzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tor-browser: 404 error when downloading the source
-Date: Thu, 28 Oct 2021 19:18:49 +0000
-Message-ID: <114643.c954130312@nixpkgs.nixlore.dev>
-In-Reply-To: <114643@nixpkgs.nixlore.dev>
-References: <114643@nixpkgs.nixlore.dev>
+Subject: Re: D-Bus setup failed: Connection ":1.144" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+Date: Wed, 03 Nov 2021 12:48:43 +0000
+Message-ID: <114964.c958999978@nixpkgs.nixlore.dev>
+In-Reply-To: <114964@nixpkgs.nixlore.dev>
+References: <114964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114643#issuecomment-954130312
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114964#issuecomment-958999978
+X-GitHub-Login: rikhuijzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported the pr
+@mario23174 could you please close this issue? It doesn't provide enough information for anyone to reproduce.
