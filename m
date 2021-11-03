@@ -1,36 +1,35 @@
-From: "antonshkurenko" <antonshkurenko@users.noreply.github.com>
+From: "Oleksandr Chupryna" <ochupryna@twingate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] twingate: init at 1.0.60
-Date: Wed, 03 Nov 2021 14:03:12 +0000
-Message-ID: <144455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add tonyshkurenko
+Date: Wed, 03 Nov 2021 14:03:13 +0000
+Message-ID: <144455.patch.e73969607e7f@nixpkgs.nixlore.dev>
+In-Reply-To: <144455@nixpkgs.nixlore.dev>
+References: <144455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455/commits/e73969607e7fee0e4ff812e6e98e2b597961101f
 X-GitHub-Login: antonshkurenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a twingate package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144455
-base-commit: 2aaf2bc57cc040e28de7207b017958fbac34ba46
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b8e642588d44..bb2fa0da7c1a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13611,6 +13611,12 @@
+     githubId = 8794235;
+     name = "Tom Siewert";
+   };
++  tonyshkurenko = {
++    email = "support@twingate.com";
++    github = "tonyshkurenko";
++    githubId = 8597964;
++    name = "Anton Shkurenko";
++  };
+   toonn = {
+     email = "nixpkgs@toonn.io";
+     matrix = "@toonn:matrix.org";
