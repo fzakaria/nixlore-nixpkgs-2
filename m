@@ -1,27 +1,36 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma: 3.2.0 -> 3.4.0
-Date: Wed, 03 Nov 2021 10:07:19 +0000
-Message-ID: <144268.rc741778285@nixpkgs.nixlore.dev>
-In-Reply-To: <144268.rc741771166@nixpkgs.nixlore.dev>
-References: <144268@nixpkgs.nixlore.dev> <144268.rc741771166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: refactor mountpoints
+Date: Wed, 03 Nov 2021 10:07:22 +0000
+Message-ID: <144285.rc741778327@nixpkgs.nixlore.dev>
+In-Reply-To: <144285.rc741675256@nixpkgs.nixlore.dev>
+References: <144285@nixpkgs.nixlore.dev> <144285.rc741675256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144268#discussion_r741778285
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144285#discussion_r741778327
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -298,24 +298,22 @@ let
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -136,32 +117,16 @@ in
 > [...]
-> -          version = "3.2.0-34.afdab2f10860244038c4e32458134112852d4dad";
-> -          src = fetchurl {
-> -            url = "https://registry.npmjs.org/@prisma/engines/-/engines-3.2.0-34.afdab2f10860244038c4e32458134112852d4dad.tgz";
-> -            sha512 = "sha512-MiZORXXsGORXTF9RqqKIlN/2ohkaxAWTsS7qxDJTy5ThTYLrXSmzxTSohM4qN/AI616B+o5WV7XTBhjlPKSufg==";
-> -          };
-> -        }
-> -      ];
-> +      dependencies = [rec {
+>  
+>      systemd.services.unifi = {
+>        description = "UniFi controller daemon";
+>        wantedBy = [ "multi-user.target" ];
+> -      after = [ "network.target" ] ++ systemdMountPoints;
+> -      partOf = systemdMountPoints;
+> -      bindsTo = systemdMountPoints;
+> -      unitConfig.RequiresMountsFor = stateDir;
 
-done, and amended.
+I think it should be the the norm for our services to have a `RequiresMountsFor` for the state directory, as it helps with all kinds of setups.
+
+Luckily systemd is so smart to add that automatically, if `WorkingDirectory` is set. From `systemd.exec(5)`:
+
+```
+       •   Units with WorkingDirectory=, RootDirectory=, RootImage=, RuntimeDirectory=, StateDirectory=, CacheDirectory=,
+           LogsDirectory= or ConfigurationDirectory= set automatically gain dependencies of type Requires= and After= on all
+           mount units required to access the specified paths. This is equivalent to having them listed explicitly in
+           RequiresMountsFor=.
+```
