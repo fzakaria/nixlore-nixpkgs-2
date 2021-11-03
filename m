@@ -1,25 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGit{Hub,Lab}: add meta.changelog
-Date: Wed, 03 Nov 2021 14:47:50 +0000
-Message-ID: <144141.rc742017486@nixpkgs.nixlore.dev>
-In-Reply-To: <144141.patch.b5bc1faf2e05@nixpkgs.nixlore.dev>
-References: <144141@nixpkgs.nixlore.dev> <144141.patch.b5bc1faf2e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shutter: 0.99 -> 0.99.2
+Date: Wed, 03 Nov 2021 14:48:39 +0000
+Message-ID: <144462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144141#discussion_r742017486
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144462
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/clipit/default.nix b/pkgs/applications/misc/clipit/default.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "Lightweight GTK Clipboard Manager";
-> -    inherit (src.meta) homepage;
-> +    inherit (src.meta) homepage changelog;
+###### Motivation for this change
 
-https://github.com/CristianHenzel/ClipIt/releases/tag/45e2ea386d04dbfc411ea370299502450d589d0c
+###### Things done
 
-HTTP 404.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144462
+base-commit: d9cf07e341ad6afe519fc1ea66c27b07771f89eb
