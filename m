@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shutter: 0.99 -> 0.99.2
-Date: Wed, 03 Nov 2021 16:05:10 +0000
-Message-ID: <144462.merged.1635955510@nixpkgs.nixlore.dev>
-In-Reply-To: <144462@nixpkgs.nixlore.dev>
-References: <144462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [21.05] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0esr -> 91.3.0esr; firefox-esr-78: mark insecure; firefox-esr: redirect to firefox-esr-91]
+Date: Wed, 03 Nov 2021 16:05:33 +0000
+Message-ID: <144296.c959572561@nixpkgs.nixlore.dev>
+In-Reply-To: <144296@nixpkgs.nixlore.dev>
+References: <144296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144462
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296#issuecomment-959572561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca6d7c54c1435b1f4ec68db0eae3e3c3ae54ff5e.
+As I tested before, `-esr-91` would work with rust 1.54.  I'll re-check at least the build now (it's 1.44).
