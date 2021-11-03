@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motion: 4.3.2 -> 4.4.0
-Date: Wed, 03 Nov 2021 15:40:30 +0000
-Message-ID: <144472.patch.b29edc1cf938@nixpkgs.nixlore.dev>
-In-Reply-To: <144472@nixpkgs.nixlore.dev>
-References: <144472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
+Date: Wed, 03 Nov 2021 15:40:33 +0000
+Message-ID: <144253.rc742073157@nixpkgs.nixlore.dev>
+In-Reply-To: <144253.patch.21ca2dec9ffc@nixpkgs.nixlore.dev>
+References: <144253@nixpkgs.nixlore.dev> <144253.patch.21ca2dec9ffc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144472/commits/b29edc1cf93882e92202ee35d2c16956516d518b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#discussion_r742073157
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/motion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -1,21 +1,26 @@
+> [...]
+>  
+> -  # Backport from the 2.0.0 alpha releases of PySCF.
+> -  # H5Py > 3.3 deprecates the file modes, that PySCF sets.
+> -  patches = [ ./h5py.patch ];
+> +  # setup.py calls Cmake and passes the arguments in CMAKE_CONFIGURE_ARGS to cmake.
+> +  nativeBuildInputs = [ cmake ];
+> +  dontUseCmakeConfigure = true;
+> +  CMAKE_CONFIGURE_ARGS = toString [
 
-diff --git a/pkgs/applications/video/motion/default.nix b/pkgs/applications/video/motion/default.nix
-index 53db96e31d4e..c9ea2a51d3d4 100644
---- a/pkgs/applications/video/motion/default.nix
-+++ b/pkgs/applications/video/motion/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "motion";
--  version = "4.3.2";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner  = "Motion-Project";
-     repo   = "motion";
-     rev    = "release-${version}";
--    sha256 = "09xs815jsivcilpmnrx2jkcxirj4lg5kp99fkr0p2sdxw03myi95";
-+    sha256 = "sha256-srL9F99HHq5cw82rnQpywkTuY4s6hqIO64Pw5CnaG5Q=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Current best practice that I've seen is NOT to have environment variables in the Nix module, but export this var in ``preBuild``. I think it's so that this variable doesn't leak to parts of the build process where it's not needed.
