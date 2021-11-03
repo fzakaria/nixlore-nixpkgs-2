@@ -1,16 +1,23 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: refactor mountpoints
-Date: Wed, 03 Nov 2021 19:27:20 +0000
-Message-ID: <144285.r797004299@nixpkgs.nixlore.dev>
-In-Reply-To: <144285@nixpkgs.nixlore.dev>
-References: <144285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 19:28:25 +0000
+Message-ID: <144197.c959854583@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144285#pullrequestreview-797004299
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-959854583
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me this looks fine. I also quickly tested this on my setup and it proved to survive a reboot.
-I also think that a release note about the moved log directory would make sense in this case.
+> Breakages on `aarch64-darwin` remain, and I do not have hardware to debug this at all.
+> 
+> Tagging in @grahamc, is there any way I can have access to some darwin systems to try working through the remaining issues?
+
+Isn't `aarch64-darwin` a Tier 4 platform though? Considering that the packages that are failing are not critical I don't think we should spend too much time on it.
+
+It can be always fixed later in individual PRs.
+
+I think the eval errors are much more important currently. It does seems that nix 2.4 changed something during path validation. I tried to hack some patches to see if the evaluation would go further however my lack of experience in C++ didn't get too much far.
