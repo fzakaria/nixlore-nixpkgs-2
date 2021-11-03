@@ -1,34 +1,34 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxd: add patch to support nixOS path
-Date: Wed, 03 Nov 2021 12:48:15 +0000
-Message-ID: <144442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxd: add patch to support nixOS path
+Date: Wed, 03 Nov 2021 12:48:16 +0000
+Message-ID: <144442.patch.4e12563643da@nixpkgs.nixlore.dev>
+In-Reply-To: <144442@nixpkgs.nixlore.dev>
+References: <144442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144442/commits/4e12563643da3f5fa5fcbd7aeb5b984534c3a1c9
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144442
-base-commit: fe8f32259e8e8a5ba4f4988ef2401ddb99a23470
+ pkgs/tools/admin/lxd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+index fc07d33f647d..e4d2b714610f 100644
+--- a/pkgs/tools/admin/lxd/default.nix
++++ b/pkgs/tools/admin/lxd/default.nix
+@@ -26,6 +26,11 @@ buildGoPackage rec {
+       url = "https://github.com/lxc/lxd/commit/ba6be1043714458b29c4b37687d4f624ee421943.patch";
+       sha256 = "0716129n70c6i695fyi1j8q6cls7g62vkdpcrlfrr9i324y3w1dx";
+     })
++    # feat: add support for nixOS path
++    (fetchpatch {
++      url = "https://github.com/lxc/lxd/commit/eeace06b2e3151786e94811ada8c658cce479f6d.patch";
++      sha256 = "sha256-knXlvcSvMPDeR0KqHFgh6YQZc+CSJ8yEqGE/vQMciEk=";
++    })
+   ];
+ 
+   postPatch = ''
