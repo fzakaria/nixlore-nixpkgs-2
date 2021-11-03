@@ -1,18 +1,47 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Wed, 03 Nov 2021 21:01:44 +0000
-Message-ID: <142602.c960058240@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 21:04:22 +0000
+Message-ID: <142602.c960063239@nixpkgs.nixlore.dev>
 In-Reply-To: <142602@nixpkgs.nixlore.dev>
 References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-960058240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-960063239
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running
+result of
 ```
-nix build .#pkgsCross.aarch64-multiplatform.git .#pkgsCross.aarch64-multiplatform.i3 .#pkgsCross.aarch64-multiplatform.sway .#pkgsCross.aarch64-multiplatform.dconf .#pkgsCross.aarch64-multiplatform.gdk-pixbuf .#pkgsCross.aarch64-multiplatform.libgudev .#pkgsCross.aarch64-multiplatform.libnotify .#pkgsCross.aarch64-multiplatform.librsvg .#pkgsCross.aarch64-multiplatform.pango .#pkgsCross.aarch64-multiplatform.wayland .#pkgsCross.aarch64-multiplatform.python3Packages.xpybutil .#pkgsCross.aarch64-multiplatform.gi-docgen .#pkgsCross.aarch64-multiplatform.autogen .#pkgsCross.aarch64-multiplatform.help2man .#pkgsCross.aarch64-multiplatform.itstool .#pkgsCross.aarch64-multiplatform.ghostscript .#pkgsCross.aarch64-multiplatform.libapparmor .#pkgsCross.aarch64-multiplatform.pax-utils .#pkgsCross.aarch64-multiplatform.pulseaudio .#pkgsCross.aarch64-multiplatform.xcbutilxrm .#pkgsCross.aarch64-multiplatform.graphviz .#pkgsCross.aarch64-multiplatform.groff .#pkgsCross.aarch64-multiplatform.opensp .#pkgsCross.aarch64-multiplatform.docbook2x .#pkgsCross.aarch64-multiplatform.perlPackages.X11XCB --keep-going
+nixpkgs-review pr 142602 -p git -p i3 -p sway -p dconf -p gdk-pixbuf -p libgudev -p libnotify -p librsvg -p pango -p wayland -p python3Packages.xpybutil -p gi-docgen -p autogen -p help2man -p itstool -p ghostscript -p libapparmor -p pax-utils -p pulseaudio -p xcbutilxrm -p graphviz -p groff -p opensp -p docbook2x -p perlPackages.X11XCB
 ```
+Result of `nixpkgs-review pr 142602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages built:
+
+- autogen
+- dconf
+- docbook2x
+- gdk-pixbuf
+- ghostscript
+- gi-docgen
+- git
+- graphviz
+- groff
+- help2man
+- i3
+- itstool
+- libapparmor
+- libgudev
+- libnotify
+- librsvg
+- opensp
+- pango
+- pax-utils
+- perlPackages.X11XCB
+- pulseaudio
+- python3Packages.xpybutil
+- sway
+- wayland
+- xcbutilxrm
