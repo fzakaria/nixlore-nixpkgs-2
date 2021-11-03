@@ -1,45 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.35.5 -> 0.35.6
-Date: Wed, 03 Nov 2021 00:00:21 +0000
-Message-ID: <144309.patch.142c9ec50672@nixpkgs.nixlore.dev>
-In-Reply-To: <144309@nixpkgs.nixlore.dev>
-References: <144309@nixpkgs.nixlore.dev>
+Subject: BespokeSynth: can't load or save files
+Date: Wed, 03 Nov 2021 00:00:25 +0000
+Message-ID: <144310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144309/commits/142c9ec506728a74e3148ac9c14714b64c7affd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144310
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index f0718ac17a84..498b32858bba 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -13,11 +13,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.35.5";
-+  version = "0.35.6";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-hW3W+k6S/pWYTCHkFcWPgCNM36U6smMhOZDlxC/R3sQ=";
-+    sha256 = "sha256-31GIjm2OtaMwf0nYmWVUsi3GBeik/QKvL8AdCyhjZy0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration libiconv ];
- 
--  cargoSha256 = "sha256-3NzBVt+dTASSXEOs3QEQje2D9Qoupf9tNzqwsihcyi8=";
-+  cargoSha256 = "sha256-GMniiGOxg97JCZGxxIr4Zup6b/Wzldy4/FLbJwFJPxY=";
- 
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
+It's impossible to save or load files in BespokeSynth. Apparently, zenity or kdialog may be necessary as a dependency, not sure if it's enough (I'm actually not sure it's enough => maybe upgrade, people on discord said that the currently used version is missing important fixes, and recommend upgrading to HEAD, until 1.1 is officially released. Also, HEAD is using JUCE 6.1).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Load BespokeSynth. Try to click on "save as". Nothing happens. Try to click on "load", nothing happens.
+
+Also, it's not possible to load a file using the command line as it may not work on 1.0 but should work on master.
+### Notify maintainers
+
+@astro
+
+## Additional information
+
+In theory, if zenity/kdialog is not installed, a default JUCE fallback should be used... but apparently it's not working either https://github.com/BespokeSynth/BespokeSynth/issues/537 Also, after talking with the maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144310
