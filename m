@@ -1,40 +1,27 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_metals:_0.10.8_=E2=86=92_0.10.9?=
-Date: Wed, 03 Nov 2021 17:03:14 +0000
-Message-ID: <144489.patch.60461a594b11@nixpkgs.nixlore.dev>
-In-Reply-To: <144489@nixpkgs.nixlore.dev>
-References: <144489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add filebeat service
+Date: Wed, 03 Nov 2021 17:03:23 +0000
+Message-ID: <144122.rc742154960@nixpkgs.nixlore.dev>
+In-Reply-To: <144122.patch.0fde100020e6@nixpkgs.nixlore.dev>
+References: <144122@nixpkgs.nixlore.dev> <144122.patch.0fde100020e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144489/commits/60461a594b1117da57d94da7f6eafba6b5d5aede
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144122#discussion_r742154960
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/logging/filebeat.nix b/nixos/modules/services/logging/filebeat.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +        #       https://discuss.elastic.co/t/filebeat-prospectors-has-been-removed/205563
+> +        default = ''
+> +          filebeat.prospectors:
+> +          - type: log
+> +            enabled: true
+> +            paths:
+> +            - /var/log/*.log
+> +        '';
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index fc074da137ac..a5b8540db45a 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "0.10.8";
-+  version = "0.10.9";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "sha256-K/Pjo5VD9w4knelK0YwXFoZOzJDzjzlMjHF6fJZo524=";
-+    outputHash     = "sha256-Z0wngo7FP5sHpmPkTwitqTvNL0IEqqWwccy3mZpTIKU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Defaults are tricky, because they disappear when people set a (non-default) value. Maybe it should be empty.
