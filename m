@@ -1,41 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.millheater: 0.8.0 -> 0.8.1
-Date: Wed, 03 Nov 2021 19:00:58 +0000
-Message-ID: <144515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.millheater: 0.8.0 -> 0.8.1
+Date: Wed, 03 Nov 2021 19:00:59 +0000
+Message-ID: <144515.patch.d776647e22bd@nixpkgs.nixlore.dev>
+In-Reply-To: <144515@nixpkgs.nixlore.dev>
+References: <144515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144515/commits/d776647e22bd82b94f1ddebff65a86a4acaf96f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.8.1
-
-Change log: https://github.com/Danielhiversen/pymill/releases/tag/0.8.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144515
-base-commit: 4e26c522d5a9572752c47be5004f3f5bcc826b65
+ pkgs/development/python-modules/millheater/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/millheater/default.nix b/pkgs/development/python-modules/millheater/default.nix
+index f69e7e827cff..0ff22033f644 100644
+--- a/pkgs/development/python-modules/millheater/default.nix
++++ b/pkgs/development/python-modules/millheater/default.nix
+@@ -1,4 +1,3 @@
+-
+ { lib
+ , aiohttp
+ , async-timeout
+@@ -10,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "millheater";
+-  version = "0.8.0";
++  version = "0.8.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pymill";
+     rev = version;
+-    sha256 = "sha256-PL9qP6SKE8gsBUdfrPf9Fs+vU/lkpOjmkvq3cWw3Uak=";
++    sha256 = "0269lhb6y4c13n6krsl2b66ldvzkd26jlax7bbnkvag2iv7g6hzj";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -29,7 +28,9 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "mill" ];
++  pythonImportsCheck = [
++    "mill"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for Mill heater devices";
