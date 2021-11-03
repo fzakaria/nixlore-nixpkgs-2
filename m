@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] loksh: 6.9 -> 7.0
-Date: Wed, 03 Nov 2021 12:46:03 +0000
-Message-ID: <144441.patch.17b1406f8c40@nixpkgs.nixlore.dev>
-In-Reply-To: <144441@nixpkgs.nixlore.dev>
-References: <144441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbw: Install git credential helper without an option
+Date: Wed, 03 Nov 2021 12:46:05 +0000
+Message-ID: <144408.rc741900596@nixpkgs.nixlore.dev>
+In-Reply-To: <144408.patch.4d6c9e246c50@nixpkgs.nixlore.dev>
+References: <144408@nixpkgs.nixlore.dev> <144408.patch.4d6c9e246c50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144441/commits/17b1406f8c4076ba232f8fbbb64d2a32aade15c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144408#discussion_r741900596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/loksh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
+> @@ -61,7 +58,7 @@ rustPlatform.buildRustPackage rec {
+>      patchShebangs bin/pass-import
+>      substituteInPlace bin/pass-import \
+>          --replace pass ${pass}/bin/pass
+> -  '' + lib.optionalString withGitCredential ''
+> +  '' + ''
+>      patchShebangs bin/git-credential-rbw
+>      substituteInPlace bin/git-credential-rbw \
+>          --replace rbw $out/bin/rbw
 
-diff --git a/pkgs/shells/loksh/default.nix b/pkgs/shells/loksh/default.nix
-index d8463d1773c4..b9f7d5ef7e7f 100644
---- a/pkgs/shells/loksh/default.nix
-+++ b/pkgs/shells/loksh/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "loksh";
--  version = "6.9";
-+  version = "7.0";
- 
-   src = fetchFromGitHub {
-     owner = "dimkr";
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "0x33plxqhh5202hgqidgccz5hpg8d2q71ylgnm437g60mfi9z0px";
-+    sha256 = "sha256-q5RiY9/xEFCk+oHlxgNwDOB+TNjRWHKzU2kQH2LjCWY=";
-   };
- 
-   nativeBuildInputs = [
+Lets move that to the beginning before any conditional stuff.
