@@ -1,65 +1,82 @@
-From: "figsoda" <figsoda@pm.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-edit: 0.7.0 -> 0.8.0
-Date: Wed, 03 Nov 2021 00:20:44 +0000
-Message-ID: <144317.patch.7dc381394514@nixpkgs.nixlore.dev>
-In-Reply-To: <144317@nixpkgs.nixlore.dev>
-References: <144317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 00:20:58 +0000
+Message-ID: <144197.c958506832@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144317/commits/7dc381394514ad503b969df49ad0a0aa81662537
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958506832
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/cargo-edit/default.nix     | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> The remaining failure is easy to reproduce:
+> 
+> ```
+> $ nix-build pkgs/top-level/release.nix -A tarball.nixpkgs-basic-release-checks 
+> ```
+> 
+> Help is welcome :)
 
-diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
-index de5abca29bec..c5e60fb88fd6 100644
---- a/pkgs/tools/package-management/cargo-edit/default.nix
-+++ b/pkgs/tools/package-management/cargo-edit/default.nix
-@@ -1,26 +1,26 @@
--{ stdenv
--, lib
-+{ lib
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
- , openssl
-+, zlib
-+, stdenv
- , libiconv
- , Security
--, zlib
- }:
+Not sure what is happening here. Looks like maybe `nix` 2.4 changed something in how paths are calculated?
+
+I am getting many `error: path '/nix/store/something' is not valid`. After I simplify where the error occurs (generally by removing some function call that manipulates a `src` or `path`), the evaluation advances until it hits the next error.
+
+For example, this is the changes I made locally (they're clearly wrong, however I just wanted to see if I could finish the test):
+
+```patch
+diff --git a/lib/sources.nix b/lib/sources.nix
+index ae2df723521..23933a4751d 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -239,7 +239,8 @@ let
+     {
+       _isLibCleanSourceWith = true;
+       inherit origSrc filter name;
+-      outPath = builtins.path { inherit filter name; path = origSrc; };
++      # outPath = builtins.path { inherit filter name; path = origSrc; };
++      outPath = origSrc;
+     };
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-edit";
--  version = "0.7.0";
-+  version = "0.8.0";
+ in {
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index 9d59bdfe088..72993f0fb1c 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -243,7 +243,8 @@ stdenv.mkDerivation rec {
+   version = k3sVersion;
  
-   src = fetchFromGitHub {
-     owner = "killercup";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256:0fh1lq793k4ddpqsf2av447hcb74vcq53afkm3g4672k48mjjw1y";
-+    hash = "sha256-n9Ei1kpbDqOogNJJVvg9DRAPMVGNChCGGiuCVsuK3/8=";
-   };
+   # `src` here is a workaround for the updateScript bot. It couldn't be empty.
+-  src = builtins.filterSource (path: type: false) ./.;
++  # src = builtins.filterSource (path: type: false) ./.;
++  src = ./.;
  
--  cargoSha256 = "0ah3zjx36ibax4gi66g13finh4m2k0aidxkg2nxx1c2aqj847mm1";
-+  cargoSha256 = "sha256-6546jD+zDoScrJmpw5xtNdWeIPJ9Ma0bcIdnI1kFmu8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -34,7 +34,8 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A utility for managing cargo dependencies from the command line";
-     homepage = "https://github.com/killercup/cargo-edit";
-+    changelog = "https://github.com/killercup/cargo-edit/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ gerschtli jb55 Br1ght0ne killercup ];
-+    maintainers = with maintainers; [ Br1ght0ne figsoda gerschtli jb55 killercup ];
-   };
- }
+   # Important utilities used by the kubelet, see
+   # https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-237202494
+diff --git a/pkgs/tools/misc/fx_cast/node-packages.nix b/pkgs/tools/misc/fx_cast/node-packages.nix
+index c724f560574..33c3e342d9c 100644
+--- a/pkgs/tools/misc/fx_cast/node-packages.nix
++++ b/pkgs/tools/misc/fx_cast/node-packages.nix
+@@ -1694,11 +1694,12 @@ in
+   nodeDependencies = nodeEnv.buildNodeDependencies (lib.overrideExisting args {
+     src = stdenv.mkDerivation {
+       name = args.name + "-package-json";
+-      src = nix-gitignore.gitignoreSourcePure [
+-        "*"
+-        "!package.json"
+-        "!package-lock.json"
+-      ] args.src;
++      # src = nix-gitignore.gitignoreSourcePure [
++      #   "*"
++      #   "!package.json"
++      #   "!package-lock.json"
++      # ] args.src;
++      src = args.src;
+       dontBuild = true;
+       installPhase = "mkdir -p $out; cp -r ./* $out;";
+     };
+```
+
+And now got stuck on `python3.8-datashader-0.13.0` derivation.
