@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] most: enable parallel building
-Date: Wed, 03 Nov 2021 09:49:43 +0000
-Message-ID: <144382.rc741760179@nixpkgs.nixlore.dev>
-In-Reply-To: <144382.patch.7eaf05af3078@nixpkgs.nixlore.dev>
-References: <144382@nixpkgs.nixlore.dev> <144382.patch.7eaf05af3078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python39Packages.ruamel: adopt
+Date: Wed, 03 Nov 2021 09:50:04 +0000
+Message-ID: <144160.c958792455@nixpkgs.nixlore.dev>
+In-Reply-To: <144160@nixpkgs.nixlore.dev>
+References: <144160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144382#discussion_r741760179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144160#issuecomment-958792455
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/most/default.nix b/pkgs/tools/misc/most/default.nix
-> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
->      sha256 = "008537ns659pw2aag15imwjrxj73j26aqq90h285is6kz8gmv06v";
->    };
->  
-> +  patches = [
-> +    # Upstream patch to fix parallel build failure
-> +    ./parallel-make.patch
-
-Is this upstreamed? Can we fetch from there?
+Some `ruamel_yaml` occurrences remained.  That now causes a problem, as some places are strict in not allowing aliases, e.g. it would become a channel blocker: https://hydra.nixos.org/build/157517452
