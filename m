@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 03 Nov 2021 14:34:18 +0000
-Message-ID: <144197.rc742003005@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 14:35:48 +0000
+Message-ID: <144197.rc742004686@nixpkgs.nixlore.dev>
+In-Reply-To: <144197.rc742003005@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev> <144197.rc742003005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r742003005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r742004686
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      platforms = platforms.unix;
 > +    broken = stdenv.isDarwin;
 
-Maybe we should set platforms to linux only. I don't think there is any darwin support.
+But it works fine on `master` and also after this commit it also works fine on Darwin: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-958168855
