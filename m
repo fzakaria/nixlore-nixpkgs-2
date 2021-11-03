@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Wed, 03 Nov 2021 16:05:41 +0000
-Message-ID: <144197.rc742098709@nixpkgs.nixlore.dev>
-In-Reply-To: <144197.rc742003005@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev> <144197.rc742003005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-dotenv: init at 0.5.2
+Date: Wed, 03 Nov 2021 16:06:06 +0000
+Message-ID: <144314.merged.1635955566@nixpkgs.nixlore.dev>
+In-Reply-To: <144314@nixpkgs.nixlore.dev>
+References: <144314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r742098709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144314
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-> @@ -40,5 +40,6 @@ rustPlatform.buildRustPackage rec {
->      license = licenses.lgpl3Only;
->      maintainers = [ maintainers.symphorien ];
->      platforms = platforms.unix;
-> +    broken = stdenv.isDarwin;
-
-If it works then please drop this again.
+Merged into master as 81462e47670a56f2286c42980b07667fb435f386.
