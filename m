@@ -1,35 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "megari" <megari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minitube: 3.8.1 -> 3.9.1
-Date: Wed, 03 Nov 2021 15:14:03 +0000
-Message-ID: <144468.patch.bdc35a61074c@nixpkgs.nixlore.dev>
-In-Reply-To: <144468@nixpkgs.nixlore.dev>
-References: <144468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add upstream patches for qemu-6.1 regressions
+Date: Wed, 03 Nov 2021 15:14:26 +0000
+Message-ID: <144446.rc742045616@nixpkgs.nixlore.dev>
+In-Reply-To: <144446.patch.d222938650f2@nixpkgs.nixlore.dev>
+References: <144446@nixpkgs.nixlore.dev> <144446.patch.d222938650f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144468/commits/bdc35a61074c10e7f59f8d028da263e64940cd3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144446#discussion_r742045616
+X-GitHub-Login: megari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/minitube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -97,6 +97,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch {
+> +      name = "fix-crash-in-v9fs_walk.patch"; # remove with next release
+> +      url = "https://gitlab.com/qemu-project/qemu/-/commit/f83df00900816476cca41bb536e4d532b297d76e.patch";
+> +      sha256 = "sha256-LYGbBLS5YVgq8Bf7NVk7HBFxXq34NmZRPCEG79JPwk8=";
+> +    })
+> +    (fetchpatch {
+> +      name = "fix-aio-discard-return-value.patch"; # remove with next release
+> +      url = "https://gitlab.com/qemu-project/qemu/-/commit/13a028336f2c05e7ff47dfdaf30dfac7f4883e80.patch";
 
-diff --git a/pkgs/applications/video/minitube/default.nix b/pkgs/applications/video/minitube/default.nix
-index 84b5e2a1d735..62e7e21cbbb3 100644
---- a/pkgs/applications/video/minitube/default.nix
-+++ b/pkgs/applications/video/minitube/default.nix
-@@ -6,10 +6,10 @@
- 
- mkDerivation rec {
-   pname = "minitube";
--  version = "3.8.1";
-+  version = "3.9.1";
- 
-   src = fetchFromGitHub {
--    sha256 = "3lpZyPwo4NnxZJKfmCFsH4WdakV4KB5BtCr5xsleeIQ=";
-+    sha256 = "sha256-1BVHxB7WtXCAJqP+uADszdVPc+T3ctCCzfoJPCb5ZTE=";
-     rev = version;
-     repo = "minitube";
-     owner = "flaviotordini";
+I am the author of this QEMU patch, and hereby confirm that this is the correct version of the AIO discard bugfix patch, which now resides in upstream QEMU master branch.
