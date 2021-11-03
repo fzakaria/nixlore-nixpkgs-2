@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0esr -> 91.3.0esr; firefox-esr-78: mark insecure; firefox-esr: redirect to firefox-esr-91]
-Date: Wed, 03 Nov 2021 16:05:33 +0000
-Message-ID: <144296.c959572561@nixpkgs.nixlore.dev>
-In-Reply-To: <144296@nixpkgs.nixlore.dev>
-References: <144296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 16:05:41 +0000
+Message-ID: <144197.rc742098709@nixpkgs.nixlore.dev>
+In-Reply-To: <144197.rc742003005@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev> <144197.rc742003005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296#issuecomment-959572561
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#discussion_r742098709
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I tested before, `-esr-91` would work with rust 1.54.  I'll re-check at least the build now (it's 1.44).
+> diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
+> @@ -40,5 +40,6 @@ rustPlatform.buildRustPackage rec {
+>      license = licenses.lgpl3Only;
+>      maintainers = [ maintainers.symphorien ];
+>      platforms = platforms.unix;
+> +    broken = stdenv.isDarwin;
+
+If it works then please drop this again.
