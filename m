@@ -1,34 +1,51 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asl: fix the expression
-Date: Wed, 03 Nov 2021 16:38:16 +0000
-Message-ID: <144485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asl: fix the expression
+Date: Wed, 03 Nov 2021 16:38:17 +0000
+Message-ID: <144485.patch.c70a27d607ed@nixpkgs.nixlore.dev>
+In-Reply-To: <144485@nixpkgs.nixlore.dev>
+References: <144485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144485/commits/c70a27d607ed4927c47e39de2801e6ed3a2c5f7c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144485
-base-commit: e01b7650cc3e2240021f2b094d31c2ff8815b926
+ pkgs/development/compilers/asl/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/asl/default.nix b/pkgs/development/compilers/asl/default.nix
+index 981dde1e7a73..b02847b05939 100644
+--- a/pkgs/development/compilers/asl/default.nix
++++ b/pkgs/development/compilers/asl/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchzip
+-, buildDocs? false, tex
++, buildDocs ? false, tex
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Sbm16JX7kC/7Ws7YgNBUXNqOCl6u+RXgfNjTODhCzSM=";
+   };
+ 
+-  nativeBuildInputs = lib.optional buildDocs [ tex ];
++  nativeBuildInputs = lib.optionals buildDocs [ tex ];
+ 
+   postPatch = lib.optionalString (!buildDocs) ''
+     substituteInPlace Makefile --replace "all: binaries docs" "all: binaries"
+@@ -32,10 +32,6 @@ stdenv.mkDerivation rec {
+     mkdir -p .objdir
+   '';
+ 
+-  hardenedDisable = [ "all" ];
+-
+-  # buildTargets = [ "binaries" "docs" ];
+-
+   meta = with lib; {
+     homepage = "http://john.ccac.rwth-aachen.de:8000/as/index.html";
+     description = "Portable macro cross assembler";
