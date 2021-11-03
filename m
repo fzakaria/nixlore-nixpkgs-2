@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] liblcf: 0.6.2 -> 0.7.0
-Date: Wed, 03 Nov 2021 09:29:26 +0000
-Message-ID: <144396.patch.cbc372e193ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] liblcf: build in parallel
+Date: Wed, 03 Nov 2021 09:29:27 +0000
+Message-ID: <144396.patch.4a9fc2aadd78@nixpkgs.nixlore.dev>
 In-Reply-To: <144396@nixpkgs.nixlore.dev>
 References: <144396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144396/commits/cbc372e193ed6a2d423c5efb62e5459bd98d40ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144396/commits/4a9fc2aadd78aeffc11d06fb53aa04da78c3d075
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/liblcf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/liblcf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/liblcf/default.nix b/pkgs/development/libraries/liblcf/default.nix
-index 1e6f57368b78..0657ef800e51 100644
+index 0657ef800e51..d7e39fbff615 100644
 --- a/pkgs/development/libraries/liblcf/default.nix
 +++ b/pkgs/development/libraries/liblcf/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblcf";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "EasyRPG";
-     repo = "liblcf";
-     rev = version;
--    sha256 = "0b0bz9ydpc98mxbg78bgf8kil85kxyqgkzxgsjq7awzmyw7f3c1c";
-+    sha256 = "sha256-69cYZ8hJ92gK39gueaEoUM0K7BDWIQ/0NvcQ/6e3Sg8=";
-   };
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [ autoreconfHook pkg-config ];
+   propagatedBuildInputs = [ expat icu ];
++  enableParallelBuilding = true;
+ 
+   meta = with lib; {
+     description = "Library to handle RPG Maker 2000/2003 and EasyRPG projects";
