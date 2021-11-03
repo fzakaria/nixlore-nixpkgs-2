@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "simonkampe" <simonkampe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marwaita: 11.2.1 -> 11.3
-Date: Wed, 03 Nov 2021 13:51:44 +0000
-Message-ID: <144453.patch.ab9bdc79c9d5@nixpkgs.nixlore.dev>
-In-Reply-To: <144453@nixpkgs.nixlore.dev>
-References: <144453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapmaker-luban: init at 4.0.3
+Date: Wed, 03 Nov 2021 13:54:39 +0000
+Message-ID: <144156.rc741962172@nixpkgs.nixlore.dev>
+In-Reply-To: <144156.rc741437047@nixpkgs.nixlore.dev>
+References: <144156@nixpkgs.nixlore.dev> <144156.rc741437047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144453/commits/ab9bdc79c9d557b664f77b8f91a09d8ff23512fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r741962172
+X-GitHub-Login: simonkampe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/marwaita/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/snapmaker-luban/default.nix b/pkgs/applications/misc/snapmaker-luban/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    icon = "snapmaker-luban";
+> +    inherit desktopName;
+> +    genericName = meta.description;
+> +    categories = "Office;Printing;";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Snapmaker Luban is an easy-to-use 3-in-1 software tailor-made for Snapmaker machines.";
 
-diff --git a/pkgs/data/themes/marwaita/default.nix b/pkgs/data/themes/marwaita/default.nix
-index be107047799f..5676d03abeee 100644
---- a/pkgs/data/themes/marwaita/default.nix
-+++ b/pkgs/data/themes/marwaita/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "marwaita";
--  version = "11.2.1";
-+  version = "11.3";
- 
-   src = fetchFromGitHub {
-     owner = "darkomarko42";
-     repo = pname;
-     rev = version;
--    sha256 = "1bc9pj5k0zwc5fspp7b2i2sfrd6qbbi4kyxggc8kxrgv1sdgw3ff";
-+    sha256 = "sha256-7l3fvqhMMJyv27yv/jShju0hL5AAvHk8pmISj/oyUP4=";
-   };
- 
-   buildInputs = [
+Done :)
