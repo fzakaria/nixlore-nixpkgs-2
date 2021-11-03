@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lagrange:_1.7.3_=E2=86=92_1.9.0?=
-Date: Wed, 03 Nov 2021 13:15:04 +0000
-Message-ID: <144434.rc741923942@nixpkgs.nixlore.dev>
-In-Reply-To: <144434.patch.0d83270c4693@nixpkgs.nixlore.dev>
-References: <144434@nixpkgs.nixlore.dev> <144434.patch.0d83270c4693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortran-language-server: init at 1.12.0
+Date: Wed, 03 Nov 2021 13:16:43 +0000
+Message-ID: <144121.rc741925269@nixpkgs.nixlore.dev>
+In-Reply-To: <144121.rc740300937@nixpkgs.nixlore.dev>
+References: <144121@nixpkgs.nixlore.dev> <144121.rc740300937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144434#discussion_r741923942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144121#discussion_r741925269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-> @@ -13,37 +13,36 @@
+> diff --git a/pkgs/development/tools/fortran-language-server/default.nix b/pkgs/development/tools/fortran-language-server/default.nix
+> @@ -0,0 +1,18 @@
 > [...]
->      fetchSubmodules = true;
->    };
->  
->    postPatch = ''
->      rm -r lib/fribidi lib/harfbuzz
+> +  pname = "fortran-language-server";
+> +  version = "1.12.0";
 > +
-> +    sed -i 's|AND EXISTS.*/lib/fribidi||' Depends.cmake
-> +    sed -i 's|AND EXISTS.*/lib/harfbuzz/CMakeLists.txt||' Depends.cmake
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "7Dkh7yPX4rULkzfJFxg47YxrCaxuHk+k3TOINHS9T5A=";
+> +  };
+> +
 
-Can we use substituteInPlace?
+You should be able to import it https://github.com/hansec/fortran-language-server/blob/master/fortls.py#L7
+
+Does the cli have a --help or something?
