@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0esr -> 91.3.0esr; firefox-esr-78: mark insecure; firefox-esr: redirect to firefox-esr-91]
-Date: Wed, 03 Nov 2021 16:13:28 +0000
-Message-ID: <144296.c959599383@nixpkgs.nixlore.dev>
-In-Reply-To: <144296@nixpkgs.nixlore.dev>
-References: <144296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-10-30 -> 2021-11-02
+Date: Wed, 03 Nov 2021 16:15:11 +0000
+Message-ID: <144294.merged.1635956111@nixpkgs.nixlore.dev>
+In-Reply-To: <144294@nixpkgs.nixlore.dev>
+References: <144294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296#issuecomment-959599383
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I tested before, `-esr-91` would work with rust 1.54.  I'll re-check at least the build now (it's 1.44).
-
-I pinned 91 and 94 to 1.55.
+Merged into master as abf4fcd292d56c82200a3b3b2c09370505b4a51e.
