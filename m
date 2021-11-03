@@ -1,40 +1,108 @@
-From: "nbr" <nbr@users.noreply.github.com>
+From: "Nick Braga" <nick.braga@bookbub.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wkhtmltopdf-bin: init at 0.12.6-1
-Date: Wed, 03 Nov 2021 21:07:56 +0000
-Message-ID: <144539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wkhtmltopdf-bin: init at 0.12.6-1
+Date: Wed, 03 Nov 2021 21:07:57 +0000
+Message-ID: <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
+In-Reply-To: <144539@nixpkgs.nixlore.dev>
+References: <144539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539/commits/bd2f419d31a8b02cade12443a612158e93f3e20b
 X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add a separate package for wkhtmltopdf that installs the author's pre-built binary. In the future, we could add support for the other platforms built by the author.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144539
-base-commit: acd095ab643186cb2af33943b05a66215cca98e8
+ maintainers/maintainer-list.nix               |  6 +++
+ .../graphics/wkhtmltopdf-bin/default.nix      | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 59 insertions(+)
+ create mode 100644 pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7c9050be78bc..6df5ff40a843 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8659,6 +8659,12 @@
+       fingerprint = "4BFF 0614 03A2 47F0 AA0B 4BC4 916D 8B67 2418 92AE";
+     }];
+   };
++  nbr = {
++    email = "nbr@users.noreply.github.com";
++    github = "nbr";
++    githubId = 3819225;
++    name = "Nick Braga";
++  };
+   nbren12 = {
+     email = "nbren12@gmail.com";
+     github = "nbren12";
+diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+new file mode 100644
+index 000000000000..3c2b446a8e1c
+--- /dev/null
++++ b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+@@ -0,0 +1,51 @@
++{ stdenv, lib, fetchurl, wkhtmltopdf, xar, cpio }:
++
++stdenv.mkDerivation rec {
++
++  pname = "wkhtmltopdf-bin";
++  version = "0.12.6-1";
++  sha256 = "1db59kdprzpmvdj1bg47lmfgi3zlvzvqif11sbym9hw61xy6gp3d";
++  src = fetchurl {
++    url =
++      "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox-${version}.macos-cocoa.pkg";
++    inherit sha256;
++  };
++
++  buildInputs = [ xar cpio ];
++
++  unpackPhase = ''
++    xar -xf $src
++    zcat Payload | cpio -i
++    tar -xf usr/local/share/wkhtmltox-installer/wkhtmltox.tar.gz
++  '';
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r bin include lib share $out/
++  '';
++
++  dontStrip = true;
++
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    $out/bin/wkhtmltopdf --version
++  '';
++
++  meta = with lib; {
++    homepage = "https://wkhtmltopdf.org/";
++    description =
++      "Tools for rendering web pages to PDF or images (binary package)";
++    longDescription = ''
++      wkhtmltopdf and wkhtmltoimage are open source (LGPL) command line tools
++      to render HTML into PDF and various image formats using the QT Webkit
++      rendering engine. These run entirely "headless" and do not require a
++      display or display service.
++
++      There is also a C library, if you're into that kind of thing.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ nbr ];
++    platforms = [ "x86_64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b22bc3f0ac3..9783f1eae4b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11294,6 +11294,8 @@ with pkgs;
+ 
+   wkhtmltopdf = libsForQt514.callPackage ../tools/graphics/wkhtmltopdf { };
+ 
++  wkhtmltopdf-bin = callPackage ../tools/graphics/wkhtmltopdf-bin { };
++
+   wml = callPackage ../development/web/wml { };
+ 
+   wmc-mpris = callPackage ../applications/misc/web-media-controller { };
