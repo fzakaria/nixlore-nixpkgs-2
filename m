@@ -1,47 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quill: 0.2.7 -> 0.2.8.1.hsm
-Date: Wed, 03 Nov 2021 23:01:40 +0000
-Message-ID: <144558.patch.3f1e702a7088@nixpkgs.nixlore.dev>
-In-Reply-To: <144558@nixpkgs.nixlore.dev>
-References: <144558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectl-evict-pod: init at 0.0.10
+Date: Wed, 03 Nov 2021 23:11:35 +0000
+Message-ID: <144559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144558/commits/3f1e702a7088fe42d099ae576dd81ff6caf355f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144559
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/quill/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Package is not present in nixpkgs
 
-diff --git a/pkgs/tools/security/quill/default.nix b/pkgs/tools/security/quill/default.nix
-index 9cf0f2f0c09c..365b0937e639 100644
---- a/pkgs/tools/security/quill/default.nix
-+++ b/pkgs/tools/security/quill/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "quill";
--  version = "0.2.7";
-+  version = "0.2.8.1.hsm";
- 
-   src = fetchFromGitHub {
-     owner = "dfinity";
-     repo = "quill";
-     rev = "v${version}";
--    sha256 = "sha256-3OlsCRpxRDKlfC0sa9MlFCupyRbDuqJQzDb9SQob1O0=";
-+    sha256 = "sha256-KyvJkDPB/WkiYc4G1OQPsbr/zb8BwQxPUnE6l3DJWq0=";
-   };
- 
-   ic = fetchFromGitHub {
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-     export OPENSSL_LIB_DIR=${openssl.out}/lib
-   '';
- 
--  cargoSha256 = "sha256-YxuBABGaZ+ti31seEYR6bB+OMgrSvl1lZyu4bqdxPIk=";
-+  cargoSha256 = "sha256-pdxqupuQFFMBQGYTBA0KTbcGtLy6+V6w0p+u2fA5hMs=";
- 
-   nativeBuildInputs = [ pkg-config protobuf ];
-   buildInputs = [ openssl ]
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144559
+base-commit: 288f4238fbd104e4bc9268bb75d1cd375345a3e2
