@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nco: 5.0.1 -> 5.0.3
-Date: Wed, 03 Nov 2021 16:26:44 +0000
-Message-ID: <144480.patch.c6e0550bf9db@nixpkgs.nixlore.dev>
-In-Reply-To: <144480@nixpkgs.nixlore.dev>
-References: <144480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_switch_``builtins.fromJSON(builtins.r?= =?utf-8?q?eadFile_./file.json)``=E2=80=A6?=
+Date: Wed, 03 Nov 2021 16:29:26 +0000
+Message-ID: <144440.r796806375@nixpkgs.nixlore.dev>
+In-Reply-To: <144440@nixpkgs.nixlore.dev>
+References: <144440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144480/commits/c6e0550bf9db9ef342a7be76873677f6a6a1ab89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144440#pullrequestreview-796806375
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nco/default.nix b/pkgs/development/libraries/nco/default.nix
-index e551e439051d..dabb8e84bfbb 100644
---- a/pkgs/development/libraries/nco/default.nix
-+++ b/pkgs/development/libraries/nco/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchzip, netcdf, netcdfcxx4, gsl, udunits, antlr2, which, curl, flex, coreutils }:
- 
- stdenv.mkDerivation rec {
--  version = "5.0.1";
-+  version = "5.0.3";
-   pname = "nco";
- 
-   nativeBuildInputs = [ flex which antlr2 ];
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/nco/nco/archive/${version}.tar.gz";
--    sha256 = "sha256-Mdnko+0ZuMoKgBp//+rCVsbFJx90Tmrnal7FAmwIKEQ=";
-+    sha256 = "sha256-KrFRBlD3z/sjKIvxmE0s/xCILQmESecilnlUGzDDICw=";
-   };
- 
-   prePatch = ''
+The old pattern is in people's muscle memory, so it will reoccur. Nonetheless, we might as well use this nice function, considering that it, at least in my experience, it covers all use cases anyway.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
