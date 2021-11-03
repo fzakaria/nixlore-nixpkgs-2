@@ -1,15 +1,26 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] firefox: 93.0 -> 94.0; firefox-esr-91: 91.2.0esr -> 91.3.0esr; firefox-esr-78: mark insecure; firefox-esr: redirect to firefox-esr-91]
-Date: Wed, 03 Nov 2021 15:24:36 +0000
-Message-ID: <144296.c959433690@nixpkgs.nixlore.dev>
-In-Reply-To: <144296@nixpkgs.nixlore.dev>
-References: <144296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchFromGit{Hub,Lab}: add meta.changelog
+Date: Wed, 03 Nov 2021 15:27:35 +0000
+Message-ID: <144141.rc742060000@nixpkgs.nixlore.dev>
+In-Reply-To: <144141.rc742036373@nixpkgs.nixlore.dev>
+References: <144141@nixpkgs.nixlore.dev> <144141.rc742036373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144296#issuecomment-959433690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144141#discussion_r742060000
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/144296/commits/95b508e695d4230da243cf010f23e654ef3930f3.
+> diff --git a/pkgs/os-specific/linux/fscryptctl/legacy.nix b/pkgs/os-specific/linux/fscryptctl/legacy.nix
+> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+>        As fscryptctl is intended for advanced users, you should read the kernel
+>        documentation for filesystem encryption before using fscryptctl.
+>      '';
+> -    inherit (src.meta) homepage;
+> +    inherit (src.meta) homepage changelog;
+
+```
+nix-repl> pkgs.fscryptctl.meta.changelog  
+"https://github.com/google/fscryptctl/releases/tag/v{version}"
+```
