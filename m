@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FedX-sudo" <FedX-sudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickemu: 2.2.7 -> 2.3.0
-Date: Wed, 03 Nov 2021 22:56:07 +0000
-Message-ID: <144557.patch.42399274f19b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: 2.2.7 -> 2.3.0
+Date: Wed, 03 Nov 2021 22:58:45 +0000
+Message-ID: <144557.c960263756@nixpkgs.nixlore.dev>
 In-Reply-To: <144557@nixpkgs.nixlore.dev>
 References: <144557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144557/commits/42399274f19b708d562301f5163e90a63f4cbc4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144557#issuecomment-960263756
+X-GitHub-Login: FedX-sudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/quickemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-index f7807a9d1c9a..f3f9f336520e 100644
---- a/pkgs/development/quickemu/default.nix
-+++ b/pkgs/development/quickemu/default.nix
-@@ -40,13 +40,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "quickemu";
--  version = "2.2.7";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "wimpysworld";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-TNG1pCePsi12QQafhayhj+V5EXq+v7qmaW5v5X8ER6s=";
-+    sha256 = "sha256-q5hwxCkL15HcEXTlUYbSn909NBnnx5VE/9PcTMuaEo4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Hi, thanks for doing this. The reason I have held off on updating is because the package is broken. I am currently working upstream to fix the issue, but there are unresolved issues in this version specifically on NixOS. See the issue on the upstream repo for more info. https://github.com/wimpysworld/quickemu/issues/166#issuecomment-956538465
