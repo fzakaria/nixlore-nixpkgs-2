@@ -1,17 +1,19 @@
-From: "taktoa" <taktoa@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osqp: 0.6.0 -> 0.6.2
-Date: Wed, 03 Nov 2021 19:49:15 +0000
-Message-ID: <144516.r797023971@nixpkgs.nixlore.dev>
-In-Reply-To: <144516@nixpkgs.nixlore.dev>
-References: <144516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otpauth: 0.3.5 -> 0.4.0
+Date: Wed, 03 Nov 2021 19:56:05 +0000
+Message-ID: <144517.r797030016@nixpkgs.nixlore.dev>
+In-Reply-To: <144517@nixpkgs.nixlore.dev>
+References: <144517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144516#pullrequestreview-797023971
-X-GitHub-Login: taktoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144517#pullrequestreview-797030016
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: taktoa <taktoa@users.noreply.github.com>
+Tested manually under OpenSUSE Leap 15.3 in x86_64
+
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
