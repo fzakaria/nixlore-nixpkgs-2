@@ -1,10 +1,12 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: fix --install-bootloader
-Date: Wed, 03 Nov 2021 12:00:15 +0000
-Message-ID: <144429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: fix --install-bootloader
+Date: Wed, 03 Nov 2021 12:00:16 +0000
+Message-ID: <144429.patch.bc5a610cb7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <144429@nixpkgs.nixlore.dev>
+References: <144429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144429/commits/bc5a610cb7a08494d1dffd01c07e59833ce27d7b
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +19,43 @@ calls does not preserve the environment breaking this mechanism.
 
 This is a some what ugly fix that works.
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes https://github.com/NixOS/nixpkgs/pull/144429
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144429
-base-commit: 3b0f2374a6901907f20e5d65c0d544d2136f60cd
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 198a6eae6005..244e1c1d52b1 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -29,7 +29,9 @@ upgrade_all=
+ profile=/nix/var/nix/profiles/system
+ buildHost=localhost
+ targetHost=
+-maybeSudo=()
++remoteSudo=
++# comma separated list of vars to preserve when using sudo
++preservedSudoVars=NIXOS_INSTALL_BOOTLOADER
+ 
+ while [ "$#" -gt 0 ]; do
+     i="$1"; shift 1
+@@ -100,7 +102,7 @@ while [ "$#" -gt 0 ]; do
+         shift 1
+         ;;
+       --use-remote-sudo)
+-        maybeSudo=(sudo --)
++        remoteSudo=1
+         ;;
+       --flake)
+         flake="$1"
+@@ -126,8 +128,8 @@ while [ "$#" -gt 0 ]; do
+     esac
+ done
+ 
+-if [ -n "$SUDO_USER" ]; then
+-    maybeSudo=(sudo --)
++if [[ -n "$SUDO_USER" || -n $remoteSudo ]]; then
++    maybeSudo=(sudo --preserve-env="$preservedSudoVars" --)
+ fi
+ 
+ if [ -z "$buildHost" -a -n "$targetHost" ]; then
