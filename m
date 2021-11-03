@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "polykernel" <polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.frozendict: 2.0.5 -> 2.0.6
-Date: Tue, 02 Nov 2021 14:25:01 +0000
-Message-ID: <139177.closed.1635863101@nixpkgs.nixlore.dev>
-In-Reply-To: <139177@nixpkgs.nixlore.dev>
-References: <139177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: use structural settings
+Date: Wed, 03 Nov 2021 02:25:04 +0000
+Message-ID: <139075.rc741578850@nixpkgs.nixlore.dev>
+In-Reply-To: <139075.rc733497605@nixpkgs.nixlore.dev>
+References: <139075@nixpkgs.nixlore.dev> <139075.rc733497605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139177
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139075#discussion_r741578850
+X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+> @@ -262,11 +262,11 @@ in {
+>        } // (magics.${system} or (throw "Cannot create binfmt registration for system ${system}"));
+>      }) cfg.emulatedSystems);
+>      # TODO: add a nix.extraPlatforms option to NixOS!
+
+Updated, thanks.
