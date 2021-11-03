@@ -1,15 +1,17 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: optionally support reloading on config changes
-Date: Wed, 03 Nov 2021 19:04:58 +0000
-Message-ID: <143147.r796981620@nixpkgs.nixlore.dev>
-In-Reply-To: <143147@nixpkgs.nixlore.dev>
-References: <143147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pycm: 3.2 -> 3.3
+Date: Wed, 03 Nov 2021 20:14:09 +0000
+Message-ID: <143310.r797046820@nixpkgs.nixlore.dev>
+In-Reply-To: <143310@nixpkgs.nixlore.dev>
+References: <143310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143147#pullrequestreview-796981620
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143310#pullrequestreview-797046820
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
