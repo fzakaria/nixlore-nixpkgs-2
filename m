@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saleae-logic-2: 2.3.38 -> 2.3.39
-Date: Wed, 03 Nov 2021 10:19:35 +0000
-Message-ID: <143075.merged.1635934775@nixpkgs.nixlore.dev>
-In-Reply-To: <143075@nixpkgs.nixlore.dev>
-References: <143075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: optionally support reloading on config changes
+Date: Wed, 03 Nov 2021 10:58:17 +0000
+Message-ID: <143147.c958915400@nixpkgs.nixlore.dev>
+In-Reply-To: <143147@nixpkgs.nixlore.dev>
+References: <143147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143075
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143147#issuecomment-958915400
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4789953e5c1ef6d10e3ff437e5b7ab8eed526942.
+@GrahamcOfBorg test prometheus
