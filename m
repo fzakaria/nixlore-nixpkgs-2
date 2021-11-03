@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add {pre,post}StartElevated
-Date: Wed, 03 Nov 2021 13:29:56 +0000
-Message-ID: <144444.c959080197@nixpkgs.nixlore.dev>
-In-Reply-To: <144444@nixpkgs.nixlore.dev>
-References: <144444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lxd-image-server: init at 0.0.4
+Date: Wed, 03 Nov 2021 13:31:00 +0000
+Message-ID: <144174.rc741938600@nixpkgs.nixlore.dev>
+In-Reply-To: <144174.rc741854446@nixpkgs.nixlore.dev>
+References: <144174@nixpkgs.nixlore.dev> <144174.rc741854446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144444#issuecomment-959080197
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144174#discussion_r741938600
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For convenience I'll copy/paste what I said in the linked discussion, on why I **don't** think these options are a good idea:
+> diff --git a/nixos/modules/services/networking/lxd-image-server.nix b/nixos/modules/services/networking/lxd-image-server.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +
+> +          ${pkgs.lxd-image-server}/bin/lxd-image-server init
+> +        '';
+> +
+> +        serviceConfig = {
+> +          User = "lxd-image-server";
+> +          Group = cfg.group;
+> +          PermissionsStartOnly = true;
 
-> Just an opinion but… I think we should continue to not offer a convenient way to run commands as root for systemd services which don’t run as root. I don’t like the idea of promoting running preStart scripts as root when there are better ways to achieve the same results. In the few cases where there are no better alternatives having to use a special prefix seems like an acceptable cost.
+hrm, makes sense. I didn't know about the history of that option.
