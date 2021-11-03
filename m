@@ -1,41 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] home-assistant: 2021.10.7 -> 2021.11.0
-Date: Wed, 03 Nov 2021 21:29:15 +0000
-Message-ID: <144540@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.aioambient: 1.3.0 -> 2021.10.1
+Date: Wed, 03 Nov 2021 21:29:16 +0000
+Message-ID: <144540.patch.790c5c3dd806@nixpkgs.nixlore.dev>
+In-Reply-To: <144540@nixpkgs.nixlore.dev>
+References: <144540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144540/commits/790c5c3dd80650df28c97dfe5e2e9f125e571fe4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.home-assistant.io/blog/2021/11/03/release-202111/
-
-We are too late to update PyYAML to 6.0, which is also a *very* breaking change altogether, so we relax the dependency.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0f9e0fb503551f1e75043a04a0b3ef8092dc0b93)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144540
-base-commit: f92500945f316fd59edc8387039d7a1872f48f6a
+ .../python-modules/aioambient/default.nix        | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+index d60a62496cd9..b71574971fc8 100644
+--- a/pkgs/development/python-modules/aioambient/default.nix
++++ b/pkgs/development/python-modules/aioambient/default.nix
+@@ -16,18 +16,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioambient";
+-  version = "1.3.0";
++  version = "2021.10.1";
+   format = "pyproject";
+-  disabled = pythonOlder "3.6";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "bachya";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-blejTXyLe3B2kNytBh+zJz0Q0xDP+Vo2SV9gc7OX6S0=";
++    sha256 = "sha256-DCh/o7p+lO5BhN3JoLdhImkzfxoyqiscA/6CwwvAnc0=";
+   };
+ 
+   postPatch = ''
++    # https://github.com/bachya/aioambient/pull/97
+     substituteInPlace pyproject.toml \
+       --replace 'websockets = ">=8.1,<10.0"' 'websockets = ">=8.1,<11.0"'
+   '';
+@@ -52,9 +54,13 @@ buildPythonPackage rec {
+   ];
+ 
+   # Ignore the examples directory as the files are prefixed with test_
+-  disabledTestPaths = [ "examples/" ];
++  disabledTestPaths = [
++    "examples/"
++  ];
+ 
+-  pythonImportsCheck = [ "aioambient" ];
++  pythonImportsCheck = [
++    "aioambient"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library for the Ambient Weather API";
