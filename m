@@ -1,23 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGit{Hub,Lab}: add meta.changelog
-Date: Wed, 03 Nov 2021 15:32:36 +0000
-Message-ID: <144141.rc742065143@nixpkgs.nixlore.dev>
-In-Reply-To: <144141.rc742036373@nixpkgs.nixlore.dev>
-References: <144141@nixpkgs.nixlore.dev> <144141.rc742036373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 0.23.2 -> 0.24.1
+Date: Wed, 03 Nov 2021 15:33:16 +0000
+Message-ID: <144460.c959463335@nixpkgs.nixlore.dev>
+In-Reply-To: <144460@nixpkgs.nixlore.dev>
+References: <144460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144141#discussion_r742065143
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144460#issuecomment-959463335
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fscryptctl/legacy.nix b/pkgs/os-specific/linux/fscryptctl/legacy.nix
-> @@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
->        As fscryptctl is intended for advanced users, you should read the kernel
->        documentation for filesystem encryption before using fscryptctl.
->      '';
-> -    inherit (src.meta) homepage;
-> +    inherit (src.meta) homepage changelog;
+Result of `nixpkgs-review pr 144460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also this package should be dropped accoding to the comment?
+  1 package built:
+
+- mdcat
