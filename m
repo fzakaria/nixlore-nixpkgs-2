@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] py-spy: 0.3.9 -> 0.3.10
-Date: Wed, 03 Nov 2021 22:31:27 +0000
-Message-ID: <144554.patch.b1d97b202c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <144554@nixpkgs.nixlore.dev>
-References: <144554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] most: enable parallel building
+Date: Wed, 03 Nov 2021 22:38:08 +0000
+Message-ID: <144382.rc742394821@nixpkgs.nixlore.dev>
+In-Reply-To: <144382.rc741760179@nixpkgs.nixlore.dev>
+References: <144382@nixpkgs.nixlore.dev> <144382.rc741760179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144554/commits/b1d97b202c8e0f6b70fcb37769108efa16666733
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144382#discussion_r742394821
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/py-spy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/most/default.nix b/pkgs/tools/misc/most/default.nix
+> @@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "008537ns659pw2aag15imwjrxj73j26aqq90h285is6kz8gmv06v";
+>    };
+>  
+> +  patches = [
+> +    # Upstream patch to fix parallel build failure
+> +    ./parallel-make.patch
 
-diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
-index 3a31d772cd23..ed1f7aa0f795 100644
---- a/pkgs/development/tools/py-spy/default.nix
-+++ b/pkgs/development/tools/py-spy/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "py-spy";
--  version = "0.3.9";
-+  version = "0.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "benfred";
-     repo = "py-spy";
-     rev = "v${version}";
--    sha256 = "sha256-jGHTt3MMSNBVi9W3JRWxKrao1OXrV8mB1pXoiZcQ7SU=";
-+    sha256 = "sha256-OiYYWLbdDrte0+YeJklt5pX2u2f4PnWJ4dyGWJBiTmQ=";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-L${libunwind}/lib";
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
- 
-   checkInputs = [ python3 ];
- 
--  cargoSha256 = "sha256-UW8fqauuE2e6NPsJP2YtjU8bwi60UWJvGvZ7dglmPA0=";
-+  cargoSha256 = "sha256-Dn+1C+RRjxu8onejeKB9WsVGtthTy3Uit9jm2JtyN1w=";
- 
-   meta = with lib; {
-     description = "Sampling profiler for Python programs";
+Yes, it's an upstreamed patch. From what I understand there is no HTTP UI for most project. Only git (and snapshots): https://www.jedsoft.org/snapshots/.
