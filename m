@@ -1,18 +1,27 @@
-From: "cid-chan" <cid-chan@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxd: called with unexpected argument 'nftablesSupport'
-Date: Wed, 03 Nov 2021 11:26:38 +0000
-Message-ID: <144420.c958941773@nixpkgs.nixlore.dev>
-In-Reply-To: <144420@nixpkgs.nixlore.dev>
-References: <144420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] odoo: init at 15.0.20211029
+Date: Wed, 03 Nov 2021 11:27:18 +0000
+Message-ID: <144172.rc741846029@nixpkgs.nixlore.dev>
+In-Reply-To: <144172.rc741836711@nixpkgs.nixlore.dev>
+References: <144172@nixpkgs.nixlore.dev> <144172.rc741836711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144420#issuecomment-958941773
-X-GitHub-Login: cid-chan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144172#discussion_r741846029
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced by this commit:
-https://github.com/NixOS/nixpkgs/commit/b112f366fb6853ca8582cdef2def20acc4717af5
+> diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +        description = "Odoo addons";
+> +      };
+> +
+> +      settings = mkOption {
+> +        type = format.type;
+> +        default = {};
+> +        description = ''
+> +          Odoo configuration settings. For more details see https://www.odoo.com/documentation/15.0/administration/install/deploy.html
 
-Apparently, nftables are the default now. You should be able to safely remove the `nftablesSupport = true` override.
+how's that work?
