@@ -1,42 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbsd: add missing rsync native build inputs
-Date: Wed, 03 Nov 2021 18:09:26 +0000
-Message-ID: <144505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbsd: add missing rsync native build inputs
+Date: Wed, 03 Nov 2021 18:09:27 +0000
+Message-ID: <144505.patch.e6a7c975edb8@nixpkgs.nixlore.dev>
+In-Reply-To: <144505@nixpkgs.nixlore.dev>
+References: <144505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144505/commits/e6a7c975edb8a3c6b7de6e89f9f4221bce42ac8a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `extraPaths` in NetBSD packages now requires rsync, but the rsync
-dependency wasn't added to all the packages using `extraPaths` that
-override `nativeBuildInputs`, so they'd just fail immediately.
+Using extraPaths in NetBSD packages now requires rsync, but the rsync
+dependency wasn't added to all the packages using extraPaths that
+override nativeBuildInputs, so they'd just fail immediately.
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 75db7f8eb04 ("netbsd: Use rsync to speed up source merging")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144505
-base-commit: 8440eddb32627ab12de939a010c2a68092e9c671
+ pkgs/os-specific/bsd/netbsd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index 8f24d28409f9..5fd9bbc51a0f 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -508,7 +508,7 @@ in lib.makeScopeWithSplicing
+     nativeBuildInputs = with buildPackages.netbsd; [
+       bsdSetupHook netbsdSetupHook
+       makeMinimal
+-      install mandoc groff nbperf
++      install mandoc groff nbperf rsync
+     ];
+     makeFlags = defaultMakeFlags ++ [ "TOOLDIR=$(out)" ];
+     extraPaths = with self; [
+@@ -674,7 +674,7 @@ in lib.makeScopeWithSplicing
+     nativeBuildInputs = with buildPackages.netbsd; [
+       bsdSetupHook netbsdSetupHook
+       makeMinimal
+-      byacc install tsort lorder mandoc statHook
++      byacc install tsort lorder mandoc statHook rsync
+     ];
+     buildInputs = with self; [ headers ];
+     SHLIBINSTALLDIR = "$(out)/lib";
+@@ -707,7 +707,7 @@ in lib.makeScopeWithSplicing
+     sha256 = "0pq05k3dj0dfsczv07frnnji92mazmy2qqngqbx2zgqc1x251414";
+     nativeBuildInputs = with buildPackages.netbsd; [
+       bsdSetupHook netbsdSetupHook
+-      makeMinimal install tsort lorder mandoc statHook nbperf tic
++      makeMinimal install tsort lorder mandoc statHook nbperf tic rsync
+     ];
+     buildInputs = with self; compatIfNeeded;
+     SHLIBINSTALLDIR = "$(out)/lib";
