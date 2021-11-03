@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] README: sync package count with https://search.nixos.org/packages
-Date: Wed, 03 Nov 2021 00:54:02 +0000
-Message-ID: <144240.merged.1635900842@nixpkgs.nixlore.dev>
-In-Reply-To: <144240@nixpkgs.nixlore.dev>
-References: <144240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.34.3 -> 2.34.4
+Date: Wed, 03 Nov 2021 00:57:35 +0000
+Message-ID: <144308.c958577120@nixpkgs.nixlore.dev>
+In-Reply-To: <144308@nixpkgs.nixlore.dev>
+References: <144308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144240
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144308#issuecomment-958577120
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 679fb825a2d12b701de7eeba97a968a3252258af.
+> Seems to be working fine for me, I'm on nixos-unstable though.
+
+Same here, I wonder why it segfaults here every time :P
