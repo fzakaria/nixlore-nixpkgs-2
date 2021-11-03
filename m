@@ -1,30 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kwin: add optional dependency libqaccessibilityclient
-Date: Wed, 03 Nov 2021 16:19:14 +0000
-Message-ID: <144286.rc742112472@nixpkgs.nixlore.dev>
-In-Reply-To: <144286.patch.b7bdb154f622@nixpkgs.nixlore.dev>
-References: <144286@nixpkgs.nixlore.dev> <144286.patch.b7bdb154f622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.transformers: 4.4.2 -> 4.12.2
+Date: Wed, 03 Nov 2021 16:20:15 +0000
+Message-ID: <144269.rc742113408@nixpkgs.nixlore.dev>
+In-Reply-To: <144269.patch.c4817b912819@nixpkgs.nixlore.dev>
+References: <144269@nixpkgs.nixlore.dev> <144269.patch.c4817b912819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144286#discussion_r742112472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144269#discussion_r742113408
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libqaccessibilityclient/default.nix b/pkgs/development/libraries/libqaccessibilityclient/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, stdenv, fetchurl, cmake, qtbase, extra-cmake-modules }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libqaccessibilityclient";
-> +  version = "0.4.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
+> diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
+> @@ -21,6 +21,10 @@ buildPythonPackage rec {
+>      sha256 = "b84c195dc21a28582579dea3f76c90222e29ee0d99b6adf38ade75646ed2746e";
+>    };
+> 
+> +  postPatch = ''
+> +    sed -i 's/transformers>=3.4.0,<4.12.0/transformers/' setup.cfg
 
-```suggestion
-    url = "https://download.kde.org/stable/libqaccessibilityclient/libqaccessibilityclient-${version}.tar.xz";
-```
-
-Did you check if this is in the normal kde mirror?
+This should use substituteInPlace
