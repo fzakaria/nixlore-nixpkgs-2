@@ -1,29 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma: 3.2.0 -> 3.4.0
-Date: Wed, 03 Nov 2021 09:59:23 +0000
-Message-ID: <144268.rc741771166@nixpkgs.nixlore.dev>
-In-Reply-To: <144268.patch.db3faeea8ee8@nixpkgs.nixlore.dev>
-References: <144268@nixpkgs.nixlore.dev> <144268.patch.db3faeea8ee8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bastet: fix build against upcoming ncurses-6.3
+Date: Wed, 03 Nov 2021 10:00:21 +0000
+Message-ID: <144380.rc741771896@nixpkgs.nixlore.dev>
+In-Reply-To: <144380.patch.bd7499ed6171@nixpkgs.nixlore.dev>
+References: <144380@nixpkgs.nixlore.dev> <144380.patch.bd7499ed6171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144268#discussion_r741771166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144380#discussion_r741771896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-> @@ -298,24 +298,22 @@ let
-> [...]
-> -          version = "3.2.0-34.afdab2f10860244038c4e32458134112852d4dad";
-> -          src = fetchurl {
-> -            url = "https://registry.npmjs.org/@prisma/engines/-/engines-3.2.0-34.afdab2f10860244038c4e32458134112852d4dad.tgz";
-> -            sha512 = "sha512-MiZORXXsGORXTF9RqqKIlN/2ohkaxAWTsS7qxDJTy5ThTYLrXSmzxTSohM4qN/AI616B+o5WV7XTBhjlPKSufg==";
-> -          };
-> -        }
-> -      ];
-> +      dependencies = [rec {
+> diff --git a/pkgs/games/bastet/default.nix b/pkgs/games/bastet/default.nix
+> @@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/fph/bastet/commit/0e03f8d4d6bc6949cf1c447e632ce0d1b98c4be1.patch";
+>        sha256 = "1475hisbm44jirsrhdlnddppsyn83xmvcx09gfkm9drcix05alzj";
+>      })
+> +
+> +    # Fix pending upstream inclusion for ncurses-6.3:
+> +    #  https://github.com/fph/bastet/pull/21
+> +    (fetchpatch {
+> +      name = "ncurses-6.3";
 
 ```suggestion
-      dependencies = [ rec {
+      name = "ncurses-6.3.patch";
 ```
