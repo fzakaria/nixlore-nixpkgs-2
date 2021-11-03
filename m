@@ -1,108 +1,55 @@
-From: "Nick Braga" <nick.braga@bookbub.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wkhtmltopdf-bin: init at 0.12.6-1
-Date: Wed, 03 Nov 2021 21:07:57 +0000
-Message-ID: <144539.patch.bd2f419d31a8@nixpkgs.nixlore.dev>
-In-Reply-To: <144539@nixpkgs.nixlore.dev>
-References: <144539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Wed, 03 Nov 2021 21:15:15 +0000
+Message-ID: <144197.c960084349@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144539/commits/bd2f419d31a8b02cade12443a612158e93f3e20b
-X-GitHub-Login: nbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-960084349
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- .../graphics/wkhtmltopdf-bin/default.nix      | 51 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 59 insertions(+)
- create mode 100644 pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+> Result of `nixpkgs-review pr 144197` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 42 packages built:
+> 😄
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c9050be78bc..6df5ff40a843 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8659,6 +8659,12 @@
-       fingerprint = "4BFF 0614 03A2 47F0 AA0B 4BC4 916D 8B67 2418 92AE";
-     }];
-   };
-+  nbr = {
-+    email = "nbr@users.noreply.github.com";
-+    github = "nbr";
-+    githubId = 3819225;
-+    name = "Nick Braga";
-+  };
-   nbren12 = {
-     email = "nbren12@gmail.com";
-     github = "nbren12";
-diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-new file mode 100644
-index 000000000000..3c2b446a8e1c
---- /dev/null
-+++ b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
-@@ -0,0 +1,51 @@
-+{ stdenv, lib, fetchurl, wkhtmltopdf, xar, cpio }:
-+
-+stdenv.mkDerivation rec {
-+
-+  pname = "wkhtmltopdf-bin";
-+  version = "0.12.6-1";
-+  sha256 = "1db59kdprzpmvdj1bg47lmfgi3zlvzvqif11sbym9hw61xy6gp3d";
-+  src = fetchurl {
-+    url =
-+      "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox-${version}.macos-cocoa.pkg";
-+    inherit sha256;
-+  };
-+
-+  buildInputs = [ xar cpio ];
-+
-+  unpackPhase = ''
-+    xar -xf $src
-+    zcat Payload | cpio -i
-+    tar -xf usr/local/share/wkhtmltox-installer/wkhtmltox.tar.gz
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp -r bin include lib share $out/
-+  '';
-+
-+  dontStrip = true;
-+
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    $out/bin/wkhtmltopdf --version
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://wkhtmltopdf.org/";
-+    description =
-+      "Tools for rendering web pages to PDF or images (binary package)";
-+    longDescription = ''
-+      wkhtmltopdf and wkhtmltoimage are open source (LGPL) command line tools
-+      to render HTML into PDF and various image formats using the QT Webkit
-+      rendering engine. These run entirely "headless" and do not require a
-+      display or display service.
-+
-+      There is also a C library, if you're into that kind of thing.
-+    '';
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ nbr ];
-+    platforms = [ "x86_64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b22bc3f0ac3..9783f1eae4b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11294,6 +11294,8 @@ with pkgs;
- 
-   wkhtmltopdf = libsForQt514.callPackage ../tools/graphics/wkhtmltopdf { };
- 
-+  wkhtmltopdf-bin = callPackage ../tools/graphics/wkhtmltopdf-bin { };
-+
-   wml = callPackage ../development/web/wml { };
- 
-   wmc-mpris = callPackage ../applications/misc/web-media-controller { };
+I’m still seeing build failures on both aarch64-darwin and x86_64-darwin. Your `nix-info` shows macOS 10.15, but I’m on macOS 12.0.1. It must be an issue with the new macOS release. Has anyone tried macOS 11?
+
+```
+4 packages failed to build:
+dydisnix nix-index nix-serve nix-simple-deploy
+
+$ uname -a
+Darwin dyrstelice 21.1.0 Darwin Kernel Version 21.1.0: Wed Oct 13 17:33:01 PDT 2021; root:xnu-8019.41.5~1/RELEASE_ARM64_T6000 arm64 arm64 MacBookPro18,2 Darwin
+
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.1.0, macOS 12.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4`
+ - channels(root): `""`
+ - nixpkgs: `/Users/reckenrode/.cache/nixpkgs-review/pr-144197-5/nixpkgs`
+ ```
+
+```
+3 packages failed to build:
+nix-serve nix-simple-deploy nix-template
+
+$ uname -a
+Darwin iMac 21.1.0 Darwin Kernel Version 21.1.0: Wed Oct 13 17:33:23 PDT 2021; root:xnu-8019.41.5~1/RELEASE_X86_64 x86_64 i386 iMac18,3 Darwin
+
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.1.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.4`
+ - channels(reckenrode): `""`
+ - channels(root): `"nixpkgs-21.11pre304920.dd98b100651"`
+ - nixpkgs: `/Users/reckenrode/.cache/nixpkgs-review/pr-144197-6/nixpkgs`
+```
