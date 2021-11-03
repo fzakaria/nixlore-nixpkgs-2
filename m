@@ -1,86 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glog: 0.4.0 -> 0.5.0, also enable tests
-Date: Wed, 03 Nov 2021 23:37:29 +0000
-Message-ID: <144561.c960296043@nixpkgs.nixlore.dev>
-In-Reply-To: <144561@nixpkgs.nixlore.dev>
-References: <144561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackett: 0.18.925 -> 0.19.138, use buildDotnetModule
+Date: Wed, 03 Nov 2021 23:38:23 +0000
+Message-ID: <144563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144561#issuecomment-960296043
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144563
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveaals build failures of packages that depend on `glog`.
 
-Example `ceres`:
+###### Motivation for this change
+Now compiled from source :)
 
-```
--- No preference for use of exported glog CMake configuration set, and no hints for include/library directories provided. Defaulting to preferring an installed/exported glog CMake configuration if available.
-CMake Error at /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-config.cmake:22 (include):
-  include could not find requested file:
+As far as I can tell, there don't seem to be any regressions.
 
-    /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-modules.cmake
-Call Stack (most recent call first):
-  cmake/FindGlog.cmake:208 (find_package)
-  CMakeLists.txt:430 (find_package)
+###### Things done
 
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
--- Found installed version of glog: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog
--- Detected glog version: 0.5.0
--- Found Glog: glog::glog  
--- Found Google Log (glog). Assuming glog was built with gflags support as gflags was found. This will make gflags a public dependency of Ceres.
-```
-
-The sought file was built but apparently not installed:
-
-```
-# find /tmp/nix-build-glog-0.5.0.drv-4 | grep glog-module
-/tmp/nix-build-glog-0.5.0.drv-4/source/build/glog-modules.cmake
-/tmp/nix-build-glog-0.5.0.drv-4/source/glog-modules.cmake.in
-```
-
-Indeed it's missing in here:
-
-```
-Install the project...
--- Install configuration: "Release"
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/libglog.so.0.5.0
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/libglog.so.0
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/libglog.so
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/export.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/logging.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/raw_logging.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/stl_logging.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/vlog_is_on.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/include/glog/log_severity.h
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/pkgconfig/libglog.pc
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0//nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-modules.cmake
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-config.cmake
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-config-version.cmake
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-targets.cmake
--- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-targets-release.cmake
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-post-installation fixup
-```
-
-**That looks wrong:**
-
-`-- Installing: /nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0//nix/store/40y5r3nqm0w3qb6jin75vlqnzn4fmjd3-glog-0.5.0/lib/cmake/glog/glog-modules.cmake`
-
-This looks like a related workaround in another package:
-
-https://github.com/NixOS/nixpkgs/blob/38f6e71ab59afc39fa97e8ac7ca35cb4c916f868/pkgs/development/libraries/science/biology/bpp-seq/default.nix#L22-L28
-
-But for our `glog` that doesn't work, because the install target path itself is wrong. It comes from here:
-
-https://github.com/google/glog/blob/17e7679fd9beb95277ccd0708056ba85363f892b/CMakeLists.txt#L1007-L1011
-
-```cmake
-# Directory containing the find modules relative to the config install
-# directory.
-file (RELATIVE_PATH glog_REL_CMake_MODULES
-  ${_PREFIX}/${_glog_CMake_INSTALLDIR}
-  ${_PREFIX}/${_glog_CMake_DATADIR}/glog-modules.cmake)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144563
+base-commit: 457162595b91b62ce0203024fe1382c037536309
