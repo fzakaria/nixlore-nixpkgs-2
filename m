@@ -1,19 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokalise2-cli: 2.6.7 -> 2.6.8
-Date: Wed, 03 Nov 2021 18:43:47 +0000
-Message-ID: <144439.r796963301@nixpkgs.nixlore.dev>
-In-Reply-To: <144439@nixpkgs.nixlore.dev>
-References: <144439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-score: 1.12.0 -> 1.13.0
+Date: Wed, 03 Nov 2021 18:44:39 +0000
+Message-ID: <144374.r796964132@nixpkgs.nixlore.dev>
+In-Reply-To: <144374@nixpkgs.nixlore.dev>
+References: <144374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144439#pullrequestreview-796963301
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144374#pullrequestreview-796964132
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM 👌
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Reviewed-by: j4m3s-s <j4m3s-s@users.noreply.github.com>
