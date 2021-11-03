@@ -1,19 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: Install git credential helper without an option
-Date: Wed, 03 Nov 2021 12:40:40 +0000
-Message-ID: <144408.r796481020@nixpkgs.nixlore.dev>
-In-Reply-To: <144408@nixpkgs.nixlore.dev>
-References: <144408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libdeflate: register static build as test (ref: #144207)
+Date: Wed, 03 Nov 2021 12:41:17 +0000
+Message-ID: <144438.c958994963@nixpkgs.nixlore.dev>
+In-Reply-To: <144438@nixpkgs.nixlore.dev>
+References: <144438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144408#pullrequestreview-796481020
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144438#issuecomment-958994963
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Thank you!
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+I know that static build is broken and I did not fix it yet. I want to make sure that with static build as test CI will fail.
