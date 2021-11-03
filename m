@@ -1,12 +1,12 @@
 From: "simonkampe" <simonkampe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snapmaker-luban: init at 4.0.3
-Date: Wed, 03 Nov 2021 18:30:43 +0000
-Message-ID: <144156.rc742225159@nixpkgs.nixlore.dev>
-In-Reply-To: <144156.rc742096531@nixpkgs.nixlore.dev>
-References: <144156@nixpkgs.nixlore.dev> <144156.rc742096531@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 18:30:54 +0000
+Message-ID: <144156.rc742225306@nixpkgs.nixlore.dev>
+In-Reply-To: <144156.rc742097158@nixpkgs.nixlore.dev>
+References: <144156@nixpkgs.nixlore.dev> <144156.rc742097158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r742225159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144156#discussion_r742225306
 X-GitHub-Login: simonkampe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/snapmaker-luban/default.nix b/pkgs/applications/misc/snapmaker-luban/default.nix
 > @@ -0,0 +1,85 @@
 > [...]
-> +        "''${gappsWrapperArgs[@]}" \
-> +        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-> +        --prefix LD_LIBRARY_PATH : ${libPath}:$out/snapmaker-luban
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +    ln -s $out/opt/snapmaker-luban $out/bin/snapmaker-luban
-> +    ln -s $out/opt/resources/app/app/resources/images/snap-luban-logo-64x64.png $out/share/pixmaps/snapmaker-luban.png
+> +    mkdir -p $out/{bin,opt,share/pixmaps}/
+> +    mv * $out/opt/
 > +
-> +    ln -s "${desktopItem}/share/applications" $out/share/
+> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+> +        $out/opt/snapmaker-luban
 
-Done.
+Reformatted.
