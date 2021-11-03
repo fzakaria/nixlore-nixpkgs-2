@@ -1,39 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proj.x86_64-darwin build failing
-Date: Wed, 03 Nov 2021 12:20:54 +0000
-Message-ID: <142875.c958979057@nixpkgs.nixlore.dev>
-In-Reply-To: <142875@nixpkgs.nixlore.dev>
-References: <142875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/prometheus: add new configuration options
+Date: Wed, 03 Nov 2021 12:21:38 +0000
+Message-ID: <142654.c958979669@nixpkgs.nixlore.dev>
+In-Reply-To: <142654@nixpkgs.nixlore.dev>
+References: <142654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142875#issuecomment-958979057
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142654#issuecomment-958979669
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is the tempfile creation logic in proj_context_test.cpp
-```
-static std::string createTempDict(std::string &dirname, const char *filename) {
-    const char *temp_dir = getenv("TEMP");
-    if (!temp_dir) {
-        temp_dir = getenv("TMP");
-    }
-#ifndef WIN32
-    if (!temp_dir) {
-        temp_dir = "/tmp";
-    }
-#endif
-    if (!temp_dir)
-        return std::string();
+@yrd just a heads-up that this PR and my https://github.com/NixOS/nixpkgs/pull/143147 will probably raise a minor git conflict which should be easy to resolve.
 
-    dirname = temp_dir;
-
-    std::string tmpFilename;
-    tmpFilename = temp_dir;
-    tmpFilename += DIR_CHAR;
-    tmpFilename += filename;
-
-    return createTmpFile(tmpFilename) ? tmpFilename : std::string();
-}
-```
+BTW would you be interested reviewing my PR?
