@@ -1,98 +1,78 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] msr: init at 20060208
-Date: Wed, 03 Nov 2021 18:13:33 +0000
-Message-ID: <144507.patch.49466be320a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] plan9port: 2021-04-22 -> 0.pre+date=2021-10-19
+Date: Wed, 03 Nov 2021 18:13:34 +0000
+Message-ID: <144507.patch.9199162d63e8@nixpkgs.nixlore.dev>
 In-Reply-To: <144507@nixpkgs.nixlore.dev>
 References: <144507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/49466be320a4a791d4c448656965fc139f1fb66f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/9199162d63e87d6fcb5b3929e7d7f9d26aa8b4ab
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/msr/000-include-sysmacros.patch     | 11 +++++
- pkgs/os-specific/linux/msr/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/os-specific/linux/msr/000-include-sysmacros.patch
- create mode 100644 pkgs/os-specific/linux/msr/default.nix
+ pkgs/tools/system/plan9port/default.nix | 31 +++++++++++++++++--------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/msr/000-include-sysmacros.patch b/pkgs/os-specific/linux/msr/000-include-sysmacros.patch
-new file mode 100644
-index 000000000000..5fa96cd14699
---- /dev/null
-+++ b/pkgs/os-specific/linux/msr/000-include-sysmacros.patch
-@@ -0,0 +1,11 @@
-+diff -Naur msr-old/msr.c msr-20060208/msr.c
-+--- msr-old/msr.c	1969-12-31 21:00:01.000000000 -0300
-++++ msr-20060208/msr.c	2021-11-02 21:19:34.576722617 -0300
-+@@ -19,6 +19,7 @@
-+ #include <stdio.h>
-+ #include <sys/types.h>
-+ #include <sys/stat.h>
-++#include <sys/sysmacros.h>
-+ #include <fcntl.h>
-+ #include <errno.h>
-+ #include <unistd.h>
-diff --git a/pkgs/os-specific/linux/msr/default.nix b/pkgs/os-specific/linux/msr/default.nix
-new file mode 100644
-index 000000000000..0ffc46012096
---- /dev/null
-+++ b/pkgs/os-specific/linux/msr/default.nix
-@@ -0,0 +1,40 @@
+diff --git a/pkgs/tools/system/plan9port/default.nix b/pkgs/tools/system/plan9port/default.nix
+index a735e35624f7..7e4ce71ec547 100644
+--- a/pkgs/tools/system/plan9port/default.nix
++++ b/pkgs/tools/system/plan9port/default.nix
+@@ -1,23 +1,26 @@
+-{ lib, stdenv, fetchFromGitHub, which
 +{ lib
 +, stdenv
-+, fetchzip
-+, installShellFiles
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "msr";
-+  version = "20060208";
-+
-+  src = fetchzip {
-+    name = "${pname}-${version}";
-+    url = "http://www.etallen.com/msr/${pname}-${version}.src.tar.gz";
-+    hash = "sha256-e01qYWbOALkXp5NpexuVodMxA3EBySejJ6ZBpZjyT+E=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  patches = [
-+    ./000-include-sysmacros.patch
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin/
-+    cp msr $out/bin/
-+    installManPage msr.man
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.etallen.com/msr.html";
-+    description = "Linux tool to display or modify x86 model-specific registers (MSRs)";
-+    license = licenses.bsd0;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 657202c64a7b..5b3cf13146b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1577,6 +1577,8 @@ with pkgs;
++, fetchFromGitHub
+ , darwin ? null
+-, xorgproto ? null
++, fontconfig ? null
++, freetype ? null
+ , libX11
+ , libXext ? null
+ , libXt ? null
+-, fontconfig ? null
+-, freetype ? null
+ , perl ? null  # For building web manuals
++, which
++, xorgproto ? null
+ }:
  
-   cpuid = callPackage ../os-specific/linux/cpuid { };
+ stdenv.mkDerivation {
+   pname = "plan9port";
+-  version = "2021-04-22";
++  version = "0.pre+date=2021-10-19";
  
-+  msr = callPackage ../os-specific/linux/msr { };
-+
-   ctrtool = callPackage ../tools/archivers/ctrtool { };
+   src =  fetchFromGitHub {
+     owner = "9fans";
+     repo = "plan9port";
+-    rev = "70cc6e5ba7798b315c3fb3aae19620a01604a459";
+-    hash = "sha256-HCn8R9YSocHrpw/xK5n8gsCLSAbAQgw0NtjO9vYIbKo=";
++    rev = "d0d440860f2000a1560abb3f593cdc325fcead4c";
++    hash = "sha256-2aYXqPGwrReyFPrLDtEjgQd/RJjpOfI3ge/tDocYpRQ=";
+   };
  
-   crowbar = callPackage ../tools/security/crowbar { };
+   postPatch = ''
+@@ -44,10 +47,18 @@ stdenv.mkDerivation {
+   buildInputs = [
+     perl
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+-    xorgproto libX11 libXext libXt fontconfig
+-    freetype # fontsrv wants ft2build.h provides system fonts for acme and sam.
++    fontconfig
++    freetype # fontsrv wants ft2build.h provides system fonts for acme and sam
++    libX11
++    libXext
++    libXt
++    xorgproto
+   ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+-    Carbon Cocoa IOKit Metal QuartzCore
++    Carbon
++    Cocoa
++    IOKit
++    Metal
++    QuartzCore
+   ]);
+ 
+   builder = ./builder.sh;
