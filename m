@@ -1,92 +1,70 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pop-launcher: init at 1.0.3
-Date: Wed, 03 Nov 2021 10:31:01 +0000
-Message-ID: <144411.patch.69043baca045@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pop-shell-shortcuts: init at unstable-2021-10-02
+Date: Wed, 03 Nov 2021 10:31:02 +0000
+Message-ID: <144411.patch.23df5f564724@nixpkgs.nixlore.dev>
 In-Reply-To: <144411@nixpkgs.nixlore.dev>
 References: <144411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411/commits/69043baca045cf3311465ca48dd0499ae5147ea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144411/commits/23df5f56472414b00582fba0281021da6951fc7a
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../core/pop-launcher/custom-base-path.patch  | 13 ++++++++
- .../gnome/core/pop-launcher/default.nix       | 33 +++++++++++++++++++
+ .../core/pop-shell-shortcuts/default.nix      | 32 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/desktops/gnome/core/pop-launcher/custom-base-path.patch
- create mode 100644 pkgs/desktops/gnome/core/pop-launcher/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
 
-diff --git a/pkgs/desktops/gnome/core/pop-launcher/custom-base-path.patch b/pkgs/desktops/gnome/core/pop-launcher/custom-base-path.patch
+diff --git a/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix b/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
 new file mode 100644
-index 000000000000..2f3e1fb6ab2a
+index 000000000000..27154c37c9b9
 --- /dev/null
-+++ b/pkgs/desktops/gnome/core/pop-launcher/custom-base-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/Makefile b/Makefile
-+index 433728e..065d328 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -2,7 +2,7 @@ TARGET = debug
-+ DEBUG ?= 0
-+ 
-+ ifeq ($(DESTDIR),)
-+-BASE_PATH = $(HOME)/.local
-++BASE_PATH ?= $(HOME)/.local
-+ LIB_PATH = $(BASE_PATH)/share
-+ else
-+ BASE_PATH = $(DESTDIR)/usr
-diff --git a/pkgs/desktops/gnome/core/pop-launcher/default.nix b/pkgs/desktops/gnome/core/pop-launcher/default.nix
-new file mode 100644
-index 000000000000..5a3b6cf842f1
---- /dev/null
-+++ b/pkgs/desktops/gnome/core/pop-launcher/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, rustPlatform, lib, pkg-config, openssl, gtk3 }:
++++ b/pkgs/desktops/gnome/core/pop-shell-shortcuts/default.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, rustPlatform, pkg-config, gtk3 }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "pop-launcher";
-+  version = "1.0.3";
++  pname = "pop-shell-shortcuts";
++  version = "unstable-2021-10-02";
 +
 +  src = fetchFromGitHub {
 +    owner = "pop-os";
-+    repo = "launcher";
-+    rev = version;
-+    sha256 = "sha256-eo/4ou9cW27IxS5C5l+KV6DU1gbe+Vbv9oVTTHPx0uI=";
++    repo = "shell-shortcuts";
++    rev = "005f76c8e59d924a7edb59a2d08030d439b7fd45";
++    sha256 = "sha256-/o6sQ/EieIbZrD7p1dwYOQ+uBsk+zf3vjnPXOcD890Q=";
 +  };
-+
-+  patches = [ ./custom-base-path.patch ];
 +
 +  cargoDeps = rustPlatform.fetchCargoTarball {
 +    inherit src;
 +    name = "${pname}-${version}";
-+    hash = "sha256-47s9tE2SImf8VhiKUXI4Kkk0ctamVktCKQsM8WpJOJM=";
++    hash = "sha256-SySh4/xjP+KnuL3x+IFQUyLgpI3hyshi3h8L5m5ZXOk=";
 +  };
 +
 +  nativeBuildInputs = [ pkg-config rustPlatform.cargoSetupHook rustPlatform.rust.cargo ];
-+  buildInputs = [ openssl gtk3 ];
++  buildInputs = [ gtk3 ];
 +
-+  installFlags = [ "BASE_PATH=$(out)" ];
++  installFlags = [ "prefix=$(out)" "DESTDIR=" ];
 +
 +  meta = with lib; {
-+    description = "Modular IPC-based desktop launcher service for Pop!_OS";
++    description = "Application for displaying and demoing Pop Shell shortcuts";
++    license = licenses.gpl3Only;
++    homepage = "https://github.com/pop-os/shell-shortcuts";
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ Enzime ];
-+    license = licenses.mpl20;
-+    homepage = "https://github.com/pop-os/launcher";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a44385824b5d..a4f2870b3812 100644
+index a4f2870b3812..149729dc8940 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31240,6 +31240,8 @@ with pkgs;
+@@ -31242,6 +31242,8 @@ with pkgs;
  
-   pop-control-center = callPackage ../desktops/gnome/core/pop-control-center { };
+   pop-launcher = callPackage ../desktops/gnome/core/pop-launcher { };
  
-+  pop-launcher = callPackage ../desktops/gnome/core/pop-launcher { };
++  pop-shell-shortcuts = callPackage ../desktops/gnome/core/pop-shell-shortcuts { };
 +
    latte-dock = libsForQt5.callPackage ../applications/misc/latte-dock { };
  
