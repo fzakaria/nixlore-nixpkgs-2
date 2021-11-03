@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maelp" <maelp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 1.12.0 -> 2.0.0
-Date: Wed, 03 Nov 2021 15:31:13 +0000
-Message-ID: <144470.patch.cce52b308cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <144470@nixpkgs.nixlore.dev>
-References: <144470@nixpkgs.nixlore.dev>
+Subject: Fastlane on osX
+Date: Wed, 03 Nov 2021 15:31:25 +0000
+Message-ID: <144471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144470/commits/cce52b308cfe155c1f72d9fba8de7a3d2c871838
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144471
+X-GitHub-Login: maelp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I can install fastlane, but when using it, it tries to modify the `Gemfile` and fails
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index e9e0559b0d08..f558e520da86 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoPackage rec {
-   pname = "mob";
--  version = "1.12.0";
-+  version = "2.0.0";
-   goPackagePath = "github.com/remotemobprogramming/mob";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "remotemobprogramming";
-     repo = pname;
--    sha256 = "sha256-5hvuaKlaWrB8nEeHytnn4ywciLbOSoXdBdc3K/PqMG8=";
-+    sha256 = "sha256-sSeXL+eHroxDr+91rwmUJ+WwDgefZgJBRTxy4wo6DDM=";
-   };
- 
-   meta = with lib; {
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. got to a `src-cordova/platforms/ios` path
+2. run `fastlane` and follow instructions
+
+### Expected behavior
+It should setup fastlane
+
+### Screenshots
+```
+[16:28:21]: Installing dependencies for you...
+[16:28:21]: $ bundle update
+You are trying to install in deployment mode after changing
+your Gemfile. Run `bundle install` elsewhere and add the
+updated
+../../../../../../../../../nix/store/48iapb2c1sxddn905lm8vz7npj4dnz0c-gemfile-and-lockfile/Gemfile.lock
+to version control.
+
+If this is a development machine, remove the
+/nix/store/48iapb2c1sxddn905lm8vz7npj4dnz0c-gemfile-and-lockfile/Gemfile freeze
+by running ``.
+
+Bundler is unlocking
+
+You have added to the Gemfile:
+* source: rubygems repository https://rubygems.org/ or installed locally
+* fastlane
+```
+
+### Additional context
+Running on osX
+
+### Notify maintainers
+@peterromfeldhk 
+@nicknovitski 
+@shahrukh330 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(primet): `"home-manager-21.05"`
+ - channels(root): `"darwin, home-manager-21.05, nixpkgs-21.11pre320922.ee084c02040"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144471
