@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Misc modifications
-Date: Wed, 03 Nov 2021 18:37:08 +0000
-Message-ID: <144507.c959814626@nixpkgs.nixlore.dev>
-In-Reply-To: <144507@nixpkgs.nixlore.dev>
-References: <144507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeconform: 0.4.10 -> 0.4.12
+Date: Wed, 03 Nov 2021 18:37:52 +0000
+Message-ID: <144378.r796957470@nixpkgs.nixlore.dev>
+In-Reply-To: <144378@nixpkgs.nixlore.dev>
+References: <144378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507#issuecomment-959814626
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144378#pullrequestreview-796957470
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Am I reading correctly that you've replaced original `mk` with one that is a full reimplementation in Go, and isn't compatible? Why?
+Approved.
 
-The original `mk` is part of Plan9Ports now. Nothing was lost.
+Reviewed-by: j4m3s-s <j4m3s-s@users.noreply.github.com>
