@@ -1,15 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit (Part 1)
-Date: Wed, 03 Nov 2021 23:09:10 +0000
-Message-ID: <144553.c960277673@nixpkgs.nixlore.dev>
-In-Reply-To: <144553@nixpkgs.nixlore.dev>
-References: <144553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clightning: 0.10.1 -> 0.10.2
+Date: Wed, 03 Nov 2021 23:20:31 +0000
+Message-ID: <144537.c960288916@nixpkgs.nixlore.dev>
+In-Reply-To: <144537@nixpkgs.nixlore.dev>
+References: <144537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144553#issuecomment-960277673
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144537#issuecomment-960288916
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What us the reason for this?
+lgtm!
