@@ -1,87 +1,39 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nix-bundle: refactor
-Date: Wed, 03 Nov 2021 18:13:35 +0000
-Message-ID: <144507.patch.64566fdb7704@nixpkgs.nixlore.dev>
-In-Reply-To: <144507@nixpkgs.nixlore.dev>
-References: <144507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyvolumio: 0.1.4 -> 0.1.5
+Date: Wed, 03 Nov 2021 18:14:48 +0000
+Message-ID: <144508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507/commits/64566fdb7704fd1eff72b5939ad77aaf53c6e37d
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/nix-bundle/default.nix | 44 ++++++++++++++-----
- 1 file changed, 34 insertions(+), 10 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.1.5
 
-diff --git a/pkgs/tools/package-management/nix-bundle/default.nix b/pkgs/tools/package-management/nix-bundle/default.nix
-index 6eee4adf1d42..a32f788bf4dc 100644
---- a/pkgs/tools/package-management/nix-bundle/default.nix
-+++ b/pkgs/tools/package-management/nix-bundle/default.nix
-@@ -1,4 +1,13 @@
--{ stdenv, lib, fetchFromGitHub, nix, makeWrapper, coreutils, gnutar, gzip, bzip2 }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, bzip2
-+, coreutils
-+, gnutar
-+, gzip
-+, makeWrapper
-+, nix
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "nix-bundle";
-@@ -13,25 +22,40 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  # coreutils, gnutar is actually needed by nix for bootstrap
--  buildInputs = [ nix coreutils gnutar gzip bzip2 ];
--
--  binPath = lib.makeBinPath [ nix coreutils gnutar gzip bzip2 ];
-+  # coreutils, gnutar are needed by nix for bootstrap
-+  buildInputs = [
-+    bzip2
-+    coreutils
-+    gnutar
-+    gzip
-+    nix
-+  ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   postInstall = ''
-     mkdir -p $out/bin
-     makeWrapper $out/share/nix-bundle/nix-bundle.sh $out/bin/nix-bundle \
--      --prefix PATH : ${binPath}
--    cp $out/share/nix-bundle/nix-run.sh $out/bin/nix-run
-+      --prefix PATH : ${lib.makeBinPath buildInputs}
-+    ln -s $out/share/nix-bundle/nix-run.sh $out/bin/nix-run
-   '';
- 
-   meta = with lib; {
--    maintainers = [ maintainers.matthewbauer ];
--    platforms = platforms.all;
-+    homepage = "https://github.com/matthewbauer/nix-bundle";
-     description = "Create bundles from Nixpkgs attributes";
-+    longDescription = ''
-+      nix-bundle is a way to package Nix attributes into single-file
-+      executables.
-+
-+      Benefits:
-+      - Single-file output
-+      - Can be run by non-root users
-+      - No runtime
-+      - Distro agnostic
-+      - No installation
-+    '';
-     license = licenses.mit;
--    homepage = "https://github.com/matthewbauer/nix-bundle";
-+    maintainers = [ maintainers.matthewbauer ];
-+    platforms = platforms.all;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144508
+base-commit: 8440eddb32627ab12de939a010c2a68092e9c671
