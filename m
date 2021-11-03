@@ -1,19 +1,19 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add more Matrix IDs
-Date: Wed, 03 Nov 2021 19:29:16 +0000
-Message-ID: <144404.r797006084@nixpkgs.nixlore.dev>
-In-Reply-To: <144404@nixpkgs.nixlore.dev>
-References: <144404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwipe: 0.31 -> 0.32
+Date: Wed, 03 Nov 2021 19:30:58 +0000
+Message-ID: <144491.c959859797@nixpkgs.nixlore.dev>
+In-Reply-To: <144491@nixpkgs.nixlore.dev>
+References: <144491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144404#pullrequestreview-797006084
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144491#issuecomment-959859797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, and looks good to me :)
+  1 package built:
 
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+- nwipe
