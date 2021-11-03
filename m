@@ -1,12 +1,12 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/prometheus: optionally support reloading on config changes
-Date: Wed, 03 Nov 2021 10:58:17 +0000
-Message-ID: <143147.c958915400@nixpkgs.nixlore.dev>
+Date: Wed, 03 Nov 2021 11:14:31 +0000
+Message-ID: <143147.c958933188@nixpkgs.nixlore.dev>
 In-Reply-To: <143147@nixpkgs.nixlore.dev>
 References: <143147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143147#issuecomment-958915400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143147#issuecomment-958933188
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
