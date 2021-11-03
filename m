@@ -1,27 +1,20 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortran-language-server: init at 1.12.0
-Date: Wed, 03 Nov 2021 13:23:52 +0000
-Message-ID: <144121.rc741931923@nixpkgs.nixlore.dev>
-In-Reply-To: <144121.rc740300937@nixpkgs.nixlore.dev>
-References: <144121@nixpkgs.nixlore.dev> <144121.rc740300937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.3.1.0 -> 5.1.5.3, use buildDotnetModule
+Date: Wed, 03 Nov 2021 13:25:23 +0000
+Message-ID: <144424.c959069898@nixpkgs.nixlore.dev>
+In-Reply-To: <144424@nixpkgs.nixlore.dev>
+References: <144424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144121#discussion_r741931923
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144424#issuecomment-959069898
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fortran-language-server/default.nix b/pkgs/development/tools/fortran-language-server/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  pname = "fortran-language-server";
-> +  version = "1.12.0";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "7Dkh7yPX4rULkzfJFxg47YxrCaxuHk+k3TOINHS9T5A=";
-> +  };
-> +
+Confirmed to build and run on my machine, great work!
 
-Ah nice, I've added the import check and a `fortls --help` invocation and both work fine. Thanks for the ideas :)
+
+One question though, would it be possible to add an update script? ASF updates rater often, and it does not have a maintainer. Upstream is very hostile towards people using outdated versions of asf.
+ 
+I'd be open to writing it, but I'm not sure how you generate the nuget sources file
