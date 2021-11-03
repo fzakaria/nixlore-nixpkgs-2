@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vpnc: remove unnecessary patch
-Date: Wed, 03 Nov 2021 21:35:14 +0000
-Message-ID: <144541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vpnc: remove unnecessary patch
+Date: Wed, 03 Nov 2021 21:35:15 +0000
+Message-ID: <144541.patch.ab9ecf61c70d@nixpkgs.nixlore.dev>
+In-Reply-To: <144541@nixpkgs.nixlore.dev>
+References: <144541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144541/commits/ab9ecf61c70d445fdcfdf47ae6a8629767304cde
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,30 +21,67 @@ don't want to change any behaviour in this patch so I'm leaving it
 alone for now.
 
 [1]: https://davidepucci.it/doc/vpnc/
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144541
-base-commit: f92500945f316fd59edc8387039d7a1872f48f6a
+ pkgs/tools/networking/vpnc/default.nix    | 12 +++++++++++-
+ pkgs/tools/networking/vpnc/makefile.patch | 22 ----------------------
+ 2 files changed, 11 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/tools/networking/vpnc/makefile.patch
+
+diff --git a/pkgs/tools/networking/vpnc/default.nix b/pkgs/tools/networking/vpnc/default.nix
+index 6928bacd6ce7..121cfef3f580 100644
+--- a/pkgs/tools/networking/vpnc/default.nix
++++ b/pkgs/tools/networking/vpnc/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation {
+     rm -r $sourceRoot/{trunk,branches,tags}
+   '';
+ 
+-  patches = [ ./makefile.patch ./no_default_route_when_netmask.patch ];
++  patches = [ ./no_default_route_when_netmask.patch ];
+ 
+   # The `etc/vpnc/vpnc-script' script relies on `which' and on
+   # `ifconfig' as found in net-tools (not GNU Inetutils).
+@@ -23,6 +23,16 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [libgcrypt perl openssl ];
+ 
++  makeFlags = [
++    "PREFIX=$(out)"
++    "ETCDIR=$(out)/etc/vpnc"
++    "SCRIPT_PATH=$(out)/etc/vpnc/vpnc-script"
++  ];
++
++  postPatch = ''
++    patchShebangs makeman.pl
++  '';
++
+   preConfigure = ''
+     sed -i 's|^#OPENSSL|OPENSSL|g' Makefile
+ 
+diff --git a/pkgs/tools/networking/vpnc/makefile.patch b/pkgs/tools/networking/vpnc/makefile.patch
+deleted file mode 100644
+index 89a8cd6da952..000000000000
+--- a/pkgs/tools/networking/vpnc/makefile.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+---- vpnc-0.5.1.orig/Makefile	2008-02-10 22:22:43.000000000 +0100
+-+++ vpnc-0.5.1/Makefile	2008-02-10 22:22:32.000000000 +0100
+-@@ -20,8 +20,8 @@
+- # $Id: Makefile 236 2007-09-05 20:40:59Z Joerg Mayer $
+- 
+- DESTDIR=
+--PREFIX=/usr/local
+--ETCDIR=/etc/vpnc
+-+PREFIX=$(out)
+-+ETCDIR=$(out)/etc/vpnc
+- BINDIR=$(PREFIX)/bin
+- SBINDIR=$(PREFIX)/sbin
+- MANDIR=$(PREFIX)/share/man
+-@@ -71,7 +71,7 @@
+- 	$(CC) -o $@ $^ $(LDFLAGS)
+- 
+- vpnc.8 : vpnc.8.template makeman.pl vpnc
+--	./makeman.pl
+-+	perl makeman.pl
+- 
+- cisco-decrypt : cisco-decrypt.o config.o supp.o sysdep.o vpnc-debug.o
+- 	$(CC) -o $@ $^ $(LDFLAGS)
