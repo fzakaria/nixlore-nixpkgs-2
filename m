@@ -1,62 +1,36 @@
-From: "Cleeyv" <cleeyv@riseup.net>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pytest-dotenv: init at 0.5.2
-Date: Wed, 03 Nov 2021 00:16:43 +0000
-Message-ID: <144314.patch.5ac94c2958e7@nixpkgs.nixlore.dev>
-In-Reply-To: <144314@nixpkgs.nixlore.dev>
-References: <144314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: 5.9.1 -> 5.9.3
+Date: Wed, 03 Nov 2021 00:19:16 +0000
+Message-ID: <144315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144314/commits/5ac94c2958e7e4717fdc10be3ca6b05536f17958
-X-GitHub-Login: cleeyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144315
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-dotenv/default.nix  | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-dotenv/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-dotenv/default.nix b/pkgs/development/python-modules/pytest-dotenv/default.nix
-new file mode 100644
-index 000000000000..3ae89e6a5197
---- /dev/null
-+++ b/pkgs/development/python-modules/pytest-dotenv/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, pytest, python-dotenv }:
-+
-+buildPythonPackage rec {
-+  pname = "pytest-dotenv";
-+  version = "0.5.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "LcbDrG2HZMccbSgE6QLQ/4EPoZaS6V/hOK78mxqnNzI=";
-+  };
-+
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ python-dotenv ];
-+
-+  checkInputs = [ pytest ];
-+
-+  meta = with lib; {
-+    description = "A pytest plugin that parses environment files before running tests";
-+    homepage = "https://github.com/quiqua/pytest-dotenv";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ cleeyv ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f447d82ffdb1..e591b70d3f27 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7256,6 +7256,8 @@ in {
- 
-   pytest-doctestplus = callPackage ../development/python-modules/pytest-doctestplus { };
- 
-+  pytest-dotenv = callPackage ../development/python-modules/pytest-dotenv { };
-+
-   pytest-env = callPackage ../development/python-modules/pytest-env { };
- 
-   pytest-error-for-skips = callPackage ../development/python-modules/pytest-error-for-skips { };
+This updates the mercurial package to the latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144315
+base-commit: 5a2d6a6b755ee7f767463865cf6e1e0fd5d2ccb3
