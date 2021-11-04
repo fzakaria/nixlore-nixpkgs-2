@@ -1,39 +1,45 @@
-From: "Gau-thier" <Gau-thier@users.noreply.github.com>
+From: "gsebil08" <gauthier.sebille@decathlon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rdkafka: 1.8.0 -> 1.8.2
-Date: Thu, 04 Nov 2021 16:03:13 +0000
-Message-ID: <144626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rdkafka: 1.8.0 -> 1.8.2 Solves ssl.ca.location bug introduced in 1.8.0: https://github.com/edenhill/librdkafka/releases/tag/v1.8.2
+Date: Thu, 04 Nov 2021 16:03:14 +0000
+Message-ID: <144626.patch.f6956e17c50d@nixpkgs.nixlore.dev>
+In-Reply-To: <144626@nixpkgs.nixlore.dev>
+References: <144626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144626/commits/f6956e17c50dc739fbd02d7770a2b7d8209060e7
 X-GitHub-Login: Gau-thier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Solves ssl.ca.location bug introduced in 1.8.0: https://github.com/edenhill/librdkafka/releases/tag/v1.8.2
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144626
-base-commit: 5406db45f25edc24bbd47f9b5ff365fae2a2bce3
+ pkgs/development/libraries/rdkafka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/rdkafka/default.nix b/pkgs/development/libraries/rdkafka/default.nix
+index 78ffab44edd9..051dae8eab47 100644
+--- a/pkgs/development/libraries/rdkafka/default.nix
++++ b/pkgs/development/libraries/rdkafka/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rdkafka";
+-  version = "1.8.0";
++  version = "1.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "edenhill";
+     repo = "librdkafka";
+     rev = "v${version}";
+-    sha256 = "sha256-LTO27UQqGHOEOXaw2Aln1i37ZaXIAKK8r7P2WAx8nIQ=";
++    sha256 = "sha256-YagvXeusHThUo5/1mMs+r+Nr03vAagdnFMkwX3hJsq4=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config python3 ];
+@@ -30,4 +30,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ commandodev ];
+   };
+-}
++}
+\ No newline at end of file
