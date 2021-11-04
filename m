@@ -1,39 +1,61 @@
 From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] raspberrypi-armstubs: 2021-07-05 -> 2021-11-01
-Date: Thu, 04 Nov 2021 19:40:06 +0000
-Message-ID: <144649.patch.5cc4778b7c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] raspberrypi-wireless-firmware: 2021-06-28 -> 2021-11-02
+Date: Thu, 04 Nov 2021 19:40:07 +0000
+Message-ID: <144649.patch.c7453ea672cd@nixpkgs.nixlore.dev>
 In-Reply-To: <144649@nixpkgs.nixlore.dev>
 References: <144649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649/commits/5cc4778b7c8a1ebc144cbf7b562f4c27acb010d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649/commits/c7453ea672cd9540d1f729229ea0ba7a7ab01d8c
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../linux/firmware/raspberrypi-wireless/default.nix   | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-index 9934f51487d1..7143d0b55a27 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/armstubs.nix
-@@ -5,13 +5,13 @@ let
- in
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+index ba8df751511f..4ade35845ecb 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
+@@ -2,7 +2,7 @@
+ 
  stdenv.mkDerivation {
-   pname = "raspberrypi-armstubs";
--  version = "2021-07-05";
-+  version = "2021-11-01";
+   pname = "raspberrypi-wireless-firmware";
+-  version = "2021-06-28";
++  version = "2021-11-02";
  
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "tools";
--    rev = "2e59fc67d465510179155973d2b959e50a440e47";
--    sha256 = "1ysdl4qldy6ldf8cm1igxjisi14xl3s2pi6cnqzpxb38sgihb1vy";
-+    rev = "13474ee775d0c5ec8a7da4fb0a9fa84187abfc87";
-+    sha256 = "s/RPMIpQSznoQfchAP9gpO7I2uuTsOV0Ep4vVz7i2o4=";
-   };
+   srcs = [
+     (fetchFromGitHub {
+@@ -16,8 +16,8 @@ stdenv.mkDerivation {
+       name = "firmware-nonfree";
+       owner = "RPi-Distro";
+       repo = "firmware-nonfree";
+-      rev = "00de3194a96397c913786945ac0af1fd6fbec45b";
+-      sha256 = "1xnr364dkiq6gmr21lcrj23hwc0g9y5qad8dm2maij647bgzp07r";
++      rev = "54ffdd6e2ea6055d46656b78e148fe7def3ec9d8";
++      sha256 = "4WTrs/tUyOugufRrrh0qsEmhPclQD64ypYysxsnOyS8=";
+     })
+   ];
  
-   NIX_CFLAGS_COMPILE = [
+@@ -32,7 +32,8 @@ stdenv.mkDerivation {
+     mkdir -p "$out/lib/firmware/brcm"
+ 
+     # Wifi firmware
+-    for filename in firmware-nonfree/brcm/brcmfmac434??-sdio.*; do
++    shopt -s extglob
++    for filename in firmware-nonfree/brcm/brcmfmac434??{,s}-sdio.*; do
+       cp "$filename" "$out/lib/firmware/brcm"
+     done
+ 
+@@ -43,7 +44,7 @@ stdenv.mkDerivation {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "0a54gyrq6jfxxvimaa4yjfiyfwf7wv58v0a32l74yrzyarr3ldby";
++  outputHash = "l+7VOq7CV5QA8/FWjMBGDcxq8Qe7NFf6E2Y42htZEgE=";
+ 
+   meta = with lib; {
+     description = "Firmware for builtin Wifi/Bluetooth devices in the Raspberry Pi 3+ and Zero W";
