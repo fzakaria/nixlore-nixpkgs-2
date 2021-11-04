@@ -1,22 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/31] picom-next: init at vNext
-Date: Thu, 04 Nov 2021 23:48:53 +0000
-Message-ID: <142171.c961518871@nixpkgs.nixlore.dev>
-In-Reply-To: <142171@nixpkgs.nixlore.dev>
-References: <142171@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 23:50:22 +0000
+Message-ID: <142171.rc743302328@nixpkgs.nixlore.dev>
+In-Reply-To: <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
+References: <142171@nixpkgs.nixlore.dev> <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#issuecomment-961518871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r743302328
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Code looks fine now.
-> 
-> Please add yourself to `maintainers/maintainers-list.nix` file (at alphabetical order) and squash your commits, and you should be good to go.
+> diff --git a/pkgs/applications/window-managers/picom/picom-next.nix b/pkgs/applications/window-managers/picom/picom-next.nix
+> @@ -0,0 +1,13 @@
+> +{ picom, lib, fetchFromGitHub }:
+> +
+> +picom.overrideAttrs (oldAttrs: rec {
+> +  pname = "picom-next";
+> +  version = "unstable-2021-11-01";
 
-The final PR should have at most two commits:
+```suggestion
+  version = "unstable-2021-10-31";
+```
 
-- `maintainers: add GKasparov`
-- `picom-next: init at unstable-2021-10-31`
+Date must be the date of fetched commit (not the date of the PR).
