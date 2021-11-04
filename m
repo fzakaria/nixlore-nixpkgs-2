@@ -1,40 +1,58 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapcast: add pulseaudio support
-Date: Thu, 04 Nov 2021 23:32:07 +0000
-Message-ID: <144674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapcast: add pulseaudio support
+Date: Thu, 04 Nov 2021 23:32:08 +0000
+Message-ID: <144674.patch.fb248456a999@nixpkgs.nixlore.dev>
+In-Reply-To: <144674@nixpkgs.nixlore.dev>
+References: <144674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144674/commits/fb248456a99989e662a62a0f3996840826d58f71
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds ability for snapclient to play via pulseaudio (e.g. `snapclient --player pulse`).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144674
-base-commit: 7fa8d14f504b679ef5f7605cbaa330536110cbd4
+ pkgs/applications/audio/snapcast/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix              | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
+index 0299f66191ed..d2b6ba07d2eb 100644
+--- a/pkgs/applications/audio/snapcast/default.nix
++++ b/pkgs/applications/audio/snapcast/default.nix
+@@ -1,7 +1,10 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkg-config
+ , alsa-lib, asio, avahi, boost17x, flac, libogg, libvorbis, soxr
++, pulseaudioSupport ? false, libpulseaudio
+ , nixosTests }:
+ 
++assert pulseaudioSupport -> libpulseaudio != null;
++
+ let
+ 
+   dependency = { name, version, sha256 }:
+@@ -50,7 +53,7 @@ stdenv.mkDerivation rec {
+     boost17x
+     alsa-lib asio avahi flac libogg libvorbis
+     aixlog popl soxr
+-  ];
++  ] ++ lib.optional pulseaudioSupport libpulseaudio;
+ 
+   # Upstream systemd unit files are pretty awful, so we provide our own in a
+   # NixOS module. It might make sense to get that upstreamed...
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 171e7f110b47..6c2c4e65ba99 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9445,7 +9445,9 @@ with pkgs;
+ 
+   snallygaster = callPackage ../tools/security/snallygaster { };
+ 
+-  snapcast = callPackage ../applications/audio/snapcast { };
++  snapcast = callPackage ../applications/audio/snapcast {
++    pulseaudioSupport = config.pulseaudio or stdenv.isLinux;
++  };
+ 
+   snapdragon-profiler = callPackage ../tools/graphics/snapdragon-profiler { };
+ 
