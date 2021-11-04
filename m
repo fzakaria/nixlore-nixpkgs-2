@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable TCP_CONG_ADVANCED
-Date: Thu, 04 Nov 2021 18:22:21 +0000
-Message-ID: <144641.c961303856@nixpkgs.nixlore.dev>
-In-Reply-To: <144641@nixpkgs.nixlore.dev>
-References: <144641@nixpkgs.nixlore.dev>
+Subject: Re: Correctly joining `LD_LIBRARY_PATH` and similar bash variables throughout nixpkgs
+Date: Thu, 04 Nov 2021 18:27:54 +0000
+Message-ID: <144646.c961307873@nixpkgs.nixlore.dev>
+In-Reply-To: <144646@nixpkgs.nixlore.dev>
+References: <144646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144641#issuecomment-961303856
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144646#issuecomment-961307873
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, could you please review my pr? Thanks in advance. @jonringer @lovesegfault @SuperSandro2000 @samueldr @arcnmx @TredwellGit @Ma27 @Mic92
+> IMO stdenv's addToSearchPath (when available) is the most correct way to do this.
+
+For non-package use cases (like NixOS modules, e.g. `systemd.services` definitions), that counts as "not available", right? Or could it still be used there?
