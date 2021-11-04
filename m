@@ -1,37 +1,29 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: import sympy 1.9 update patch
-Date: Thu, 04 Nov 2021 18:35:23 +0000
-Message-ID: <144648.patch.076563ebac22@nixpkgs.nixlore.dev>
-In-Reply-To: <144648@nixpkgs.nixlore.dev>
-References: <144648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable TCP_CONG_ADVANCED
+Date: Thu, 04 Nov 2021 18:37:08 +0000
+Message-ID: <144641.rc743108101@nixpkgs.nixlore.dev>
+In-Reply-To: <144641.patch.555aa76120a4@nixpkgs.nixlore.dev>
+References: <144641@nixpkgs.nixlore.dev> <144641.patch.555aa76120a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144648/commits/076563ebac229d5070b1148faf5a633bc3071804
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144641#discussion_r743108101
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sage-src.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -212,6 +212,8 @@ let
+>        MPTCP           = whenAtLeast "5.6" yes;
+>        MPTCP_IPV6      = whenAtLeast "5.6" yes;
+>        INET_MPTCP_DIAG = whenAtLeast "5.9" (mkDefault module);
+> +    } // optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
+> +      TCP_CONG_ADVANCED = yes;
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 3ba21cf6c8be..ed10121e5cdf 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -110,6 +110,14 @@ stdenv.mkDerivation rec {
-       rev = "9808325853ba9eb035115e5b056305a1c9d362a0";
-       sha256 = "sha256-gJSqycCtbAVr5qnVEbHFUvIuTOvaxFIeffpzd6nH4DE=";
-     })
-+
-+    # https://trac.sagemath.org/ticket/32420
-+    (fetchSageDiff {
-+      base = "9.5.beta2";
-+      name = "sympy-1.9-update.patch";
-+      rev = "beed4e16aff32e47d0c3b1c58cb1e2f4c38590f8";
-+      sha256 = "sha256-3eJPfWfCrCAQ5filIn7FbzjRQeO9QyTIVl/HyRuqFtE=";
-+    })
-   ];
- 
-   patches = nixPatches ++ bugfixPatches ++ packageUpgradePatches;
+Can you move this into the main attrset and write it like this:
+
+```
+TCP_CONG_ADVANCED = mkIf (stdenv.hostPlatform.system == "aarch64-linux") yes;
+```
+
+Adding a comment as to why it's needed would be good. You can imagine someone passing by and thinking it's _only_ being enabled for aarch64, which isn't the case (given the default behavior for x86_64)
