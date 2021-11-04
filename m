@@ -1,70 +1,154 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] find-tarballs.nix: Avoid all passthru attrs
-Date: Thu, 04 Nov 2021 14:35:26 +0000
-Message-ID: <144607.c961067553@nixpkgs.nixlore.dev>
-In-Reply-To: <144607@nixpkgs.nixlore.dev>
-References: <144607@nixpkgs.nixlore.dev>
+Subject: nix-shell fails to compile in home directory but not in /tmp?!
+Date: Thu, 04 Nov 2021 14:39:30 +0000
+Message-ID: <144619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144607#issuecomment-961067553
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144619
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build nixos/release-combined.nix -A nixpkgs.tarball` fails with:
+### Describe the bug
+
+I would expect any project compilable via `nix-build` to also be compilable via `nix-shell` using something like that (to adapt if the builder is not based on stdenv):
 ```
-checking eval-release.nix
-trace: lib.crossLists is deprecated, use lib.cartesianProductOfSets instead
-trace: lib.crossLists is deprecated, use lib.cartesianProductOfSets instead
-trace: warning: literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description.
-trace: warning: literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description.
-trace: warning: lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls.
-trace: warning: lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls.
-trace: `lib.nixpkgsVersion` is deprecated, use `lib.version` instead!
-trace: `lib.nixpkgsVersion` is deprecated, use `lib.version` instead!
-trace: warning: lib.readPathsFromFile is deprecated, use a list instead
-trace: warning: lib.readPathsFromFile is deprecated, use a list instead
-trace: Warning: `showVal` is deprecated and will be removed in the next release, please use `traceSeqN`
-trace: Warning: `showVal` is deprecated and will be removed in the next release, please use `traceSeqN`
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-checking find-tarballs.nix
-checking find-tarballs.nix
-trace: lib.crossLists is deprecated, use lib.cartesianProductOfSets instead
-trace: lib.crossLists is deprecated, use lib.cartesianProductOfSets instead
-trace: warning: literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description.
-trace: warning: literalExample is deprecated, use literalExpression instead, or use literalDocBook for a non-Nix description.
-trace: warning: lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls.
-trace: warning: lib.mkFixStrictness has no effect and will be removed. It returns its argument unmodified, so you can just remove any calls.
-trace: `lib.nixpkgsVersion` is deprecated, use `lib.version` instead!
-trace: `lib.nixpkgsVersion` is deprecated, use `lib.version` instead!
-trace: warning: lib.readPathsFromFile is deprecated, use a list instead
-trace: warning: lib.readPathsFromFile is deprecated, use a list instead
-trace: Warning: `showVal` is deprecated and will be removed in the next release, please use `traceSeqN`
-trace: Warning: `showVal` is deprecated and will be removed in the next release, please use `traceSeqN`
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-error: while evaluating anonymous function at /build/source/maintainers/scripts/find-tarballs.nix:6:1, called from undefined position:
-error: while evaluating anonymous function at /build/source/maintainers/scripts/find-tarballs.nix:6:1, called from undefined position:
-while evaluating 'operator' at /build/source/maintainers/scripts/find-tarballs.nix:27:16, called from undefined position:
-while evaluating 'operator' at /build/source/maintainers/scripts/find-tarballs.nix:27:16, called from undefined position:
-while evaluating 'immediateDependenciesOf' at /build/source/maintainers/scripts/find-tarballs.nix:39:29, called from /build/source/maintainers/scripts/find-tarballs.nix:27:44:
-while evaluating 'immediateDependenciesOf' at /build/source/maintainers/scripts/find-tarballs.nix:39:29, called from /build/source/maintainers/scripts/find-tarballs.nix:27:44:
-while evaluating 'mapAttrsToList' at /build/source/lib/attrsets.nix:258:23, called from /build/source/maintainers/scripts/find-tarballs.nix:40:18:
-while evaluating 'mapAttrsToList' at /build/source/lib/attrsets.nix:258:23, called from /build/source/maintainers/scripts/find-tarballs.nix:40:18:
-attribute 'passthru' missing, at /build/source/maintainers/scripts/find-tarballs.nix:40:108
-attribute 'passthru' missing, at /build/source/maintainers/scripts/find-tarballs.nix:40:108
-build times:
-build times:
-user time for the shell             0m0.000s
-user time for the shell             0m0.000s
-system time for the shell           0m0.000s
-system time for the shell           0m0.000s
-user time for all child processes   0m0.000s
-user time for all child processes   0m0.000s
-system time for all child processes 0m0.000s
-system time for all child processes 0m0.000s
-builder for '/nix/store/3p7794r6qaj9iq2w0vj3wfmphfjc2y9x-nixpkgs-tarball-21.11pre56789.gfedcba.drv' failed with exit code 1
-error: build of '/nix/store/3p7794r6qaj9iq2w0vj3wfmphfjc2y9x-nixpkgs-tarball-21.11pre56789.gfedcba.drv' failed
+$ nix-shell
+$ export out=/tmp/out
+$ source $stdenv/setup
+$ set +e # Do not quit the shell on error/Ctrl-C ($stdenv/setup adds a "set -e")r
+$ genericBuild
 ```
+This is interesting because `nix-shell` is much more practical than `nix-build` when working on the source code or when trying to write the appropriate wrappers since it does not recompile everything. However in one project this turns out to be wrong. I've no idea why, but in `nix-shell` I get some errors about files that are not present, while they are present.
+
+### Steps To Reproduce
+
+Create a file `default.nix`:
+```
+{ pkgs ? import <nixpkgs> {} }:
+pkgs.callPackage ./derivation.nix {}
+```
+and `derivation.nix`:
+```
+{ lib,
+  stdenv,
+  fetchFromGitHub,
+  cmake,
+  pkg-config,
+  ninja,
+  fetchzip, # For vst-sdk
+  # List obtained in https://github.com/BespokeSynth/BespokeSynth/blob/main/azure-pipelines.yml
+  libjack2,
+  alsa-lib,
+  freetype,
+  libX11,
+  libXrandr,
+  libXinerama,
+  libXext,
+  libXcursor,
+  libGL,
+  python3,
+  libusb1,
+  gtk3,
+  webkitgtk,
+  curl,
+  libxcb,
+  xcbutil,
+  libxkbcommon,
+  xcbutilkeysyms,
+  xcb-util-cursor,
+  patchelf,
+  alsa-tools,
+  pcre,
+  mount,
+  # "Debug", or "Release"
+  buildType ? "Release",
+  gnome,
+}:
+
+let
+  # equal to vst-sdk in ../oxefmsynth/default.nix
+  vst-sdk = stdenv.mkDerivation rec {
+    name = "vstsdk3610_11_06_2018_build_37";
+    src = fetchzip {
+      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
+      sha256 = "0da16iwac590wphz2sm5afrfj42jrsnkr1bxcy93lj7a369ildkj";
+    };
+    installPhase = ''
+        cp -r . $out
+      '';
+  };
+
+in
+stdenv.mkDerivation rec {
+  pname = "bespokesynth";
+  version = "1.0.0-4a74e80";
+
+  src = fetchFromGitHub {
+    owner = "awwbees";
+    repo = pname;
+    rev = "4a74e80e235fc7ecec747b84b65dfb925fa5b9fe";
+    sha256 = "sha256-d3xb8kWrWnPNFyf+ViV1sut6Z+x7mykq8qgOORcJCks=";
+    fetchSubmodules = true;
+  };
+
+  cmakeFlags = [
+    "-DBESPOKE_VST2_SDK_LOCATION=${vst-sdk}/VST2_SDK"
+  ];
+
+  nativeBuildInputs = [
+    # xvfb-run pkg-config
+    python3
+    # makeWrapper
+    cmake pkg-config ninja
+  ];
+
+  buildInputs = [
+    libX11 libXrandr libXinerama libXext libXcursor curl gtk3 webkitgtk
+    freetype
+    libGL
+    # ncurses
+    libusb1
+    alsa-lib libjack2 gnome.zenity
+    alsa-tools
+    libxcb xcbutil libxkbcommon xcbutilkeysyms xcb-util-cursor
+    pcre
+    mount # Avoid warning "Package XXX was not found in pkg-config search path"
+    patchelf
+  ];
+
+  makeFlags = [ "CONFIG=${buildType}" ];
+  enableParallelBuilding = true;
+
+  meta = with lib; {
+    description = "Software modular synth with controllers support, scripting and VST";
+    homepage = "https://github.com/awwbees/BespokeSynth";
+    license = licenses.gpl3Plus;
+    maintainers = with maintainers; [ astro ];
+    platforms = platforms.all;
+  };
+}
+```
+Then compile with:
+```
+$ nix-build
+```
+It should work.
+
+Now, compile with:
+```
+$ nix-shell
+$ export out=/tmp/out
+$ source $stdenv/setup
+$ set +e # Do not quit the shell on error/Ctrl-C ($stdenv/setup adds a "set -e")r
+$ genericBuild
+```
+It will fail `Fatal error: juce_core/juce_core.h: No such file or directory` (more logs [here](http://paste.debian.net/1218171)). However, this file fetched by some submodules is present:
+```
+$ find . -name "juce_core.h"
+./source/libs/JUCE/modules/juce_core/juce_core.h
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144619
