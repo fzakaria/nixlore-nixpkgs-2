@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [21.05] thunderbird, thunderbird-bin: 91.1.1 -> 91.2.1, thunderbird: mark 78.14.0 insecure
-Date: Thu, 04 Nov 2021 16:44:21 +0000
-Message-ID: <143942.merged.1636044261@nixpkgs.nixlore.dev>
-In-Reply-To: <143942@nixpkgs.nixlore.dev>
-References: <143942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.2.40 -> 2.3.4
+Date: Thu, 04 Nov 2021 22:36:50 +0000
+Message-ID: <143689.c961485134@nixpkgs.nixlore.dev>
+In-Reply-To: <143689@nixpkgs.nixlore.dev>
+References: <143689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143942
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143689#issuecomment-961485134
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 55420d7083af40978606dd6fdf2b5f638c4525f4.
+Result of `nixpkgs-review pr 143689` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- awscli2
