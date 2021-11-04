@@ -1,15 +1,18 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: 9.0 -> 9.1
-Date: Thu, 04 Nov 2021 08:04:18 +0000
-Message-ID: <144514.merged.1636013058@nixpkgs.nixlore.dev>
-In-Reply-To: <144514@nixpkgs.nixlore.dev>
-References: <144514@nixpkgs.nixlore.dev>
+Subject: Re: Can't build asciidoctor because nokogiri misses libxml2
+Date: Thu, 04 Nov 2021 08:08:11 +0000
+Message-ID: <144493.c960535449@nixpkgs.nixlore.dev>
+In-Reply-To: <144493@nixpkgs.nixlore.dev>
+References: <144493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144514
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144493#issuecomment-960535449
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b2c29472d0bccb7b510ba3f86e25ee43019e1ad.
+It took me a while!
+https://github.com/NixOS/nixpkgs/pull/144582
+You guys are welcome to test (just in case I missed something).
+(since this breaks asciidoctor, it breaks ripgrep and then a bunch of things.)
