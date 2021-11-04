@@ -1,23 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
-Date: Wed, 03 Nov 2021 23:19:50 +0000
-Message-ID: <143870.rc742418717@nixpkgs.nixlore.dev>
-In-Reply-To: <143870.rc739809288@nixpkgs.nixlore.dev>
-References: <143870@nixpkgs.nixlore.dev> <143870.rc739809288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ghc 921 release
+Date: Thu, 04 Nov 2021 00:20:40 +0000
+Message-ID: <143711.c960316124@nixpkgs.nixlore.dev>
+In-Reply-To: <143711@nixpkgs.nixlore.dev>
+References: <143711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r742418717
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143711#issuecomment-960316124
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
-> @@ -1,18 +1,18 @@
-> -{ lib, buildOcaml, ocaml, fetchurl, ounit }:
-> -
-> -if lib.versionAtLeast ocaml.version "4.06"
-> -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
-> -else
+So did this not get merged?
 
-I wouldnt be opposed to it
+Edit: Oh, I thought it was merged into master, not the haskell-updates branch. Nevermind.
