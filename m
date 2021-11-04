@@ -1,40 +1,68 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wg-friendly-peer-names: init at unstable-2021-11-08
-Date: Thu, 04 Nov 2021 00:15:57 +0000
-Message-ID: <144567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wg-friendly-peer-names: init at unstable-2021-11-08
+Date: Thu, 04 Nov 2021 00:15:58 +0000
+Message-ID: <144567.patch.a54392efdaa1@nixpkgs.nixlore.dev>
+In-Reply-To: <144567@nixpkgs.nixlore.dev>
+References: <144567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144567/commits/a54392efdaa1506549eb567958144002241b081a
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144567
-base-commit: 80e6ae766ae5d928da056dee74b747660f6c1178
+ .../wg-friendly-peer-names/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/networking/wg-friendly-peer-names/default.nix
+
+diff --git a/pkgs/tools/networking/wg-friendly-peer-names/default.nix b/pkgs/tools/networking/wg-friendly-peer-names/default.nix
+new file mode 100644
+index 000000000000..a2ec966a6045
+--- /dev/null
++++ b/pkgs/tools/networking/wg-friendly-peer-names/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, wireguard-tools
++}:
++
++stdenv.mkDerivation {
++  pname = "wg-friendly-peer-names";
++  version = "unstable-2021-11-08";
++
++  src = fetchFromGitHub {
++    owner = "FlyveHest";
++    repo = "wg-friendly-peer-names";
++    rev = "66b9b6b74ec77b9fec69b2a58296635321d4f5f1";
++    sha256 = "pH/b5rCHIqLxz/Fnx+Dm0m005qAUWBsczSU9vGEQ2RQ=";
++  };
++
++  installPhase = ''
++    install -D wgg.sh $out/bin/wgg
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/FlyveHest/wg-friendly-peer-names";
++    description = "Small shellscript that makes it possible to give peers a friendlier and more readable name in the `wg` peer list";
++    license = licenses.mit;
++    platforms = wireguard-tools.meta.platforms;
++    maintainers = with maintainers; [ mkg20001 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 392763488f16..0999388433c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10468,6 +10468,8 @@ with pkgs;
+ 
+   wireguard-tools = callPackage ../tools/networking/wireguard-tools { };
+ 
++  wg-friendly-peer-names = callPackage ../tools/networking/wg-friendly-peer-names { };
++
+   woff2 = callPackage ../development/web/woff2 { };
+ 
+   woof = callPackage ../tools/misc/woof { };
