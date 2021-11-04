@@ -1,41 +1,43 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] percona-server57: init at 5.7.33-36
-Date: Thu, 04 Nov 2021 04:51:45 +0000
-Message-ID: <144578.patch.2e4cd55db86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] percona-server80: init at 8.0.22-13
+Date: Thu, 04 Nov 2021 04:51:46 +0000
+Message-ID: <144578.patch.76146f3388e3@nixpkgs.nixlore.dev>
 In-Reply-To: <144578@nixpkgs.nixlore.dev>
 References: <144578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578/commits/2e4cd55db86a9ec95dd4cd0cb2d2b9c86caa528c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578/commits/76146f3388e323a3587dcace70e1c04e43242701
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/percona/5.7.nix | 84 ++++++++++++++++++++++++++++++++
+ pkgs/servers/sql/percona/8.0.nix | 97 ++++++++++++++++++++++++++++++++
  pkgs/top-level/all-packages.nix  |  1 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/servers/sql/percona/5.7.nix
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/servers/sql/percona/8.0.nix
 
-diff --git a/pkgs/servers/sql/percona/5.7.nix b/pkgs/servers/sql/percona/5.7.nix
+diff --git a/pkgs/servers/sql/percona/8.0.nix b/pkgs/servers/sql/percona/8.0.nix
 new file mode 100644
-index 000000000000..a4fd1ae4589c
+index 000000000000..3d2ac378ff49
 --- /dev/null
-+++ b/pkgs/servers/sql/percona/5.7.nix
-@@ -0,0 +1,84 @@
-+{ lib, stdenv, fetchurl, cmake, curl, boost, bison, ncurses, libaio
-+, pkg-config, openssl, readline, zlib, perl, libtirpc, rpcsvc-proto }:
-+
-+# Note: zlib is not required; MySQL can use an internal zlib.
++++ b/pkgs/servers/sql/percona/8.0.nix
+@@ -0,0 +1,97 @@
++{ lib, stdenv, fetchurl, fetchFromGitHub, cmake, pkg-config, ncurses, zlib, xz
++, lzo, lz4, bzip2, snappy
++, libiconv, openssl, pcre, boost, judy, bison, libxml2
++, libaio, jemalloc, cracklib, systemd, numactl
++, asio, buildEnv, check, scons, curl, perl, openldap, libtirpc, rpcsvc-proto
++}:
 +
 +stdenv.mkDerivation rec {
 +  pname = "percona";
-+  version = "5.7.33-36";
++  version = "8.0.22-13";
 +
 +  src = fetchurl {
-+    url = "https://www.percona.com/downloads/Percona-Server-5.7/Percona-Server-${version}/source/tarball/percona-server-${version}.tar.gz";
-+    sha256 = "0nzxxmdm9zl57rnaxnfbyf79srcy9z9d50dy4qg44dg2l7s34kln";
++    url = "https://www.percona.com/downloads/Percona-Server-8.0/Percona-Server-${version}/source/tarball/percona-server-${version}.tar.gz";
++    sha256 = "16ncjy3hwzm10hi6c3smk275pv775d4j1nrgyamjrs4hfzf4jhk1";
 +  };
 +
 +  preConfigure = lib.optional stdenv.isDarwin ''
@@ -47,41 +49,51 @@ index 000000000000..a4fd1ae4589c
 +    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
 +
 +  buildInputs = [
-+      curl ncurses openssl readline zlib boost libaio libtirpc
-+    ] ++ lib.optional stdenv.isDarwin perl;
++    ncurses openssl zlib pcre jemalloc libiconv libaio systemd boost
++    curl perl openldap.dev libtirpc
++  ];
 +
 +  enableParallelBuilding = true;
 +
 +  cmakeFlags = [
-+    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # To run libmysql/libmysql_api_test during build.
++
 +    "-DBUILD_CONFIG=mysql_release"
-+    "-DWITH_SSL=system"
-+    "-DWITH_EMBEDDED_SERVER=no"
++    "-DDEFAULT_CHARSET=utf8mb4"
++    "-DDEFAULT_COLLATION=utf8mb4_unicode_ci"
++
 +    "-DWITH_ZLIB=system"
++    "-DWITH_SSL=system"
 +    "-DWITH_EDITLINE=bundled"
-+    "-DHAVE_IPV6=yes"
++
++    # https://www.percona.com/blog/2013/03/08/mysql-performance-impact-of-memory-allocators-part-2/
++    "-DWITH_JEMALLOC=1"
++    "-DWITH_SYSTEMD=1"
++
 +    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
 +    "-DMYSQL_DATADIR=/var/lib/mysql"
-+    "-DINSTALL_SYSCONFDIR=etc/mysql"
 +    "-DINSTALL_INFODIR=share/mysql/docs"
 +    "-DINSTALL_MANDIR=share/man"
 +    "-DINSTALL_PLUGINDIR=lib/mysql/plugin"
-+    "-DINSTALL_SCRIPTDIR=bin"
 +    "-DINSTALL_INCLUDEDIR=include/mysql"
 +    "-DINSTALL_DOCREADMEDIR=share/mysql"
 +    "-DINSTALL_SUPPORTFILESDIR=share/mysql"
 +    "-DINSTALL_MYSQLSHAREDIR=share/mysql"
 +    "-DINSTALL_DOCDIR=share/mysql/docs"
 +    "-DINSTALL_SHAREDIR=share/mysql"
++
++    "-DENABLED_LOCAL_INFILE=ON"
++    "-DWITH_ARCHIVE_STORAGE_ENGINE=1"
++    "-DWITH_BLACKHOLE_STORAGE_ENGINE=1"
++    "-DWITH_INNOBASE_STORAGE_ENGINE=1"
++    "-DWITHOUT_EXAMPLE_STORAGE_ENGINE=1"
 +  ];
 +
 +  NIX_LDFLAGS = lib.optionalString stdenv.isLinux "-lgcc_s";
++  CXXFLAGS = lib.optionalString stdenv.isi686 "-fpermissive";
 +
 +  prePatch = ''
 +    sed -i -e "s|/usr/bin/libtool|libtool|" cmake/libutils.cmake
-+
 +    patchShebangs .
-+
 +    sed -i "s|COMMAND env -i |COMMAND env -i PATH=$PATH |" \
 +      storage/rocksdb/CMakeLists.txt
 +
@@ -89,16 +101,17 @@ index 000000000000..a4fd1ae4589c
 +    sed -i "s/SET(RUN_ABI_CHECK 1)/SET(RUN_ABI_CHECK 0)/" cmake/abi_check.cmake
 +
 +  '';
-+  postInstall = ''
-+    sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
-+    rm -r $out/mysql-test $out/lib/*.a
-+  '';
 +
 +  preBuild = ''
 +    export LD_LIBRARY_PATH=$(pwd)/library_output_directory
 +  '';
 +
-+  passthru.mysqlVersion = "5.7";
++  postInstall = ''
++    rm -r $out/mysql-test
++    chmod g-w $out
++  '';
++
++  passthru.mysqlVersion = "8.0";
 +
 +  meta = with lib; {
 +    homepage = "https://www.percona.com";
@@ -109,14 +122,14 @@ index 000000000000..a4fd1ae4589c
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f110ba95290..d34e1b8e0bc0 100644
+index d34e1b8e0bc0..afe6e07237e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21041,6 +21041,7 @@ with pkgs;
-   nginx-sso = callPackage ../servers/nginx-sso { };
+@@ -21042,6 +21042,7 @@ with pkgs;
  
    percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
-+  percona-server57 = callPackage ../servers/sql/percona/5.7.x.nix { };
+   percona-server57 = callPackage ../servers/sql/percona/5.7.x.nix { };
++  percona-server80 = callPackage ../servers/sql/percona/8.0.x.nix { };
    percona-server = percona-server56;
  
    riak = callPackage ../servers/nosql/riak/2.2.0.nix {
