@@ -1,17 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "lewalkingdad" <lewalkingdad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: 1.7.6.post1 -> 2.0.1
-Date: Thu, 04 Nov 2021 22:16:45 +0000
-Message-ID: <144253.r798308313@nixpkgs.nixlore.dev>
-In-Reply-To: <144253@nixpkgs.nixlore.dev>
-References: <144253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
+Date: Thu, 04 Nov 2021 22:42:51 +0000
+Message-ID: <144197.c961487762@nixpkgs.nixlore.dev>
+In-Reply-To: <144197@nixpkgs.nixlore.dev>
+References: <144197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144253#pullrequestreview-798308313
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-961487762
+X-GitHub-Login: lewalkingdad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Help will be needed to test this on `x86_64-darwin` and `aarch64-darwin` since I do not have access to hosts with those arches.
 
-Few minor suggestions
+I have both machines (with nix) I'm happy to help, but I have no clue how to do so :)
