@@ -1,39 +1,79 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi.packages.libretro-genplus: init at 1.7.4.31
-Date: Thu, 04 Nov 2021 21:26:05 +0000
-Message-ID: <144658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi.packages.libretro-genplus: init at 1.7.4.31
+Date: Thu, 04 Nov 2021 21:26:06 +0000
+Message-ID: <144658.patch.47d8506f90c0@nixpkgs.nixlore.dev>
+In-Reply-To: <144658@nixpkgs.nixlore.dev>
+References: <144658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144658/commits/47d8506f90c0b9fc9f015bba65fc873139094b69
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-another emulator core for `kodi`
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144658
-base-commit: cd4537227705be434dd7b3d878030ee1c8763a43
+ .../libretro-genplus/default.nix              | 31 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  4 ++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/video/kodi-packages/libretro-genplus/default.nix
+
+diff --git a/pkgs/applications/video/kodi-packages/libretro-genplus/default.nix b/pkgs/applications/video/kodi-packages/libretro-genplus/default.nix
+new file mode 100644
+index 000000000000..064375107e26
+--- /dev/null
++++ b/pkgs/applications/video/kodi-packages/libretro-genplus/default.nix
+@@ -0,0 +1,31 @@
++{ lib, rel, buildKodiBinaryAddon, fetchFromGitHub, libretro, genesis-plus-gx }:
++
++buildKodiBinaryAddon rec {
++  pname = "kodi-libretro-genplus";
++  namespace = "game.libretro.genplus";
++  version = "1.7.4.31";
++
++  src = fetchFromGitHub {
++    owner = "kodi-game";
++    repo = "game.libretro.genplus";
++    rev = "${version}-${rel}";
++    sha256 = "0lcii32wzpswjjkwhv250l238g31akr66dhkbv8gj4v1i4z7hry8";
++  };
++
++  extraCMakeFlags = [
++    "-DGENPLUS_LIB=${genesis-plus-gx}/lib/retroarch/cores/genesis_plus_gx_libretro.so"
++  ];
++
++  extraBuildInputs = [ genesis-plus-gx ];
++  propagatedBuildInputs = [
++    libretro
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/kodi-game/game.libretro.genplus";
++    description = "Genesis Plus GX GameClient for Kodi";
++    platforms = platforms.all;
++    license = licenses.gpl2Only;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index 53730739622f..e7c848ab5560 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ let
+-  inherit (libretro) snes9x;
++  inherit (libretro) genesis-plus-gx snes9x;
+ in
+ 
+ let self = rec {
+@@ -74,6 +74,8 @@ let self = rec {
+ 
+   libretro = callPackage ../applications/video/kodi-packages/libretro { };
+ 
++  libretro-genplus = callPackage ../applications/video/kodi-packages/libretro-genplus { inherit genesis-plus-gx; };
++
+   libretro-snes9x = callPackage ../applications/video/kodi-packages/libretro-snes9x { inherit snes9x; };
+ 
+   jellyfin = callPackage ../applications/video/kodi-packages/jellyfin { };
