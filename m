@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
-Date: Thu, 04 Nov 2021 21:57:24 +0000
-Message-ID: <144635.rc743231647@nixpkgs.nixlore.dev>
-In-Reply-To: <144635.patch.01537c17e114@nixpkgs.nixlore.dev>
-References: <144635@nixpkgs.nixlore.dev> <144635.patch.01537c17e114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
+Date: Thu, 04 Nov 2021 21:57:32 +0000
+Message-ID: <144644.rc743231725@nixpkgs.nixlore.dev>
+In-Reply-To: <144644.patch.e1fad6fc50df@nixpkgs.nixlore.dev>
+References: <144644@nixpkgs.nixlore.dev> <144644.patch.e1fad6fc50df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#discussion_r743231647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#discussion_r743231725
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
-> @@ -1,6 +1,5 @@
-> -{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config
-> -, withGui ? true, webkitgtk, Cocoa, WebKit
-> -}:
-> +{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, withGui ? true
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20246,9 +20246,7 @@ with pkgs;
+>      go = buildPackages.go_1_16;
+>    };
+>    # go_1_17 has go module changes which may not be portable
+> -  # across different go versions and/or platforms,
+> -  # it also requires >=10.13 stdenv on darwin which
+> -  # is not currently available for x86_64-darwin
+> +  # across different go versions and/or platforms
 
-```suggestion
-{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, withGui ? stdenv.isLinux
-```
+A nixpkgs issue link here would be great, otherwise it's not clear what exactly needs to happen.
