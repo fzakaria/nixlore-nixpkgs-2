@@ -1,81 +1,27 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedigroups: init at 0.4.4
-Date: Thu, 04 Nov 2021 14:00:46 +0000
-Message-ID: <144616.patch.181dd7e7422a@nixpkgs.nixlore.dev>
-In-Reply-To: <144616@nixpkgs.nixlore.dev>
-References: <144616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.18.925 -> 0.19.138, use buildDotnetModule
+Date: Thu, 04 Nov 2021 14:11:29 +0000
+Message-ID: <144563.rc742873341@nixpkgs.nixlore.dev>
+In-Reply-To: <144563.rc742698230@nixpkgs.nixlore.dev>
+References: <144563@nixpkgs.nixlore.dev> <144563.rc742698230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144616/commits/181dd7e7422a13dc5449d5a24590c1bdbf58db23
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144563#discussion_r742873341
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/fedigroups/default.nix | 40 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  4 +++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/servers/fedigroups/default.nix
+> diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+> @@ -1,23 +1,32 @@
+> [...]
+> +  version = "0.19.138";
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+> -    sha256 = "1md0iy6sx0agsnvrj9m7bq1lvp5z34x7zv3pvwy4zw8b46w97mnz";
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
 
-diff --git a/pkgs/servers/fedigroups/default.nix b/pkgs/servers/fedigroups/default.nix
-new file mode 100644
-index 000000000000..fe3f2f351ace
---- /dev/null
-+++ b/pkgs/servers/fedigroups/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitea
-+, rustPlatform
-+, pkg-config
-+, openssl
-+, Security
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "fedigroups";
-+  version = "0.4.4";
-+
-+  src = fetchFromGitea {
-+    domain = "git.ondrovo.com";
-+    owner = "MightyPork";
-+    repo = "group-actor";
-+    rev = "v${version}";
-+    sha256 = "sha256-1WqIQp16bs+UB+NSEZn0JH6NOkuAx8iUfho4roA2B00=";
-+  };
-+
-+  cargoHash = "sha256-88ToWRkBDXUvnEB2K6q5f3+IMuC3zNzrXrVFZnjbA9o=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optional stdenv.isDarwin Security;
-+
-+  meta = with lib; {
-+    homepage = "https://git.ondrovo.com/MightyPork/group-actor#fedi-groups";
-+    downloadPage = "https://git.ondrovo.com/MightyPork/group-actor/releases";
-+    description = "An approximation of groups usable with Fediverse software that implements the Mastodon client API";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6131804f4fd9..8a46514eff6c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20571,6 +20571,10 @@ with pkgs;
- 
-   fcgiwrap = callPackage ../servers/fcgiwrap { };
- 
-+  fedigroups = callPackage ../servers/fedigroups {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-+
-   felix = callPackage ../servers/felix { };
- 
-   felix_remoteshell = callPackage ../servers/felix/remoteshell.nix { };
+Just to repeatedly specifying the same value, when it's already in a variable. `pname` shouldn't change either, so i think this should be fine.
