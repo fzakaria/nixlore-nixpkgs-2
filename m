@@ -1,25 +1,17 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: Meadowlark DAW
-Date: Wed, 03 Nov 2021 23:46:12 +0000
-Message-ID: <144565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glog: 0.4.0 -> 0.5.0, also enable tests
+Date: Thu, 04 Nov 2021 00:04:42 +0000
+Message-ID: <144561.c960307180@nixpkgs.nixlore.dev>
+In-Reply-To: <144561@nixpkgs.nixlore.dev>
+References: <144561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144565
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144561#issuecomment-960307180
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+I cannot pursue this further now.
 
-Meadowlark is a FREE and open-source DAW (Digital Audio Workstation) for Linux, Mac and Windows. It aims to be an accessible and powerful recording, composing, editing, sound designing, mixing, and mastering tool for artists around the world, while also being intuitive and customizable.
-
-**Metadata**
-
-* homepage URL:  https://github.com/MeadowlarkDAW/Meadowlark
-* source URL:  https://github.com/MeadowlarkDAW/Meadowlark
-* license:  GPL3
-* platforms:  unix, linux, darwin  (built with Rust, should cross-compile)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/144565
+Somebody else needs to put some prints into the `CMakeList.txt` file to figure out if `glog_REL_CMake_MODULES` or some earlier/later variable is computed incorrectly.
