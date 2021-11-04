@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.9 -> 0.18.11
-Date: Thu, 04 Nov 2021 10:35:47 +0000
-Message-ID: <141640.closed.1636022147@nixpkgs.nixlore.dev>
-In-Reply-To: <141640@nixpkgs.nixlore.dev>
-References: <141640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
+Date: Thu, 04 Nov 2021 13:11:26 +0000
+Message-ID: <141883.c960892993@nixpkgs.nixlore.dev>
+In-Reply-To: <141883@nixpkgs.nixlore.dev>
+References: <141883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141640
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-960892993
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+first app is working : )
+
+```
+nix-build . -A qimgv
+./result/bin/qimgv
+```
