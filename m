@@ -1,40 +1,89 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: add S3 feature flag
-Date: Thu, 04 Nov 2021 13:06:35 +0000
-Message-ID: <144612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: add S3 feature flag
+Date: Thu, 04 Nov 2021 13:06:36 +0000
+Message-ID: <144612.patch.67d072733618@nixpkgs.nixlore.dev>
+In-Reply-To: <144612@nixpkgs.nixlore.dev>
+References: <144612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144612/commits/67d0727336181c82907a2f3a22ea97bf56e8b456
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add S3 support to `arrow-cpp`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144612
-base-commit: 81797521afa774fb934c15ebdf31fb3cf3e3c47e
+ .../development/libraries/arrow-cpp/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index 65706170e547..fbf84f34ca5c 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , fixDarwinDylibNames
+ , autoconf
++, aws-sdk-cpp
+ , boost
+ , brotli
+ , c-ares
+@@ -16,6 +17,7 @@
+ , jemalloc
+ , libnsl
+ , lz4
++, minio
+ , openssl
+ , perl
+ , protobuf
+@@ -31,6 +33,7 @@
+ , zstd
+ , enableShared ? !stdenv.hostPlatform.isStatic
+ , enableFlight ? !stdenv.isDarwin # libnsl is not supported on darwin
++, enableS3 ? true
+ }:
+ 
+ let
+@@ -112,7 +115,7 @@ stdenv.mkDerivation rec {
+     libnsl
+     openssl
+     protobuf
+-  ];
++  ] ++ lib.optionals enableS3 [ aws-sdk-cpp openssl ];
+ 
+   preConfigure = ''
+     patchShebangs build-support/
+@@ -148,12 +151,14 @@ stdenv.mkDerivation rec {
+     "-DARROW_PARQUET=ON"
+     "-DPARQUET_BUILD_EXECUTABLES=ON"
+     "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
++    "-DARROW_S3=${if enableS3 then "ON" else "OFF"}"
+   ] ++ lib.optionals (!enableShared) [
+     "-DARROW_TEST_LINKAGE=static"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "-DCMAKE_SKIP_BUILD_RPATH=OFF" # needed for tests
+     "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
+-  ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF";
++  ] ++ lib.optional (!stdenv.isx86_64) "-DARROW_USE_SIMD=OFF"
++  ++ lib.optional enableS3 "-DAWSSDK_CORE_HEADER_FILE=${aws-sdk-cpp}/include/aws/core/Aws.h";
+ 
+   doInstallCheck = true;
+   ARROW_TEST_DATA = lib.optionalString doInstallCheck "${arrow-testing}/data";
+@@ -165,10 +170,16 @@ stdenv.mkDerivation rec {
+         "TestFilterKernelWithNumeric/3.CompareArrayAndFilterRandomNumeric"
+         "TestFilterKernelWithNumeric/7.CompareArrayAndFilterRandomNumeric"
+         "TestCompareKernel.PrimitiveRandomTests"
++      ] ++ lib.optionals enableS3 [
++        "S3RegionResolutionTest.PublicBucket"
++        "S3RegionResolutionTest.RestrictedBucket"
++        "S3RegionResolutionTest.NonExistentBucket"
++        "S3OptionsTest.FromUri"
++        "TestMinioServer.Connect"
+       ];
+     in
+     lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
+-  installCheckInputs = [ perl which ];
++  installCheckInputs = [ perl which ] ++ lib.optional enableS3 minio;
+   installCheckPhase =
+     let
+       excludedTests = lib.optionals stdenv.isDarwin [
