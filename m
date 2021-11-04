@@ -1,43 +1,39 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credslayer: remove failing tests, add missing runtime dependency
-Date: Thu, 04 Nov 2021 20:43:22 +0000
-Message-ID: <144655.patch.4825cb2cb5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <144655@nixpkgs.nixlore.dev>
-References: <144655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telepresence2: 2.4.0 -> 2.4.6
+Date: Thu, 04 Nov 2021 20:45:18 +0000
+Message-ID: <144656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144655/commits/4825cb2cb5cf099acd618856a5e46aa614bd3d1a
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144656
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/credslayer/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
+Version bump! In addition to a lot of new features, that version of telepresence2 supports cluster domains != `cluster.local`.
 
-diff --git a/pkgs/tools/security/credslayer/default.nix b/pkgs/tools/security/credslayer/default.nix
-index 0de8d37c0db4..223f9dd70eb9 100644
---- a/pkgs/tools/security/credslayer/default.nix
-+++ b/pkgs/tools/security/credslayer/default.nix
-@@ -29,10 +29,20 @@ python3.pkgs.buildPythonApplication rec {
-   disabledTests = [
-     # Requires a telnet setup
-     "test_telnet"
-+    # stdout has all the correct data, but the underlying test code fails
-+    # functionally everything seems to be intact
-+    "http_get_auth"
-+    "test_http_post_auth"
-+    "test_ntlmssp"
-   ];
- 
-   pythonImportsCheck = [ "credslayer" ];
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/credslayer \
-+       --prefix PATH : "${lib.makeBinPath [ wireshark-cli ]}"
-+  '';
-+
-   meta = with lib; {
-     description = "Extract credentials and other useful info from network captures";
-     homepage = "https://github.com/ShellCode33/CredSLayer";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144656
+base-commit: 823fe5e428215a7ecdfe22d4489a2934a33081aa
