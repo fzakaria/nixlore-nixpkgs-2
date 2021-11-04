@@ -1,38 +1,37 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noto-fonts-emoji: fix stale source hash
-Date: Thu, 04 Nov 2021 14:15:08 +0000
-Message-ID: <144617.patch.e3c081571993@nixpkgs.nixlore.dev>
-In-Reply-To: <144617@nixpkgs.nixlore.dev>
-References: <144617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedigroups: init at 0.4.4
+Date: Thu, 04 Nov 2021 14:24:44 +0000
+Message-ID: <144616.c961045175@nixpkgs.nixlore.dev>
+In-Reply-To: <144616@nixpkgs.nixlore.dev>
+References: <144616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144617/commits/e3c08157199376f3d557e9fcfec51f63d38555dc
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144616#issuecomment-961045175
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/noto-fonts/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+nixpkgs-review pr 144616 on x86_64-darwin
 
-diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-index 50fba87c4c30..f2d9b9dae9ad 100644
---- a/pkgs/data/fonts/noto-fonts/default.nix
-+++ b/pkgs/data/fonts/noto-fonts/default.nix
-@@ -121,9 +121,14 @@ in
-       owner = "googlefonts";
-       repo = "noto-emoji";
-       rev = "v${version}";
--      sha256 = "0dy7px7wfl6bqkfzz82jm4gvbjp338ddsx0mwfl6m7z48l7ng4v6";
-+      sha256 = "1d6zzk0ii43iqfnjbldwp8sasyx99lbjp1nfgqjla7ixld6yp98l";
-     };
- 
-+    makeFlags = [
-+      # TODO(@sternenseemann): remove if afdko is new enough to know about Unicode 14.0
-+      "BYPASS_SEQUENCE_CHECK=True"
-+    ];
-+
-     nativeBuildInputs = [
-       cairo
-       imagemagick
+Details
+```
+error: builder for '/nix/store/86zfxprip929mv07pf6v2vfr4pb87jy3-fedigroups-0.4.4.drv' failed with exit code 101;
+       last 10 log lines:
+       > error: linking with `/nix/store/mc3wc45mhv836fs8dnjw4rfm7pj7gljl-clang-wrapper-7.1.0/bin/cc` failed: exit status: 1
+       >   |
+       >   = note: "/nix/store/mc3wc45mhv836fs8dnjw4rfm7pj7gljl-clang-wrapper-7.1.0/bin/cc" "-m64" "-arch" "x86_64" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.0.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.1.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.10.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.11.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.12.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.13.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.14.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.15.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.2.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.3.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.4.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.5.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.6.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.7.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.8.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.build_script_build.9fe115c4-cgu.9.rcgu.o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167.2z0vkbgdlpc8a2gg.rcgu.o" "-L" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps" "-L" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/libphf_codegen-31092d76f0c316e5.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/libphf_generator-733b4db80b23908b.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand-483769551b4cdfcb.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_xorshift-a65c0c5f21f48e0e.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_pcg-819a50c943d8adb0.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_hc-dd1d2536b38a30e5.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_chacha-a0cfef23d09e4abd.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_isaac-9cc4fd96d2918fb0.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_core-b38b434c3c7c1dac.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_os-7a08075c5a1cfc35.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_jitter-06cd09b472dfee56.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/liblibc-09aba82e3d0ea2ce.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/librand_core-16972e9324ff03a6.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/libphf_shared-835778032fc378cb.rlib" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/deps/libsiphasher-a2fd54b155980a99.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libstd-9cb1776dde8bf4b8.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-17b0f5265b11ad9a.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libobject-e65c5baaa4abdbf5.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libaddr2line-16d0181ba1a6f393.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libgimli-7dcf1470ca503ee9.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libstd_detect-beb0709e7825453e.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-af0a794d93e48730.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-f3c3564099469566.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-31167738711cce98.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libunwind-eccc9b37add35e8b.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-167d79ad89b0412c.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/liblibc-8ca90d2164554fb2.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/liballoc-2fe6e7c209c9bb78.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-7d2c3057e1f8fc6f.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libcore-d706bdb7b13ab472.rlib" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-704a245b273b0c07.rlib" "-framework" "Security" "-liconv" "-lSystem" "-lresolv" "-lc" "-lm" "-liconv" "-L" "/nix/store/smig7zv3bxqdvgbjd3024gncwkd5923y-rustc-1.55.0/lib/rustlib/x86_64-apple-darwin/lib" "-o" "/private/tmp/nix-build-fedigroups-0.4.4.drv-0/source/target/release/build/isolang-00ab6630ad0e2167/build_script_build-00ab6630ad0e2167" "-Wl,-dead_strip" "-nodefaultlibs"
+       >   = note: ld: framework not found Security
+       >           clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
+       >           
+       >
+       > error: could not compile `isolang` due to previous error
+       > warning: build failed, waiting for other jobs to finish...
+       > error: build failed
+       For full logs, run 'nix log /nix/store/86zfxprip929mv07pf6v2vfr4pb87jy3-fedigroups-0.4.4.drv'.
+error: 1 dependencies of derivation '/nix/store/xzsm8w5rrz4fk63q9xypya16mknv1nlm-review-shell.drv' failed to build
+```
+1 package failed to build:
+fedigroups
+
+I think for darwin you'll need to add `darwin.apple_sdk.frameworks.Security` to `buildInputs`.
