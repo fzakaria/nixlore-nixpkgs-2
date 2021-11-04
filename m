@@ -1,15 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.flake8-future-import: fix build
-Date: Thu, 04 Nov 2021 22:46:51 +0000
-Message-ID: <144650.c961489543@nixpkgs.nixlore.dev>
-In-Reply-To: <144650@nixpkgs.nixlore.dev>
-References: <144650@nixpkgs.nixlore.dev>
+Subject: Packaging Request: `ocamlPackages.ppx_python`
+Date: Thu, 04 Nov 2021 22:55:25 +0000
+Message-ID: <144669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650#issuecomment-961489543
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144669
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python310Packages.flake8-future-import` building successfully here, macos 10.15.
+**Project description**
+
+Generate functions to convert OCaml values to/from Python values.
+
+`ppx_python` is a PPX syntax extension that generates code for
+converting OCaml types to and from Python. This uses
+the [pyml OCaml bindings for Python](https://github.com/thierry-martinez/pyml/)
+to start a Python runtime, create the Python objects or analyze
+them.
+
+**Metadata**
+
+* homepage URL: https://opam.ocaml.org/packages/ppx_python/ppx_python.v0.13.0/
+* source URL: https://github.com/janestreet/ppx_python
+* license: mit
+* platforms: _uncertain_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144669
