@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.205 -> 1.207
-Date: Thu, 04 Nov 2021 18:42:31 +0000
-Message-ID: <144568.merged.1636051351@nixpkgs.nixlore.dev>
-In-Reply-To: <144568@nixpkgs.nixlore.dev>
-References: <144568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
+Date: Thu, 04 Nov 2021 18:48:17 +0000
+Message-ID: <144635.rc743115467@nixpkgs.nixlore.dev>
+In-Reply-To: <144635.patch.01537c17e114@nixpkgs.nixlore.dev>
+References: <144635@nixpkgs.nixlore.dev> <144635.patch.01537c17e114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144568
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#discussion_r743115467
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c75cf683f329c6ecfc3a6b0bea4372593ba45837.
+> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
+> @@ -27,10 +26,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    ];
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config makeWrapper ];
+>    buildInputs = lib.optional (withGui && stdenv.isLinux) webkitgtk
+>      ++ lib.optionals (withGui && stdenv.isDarwin) [ Cocoa WebKit ];
+>  
+> +  postInstall = lib.optionalString withGui ''
+
+`postInstall = lib.optionalString (withGui && stdenv.isLinux) ''`
