@@ -1,17 +1,23 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.2.40 -> 2.3.4
-Date: Thu, 04 Nov 2021 13:08:50 +0000
-Message-ID: <143689.r797715017@nixpkgs.nixlore.dev>
-In-Reply-To: <143689@nixpkgs.nixlore.dev>
-References: <143689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
+Date: Thu, 04 Nov 2021 13:25:08 +0000
+Message-ID: <143870.rc742830377@nixpkgs.nixlore.dev>
+In-Reply-To: <143870.rc739809288@nixpkgs.nixlore.dev>
+References: <143870@nixpkgs.nixlore.dev> <143870.rc739809288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143689#pullrequestreview-797715017
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r742830377
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/pa_ounit/default.nix b/pkgs/development/ocaml-modules/pa_ounit/default.nix
+> @@ -1,18 +1,18 @@
+> -{ lib, buildOcaml, ocaml, fetchurl, ounit }:
+> -
+> -if lib.versionAtLeast ocaml.version "4.06"
+> -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
+> -else
 
-Reviewed-by: davegallant <davegallant@users.noreply.github.com>
+:facepalm: you're quite right
