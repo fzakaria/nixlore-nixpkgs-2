@@ -1,82 +1,38 @@
-From: "Marvin Dostal" <maffinmaffinmaffinmaffin@gmail.com>
+From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] isl_x_x: parameterize version
-Date: Thu, 04 Nov 2021 17:35:15 +0000
-Message-ID: <144642.patch.44c8a6bf4d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <144642@nixpkgs.nixlore.dev>
-References: <144642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [21.05] tonelib-jam: init at 4.7.0 && tonelib-zoom init at 4.3.1 && tonelib-gfx init at 4.7.0
+Date: Thu, 04 Nov 2021 17:39:37 +0000
+Message-ID: <144643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144642/commits/44c8a6bf4d1fc5a349ee29be0e1868578bbec414
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144643
+X-GitHub-Login: dan4ik605743
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/isl/0.11.1.nix | 7 ++++---
- pkgs/development/libraries/isl/0.14.1.nix | 3 ++-
- pkgs/development/libraries/isl/0.17.1.nix | 3 ++-
- pkgs/development/libraries/isl/0.20.0.nix | 3 ++-
- 4 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/isl/0.11.1.nix b/pkgs/development/libraries/isl/0.11.1.nix
-index 20bedb752966..2e7e59396aaf 100644
---- a/pkgs/development/libraries/isl/0.11.1.nix
-+++ b/pkgs/development/libraries/isl/0.11.1.nix
-@@ -1,10 +1,11 @@
- { lib, stdenv, fetchurl, gmp }:
- 
--stdenv.mkDerivation {
--  name = "isl-0.11.1"; # CLooG 0.16.3 fails to build with ISL 0.08.
-+stdenv.mkDerivation rec {
-+  name = "isl-${version}"; # CLooG 0.16.3 fails to build with ISL 0.08.
-+  version = "0.11.1";
- 
-   src = fetchurl {
--    url = "https://libisl.sourceforge.io/isl-0.11.1.tar.bz2";
-+    url = "https://libisl.sourceforge.io/${name}.tar.bz2";
-     sha256 = "13d9cqa5rzhbjq0xf0b2dyxag7pqa72xj9dhsa03m8ccr1a4npq9";
-   };
- 
-diff --git a/pkgs/development/libraries/isl/0.14.1.nix b/pkgs/development/libraries/isl/0.14.1.nix
-index 9df5454fc9a2..c2ef58643105 100644
---- a/pkgs/development/libraries/isl/0.14.1.nix
-+++ b/pkgs/development/libraries/isl/0.14.1.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchurl, gmp }:
- 
- stdenv.mkDerivation rec {
--  name = "isl-0.14.1";
-+  name = "isl-${version}";
-+  version = "0.14.1";
- 
-   src = fetchurl {
-     url = "https://libisl.sourceforge.io/${name}.tar.xz";
-diff --git a/pkgs/development/libraries/isl/0.17.1.nix b/pkgs/development/libraries/isl/0.17.1.nix
-index 645d9cbd0940..5e414b8db3ec 100644
---- a/pkgs/development/libraries/isl/0.17.1.nix
-+++ b/pkgs/development/libraries/isl/0.17.1.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchurl, gmp }:
- 
- stdenv.mkDerivation rec {
--  name = "isl-0.17.1";
-+  name = "isl-${version}";
-+  version = "0.17.1";
- 
-   src = fetchurl {
-     url = "https://libisl.sourceforge.io/${name}.tar.xz";
-diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
-index 8ec54b99f10e..edac3928892b 100644
---- a/pkgs/development/libraries/isl/0.20.0.nix
-+++ b/pkgs/development/libraries/isl/0.20.0.nix
-@@ -1,7 +1,8 @@
- { lib, stdenv, fetchurl, gmp }:
- 
- stdenv.mkDerivation rec {
--  name = "isl-0.20";
-+  name = "isl-${version}";
-+  version = "0.20";
- 
-   src = fetchurl {
-     url = "https://libisl.sourceforge.io/${name}.tar.xz";
+###### Motivation for this change
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144643
+base-commit: 96ded94eb0a8ca3781fb52087b40e09425e384cb
