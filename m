@@ -1,22 +1,27 @@
-From: "brecert" <brecert@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textpieces: init at 2.3.3
-Date: Thu, 04 Nov 2021 19:36:52 +0000
-Message-ID: <144574.rc743146663@nixpkgs.nixlore.dev>
-In-Reply-To: <144574.rc742533174@nixpkgs.nixlore.dev>
-References: <144574@nixpkgs.nixlore.dev> <144574.rc742533174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
+Date: Thu, 04 Nov 2021 19:37:39 +0000
+Message-ID: <144590.c961357886@nixpkgs.nixlore.dev>
+In-Reply-To: <144590@nixpkgs.nixlore.dev>
+References: <144590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144574#discussion_r743146663
-X-GitHub-Login: brecert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144590#issuecomment-961357886
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9883,6 +9883,8 @@ with pkgs;
->  
->    textadept11 = callPackage ../applications/editors/textadept/11 { };
->  
-> +  textpieces = callPackage ../applications/misc/textpieces { };
+> Previously, the test would test the scripted network backend, even when executing nix-build -A nixosTests.networking.networkd.routes.
 
-Is the suggestion here to remove the indentation intentional?
+Thank you! It seems I had forgotten about networkd when implementing this.
+
+I checked all the options for typos and mismatch and they look ok, however I noticed something:
+`Metric`, `PreferredSource`, `Protocol`, `Scope`, `Source` and `Table` are technically not route options, in the sense used in the manual:
+  > Other route options. See the symbol OPTIONS in the ip-route(8) manual page for the details.
+
+I think they still work due to the syntax of `ip route add` and the way we build the command, but I haven't checked yet. In any case, the description needs to be reworded.
+
+> The default type is unicast for both. As you can see, in this case iproute sets the scope to link while networkd sets it to global.
+
+Uhm, I'm not sure how to deal with this. Should we pick and enforce the same default or leave it ambiguous? Either way, it should be documented.
