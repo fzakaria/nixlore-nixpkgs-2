@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Thu, 04 Nov 2021 21:27:19 +0000
-Message-ID: <142602.rc743215486@nixpkgs.nixlore.dev>
-In-Reply-To: <142602.patch.f7effe330afe@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev> <142602.patch.f7effe330afe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 10.5.8 -> 10.5.10
+Date: Thu, 04 Nov 2021 21:59:46 +0000
+Message-ID: <142987.merged.1636063186@nixpkgs.nixlore.dev>
+In-Reply-To: <142987@nixpkgs.nixlore.dev>
+References: <142987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r743215486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142987
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -40,7 +40,8 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  nativeBuildInputs = [ pkg-config autoreconfHook makeWrapper perlPackages.perl perlPackages.XMLParser ];
-> +  nativeBuildInputs = [ pkg-config autoreconfHook makeWrapper perlPackages.perl perlPackages.XMLParser ]
-> +      ++ lib.optionals stdenv.isLinux [ glib ];
-
-```suggestion
-    ++ lib.optionals stdenv.isLinux [ glib ];
-```
+Merged into master as 31029fdbe27321f37ab097856282ffe7d03e2be5.
