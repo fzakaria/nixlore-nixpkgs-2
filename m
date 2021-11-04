@@ -1,15 +1,16 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: Decouple from JDK 8 and support Java Toolchains
-Date: Sat, 30 Oct 2021 17:09:24 +0000
-Message-ID: <119444.c955498123@nixpkgs.nixlore.dev>
-In-Reply-To: <119444@nixpkgs.nixlore.dev>
-References: <119444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/peertube: init service
+Date: Thu, 04 Nov 2021 18:06:44 +0000
+Message-ID: <119110.c961292421@nixpkgs.nixlore.dev>
+In-Reply-To: <119110@nixpkgs.nixlore.dev>
+References: <119110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119444#issuecomment-955498123
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119110#issuecomment-961292421
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@happysalada hey, i just wanted to say thank you (and all participating maintainers) for your effort in packaging peertube and even putting it into a service!
+Cheers
