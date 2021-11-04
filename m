@@ -1,19 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] nix: 2.3.16 -> 2.4
-Date: Thu, 04 Nov 2021 18:58:16 +0000
-Message-ID: <144197.c961330728@nixpkgs.nixlore.dev>
-In-Reply-To: <144197@nixpkgs.nixlore.dev>
-References: <144197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zrythm: init at 1.0.0-alpha.26.0.13
+Date: Thu, 04 Nov 2021 19:14:29 +0000
+Message-ID: <144547.r798164743@nixpkgs.nixlore.dev>
+In-Reply-To: <144547@nixpkgs.nixlore.dev>
+References: <144547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144197#issuecomment-961330728
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144547#pullrequestreview-798164743
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to be a proper regression. I've reported it as a Nix issue [NixOS/nix#5495](https://github.com/NixOS/nix/issues/5495)
-> 
-> Tbh, I think we're pretty far along and only one regression for 2 years of development would be pretty good.
+Approved.
 
-Thanks!
+LGTM!
+Builds and runs here.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
