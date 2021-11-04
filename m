@@ -1,27 +1,19 @@
-From: "arbourd" <arbourd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kubens
-Date: Thu, 04 Nov 2021 21:36:50 +0000
-Message-ID: <144660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.editdistance: fix broken version tag
+Date: Thu, 04 Nov 2021 21:37:57 +0000
+Message-ID: <144640.r798288324@nixpkgs.nixlore.dev>
+In-Reply-To: <144640@nixpkgs.nixlore.dev>
+References: <144640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144660
-X-GitHub-Login: arbourd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144640#pullrequestreview-798288324
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-kubens is a tool used to switch kubernetes namespaces. it is apart of the kubectx repo, which [nix provides](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/kubectx/default.nix).
+Change looks good to me.
 
-question is: should it be added as its own package `../tools/kubens/default.nix` or a part of kubectx? 
-
-**Metadata**
-
-* homepage URL: https://github.com/ahmetb/kubectx
-* source URL: https://github.com/ahmetb/kubectx
-* license: asl20
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/144660
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
