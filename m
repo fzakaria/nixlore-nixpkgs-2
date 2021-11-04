@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.05] tonelib-jam: init at 4.7.0 && tonelib-zoom init at 4.3.1 && tonelib-gfx init at 4.7.0
-Date: Thu, 04 Nov 2021 18:34:13 +0000
-Message-ID: <144643.c961312370@nixpkgs.nixlore.dev>
-In-Reply-To: <144643@nixpkgs.nixlore.dev>
-References: <144643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable TCP_CONG_ADVANCED
+Date: Thu, 04 Nov 2021 18:34:25 +0000
+Message-ID: <144641.c961312482@nixpkgs.nixlore.dev>
+In-Reply-To: <144641@nixpkgs.nixlore.dev>
+References: <144641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144643#issuecomment-961312370
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144641#issuecomment-961312482
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
+Given we're building *generic kernels* for all platforms, and kernels with as-close-as-possible feature sets, is there a reason this would be enabled only on `aarch64`? Shouldn't this be enabled on *all* platforms? (e.g. Without the conditional.)
 
-Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+I know that it's enabled in the `x86_64` defconfig, but having it re-define it as `=y` here is fine. In addition that would add support for it for all platforms intrinsically.
+
+So yeah, since it's part of the `x86_64` defconfig already, and other distros enable it, I agree with the general principle here that it would be fine to enable for all platforms.
