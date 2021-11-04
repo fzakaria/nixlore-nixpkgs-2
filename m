@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino: 1.8.13 -> 1.8.16
-Date: Thu, 04 Nov 2021 21:41:42 +0000
-Message-ID: <144634.merged.1636062102@nixpkgs.nixlore.dev>
-In-Reply-To: <144634@nixpkgs.nixlore.dev>
-References: <144634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.4.0 -> 2.4.6
+Date: Thu, 04 Nov 2021 21:43:33 +0000
+Message-ID: <144656.merged.1636062213@nixpkgs.nixlore.dev>
+In-Reply-To: <144656@nixpkgs.nixlore.dev>
+References: <144656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144656
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae0cf07b76964472286bdfef263b089c497fb8b.
+Merged into master as 6ad1b0940f59721605f63b60706300d0e37ff349.
