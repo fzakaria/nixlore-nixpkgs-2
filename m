@@ -1,27 +1,24 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
-Date: Thu, 04 Nov 2021 22:01:23 +0000
-Message-ID: <144644.rc743233735@nixpkgs.nixlore.dev>
-In-Reply-To: <144644.rc743231725@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev> <144644.rc743231725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
+Date: Thu, 04 Nov 2021 22:05:53 +0000
+Message-ID: <144635.rc743235864@nixpkgs.nixlore.dev>
+In-Reply-To: <144635.rc743231647@nixpkgs.nixlore.dev>
+References: <144635@nixpkgs.nixlore.dev> <144635.rc743231647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#discussion_r743233735
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#discussion_r743235864
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20246,9 +20246,7 @@ with pkgs;
->      go = buildPackages.go_1_16;
->    };
->    # go_1_17 has go module changes which may not be portable
-> -  # across different go versions and/or platforms,
-> -  # it also requires >=10.13 stdenv on darwin which
-> -  # is not currently available for x86_64-darwin
-> +  # across different go versions and/or platforms
+> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
+> @@ -1,6 +1,5 @@
+> -{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config
+> -, withGui ? true, webkitgtk, Cocoa, WebKit
+> -}:
+> +{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, withGui ? true
 
-Good idea. I don't think there is an issue for this, but I think this comment sums up the issue: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-864726365
+`withGui` is used to determine whether the user wants to turn GUI on for the `alfis` application. It is not connected specifically to linux.
 
-Sound good?
+This PR is meant just to _extend_ capabilities of already existing GUI by adding GUI dialogs, and it does not introduce `withGui` — it was already introduced earlier to make two separate derivations (`alfis` and `alfis-nogui`).
