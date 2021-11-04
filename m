@@ -1,22 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Thu, 04 Nov 2021 15:58:20 +0000
-Message-ID: <141650.rc742979271@nixpkgs.nixlore.dev>
-In-Reply-To: <141650.rc742965802@nixpkgs.nixlore.dev>
-References: <141650@nixpkgs.nixlore.dev> <141650.rc742965802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add stateDir type
+Date: Thu, 04 Nov 2021 19:40:49 +0000
+Message-ID: <141730.c961359963@nixpkgs.nixlore.dev>
+In-Reply-To: <141730@nixpkgs.nixlore.dev>
+References: <141730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r742979271
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141730#issuecomment-961359963
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -351,6 +351,7 @@ in
->        hqplayer = 319;
->        moonraker = 320;
->        distcc = 321;
-> +      agate = 322;
-
-ohh ok :+1:
+Wouldn't `type.path` be more correct here?
