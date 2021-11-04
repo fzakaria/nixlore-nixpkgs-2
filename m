@@ -1,31 +1,15 @@
-From: "Liji Yu" <liji@canva.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perceptualdiff: set "meta.platforms = platforms.unix"
-Date: Thu, 04 Nov 2021 22:46:43 +0000
-Message-ID: <144668.patch.93c293ed21ac@nixpkgs.nixlore.dev>
-In-Reply-To: <144668@nixpkgs.nixlore.dev>
-References: <144668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.flake8-future-import: fix build
+Date: Thu, 04 Nov 2021 22:46:51 +0000
+Message-ID: <144650.c961489543@nixpkgs.nixlore.dev>
+In-Reply-To: <144650@nixpkgs.nixlore.dev>
+References: <144650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144668/commits/93c293ed21acc2cc4befbc6c9120ebf35ca01450
-X-GitHub-Login: liji-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650#issuecomment-961489543
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/perceptualdiff/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
-index 454352986edf..f2281bc5d35f 100644
---- a/pkgs/tools/graphics/perceptualdiff/default.nix
-+++ b/pkgs/tools/graphics/perceptualdiff/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/myint/perceptualdiff";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ uri-canva ];
--    platforms = platforms.x86;
-+    platforms = platforms.unix;
-+    broken = stdenv.hostPlatform.system == "aarch64-darwin";
-   };
- }
+`python310Packages.flake8-future-import` building successfully here, macos 10.15.
