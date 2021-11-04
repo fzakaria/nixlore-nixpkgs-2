@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 24.1.3 -> 24.1.4
-Date: Thu, 04 Nov 2021 11:39:33 +0000
-Message-ID: <144591.c960700805@nixpkgs.nixlore.dev>
-In-Reply-To: <144591@nixpkgs.nixlore.dev>
-References: <144591@nixpkgs.nixlore.dev>
+Subject: Orbital - Video File Browser that turns your computer's file browser into YouTube.
+Date: Thu, 04 Nov 2021 11:41:26 +0000
+Message-ID: <144601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144591#issuecomment-960700805
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144601
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thank you for the review!
+**Project description**
+Orbital is a local-first desktop app that allows you to search, filter, and preview video (and image) files on your computer. It turns your computer's file browser into YouTube.
+
+**Metadata**
+
+* homepage URL:  https://github.com/SuboptimalEng/Orbital
+* source URL: https://github.com/SuboptimalEng/Orbital
+* license: unknown open-source
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144601
