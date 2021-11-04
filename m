@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yggdrasil: 0.4.0 -> 0.4.2
-Date: Thu, 04 Nov 2021 03:04:19 +0000
-Message-ID: <144570.merged.1635995059@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 03:06:46 +0000
+Message-ID: <144570.c960417777@nixpkgs.nixlore.dev>
 In-Reply-To: <144570@nixpkgs.nixlore.dev>
 References: <144570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144570
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144570#issuecomment-960417777
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f3a62465ee27554cf9ae1d5b59b31340975941a.
+Thanks!
