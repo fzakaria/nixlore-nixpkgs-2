@@ -1,63 +1,38 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_17: enable on x86_64-darwin
-Date: Thu, 04 Nov 2021 17:46:24 +0000
-Message-ID: <144644.patch.e1fad6fc50df@nixpkgs.nixlore.dev>
-In-Reply-To: <144644@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eztrace: 1-1-7 -> 1.1-11, fix build, switch to fetchFromGitLab, refactor
+Date: Thu, 04 Nov 2021 17:49:04 +0000
+Message-ID: <144645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644/commits/e1fad6fc50df6e8840a30f047a244413ec46f393
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144645
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this does not depend on stdenv's macOS SDK at all,
-and carries around its own go-specific toolchain. So this works
-fine as-is and doesn't need any changes in Nixpkgs to support a
-10.13 deployment target.
----
- pkgs/development/compilers/go/1.17.nix |  2 --
- pkgs/top-level/all-packages.nix        | 10 ++++------
- 2 files changed, 4 insertions(+), 8 deletions(-)
+###### Motivation for this change
+ZHF: https://github.com/NixOS/nixpkgs/issues/144627
+https://hydra.nixos.org/build/157349557
 
-diff --git a/pkgs/development/compilers/go/1.17.nix b/pkgs/development/compilers/go/1.17.nix
-index 279be309427a..28858d92d464 100644
---- a/pkgs/development/compilers/go/1.17.nix
-+++ b/pkgs/development/compilers/go/1.17.nix
-@@ -273,7 +273,5 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = teams.golang.members;
-     platforms = platforms.linux ++ platforms.darwin;
--    # requires >=10.13 stdenv on x86_64-darwin
--    badPlatforms = [ "x86_64-darwin" ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6131804f4fd9..fcfa6017baf7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20228,9 +20228,8 @@ with pkgs;
-     go = buildPackages.go_1_16;
-   };
-   # go_1_17 has go module changes which may not be portable
--  # across different go versions and/or platforms,
--  # it also requires >=10.13 stdenv on darwin which
--  # is not currently available for x86_64-darwin
-+  # across different go versions and/or platforms:
-+  # https://github.com/NixOS/nixpkgs/issues/144667
-   #
-   # do not uncomment this without approval from the go CODEOWNERS
-   #buildGo117Package = callPackage ../development/go-packages/generic {
-@@ -20246,9 +20245,8 @@ with pkgs;
-     go = buildPackages.go_1_16;
-   };
-   # go_1_17 has go module changes which may not be portable
--  # across different go versions and/or platforms,
--  # it also requires >=10.13 stdenv on darwin which
--  # is not currently available for x86_64-darwin
-+  # across different go versions and/or platforms:
-+  # https://github.com/NixOS/nixpkgs/issues/144667
-   #
-   # do not uncomment this without approval from the go CODEOWNERS
-   #buildGo117Module = callPackage ../development/go-modules/generic {
+I do realize that release tarballs are preferred over source tarballs of the release - but having to patch the resulting configure script feels unnecessary, when we can generate the makefile and configure script ourselves.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144645
+base-commit: 164173d0fc914ec5f70b67cf1c8b2f03142cb7fc
