@@ -1,17 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "mm--" <mm--@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable TCP_CONG_ADVANCED
-Date: Thu, 04 Nov 2021 19:22:37 +0000
-Message-ID: <144641.r798172071@nixpkgs.nixlore.dev>
-In-Reply-To: <144641@nixpkgs.nixlore.dev>
-References: <144641@nixpkgs.nixlore.dev>
+Subject: Re: linphone broken by upgrading soci; it builds but doesn't launch a GUI
+Date: Thu, 04 Nov 2021 19:23:24 +0000
+Message-ID: <144577.c961348294@nixpkgs.nixlore.dev>
+In-Reply-To: <144577@nixpkgs.nixlore.dev>
+References: <144577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144641#pullrequestreview-798172071
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144577#issuecomment-961348294
+X-GitHub-Login: mm--
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Added a screen recording to make things clearer.
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+In the meantime, I'm working around this using the following overlay:
+```nix
+self: super:
+{
+  soci = super.soci.overrideAttrs (old: rec {
+    pname = "soci";
+    version = "4.0.1";
+
+    src = super.fetchFromGitHub {
+      owner = "SOCI";
+      repo = pname;
+      rev = version;
+      sha256 = "sha256-d4GtxDaB+yGfyCnbvnLRUYcrPSMkUF7Opu6+SZd8opM=";
+    };
+  });
+}
+```
+This works well enough for me, but I don't have other packages (like Rstudio) that might require later versions of soci.
