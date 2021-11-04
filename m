@@ -1,19 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_treewide:_switch_``builtins.fromJSON(builtins.r?= =?utf-8?q?eadFile_./file.json)``=E2=80=A6?=
-Date: Thu, 04 Nov 2021 09:36:59 +0000
-Message-ID: <144440.r797519406@nixpkgs.nixlore.dev>
-In-Reply-To: <144440@nixpkgs.nixlore.dev>
-References: <144440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 1.28.1 -> 1.29.1
+Date: Thu, 04 Nov 2021 09:43:43 +0000
+Message-ID: <144524.c960598108@nixpkgs.nixlore.dev>
+In-Reply-To: <144524@nixpkgs.nixlore.dev>
+References: <144524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144440#pullrequestreview-797519406
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144524#issuecomment-960598108
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, it ran fine. 
+![2021-11-04-194252_344x325_scrot](https://user-images.githubusercontent.com/63786778/140291950-da608b91-e134-4047-a0b3-362f433486e0.png)
 
-:cool: & good
-
-Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
+I'm quite new to reviewing on nixpkgs, should I make a note that it worked?
