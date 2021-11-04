@@ -1,27 +1,42 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] arrow-cpp: add flight feature flag
-Date: Thu, 04 Nov 2021 19:46:35 +0000
-Message-ID: <144609.rc743152731@nixpkgs.nixlore.dev>
-In-Reply-To: <144609.rc742973941@nixpkgs.nixlore.dev>
-References: <144609@nixpkgs.nixlore.dev> <144609.rc742973941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python310Packages.flake8-future-import: fix build
+Date: Thu, 04 Nov 2021 19:48:01 +0000
+Message-ID: <144650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144609#discussion_r743152731
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-> @@ -1,8 +1,9 @@
-> [...]
-> -, autoconf, boost, brotli, cmake, flatbuffers, gflags, glog, gtest, lz4
-> -, perl, python3, rapidjson, re2, snappy, thrift, tzdata , utf8proc, which
-> -, zlib, zstd
-> +, autoconf, boost, brotli, c-ares, cmake, flatbuffers, gflags, glog, grpc
-> +, gtest, libnsl, lz4, openssl, perl, protobuf, python3, rapidjson, re2, snappy
-> +, thrift, tzdata, utf8proc, which, zlib, zstd
->  , enableShared ? !stdenv.hostPlatform.isStatic
-> +, enableFlight ? true
+###### Motivation for this change
 
-Done, thanks.
+https://github.com/xZise/flake8-future-import/issues/24
+ZHF: #144627
+ping @NixOS/nixos-release-managers
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 144650"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144650
+base-commit: 75db0b7e793efd956570c98191ba4956a42e3fc2
