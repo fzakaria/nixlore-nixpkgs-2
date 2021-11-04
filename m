@@ -1,23 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
-Date: Thu, 04 Nov 2021 22:07:07 +0000
-Message-ID: <144644.r798308052@nixpkgs.nixlore.dev>
-In-Reply-To: <144644@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
+Date: Thu, 04 Nov 2021 22:08:01 +0000
+Message-ID: <144635.rc743236836@nixpkgs.nixlore.dev>
+In-Reply-To: <144635.rc743232214@nixpkgs.nixlore.dev>
+References: <144635@nixpkgs.nixlore.dev> <144635.rc743232214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#pullrequestreview-798308052
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#discussion_r743236836
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28669,6 +28669,7 @@ with pkgs;
+>  
+>    alfis = callPackage ../applications/blockchains/alfis {
+>      inherit (darwin.apple_sdk.frameworks) Cocoa WebKit;
+> +    dialog = gnome.zenity;
 
-Result of `nixpkgs-review pr 144644` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- go_1_17
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+`alfis` supports not just `zenity`, but also `kdialog`, for example.
