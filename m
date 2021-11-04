@@ -1,81 +1,122 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] percona-server56: 5.6.49-89.0 -> 5.6.51-91.0, darwin fixes
-Date: Thu, 04 Nov 2021 04:51:44 +0000
-Message-ID: <144578.patch.b75cd189fe9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] percona-server57: init at 5.7.33-36
+Date: Thu, 04 Nov 2021 04:51:45 +0000
+Message-ID: <144578.patch.2e4cd55db86a@nixpkgs.nixlore.dev>
 In-Reply-To: <144578@nixpkgs.nixlore.dev>
 References: <144578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578/commits/b75cd189fe9add29f1bc0b378797c9daa7aca349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144578/commits/2e4cd55db86a9ec95dd4cd0cb2d2b9c86caa528c
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/percona/5.6.x.nix | 31 ++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ pkgs/servers/sql/percona/5.7.nix | 84 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  1 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/servers/sql/percona/5.7.nix
 
-diff --git a/pkgs/servers/sql/percona/5.6.x.nix b/pkgs/servers/sql/percona/5.6.x.nix
-index 905a8424e8ef..5ccf8c700bc5 100644
---- a/pkgs/servers/sql/percona/5.6.x.nix
-+++ b/pkgs/servers/sql/percona/5.6.x.nix
-@@ -1,27 +1,28 @@
--{ lib, stdenv, fetchurl, cmake, bison, ncurses, openssl, zlib, libaio, perl }:
-+{ lib, stdenv, fetchurl, cmake, boost, bison, ncurses, openssl, readline, zlib, perl }:
+diff --git a/pkgs/servers/sql/percona/5.7.nix b/pkgs/servers/sql/percona/5.7.nix
+new file mode 100644
+index 000000000000..a4fd1ae4589c
+--- /dev/null
++++ b/pkgs/servers/sql/percona/5.7.nix
+@@ -0,0 +1,84 @@
++{ lib, stdenv, fetchurl, cmake, curl, boost, bison, ncurses, libaio
++, pkg-config, openssl, readline, zlib, perl, libtirpc, rpcsvc-proto }:
 +
 +# Note: zlib is not required; MySQL can use an internal zlib.
- 
- stdenv.mkDerivation rec {
-   pname = "percona-server";
--  version = "5.6.49-89.0";
-+  version = "5.6.51-91.0";
- 
-   src = fetchurl {
-     url = "https://www.percona.com/downloads/Percona-Server-5.6/Percona-Server-${version}/source/tarball/percona-server-${version}.tar.gz";
--    sha256 = "09qqk02iny7jvngyk6k2j0kk2sspc6gw8sm3i6nn97njbkihi697";
-+    sha256 = "0byxjzpksqpngm1dd95slic5yddb2x4bb36gchf5dfgb4k8w30j4";
-   };
- 
--  nativeBuildInputs = [ cmake bison perl ];
--  buildInputs = [ ncurses openssl zlib libaio ];
-+  buildInputs = [
-+    cmake bison ncurses openssl readline zlib boost.out boost.dev
-+  ] ++ lib.optional stdenv.isDarwin perl;
 +
-+  enableParallelBuilding = true;
- 
-   cmakeFlags = [
--    "-DFEATURE_SET=community"
--    "-DBUILD_CONFIG=mysql_release"
--    "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
-     "-DWITH_SSL=yes"
--    "-DWITH_READLINE=no"
-     "-DWITH_EMBEDDED_SERVER=no"
--    "-DWITH_EDITLINE=bundled"
-     "-DWITH_ZLIB=yes"
--    "-DHAVE_IPV6=no"
-+    "-DWITH_EDITLINE=bundled"
-+    "-DHAVE_IPV6=yes"
-     "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
-     "-DMYSQL_DATADIR=/var/lib/mysql"
-     "-DINSTALL_SYSCONFDIR=etc/mysql"
-@@ -38,11 +39,17 @@ stdenv.mkDerivation rec {
-   ];
- 
-   NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
--  NIX_LDFLAGS = "-lgcc_s";
-+  NIX_LDFLAGS = lib.optionalString stdenv.isLinux "-lgcc_s";
- 
-   prePatch = ''
-     sed -i -e "s|/usr/bin/libtool|libtool|" cmake/libutils.cmake
-   '';
++stdenv.mkDerivation rec {
++  pname = "percona";
++  version = "5.7.33-36";
++
++  src = fetchurl {
++    url = "https://www.percona.com/downloads/Percona-Server-5.7/Percona-Server-${version}/source/tarball/percona-server-${version}.tar.gz";
++    sha256 = "0nzxxmdm9zl57rnaxnfbyf79srcy9z9d50dy4qg44dg2l7s34kln";
++  };
 +
 +  preConfigure = lib.optional stdenv.isDarwin ''
 +    ln -s /bin/ps $TMPDIR/ps
 +    export PATH=$PATH:$TMPDIR
 +  '';
 +
-   postInstall = ''
-     sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
-     rm -r $out/mysql-test $out/sql-bench $out/data "$out"/lib/*.a
++  nativeBuildInputs = [ bison cmake pkg-config ]
++    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
++
++  buildInputs = [
++      curl ncurses openssl readline zlib boost libaio libtirpc
++    ] ++ lib.optional stdenv.isDarwin perl;
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = [
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # To run libmysql/libmysql_api_test during build.
++    "-DBUILD_CONFIG=mysql_release"
++    "-DWITH_SSL=system"
++    "-DWITH_EMBEDDED_SERVER=no"
++    "-DWITH_ZLIB=system"
++    "-DWITH_EDITLINE=bundled"
++    "-DHAVE_IPV6=yes"
++    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
++    "-DMYSQL_DATADIR=/var/lib/mysql"
++    "-DINSTALL_SYSCONFDIR=etc/mysql"
++    "-DINSTALL_INFODIR=share/mysql/docs"
++    "-DINSTALL_MANDIR=share/man"
++    "-DINSTALL_PLUGINDIR=lib/mysql/plugin"
++    "-DINSTALL_SCRIPTDIR=bin"
++    "-DINSTALL_INCLUDEDIR=include/mysql"
++    "-DINSTALL_DOCREADMEDIR=share/mysql"
++    "-DINSTALL_SUPPORTFILESDIR=share/mysql"
++    "-DINSTALL_MYSQLSHAREDIR=share/mysql"
++    "-DINSTALL_DOCDIR=share/mysql/docs"
++    "-DINSTALL_SHAREDIR=share/mysql"
++  ];
++
++  NIX_LDFLAGS = lib.optionalString stdenv.isLinux "-lgcc_s";
++
++  prePatch = ''
++    sed -i -e "s|/usr/bin/libtool|libtool|" cmake/libutils.cmake
++
++    patchShebangs .
++
++    sed -i "s|COMMAND env -i |COMMAND env -i PATH=$PATH |" \
++      storage/rocksdb/CMakeLists.txt
++
++    # Disable ABI check. See case #108154
++    sed -i "s/SET(RUN_ABI_CHECK 1)/SET(RUN_ABI_CHECK 0)/" cmake/abi_check.cmake
++
++  '';
++  postInstall = ''
++    sed -i -e "s|basedir=\"\"|basedir=\"$out\"|" $out/bin/mysql_install_db
++    rm -r $out/mysql-test $out/lib/*.a
++  '';
++
++  preBuild = ''
++    export LD_LIBRARY_PATH=$(pwd)/library_output_directory
++  '';
++
++  passthru.mysqlVersion = "5.7";
++
++  meta = with lib; {
++    homepage = "https://www.percona.com";
++    description = "a free, fully compatible, enhanced, open source drop-in replacement for MySQL that provides superior performance, scalability and instrumentation";
++    platforms = platforms.linux;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f110ba95290..d34e1b8e0bc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21041,6 +21041,7 @@ with pkgs;
+   nginx-sso = callPackage ../servers/nginx-sso { };
+ 
+   percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
++  percona-server57 = callPackage ../servers/sql/percona/5.7.x.nix { };
+   percona-server = percona-server56;
+ 
+   riak = callPackage ../servers/nosql/riak/2.2.0.nix {
