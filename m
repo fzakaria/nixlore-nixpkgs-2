@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: fix icon loading
-Date: Thu, 04 Nov 2021 12:51:40 +0000
-Message-ID: <144056.closed.1636030300@nixpkgs.nixlore.dev>
-In-Reply-To: <144056@nixpkgs.nixlore.dev>
-References: <144056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Misc modifications
+Date: Thu, 04 Nov 2021 13:04:31 +0000
+Message-ID: <144507.merged.1636031071@nixpkgs.nixlore.dev>
+In-Reply-To: <144507@nixpkgs.nixlore.dev>
+References: <144507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144056
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144507
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as be4a3509fac013a42c13d7140effa219e540be01.
