@@ -1,20 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiogithubapi: 21.8.1 -> 21.11.0
-Date: Thu, 04 Nov 2021 12:30:44 +0000
-Message-ID: <144596.c960809756@nixpkgs.nixlore.dev>
-In-Reply-To: <144596@nixpkgs.nixlore.dev>
-References: <144596@nixpkgs.nixlore.dev>
+Subject: Package request: invoiceplane (web app)
+Date: Thu, 04 Nov 2021 12:31:13 +0000
+Message-ID: <144606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144596#issuecomment-960809756
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144606
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144596` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Web application for creating and managing invoices.
 
-  2 packages built:
+**Metadata**
 
-- python38Packages.aiogithubapi
-- python39Packages.aiogithubapi
+* homepage URL: https://www.invoiceplane.com/
+* source URL: https://github.com/InvoicePlane/InvoicePlane
+* license: custom
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144606
