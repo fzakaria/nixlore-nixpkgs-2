@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kili-ilo" <kili-ilo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.43 -> 0.44
-Date: Wed, 03 Nov 2021 07:39:34 +0000
-Message-ID: <138618.merged.1635925174@nixpkgs.nixlore.dev>
-In-Reply-To: <138618@nixpkgs.nixlore.dev>
-References: <138618@nixpkgs.nixlore.dev>
+Subject: Re: nixops doesn't build
+Date: Thu, 04 Nov 2021 01:48:07 +0000
+Message-ID: <138584.c960367445@nixpkgs.nixlore.dev>
+In-Reply-To: <138584@nixpkgs.nixlore.dev>
+References: <138584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138584#issuecomment-960367445
+X-GitHub-Login: kili-ilo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as caa554357ec3d38c7a407b867de1682f44de7114.
+@roberth @jerith666 On a fresh installation of Nix on MacOS, when I run `nix-shell -p nixops` I get `error: brotlicffi-1.0.9.2 not supported for interpreter python2.7`. Is there something I need to do to get the fix from #139986? I'm new to Nix & NixOps, so any help is appreciated! :)
