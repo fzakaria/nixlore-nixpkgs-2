@@ -1,39 +1,39 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update Raspberry Pi packages
-Date: Thu, 04 Nov 2021 19:40:02 +0000
-Message-ID: <144649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libraspberrypi: unstable-2021-06-23 -> unstable-2021-10-25
+Date: Thu, 04 Nov 2021 19:40:03 +0000
+Message-ID: <144649.patch.41bb9d2ad204@nixpkgs.nixlore.dev>
+In-Reply-To: <144649@nixpkgs.nixlore.dev>
+References: <144649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649/commits/41bb9d2ad2047ffaa2741451b754cc4f89078a23
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The primary impetus was for Raspberry Pi Zero 2 W support, but there are minor changes affecting all hardware.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (`pkgsCross.aarch64-multiplatform`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144649
-base-commit: b836d1d6676b6a9ebffabf7435bd3adc13995c6a
+ pkgs/development/libraries/libraspberrypi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+index a0b959d178f1..2a5b75a7b906 100644
+--- a/pkgs/development/libraries/libraspberrypi/default.nix
++++ b/pkgs/development/libraries/libraspberrypi/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libraspberrypi";
+-  version = "unstable-2021-06-23";
++  version = "unstable-2021-10-25";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "userland";
+-    rev = "97bc8180ad682b004ea224d1db7b8e108eda4397";
+-    sha256 = "0cnjc7w8ynayj90vlpl13xzm9izd8m5b4cvrq52si9vc6wlm4in5";
++    rev = "0093675e4aa6e152a3ffc318b51a124e96eb287b";
++    sha256 = "qpooQy9k2UZ94KaqlFwurV+tt0GrBSRffGdlvMcn1XU=";
+   };
+ 
+   patches = [
