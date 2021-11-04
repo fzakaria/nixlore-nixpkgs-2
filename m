@@ -1,13 +1,13 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] pkgs/development: switch to fetchFromGitHub part 3
-Date: Thu, 04 Nov 2021 13:25:08 +0000
-Message-ID: <143870.rc742830377@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 13:27:54 +0000
+Message-ID: <143870.rc742832703@nixpkgs.nixlore.dev>
 In-Reply-To: <143870.rc739809288@nixpkgs.nixlore.dev>
 References: <143870@nixpkgs.nixlore.dev> <143870.rc739809288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r742830377
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143870#discussion_r742832703
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -then throw "pa_ounit is not available for OCaml ${ocaml.version}"
 > -else
 
-:facepalm: you're quite right
+anything to add for review?
