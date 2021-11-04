@@ -1,20 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] qt6: init at 6.2.0
-Date: Thu, 04 Nov 2021 13:11:26 +0000
-Message-ID: <141883.c960892993@nixpkgs.nixlore.dev>
-In-Reply-To: <141883@nixpkgs.nixlore.dev>
-References: <141883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: Add a .pkgs attribute
+Date: Thu, 04 Nov 2021 14:14:47 +0000
+Message-ID: <141604.c961024349@nixpkgs.nixlore.dev>
+In-Reply-To: <141604@nixpkgs.nixlore.dev>
+References: <141604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141883#issuecomment-960892993
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141604#issuecomment-961024349
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-first app is working : )
-
-```
-nix-build . -A qimgv
-./result/bin/qimgv
-```
+Since I get no response of reviews from maintainers, and since this change doesn't trigger any rebuild and the diff is not too big, I feel confident to merge it. If anyone objects, this can be reverted.
