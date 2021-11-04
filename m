@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
-Date: Thu, 04 Nov 2021 20:38:48 +0000
-Message-ID: <144644.c961400051@nixpkgs.nixlore.dev>
-In-Reply-To: <144644@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: import sympy 1.9 update patch
+Date: Thu, 04 Nov 2021 20:43:00 +0000
+Message-ID: <144648.merged.1636058580@nixpkgs.nixlore.dev>
+In-Reply-To: <144648@nixpkgs.nixlore.dev>
+References: <144648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#issuecomment-961400051
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144648
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK: the "non-portable module changes" part is the reason we can't just go `buildGoModule = buildGo117Module` immediately, but is independent from the 10.13 SDK concerns. So I think this PR should remove the SDK 10.13 remark from that comment but otherwise leave it untouched.
+Merged into master as 823fe5e428215a7ecdfe22d4489a2934a33081aa.
