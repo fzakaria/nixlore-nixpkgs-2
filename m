@@ -1,17 +1,28 @@
-From: "itihas" <itihas@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apache-kafka: add mirrormaker options
-Date: Thu, 04 Nov 2021 07:08:22 +0000
-Message-ID: <142078.c960506892@nixpkgs.nixlore.dev>
-In-Reply-To: <142078@nixpkgs.nixlore.dev>
-References: <142078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] picom-next: init at vNext
+Date: Thu, 04 Nov 2021 18:28:57 +0000
+Message-ID: <142171.rc743102552@nixpkgs.nixlore.dev>
+In-Reply-To: <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
+References: <142171@nixpkgs.nixlore.dev> <142171.patch.4b5557d9ae09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142078#issuecomment-960506892
-X-GitHub-Login: itihas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142171#discussion_r743102552
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you mind including a trivial test? even something as simple as launching an instance, and showing a port was bound is quite beneficial from a review perspective
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -28861,6 +28861,18 @@ with pkgs;
+>  
+>    picom = callPackage ../applications/window-managers/picom {};
+>  
+> +  picom-next = picom.overrideAttrs (oldAttrs: rec {
+> +  pname = "picom-next";
+> +    version = "vNext";
 
-done; I added to the existing nixos/tests/kafka.nix. The service now mirrors a topic to a second kafka cluster, where the message must show up.
+```suggestion
+    version = "unstable-YYYY-MM-DD";
+```
+
+in accordance with https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
