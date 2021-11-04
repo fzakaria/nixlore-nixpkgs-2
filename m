@@ -1,136 +1,40 @@
-From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bloop: 1.4.9 -> 1.4.11
-Date: Thu, 04 Nov 2021 23:29:37 +0000
-Message-ID: <144673.patch.e6902ae93dbb@nixpkgs.nixlore.dev>
-In-Reply-To: <144673@nixpkgs.nixlore.dev>
-References: <144673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snapcast: add pulseaudio support
+Date: Thu, 04 Nov 2021 23:32:07 +0000
+Message-ID: <144674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144673/commits/e6902ae93dbb8a2183c1b2e081ebe94996945c6b
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144674
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bloop/default.nix    | 52 +++++++++++--------
- 1 file changed, 30 insertions(+), 22 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-index 433427d6790e..ebb4bb5f36c3 100644
---- a/pkgs/development/tools/build-managers/bloop/default.nix
-+++ b/pkgs/development/tools/build-managers/bloop/default.nix
-@@ -3,6 +3,7 @@
- , coursier
- , autoPatchelfHook
- , installShellFiles
-+, makeWrapper
- , jre
- , lib
- , zlib
-@@ -10,76 +11,83 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bloop";
--  version = "1.4.9";
-+  version = "1.4.11";
- 
-   bloop-coursier-channel = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-coursier.json";
--    sha256 = "0yh9k98c0cq9ksi3g6rb1q1qblnhcznrc5z1y9ps8cvwv2lx8ly4";
-+    sha256 = "CoF/1nggjaL17SWmWDcKicfgoyqpOSZUse8f+3TgD0E=";
-   };
- 
-   bloop-bash = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bash-completions";
--    sha256 = "1ldxlqv353gvhdn4yq7z506ywvnjv6fjsi8wigwhzg89876pwsys";
-+    sha256 = "2mt+zUEJvQ/5ixxFLZ3Z0m7uDSj/YE9sg/uNMjamvdE=";
-   };
- 
-   bloop-fish = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/fish-completions";
--    sha256 = "1pa8h81l2498q8dbd83fzipr99myjwxpy8xdgzhvqzdmfv6aa4m0";
-+    sha256 = "oBKlzHa1fbzhf60jfzuXvqaUb/xuoLYawigRQQOCSN0=";
-   };
- 
-   bloop-zsh = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/zsh-completions";
--    sha256 = "1xzg0qfkjdmzm3mvg82mc4iia8cl7b6vbl8ng4ir2xsz00zjrlsq";
-+    sha256 = "WNMsPwBfd5EjeRbRtc06lCEVI2FVoLfrqL82OR0G7/c=";
-   };
- 
-   bloop-coursier = stdenv.mkDerivation rec {
-     name = "${pname}-coursier-${version}";
- 
-     platform = if stdenv.isLinux && stdenv.isx86_64 then "x86_64-pc-linux"
--               else if stdenv.isDarwin && stdenv.isx86_64 then "x86_64-apple-darwin"
--               else throw "unsupported platform";
-+    else if stdenv.isDarwin && stdenv.isx86_64 then "x86_64-apple-darwin"
-+    else throw "unsupported platform";
- 
--    phases = [ "installPhase" ];
-+    dontUnpack = true;
-     installPhase = ''
-+      runHook preInstall
-+
-       export COURSIER_CACHE=$(pwd)
-       export COURSIER_JVM_CACHE=$(pwd)
- 
-       mkdir channel
-       ln -s ${bloop-coursier-channel} channel/bloop.json
--      ${coursier}/bin/cs install --install-dir $out --install-platform ${platform} --default-channels=false --channel channel --only-prebuilt=true bloop
-+      ${coursier}/bin/cs install --install-dir . --install-platform ${platform} --default-channels=false --channel channel --only-prebuilt=true bloop
-+
-+      # Only keeping the binary, we'll wrap it ourselves
-+      # This guarantees the output of this fixed-output derivation doesn't have references to itself
-+      install -D -m 0755 .bloop.aux $out
- 
--      # Remove binary part of the coursier launcher script to make derivation output hash stable
--      sed -i '5,$ d' $out/bloop
--   '';
-+      runHook postInstall
-+    '';
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = if stdenv.isLinux && stdenv.isx86_64 then "1hxyzf430g95l6qz1qlq8wvizvy6j3a7a9crb3lcxd67cpbg3x7i"
--      else if stdenv.isDarwin && stdenv.isx86_64 then "0x5yqf3i8y6s5h27yr0jkpvj6ch25ckx2802dmaxlgq6gz0fx6w2"
--      else throw "unsupported platform";
-+    outputHash = if stdenv.isLinux && stdenv.isx86_64 then "0c02n779z4l7blzla5820bzfhblbp5nlizx9f8wns4miwnph357f"
-+    else if stdenv.isDarwin && stdenv.isx86_64 then "1gy5k9ii86rxyv2v9if4n1clvmb1hi4ym32mp6miwgcjla10sv30"
-+    else throw "unsupported platform";
-   };
- 
-   dontUnpack = true;
--  nativeBuildInputs = [ autoPatchelfHook installShellFiles ];
-+  nativeBuildInputs = [ autoPatchelfHook installShellFiles makeWrapper ];
-   buildInputs = [ stdenv.cc.cc.lib zlib ];
-   propagatedBuildInputs = [ jre ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     export COURSIER_CACHE=$(pwd)
-     export COURSIER_JVM_CACHE=$(pwd)
- 
--    mkdir -p $out/bin
--    cp ${bloop-coursier}/bloop $out/bloop
--    cp ${bloop-coursier}/.bloop.aux $out/.bloop.aux
--    ln -s $out/bloop $out/bin/bloop
-+    install -D -m 0755 ${bloop-coursier} $out/.bloop-wrapped
- 
--    # patch the bloop launcher so that it works when symlinked
--    sed "s|\$(dirname \"\$0\")|$out|" -i $out/bloop
-+    makeWrapper $out/.bloop-wrapped $out/bin/bloop \
-+      --set CS_NATIVE_LAUNCHER true \
-+      --set IS_CS_INSTALLED_LAUNCHER true
- 
-     #Install completions
-     installShellCompletion --name bloop --bash ${bloop-bash}
-     installShellCompletion --name _bloop --zsh ${bloop-zsh}
-     installShellCompletion --name bloop.fish --fish ${bloop-fish}
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+Adds ability for snapclient to play via pulseaudio (e.g. `snapclient --player pulse`).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144674
+base-commit: 7fa8d14f504b679ef5f7605cbaa330536110cbd4
