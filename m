@@ -1,39 +1,38 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] emacsPackages.sunrise-commander: 0.pre+unstable=2021-07-22 -> 0.pre+unstable=2021-09-27
-Date: Thu, 04 Nov 2021 15:54:54 +0000
-Message-ID: <144624.patch.b4507131ccd7@nixpkgs.nixlore.dev>
-In-Reply-To: <144624@nixpkgs.nixlore.dev>
-References: <144624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 5.14.15-zen1 -> 5.15-zen1
+Date: Thu, 04 Nov 2021 16:00:24 +0000
+Message-ID: <144625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144624/commits/b4507131ccd7e1e5b5895a3d8ed1b04a4fea4278
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144625
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/sunrise-commander/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-index 1e1fffe9adbc..eaa7d8b57793 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
-@@ -6,13 +6,13 @@
- 
- trivialBuild rec {
-   pname = "sunrise-commander";
--  version = "0.pre+unstable=2021-07-22";
-+  version = "0.pre+unstable=2021-09-27";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "7662f635c372224e2356d745185db1e718fb7ee4";
--    hash = "sha256-NYUqJ2rDidVchX2B0+ApNbQeZFxxCnKRYXb6Ia+NzLI=";
-+    rev = "16e6df7e86c7a383fb4400fae94af32baf9cb24e";
-+    hash = "sha256-D36qiRi5OTZrBtJ/bD/javAWizZ8NLlC/YP4rdLCSsw=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144625
+base-commit: 6eadb4da9065298c98f4d38d1fd9f4c5030223bd
