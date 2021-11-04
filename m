@@ -1,25 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonelib-gfx: 4.6.6 -> 4.7.0
-Date: Thu, 04 Nov 2021 16:58:25 +0000
-Message-ID: <142259.c961235634@nixpkgs.nixlore.dev>
-In-Reply-To: <142259@nixpkgs.nixlore.dev>
-References: <142259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CuboCore.packages: added
+Date: Thu, 04 Nov 2021 20:27:04 +0000
+Message-ID: <142380.c961391641@nixpkgs.nixlore.dev>
+In-Reply-To: <142380@nixpkgs.nixlore.dev>
+References: <142380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142259#issuecomment-961235634
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142380#issuecomment-961391641
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-142259-to-release-21.05 origin/release-21.05
-cd .worktree/backport-142259-to-release-21.05
-git checkout -b backport-142259-to-release-21.05
-ancref=$(git merge-base 8018eea2df53ef05fe81fb8383d1d2e8464cc062 329bcd13d6c045c4aea027ee7176046d8ab2e973)
-git cherry-pick -x $ancref..329bcd13d6c045c4aea027ee7176046d8ab2e973
-```
+Result of `nixpkgs-review pr 142380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+22 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcprime
+- CuboCore.libcsys
