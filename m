@@ -1,12 +1,12 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/hadoop: Add HA services and HTTPFS
-Date: Thu, 04 Nov 2021 05:26:24 +0000
-Message-ID: <144239.rc742548189@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 05:26:32 +0000
+Message-ID: <144239.rc742548219@nixpkgs.nixlore.dev>
 In-Reply-To: <144239.patch.57225575dfa9@nixpkgs.nixlore.dev>
 References: <144239@nixpkgs.nixlore.dev> <144239.patch.57225575dfa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239#discussion_r742548189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144239#discussion_r742548219
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -96,15 +120,79 @@ in
 > [...]
 > +        wantedBy = [ "multi-user.target" ];
-> +        inherit (cfg.hdfs.journalnode) restartIfChanged;
+> +        inherit (cfg.hdfs.zkfc) restartIfChanged;
 > +
 > +        serviceConfig = {
 > +          User = "hdfs";
-> +          SyslogIdentifier = "hdfs-journalnode";
-> +          ExecStart = "${cfg.package}/bin/hdfs --config ${hadoopConf} journalnode";
+> +          SyslogIdentifier = "hdfs-zkfc";
+> +          ExecStart = "${cfg.package}/bin/hdfs --config ${hadoopConf} zkfc";
 > +          Restart = "always";
+
+
 
 Might want to add a restart delay?
