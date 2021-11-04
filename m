@@ -1,42 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: 24.1.3 -> 24.1.4
-Date: Thu, 04 Nov 2021 09:17:22 +0000
-Message-ID: <144591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: 24.1.3 -> 24.1.4
+Date: Thu, 04 Nov 2021 09:17:23 +0000
+Message-ID: <144591.patch.f45b47d972ba@nixpkgs.nixlore.dev>
+In-Reply-To: <144591@nixpkgs.nixlore.dev>
+References: <144591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144591/commits/f45b47d972ba02a810a77ae2da5e1412ef7d4f9b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-upstream update, litterally nothing in the changelog
-
-@NixOS/beam might be interested.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144591
-base-commit: f0e0efabb0dbe2f68d02c1a84cf6074bb8539016
+ pkgs/development/interpreters/erlang/R24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
+index 12f7464f064e..589a836967c0 100644
+--- a/pkgs/development/interpreters/erlang/R24.nix
++++ b/pkgs/development/interpreters/erlang/R24.nix
+@@ -3,6 +3,6 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+ mkDerivation {
+-  version = "24.1.3";
+-  sha256 = "sha256-l0+eZh4F/erY0ZKikUilRPiwkIhEL1Fb5BauR7gh+Ew=";
++  version = "24.1.4";
++  sha256 = "sha256-QE2VRayIswVrAOv9/bq+ebv3xxIL3fFMnfm5u1Wh8j4=";
+ }
