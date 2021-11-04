@@ -1,27 +1,15 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
-Date: Thu, 04 Nov 2021 22:28:47 +0000
-Message-ID: <144635.rc743246779@nixpkgs.nixlore.dev>
-In-Reply-To: <144635.rc743232024@nixpkgs.nixlore.dev>
-References: <144635@nixpkgs.nixlore.dev> <144635.rc743232024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod: 5.14.15 -> 5.14.16
+Date: Thu, 04 Nov 2021 22:28:48 +0000
+Message-ID: <144632.c961481330@nixpkgs.nixlore.dev>
+In-Reply-To: <144632@nixpkgs.nixlore.dev>
+References: <144632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#discussion_r743246779
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144632#issuecomment-961481330
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
-> @@ -27,10 +26,16 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config makeWrapper ];
->    buildInputs = lib.optional (withGui && stdenv.isLinux) webkitgtk
->      ++ lib.optionals (withGui && stdenv.isDarwin) [ Cocoa WebKit ];
->  
-> +  postInstall = lib.optionalString (withGui && stdenv.isLinux) ''
-> +    cp $out/bin/alfis{,_unwrapped}
-> +    makeWrapper $out/bin/alfis{_unwrapped,} \
-
-I... don't know. This suggestion fails on my machine...
+looks like they just released 5.15: https://github.com/xanmod/linux/releases/tag/5.15.0-xanmod1
