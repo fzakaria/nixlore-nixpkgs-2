@@ -1,15 +1,19 @@
 From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Platformio fails to build on nixos-unstable
-Date: Thu, 04 Nov 2021 08:03:11 +0000
-Message-ID: <144580.c960532563@nixpkgs.nixlore.dev>
-In-Reply-To: <144580@nixpkgs.nixlore.dev>
-References: <144580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor: 2.0.15 -> 2.0.16; darwin fix
+Date: Thu, 04 Nov 2021 08:11:44 +0000
+Message-ID: <144582.r797441827@nixpkgs.nixlore.dev>
+In-Reply-To: <144582@nixpkgs.nixlore.dev>
+References: <144582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144580#issuecomment-960532563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144582#pullrequestreview-797441827
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Click is not missing but is at 8.0.2 which platformio has explicitly blacklisted due to a regression. Bumping to 8.0.3 should resolve this.
+Approved.
+
+asciidoctor and ripgrep are fixed on x86_64-darwin, thank you!
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
