@@ -1,36 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdf2psf: 1.205 -> 1.207
-Date: Thu, 04 Nov 2021 00:41:12 +0000
-Message-ID: <144568.patch.37d85bed1d03@nixpkgs.nixlore.dev>
-In-Reply-To: <144568@nixpkgs.nixlore.dev>
-References: <144568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glog: 0.4.0 -> 0.5.0, also enable tests
+Date: Thu, 04 Nov 2021 00:44:35 +0000
+Message-ID: <144561.c960343946@nixpkgs.nixlore.dev>
+In-Reply-To: <144561@nixpkgs.nixlore.dev>
+References: <144561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144568/commits/37d85bed1d030305bd9b9b06e5fa558547146e3c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144561#issuecomment-960343946
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think this is enough to fix it:
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index 72f142105b71..06b8aa4d9609 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.205";
-+  version = "1.207";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "sha256-elFmsqtndo4ReR4IoyhC56k0PMqy5QrUxOGUQLGeu0I=";
-+    sha256 = "0k9dv4s44k1khrhr6acsb2sqr5iq3d03ync82nzan5j7mckzs76v";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+```diff
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -868,7 +868,7 @@ configure_file (\"${CMAKE_CURRENT_SOURCE_DIR}/glog-modules.cmake.in\"
+ file (INSTALL
+   \"${CMAKE_CURRENT_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/CMakeTmp/glog-modules.cmake\"
+   DESTINATION
+-  \"\${CMAKE_INSTALL_PREFIX}/${_glog_CMake_INSTALLDIR}\")
++  \"${_glog_CMake_INSTALLDIR}\")
+ "
+   COMPONENT Development
+ )
+```
+
+If a relative DESTINATION is given, it's assumed to be relative to the install prefix. So this is more correct anyway, and upstreamable as-is.
