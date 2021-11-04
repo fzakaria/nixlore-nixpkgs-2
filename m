@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: add {pre,post}StartElevated
-Date: Thu, 04 Nov 2021 14:42:29 +0000
-Message-ID: <144444.c961082050@nixpkgs.nixlore.dev>
-In-Reply-To: <144444@nixpkgs.nixlore.dev>
-References: <144444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts-emoji: 2.028 -> 2.034
+Date: Thu, 04 Nov 2021 15:07:16 +0000
+Message-ID: <144298.c961133515@nixpkgs.nixlore.dev>
+In-Reply-To: <144298@nixpkgs.nixlore.dev>
+References: <144298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144444#issuecomment-961082050
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144298#issuecomment-961133515
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh! This new GitHub color messed me up! Thanks @aanderse :)
+#144617
