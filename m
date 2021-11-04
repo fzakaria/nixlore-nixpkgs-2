@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noto-fonts-emoji: 2.028 -> 2.034
-Date: Thu, 04 Nov 2021 11:53:38 +0000
-Message-ID: <144298.rc742765230@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 11:55:19 +0000
+Message-ID: <144298.rc742766362@nixpkgs.nixlore.dev>
 In-Reply-To: <144298.rc742362872@nixpkgs.nixlore.dev>
 References: <144298@nixpkgs.nixlore.dev> <144298.rc742362872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144298#discussion_r742765230
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144298#discussion_r742766362
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      pname = "noto-fonts-emoji";
 > -    version = builtins.replaceStrings [ "_" ] [ "." ] version;
 
-It doesn't really make a difference, so I'm just gonna leave it as is.
+sure, feel free to mark this resolved
