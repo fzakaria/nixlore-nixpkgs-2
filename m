@@ -1,12 +1,12 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] arrow-cpp: sort
-Date: Thu, 04 Nov 2021 12:53:23 +0000
-Message-ID: <144610.patch.87425d82ee6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] arrow-cpp: make tests less verbose
+Date: Thu, 04 Nov 2021 12:53:24 +0000
+Message-ID: <144610.patch.aa2c42df7449@nixpkgs.nixlore.dev>
 In-Reply-To: <144610@nixpkgs.nixlore.dev>
 References: <144610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144610/commits/87425d82ee6f84f6d28aeda9294a4d108a103532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144610/commits/aa2c42df744976ce4b40876b1877edead923dc76
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
-index 8b044257227a..7145421d5fe1 100644
+index 7145421d5fe1..b57f543918b9 100644
 --- a/pkgs/development/libraries/arrow-cpp/default.nix
 +++ b/pkgs/development/libraries/arrow-cpp/default.nix
-@@ -198,8 +198,8 @@ stdenv.mkDerivation rec {
-         "TestS3FS.OpenOutputStreamSyncWrites"
-         "TestS3FSGeneric.*"
-       ] ++ lib.optionals enableGcs [
--        "GcsIntegrationTest.*"
-         "GcsFileSystem.FileSystemCompare"
-+        "GcsIntegrationTest.*"
-       ];
-     in
-     lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
+@@ -216,7 +216,7 @@ stdenv.mkDerivation rec {
+     ''
+       runHook preInstallCheck
+ 
+-      ctest -L unittest -V \
++      ctest -L unittest \
+         --exclude-regex '^(${builtins.concatStringsSep "|" excludedTests})$'
+ 
+       runHook postInstallCheck
