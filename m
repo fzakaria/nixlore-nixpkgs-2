@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.millheater: 0.8.0 -> 0.8.1
-Date: Thu, 04 Nov 2021 12:25:32 +0000
-Message-ID: <144515.c960799029@nixpkgs.nixlore.dev>
-In-Reply-To: <144515@nixpkgs.nixlore.dev>
-References: <144515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.36 -> 1.37
+Date: Thu, 04 Nov 2021 12:32:57 +0000
+Message-ID: <144551.r797679376@nixpkgs.nixlore.dev>
+In-Reply-To: <144551@nixpkgs.nixlore.dev>
+References: <144551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144515#issuecomment-960799029
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144551#pullrequestreview-797679376
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  12 packages built:
+The program works locally. The test failure is not a regression from master (#144613).
 
-- errbot
-- home-assistant
-- python38Packages.blebox-uniapi
-- python38Packages.deepmerge
-- python38Packages.millheater
-- python38Packages.pyipp
-- python38Packages.vcver
-- python39Packages.blebox-uniapi
-- python39Packages.deepmerge
-- python39Packages.millheater
-- python39Packages.pyipp
-- python39Packages.vcver
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
