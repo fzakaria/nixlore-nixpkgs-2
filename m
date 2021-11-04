@@ -1,15 +1,15 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update Raspberry Pi packages
-Date: Thu, 04 Nov 2021 19:52:52 +0000
-Message-ID: <144649.c961368014@nixpkgs.nixlore.dev>
-In-Reply-To: <144649@nixpkgs.nixlore.dev>
-References: <144649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
+Date: Thu, 04 Nov 2021 20:00:45 +0000
+Message-ID: <144644.c961373318@nixpkgs.nixlore.dev>
+In-Reply-To: <144644@nixpkgs.nixlore.dev>
+References: <144644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649#issuecomment-961368014
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#issuecomment-961373318
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll pick this back up once that's available.
+Can we also update `go = go_1_16` to 1.17 in `all-packages.nix` then?
