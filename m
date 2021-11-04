@@ -1,36 +1,50 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.pycodestyle: 2.7.0 -> 2.8.0
-Date: Thu, 04 Nov 2021 19:48:02 +0000
-Message-ID: <144650.patch.3c74174d8c3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.pytest-flake8: add patch for flake8 4.x compatibility, disable EOL Pythons
+Date: Thu, 04 Nov 2021 19:48:03 +0000
+Message-ID: <144650.patch.f98248acde3a@nixpkgs.nixlore.dev>
 In-Reply-To: <144650@nixpkgs.nixlore.dev>
 References: <144650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650/commits/3c74174d8c3e7b9438a658ad1fc3259e7ea2f707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650/commits/f98248acde3a20ce3f340b580b8480f2256d3313
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycodestyle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-flake8/default.nix         | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pycodestyle/default.nix b/pkgs/development/python-modules/pycodestyle/default.nix
-index 0e92196f7453..865c1febddcf 100644
---- a/pkgs/development/python-modules/pycodestyle/default.nix
-+++ b/pkgs/development/python-modules/pycodestyle/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
+index 9486875ff34a..c6153a23d69e 100644
+--- a/pkgs/development/python-modules/pytest-flake8/default.nix
++++ b/pkgs/development/python-modules/pytest-flake8/default.nix
+@@ -1,9 +1,11 @@
+-{lib, buildPythonPackage, fetchPypi, pytest, flake8}:
++{lib, buildPythonPackage, fetchPypi, pythonOlder, fetchpatch, pytest, flake8}:
  
  buildPythonPackage rec {
-   pname = "pycodestyle";
--  version = "2.7.0";
-+  version = "2.8.0";
+   pname = "pytest-flake8";
+   version = "1.0.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c389c1d06bf7904078ca03399a4816f974a1d590090fecea0c63ec26ebaf1cef";
-+    sha256 = "0zxyrg8029lzjhima6l5nk6y0z6lm5wfp9qchz3s33j3xx3mipgd";
++  disabled = pythonOlder "3.5";
++
+   # although pytest is a runtime dependency, do not add it as
+   # propagatedBuildInputs in order to allow packages depend on another version
+   # of pytest more easily
+@@ -15,6 +17,14 @@ buildPythonPackage rec {
+     sha256 = "f0259761a903563f33d6f099914afef339c085085e643bee8343eb323b32dd6b";
    };
  
-   dontUseSetuptoolsCheck = true;
++  # see https://github.com/tholo/pytest-flake8/pull/82/commits
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/tholo/pytest-flake8/commit/eda4ef74c0f25b856fe282742ea206b21e94c24c.patch";
++      sha256 = "001ciy19dhsqa88rhb2b51g5sb0k4s3pz0zk2a191rnib65ll07x";
++    })
++  ];
++
+   checkPhase = ''
+     pytest .
+   '';
