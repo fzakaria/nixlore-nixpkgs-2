@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glog: 0.4.0 -> 0.5.0, also enable tests
-Date: Thu, 04 Nov 2021 03:02:45 +0000
-Message-ID: <144561.c960416239@nixpkgs.nixlore.dev>
-In-Reply-To: <144561@nixpkgs.nixlore.dev>
-References: <144561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.4.0 -> 0.4.2
+Date: Thu, 04 Nov 2021 03:04:19 +0000
+Message-ID: <144570.merged.1635995059@nixpkgs.nixlore.dev>
+In-Reply-To: <144570@nixpkgs.nixlore.dev>
+References: <144570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144561#issuecomment-960416239
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144570
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+Merged into master as 3f3a62465ee27554cf9ae1d5b59b31340975941a.
