@@ -1,27 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Thu, 04 Nov 2021 19:37:39 +0000
-Message-ID: <144590.c961357886@nixpkgs.nixlore.dev>
-In-Reply-To: <144590@nixpkgs.nixlore.dev>
-References: <144590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update Raspberry Pi packages
+Date: Thu, 04 Nov 2021 19:40:02 +0000
+Message-ID: <144649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144590#issuecomment-961357886
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Previously, the test would test the scripted network backend, even when executing nix-build -A nixosTests.networking.networkd.routes.
+###### Motivation for this change
+The primary impetus was for Raspberry Pi Zero 2 W support, but there are minor changes affecting all hardware.
 
-Thank you! It seems I had forgotten about networkd when implementing this.
+###### Things done
 
-I checked all the options for typos and mismatch and they look ok, however I noticed something:
-`Metric`, `PreferredSource`, `Protocol`, `Scope`, `Source` and `Table` are technically not route options, in the sense used in the manual:
-  > Other route options. See the symbol OPTIONS in the ip-route(8) manual page for the details.
+- Built on platform(s)
+  - [x] x86_64-linux (`pkgsCross.aarch64-multiplatform`)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I think they still work due to the syntax of `ip route add` and the way we build the command, but I haven't checked yet. In any case, the description needs to be reworded.
-
-> The default type is unicast for both. As you can see, in this case iproute sets the scope to link while networkd sets it to global.
-
-Uhm, I'm not sure how to deal with this. Should we pick and enforce the same default or leave it ambiguous? Either way, it should be documented.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144649
+base-commit: b836d1d6676b6a9ebffabf7435bd3adc13995c6a
