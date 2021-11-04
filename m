@@ -1,23 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obitools3: fix build on aarch64 + formatting
-Date: Wed, 03 Nov 2021 12:47:35 +0000
-Message-ID: <137636.rc741901664@nixpkgs.nixlore.dev>
-In-Reply-To: <137636.patch.0d9ec2d3f048@nixpkgs.nixlore.dev>
-References: <137636@nixpkgs.nixlore.dev> <137636.patch.0d9ec2d3f048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: use libiconv on Darwin
+Date: Thu, 04 Nov 2021 07:58:50 +0000
+Message-ID: <137870.c960530192@nixpkgs.nixlore.dev>
+In-Reply-To: <137870@nixpkgs.nixlore.dev>
+References: <137870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137636#discussion_r741901664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137870#issuecomment-960530192
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/obitools/obitools3.nix b/pkgs/applications/science/biology/obitools/obitools3.nix
-> @@ -13,15 +9,20 @@ pythonPackages.buildPythonApplication rec {
->      sha256 = "1x7a0nrr9agg1pfgq8i1j8r1p6c0jpyxsv196ylix1dd2iivmas1";
->    };
->  
-> +  disabled = python3Packages.pythonOlder "3.5";
-> +
+Unless I'm wrong, I think this update breaks asciidoctor on darwin.
+asciidoctor relies on nokogiri that itself relies on libxml2.
+Upon compilation of nokogiri, the following errors occurs
+```
+In file included from /nix/store/1vpjj9aza91r164sfmcyjjnjfnczlps5-libxml2-2.9.12-dev/include/libxml2/libxm
+l/parser.h:812:
+/nix/store/1vpjj9aza91r164sfmcyjjnjfnczlps5-libxml2-2.9.12-dev/include/libxml2/libxml/encoding.h:28:10: fa
+tal error: 'iconv.h' file not found
+#include <iconv.h>
+```
+Nokogiri itself is including libiconv, however the flag passed to the compilation for nokogiri is not being taken in account when looking for the header in the libxml2 file.
+Here is where nokogiri itself requires iconv https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/ruby-modules/gem-config/default.nix#L440
 
-This can be safely removed. python3 points to 3.9 right now.
+It took me a while to find the fix, so I'm just documenting here in case something similar happens to another dependent of libxml2
+Basically you have to add a flag to tell it where to look for additional header.
+See https://github.com/NixOS/nixpkgs/pull/144582
