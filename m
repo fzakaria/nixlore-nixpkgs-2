@@ -1,23 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update Raspberry Pi packages
-Date: Thu, 04 Nov 2021 20:08:46 +0000
-Message-ID: <144649.rc743167188@nixpkgs.nixlore.dev>
-In-Reply-To: <144649.patch.3d8e3de6269d@nixpkgs.nixlore.dev>
-References: <144649@nixpkgs.nixlore.dev> <144649.patch.3d8e3de6269d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
+Date: Thu, 04 Nov 2021 20:16:11 +0000
+Message-ID: <144644.c961383997@nixpkgs.nixlore.dev>
+In-Reply-To: <144644@nixpkgs.nixlore.dev>
+References: <144644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649#discussion_r743167188
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#issuecomment-961383997
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -455,6 +455,8 @@ mapAliases ({
->    links = links2; # added 2016-01-31
->    linux_rpi0 = linuxKernel.kernels.linux_rpi1;
->    linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
-> +  linux_rpi02w = linuxKernel.kernels.linux_rpi3;
-> +  linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
-
-I **don't know** if we should add this alias.
+Yes, I think so. Happy to do so here or in a separate PR, whatever's preferred.
