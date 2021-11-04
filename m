@@ -1,23 +1,27 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textpieces: init at 2.3.3
-Date: Thu, 04 Nov 2021 19:46:08 +0000
-Message-ID: <144574.rc743152470@nixpkgs.nixlore.dev>
-In-Reply-To: <144574.rc742533174@nixpkgs.nixlore.dev>
-References: <144574@nixpkgs.nixlore.dev> <144574.rc742533174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] arrow-cpp: add flight feature flag
+Date: Thu, 04 Nov 2021 19:46:35 +0000
+Message-ID: <144609.rc743152731@nixpkgs.nixlore.dev>
+In-Reply-To: <144609.rc742973941@nixpkgs.nixlore.dev>
+References: <144609@nixpkgs.nixlore.dev> <144609.rc742973941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144574#discussion_r743152470
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144609#discussion_r743152731
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9883,6 +9883,8 @@ with pkgs;
->  
->    textadept11 = callPackage ../applications/editors/textadept/11 { };
->  
-> +  textpieces = callPackage ../applications/misc/textpieces { };
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -1,8 +1,9 @@
+> [...]
+> -, autoconf, boost, brotli, cmake, flatbuffers, gflags, glog, gtest, lz4
+> -, perl, python3, rapidjson, re2, snappy, thrift, tzdata , utf8proc, which
+> -, zlib, zstd
+> +, autoconf, boost, brotli, c-ares, cmake, flatbuffers, gflags, glog, grpc
+> +, gtest, libnsl, lz4, openssl, perl, protobuf, python3, rapidjson, re2, snappy
+> +, thrift, tzdata, utf8proc, which, zlib, zstd
+>  , enableShared ? !stdenv.hostPlatform.isStatic
+> +, enableFlight ? true
 
-Whoops; no 😄 
-the github mobile app must have broken formatting, or I was just blind.
+Done, thanks.
