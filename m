@@ -1,25 +1,23 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_17: enable on x86_64-darwin
+Subject: Re: [PATCH 0/1] python3Packages.identify: 2.3.1 -> 2.3.3
 Date: Thu, 04 Nov 2021 21:57:32 +0000
-Message-ID: <144644.rc743231725@nixpkgs.nixlore.dev>
-In-Reply-To: <144644.patch.e1fad6fc50df@nixpkgs.nixlore.dev>
-References: <144644@nixpkgs.nixlore.dev> <144644.patch.e1fad6fc50df@nixpkgs.nixlore.dev>
+Message-ID: <144661.c961463669@nixpkgs.nixlore.dev>
+In-Reply-To: <144661@nixpkgs.nixlore.dev>
+References: <144661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144644#discussion_r743231725
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144661#issuecomment-961463669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20246,9 +20246,7 @@ with pkgs;
->      go = buildPackages.go_1_16;
->    };
->    # go_1_17 has go module changes which may not be portable
-> -  # across different go versions and/or platforms,
-> -  # it also requires >=10.13 stdenv on darwin which
-> -  # is not currently available for x86_64-darwin
-> +  # across different go versions and/or platforms
+Result of `nixpkgs-review pr 144661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-A nixpkgs issue link here would be great, otherwise it's not clear what exactly needs to happen.
+  5 packages built:
+
+- pre-commit (python39Packages.pre-commit)
+- python38Packages.identify
+- python38Packages.pre-commit
+- python39Packages.identify
+- wlc
