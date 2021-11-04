@@ -1,26 +1,21 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino: 1.8.13 -> 1.8.16
-Date: Thu, 04 Nov 2021 19:14:35 +0000
-Message-ID: <144634.c961342452@nixpkgs.nixlore.dev>
-In-Reply-To: <144634@nixpkgs.nixlore.dev>
-References: <144634@nixpkgs.nixlore.dev>
+Subject: Re: crti.o: No such file or directory
+Date: Thu, 04 Nov 2021 19:16:26 +0000
+Message-ID: <144615.c961343697@nixpkgs.nixlore.dev>
+In-Reply-To: <144615@nixpkgs.nixlore.dev>
+References: <144615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144634#issuecomment-961342452
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144615#issuecomment-961343697
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- teensyduino
-
-  4 packages built:
-
-- arduino
-- arduino-core
-- ino
-- octavePackages.arduino
+https://github.com/bennofs/nix-index
+```
+...
+glibc.out                                         2,768 r /nix/store/mij848h2x5wiqkwhg027byvmf9x3gx7y-glibc-2.33-50/lib/crti.o
+glibc_multi.out                                       0 s /nix/store/dn1c6x2s1fll9qm261bnzqc32w3klv2m-glibc-multi-2.33-50/lib/crti.o
+...
+```
