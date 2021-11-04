@@ -1,43 +1,50 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logstash7: Fix passthru.tests since -oss variant removal
-Date: Thu, 04 Nov 2021 12:18:23 +0000
-Message-ID: <144604.patch.3ff04d2fc26b@nixpkgs.nixlore.dev>
-In-Reply-To: <144604@nixpkgs.nixlore.dev>
-References: <144604@nixpkgs.nixlore.dev>
+Subject: pandoc: man page is missing
+Date: Thu, 04 Nov 2021 12:26:36 +0000
+Message-ID: <144605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144604/commits/3ff04d2fc26b8d487a02843a804b8ee8995f6521
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144605
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/logstash/7.x.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### Describe the bug
+The `man` page for the `pandoc` utility is missing.
 
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
-index 1e69fbc976d9..c8970033d0dd 100644
---- a/pkgs/tools/misc/logstash/7.x.nix
-+++ b/pkgs/tools/misc/logstash/7.x.nix
-@@ -1,4 +1,5 @@
--{ elk7Version
-+{ config
-+, elk7Version
- , enableUnfree ? true
- , lib
- , stdenv
-@@ -70,10 +71,10 @@ let
-       maintainers = with maintainers; [ wjlroe offline basvandijk ];
-     };
-     passthru.tests =
--      optionalAttrs (!enableUnfree) (
--        assert this.drvPath == nixosTests.elk.ELK-7.elkPackages.logstash.drvPath;
-+      optionalAttrs (config.allowUnfree && enableUnfree) (
-+        assert this.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.logstash.drvPath;
-         {
--          elk = nixosTests.elk.ELK-7;
-+          elk = nixosTests.elk.unfree.ELK-7;
-         }
-       );
-   };
+### Steps To Reproduce
+```console
+❯ man pandoc
+No manual entry for pandoc
+```
+
+### Expected behavior
+The man page should be accessible, like on Debian:
+https://manpages.debian.org/testing/pandoc/pandoc.1.en.html
+
+### Notify maintainers
+@peti 
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.73, NixOS, 21.05.20211031.f0869b1 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20211006_53e4794`
+ - channels(kea): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: [pandoc]
+# a list of nixos modules affected by the problem
+module: []
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144605
