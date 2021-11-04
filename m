@@ -1,33 +1,38 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Our swap creation uses fallocate, against the suggestion of man swapon
-Date: Thu, 04 Nov 2021 03:14:51 +0000
-Message-ID: <144572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smplayer: 21.1.0 -> 21.10.0
+Date: Thu, 04 Nov 2021 03:30:06 +0000
+Message-ID: <144573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144572
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144573
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/42e9ec0c3962c4070a13ff7c403d5cde0b6237ae/nixos/modules/config/swap.nix#L217
+###### Motivation for this change
 
-https://man7.org/linux/man-pages/man8/swapon.8.html
+###### Things done
 
-> Files with holes
->     The swap file implementation in the kernel expects to be able to write to the file directly, without the assistance of the filesystem.  This is a problem on files with holes or on copy-on-write files on filesystems like Btrfs.
->
->    Commands like cp(1) or truncate(1) create files with holes.  These files will be rejected by swapon.
->
->    Preallocated files created by fallocate(1) may be interpreted as files with holes too depending of the filesystem.  Preallocated swap files are supported on XFS since Linux 4.18.
->
->    The most portable solution to create a swap file is to use dd(1) and /dev/zero.
-
-We could also only `fallocate` on filesystems where it's sure to work.
-
-(Just on this topic, we should probably `chattr +C` too if possible)
-
-CC @abbradar as the person behind the most changed lines in `swap.nix`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/144572
+GitHub: https://github.com/NixOS/nixpkgs/pull/144573
+base-commit: 3f3a62465ee27554cf9ae1d5b59b31340975941a
