@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.8_=E2=86=92_0.10.9?=
-Date: Thu, 04 Nov 2021 19:38:14 +0000
-Message-ID: <144489.c961358263@nixpkgs.nixlore.dev>
-In-Reply-To: <144489@nixpkgs.nixlore.dev>
-References: <144489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-themes: 3.22.22 -> 3.22.23
+Date: Thu, 04 Nov 2021 19:47:13 +0000
+Message-ID: <144299.merged.1636055233@nixpkgs.nixlore.dev>
+In-Reply-To: <144299@nixpkgs.nixlore.dev>
+References: <144299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144489#issuecomment-961358263
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+Merged into master as 5bdc62eb0fffb15069d61b8a8063ae0103b0cffb.
