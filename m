@@ -1,40 +1,62 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "gardspirito" <guardspirit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alfis: Add support for GUI dialogs
-Date: Thu, 04 Nov 2021 17:04:25 +0000
-Message-ID: <144635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alfis: Add support for GUI dialogs
+Date: Thu, 04 Nov 2021 17:04:26 +0000
+Message-ID: <144635.patch.ad2f75b5597a@nixpkgs.nixlore.dev>
+In-Reply-To: <144635@nixpkgs.nixlore.dev>
+References: <144635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635/commits/ad2f75b5597a64ced96bf13095f9c6c01e7265c6
 X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Alfis requires GUI dialog provider to save/load keys with GUI.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144635
-base-commit: 86c688e46fe94657839e34ffd34ae2cbb75d4738
+ pkgs/applications/blockchains/alfis/default.nix | 13 +++++++++----
+ pkgs/top-level/all-packages.nix                 |  1 +
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
+index 7a808d2c72e9..58d2ecce53aa 100644
+--- a/pkgs/applications/blockchains/alfis/default.nix
++++ b/pkgs/applications/blockchains/alfis/default.nix
+@@ -1,6 +1,5 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config
+-, withGui ? true, webkitgtk, Cocoa, WebKit
+-}:
++{ stdenv, lib, fetchFromGitHub, rustPlatform, pkg-config, withGui ? true
++, webkitgtk, Cocoa, WebKit, dialog, makeWrapper }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "alfis";
+@@ -27,10 +26,16 @@ rustPlatform.buildRustPackage rec {
+     "--skip=dns::client::tests::test_udp_client"
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ pkg-config makeWrapper ];
+   buildInputs = lib.optional (withGui && stdenv.isLinux) webkitgtk
+     ++ lib.optionals (withGui && stdenv.isDarwin) [ Cocoa WebKit ];
+ 
++  postInstall = lib.optionalString (withGui && stdenv.isLinux) ''
++    cp $out/bin/alfis{,_unwrapped}
++    makeWrapper $out/bin/alfis{_unwrapped,} \
++      --prefix PATH : ${lib.makeBinPath [ dialog ]}
++  '';
++
+   meta = with lib; {
+     description = "Alternative Free Identity System";
+     homepage = "https://alfis.name";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 67c75abd5945..45b8c8451fce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28669,6 +28669,7 @@ with pkgs;
+ 
+   alfis = callPackage ../applications/blockchains/alfis {
+     inherit (darwin.apple_sdk.frameworks) Cocoa WebKit;
++    dialog = gnome.zenity;
+   };
+   alfis-nogui = alfis.override {
+     withGui = false;
