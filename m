@@ -1,13 +1,13 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] awscli2: 2.2.40 -> 2.3.4
-Date: Thu, 04 Nov 2021 23:10:05 +0000
-Message-ID: <143689.rc743263913@nixpkgs.nixlore.dev>
+Date: Thu, 04 Nov 2021 23:29:14 +0000
+Message-ID: <143689.rc743270923@nixpkgs.nixlore.dev>
 In-Reply-To: <143689.rc743257951@nixpkgs.nixlore.dev>
 References: <143689@nixpkgs.nixlore.dev> <143689.rc743257951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143689#discussion_r743263913
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143689#discussion_r743270923
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,15 +21,6 @@ Content-Transfer-Encoding: 8bit
 >      packageOverrides = self: super: {
 > -      awscrt = super.awscrt.overridePythonAttrs (oldAttrs: rec {
 
-With this it builds for me:
+Might make sense to keep it pinned. Looks like [botocore also requires awscrt==0.12.4](https://github.com/boto/botocore/blob/3ff30ef929da20bc83a1f21d1bd3ab6e408648fe/setup.cfg#L9). 
 
-```nix
-      awscrt = super.awscrt.overridePythonAttrs (oldAttrs: rec {
-        version = "0.12.4";
-        src = self.fetchPypi {
-          inherit (oldAttrs) pname;
-          inherit version;
-          sha256 = "sha256:1cmfkcv2zzirxsb989vx1hvna9nv24pghcvypl0zaxsjphv97mka";
-        };
-      });
-```
+It's 0.12.5 on the [the development branch of botocore](https://github.com/boto/botocore/blob/f272c5b277bc049b221bca40d10ca967d7161dd8/setup.cfg#L11).
