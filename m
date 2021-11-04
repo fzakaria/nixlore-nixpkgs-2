@@ -1,15 +1,33 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.pt2-clone and others hang
-Date: Thu, 04 Nov 2021 19:00:21 +0000
-Message-ID: <144613.c961332142@nixpkgs.nixlore.dev>
-In-Reply-To: <144613@nixpkgs.nixlore.dev>
-References: <144613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alfis: Add support for GUI dialogs
+Date: Thu, 04 Nov 2021 19:00:43 +0000
+Message-ID: <144635.r798151744@nixpkgs.nixlore.dev>
+In-Reply-To: <144635@nixpkgs.nixlore.dev>
+References: <144635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144613#issuecomment-961332142
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144635#pullrequestreview-798151744
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out tests still hang sometimes so my fix didn't really fix the root issue. We can probably just revert it and live with the pain of hanging tests
+Approved.
+
+Dialog works both on macOS and NixOS.
+
+Result of `nixpkgs-review pr 144635` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- alfis
+- alfis-nogui
+
+Result of `nixpkgs-review pr 144635` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- alfis
+- alfis-nogui
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
