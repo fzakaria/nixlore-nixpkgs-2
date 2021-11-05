@@ -1,44 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nudoku: pull upstream fix for upcoming ncurses-6.3
+Subject: [PATCH 0/1] dovecot_fts_xapian: 1.4.11 -> 1.4.14
 Date: Fri, 05 Nov 2021 09:28:59 +0000
-Message-ID: <144723.patch.274df1ce2871@nixpkgs.nixlore.dev>
-In-Reply-To: <144723@nixpkgs.nixlore.dev>
-References: <144723@nixpkgs.nixlore.dev>
+Message-ID: <144724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144723/commits/274df1ce2871370ce52506e37ec4d240a82b1101
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144724
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/nudoku/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update Dovecot fts-xapian plugin to make compatible with newest Dovecot. (old version crashes)
 
-diff --git a/pkgs/games/nudoku/default.nix b/pkgs/games/nudoku/default.nix
-index aaa6d3248094..d3e3d039d986 100644
---- a/pkgs/games/nudoku/default.nix
-+++ b/pkgs/games/nudoku/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, gettext, ncurses }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, gettext, ncurses }:
- 
- stdenv.mkDerivation rec {
-   pname = "nudoku";
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "12v00z3p0ymi8f3w4b4bgl4c76irawn3kmd147r0ap6s9ssx2q6m";
-   };
- 
-+  patches = [
-+    # Pull upstream fix for ncurses-6.3
-+    (fetchpatch {
-+      name = "ncurses-6.3.patch";
-+      url = "https://github.com/jubalh/nudoku/commit/93899a0fd72e04b9f257e5f54af53466106b5959.patch";
-+      sha256 = "1h3za0dnx8fk3vshql5mhcici8aw8j0vr7ra81p3r1rii4c479lm";
-+    })
-+  ];
-+
-   # Allow gettext 0.20
-   postPatch = ''
-     substituteInPlace configure.ac --replace 0.19 0.20
+###### Things done
+Update dovecot_fts_xapian to 1.4.14
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144724
+base-commit: 28be9886f09ff6efbc6356801754ea5893d1f908
