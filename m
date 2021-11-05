@@ -1,86 +1,47 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] snappy: 1.1.8 -> 1.1.9 + add pkgconfig file
-Date: Fri, 05 Nov 2021 10:30:54 +0000
-Message-ID: <144730.patch.ededca048a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] protobuf: 3.18.1 -> 3.19.0
+Date: Fri, 05 Nov 2021 10:30:55 +0000
+Message-ID: <144730.patch.fc50030175bd@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/ededca048a93974703a77b4bae84e4fc9f509580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/fc50030175bdac58ce4fe1c65da7dda3ea95a22e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/snappy/default.nix | 22 ++++++++++++++-----
- .../libraries/snappy/disable-benchmark.patch  |  5 -----
- 2 files changed, 16 insertions(+), 11 deletions(-)
- delete mode 100644 pkgs/development/libraries/snappy/disable-benchmark.patch
+ pkgs/development/libraries/protobuf/3.19.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 3 ++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/protobuf/3.19.nix
 
-diff --git a/pkgs/development/libraries/snappy/default.nix b/pkgs/development/libraries/snappy/default.nix
-index ece425e85c41..f2b83136cb23 100644
---- a/pkgs/development/libraries/snappy/default.nix
-+++ b/pkgs/development/libraries/snappy/default.nix
-@@ -4,17 +4,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snappy";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "snappy";
-     rev = version;
--    sha256 = "1j0kslq2dvxgkcxl1gakhvsa731yrcvcaipcp5k8k7ayicvkv9jv";
-+    sha256 = "sha256-JXWl63KVP+CDNWIXYtz+EKqWLJbPKl3ifhr8dKAp/w8=";
-   };
- 
--  patches = [ ./disable-benchmark.patch ];
--
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ cmake ];
-@@ -22,16 +20,28 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-     "-DCMAKE_SKIP_BUILD_RPATH=OFF"
-+    "-DSNAPPY_BUILD_TESTS=OFF"
-+    "-DSNAPPY_BUILD_BENCHMARKS=OFF"
-   ];
- 
-   postInstall = ''
-     substituteInPlace "$out"/lib/cmake/Snappy/SnappyTargets.cmake \
-       --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' 'INTERFACE_INCLUDE_DIRECTORIES "'$dev'"'
+diff --git a/pkgs/development/libraries/protobuf/3.19.nix b/pkgs/development/libraries/protobuf/3.19.nix
+new file mode 100644
+index 000000000000..727bf511d581
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.19.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... }:
 +
-+    mkdir -p $dev/lib/pkgconfig
-+    cat <<EOF > $dev/lib/pkgconfig/snappy.pc
-+      Name: snappy
-+      Description: Fast compressor/decompressor library.
-+      Version: ${version}
-+      Libs: -L$out/lib -lsnappy
-+      Cflags: -I$dev/include
-+    EOF
-   '';
++callPackage ./generic-v3.nix {
++  version = "3.19.0";
++  sha256 = "0rx4r4d7hqr0gi3v90jbkm2lnkj9p37dhgwx9d0w7kgh3rvr4i7g";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 98ff2b29f2de..d5f27c711df7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18837,8 +18837,9 @@ with pkgs;
  
--  checkTarget = "test";
-+  #checkTarget = "test";
+   prospector = callPackage ../development/tools/prospector { };
  
--  doCheck = true;
-+  # requires gbenchmark and gtest but it also installs them out $dev
-+  doCheck = false;
+-  protobuf = protobuf3_18;
++  protobuf = protobuf3_19;
  
-   meta = with lib; {
-     homepage = "https://google.github.io/snappy/";
-diff --git a/pkgs/development/libraries/snappy/disable-benchmark.patch b/pkgs/development/libraries/snappy/disable-benchmark.patch
-deleted file mode 100644
-index c891c13fe74c..000000000000
---- a/pkgs/development/libraries/snappy/disable-benchmark.patch
-+++ /dev/null
-@@ -1,5 +0,0 @@
----- a/snappy-test.cc
--+++ b/snappy-test.cc
--@@ -46 +46 @@
---DEFINE_bool(run_microbenchmarks, true,
--+DEFINE_bool(run_microbenchmarks, false,
++  protobuf3_19 = callPackage ../development/libraries/protobuf/3.19.nix { };
+   protobuf3_18 = callPackage ../development/libraries/protobuf/3.18.nix { };
+   protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+   protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
