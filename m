@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/proxmox-image: init
-Date: Fri, 05 Nov 2021 20:02:28 +0000
-Message-ID: <144013.c962182223@nixpkgs.nixlore.dev>
-In-Reply-To: <144013@nixpkgs.nixlore.dev>
-References: <144013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 3.9.0 -> 3.12.0
+Date: Fri, 05 Nov 2021 20:18:44 +0000
+Message-ID: <143930.c962194779@nixpkgs.nixlore.dev>
+In-Reply-To: <143930@nixpkgs.nixlore.dev>
+References: <143930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144013#issuecomment-962182223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#issuecomment-962194779
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know any PVE+Nix users that haven't already worked with me on this... I've asked for help on discourse, let's see if anyone shows up in the next few days.
+> cc: @SuperSandro2000 I'd like to merge this, any last thoughts on a better fix than `GIT_SSL_CAINFO` as you commented on above?
 
-Eventually I and more likely @astro are going to try it with our spaces proxmox cluster but that could take a bit.
+Should be fine like it currently is. There are bigger problems with this package for example all the things it downloads from the internet.
