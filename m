@@ -1,23 +1,34 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eztrace: 1-1-7 -> 1.1-11, fix build, switch to fetchFromGitLab, refactor
-Date: Fri, 05 Nov 2021 00:39:26 +0000
-Message-ID: <144645.r798413017@nixpkgs.nixlore.dev>
-In-Reply-To: <144645@nixpkgs.nixlore.dev>
-References: <144645@nixpkgs.nixlore.dev>
+Subject: python3Packages.packaging is out of date
+Date: Fri, 05 Nov 2021 00:40:02 +0000
+Message-ID: <144678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144645#pullrequestreview-798413017
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144678
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Checklist
 
-Result of `nixpkgs-review pr 144645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-  1 package built:
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- eztrace
+###### Project name
+`nix search` name: python3Packages.packaging
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+current version: 20.9
+desired version: 21.2
+
+###### Notify maintainers
+
+maintainers: @bennofs
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144678
