@@ -1,15 +1,17 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/proxmox-image: init
-Date: Fri, 05 Nov 2021 17:52:45 +0000
-Message-ID: <144013.c962097835@nixpkgs.nixlore.dev>
-In-Reply-To: <144013@nixpkgs.nixlore.dev>
-References: <144013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: single make jobserver across multiple nix builds
+Date: Fri, 05 Nov 2021 18:20:46 +0000
+Message-ID: <143820.c962116864@nixpkgs.nixlore.dev>
+In-Reply-To: <143820@nixpkgs.nixlore.dev>
+References: <143820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144013#issuecomment-962097835
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143820#issuecomment-962116864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know any PVE+Nix users that haven't already worked with me on this... I've asked for help on discourse, let's see if anyone shows up in the next few days.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/rfc-global-jobserver-for-all-nix-builds/15923/1
