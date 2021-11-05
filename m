@@ -1,27 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: build reproducibly
-Date: Fri, 05 Nov 2021 16:42:08 +0000
-Message-ID: <142942.rc743819356@nixpkgs.nixlore.dev>
-In-Reply-To: <142942.patch.f7cfc8f31993@nixpkgs.nixlore.dev>
-References: <142942@nixpkgs.nixlore.dev> <142942.patch.f7cfc8f31993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
+Date: Fri, 05 Nov 2021 16:51:51 +0000
+Message-ID: <142602.rc743826874@nixpkgs.nixlore.dev>
+In-Reply-To: <142602.patch.d8df341832eb@nixpkgs.nixlore.dev>
+References: <142602@nixpkgs.nixlore.dev> <142602.patch.d8df341832eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142942#discussion_r743819356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#discussion_r743826874
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-> @@ -101,8 +101,21 @@ let
-> [...]
-> +        # perl includes the build date, the uname of the build system and the
-> +        # username of the build user in some files.
-> +        # We override these to make it build deterministically.
-> +        # Very much inspired by what Debian did for reproducibility: https://salsa.debian.org/perl-team/interpreter/perl/blob/debian-5.26/debian/config.over
-> +        # other distro solutions
-> +        # https://github.com/bmwiedemann/openSUSE/blob/master/packages/p/perl/perl-reproducible.patch
-> +        # https://github.com/archlinux/svntogit-packages/blob/packages/perl/trunk/config.over
-> +        # A ticket has been opened upstream to possibly clean some of this up: https://rt.perl.org/Public/Bug/Display.html?id=133452
+> diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+> @@ -106,10 +106,8 @@ stdenv.mkDerivation rec {
+>      substituteInPlace $perl/bin/grog \
+>        --replace $out/lib/groff/grog $perl/lib/groff/grog
+>  
+> -  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+>      find $perl/ -type f -print0 | xargs --null sed -i 's|${buildPackages.perl}|${perl}|'
+>    '';
+> -
 
-I think if we move this before the preConfigure we can change it in the future without triggering a rebuild. Maybe this is a good thing for such a long comment? I am not sure.
+I would like to see this empty line back.
