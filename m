@@ -1,15 +1,23 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python rounds down atime_ns and mtime_ns to the nearest microsecond on macOS
-Date: Fri, 05 Nov 2021 03:22:02 +0000
-Message-ID: <143987.c961598555@nixpkgs.nixlore.dev>
-In-Reply-To: <143987@nixpkgs.nixlore.dev>
-References: <143987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.2.40 -> 2.3.4
+Date: Fri, 05 Nov 2021 08:48:45 +0000
+Message-ID: <143689.rc743478431@nixpkgs.nixlore.dev>
+In-Reply-To: <143689.rc741770298@nixpkgs.nixlore.dev>
+References: <143689@nixpkgs.nixlore.dev> <143689.rc741770298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143987#issuecomment-961598555
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143689#discussion_r743478431
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it will be useful to be able to refer to this issue until the SDK is updated.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -94,7 +79,7 @@ with py.pkgs; buildPythonApplication rec {
+>      # https://github.com/NixOS/nixpkgs/issues/16144#issuecomment-225422439
+>      export HOME=$TMP
+>  
+> -    AWS_TEST_COMMAND=$out/bin/aws python scripts/ci/run-tests
+> +    # AWS_TEST_COMMAND=$out/bin/aws python scripts/ci/run-tests
+
+:+1:
