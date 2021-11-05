@@ -1,25 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
-Date: Fri, 05 Nov 2021 14:25:29 +0000
-Message-ID: <144749.rc743706985@nixpkgs.nixlore.dev>
-In-Reply-To: <144749.rc743696724@nixpkgs.nixlore.dev>
-References: <144749@nixpkgs.nixlore.dev> <144749.rc743696724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.2.2 -> 0.3.0
+Date: Fri, 05 Nov 2021 14:25:39 +0000
+Message-ID: <144720.c961938511@nixpkgs.nixlore.dev>
+In-Reply-To: <144720@nixpkgs.nixlore.dev>
+References: <144720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#discussion_r743706985
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144720#issuecomment-961938511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -986,7 +986,18 @@ patchPhase() {
->  
->  
->  fixLibtool() {
-> -    sed -i -e 's^eval sys_lib_.*search_path=.*^^' "$1"
-> +    local search_path
-> +    for flag in $NIX_LDFLAGS; do
+Result of `nixpkgs-review pr 144720` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not 100%, but I don't think so — remember, libtool isn't a dependency we're providing (and when we are providing it, all that it's doing is generating the script this applies to), so I don't think it makes sense to think of it in any role but host.  What do you think
-?
+  3 packages built:
+
+- home-assistant
+- python38Packages.pymazda
+- python39Packages.pymazda
