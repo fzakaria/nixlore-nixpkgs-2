@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
-Date: Fri, 05 Nov 2021 23:22:15 +0000
-Message-ID: <144809.c962275483@nixpkgs.nixlore.dev>
-In-Reply-To: <144809@nixpkgs.nixlore.dev>
-References: <144809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
+Date: Fri, 05 Nov 2021 23:22:23 +0000
+Message-ID: <144692.merged.1636154543@nixpkgs.nixlore.dev>
+In-Reply-To: <144692@nixpkgs.nixlore.dev>
+References: <144692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809#issuecomment-962275483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python38Packages.parfive
-- python38Packages.sunpy
-- python39Packages.parfive
-- python39Packages.sunpy
+Merged into master as 9ce5bc61acccb98254f5ac251171d893b443cb1c.
