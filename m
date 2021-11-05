@@ -1,63 +1,64 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/57] haskellPackages.purescript-cst: get building
-Date: Fri, 05 Nov 2021 06:45:47 +0000
-Message-ID: <144707.patch.ea8a637c66e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/57] haskellPackages.language-javascript_0_7_0_0: add for use with purescript
+Date: Fri, 05 Nov 2021 06:45:48 +0000
+Message-ID: <144707.patch.1269a421d1f3@nixpkgs.nixlore.dev>
 In-Reply-To: <144707@nixpkgs.nixlore.dev>
 References: <144707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/ea8a637c66e6ceb8c3c59b60c9b9032b1b74d976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/1269a421d1f3965f5aec68b10d7a25a8390c1715
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml  | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix      | 2 --
- 3 files changed, 7 insertions(+), 3 deletions(-)
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b94db2913135..e360e211edbf 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -976,6 +976,13 @@ self: super: {
-   # https://github.com/haskell/hoopl/issues/50
-   hoopl = dontCheck super.hoopl;
- 
-+  # The most recent version of purescript-cst (0.4.0.0) has version
-+  # bounds for LTS-17, so we need to jailbreak it for LTS-18.
-+  # doJailbreak can likely be removed when the next version of
-+  # purescript-cst is released, since the version bounds have
-+  # been updated for LTS-18.
-+  purescript-cst = doJailbreak super.purescript-cst;
-+
-   purescript =
-     let
-       purescriptWithOverrides = super.purescript.override {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index feb8fa1fa907..4e9331d8af26 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3917,7 +3917,6 @@ broken-packages:
-   - Pup-Events-Server
-   - pure-io
-   - pure-priority-queue
--  - purescript-cst
-   - pure-zlib
-   - pusher-haskell
-   - pusher-ws
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index d44340db9e1b..21f5ff6db1f1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -118,6 +118,7 @@ extra-packages:
+   - happy == 1.19.12                    # for ghcjs
+   - hinotify == 0.3.9                   # for xmonad-0.26: https://github.com/kolmodin/hinotify/issues/29
+   - immortal == 0.2.2.1                 # required by Hasura 1.3.1, 2020-08-20
++  - language-javascript == 0.7.0.0      # required by purescript
+   - mmorph == 1.1.3                     # Newest working version of mmorph on ghc 8.6.5. needed for hls
+   - network == 2.6.3.1                  # required by pkgs/games/hedgewars/default.nix, 2020-11-15
+   - optparse-applicative < 0.16         # needed for niv-0.2.19
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index abe57145fc3c..4169097e69df 100644
+index 4169097e69df..d422369d8db2 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -218564,8 +218564,6 @@ self: {
-        libraryToolDepends = [ happy ];
-        description = "PureScript Programming Language Concrete Syntax Tree";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
+@@ -162550,6 +162550,28 @@ self: {
+        broken = true;
       }) {};
  
-   "purescript-iso" = callPackage
++  "language-javascript_0_7_0_0" = callPackage
++    ({ mkDerivation, alex, array, base, blaze-builder, bytestring
++     , Cabal, containers, happy, hspec, mtl, QuickCheck, text
++     , utf8-light, utf8-string
++     }:
++     mkDerivation {
++       pname = "language-javascript";
++       version = "0.7.0.0";
++       sha256 = "15bpqpkjf2y3fk8wff9zlnkpsjc63bnbvhlkxrs9alj0bikq17nk";
++       libraryHaskellDepends = [
++         array base blaze-builder bytestring containers mtl text utf8-string
++       ];
++       libraryToolDepends = [ alex happy ];
++       testHaskellDepends = [
++         array base blaze-builder bytestring Cabal containers hspec mtl
++         QuickCheck utf8-light utf8-string
++       ];
++       description = "Parser for JavaScript";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "language-javascript" = callPackage
+     ({ mkDerivation, alex, array, base, blaze-builder, bytestring
+      , Cabal, containers, happy, hspec, mtl, QuickCheck, text
