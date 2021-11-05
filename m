@@ -1,38 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khard: fix eval, add import check
-Date: Fri, 05 Nov 2021 20:05:21 +0000
-Message-ID: <144786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] khard: fix eval, add import check
+Date: Fri, 05 Nov 2021 20:05:22 +0000
+Message-ID: <144786.patch.6a584e15fb0d@nixpkgs.nixlore.dev>
+In-Reply-To: <144786@nixpkgs.nixlore.dev>
+References: <144786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144786/commits/6a584e15fb0de8397568322ccd14286848f8cc58
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144786
-base-commit: 933da575d4612c93508de754f50149e278572caf
+ pkgs/applications/misc/khard/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
+index 2c596aaa8d49..f098cd6dbfb6 100644
+--- a/pkgs/applications/misc/khard/default.nix
++++ b/pkgs/applications/misc/khard/default.nix
+@@ -17,10 +17,9 @@ python3.pkgs.buildPythonApplication rec {
+   propagatedBuildInputs = with python3.pkgs; [
+     atomicwrites
+     configobj
+-    vobject
+     ruamel-yaml
+-    ruamel_base
+     unidecode
++    vobject
+   ];
+ 
+   postInstall = ''
+@@ -32,6 +31,8 @@ python3.pkgs.buildPythonApplication rec {
+     export COLUMNS=80
+   '';
+ 
++  pythonImportsCheck = [ "khard" ];
++
+   meta = {
+     homepage = "https://github.com/scheibler/khard";
+     description = "Console carddav client";
