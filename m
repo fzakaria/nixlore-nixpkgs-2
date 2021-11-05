@@ -1,51 +1,102 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] makeWrapperAuto: init (declarative wrappers - RFC0075)
-Date: Fri, 05 Nov 2021 09:15:12 +0000
-Message-ID: <144722@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] makeWrapperAuto: init
+Date: Fri, 05 Nov 2021 09:15:13 +0000
+Message-ID: <144722.patch.9fe101b8e312@nixpkgs.nixlore.dev>
+In-Reply-To: <144722@nixpkgs.nixlore.dev>
+References: <144722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144722/commits/9fe101b8e312085a9b504c831afa69aa7f8f0bfd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Implement https://github.com/NixOS/rfcs/pull/75 .
-
-###### Future work
-
-Once `combineWrappersInfo` is ready, it should be added to builds of many core packages such as:
-
- - `gdk-pixbuf`
- - `gsettings-desktop-schemas`
- - `pango`
- - `gtk3`
-
-And more... Afterwards it'd be easy to test the bash functions to be written in the setup-hook itself.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144722
-base-commit: 0f60c45e9c577124dc371e442bdf5d91fc52d9dd
+ .../setup-hooks/make-wrapper-auto/default.nix | 45 +++++++++++++++++++
+ .../setup-hooks/make-wrapper-auto/hook.sh     |  0
+ .../libraries/gstreamer/core/default.nix      |  1 +
+ pkgs/top-level/all-packages.nix               |  2 +
+ 4 files changed, 48 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/make-wrapper-auto/default.nix
+ create mode 100644 pkgs/build-support/setup-hooks/make-wrapper-auto/hook.sh
+
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper-auto/default.nix b/pkgs/build-support/setup-hooks/make-wrapper-auto/default.nix
+new file mode 100644
+index 000000000000..3b6c019686b4
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/make-wrapper-auto/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, dieHook
++, makeSetupHook
++, jq
++}:
++
++{
++  # TODO: Will this work? How can I make the act of adding `makeWrapperAuto` to
++  # `nativeBuildInputs` add `./hook.sh`?
++  __functor = makeSetupHook {
++    deps = [ dieHook ];
++    substitutions = {
++      jq = "${lib.getBin jq}/bin/jq";
++    };
++  } ./hook.sh;
++
++  combineWrappersInfo = { envInfo
++    , symlink ? {}
++    , buildInputs ? []
++    , propagatedBuildInputs ? []
++  }: let
++    inputsWrapInfo = lib.concatStringsSep " " (
++      builtins.map (input: "${lib.getDev input}/nix-support/wrappers.json") (
++        buildInputs ++ propagatedBuildInputs
++      )
++    );
++    envInfoFile = builtins.toFile "env-info.json" (builtins.toJSON envInfo);
++  in /* bash */ ''
++    # Make sure this evaluates if there are no multiple outputs.
++    mkdir -p $dev/nix-support
++    # TODO: Handle symlink requests
++    local wrapInfo
++    local -a inputs_wrap_info
++    for wrapInfo in ${inputsWrapInfo}; do
++      if [[ -f "$wrapInfo" ]]; then
++        inputs_wrap_info+=($wrapInfo)
++      else
++        echo did not find file $wrapInfo
++      fi
++    done
++    # TODO: Is this the best way to substitute @out@ with $out?
++    ${jq}/bin/jq "." ${envInfoFile} $inputs_wrap_info | sed "s#@out@#$out#g" > $dev/nix-support/wrappers.json
++    ${jq}/bin/jq . $dev/nix-support/wrappers.json
++  '';
++}
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper-auto/hook.sh b/pkgs/build-support/setup-hooks/make-wrapper-auto/hook.sh
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 9cc1675de3ae..b358b5cf78b7 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -17,6 +17,7 @@
+ , bash-completion
+ , lib
+ , CoreServices
++, makeWrapperAuto
+ }:
+ 
+ stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91bbb33fc153..20caea620ec2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -676,6 +676,8 @@ with pkgs;
+   makeWrapper = makeSetupHook { deps = [ dieHook ]; substitutions = { shell = targetPackages.runtimeShell; }; }
+                               ../build-support/setup-hooks/make-wrapper.sh;
+ 
++  makeWrapperAuto = callPackage ../build-support/setup-hooks/make-wrapper-auto { };
++
+   makeModulesClosure = { kernel, firmware, rootModules, allowMissing ? false }:
+     callPackage ../build-support/kernel/modules-closure.nix {
+       inherit kernel firmware rootModules allowMissing;
