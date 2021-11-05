@@ -1,15 +1,15 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] More GNOME updates
-Date: Fri, 05 Nov 2021 10:19:26 +0000
-Message-ID: <142731.c961776507@nixpkgs.nixlore.dev>
-In-Reply-To: <142731@nixpkgs.nixlore.dev>
-References: <142731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
+Date: Fri, 05 Nov 2021 10:36:28 +0000
+Message-ID: <142602.c961787154@nixpkgs.nixlore.dev>
+In-Reply-To: <142602@nixpkgs.nixlore.dev>
+References: <142602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142731#issuecomment-961776507
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-961787154
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are these things that are supposed to happen for nixos-21.11?
+On a quick glance it just got interrupted due to being a too large rebuild.
