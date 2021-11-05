@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: 2.2.7 -> 2.2.8
-Date: Fri, 05 Nov 2021 15:18:23 +0000
-Message-ID: <144750.r799018629@nixpkgs.nixlore.dev>
-In-Reply-To: <144750@nixpkgs.nixlore.dev>
-References: <144750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.intake: disable flaky darwin test
+Date: Fri, 05 Nov 2021 15:20:44 +0000
+Message-ID: <144698.c961985280@nixpkgs.nixlore.dev>
+In-Reply-To: <144698@nixpkgs.nixlore.dev>
+References: <144698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144750#pullrequestreview-799018629
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144698#issuecomment-961985280
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+What version of macOS are you running? It probably is best to disable them.
