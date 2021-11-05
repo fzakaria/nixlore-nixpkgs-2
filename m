@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmon: 1.5.5 -> 1.6.0, clarify license
-Date: Fri, 05 Nov 2021 23:15:47 +0000
-Message-ID: <144792.merged.1636154147@nixpkgs.nixlore.dev>
-In-Reply-To: <144792@nixpkgs.nixlore.dev>
-References: <144792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
+Date: Fri, 05 Nov 2021 23:17:46 +0000
+Message-ID: <144809.c962274066@nixpkgs.nixlore.dev>
+In-Reply-To: <144809@nixpkgs.nixlore.dev>
+References: <144809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144792
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809#issuecomment-962274066
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 992fef191d3389885855857aa6528cb6142f6719.
+> I think this PR is kinda of a duplicate of https://github.com/NixOS/nixpkgs/pull/144276/files#diff-32d02ba7938a194e298270641fb92515a88c1a17bd78ee483d3afe56b804d467R43.
+
+Yes, there is some overlap.
