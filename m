@@ -1,85 +1,50 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.tinycss2: 1.0.2 -> 1.1.0 + enable tests
-Date: Fri, 05 Nov 2021 10:31:53 +0000
-Message-ID: <144730.patch.e8bb837cda04@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.argon2_cffi: fix cross-compilation, 20.1.0 -> 21.1.0
+Date: Fri, 05 Nov 2021 10:31:54 +0000
+Message-ID: <144730.patch.ab17d9634201@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/e8bb837cda040f3878d2e145f8726543fe569d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/ab17d96342013d99de1c117ff4c65dd2dfbbbcf7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tinycss2/default.nix       | 44 ++++++++-----------
- 1 file changed, 18 insertions(+), 26 deletions(-)
+ .../development/python-modules/argon2_cffi/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-index 05ca81772d81..7e49433bc2f3 100644
---- a/pkgs/development/python-modules/tinycss2/default.nix
-+++ b/pkgs/development/python-modules/tinycss2/default.nix
-@@ -1,44 +1,36 @@
- { lib
- , buildPythonPackage
- , pythonOlder
--, fetchPypi
--, fetchpatch
-+, fetchFromGitHub
- , webencodings
--# Check inputs
--, pytest
--, pytest-runner
--, pytest-cov
--, pytest-flake8
--, pytest-isort
-+, pytestCheckHook
+diff --git a/pkgs/development/python-modules/argon2_cffi/default.nix b/pkgs/development/python-modules/argon2_cffi/default.nix
+index eec01adfebca..a40fb806845e 100644
+--- a/pkgs/development/python-modules/argon2_cffi/default.nix
++++ b/pkgs/development/python-modules/argon2_cffi/default.nix
+@@ -8,19 +8,25 @@
+ , fetchPypi
+ , isPy3k
+ , lib
++, stdenv
  }:
  
  buildPythonPackage rec {
-   pname = "tinycss2";
--  version = "1.0.2";
-+  version = "1.1.0";
-   disabled = pythonOlder "3.5";
-+  format = "flit";
+   pname = "argon2_cffi";
+-  version = "20.1.0";
++  version = "21.1.0";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
-+  src = fetchFromGitHub {
-+    owner = "kozea";
-+    repo = "tinycss2";
-+    rev = "v${version}";
-+    # for tests
-+    fetchSubmodules = true;
-+    sha256 = "sha256-WA88EYolL76WqeA1UKR3Sfw11j8NuOGOxPezujYizH8=";
+   src = fetchPypi {
+     pname = "argon2-cffi";
+     inherit version;
+-    sha256 = "0zgr4mnnm0p4i99023safb0qb8cgvl202nly1rvylk2b7qnrn0nq";
++    sha256 = "sha256-9xC2EQPRofaSyj7L0Tc+KKpeVFrGJboGf/L+yhsruHA=";
    };
  
--  patches = [
--    (
--      fetchpatch {
--        name = "tinycss2-fix-pytest-flake8-fail.patch";
--        url = "https://github.com/Kozea/tinycss2/commit/6556604fb98c2153412384d6f0f705db2da1aa60.patch";
--        sha256 = "1srvdzg1bak65fawd611rlskcgn5abmwmyjnk8qrrrasr554bc59";
--      }
--    )
--  ];
--
-   propagatedBuildInputs = [ webencodings ];
- 
--  checkInputs = [ pytest pytest-runner pytest-cov pytest-flake8 pytest-isort ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  # https://github.com/PyCQA/pycodestyle/issues/598
--  preCheck = ''
--    printf "[flake8]\nignore=W504,E741,E126" >> setup.cfg
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "'pytest-cov', 'pytest-flake8', 'pytest-isort', 'coverage[toml]'" "" \
-+      --replace "--isort --flake8 --cov" ""
-   '';
- 
-   meta = with lib; {
+   propagatedBuildInputs = [ cffi six ] ++ lib.optional (!isPy3k) enum34;
++
++  propagatedNativeBuildInputs = [ cffi ];
++
++  ARGON2_CFFI_USE_SSE2 = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) "0";
++
+   checkInputs = [ hypothesis pytest wheel ];
+   checkPhase = ''
+     pytest tests
