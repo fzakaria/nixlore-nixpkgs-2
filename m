@@ -1,33 +1,31 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.liquidctl: fix cross-compilation
-Date: Fri, 05 Nov 2021 10:31:32 +0000
-Message-ID: <144730.patch.adfa2f5577e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.misaka: fix cross-compilation
+Date: Fri, 05 Nov 2021 10:31:33 +0000
+Message-ID: <144730.patch.8b57030f5370@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/adfa2f5577e3686b665b375bbab6ce78e6882ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/8b57030f53700784333ed260228301524da5b333
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/liquidctl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/misaka/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index 9ac682b42422..c37183e22ec0 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -35,6 +35,10 @@ buildPythonPackage rec {
-     colorlog
-   ];
+diff --git a/pkgs/development/python-modules/misaka/default.nix b/pkgs/development/python-modules/misaka/default.nix
+index 07f251f75b5f..e4c807a5bf5e 100644
+--- a/pkgs/development/python-modules/misaka/default.nix
++++ b/pkgs/development/python-modules/misaka/default.nix
+@@ -8,6 +8,8 @@ buildPythonPackage rec {
+     sha256 = "1mzc29wwyhyardclj1vg2xsfdibg2lzb7f1azjcxi580ama55wv2";
+   };
  
-+  propagatedNativeBuildInputs = [
-+    smbus-cffi
-+  ];
++  propagatedNativeBuildInputs = [ cffi ];
 +
-   outputs = [ "out" "man" ];
+   propagatedBuildInputs = [ cffi ];
  
-   postInstall = ''
+   # The tests require write access to $out
