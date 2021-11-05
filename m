@@ -1,41 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mailman-hyperkitty: fix build
-Date: Fri, 05 Nov 2021 22:37:57 +0000
-Message-ID: <144807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mailman-hyperkitty: fix build
+Date: Fri, 05 Nov 2021 22:37:58 +0000
+Message-ID: <144807.patch.84d5983fb227@nixpkgs.nixlore.dev>
+In-Reply-To: <144807@nixpkgs.nixlore.dev>
+References: <144807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144807/commits/84d5983fb227d341ff4805924b99b30ef26bf221
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/157315208)
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144807
-base-commit: 06c89cbdce52db87ad9452c6f0540c99cad7d450
+ .../mailman-hyperkitty/default.nix            | 34 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mailman-hyperkitty/default.nix b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
+index 3bf996fa714a..2d3ec976d64b 100644
+--- a/pkgs/development/python-modules/mailman-hyperkitty/default.nix
++++ b/pkgs/development/python-modules/mailman-hyperkitty/default.nix
+@@ -1,26 +1,50 @@
+-{ lib, buildPythonPackage, fetchPypi, mailman, mock }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, mailman
++, mock
++, nose2
++, python
++, requests
++, zope_interface
++}:
+ 
+ buildPythonPackage rec {
+   pname = "mailman-hyperkitty";
+   version = "1.1.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "1lfqa9admhvdv71f528jmz2wl0i5cv77v6l64px2pm4zqr9ckkjx";
+   };
+ 
+-  propagatedBuildInputs = [ mailman ];
+-  checkInputs = [ mock ];
++  propagatedBuildInputs = [
++    mailman
++    requests
++    zope_interface
++  ];
++
++  checkInputs = [
++    mock
++    nose2
++  ];
+ 
+   checkPhase = ''
+-    python -m nose2 -v
++    ${python.interpreter} -m nose2 -v
+   '';
++
++  # There is an AssertionError
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "mailman_hyperkitty"
++  ];
++
+   meta = with lib; {
+     description = "Mailman archiver plugin for HyperKitty";
+     homepage = "https://gitlab.com/mailman/mailman-hyperkitty";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ globin qyliss ];
+   };
+ }
