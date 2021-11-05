@@ -1,23 +1,38 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btcpayserver: 1.3.2 -> 1.3.3
-Date: Fri, 05 Nov 2021 10:49:58 +0000
-Message-ID: <144731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btcpayserver: 1.3.2 -> 1.3.3
+Date: Fri, 05 Nov 2021 10:49:59 +0000
+Message-ID: <144731.patch.34913fa4e801@nixpkgs.nixlore.dev>
+In-Reply-To: <144731@nixpkgs.nixlore.dev>
+References: <144731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144731/commits/34913fa4e80198f4d3465379514431e77589db12
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things done:
-- Tested with the [nix-bitcoin VM test](https://gist.github.com/dcaf04ce9367c5779f8bf41b5507a3ba).
-
-Notes for reviewers:
-You can verify with GPG signatures with `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh`.
-
-cc @prusnak @nixbitcoin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144731
-base-commit: 79ea7aa9f9cbb493e335d71a404d57488735df8d
+ pkgs/applications/blockchains/btcpayserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/btcpayserver/default.nix b/pkgs/applications/blockchains/btcpayserver/default.nix
+index e2f08e5e6b41..0d9da9b3cedc 100644
+--- a/pkgs/applications/blockchains/btcpayserver/default.nix
++++ b/pkgs/applications/blockchains/btcpayserver/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "btcpayserver";
+-  version = "1.3.2";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-TAngdQz3FupoqPrqskjSQ9xSDbZV4/6+j7C4NjBFcFw=";
++    sha256 = "sha256-IBdQlVZx7Bt4y7B7FvHJihHUWO15a89hs+SGwcobDqY=";
+   };
+ 
+   projectFile = "BTCPayServer/BTCPayServer.csproj";
