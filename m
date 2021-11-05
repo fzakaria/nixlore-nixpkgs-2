@@ -1,19 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmopolitan: 0.3 -> 1.0
-Date: Tue, 02 Nov 2021 07:33:44 +0000
-Message-ID: <127217.c957166403@nixpkgs.nixlore.dev>
-In-Reply-To: <127217@nixpkgs.nixlore.dev>
-References: <127217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
+Date: Fri, 05 Nov 2021 18:45:10 +0000
+Message-ID: <127519.c962132358@nixpkgs.nixlore.dev>
+In-Reply-To: <127519@nixpkgs.nixlore.dev>
+References: <127519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127217#issuecomment-957166403
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-962132358
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> re: updating the hashes - I still have my code (and it's somewhere on either github or git.sr.ht), which will autoregen all the hashes for go packages, so I can probably get most packages that are compatible bulk migrated once this lands.
 
-  1 package failed to build:
-
-- cosmopolitan
+hey, could you send the script if you still have it?
