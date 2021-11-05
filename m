@@ -1,34 +1,54 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wiki-tui: 0.3.4 -> 0.4.1, fix build on darwin
-Date: Fri, 05 Nov 2021 20:11:21 +0000
-Message-ID: <144789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wiki-tui: 0.3.4 -> 0.4.1
+Date: Fri, 05 Nov 2021 20:11:22 +0000
+Message-ID: <144789.patch.458ea7e649b0@nixpkgs.nixlore.dev>
+In-Reply-To: <144789@nixpkgs.nixlore.dev>
+References: <144789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144789/commits/458ea7e649b0cf0f330780069f26f2848778f0d3
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144789
-base-commit: 531afdf1601550c3bbaccc1af685578ffc4cf83c
+ pkgs/misc/wiki-tui/default.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/misc/wiki-tui/default.nix b/pkgs/misc/wiki-tui/default.nix
+index b07dd8c731b1..d27d8360c58c 100644
+--- a/pkgs/misc/wiki-tui/default.nix
++++ b/pkgs/misc/wiki-tui/default.nix
+@@ -1,19 +1,25 @@
+-{ lib, rustPlatform, fetchCrate, ncurses, openssl, pkg-config }:
++{ lib, rustPlatform, fetchFromGitHub, ncurses, openssl, pkg-config, nix-update-script }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wiki-tui";
+-  version = "0.3.4";
++  version = "0.4.1";
+ 
+-  src = fetchCrate {
+-    inherit pname version;
+-    sha256 = "sha256-H+C1AbZ2zUhw6TNlSPaNaNuY5iNf39JW4q2g6uolevM=";
++  src = fetchFromGitHub {
++    owner = "Builditluc";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-aCfYb5UvlWbBvBlwNjVIbOJlEV2b3+FD0qKO+9h5Nos=";
+   };
+ 
+   buildInputs = [ ncurses openssl ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  cargoSha256 = "sha256-PIt592nGtNEREQMukqRl/6KSJ/P32fWucHEMyOOc7BA=";
++  cargoSha256 = "sha256-dD8iC/b6KwElmq0RNdnHHC/jMWh7Q0/kMM+/zityHqQ=";
++
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
+ 
+   meta = with lib; {
+     description = "A simple and easy to use Wikipedia Text User Interface";
