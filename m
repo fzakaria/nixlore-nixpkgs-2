@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anup: fix build on darwin
-Date: Fri, 05 Nov 2021 22:22:27 +0000
-Message-ID: <144685.c962255708@nixpkgs.nixlore.dev>
-In-Reply-To: <144685@nixpkgs.nixlore.dev>
-References: <144685@nixpkgs.nixlore.dev>
+Subject: Re: Our swap creation uses fallocate, against the suggestion of man swapon
+Date: Fri, 05 Nov 2021 22:22:41 +0000
+Message-ID: <144572.c962255814@nixpkgs.nixlore.dev>
+In-Reply-To: <144572@nixpkgs.nixlore.dev>
+References: <144572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144685#issuecomment-962255708
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144572#issuecomment-962255814
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben do you have the sandbox enabled on this machine? This isn't the first rust package where you've received this mysterious SIGABRT that others can't replicate.
-
-Builds and works for me, macos 10.15
+Related https://github.com/NixOS/nixpkgs/issues/91986
