@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Kernels 2021-11-02
-Date: Fri, 05 Nov 2021 17:36:22 +0000
-Message-ID: <144058.c962086897@nixpkgs.nixlore.dev>
-In-Reply-To: <144058@nixpkgs.nixlore.dev>
-References: <144058@nixpkgs.nixlore.dev>
+Subject: Re: shutter: segfaults on start
+Date: Fri, 05 Nov 2021 18:00:48 +0000
+Message-ID: <144448.c962103310@nixpkgs.nixlore.dev>
+In-Reply-To: <144448@nixpkgs.nixlore.dev>
+References: <144448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144058#issuecomment-962086897
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144448#issuecomment-962103310
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #144770 for `release-21.05`.
+> works fine on i3 at `21.11pre325200.38d21595b8f`. are you running on wayland?
+
+Yes, running under Wayland and `sway`, with multiple screens (most of the time).
