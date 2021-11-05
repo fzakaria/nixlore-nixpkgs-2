@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix systemd-boot keyboard handling lockup
-Date: Fri, 05 Nov 2021 16:00:28 +0000
-Message-ID: <144422.merged.1636128028@nixpkgs.nixlore.dev>
-In-Reply-To: <144422@nixpkgs.nixlore.dev>
-References: <144422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libdeflate: register static build as test (ref: #144207)
+Date: Fri, 05 Nov 2021 17:12:19 +0000
+Message-ID: <144438.merged.1636132339@nixpkgs.nixlore.dev>
+In-Reply-To: <144438@nixpkgs.nixlore.dev>
+References: <144438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144422
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e48e2cf9c057ca22d65fcda6c403016951ff263e.
+Merged into staging as 4183cadec557edc2fd99ee495323fe0b62b8cbf8.
