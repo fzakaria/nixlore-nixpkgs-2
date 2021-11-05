@@ -1,81 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aws-sam-cli: 1.29.0 -> 1.35.0, fix build
+Subject: [PATCH 0/3] python3Packages.rdflib: 6.0.1 -> 6.0.2
 Date: Fri, 05 Nov 2021 22:26:30 +0000
-Message-ID: <144773.r799363880@nixpkgs.nixlore.dev>
-In-Reply-To: <144773@nixpkgs.nixlore.dev>
-References: <144773@nixpkgs.nixlore.dev>
+Message-ID: <144805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144773#pullrequestreview-799363880
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144805
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 6.0.2
 
-Result of `nixpkgs-review pr 144773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  9 packages marked as broken and skipped:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- buildbot
-- buildbot-full
-- buildbot-ui
-- python38Packages.buildbot
-- python38Packages.buildbot-full
-- python38Packages.buildbot-ui
-- python39Packages.buildbot
-- python39Packages.buildbot-full
-- python39Packages.buildbot-ui
-
-  4 packages failed to build:
-
-- python38Packages.flower
-- python38Packages.spacy-transformers
-- python39Packages.flower
-- python39Packages.spacy-transformers
-
-  40 packages built:
-
-- aws-sam-cli
-- python38Packages.aws-sam-translator
-- python38Packages.celery
-- python38Packages.cfn-lint
-- python38Packages.django-raster
-- python38Packages.djmail
-- python38Packages.gensim
-- python38Packages.moto
-- python38Packages.pathy
-- python38Packages.slack-sdk
-- python38Packages.smart-open
-- python38Packages.spacy
-- python38Packages.tensorboardx
-- python38Packages.textacy
-- python39Packages.aws-sam-translator
-- python39Packages.celery
-- python39Packages.cfn-lint
-- python39Packages.django-raster
-- python39Packages.djmail
-- python39Packages.gensim
-- python39Packages.moto
-- python39Packages.pathy
-- python39Packages.slack-sdk
-- python39Packages.smart-open
-- python39Packages.spacy
-- python39Packages.tensorboardx
-- python39Packages.textacy
-- snakemake
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- tts
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144805
+base-commit: 625707602bd20098f47759110a362f71d79850ba
