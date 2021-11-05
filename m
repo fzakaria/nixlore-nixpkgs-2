@@ -1,24 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
-Date: Fri, 05 Nov 2021 14:13:17 +0000
-Message-ID: <144749.rc743696724@nixpkgs.nixlore.dev>
-In-Reply-To: <144749.patch.67ffa6eddf9b@nixpkgs.nixlore.dev>
-References: <144749@nixpkgs.nixlore.dev> <144749.patch.67ffa6eddf9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.XMLLibXML: fix build on darwin
+Date: Fri, 05 Nov 2021 14:14:04 +0000
+Message-ID: <144686.c961929571@nixpkgs.nixlore.dev>
+In-Reply-To: <144686@nixpkgs.nixlore.dev>
+References: <144686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#discussion_r743696724
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144686#issuecomment-961929571
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -986,7 +986,18 @@ patchPhase() {
->  
->  
->  fixLibtool() {
-> -    sed -i -e 's^eval sys_lib_.*search_path=.*^^' "$1"
-> +    local search_path
-> +    for flag in $NIX_LDFLAGS; do
-
-Do we need to account for the role here? If `libtool` is ever used in `depsBuildBuild` we need to look into a different variable or does that never happen?
+`NetAmazonS3` seems to be also broken on `master` for `x86_64-darwin`, so I think it can be fixed in a separate PR.
