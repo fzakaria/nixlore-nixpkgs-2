@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.14.0 -> 0.15.0
-Date: Fri, 05 Nov 2021 10:25:20 +0000
-Message-ID: <144719.c961780072@nixpkgs.nixlore.dev>
-In-Reply-To: <144719@nixpkgs.nixlore.dev>
-References: <144719@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next: 21.11 iteration 1
+Date: Fri, 05 Nov 2021 10:30:40 +0000
+Message-ID: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144719#issuecomment-961780072
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Another staging-next iteration. Documentation here: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch
 
-  4 packages failed to build:
+https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
 
-- python38Packages.cirq
-- python38Packages.cirq-rigetti
-- python39Packages.cirq
-- python39Packages.cirq-rigetti
+*Per the [release schedule](https://discourse.nixos.org/t/lets-have-a-great-21-11-release-cycle/15262/3) we are still restricted to non-breaking changes to release critical packages, and the plan is to merge in about a week (Nov 12).*
 
-  4 packages built:
+Next staging-next: #146259
 
-- python38Packages.pyquil
-- python38Packages.qcs-api-client
-- python39Packages.pyquil
-- python39Packages.qcs-api-client
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144730
+base-commit: 53a68253d78220758f7741ce9d379d85ddc8ea77
