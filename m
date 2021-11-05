@@ -1,40 +1,60 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fix replaceStdenv evaluation: avoid infinite recursion
-Date: Fri, 05 Nov 2021 13:42:44 +0000
-Message-ID: <144747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchurl -> curl -> coreutils: override autoreconfHook
+Date: Fri, 05 Nov 2021 13:42:45 +0000
+Message-ID: <144747.patch.3a7898036b21@nixpkgs.nixlore.dev>
+In-Reply-To: <144747@nixpkgs.nixlore.dev>
+References: <144747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747/commits/3a7898036b21c896bdedc0815dda50ebecc3889a
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This avoids infinite recursion when using config.replaceStdenv
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144747
-base-commit: 851d47d583e72f41890526624d6daa107e405076
+ pkgs/top-level/all-packages.nix | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e7804ac563b..485c5fc39784 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -842,13 +842,35 @@ with pkgs;
+         openssl = buildPackages.openssl.override {
+           fetchurl = stdenv.fetchurlBoot;
+           buildPackages = {
+-            coreutils = buildPackages.coreutils.override {
++            coreutils = buildPackages.coreutils.override rec {
+               fetchurl = stdenv.fetchurlBoot;
+               inherit perl;
+               xz = buildPackages.xz.override { fetchurl = stdenv.fetchurlBoot; };
+               gmp = null;
+               aclSupport = false;
+               attrSupport = false;
++              autoreconfHook = buildPackages.autoreconfHook.override rec {
++                autoconf = buildPackages.autoconf.override {
++                  fetchurl = stdenv.fetchurlBoot;
++                  m4 = buildPackages.gnum4.override { fetchurl = stdenv.fetchurlBoot; };
++                  inherit perl;
++                };
++                automake = buildPackages.automake.override {
++                  fetchurl = stdenv.fetchurlBoot;
++                  inherit autoconf perl;
++                };
++                libtool = buildPackages.libtool_1_5.override {
++                  fetchurl = stdenv.fetchurlBoot;
++                  inherit perl;
++                  m4 = buildPackages.m4.override { fetchurl = stdenv.fetchurlBoot; };
++                };
++                gettext = buildPackages.gettext.override {
++                  fetchurl = stdenv.fetchurlBoot;
++                  xz = buildPackages.xz.override { fetchurl = stdenv.fetchurlBoot; };
++                  libiconv = null;
++                };
++              };
++              texinfo = null;
+             };
+             inherit perl;
+           };
