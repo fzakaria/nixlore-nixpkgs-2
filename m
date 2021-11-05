@@ -1,15 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: Enable content sandbox and hardened malloc
-Date: Fri, 05 Nov 2021 23:06:54 +0000
-Message-ID: <144810.c962270392@nixpkgs.nixlore.dev>
-In-Reply-To: <144810@nixpkgs.nixlore.dev>
-References: <144810@nixpkgs.nixlore.dev>
+Subject: keyd (a key remapping daemon for linux)
+Date: Fri, 05 Nov 2021 23:09:02 +0000
+Message-ID: <144812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144810#issuecomment-962270392
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144812
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you find out when the comments were added? https://blog.andrewray.me/a-better-git-blame/
+**Project description**
+`keyd` provides a flexible system wide daemon which remaps keys using kernel level input primitives (`evdev`, `uinput`).
+
+**Metadata**
+* source URL: https://github.com/rvaiya/keyd
+* license: MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144812
