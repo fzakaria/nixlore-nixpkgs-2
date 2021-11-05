@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-server: 3.9.0 -> 3.12.0
-Date: Fri, 05 Nov 2021 21:02:43 +0000
-Message-ID: <143930.c962218084@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 21:02:49 +0000
+Message-ID: <143930.c962218139@nixpkgs.nixlore.dev>
 In-Reply-To: <143930@nixpkgs.nixlore.dev>
 References: <143930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#issuecomment-962218084
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143930#issuecomment-962218139
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+Thanks for the changes @dguenther and the feedback/review @SuperSandro2000 / @offlinehacker !
