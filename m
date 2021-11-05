@@ -1,42 +1,39 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild is doing something bizarre if I run it from /run/opengl-driver/lib
-Date: Fri, 05 Nov 2021 23:48:11 +0000
-Message-ID: <144811.c962282531@nixpkgs.nixlore.dev>
-In-Reply-To: <144811@nixpkgs.nixlore.dev>
-References: <144811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mypy-boto3-s3: 1.19.8 -> 1.19.12
+Date: Fri, 05 Nov 2021 23:53:30 +0000
+Message-ID: <144817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144811#issuecomment-962282531
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144817
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same with `/run/opengl-driver`.
-```
-/run/opengl-driver
-❯ sudo nixos-rebuild switch
-building the system configuration...
-sudo: /nix/store/3fkjr5s5wgyfn618qgmxdain8mrirmr4-opengl-drivers/bin/switch-to-configuration: command not found
-warning: error(s) occurred while switching to the new configuration
-```
-Also I don't recommend nobody to test this. It seems to have corrupted my system somewhat:
-```
-~
-❯ sudo nixos-rebuild switch
-building the system configuration...
-Traceback (most recent call last):
-  File "/nix/store/5svl0kwnhd9xkdp477mx8jmh82bz8ck3-systemd-boot", line 274, in <module>
-    main()
-  File "/nix/store/5svl0kwnhd9xkdp477mx8jmh82bz8ck3-systemd-boot", line 237, in main
-    remove_old_entries(gens)
-  File "/nix/store/5svl0kwnhd9xkdp477mx8jmh82bz8ck3-systemd-boot", line 156, in remove_old_entries
-    known_paths.append(copy_from_profile(*gen, "kernel", True))
-  File "/nix/store/5svl0kwnhd9xkdp477mx8jmh82bz8ck3-systemd-boot", line 68, in copy_from_profile
-    store_file_path = profile_path(profile, generation, name)
-  File "/nix/store/5svl0kwnhd9xkdp477mx8jmh82bz8ck3-systemd-boot", line 64, in profile_path
-    return os.readlink("%s/%s" % (system_dir(profile, generation), name))
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/var/nix/profiles/system-589-link/kernel'
-warning: error(s) occurred while switching to the new configuration
-```
-Edit: cleaning up the `nix-store` with `nix-collect-garbage -d` seems to have restored my system. Still, this is very bizarre.
+###### Motivation for this change
+Update to latest upstream release 1.19.12
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144817
+base-commit: 3e3788a8fc69c960d011883f539372162260364e
