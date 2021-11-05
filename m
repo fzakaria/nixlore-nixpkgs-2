@@ -1,39 +1,31 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell fails to compile in home directory but not in /tmp?!
-Date: Fri, 05 Nov 2021 10:15:57 +0000
-Message-ID: <144619.c961774459@nixpkgs.nixlore.dev>
-In-Reply-To: <144619@nixpkgs.nixlore.dev>
-References: <144619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qcs-api-client: 0.14.0 -> 0.15.0
+Date: Fri, 05 Nov 2021 10:16:23 +0000
+Message-ID: <144719.c961774737@nixpkgs.nixlore.dev>
+In-Reply-To: <144719@nixpkgs.nixlore.dev>
+References: <144719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144619#issuecomment-961774459
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144719#issuecomment-961774737
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even the environment in nix-shell are identical:
-```
-[leo@bestos:/tmp/bbb]$ nix-shell
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-[nix-shell:/tmp/bbb]$ env > /tmp/env_bbb_shell
+Result of `nixpkgs-review pr 144719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nix-shell:/tmp/bbb]$ 
-exit
+  4 packages failed to build and already failed to build on hydra master:
 
-[leo@bestos:/tmp/bbb]$ cd ~/aaa
+- python38Packages.cirq: log was empty
+- python38Packages.cirq-rigetti: log was empty
+- python39Packages.cirq: log was empty
+- python39Packages.cirq-rigetti: log was empty
 
-[leo@bestos:~/aaa]$ nix-shell
+4 packages built:
 
-[nix-shell:~/aaa]$ env > /tmp/env_aaa_shell 
-
-[nix-shell:~/aaa]$ diff /tmp/env_aaa_shell /tmp/env_bbb_shell 
-41c41
-< PWD=/home/leo/aaa
----
-> PWD=/tmp/bbb
-165c165
-< OLDPWD=/tmp/bbb
----
-> OLDPWD=/home/leo/aaa
-```
+- python38Packages.pyquil
+- python38Packages.qcs-api-client
+- python39Packages.pyquil
+- python39Packages.qcs-api-client
