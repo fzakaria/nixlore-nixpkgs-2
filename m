@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcrcon: 0.7.1 -> 0.7.2
-Date: Fri, 05 Nov 2021 02:42:05 +0000
-Message-ID: <144458.merged.1636080125@nixpkgs.nixlore.dev>
-In-Reply-To: <144458@nixpkgs.nixlore.dev>
-References: <144458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplctag: 2.4.0 -> 2.4.2
+Date: Fri, 05 Nov 2021 04:02:09 +0000
+Message-ID: <144403.merged.1636084929@nixpkgs.nixlore.dev>
+In-Reply-To: <144403@nixpkgs.nixlore.dev>
+References: <144403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144458
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144403
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 914813789d3a7b8604881882d991c5d116429827.
+Merged into master as 497372ebe84089f0490ef53c5d44f03c4e7069d4.
