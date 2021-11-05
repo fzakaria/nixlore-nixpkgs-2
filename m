@@ -1,40 +1,58 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synth: fix build on darwin
-Date: Fri, 05 Nov 2021 04:34:40 +0000
-Message-ID: <144699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synth: fix build on darwin
+Date: Fri, 05 Nov 2021 04:34:41 +0000
+Message-ID: <144699.patch.83cd5ecd924a@nixpkgs.nixlore.dev>
+In-Reply-To: <144699@nixpkgs.nixlore.dev>
+References: <144699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144699/commits/83cd5ecd924ab6261d3087ea8e2c118d41a261e6
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF 21.11 https://github.com/NixOS/nixpkgs/issues/144627
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144699
-base-commit: 38cac26058f431e74db033918da82fada66a3dd2
+ pkgs/tools/misc/synth/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix   | 2 +-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/synth/default.nix b/pkgs/tools/misc/synth/default.nix
+index 0249491fbde6..ed3f144ea801 100644
+--- a/pkgs/tools/misc/synth/default.nix
++++ b/pkgs/tools/misc/synth/default.nix
+@@ -4,6 +4,7 @@
+ , pkg-config
+ , openssl
+ , stdenv
++, AppKit
+ , Security
+ }:
+ 
+@@ -22,7 +23,12 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    AppKit
++    Security
++  ];
+ 
+   # requires unstable rust features
+   RUSTC_BOOTSTRAP = 1;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 171e7f110b47..1ed7fc1151d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3544,7 +3544,7 @@ with pkgs;
+   sydbox = callPackage ../os-specific/linux/sydbox { };
+ 
+   synth = callPackage ../tools/misc/synth {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) AppKit Security;
+   };
+ 
+   syscall_limiter = callPackage ../os-specific/linux/syscall_limiter {};
