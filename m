@@ -1,57 +1,85 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.cairosvg: fix cross-compilation, patch out unneeded tests
-Date: Fri, 05 Nov 2021 10:31:52 +0000
-Message-ID: <144730.patch.55e1a4074c39@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.tinycss2: 1.0.2 -> 1.1.0 + enable tests
+Date: Fri, 05 Nov 2021 10:31:53 +0000
+Message-ID: <144730.patch.e8bb837cda04@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/55e1a4074c392e53efe3b967cca4e13543d43608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/e8bb837cda040f3878d2e145f8726543fe569d75
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cairosvg/default.nix       | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ .../python-modules/tinycss2/default.nix       | 44 ++++++++-----------
+ 1 file changed, 18 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairosvg/default.nix b/pkgs/development/python-modules/cairosvg/default.nix
-index 5e8e8d985aab..df6600e3faac 100644
---- a/pkgs/development/python-modules/cairosvg/default.nix
-+++ b/pkgs/development/python-modules/cairosvg/default.nix
-@@ -8,9 +8,6 @@
- , pillow
- , tinycss2
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
+index 05ca81772d81..7e49433bc2f3 100644
+--- a/pkgs/development/python-modules/tinycss2/default.nix
++++ b/pkgs/development/python-modules/tinycss2/default.nix
+@@ -1,44 +1,36 @@
+ { lib
+ , buildPythonPackage
+ , pythonOlder
+-, fetchPypi
+-, fetchpatch
++, fetchFromGitHub
+ , webencodings
+-# Check inputs
+-, pytest
 -, pytest-runner
+-, pytest-cov
 -, pytest-flake8
 -, pytest-isort
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-@@ -23,11 +20,21 @@ buildPythonPackage rec {
-     sha256 = "sha256-sLmSnPXboAUXjXRqgDb88AJVUPSYylTbYYczIjhHg7w=";
+   pname = "tinycss2";
+-  version = "1.0.2";
++  version = "1.1.0";
+   disabled = pythonOlder "3.5";
++  format = "flit";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1kw84y09lggji4krkc58jyhsfj31w8npwhznr7lf19d0zbix09v4";
++  src = fetchFromGitHub {
++    owner = "kozea";
++    repo = "tinycss2";
++    rev = "v${version}";
++    # for tests
++    fetchSubmodules = true;
++    sha256 = "sha256-WA88EYolL76WqeA1UKR3Sfw11j8NuOGOxPezujYizH8=";
    };
  
--  nativeBuildInputs = [ pytest-runner ];
+-  patches = [
+-    (
+-      fetchpatch {
+-        name = "tinycss2-fix-pytest-flake8-fail.patch";
+-        url = "https://github.com/Kozea/tinycss2/commit/6556604fb98c2153412384d6f0f705db2da1aa60.patch";
+-        sha256 = "1srvdzg1bak65fawd611rlskcgn5abmwmyjnk8qrrrasr554bc59";
+-      }
+-    )
+-  ];
 -
-   propagatedBuildInputs = [ cairocffi cssselect2 defusedxml pillow tinycss2 ];
+   propagatedBuildInputs = [ webencodings ];
  
--  checkInputs = [ pytestCheckHook pytest-flake8 pytest-isort ];
-+  propagatedNativeBuildInputs = [ cairocffi ];
-+
-+  checkInputs = [ pytestCheckHook ];
-+
+-  checkInputs = [ pytest pytest-runner pytest-cov pytest-flake8 pytest-isort ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  # https://github.com/PyCQA/pycodestyle/issues/598
+-  preCheck = ''
+-    printf "[flake8]\nignore=W504,E741,E126" >> setup.cfg
 +  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "pytest-runner" "" \
-+      --replace "pytest-flake8" "" \
-+      --replace "pytest-isort" "" \
-+      --replace "pytest-cov" "" \
-+      --replace "--flake8" "" \
-+      --replace "--isort" ""
-+  '';
++    substituteInPlace pyproject.toml \
++      --replace "'pytest-cov', 'pytest-flake8', 'pytest-isort', 'coverage[toml]'" "" \
++      --replace "--isort --flake8 --cov" ""
+   '';
  
-   pytestFlagsArray = [
-     "cairosvg/test_api.py"
+   meta = with lib; {
