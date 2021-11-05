@@ -1,40 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixosTests: followup stdout blocking fixes
-Date: Fri, 05 Nov 2021 20:25:31 +0000
-Message-ID: <144795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixosTests.chromium: Redirect stdout to avoid blocking
+Date: Fri, 05 Nov 2021 20:25:32 +0000
+Message-ID: <144795.patch.edc67d3862c2@nixpkgs.nixlore.dev>
+In-Reply-To: <144795@nixpkgs.nixlore.dev>
+References: <144795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144795/commits/edc67d3862c242b254e3eff0b61bd5cef989e4d1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Followup to #144679.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144795
-base-commit: f62283093730fe2edae2de1888b100bfee6142b2
+ nixos/tests/chromium.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/chromium.nix b/nixos/tests/chromium.nix
+index d67acd075a13..1df4def66374 100644
+--- a/nixos/tests/chromium.nix
++++ b/nixos/tests/chromium.nix
+@@ -86,7 +86,7 @@ mapAttrs (channel: chromiumPkg: makeTest rec {
+             options.append("--use-gl=swiftshader")
+         # Launch the process:
+         options.append("file://${startupHTML}")
+-        machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} & disown'))
++        machine.succeed(ru(f'ulimit -c unlimited; {binary} {shlex.join(options)} >&2 & disown'))
+         if binary.startswith("google-chrome"):
+             # Need to click away the first window:
+             machine.wait_for_text("Make Google Chrome the default browser")
