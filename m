@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cmars" <cmars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.millheater: 0.8.0 -> 0.8.1
-Date: Fri, 05 Nov 2021 23:45:29 +0000
-Message-ID: <144515.merged.1636155929@nixpkgs.nixlore.dev>
-In-Reply-To: <144515@nixpkgs.nixlore.dev>
-References: <144515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 3.1.0 -> 3.2.0
+Date: Fri, 05 Nov 2021 23:58:03 +0000
+Message-ID: <144376.r799390214@nixpkgs.nixlore.dev>
+In-Reply-To: <144376@nixpkgs.nixlore.dev>
+References: <144376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144376#pullrequestreview-799390214
+X-GitHub-Login: cmars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e3788a8fc69c960d011883f539372162260364e.
+Changes requested.
+
+Need to get gnumake in kubebuilder's $PATH:
+
+```
+Error: failed to create API: unable to run post-scaffold tasks of "base.go.kubebuilder.io/v3": exec: "make": executable file not found in $PATH
+```
