@@ -1,17 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
+Subject: Re: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
 Date: Fri, 05 Nov 2021 23:22:15 +0000
-Message-ID: <144692.c962275476@nixpkgs.nixlore.dev>
-In-Reply-To: <144692@nixpkgs.nixlore.dev>
-References: <144692@nixpkgs.nixlore.dev>
+Message-ID: <144809.c962275483@nixpkgs.nixlore.dev>
+In-Reply-To: <144809@nixpkgs.nixlore.dev>
+References: <144809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692#issuecomment-962275476
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809#issuecomment-962275483
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering that many people builds the package succesfully on `x86_64-darwin`, I assume that something is wrong with @siraben system (sandbox enabled, corrupted `/nix/store`, faulty hardware, etc).
+Result of `nixpkgs-review pr 144809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I will go and merge it them.
+  4 packages built:
+
+- python38Packages.parfive
+- python38Packages.sunpy
+- python39Packages.parfive
+- python39Packages.sunpy
