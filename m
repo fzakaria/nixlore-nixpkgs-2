@@ -1,19 +1,15 @@
-From: "dan4ik605743" <dan4ik605743@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CuboCore.packages: added
-Date: Fri, 05 Nov 2021 13:54:59 +0000
-Message-ID: <142380.c961913699@nixpkgs.nixlore.dev>
-In-Reply-To: <142380@nixpkgs.nixlore.dev>
-References: <142380@nixpkgs.nixlore.dev>
+Subject: Re: code-server: 3.12.0 is available (currently on 3.9.0)
+Date: Fri, 05 Nov 2021 21:02:27 +0000
+Message-ID: <142532.closed.1636146147@nixpkgs.nixlore.dev>
+In-Reply-To: <142532@nixpkgs.nixlore.dev>
+References: <142532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142380#issuecomment-961913699
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142532
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The maintainer addition needs first to be in master and then it can be cherry-picked by anyone into a backport PR.
-> 
-> I usually don't merge backports because I am always on unstable on my personal machine and don't know how the state of stable is and if certain required features are already there.
-
-Well, well, I still created pr, everything is correct there like. Let's wait like push and I will create on this backport.
+Closed.
