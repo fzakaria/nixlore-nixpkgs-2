@@ -1,62 +1,35 @@
-From: "Pepe Iborra" <pepeiborra@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/57] haskellPackages.mkDerivation: add doHaddockInterfaces option
-Date: Fri, 05 Nov 2021 06:45:49 +0000
-Message-ID: <144707.patch.d68033afae84@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/57] haskell.packages.ghc921.invariant: drop now upstreamed patch
+Date: Fri, 05 Nov 2021 06:45:50 +0000
+Message-ID: <144707.patch.af0eedf53108@nixpkgs.nixlore.dev>
 In-Reply-To: <144707@nixpkgs.nixlore.dev>
 References: <144707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/d68033afae8476a840a3d6866f9119a78e5dec84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/af0eedf531086935f53ce3fdb640279011598129
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a new builder option `doHaddockInterfaces` to enable the -haddock flag in GHC,
-which results in Haddock comments parsed at compile-time and embedded in
-interface files. These are used by the :doc command in GHCi, as well as IDE
-tools like ghcide and hls to display docs on hover.
-
-The `-haddock` flag has been around since at least 8.2, even though it does not
-get a mention in the GHC Users guide.
-
-There are two downsides to turning on this flag:
-
-1. Increased compile times, since Haddocks must be parsed and then encoded
-2. Haddock parse errors now become compile errors for GHC < 9.0.1
-   (https://gitlab.haskell.org/ghc/ghc/-/issues/8944)
-
-Thus we only enable the feature if we have GHC 9.0.1 and haddock is
-enabled; when 9.0.1 becomes the default GHC, we may need to reevaluate
-the performance concern.
-
-Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../development/haskell-modules/configuration-ghc-9.2.x.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index e76f5012f957..d8137038f63c 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -56,6 +56,7 @@ in
- , mainProgram ? null
- , doCoverage ? false
- , doHaddock ? !(ghc.isHaLVM or false)
-+, doHaddockInterfaces ? doHaddock && lib.versionAtLeast ghc.version "9.0.1"
- , passthru ? {}
- , pkg-configDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? [], benchmarkPkgconfigDepends ? []
- , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? [], testFrameworkDepends ? []
-@@ -226,7 +227,11 @@ let
-   ] ++ optionals isCross ([
-     "--configure-option=--host=${stdenv.hostPlatform.config}"
-   ] ++ crossCabalFlags
--  ) ++ optionals enableSeparateBinOutput ["--bindir=${binDir}"];
-+  ) ++ optionals enableSeparateBinOutput [
-+    "--bindir=${binDir}"
-+  ] ++ optionals (doHaddockInterfaces && isLibrary) [
-+    "--ghc-options=-haddock"
-+  ];
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+index 127dd4d7652e..ffe7f0868cf0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+@@ -165,12 +165,6 @@ self: super: {
+     sha256 = "02bvvy3hx3cf4y4dr64zl5pjvq8giwk4286j5g1n6k8ikyn2403p";
+   }) (doJailbreak super.vector-th-unbox);
  
-   setupCompileFlags = [
-     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
+-  # Patch for TH code from head.hackage
+-  invariant = appendPatch (pkgs.fetchpatch {
+-    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/invariant-0.5.4.patch";
+-    sha256 = "17gg8ck4r6qmlbcbpbnqzksgf5q7i891zs6axfzhas6ajncylxvc";
+-  }) (doJailbreak super.invariant);
+-
+   # base 4.15 support from head.hackage
+   lens = appendPatch (pkgs.fetchpatch {
+     url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/dfd024c9a336c752288ec35879017a43bd7e85a0/patches/lens-5.0.1.patch";
