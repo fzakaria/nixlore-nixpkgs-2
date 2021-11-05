@@ -1,40 +1,188 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "Tobias Bora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] bespokesynth: 1.0 -> 1.1.0. Fixing issues with file loading
-Date: Fri, 05 Nov 2021 07:33:21 +0000
-Message-ID: <144708@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] bespokesynth: 1.0 -> 1.0.999
+Date: Fri, 05 Nov 2021 07:33:22 +0000
+Message-ID: <144708.patch.c380128aa598@nixpkgs.nixlore.dev>
+In-Reply-To: <144708@nixpkgs.nixlore.dev>
+References: <144708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144708/commits/c380128aa59825f9f96ae13b6d9783c2fdf2791f
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes https://github.com/NixOS/nixpkgs/issues/144310 : it was impossible to open or save an existing file. This requires zenity, but also an upgrade to a more recent version. For now, 1.1 is not yet released, so that's why we take the HEAD of the repository (which, according to some Bespoke developpers contains many other fixes for Linux). This PR also simplifies the derivation (we don't need to fetch JUCE separately since it is in a submodule, and we can remove the install phase), and fixes another issue I got with icons. Now the program has a proper icon on launch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144708
-base-commit: 91e808c099d0348bf27b30d4014cb5cffd3f0de1
+ .../audio/bespokesynth/default.nix            | 132 ++++++++----------
+ 1 file changed, 55 insertions(+), 77 deletions(-)
+
+diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+index c3c33267f65d..83653b74edd8 100644
+--- a/pkgs/applications/audio/bespokesynth/default.nix
++++ b/pkgs/applications/audio/bespokesynth/default.nix
+@@ -1,45 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, fetchzip
+-, libjack2, alsa-lib, freetype, libX11, libXrandr, libXinerama, libXext, libXcursor
+-, libGL, python3, ncurses, libusb1
+-, gtk3, webkitgtk, curl, xvfb-run, makeWrapper
+-  # "Debug", or "Release"
+-, buildType ? "Release"
++{ lib, stdenv, fetchFromGitHub, fetchzip
++, cmake, pkg-config, ninja, makeWrapper
++, libjack2, alsa-lib, alsa-tools, freetype, libusb1
++, libX11, libXrandr, libXinerama, libXext, libXcursor, libGL
++, libxcb, xcbutil, libxkbcommon, xcbutilkeysyms, xcb-util-cursor
++, gtk3, webkitgtk, python3, curl, pcre, mount, gnome, patchelf
++, buildType ? "Release" # "Debug", or "Release"
+ }:
+ 
+ let
+-  projucer = stdenv.mkDerivation rec {
+-    pname = "projucer";
+-    version = "5.4.7";
+-
+-    src = fetchFromGitHub {
+-      owner = "juce-framework";
+-      repo = "JUCE";
+-      rev = version;
+-      sha256= "0qpiqfwwpcghk7ij6w4vy9ywr3ryg7ppg77bmd7783kxg6zbhj8h";
+-    };
+-
+-    nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [
+-      freetype libX11 libXrandr libXinerama libXext gtk3 webkitgtk
+-      libjack2 curl
+-    ];
+-    preBuild = ''
+-      cd extras/Projucer/Builds/LinuxMakefile
+-    '';
+-    makeFlags = [ "CONFIG=${buildType}" ];
+-    enableParallelBuilding = true;
+-
+-    installPhase = ''
+-      mkdir -p $out/bin
+-      cp -a build/Projucer $out/bin/Projucer
+-    '';
+-  };
+-
+   # equal to vst-sdk in ../oxefmsynth/default.nix
+   vst-sdk = stdenv.mkDerivation rec {
+     name = "vstsdk3610_11_06_2018_build_37";
+     src = fetchzip {
+-      url = "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
++      url =
++        "https://web.archive.org/web/20181016150224if_/https://download.steinberg.net/sdk_downloads/${name}.zip";
+       sha256 = "0da16iwac590wphz2sm5afrfj42jrsnkr1bxcy93lj7a369ildkj";
+     };
+     installPhase = ''
+@@ -50,64 +24,68 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bespokesynth";
+-  version = "1.0.0";
++  version = "1.0.999";
+ 
+   src = fetchFromGitHub {
+-    owner = "awwbees";
++    owner = "BespokeSynth";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "04b2m40jszphslkd4850jcb8qwls392lwy3lc6vlj01h4izvapqk";
++    sha256 = "sha256-Lu9f2Qou/nL/atAIdEgyEI9tLKkf2FNtUSLJ4d9dfgI=";
++    fetchSubmodules = true;
+   };
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HOME=$(mktemp -d)
+-    xvfb-run sh -e <<EOF
+-      ${projucer}/bin/Projucer --set-global-search-path linux defaultJuceModulePath ${projucer.src}/modules
+-      ${projucer}/bin/Projucer --resave BespokeSynth.jucer
+-    EOF
+-
+-    runHook postConfigure
+-  '';
+-  CFLAGS = "-I${vst-sdk}/VST2_SDK";
++  cmakeFlags = [
++    "-DBESPOKE_VST2_SDK_LOCATION=${vst-sdk}/VST2_SDK"
++    "-DCMAKE_BUILD_TYPE=${buildType}"
++  ];
+ 
+-  nativeBuildInputs = [ xvfb-run pkg-config python3 makeWrapper ];
++  nativeBuildInputs = [ python3 makeWrapper cmake pkg-config ninja ];
+ 
++  # List obtained in https://github.com/BespokeSynth/BespokeSynth/blob/main/azure-pipelines.yml
+   buildInputs = [
+-    libX11 libXrandr libXinerama libXext libXcursor freetype libGL
+-    ncurses libusb1
+-    alsa-lib libjack2
++    libX11
++    libXrandr
++    libXinerama
++    libXext
++    libXcursor
++    curl
++    gtk3
++    webkitgtk
++    freetype
++    libGL
++    libusb1
++    alsa-lib
++    libjack2
++    gnome.zenity
++    alsa-tools
++    libxcb
++    xcbutil
++    libxkbcommon
++    xcbutilkeysyms
++    xcb-util-cursor
++    pcre
++    mount
++    patchelf
+   ];
+ 
+-  preBuild = ''
+-    cd Builds/LinuxMakefile
+-  '';
+-  makeFlags = [ "CONFIG=${buildType}" ];
+-  enableParallelBuilding = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share/bespokesynth $out/share/applications $out/share/icons/hicolor/512x512/apps
+-    cp build/BespokeSynth $out/bin/
+-    cp -ar ../MacOSX/build/Release/resource $out/share/bespokesynth/
+-    wrapProgram $out/bin/BespokeSynth \
+-      --run "cd $out/share/bespokesynth"
+-
+-    mkdir -p $out/share/applications/ $out/share/icons/hicolor/512x512/apps/
+-    cp ../../bespoke_icon.png $out/share/icons/hicolor/512x512/apps/
+-    substitute ../../BespokeSynth.desktop $out/share/applications/BespokseSynth.desktop \
+-      --replace "/usr/bin/" ""
+-
+-    runHook postInstall
++  # Ensure zenity is available, or it won't be able to open new files.
++  # Ensure the python used for compilation is the same as the python used at run-time.
++  # jedi is also required for auto-completion.
++  postInstall = ''
++    wrapProgram $out/bin/BespokeSynth --prefix PATH : '${
++      lib.makeBinPath [
++        gnome.zenity
++        (python3.withPackages (ps: with ps; [ jedi ]))
++      ]
++    }'
+   '';
+ 
+   meta = with lib; {
+-    description = "Software modular synth with controllers support, scripting and VST";
++    description =
++      "Software modular synth with controllers support, scripting and VST";
+     homepage = "https://github.com/awwbees/BespokeSynth";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ astro ];
++    maintainers = with maintainers; [ astro tobiasBora ];
+     platforms = platforms.all;
+   };
+ }
