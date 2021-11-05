@@ -1,19 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Haskell: haskell.lib.composable init and switch
-Date: Fri, 05 Nov 2021 06:55:33 +0000
-Message-ID: <142940.c961665807@nixpkgs.nixlore.dev>
-In-Reply-To: <142940@nixpkgs.nixlore.dev>
-References: <142940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] haskellPackages: update stackage and hackage
+Date: Fri, 05 Nov 2021 09:49:19 +0000
+Message-ID: <142641.c961757712@nixpkgs.nixlore.dev>
+In-Reply-To: <142641@nixpkgs.nixlore.dev>
+References: <142641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142940#issuecomment-961665807
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641#issuecomment-961757712
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t think it’s so big an annoyance that breaking all backwards compat is justified, and maybe not even big enough to split the ecosystem even further? I don’t see any good way to solve this initial misdesign now that so much code depends on it :(
+> @rvl I've marked `hyper-haskell` as broken because it depends on an insecure version of electron in [316dee0](https://github.com/NixOS/nixpkgs/commit/316dee019773144e26dcf333cfe67638bca28577). Sorry for not giving you the normal full 7 days to respond to [#142641 (comment)](https://github.com/NixOS/nixpkgs/pull/142641#issuecomment-957358476).
 
-well, the previous functions are still available under `.lib`. I definitely prefer the case of having both sets in nixpkgs than just the old ones. In terms of eventually removing and replacing the old set (i.e. having haskell.lib = haskell.lib.composable) maybe that's something we can tackle down the line, or just leave forever. 
-
-I suppose I was definitely aiming for replacing the old set when putting the deprecation warning in, but I'd be very happy to compromise that away.
+Don't quite agree with that: Marking it as broken changes the error message in an inaccurate way: The package builds fine, but uses an insecure dependency and that should be communicated to the user. To get rid of the eval error, adding it to `dont-distribute-packages` should suffice.
