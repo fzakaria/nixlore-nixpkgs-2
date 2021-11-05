@@ -1,30 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/tests: register `kexec' test
-Date: Fri, 05 Nov 2021 10:31:11 +0000
-Message-ID: <144730.patch.6125e306bb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Merge pull request #143069 from figsoda/rust-features
+Date: Fri, 05 Nov 2021 10:31:12 +0000
+Message-ID: <144730.patch.e41d11edcb45@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/6125e306bb1aba758f22b569232f258f4a6e0613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/e41d11edcb458ccb6a6112ad19843112149631ec
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index b0623896a2da..9071430d1028 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -220,6 +220,7 @@ in
-   kerberos = handleTest ./kerberos/default.nix {};
-   kernel-generic = handleTest ./kernel-generic.nix {};
-   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
-+  kexec = handleTest ./kexec.nix {};
-   keycloak = discoverTests (import ./keycloak.nix);
-   keymap = handleTest ./keymap.nix {};
-   knot = handleTest ./knot.nix {};
+[nixlore: commit e41d11edcb458ccb6a6112ad19843112149631ec is a merge and has no patch of its own.]
