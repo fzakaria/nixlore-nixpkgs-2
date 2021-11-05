@@ -1,40 +1,64 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arrow-cpp: disable some potentially failing s3fs tests
-Date: Fri, 05 Nov 2021 21:27:19 +0000
-Message-ID: <144800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arrow-cpp: disable some potentially failing s3fs tests
+Date: Fri, 05 Nov 2021 21:27:20 +0000
+Message-ID: <144800.patch.14bec5887587@nixpkgs.nixlore.dev>
+In-Reply-To: <144800@nixpkgs.nixlore.dev>
+References: <144800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144800/commits/14bec588758712d7cc1c951bb0567a7b6d0e3589
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These tests can hang or fail, disable them when running arrow-cpp tests.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144800
-base-commit: cc8db4bc8157e7fb3e75632eef64eac82668b479
+ .../libraries/arrow-cpp/default.nix           | 32 +++++++++++++++++--
+ 1 file changed, 30 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index fbf84f34ca5c..2edfdc43f3f4 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -171,11 +171,39 @@ stdenv.mkDerivation rec {
+         "TestFilterKernelWithNumeric/7.CompareArrayAndFilterRandomNumeric"
+         "TestCompareKernel.PrimitiveRandomTests"
+       ] ++ lib.optionals enableS3 [
++        "S3OptionsTest.FromUri"
++        "S3RegionResolutionTest.NonExistentBucket"
+         "S3RegionResolutionTest.PublicBucket"
+         "S3RegionResolutionTest.RestrictedBucket"
+-        "S3RegionResolutionTest.NonExistentBucket"
+-        "S3OptionsTest.FromUri"
+         "TestMinioServer.Connect"
++        "TestS3FS.OpenOutputStreamBackgroundWrites"
++        "TestS3FS.OpenOutputStreamDestructorBackgroundWrites"
++        "TestS3FS.OpenOutputStreamDestructorSyncWrite"
++        "TestS3FS.OpenOutputStreamDestructorSyncWrites"
++        "TestS3FS.OpenOutputStreamMetadata"
++        "TestS3FS.OpenOutputStreamSyncWrites"
++        "TestS3FSGeneric.CopyFile"
++        "TestS3FSGeneric.CreateDir"
++        "TestS3FSGeneric.DeleteDir"
++        "TestS3FSGeneric.DeleteDirContents"
++        "TestS3FSGeneric.DeleteFile"
++        "TestS3FSGeneric.DeleteFiles"
++        "TestS3FSGeneric.DeleteRootDirContents"
++        "TestS3FSGeneric.GetFileInfo"
++        "TestS3FSGeneric.GetFileInfoAsync"
++        "TestS3FSGeneric.GetFileInfoGenerator"
++        "TestS3FSGeneric.GetFileInfoSelector"
++        "TestS3FSGeneric.GetFileInfoSelectorWithRecursion"
++        "TestS3FSGeneric.GetFileInfoVector"
++        "TestS3FSGeneric.MoveFile"
++        "TestS3FSGeneric.OpenInputFile"
++        "TestS3FSGeneric.OpenInputFileAsync"
++        "TestS3FSGeneric.OpenInputFileWithFileInfo"
++        "TestS3FSGeneric.OpenInputStream"
++        "TestS3FSGeneric.OpenInputStreamAsync"
++        "TestS3FSGeneric.OpenInputStreamWithFileInfo"
++        "TestS3FSGeneric.OpenOutputStream"
++        "TestS3FSGeneric.SpecialChars"
+       ];
+     in
+     lib.optionalString doInstallCheck "-${builtins.concatStringsSep ":" filteredTests}";
