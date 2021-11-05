@@ -1,15 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmedcon: 0.21.0 -> 0.21.2, fix meta.platforms
-Date: Fri, 05 Nov 2021 14:35:27 +0000
-Message-ID: <144751.merged.1636122927@nixpkgs.nixlore.dev>
-In-Reply-To: <144751@nixpkgs.nixlore.dev>
-References: <144751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
+Date: Fri, 05 Nov 2021 14:41:14 +0000
+Message-ID: <144749.rc743720312@nixpkgs.nixlore.dev>
+In-Reply-To: <144749.rc743696724@nixpkgs.nixlore.dev>
+References: <144749@nixpkgs.nixlore.dev> <144749.rc743696724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144751
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#discussion_r743720312
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f0a7ebfb44a9d20b9f97799b558ad8a07dcf2d.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -986,7 +986,18 @@ patchPhase() {
+>  
+>  
+>  fixLibtool() {
+> -    sed -i -e 's^eval sys_lib_.*search_path=.*^^' "$1"
+> +    local search_path
+> +    for flag in $NIX_LDFLAGS; do
+
+Right, the question then becomes: Are there other search paths (for `build` and `target`, maybe) we should take care of as well?
