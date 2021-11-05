@@ -1,41 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
-Date: Fri, 05 Nov 2021 22:43:56 +0000
-Message-ID: <144809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.parfive: disable on older Python releases
+Date: Fri, 05 Nov 2021 22:43:57 +0000
+Message-ID: <144809.patch.2f5a4daf0c83@nixpkgs.nixlore.dev>
+In-Reply-To: <144809@nixpkgs.nixlore.dev>
+References: <144809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809/commits/2f5a4daf0c830380a54d9d35da4f79f20b5f9794
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build (https://hydra.nixos.org/build/157341574) and switch to `pytestCheckHook`.
-
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144809
-base-commit: d2c613620d7676d51a030edbc67cc39683a7867b
+ .../python-modules/parfive/default.nix        | 33 +++++++++++--------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parfive/default.nix b/pkgs/development/python-modules/parfive/default.nix
+index 25a8b6eecb08..822ae2113b2a 100644
+--- a/pkgs/development/python-modules/parfive/default.nix
++++ b/pkgs/development/python-modules/parfive/default.nix
+@@ -1,20 +1,24 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, setuptools-scm
++, aiofiles
+ , aioftp
+ , aiohttp
+-, tqdm
+-, aiofiles
+-, pytestCheckHook
++, buildPythonPackage
++, fetchPypi
++, pytest-asyncio
+ , pytest-localserver
+ , pytest-socket
+-, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, setuptools-scm
++, tqdm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "parfive";
+   version = "1.5.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -26,13 +30,9 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    tqdm
+-    aiohttp
+     aioftp
+-  ];
+-
+-  pythonImportsCheck = [
+-    "parfive"
++    aiohttp
++    tqdm
+   ];
+ 
+   checkInputs = [
+@@ -44,15 +44,20 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # Requires network access
+     "test_ftp"
+     "test_ftp_pasv_command"
+     "test_ftp_http"
+   ];
+ 
++  pythonImportsCheck = [
++    "parfive"
++  ];
++
+   meta = with lib; {
+     description = "A HTTP and FTP parallel file downloader";
+     homepage = "https://parfive.readthedocs.io/";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
