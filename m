@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: unstable-2021-09-03 -> unstable-2021-09-21
-Date: Thu, 04 Nov 2021 23:08:02 +0000
-Message-ID: <139111.merged.1636067282@nixpkgs.nixlore.dev>
-In-Reply-To: <139111@nixpkgs.nixlore.dev>
-References: <139111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia: fix egl-wayland loading
+Date: Fri, 05 Nov 2021 06:03:45 +0000
+Message-ID: <139354.r798519439@nixpkgs.nixlore.dev>
+In-Reply-To: <139354@nixpkgs.nixlore.dev>
+References: <139354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139111
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139354#pullrequestreview-798519439
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35198551c9d475831ff63a894598f6f3e9ff7d5e.
+Approved.
+
+Reviewed-by: mvnetbiz <mvnetbiz@users.noreply.github.com>
