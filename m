@@ -1,44 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.connmanMinimal: fix build with Alpine patch
-Date: Fri, 05 Nov 2021 14:56:37 +0000
-Message-ID: <144754.patch.02a01828c58c@nixpkgs.nixlore.dev>
-In-Reply-To: <144754@nixpkgs.nixlore.dev>
-References: <144754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami-client-gnome: unset CLUTTER_BACKEND
+Date: Fri, 05 Nov 2021 14:59:31 +0000
+Message-ID: <144746.r798996864@nixpkgs.nixlore.dev>
+In-Reply-To: <144746@nixpkgs.nixlore.dev>
+References: <144746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144754/commits/02a01828c58cec2e2f0e66116abc330b94a26ed4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144746#pullrequestreview-798996864
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/connman/connman.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/tools/networking/connman/connman.nix b/pkgs/tools/networking/connman/connman.nix
-index 311fffb40874..c92cceeabc6f 100644
---- a/pkgs/tools/networking/connman/connman.nix
-+++ b/pkgs/tools/networking/connman/connman.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchurl
-+, fetchpatch
- , pkg-config
- , file
- , glib
-@@ -61,6 +62,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-GleufOI0qjoXRKrDvlwhIdmNzpmUQO+KucxO39XtyxI=";
-   };
- 
-+  patches = lib.optionals stdenv.hostPlatform.isMusl [
-+    # Fix Musl build by avoiding a Glibc-only API.
-+    (fetchpatch {
-+      url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
-+      sha256 = "1kg2nml7pdxc82h5hgsa3npvzdxy4d2jpz2f93pa97if868i8d43";
-+    })
-+  ];
-+
-   buildInputs = [
-     glib
-     dbus
+Reviewed-by: linsui <linsui@users.noreply.github.com>
