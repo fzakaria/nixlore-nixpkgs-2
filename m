@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Fri, 05 Nov 2021 00:05:19 +0000
-Message-ID: <142602.c961525390@nixpkgs.nixlore.dev>
-In-Reply-To: <142602@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] haskellPackages: update stackage and hackage
+Date: Fri, 05 Nov 2021 04:47:32 +0000
+Message-ID: <142641.c961625132@nixpkgs.nixlore.dev>
+In-Reply-To: <142641@nixpkgs.nixlore.dev>
+References: <142641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-961525390
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641#issuecomment-961625132
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc i can't repro the ofborg-eval-list-tests failure locally https://gist.github.com/GrahamcOfBorg/daf26c3626990211095411d106e3c9b9
+I'm going to go ahead and merge this in.  Like sternenseemann said, the 9.2.1 stuff doesn't appear to be fixed upstream yet, and the OSX errors appear to also be happening on `master`, so not really something we can fix.
