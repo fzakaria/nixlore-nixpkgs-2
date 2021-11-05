@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.intake: disable flaky darwin test
-Date: Fri, 05 Nov 2021 20:11:32 +0000
-Message-ID: <144698.c962190288@nixpkgs.nixlore.dev>
-In-Reply-To: <144698@nixpkgs.nixlore.dev>
-References: <144698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: add desktop item
+Date: Fri, 05 Nov 2021 20:14:42 +0000
+Message-ID: <144783.merged.1636143282@nixpkgs.nixlore.dev>
+In-Reply-To: <144783@nixpkgs.nixlore.dev>
+References: <144783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144698#issuecomment-962190288
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144783
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, also disabled test_flatten_flag (uses local networking) and TestServerV1Source.test_idle_timer (timing-based). I kept the test_second_load_timestamp enabled on 10.13+ since it should be reliable there, but can unconditionally disable it too if that would be simpler.
+Merged into master as 89ec86651b8ed0d472b636c2d62022982cf79048.
