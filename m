@@ -1,66 +1,74 @@
 From: "marius david" <mariusdavid@laposte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] recastnavigation: init at 2021-03-05
-Date: Fri, 05 Nov 2021 21:01:59 +0000
-Message-ID: <144798.patch.5641c103cd11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] collada-dom: init at rdiankov-2020-01-03
+Date: Fri, 05 Nov 2021 21:02:00 +0000
+Message-ID: <144798.patch.0d7268648eae@nixpkgs.nixlore.dev>
 In-Reply-To: <144798@nixpkgs.nixlore.dev>
 References: <144798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144798/commits/5641c103cd1146833e7608e4422e8b7a9e76abaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144798/commits/0d7268648eae7fbb9d05a2c76c893e84a6a0116d
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/recastnavigation/default.nix    | 27 +++++++++++++++++++
+ .../libraries/collada-dom/default.nix         | 35 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/recastnavigation/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/collada-dom/default.nix
 
-diff --git a/pkgs/development/libraries/recastnavigation/default.nix b/pkgs/development/libraries/recastnavigation/default.nix
+diff --git a/pkgs/development/libraries/collada-dom/default.nix b/pkgs/development/libraries/collada-dom/default.nix
 new file mode 100644
-index 000000000000..d39d1a713219
+index 000000000000..1cb5c4853969
 --- /dev/null
-+++ b/pkgs/development/libraries/recastnavigation/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, libGL, SDL2, libGLU }:
++++ b/pkgs/development/libraries/collada-dom/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, lib, fetchFromGitHub, cmake, boost, libxml2, minizip, readline }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "recastai";
-+  # use latest revision for the CMake build process and OpenMW
-+  # OpenMW use e75adf86f91eb3082220085e42dda62679f9a3ea
-+  version = "unstable-2021-03-05";
++stdenv.mkDerivation {
++  pname = "collada-dom";
++  version = "unstable-2020-01-03";
 +
 +  src = fetchFromGitHub {
-+    owner = "recastnavigation";
-+    repo = "recastnavigation";
-+    rev = "c5cbd53024c8a9d8d097a4371215e3342d2fdc87";
-+    sha256 = "sha256-QP3lMMFR6fiKQTksAkRL6X9yaoVz2xt4QSIP9g6piww=";
++    owner = "rdiankov";
++    repo = "collada-dom";
++    rev = "c1e20b7d6ff806237030fe82f126cb86d661f063";
++    sha256 = "sha256-A1ne/D6S0shwCzb9spd1MoSt/238HWA8dvgd+DC9cXc=";
 +  };
++
++  postInstall = ''
++    chmod +w -R $out
++    ln -s $out/include/*/* $out/include
++  '';
 +
 +  nativeBuildInputs = [ cmake ];
 +
-+  buildInputs = [ libGL SDL2 libGLU ];
++  buildInputs = [
++    boost
++    libxml2
++    minizip
++    readline
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/recastnavigation/recastnavigation";
-+    description = "Navigation-mesh Toolset for Games";
-+    license = licenses.zlib;
++    description = "Lightweight version of collada-dom, with only the parser.";
++    homepage = "https://github.com/rdiankov/collada-dom";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ marius851000 ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca55821a01eb..3663ebf41a16 100644
+index 3663ebf41a16..26cfd72ec40e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19200,6 +19200,8 @@ with pkgs;
+@@ -15818,6 +15818,8 @@ with pkgs;
  
-   readosm = callPackage ../development/libraries/readosm { };
+   cointop = callPackage ../applications/misc/cointop { };
  
-+  recastnavigation = callPackage ../development/libraries/recastnavigation { };
++  collada-dom = callPackage ../development/libraries/collada-dom { };
 +
-   rinutils = callPackage ../development/libraries/rinutils { };
+   cog = callPackage ../development/web/cog { };
  
-   kissfft = callPackage ../development/libraries/kissfft { };
+   cosmopolitan = callPackage ../development/libraries/cosmopolitan { };
