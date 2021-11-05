@@ -1,42 +1,20 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selene: 0.14.0 -> 0.15.0
-Date: Fri, 05 Nov 2021 12:19:26 +0000
-Message-ID: <144740.patch.9876a8bc4b23@nixpkgs.nixlore.dev>
-In-Reply-To: <144740@nixpkgs.nixlore.dev>
-References: <144740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tern: add packageurl dependency
+Date: Fri, 05 Nov 2021 12:21:37 +0000
+Message-ID: <144739.c961851167@nixpkgs.nixlore.dev>
+In-Reply-To: <144739@nixpkgs.nixlore.dev>
+References: <144739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144740/commits/9876a8bc4b23e2fbb8fe11707f7de56ac0a39829
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144739#issuecomment-961851167
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/selene/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/selene/default.nix b/pkgs/development/tools/selene/default.nix
-index 810eee56cd19..2f6e731ea332 100644
---- a/pkgs/development/tools/selene/default.nix
-+++ b/pkgs/development/tools/selene/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "selene";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "kampfkarren";
-     repo = pname;
-     rev = version;
--    sha256 = "0c228aakwf679wyxir0jwry3khv7phlaf77w675gn1wr4fxdg5gr";
-+    sha256 = "sha256-tA1exZ97N2tAagAljt+MOSGh6objOiqbZXUaBZ62Sls=";
-   };
- 
--  cargoSha256 = "sha256-5GODuqjVo3b1SzRgXVBIKec2tSS335EAUAmRlcpbClE=";
-+  cargoSha256 = "sha256-4vCKiTWwnibNK6/S1GOYRurgm2Aq1e9o4rAmp0hqGeA=";
- 
-   nativeBuildInputs = lib.optional robloxSupport pkg-config;
- 
+  2 packages built:
+
+- python38Packages.tern
+- python39Packages.tern
