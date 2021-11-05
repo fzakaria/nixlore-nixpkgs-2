@@ -1,40 +1,33 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-deadlinks: fix darwin and aarch64-linux test failures
-Date: Fri, 05 Nov 2021 00:08:51 +0000
-Message-ID: <144676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-deadlinks: fix darwin and aarch64-linux test failures
+Date: Fri, 05 Nov 2021 00:08:52 +0000
+Message-ID: <144676.patch.dba1880435bc@nixpkgs.nixlore.dev>
+In-Reply-To: <144676@nixpkgs.nixlore.dev>
+References: <144676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144676/commits/dba1880435bc89da344342fe9a35741eece2d411
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144676
-base-commit: 8aba57cfc977d2fc4a2a1764aa26d6fc8f279267
+ pkgs/development/tools/rust/cargo-deadlinks/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-deadlinks/default.nix b/pkgs/development/tools/rust/cargo-deadlinks/default.nix
+index a7c1b885a6e4..446f3cec37d9 100644
+--- a/pkgs/development/tools/rust/cargo-deadlinks/default.nix
++++ b/pkgs/development/tools/rust/cargo-deadlinks/default.nix
+@@ -16,7 +16,9 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # uses internet
+     "--skip non_existent_http_link --skip working_http_check"
+-  ];
++  ] ++ lib.optional (stdenv.hostPlatform.system != "x86_64-linux")
++    # assumes the target is x86_64-unknown-linux-gnu
++    "--skip simple_project::it_checks_okay_project_correctly";
+ 
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
