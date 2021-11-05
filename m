@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Fri, 05 Nov 2021 14:30:09 +0000
-Message-ID: <141650.rc743710867@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 14:31:09 +0000
+Message-ID: <141650.rc743711718@nixpkgs.nixlore.dev>
 In-Reply-To: <141650.rc742955929@nixpkgs.nixlore.dev>
 References: <141650@nixpkgs.nixlore.dev> <141650.rc742955929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743710867
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743711718
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            cfg.extraCommandLine
 > +          ])}";
 
-`script` is an actual shell script, which means we can use `escapeShellArgs` to format arguments for it. `ExecStart` is not and has different escaping rules; using `script` when lots of escaping is involved just feels cleaner and more straightforward.
+Ah ok, I'll sort that now
