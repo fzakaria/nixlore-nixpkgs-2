@@ -1,25 +1,29 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vmware-guest: fix headless option
-Date: Fri, 05 Nov 2021 12:49:07 +0000
-Message-ID: <142408.rc743632589@nixpkgs.nixlore.dev>
-In-Reply-To: <142408.rc743325360@nixpkgs.nixlore.dev>
-References: <142408@nixpkgs.nixlore.dev> <142408.rc743325360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] eclipses.plugins: Add Apache ivyde, iyvderv, ivyant and ivy plugins
+Date: Fri, 05 Nov 2021 13:08:37 +0000
+Message-ID: <142407.rc743646106@nixpkgs.nixlore.dev>
+In-Reply-To: <142407.rc740487680@nixpkgs.nixlore.dev>
+References: <142407@nixpkgs.nixlore.dev> <142407.rc740487680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142408#discussion_r743632589
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142407#discussion_r743646106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -38,7 +38,7 @@ in
->        };
->  
->      # Mount the vmblock for drag-and-drop and copy-and-paste.
-> -    systemd.mounts = [
-> +    systemd.mounts = mkIf (!cfg.headless) [
+> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+> @@ -639,4 +639,92 @@ rec {
+> [...]
+> +      sha1 = "0c80c2e228a07f18efab1c56ea026448eda70c06";
+> +    };
+> +
+> +    meta = with lib; {
+> +      homepage = "https://ant.apache.org/ivy/ivyde/index.html";
+> +      description = "A plugin which integrates Apache Ivy's dependency management";
+> +      license = licenses.asl20;
+> +      platforms = platforms.all;
 
-Oh, I did not realize that my commit message was inaccurate.
+> Btw. many other plugins also haven't a maintainer and some of them didn't work anymore. Should they be removed?
 
-Thanks!
+If there is an update that makes them work again they should be updated but if upstream no longer develops them and there are no fixes we can drop them.
