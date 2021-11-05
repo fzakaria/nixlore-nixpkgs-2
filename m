@@ -1,15 +1,19 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.applet-window-buttons: 0.9.0 -> 0.10.1
-Date: Fri, 05 Nov 2021 22:35:08 +0000
-Message-ID: <144803.merged.1636151708@nixpkgs.nixlore.dev>
-In-Reply-To: <144803@nixpkgs.nixlore.dev>
-References: <144803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: disable LTO on i686
+Date: Fri, 05 Nov 2021 22:36:08 +0000
+Message-ID: <144778.r799367435@nixpkgs.nixlore.dev>
+In-Reply-To: <144778@nixpkgs.nixlore.dev>
+References: <144778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144778#pullrequestreview-799367435
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06c89cbdce52db87ad9452c6f0540c99cad7d450.
+Approved.
+
+Builds for me, nixos x86_64 & `pkgsi686Linux`
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
