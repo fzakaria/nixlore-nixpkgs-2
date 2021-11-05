@@ -1,17 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
-Date: Fri, 05 Nov 2021 23:17:46 +0000
-Message-ID: <144809.c962274066@nixpkgs.nixlore.dev>
-In-Reply-To: <144809@nixpkgs.nixlore.dev>
-References: <144809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
+Date: Fri, 05 Nov 2021 23:20:40 +0000
+Message-ID: <144692.r799382012@nixpkgs.nixlore.dev>
+In-Reply-To: <144692@nixpkgs.nixlore.dev>
+References: <144692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809#issuecomment-962274066
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692#pullrequestreview-799382012
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this PR is kinda of a duplicate of https://github.com/NixOS/nixpkgs/pull/144276/files#diff-32d02ba7938a194e298270641fb92515a88c1a17bd78ee483d3afe56b804d467R43.
+Approved.
 
-Yes, there is some overlap.
+Result of `nixpkgs-review pr 144692` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-spellcheck
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
