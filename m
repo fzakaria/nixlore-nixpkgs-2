@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: shutter: segfaults on start
-Date: Fri, 05 Nov 2021 18:00:48 +0000
-Message-ID: <144448.c962103310@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 18:02:33 +0000
+Message-ID: <144448.c962104540@nixpkgs.nixlore.dev>
 In-Reply-To: <144448@nixpkgs.nixlore.dev>
 References: <144448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144448#issuecomment-962103310
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144448#issuecomment-962104540
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> works fine on i3 at `21.11pre325200.38d21595b8f`. are you running on wayland?
-
-Yes, running under Wayland and `sway`, with multiple screens (most of the time).
+the shutter before i updated it didn't support taking screenshots with wayland anyways. now it does but only the whole screen
