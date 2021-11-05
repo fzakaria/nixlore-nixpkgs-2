@@ -1,44 +1,31 @@
-From: "seiflotfy" <seiflotfy@users.noreply.github.com>
+From: "Seif Lotfy" <seif.lotfy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add repobeats to README.md
-Date: Fri, 05 Nov 2021 10:17:02 +0000
-Message-ID: <144727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add repobeats to README.md
+Date: Fri, 05 Nov 2021 10:17:03 +0000
+Message-ID: <144727.patch.4eecd2411e68@nixpkgs.nixlore.dev>
+In-Reply-To: <144727@nixpkgs.nixlore.dev>
+References: <144727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144727/commits/4eecd2411e681191aebbc6ebf9b38c5429fdb047
 X-GitHub-Login: seiflotfy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add some extra eye candy with insights for repo from repobeats.axiom.co
-
-This is how it would look like
-
-https://user-images.githubusercontent.com/117837/140495140-9bcafa29-a0f6-4def-bb03-f1824da7c17e.png
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144727
-base-commit: 1e582f8a30bf948b53e3d5a9481a67d444b7f473
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/README.md b/README.md
+index c8aef8515749..bc7323de6b60 100644
+--- a/README.md
++++ b/README.md
+@@ -7,6 +7,8 @@
+   <a href="https://opencollective.com/nixos"><img src="https://opencollective.com/nixos/tiers/supporter/badge.svg?label=Supporter&color=brightgreen" alt="Open Collective supporters" /></a>
+ </p>
+ 
++![Alt](https://repobeats.axiom.co/api/embed/f917a77cbbdeee19b87fa1f2f932895d1df18b55.svg "Repobeats analytics")
++
+ [Nixpkgs](https://github.com/nixos/nixpkgs) is a collection of over
+ 80,000 software packages that can be installed with the
+ [Nix](https://nixos.org/nix/) package manager. It also implements
