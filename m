@@ -1,56 +1,72 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libcxml: init at 0.17.2
-Date: Fri, 05 Nov 2021 00:58:12 +0000
-Message-ID: <144680.patch.295ce081ffcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] libdcp: init at unstable-20220116
+Date: Fri, 05 Nov 2021 00:58:13 +0000
+Message-ID: <144680.patch.92af91bdab82@nixpkgs.nixlore.dev>
 In-Reply-To: <144680@nixpkgs.nixlore.dev>
 References: <144680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144680/commits/295ce081ffccc9ceb50c2fdc07d3da34519d5567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144680/commits/92af91bdab82277bb4213d13e3151da32b3eb1e7
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libcxml/default.nix | 59 +++++++++++++++++++
+ pkgs/development/libraries/libdcp/default.nix | 92 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/libraries/libcxml/default.nix
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/libraries/libdcp/default.nix
 
-diff --git a/pkgs/development/libraries/libcxml/default.nix b/pkgs/development/libraries/libcxml/default.nix
+diff --git a/pkgs/development/libraries/libdcp/default.nix b/pkgs/development/libraries/libdcp/default.nix
 new file mode 100644
-index 000000000000..f549551ed153
+index 000000000000..832e5f6ae27e
 --- /dev/null
-+++ b/pkgs/development/libraries/libcxml/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/libraries/libdcp/default.nix
+@@ -0,0 +1,92 @@
 +{ lib
 +, stdenv
-+, fetchurl
++, fetchFromGitHub
 +, fetchpatch
 +, wafHook
 +, python3
 +, pkg-config
++, openssl
 +, boost
 +, libxmlxx
-+, glibmm
++, xmlsec
++, libxslt
++, graphicsmagick
++, libsndfile
++, openjpeg
++, asdcplib-carl
++, libcxml
++, xercesc
++, libtool
++, libsigcxx
++, llvmPackages
 +}:
 +
++let
++  openjpeg-patched = openjpeg.overrideAttrs (origAttrs: {
++    patches = (origAttrs.patches or [ ]) ++ [
++      (fetchpatch {
++        url = "https://github.com/cth103/openjpeg/commit/a1403c2e2e71c6252d97abf9ddca421ce925d456.patch";
++        sha256 = "1vc77rnw6yc3drksp6wzii9lw3jg0ykjw446s90ym2h52mhjr45x";
++      })
++    ];
++  });
++in
 +stdenv.mkDerivation rec {
-+  pname = "libcxml";
-+  version = "0.17.2";
++  pname = "libdcp";
++  version = "unstable-20220116";
 +
-+  src = fetchurl {
-+    url = "https://carlh.net/downloads/libcxml/libcxml-${version}.tar.bz2";
-+    sha256 = "0zbl8msz7wvrnjvki1qj02dljj6g038yz7f707bm2cyazj2sn0d9";
++  src = fetchFromGitHub {
++    owner = "cth103";
++    repo = "libdcp";
++    rev = "81c6fcba23f5c037f52c3324f4134e81d4f5d5c6";
++    sha256 = "1ay89xb99p5f74k9w8k9bil26a11vwyy1ap7jgv7mbgchdq0dy2l";
 +  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/cth103/libcxml/pull/3/commits/dd0ca672a261d3e1d78e8d5cc5382c2e8df75a4e.patch";
-+      sha256 = "0ki2nw4q84w8pabfifbqz9z7v5wsd4wvza7x6pppk97giji2960k";
-+    })
-+  ];
 +
 +  postPatch = ''
 +    substituteInPlace wscript \
@@ -58,17 +74,34 @@ index 000000000000..f549551ed153
 +      --replace "last_version = " "last_version = 'v${version}' #"
 +  '';
 +
++  wafConfigureFlags = [
++    # Tests require private non-distributable data.
++    "--disable-tests"
++    "--disable-benchmarks"
++
++    "--enable-openmp"
++  ];
++
 +  enableParallelBuilding = true;
 +
 +  propagatedBuildInputs = [
++    asdcplib-carl
++    openssl
++    xercesc
++    xmlsec
 +    libxmlxx
-+    glibmm
++    libsigcxx
++    libxslt
 +  ];
 +
 +  buildInputs = [
 +    boost
-+    libxmlxx
-+  ];
++    graphicsmagick
++    libsndfile
++    openjpeg-patched
++    libcxml
++    libtool
++  ] ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 +
 +  nativeBuildInputs = [
 +    wafHook
@@ -77,22 +110,22 @@ index 000000000000..f549551ed153
 +  ];
 +
 +  meta = with lib; {
-+    description = "A slightly tidier C++ API for parsing XML.";
-+    homepage = "https://carlh.net/libcxml";
++    description = "Library to read and write Digital Cinema Packages using JPEG2000 and PCM data, including KDMs";
++    homepage = "https://carlh.net/libdcp";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ lukegb ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 155daca5916d..e7d99eb8c236 100644
+index e7d99eb8c236..e838fad5b17b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17607,6 +17607,8 @@ with pkgs;
+@@ -17638,6 +17638,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
  
-   libcutl = callPackage ../development/libraries/libcutl { };
- 
-+  libcxml = callPackage ../development/libraries/libcxml { };
++  libdcp = callPackage ../development/libraries/libdcp { };
 +
-   libdaemon = callPackage ../development/libraries/libdaemon { };
+   libde265 = callPackage ../development/libraries/libde265 {};
  
-   libdap = callPackage ../development/libraries/libdap { };
+   libdeflate = callPackage ../development/libraries/libdeflate { };
