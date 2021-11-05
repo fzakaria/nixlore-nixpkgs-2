@@ -1,57 +1,42 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thonny: add desktop item
-Date: Fri, 05 Nov 2021 19:32:08 +0000
-Message-ID: <144783.patch.19de3a7c5bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <144783@nixpkgs.nixlore.dev>
-References: <144783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.subprocess-tee: test_molecule disabled
+Date: Fri, 05 Nov 2021 19:33:36 +0000
+Message-ID: <144784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144783/commits/19de3a7c5bbc6e12edcebc6d27d46be8a41c561d
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144784
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/thonny/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
-index fb5cb4b8e4c1..20d25bb616ff 100644
---- a/pkgs/applications/editors/thonny/default.nix
-+++ b/pkgs/applications/editors/thonny/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3 }:
-+{ lib, fetchFromGitHub, python3, makeDesktopItem, copyDesktopItems }:
- 
- with python3.pkgs;
- 
-@@ -13,6 +13,17 @@ buildPythonApplication rec {
-     sha256 = "13l8blq7y6p7a235x2lfiqml1bd4ba2brm3vfvs8wasjh3fvm9g5";
-   };
- 
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
-+  desktopItems = [ (makeDesktopItem {
-+    name = "Thonny";
-+    exec = "thonny";
-+    icon = "thonny";
-+    desktopName = "Thonny";
-+    comment     = "Python IDE for beginners";
-+    categories  = "Development;IDE";
-+  }) ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     jedi
-     pyserial
-@@ -34,6 +45,10 @@ buildPythonApplication rec {
-        --prefix PYTHONPATH : $PYTHONPATH:$(toPythonPath ${python3.pkgs.jedi})
-   '';
- 
-+  postInstall = ''
-+    install -Dm644 ./packaging/icons/thonny-48x48.png $out/share/icons/hicolor/48x48/apps/thonny.png
-+  '';
-+
-   # Tests need a DISPLAY
-   doCheck = false;
- 
+ZHF: #144627
+
+Looks like `molecule` depends on `subprocess-tee` and tests in `subprocess-tee` depend on `molecule`. Looks like cyclic dependency.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144784
+base-commit: 6f6f476bd68225f7e6d079c0cb996363e91c282c
