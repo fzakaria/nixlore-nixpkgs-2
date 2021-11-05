@@ -1,62 +1,41 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-aggregator: 1.8.1 -> 2.10, fixes build
-Date: Fri, 05 Nov 2021 22:43:18 +0000
-Message-ID: <144808.patch.039e37580aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <144808@nixpkgs.nixlore.dev>
-References: <144808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.parfive: switch to pytestCheckHook
+Date: Fri, 05 Nov 2021 22:43:56 +0000
+Message-ID: <144809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144808/commits/039e37580aa9e64424028d0c943697b343149f9b
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/git-aggregator/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/157341574) and switch to `pytestCheckHook`.
 
-diff --git a/pkgs/development/tools/git-aggregator/default.nix b/pkgs/development/tools/git-aggregator/default.nix
-index a6599c667c86..9b2465366f67 100644
---- a/pkgs/development/tools/git-aggregator/default.nix
-+++ b/pkgs/development/tools/git-aggregator/default.nix
-@@ -1,17 +1,18 @@
--{ git, lib, python3Packages }:
-+{ lib, git, python3Packages }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "git-aggregator";
--  version = "1.8.1";
-+  version = "2.1.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    hash = "sha256-LLsyhyhPmOOvPzwEEJwkhrDfBMFueA7kuDlnrqwr08k=";
-+    sha256 = "sha256-79xNPzYP1j71sU5wZM5e2xTqQExqQEdxXPxbk4T/Scw=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
-     setuptools-scm
-   ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     argcomplete
-     colorama
-@@ -25,13 +26,15 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   preCheck = ''
--    export HOME=`mktemp -d`
-+    export HOME="$(mktemp -d)"
-     git config --global user.name John
-     git config --global user.email john@localhost
-+    git config --global init.defaultBranch master
-+    git config --global pull.rebase false
-   '';
- 
-   meta = with lib; {
--    description = "Manage the aggregation of git branches from different remotes to build a consolidated one.";
-+    description = "Manage the aggregation of git branches from different remotes to build a consolidated one";
-     homepage = "https://github.com/acsone/git-aggregator";
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ lourkeur ];
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144809
+base-commit: d2c613620d7676d51a030edbc67cc39683a7867b
