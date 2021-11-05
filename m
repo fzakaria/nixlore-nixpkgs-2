@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-emoji-blob-bin: 2019-06-14-Emoji-12 -> 14.0.1
-Date: Thu, 04 Nov 2021 23:59:06 +0000
-Message-ID: <144550.merged.1636070346@nixpkgs.nixlore.dev>
-In-Reply-To: <144550@nixpkgs.nixlore.dev>
-References: <144550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sunpy: upgrade and fix build
+Date: Fri, 05 Nov 2021 00:57:32 +0000
+Message-ID: <144276.c961546459@nixpkgs.nixlore.dev>
+In-Reply-To: <144276@nixpkgs.nixlore.dev>
+References: <144276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144550
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144276#issuecomment-961546459
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aba57cfc977d2fc4a2a1764aa26d6fc8f279267.
+:+1: Same results on macos 10.15. `spectral-cube` the only failure.
