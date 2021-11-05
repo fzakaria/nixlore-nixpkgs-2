@@ -1,17 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] haskellPackages: update stackage and hackage
-Date: Fri, 05 Nov 2021 09:49:19 +0000
-Message-ID: <142641.c961757712@nixpkgs.nixlore.dev>
-In-Reply-To: <142641@nixpkgs.nixlore.dev>
-References: <142641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haskell: haskell.lib.composable init and switch
+Date: Fri, 05 Nov 2021 09:51:34 +0000
+Message-ID: <142940.r798681507@nixpkgs.nixlore.dev>
+In-Reply-To: <142940@nixpkgs.nixlore.dev>
+References: <142940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142641#issuecomment-961757712
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142940#pullrequestreview-798681507
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rvl I've marked `hyper-haskell` as broken because it depends on an insecure version of electron in [316dee0](https://github.com/NixOS/nixpkgs/commit/316dee019773144e26dcf333cfe67638bca28577). Sorry for not giving you the normal full 7 days to respond to [#142641 (comment)](https://github.com/NixOS/nixpkgs/pull/142641#issuecomment-957358476).
+Changes requested.
 
-Don't quite agree with that: Marking it as broken changes the error message in an inaccurate way: The package builds fine, but uses an insecure dependency and that should be communicated to the user. To get rid of the eval error, adding it to `dont-distribute-packages` should suffice.
+I’m okay with the change in general, but I have some changes I would like to see:
+
+* don’t deprecate the old module functions
+* call it `.compose` instead of `composable` (just less typing and same content)
+* Define everything in `compose` in terms of the old definitions, don’t duplicate any implementation as it does right now (single source of truth). 
+* Maybe add some documentation to the non-compose module header and the nixpkgs haskell documentation that `compose` is preferred.
+
+Other than that I’m looking forward to using these functions in the future.
