@@ -1,15 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glog: 0.4.0 -> 0.5.0, also enable tests
-Date: Fri, 05 Nov 2021 23:36:42 +0000
-Message-ID: <144561.merged.1636155402@nixpkgs.nixlore.dev>
-In-Reply-To: <144561@nixpkgs.nixlore.dev>
-References: <144561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
+Date: Fri, 05 Nov 2021 23:38:26 +0000
+Message-ID: <144692.c962280195@nixpkgs.nixlore.dev>
+In-Reply-To: <144692@nixpkgs.nixlore.dev>
+References: <144692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144561
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692#issuecomment-962280195
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b79047331e07e16bb7f9e512f88f7dde8ee3bf82.
+> Did anyone build it on macOS 12.0.1? I have sandboxing disabled as well
+
+Huh... This maybe the issue. However, AFAIK, more recent macOS versions (11.0, 12.0) still have some more deep problems in nixpkgs (for example, we use a very old version of Clang and Xcode).
+
+Still, again AFAIK, as long Hydra builds successfully you can use the binaries from the cache even if you're using a newer macOS version. Since Hydra should be using an older version of macOS, I think it is fine.
