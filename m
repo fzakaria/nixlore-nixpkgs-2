@@ -1,60 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.total-connect-client: 2021.8.3 -> 2021.11.2
-Date: Fri, 05 Nov 2021 21:38:53 +0000
-Message-ID: <144801.patch.177d2766d633@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.aioguardian: 2021.10.0 -> 2021.11.0
+Date: Fri, 05 Nov 2021 21:38:54 +0000
+Message-ID: <144801.patch.29355883f7f9@nixpkgs.nixlore.dev>
 In-Reply-To: <144801@nixpkgs.nixlore.dev>
 References: <144801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144801/commits/177d2766d633a98fca984ea4737b9761673ed499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144801/commits/29355883f7f97ba2204dcd5ec72e98f71058a3b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../total-connect-client/default.nix               | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/aioguardian/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/total-connect-client/default.nix b/pkgs/development/python-modules/total-connect-client/default.nix
-index 4463b9fcc9f3..fea974adfdee 100644
---- a/pkgs/development/python-modules/total-connect-client/default.nix
-+++ b/pkgs/development/python-modules/total-connect-client/default.nix
-@@ -1,19 +1,23 @@
- { lib
+diff --git a/pkgs/development/python-modules/aioguardian/default.nix b/pkgs/development/python-modules/aioguardian/default.nix
+index 08b1a1402dd9..cfad5472d868 100644
+--- a/pkgs/development/python-modules/aioguardian/default.nix
++++ b/pkgs/development/python-modules/aioguardian/default.nix
+@@ -4,6 +4,7 @@
+ , asyncio-dgram
+ , asynctest
  , buildPythonPackage
++, docutils
  , fetchFromGitHub
--, zeep
- , pytestCheckHook
-+, pythonOlder
-+, zeep
- }:
+ , poetry-core
+ , pytest-aiohttp
+@@ -15,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "total-connect-client";
--  version = "2021.8.3";
-+  version = "2021.11.2";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "aioguardian";
+-  version = "2021.10.0";
++  version = "2021.11.0";
  
    src = fetchFromGitHub {
-     owner = "craigjmidwinter";
-     repo = "total-connect-client";
+     owner = "bachya";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-2iTH/Him4iMZadkmBR8Rwlt3RCqDXzR6ZqNHciNiHIk=";
-+    sha256 = "sha256-JXau+NmulnZ0gg2XsXD9EFv3j2FBMqVqzpT1XGvMZuA=";
+-    sha256 = "sha256-LKtuBMbpaVnp/eQ5hW1RQiArEBw4Lw+29y/q6Dq/tyI=";
++    sha256 = "sha256-jQIRACm0d0a5mQqlwxSTgLZfJFvGLWuJTb/MacppmS4=";
    };
  
-   propagatedBuildInputs = [
-@@ -33,7 +37,9 @@ buildPythonPackage rec {
-     "tests_request"
+   format = "pyproject";
+@@ -34,6 +35,7 @@ buildPythonPackage rec {
+     aiohttp
+     async-timeout
+     asyncio-dgram
++    docutils
+     voluptuous
    ];
  
--  pythonImportsCheck = [ "total_connect_client" ];
-+  pythonImportsCheck = [
-+    "total_connect_client"
-+  ];
- 
-   meta = with lib; {
-     description = "Interact with Total Connect 2 alarm systems";
