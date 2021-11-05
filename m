@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Fri, 05 Nov 2021 14:24:28 +0000
-Message-ID: <141650.rc743706100@nixpkgs.nixlore.dev>
-In-Reply-To: <141650.rc742957559@nixpkgs.nixlore.dev>
-References: <141650@nixpkgs.nixlore.dev> <141650.rc742957559@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 14:26:40 +0000
+Message-ID: <141650.rc743707961@nixpkgs.nixlore.dev>
+In-Reply-To: <141650.rc742955929@nixpkgs.nixlore.dev>
+References: <141650@nixpkgs.nixlore.dev> <141650.rc742955929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743706100
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743707961
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-servers/agate.nix b/nixos/modules/services/web-servers/agate.nix
 > @@ -0,0 +1,122 @@
 > [...]
-> +          User = "agate";
-> +          Group = "agate";
-> +          NoNewPrivileges = true;
-> +          LimitNOFILE = 65536;
-> +        };
-> +      };
-> +
-> +    environment.systemPackages = [ cfg.package ];
+> +            "--content '${cfg.contentDir}'"
+> +            "--certs ${cfg.certificatesDir}"
+> +            addresses
+> +            (optionalString (cfg.hostnames != []) hostnames)
+> +            (optionalString (cfg.language != null) "--lang '${cfg.language}'")
+> +            (optionalString cfg.onlyTls_1_3 "--only-tls13")
+> +            cfg.extraCommandLine
+> +          ])}";
 
-hmm, that should be reason enough to add it to systemPackages.
+oooh I see, I was putting it in `serviceConfig`
+
+It's fairly cleaned up at this point though, is there much benefit moving between `ExecStart` & `script` ?
+
+I can even move the args to a var and have the exec line be `ExecStart="${cfg.package}/bin/agate ${args}";`
