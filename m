@@ -1,19 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
-Date: Fri, 05 Nov 2021 23:38:26 +0000
-Message-ID: <144692.c962280195@nixpkgs.nixlore.dev>
-In-Reply-To: <144692@nixpkgs.nixlore.dev>
-References: <144692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.starkbank-ecdsa: 2.0.0 -> 2.0.1
+Date: Fri, 05 Nov 2021 23:40:50 +0000
+Message-ID: <144816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692#issuecomment-962280195
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144816
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did anyone build it on macOS 12.0.1? I have sandboxing disabled as well
+###### Motivation for this change
+Update to latest upstream release 2.0.1
 
-Huh... This maybe the issue. However, AFAIK, more recent macOS versions (11.0, 12.0) still have some more deep problems in nixpkgs (for example, we use a very old version of Clang and Xcode).
+Change log: https://github.com/starkbank/ecdsa-python/releases/tag/v2.0.1
 
-Still, again AFAIK, as long Hydra builds successfully you can use the binaries from the cache even if you're using a newer macOS version. Since Hydra should be using an older version of macOS, I think it is fine.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144816
+base-commit: b79047331e07e16bb7f9e512f88f7dde8ee3bf82
