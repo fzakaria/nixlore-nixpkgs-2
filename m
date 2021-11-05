@@ -1,36 +1,53 @@
 From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] meson: 0.60.1 -> 0.60.2
-Date: Fri, 05 Nov 2021 18:50:07 +0000
-Message-ID: <144779.patch.c5fe064d0af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] meson: disable updating ld.so cache
+Date: Fri, 05 Nov 2021 18:50:08 +0000
+Message-ID: <144779.patch.96b6e322fc96@nixpkgs.nixlore.dev>
 In-Reply-To: <144779@nixpkgs.nixlore.dev>
 References: <144779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779/commits/c5fe064d0af986deb6fe2ccaffda92cd3ee2c672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779/commits/96b6e322fc96e0771ae4b45684f30e80a770a2aa
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/meson/default.nix           |  4 ++++
+ .../meson/do-not-update-ldconfig-cache.patch         | 12 ++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/meson/do-not-update-ldconfig-cache.patch
 
 diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index ff8b8a154f1e..3392687a7c1e 100644
+index 3392687a7c1e..4297d3125901 100644
 --- a/pkgs/development/tools/build-managers/meson/default.nix
 +++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -6,11 +6,11 @@
+@@ -54,6 +54,10 @@ python3.pkgs.buildPythonApplication rec {
+     # unsandboxed non-NixOS builds, see:
+     # https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-711051774
+     ./boost-Do-not-add-system-paths-on-nix.patch
++
++    # Meson tries to update ld.so.cache which breaks when the target architecture
++    # differs from the build host's.
++    ./do-not-update-ldconfig-cache.patch
+   ];
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "0.60.1";
-+  version = "0.60.2";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Wt14nJU9mEtQCFiyhR7j163QRgzxpvhS8Kchrxc4ThM=";
-+    sha256 = "sha256-ZOaWhWW/G4FS9PnWyoFU77nhTKqaq/eyLnHmxdBT6SE=";
-   };
- 
-   patches = [
+   setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/tools/build-managers/meson/do-not-update-ldconfig-cache.patch b/pkgs/development/tools/build-managers/meson/do-not-update-ldconfig-cache.patch
+new file mode 100644
+index 000000000000..884023aaa7eb
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/meson/do-not-update-ldconfig-cache.patch
+@@ -0,0 +1,12 @@
++diff --git a/mesonbuild/minstall.py b/mesonbuild/minstall.py
++index cb87faf5c..878ec4cd6 100644
++--- a/mesonbuild/minstall.py
+++++ b/mesonbuild/minstall.py
++@@ -551,7 +551,6 @@ class Installer:
++                 self.install_emptydir(d, dm, destdir, fullprefix)
++                 self.install_data(d, dm, destdir, fullprefix)
++                 self.restore_selinux_contexts(destdir)
++-                self.apply_ldconfig(dm, destdir)
++                 self.run_install_script(d, destdir, fullprefix)
++                 if not self.did_install_something:
++                     self.log('Nothing to install.')
