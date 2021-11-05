@@ -1,46 +1,65 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-deny: don't vendor openssl, fix license
-Date: Fri, 05 Nov 2021 02:13:50 +0000
-Message-ID: <144690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-deny: don't vendor openssl, fix license
+Date: Fri, 05 Nov 2021 02:13:51 +0000
+Message-ID: <144690.patch.978c6e4712ab@nixpkgs.nixlore.dev>
+In-Reply-To: <144690@nixpkgs.nixlore.dev>
+References: <144690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144690/commits/978c6e4712abd87457677cc8cd68aec7380a1932
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #144627
-
-default cargo features vendors openssl
-
-fixes darwin build: [hydra failure](https://hydra.nixos.org/build/157273215/nixlog/1)
-
-also adds me as a maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144690
-base-commit: 6f8ef1346c7e107356b6223f4119e8c1d1fb74a1
+ .../tools/rust/cargo-deny/default.nix         | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
+index ba151a17549d..02bc561b1573 100644
+--- a/pkgs/development/tools/rust/cargo-deny/default.nix
++++ b/pkgs/development/tools/rust/cargo-deny/default.nix
+@@ -1,8 +1,11 @@
+-{ stdenv
+-, lib
++{ lib
+ , rustPlatform
+ , fetchFromGitHub
+-, perl, pkg-config, openssl, Security, libiconv, curl
++, pkg-config
++, openssl
++, stdenv
++, curl
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -20,17 +23,20 @@ rustPlatform.buildRustPackage rec {
+ 
+   doCheck = false;
+ 
+-  nativeBuildInputs = [ perl pkg-config ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl  ]
+-    ++ lib.optionals stdenv.isDarwin [ Security libiconv curl ];
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ curl Security ];
++
++  cargoBuildFlags = [ "--no-default-features" ];
++
++  cargoTestFlags = cargoBuildFlags;
+ 
+   meta = with lib; {
+     description = "Cargo plugin to generate list of all licenses for a crate";
+     homepage = "https://github.com/EmbarkStudios/cargo-deny";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ matthiasbeyer ];
++    changelog = "https://github.com/EmbarkStudios/cargo-deny/blob/${version}/CHANGELOG.md";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ figsoda matthiasbeyer ];
+   };
+ }
+-
