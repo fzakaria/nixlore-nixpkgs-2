@@ -1,15 +1,15 @@
-From: "kili-ilo" <kili-ilo@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops doesn't build
-Date: Fri, 05 Nov 2021 04:16:51 +0000
-Message-ID: <138584.c961615797@nixpkgs.nixlore.dev>
-In-Reply-To: <138584@nixpkgs.nixlore.dev>
-References: <138584@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: libspf2-1.2.10: 1 advisory [9.8]
+Date: Fri, 05 Nov 2021 17:49:07 +0000
+Message-ID: <138683.c962095409@nixpkgs.nixlore.dev>
+In-Reply-To: <138683@nixpkgs.nixlore.dev>
+References: <138683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138584#issuecomment-961615797
-X-GitHub-Login: kili-ilo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138683#issuecomment-962095409
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Thank you, they helped me solve my problem - somehow my `~/.cache/nix` was owned by `root:staff` instead of `jan:staff`.
+In my opinion no substantial objections have been raised on Discourse.
