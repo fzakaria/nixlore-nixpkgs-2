@@ -1,52 +1,32 @@
 From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/57] configuration-ghc-9.2.x.nix: update overrides
-Date: Fri, 05 Nov 2021 06:45:22 +0000
-Message-ID: <144707.patch.7c182a1002df@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/57] haskellPackages.hadolint: remove override
+Date: Fri, 05 Nov 2021 06:45:23 +0000
+Message-ID: <144707.patch.12e5c6505e5a@nixpkgs.nixlore.dev>
 In-Reply-To: <144707@nixpkgs.nixlore.dev>
 References: <144707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/7c182a1002df7cd6d1a7e91d8284fe957a98167a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707/commits/12e5c6505e5af28a23ba8119ede280e47284d453
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hadolint depends on a docker version we don't package. Will have to wait
+until the next release for it to work with language-docker-10.3.0.0
 ---
- .../haskell-modules/configuration-ghc-9.2.x.nix        | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 671bdc1bc4d4..af3fcd141115 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -113,6 +113,7 @@ self: super: {
-   hackage-security = doJailbreak super.hackage-security;
-   hashable = super.hashable_1_4_0_0;
-   hashable-time = doJailbreak super.hashable-time;
-+  hedgehog = doJailbreak super.hedgehog;
-   HTTP = overrideCabal (doJailbreak super.HTTP) (drv: { postPatch = "sed -i -e 's,! Socket,!Socket,' Network/TCP.hs"; });
-   integer-logarithms = overrideCabal (doJailbreak super.integer-logarithms) (drv: { postPatch = "sed -i -e 's, <1.1, <1.3,' integer-logarithms.cabal"; });
-   indexed-traversable = doJailbreak super.indexed-traversable;
-@@ -134,6 +135,9 @@ self: super: {
-   split = doJailbreak super.split;
-   splitmix = doJailbreak super.splitmix;
-   tar = doJailbreak super.tar;
-+  tasty-hedgehog = doJailbreak super.tasty-hedgehog;
-+  tasty-hspec = doJailbreak super.tasty-hspec;
-+  th-desugar = self.th-desugar_1_13;
-   these = doJailbreak super.these;
-   time-compat = doJailbreak super.time-compat;
-   type-equality = doJailbreak super.type-equality;
-@@ -218,9 +222,7 @@ self: super: {
- 
-   # hlint 3.3 needs a ghc-lib-parser newer than the one from stackage
-   hlint = super.hlint_3_3_4.overrideScope (self: super: {
--    ghc-lib-parser = overrideCabal self.ghc-lib-parser_9_0_1_20210324 {
--      doHaddock = false;
--    };
--    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_0_0_4;
-+    ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
-+    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
-   });
- }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 316ae601c013..17ca03211965 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1836,6 +1836,7 @@ broken-packages:
+   - haddock-cheatsheet
+   - haddock-leksah
+   - haddock-test
++  - hadolint
+   - hadoop-formats
+   - hadoop-rpc
+   - hafar
