@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/agate: init
-Date: Fri, 05 Nov 2021 14:26:40 +0000
-Message-ID: <141650.rc743707961@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 14:30:09 +0000
+Message-ID: <141650.rc743710867@nixpkgs.nixlore.dev>
 In-Reply-To: <141650.rc742955929@nixpkgs.nixlore.dev>
 References: <141650@nixpkgs.nixlore.dev> <141650.rc742955929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743707961
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141650#discussion_r743710867
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            cfg.extraCommandLine
 > +          ])}";
 
-oooh I see, I was putting it in `serviceConfig`
-
-It's fairly cleaned up at this point though, is there much benefit moving between `ExecStart` & `script` ?
-
-I can even move the args to a var and have the exec line be `ExecStart="${cfg.package}/bin/agate ${args}";`
+`script` is an actual shell script, which means we can use `escapeShellArgs` to format arguments for it. `ExecStart` is not and has different escaping rules; using `script` when lots of escaping is involved just feels cleaner and more straightforward.
