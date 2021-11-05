@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ndn-tools: init at 0.7.1
-Date: Fri, 05 Nov 2021 15:00:23 +0000
-Message-ID: <144012.rc743737552@nixpkgs.nixlore.dev>
-In-Reply-To: <144012.patch.0db450fc4f2b@nixpkgs.nixlore.dev>
-References: <144012@nixpkgs.nixlore.dev> <144012.patch.0db450fc4f2b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/proxmox-image: init
+Date: Fri, 05 Nov 2021 15:33:32 +0000
+Message-ID: <144013.rc743765794@nixpkgs.nixlore.dev>
+In-Reply-To: <144013.rc741762383@nixpkgs.nixlore.dev>
+References: <144013@nixpkgs.nixlore.dev> <144013.rc741762383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144012#discussion_r743737552
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144013#discussion_r743765794
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ndn-tools/default.nix b/pkgs/tools/networking/ndn-tools/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -0,0 +1,165 @@
 > [...]
-> +    LD_LIBRARY_PATH=build/ build/unit-tests
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "http://named-data.net/";
-> +    description = "Named Data Neworking (NDN) Essential Tools";
-> +    license = licenses.gpl3Plus;
-> +    platforms = lib.platforms.unix;
+> +          buildInputs = super.buildInputs ++ [ pkgs.libuuid ];
+> +        });
+> +      in
+> +      ''
+> +        ${vma}/bin/vma create vzdump-qemu-${cfg.filenameSuffix}.vma -c ${cfgFile "qemu-server.conf" (cfg.qemuConf // cfg.qemuExtraConf)}/qemu-server.conf drive-virtio0=$diskImage
+> +        rm $diskImage
+> +        ${pkgs.zstd}/bin/zstd vzdump-qemu-${cfg.filenameSuffix}.vma
+> +        mv vzdump-qemu-${cfg.filenameSuffix}.vma.zst $out/
 
-```suggestion
-    platforms = platforms.unix;
-```
+I don't want to force this change, but quoting is always needed IMO, unless you explicitely want word splitting. I know, it's a terrible default but it's the way shells work.
+
+Btw, the Nix store path is usually something like `/nix/store`, but it's not a strict requirement: for example , people in HPC commonly have it under their home directory, which may contain spaces.
