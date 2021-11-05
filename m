@@ -1,44 +1,70 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geopandas: 0.9.0 -> 0.10.2; fix check
-Date: Fri, 05 Nov 2021 22:37:04 +0000
-Message-ID: <144806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geopandas: 0.9.0 -> 0.10.2; fix check
+Date: Fri, 05 Nov 2021 22:37:05 +0000
+Message-ID: <144806.patch.2f121361da67@nixpkgs.nixlore.dev>
+In-Reply-To: <144806@nixpkgs.nixlore.dev>
+References: <144806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144806/commits/2f121361da67d677f6f3f5dcc7e61ee8be4e2e5e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #144627
-
-@NixOS/nixos-release-managers
-
 Patches are both now applied upstream.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144806
-base-commit: 06c89cbdce52db87ad9452c6f0540c99cad7d450
+ .../python-modules/geopandas/default.nix      | 23 ++++++-------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+index 82acdbb8548e..b62b2c67ef78 100644
+--- a/pkgs/development/python-modules/geopandas/default.nix
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -1,32 +1,19 @@
+-{ lib, stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, pythonOlder
++{ lib, stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
+ , pandas, shapely, fiona, pyproj
+ , pytestCheckHook, Rtree }:
+ 
+ buildPythonPackage rec {
+   pname = "geopandas";
+-  version = "0.9.0";
++  version = "0.10.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "geopandas";
+     repo = "geopandas";
+     rev = "v${version}";
+-    sha256 = "sha256-58X562OkRzZ4UTNMTwXW4U5czoa5tbSMBCcE90DqbaE=";
++    sha256 = "14azl3gppqn90k8h4hpjilsivj92k6p1jh7mdr6p4grbww1b7sdq";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "skip-pandas-master-fillna-test.patch";
+-      url = "https://github.com/geopandas/geopandas/pull/1878.patch";
+-      sha256 = "1yw3i4dbhaq7f02n329b9y2cqxbwlz9db81mhgrfc7af3whwysdb";
+-    })
+-    (fetchpatch {
+-      name = "fix-proj4strings-test.patch";
+-      url = "https://github.com/geopandas/geopandas/pull/1958.patch";
+-      sha256 = "0kzmpq5ry87yvhqr6gnh9p2606b06d3ynzjvw0hpp9fncczpc2yn";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     pandas
+     shapely
+@@ -35,6 +22,10 @@ buildPythonPackage rec {
+   ];
+ 
+   doCheck = !stdenv.isDarwin;
++  preCheck = ''
++    # Wants to write test files into $HOME.
++    export HOME="$TMPDIR"
++  '';
+   checkInputs = [ pytestCheckHook Rtree ];
+   disabledTests = [
+     # requires network access
