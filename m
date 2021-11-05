@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.11 Feature Freeze
-Date: Thu, 04 Nov 2021 03:17:43 +0000
-Message-ID: <140168.c960422646@nixpkgs.nixlore.dev>
-In-Reply-To: <140168@nixpkgs.nixlore.dev>
-References: <140168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: init at 20211005
+Date: Fri, 05 Nov 2021 13:10:17 +0000
+Message-ID: <140555.merged.1636117817@nixpkgs.nixlore.dev>
+In-Reply-To: <140555@nixpkgs.nixlore.dev>
+References: <140555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140168#issuecomment-960422646
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140555
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can https://github.com/NixOS/nixpkgs/pull/144239 be merged in time for the release? This would make NixOS one of the easier ways of deploying and managing Hadoop clusters.
+Merged into master as 285d6b1fdb547f29937fd7a2639b7ac511991ae9.
