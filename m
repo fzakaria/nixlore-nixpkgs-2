@@ -1,45 +1,32 @@
 From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] Revert "meson: add myself as maintainer"
-Date: Fri, 05 Nov 2021 18:49:57 +0000
-Message-ID: <144779.patch.e36258f70178@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] Revert "meson 0.60: Fix more-env-vars.patch"
+Date: Fri, 05 Nov 2021 18:49:58 +0000
+Message-ID: <144779.patch.d8cce54078a5@nixpkgs.nixlore.dev>
 In-Reply-To: <144779@nixpkgs.nixlore.dev>
 References: <144779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779/commits/e36258f70178a564553e22d084964085b3e3a499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144779/commits/d8cce54078a560bd2bc2ef4ec6e3b605378b49fc
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5dc14c358c96fb2eb54fbea4f10e8ba7d1032fd4.
+This reverts commit c401c98393d3ca0ce29ad09b7b9ba11b3856e825.
 ---
- .../tools/build-managers/meson/0.60/default.nix   | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ .../tools/build-managers/meson/0.60/more-env-vars.patch         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/0.60/default.nix b/pkgs/development/tools/build-managers/meson/0.60/default.nix
-index b9e075fdb580..7d06f770eb85 100644
---- a/pkgs/development/tools/build-managers/meson/0.60/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/0.60/default.nix
-@@ -85,18 +85,9 @@ python3.pkgs.buildPythonApplication rec {
- 
-   meta = with lib; {
-     homepage = "https://mesonbuild.com";
--    description = "An open source, fast and friendly build system made in Python";
--    longDescription = ''
--      Meson is an open source build system meant to be both extremely fast, and,
--      even more importantly, as user friendly as possible.
--
--      The main design point of Meson is that every moment a developer spends
--      writing or debugging build definitions is a second wasted. So is every
--      second spent waiting for the build system to actually start compiling
--      code.
--    '';
-+    description = "SCons-like build system that use python as a front-end language and Ninja as a building backend";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ jtojnar mbe AndersonTorres ];
--    inherit (python3.meta) platforms;
-+    maintainers = with maintainers; [ jtojnar mbe ];
-+    platforms = platforms.all;
-   };
- }
+diff --git a/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch b/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch
+index e4ad43550423..5628f1b27e4a 100644
+--- a/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch
++++ b/pkgs/development/tools/build-managers/meson/0.60/more-env-vars.patch
+@@ -6,7 +6,7 @@ diff -Naur meson-0.60.2-old/mesonbuild/environment.py meson-0.60.2-new/mesonbuil
+          # allows native builds to never need to worry about the 'BUILD_*'
+          # ones.
+ -        ([var_name + '_FOR_BUILD'] if is_cross else [var_name]),
+-+        [var_name + '_FOR_BUILD'] + ([] if is_cross else [var_name]),
+++        [var_name + '_FOR_BUILD'] ++ ([] if is_cross else [var_name]),
+          # Always just the unprefixed host versions
+          [var_name]
+      )[for_machine]
