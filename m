@@ -1,20 +1,35 @@
 From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: set meta.broken on darwin
-Date: Fri, 05 Nov 2021 01:58:52 +0000
-Message-ID: <144687.c961568106@nixpkgs.nixlore.dev>
-In-Reply-To: <144687@nixpkgs.nixlore.dev>
-References: <144687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haxor-news: fix build
+Date: Fri, 05 Nov 2021 02:10:42 +0000
+Message-ID: <144689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144687#issuecomment-961568106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144689
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, they at least make an attempt to support macOS here: [elkowar/eww@`70285e0`/crates/eww/src/config/system_stats.rs#L87](https://github.com/elkowar/eww/blob/70285e0ebf928df4d78725dfb02d9eae2273630c/crates/eww/src/config/system_stats.rs#L87)
-> 
-> Maybe meta.broken would be more accurate? Build log for convenience: [hydra.nixos.org/build/157316717/nixlog/1](https://hydra.nixos.org/build/157316717/nixlog/1)
+###### Motivation for this change
+ZHF: #144627
 
-Eww does because it's always been an idea to support macos at some point. But frankly, not enough people care, and elkowar (the main maintainer) cannot develop for that platform.
-It's at the point where you can say that it isn't supported on darwin - although I also agree that meta.broken is more fitting
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144689
+base-commit: 6f8ef1346c7e107356b6223f4119e8c1d1fb74a1
