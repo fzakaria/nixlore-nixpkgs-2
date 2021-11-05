@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: support hash parameter alongside sha256
-Date: Fri, 05 Nov 2021 14:32:33 +0000
-Message-ID: <144693.r798964162@nixpkgs.nixlore.dev>
-In-Reply-To: <144693@nixpkgs.nixlore.dev>
-References: <144693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmedcon: 0.21.0 -> 0.21.2, fix meta.platforms
+Date: Fri, 05 Nov 2021 14:34:58 +0000
+Message-ID: <144751.c961945792@nixpkgs.nixlore.dev>
+In-Reply-To: <144751@nixpkgs.nixlore.dev>
+References: <144751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144693#pullrequestreview-798964162
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144751#issuecomment-961945792
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144751` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this is fine with the little throw change.
+  1 package built:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- xmedcon
