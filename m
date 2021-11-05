@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitMinimal: Fix wrong shell for cross compiled package
-Date: Fri, 05 Nov 2021 12:01:42 +0000
-Message-ID: <141959.merged.1636113702@nixpkgs.nixlore.dev>
-In-Reply-To: <141959@nixpkgs.nixlore.dev>
-References: <141959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.httpx: 0.19.0 -> 0.21.1
+Date: Fri, 05 Nov 2021 18:57:45 +0000
+Message-ID: <141974.rc743909278@nixpkgs.nixlore.dev>
+In-Reply-To: <141974@nixpkgs.nixlore.dev>
+References: <141974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141959
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141974#discussion_r743909278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 219339e02aa09b23182b3bdb670f981fe7639816.
+> diff --git a/pkgs/development/python-modules/prov/default.nix b/pkgs/development/python-modules/prov/default.nix
+> @@ -28,8 +28,16 @@ buildPythonPackage rec {
+>      pydot
+>    ];
+>  
+> +
+> +  # Multiple tests are out-dated and failing
+
+One new line to much.
