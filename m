@@ -1,15 +1,25 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Thu, 04 Nov 2021 14:55:49 +0000
-Message-ID: <125600.c961109825@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu, runInLinuxVM: fix KVM availability check
+Date: Fri, 05 Nov 2021 21:36:18 +0000
+Message-ID: <125948.c962236433@nixpkgs.nixlore.dev>
+In-Reply-To: <125948@nixpkgs.nixlore.dev>
+References: <125948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-961109825
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948#issuecomment-962236433
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha! That's easy and nice, thank you @Atemu I didn't know I could just do `test -I`
+> > I can try emitting a warning on stderr from the wrapper and check how visible that is later this week.
+> 
+> Planning on finishing this?
+> 
+> --run could be useful here
+> 
+> https://github.com/NixOS/nixpkgs/blob/9fcf2a8a2cb0f5b78edc8ec7ca877240e7fe3009/pkgs/build-support/setup-hooks/make-wrapper.sh#L21
+
+Thanks for the hint. I was unsure how to best approach this and got busy with other things and your comment was very helpful.
+
+I added warnings now.
