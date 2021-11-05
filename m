@@ -1,38 +1,24 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-11-04 -> 2021-11-05
-Date: Fri, 05 Nov 2021 14:53:38 +0000
-Message-ID: <144753.patch.61ef4e45994d@nixpkgs.nixlore.dev>
-In-Reply-To: <144753@nixpkgs.nixlore.dev>
-References: <144753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
+Date: Fri, 05 Nov 2021 14:55:55 +0000
+Message-ID: <144749.rc743733666@nixpkgs.nixlore.dev>
+In-Reply-To: <144749.rc743696724@nixpkgs.nixlore.dev>
+References: <144749@nixpkgs.nixlore.dev> <144749.rc743696724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144753/commits/61ef4e45994d28f1b2cba50cbfd43a082818869b
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#discussion_r743733666
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -986,7 +986,18 @@ patchPhase() {
+>  
+>  
+>  fixLibtool() {
+> -    sed -i -e 's^eval sys_lib_.*search_path=.*^^' "$1"
+> +    local search_path
+> +    for flag in $NIX_LDFLAGS; do
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 3166571b4257..440da49c2e3d 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-11-04";
-+  version = "2021-11-05";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-4qNQcmBq0q+FDRGtunUfngO+1jAK+fUBUHsq8E2rAy0=";
-+    sha256 = "sha256-G+toeAMnP26Wzs5gPeT+YKJ8uiy/mgFwBGxDY9w0qyM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`sys_lib_dlsearch_path`.  I'm not sure what it does, but it's not used in the same way as the other paths.
