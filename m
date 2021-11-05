@@ -1,31 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sane does not offer a way to add firmware-files
-Date: Fri, 05 Nov 2021 18:18:35 +0000
-Message-ID: <112337.c962115445@nixpkgs.nixlore.dev>
-In-Reply-To: <112337@nixpkgs.nixlore.dev>
-References: <112337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add support for cross compiling to ESP MCUs
+Date: Fri, 05 Nov 2021 21:18:26 +0000
+Message-ID: <112401.c962226905@nixpkgs.nixlore.dev>
+In-Reply-To: <112401@nixpkgs.nixlore.dev>
+References: <112401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112337#issuecomment-962115445
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112401#issuecomment-962226905
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A cleaner way would be to have a `hardware.sane.package` option but here is an alternative, that does not require re-building libreoffice.
-
-```nix
-{ pkgs, lib, ... }:
-let
-  mySaneBackend = pkgs.sane-backends.override {
-    # expects `1300_0C26.nal` to be relative to this file
-    extraFirmware = [{
-      src = ./.;
-      name = "1300_0C26.nal";
-      backend = "epjitsu";
-    }];
-  };
-in {
-  systemd.services."saned@".serviceConfig.ExecStart = lib.mkForce "${mySaneBackend}/bin/saned";
-}
-```
+Rebased and addressed comments in #144452
