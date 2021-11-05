@@ -1,18 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt5.applet-window-buttons: 0.9.0 -> 0.10.1
-Date: Fri, 05 Nov 2021 21:59:38 +0000
-Message-ID: <144803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt5.applet-window-buttons: 0.9.0 -> 0.10.1
+Date: Fri, 05 Nov 2021 21:59:39 +0000
+Message-ID: <144803.patch.3ffe9fed00db@nixpkgs.nixlore.dev>
+In-Reply-To: <144803@nixpkgs.nixlore.dev>
+References: <144803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144803/commits/3ffe9fed00db98160e74960593a16e863b36626b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-ZHF: #144627
-
-@NixOS/nixos-release-managers
 
 This fixes the build, which was previously failing with:
 
@@ -21,30 +19,27 @@ This fixes the build, which was previously failing with:
 	/build/source/build/libappletdecoration/appletdecorationplugin_autogen/EWIEGA46WW/../../../../libappletdecoration/previewbridge.h:53:10: error: 'void Decoration::Applet::PreviewBridge::update(KDecoration2::Decoration*, const QRect&)' marked 'override', but does not override
 	   53 |     void update(KDecoration2::Decoration *decoration, const QRect &geometry) override;
 	      |          ^~~~~~
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144803
-base-commit: 625707602bd20098f47759110a362f71d79850ba
+ pkgs/development/libraries/applet-window-buttons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/applet-window-buttons/default.nix b/pkgs/development/libraries/applet-window-buttons/default.nix
+index d1d20ef0e489..c58fb5bc240d 100644
+--- a/pkgs/development/libraries/applet-window-buttons/default.nix
++++ b/pkgs/development/libraries/applet-window-buttons/default.nix
+@@ -11,13 +11,13 @@
+ 
+ mkDerivation rec {
+   pname = "applet-window-buttons";
+-  version = "0.9.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "psifidotos";
+     repo = "applet-window-buttons";
+     rev = version;
+-    sha256 = "sha256-ikgUE8GaiTpNjwrz7SbNQ3+b8KiigDgMREQ7J2b+EEs=";
++    sha256 = "18h2g3jqzr88wkmws2iz71sgrz633zwkqvhn32sdi32sxxbrksgd";
+   };
+ 
+   nativeBuildInputs = [
