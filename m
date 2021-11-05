@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jyooru" <jyooru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc cross-compiles from i686 don't support LTO? (efibootmgr fails to cross-compile from i686)
-Date: Fri, 05 Nov 2021 23:07:58 +0000
-Message-ID: <143901.c962270752@nixpkgs.nixlore.dev>
-In-Reply-To: <143901@nixpkgs.nixlore.dev>
-References: <143901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octofetch: init at 0.3.1
+Date: Fri, 05 Nov 2021 23:40:03 +0000
+Message-ID: <143831.c962280620@nixpkgs.nixlore.dev>
+In-Reply-To: <143831@nixpkgs.nixlore.dev>
+References: <143831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143901#issuecomment-962270752
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143831#issuecomment-962280620
+X-GitHub-Login: jyooru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No no worries, I didn't link it there because I don't think the supportsLTO ~ isi686 cleanup is your responsibility. There are probably other locations as well I'll need to look into.
+Result of `nixpkgs-review pr 143831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- octofetch
