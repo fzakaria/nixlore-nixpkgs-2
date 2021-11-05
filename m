@@ -1,35 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nfs.simple and containers-imperative tests are broken
-Date: Fri, 05 Nov 2021 03:14:07 +0000
-Message-ID: <144694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on darwin
+Date: Fri, 05 Nov 2021 03:16:51 +0000
+Message-ID: <144692.r798468748@nixpkgs.nixlore.dev>
+In-Reply-To: <144692@nixpkgs.nixlore.dev>
+References: <144692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144694
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692#pullrequestreview-798468748
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build -L -f nixos/tests/containers-imperative.nix`
-or
-1. `nix build -L -f nixos/tests/nfs/simple.nix`
+LGTM, thanks for the fix!
 
-Tests will run forever
-
-### Expected behavior
-Tests run
-
-### Additional context
-
-Failure was introduced in 1640359f333d8af40bf1f3e7961943ea04c6d1a1 according to my bisection.
-### Notify maintainers
-
-@dasJ
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/144694
+Reviewed-by: newAM <newAM@users.noreply.github.com>
