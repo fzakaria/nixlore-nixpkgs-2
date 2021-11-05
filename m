@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] lxqt.liblxqt: 0.17.0 -> 1.0.0
-Date: Fri, 05 Nov 2021 17:38:03 +0000
-Message-ID: <144771.patch.71666d92dcf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] lxqt.libqtxdg: 3.7.1 -> 3.8.0
+Date: Fri, 05 Nov 2021 17:38:04 +0000
+Message-ID: <144771.patch.37f82f743c29@nixpkgs.nixlore.dev>
 In-Reply-To: <144771@nixpkgs.nixlore.dev>
 References: <144771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144771/commits/71666d92dcf8763c4a99ee2966975f627ddb4c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144771/commits/37f82f743c296c88ddb3047026b82ea228e37eaa
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/liblxqt/default.nix | 4 ++--
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/liblxqt/default.nix b/pkgs/desktops/lxqt/liblxqt/default.nix
-index b7aa5d95eaf1..8e17437b4721 100644
---- a/pkgs/desktops/lxqt/liblxqt/default.nix
-+++ b/pkgs/desktops/lxqt/liblxqt/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index 7abaed7c09ab..b6294e20dcef 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -10,13 +10,13 @@
  
  mkDerivation rec {
-   pname = "liblxqt";
--  version = "0.17.0";
-+  version = "1.0.0";
+   pname = "libqtxdg";
+-  version = "3.7.1";
++  version = "3.8.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "0n0pjz5wihchfcji8qal0lw8kzvv3im50v1lbwww4ymrgacz9h4l";
-+    sha256 = "08cqvq99pvz8lz13273hlpv8160r6zyz4f7h4kl1g8xdga7m45gr";
+-    sha256 = "1x806hdics3d49ys0a2vkln9znidj82qscjnpcqxclxn26xqzd91";
++    sha256 = "14jrzwdmhgn6bcggmhxx5rdapjzm93cfkjjls3nii1glnkwzncxz";
    };
  
    nativeBuildInputs = [
