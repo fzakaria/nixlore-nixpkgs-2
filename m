@@ -1,25 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update Raspberry Pi packages
-Date: Fri, 05 Nov 2021 01:11:15 +0000
-Message-ID: <144649.rc743327772@nixpkgs.nixlore.dev>
-In-Reply-To: <144649.rc743167188@nixpkgs.nixlore.dev>
-References: <144649@nixpkgs.nixlore.dev> <144649.rc743167188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio: 4.0.1 -> 4.0.7
+Date: Fri, 05 Nov 2021 01:11:39 +0000
+Message-ID: <144581.r798424118@nixpkgs.nixlore.dev>
+In-Reply-To: <144581@nixpkgs.nixlore.dev>
+References: <144581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144649#discussion_r743327772
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144581#pullrequestreview-798424118
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -455,6 +455,8 @@ mapAliases ({
->    links = links2; # added 2016-01-31
->    linux_rpi0 = linuxKernel.kernels.linux_rpi1;
->    linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
-> +  linux_rpi02w = linuxKernel.kernels.linux_rpi3;
-> +  linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
+Approved.
 
-I still don't know, I don't care that much, it just might get confusing. I don't like accumulating more device-specific kernel attr names.
+Result of `nixpkgs-review pr 144581` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ideally I'd remove all vendor kernels from Nixpkgs!
+  1 package built:
+
+- bitwig-studio (bitwig-studio4)
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
