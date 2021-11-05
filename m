@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] Various strictDeps and cross fixes
-Date: Fri, 05 Nov 2021 18:33:27 +0000
-Message-ID: <142602.merged.1636137207@nixpkgs.nixlore.dev>
-In-Reply-To: <142602@nixpkgs.nixlore.dev>
-References: <142602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-runner: Fix execute() flakiness
+Date: Fri, 05 Nov 2021 20:26:45 +0000
+Message-ID: <142747.c962199472@nixpkgs.nixlore.dev>
+In-Reply-To: <142747@nixpkgs.nixlore.dev>
+References: <142747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142602
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142747#issuecomment-962199472
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c8769cc03cf742b776ea3721dca8c9c6a96486d8.
+@vcunat Fix for xfce is in #144795 now
