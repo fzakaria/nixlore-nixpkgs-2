@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cisco-packet-tracer: init at 7.3.1 and 8.0.1
-Date: Fri, 05 Nov 2021 07:38:40 +0000
-Message-ID: <135789.c961683888@nixpkgs.nixlore.dev>
+Date: Fri, 05 Nov 2021 13:34:43 +0000
+Message-ID: <135789.r798894016@nixpkgs.nixlore.dev>
 In-Reply-To: <135789@nixpkgs.nixlore.dev>
 References: <135789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#issuecomment-961683888
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135789#pullrequestreview-798894016
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+It looks mostly good to me, however I don't have any way to test this package.
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
