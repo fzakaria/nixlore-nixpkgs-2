@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma5: Install default KDE apps for music, images and documents
-Date: Sat, 02 Oct 2021 20:56:34 +0000
-Message-ID: <101725.c932819333@nixpkgs.nixlore.dev>
-In-Reply-To: <101725@nixpkgs.nixlore.dev>
-References: <101725@nixpkgs.nixlore.dev>
+Subject: Re: libressl: netcat doesn't work on macos
+Date: Fri, 05 Nov 2021 19:21:23 +0000
+Message-ID: <101601.c962158071@nixpkgs.nixlore.dev>
+In-Reply-To: <101601@nixpkgs.nixlore.dev>
+References: <101601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101725#issuecomment-932819333
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101601#issuecomment-962158071
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That being said, having a granular mechanism would be great, but as nobody has done that yet, let's just get this in. Do you feel very strongly about the `minimal` flag?
-
-This is going to make testing new releases a big pain, but I don't care anymore.
+If somebody running across this issue needs a work-around: you can use `pkgs.netcat-gnu` instead of `pkgs.netcat`.  `pkgs.netcat-gnu` works on macOS
