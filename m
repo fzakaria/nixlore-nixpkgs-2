@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sanic: 21.3.4 -> 21.9.1, sanic-routing: 0.6.2 -> 0.7.2
-Date: Thu, 04 Nov 2021 23:55:22 +0000
-Message-ID: <144672.rc743303951@nixpkgs.nixlore.dev>
-In-Reply-To: <144672.patch.88cee8a3d84c@nixpkgs.nixlore.dev>
-References: <144672@nixpkgs.nixlore.dev> <144672.patch.88cee8a3d84c@nixpkgs.nixlore.dev>
+Subject: Re: [staging] firefox fails to build (seemingly after rust-1.56 update)
+Date: Fri, 05 Nov 2021 00:01:19 +0000
+Message-ID: <144670.c961523417@nixpkgs.nixlore.dev>
+In-Reply-To: <144670@nixpkgs.nixlore.dev>
+References: <144670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144672#discussion_r743303951
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144670#issuecomment-961523417
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-sanic/default.nix b/pkgs/development/python-modules/pytest-sanic/default.nix
-> @@ -47,5 +47,6 @@ buildPythonPackage rec {
->      homepage = "https://github.com/yunstanford/pytest-sanic/";
->      license = licenses.asl20;
->      maintainers = with maintainers; [ costrouc ];
-> +    broken = true; # 2021-11-04
-
-This package is not dependency of any other package now that `sanic` itself doesn't depend on it.
-
-It is a good candidate for removal.
+I assume this is due to the move from llvm12 to llvm13, which firefox inherits from rustc.llvmPackages since a0201d653ed480fe076b7f89a4eb1fa136f14b8b.
