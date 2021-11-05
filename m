@@ -1,10 +1,12 @@
-From: "dsg22" <dsg22@users.noreply.github.com>
+From: =?utf-8?q?Dav=C3=AD=C3=B0_Steinn_Geirsson?= <david@dsg.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: Enable content sandbox and hardened malloc
-Date: Fri, 05 Nov 2021 22:43:58 +0000
-Message-ID: <144810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: Enable content sandbox and hardened malloc
+Date: Fri, 05 Nov 2021 22:43:59 +0000
+Message-ID: <144810.patch.5499f32f0808@nixpkgs.nixlore.dev>
+In-Reply-To: <144810@nixpkgs.nixlore.dev>
+References: <144810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144810/commits/5499f32f080874af2b88e691c349aad913e8267e
 X-GitHub-Login: dsg22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,30 +25,28 @@ intel driver". I have also been unable to recreate this on my Intel
 UHD P630 onboard graphics.
 
 I believe neither of these are issues any longer.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144810
-base-commit: 48fe29f748ad2e80356f1e917fdcd93ba78d2455
+ .../browsers/tor-browser-bundle-bin/default.nix          | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index a512c119d53a..c679b568736b 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -43,12 +43,11 @@
+ 
+ # Hardening
+ , graphene-hardened-malloc
+-# crashes with intel driver
+-, useHardenedMalloc ? false
++# Whether to use graphene-hardened-malloc
++, useHardenedMalloc ? true
+ 
+-# Whether to disable multiprocess support to work around crashing tabs
+-# TODO: fix the underlying problem instead of this terrible work-around
+-, disableContentSandbox ? true
++# Whether to disable multiprocess support
++, disableContentSandbox ? false
+ 
+ # Extra preferences
+ , extraPrefs ? ""
