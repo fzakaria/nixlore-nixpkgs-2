@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add upstream patches for qemu-6.1 regressions
-Date: Fri, 05 Nov 2021 20:50:39 +0000
-Message-ID: <144446.merged.1636145439@nixpkgs.nixlore.dev>
-In-Reply-To: <144446@nixpkgs.nixlore.dev>
-References: <144446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.sunpy: upgrade and fix build
+Date: Fri, 05 Nov 2021 20:57:09 +0000
+Message-ID: <144276.c962215249@nixpkgs.nixlore.dev>
+In-Reply-To: <144276@nixpkgs.nixlore.dev>
+References: <144276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144446
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144276#issuecomment-962215249
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01995f66a9f71c5ce31aef1d96d5aefc88c5161d.
+`spectral-cube` has a new release so maybe it is just the case of updating the derivation: https://pypi.org/project/spectral-cube/0.6.0/
