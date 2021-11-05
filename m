@@ -1,55 +1,25 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xmedcon: 0.21.0 -> 0.21.2
-Date: Fri, 05 Nov 2021 14:31:49 +0000
-Message-ID: <144751.patch.3097a4349620@nixpkgs.nixlore.dev>
-In-Reply-To: <144751@nixpkgs.nixlore.dev>
-References: <144751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: support hash parameter alongside sha256
+Date: Fri, 05 Nov 2021 14:31:59 +0000
+Message-ID: <144693.rc743712445@nixpkgs.nixlore.dev>
+In-Reply-To: <144693.patch.5c2b1b6a2937@nixpkgs.nixlore.dev>
+References: <144693@nixpkgs.nixlore.dev> <144693.patch.5c2b1b6a2937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144751/commits/3097a43496206a1364f3e61740990115e81a76ae
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144693#discussion_r743712445
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in release 0.21.2 @ 20-Jul-2021 (Gtk+3)
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -54,6 +54,8 @@ assert deepClone -> leaveDotGit;
+>  
+>  if md5 != "" then
+>    throw "fetchgit does not support md5 anymore, please use sha256"
+> +else if hash != "" && sha256 != "" then
+> +  throw "Only one of sha256, hash can be set"
 
-    Small addition in our speedometer CSS theme: window titlebar is now in dark mode too
-    Learned how to leave out annoying autotools reconfigure rules from Makefiles via AM_MAINTAINER_MODE macro
-        Why? working with most recent autotools version <> older autotools version on most systems <> users are not necessarily developers ...
-    Improvements for Wayland (CentOS Stream / OpenSUSE Tumbleweed)
-        Menu "Online info" core dumps due to "toplevel" window problem
-        Check "Gdk-CRITICAL gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR ()' failed"
-        gtk_window_set_transient_for(window, parent)
-        Not working GBC-widget (gamma, brightness, contrast)
-
-in release 0.21.1 @ 01-May-2021 (Gtk+3)
-
-    Require libpng >= 1.6.0 for Ubuntu's sake
-    Added in GUI resizing to fifth and quint
-    Secured two sprintf() statements
-    Updated Inno Setup file for Gtk+3 dependencies
-    Fresh update of application icon
-    GIF89a: write "XMedCon" in application block
----
- pkgs/applications/science/medicine/xmedcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/medicine/xmedcon/default.nix b/pkgs/applications/science/medicine/xmedcon/default.nix
-index dee2f2892b60..3c2bec86a7a5 100644
---- a/pkgs/applications/science/medicine/xmedcon/default.nix
-+++ b/pkgs/applications/science/medicine/xmedcon/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmedcon";
--  version = "0.21.0";
-+  version = "0.21.2";
- 
-   src = fetchurl {
-     url = "https://prdownloads.sourceforge.net/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "0yfnbrcil5i76z1wbg308pb1mnjbcxy6nih46qpqs038v1lhh4q8";
-+    sha256 = "0svff8rc3j2p47snaq1hx9mv4ydmxawpb0hf3d165g1ccjwvmm6m";
-   };
- 
-   buildInputs = [
+```suggestion
+  throw "Only one of sha256 or hash can be set"
+```
