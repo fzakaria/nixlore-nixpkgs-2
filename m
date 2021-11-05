@@ -1,38 +1,65 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synapse-admin: init at 0.8.3
-Date: Fri, 05 Nov 2021 17:06:37 +0000
-Message-ID: <144767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synapse-admin: init at 0.8.3
+Date: Fri, 05 Nov 2021 17:06:38 +0000
+Message-ID: <144767.patch.46ae8b6074c8@nixpkgs.nixlore.dev>
+In-Reply-To: <144767@nixpkgs.nixlore.dev>
+References: <144767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144767/commits/46ae8b6074c891d78e0acc857b348b8fb9a0aa04
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144767
-base-commit: 354ff094e42e16055d4b2a3624c2928d7fc02bd4
+ pkgs/tools/admin/synapse-admin/default.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/admin/synapse-admin/default.nix
+
+diff --git a/pkgs/tools/admin/synapse-admin/default.nix b/pkgs/tools/admin/synapse-admin/default.nix
+new file mode 100644
+index 000000000000..8ca0816f9e42
+--- /dev/null
++++ b/pkgs/tools/admin/synapse-admin/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenv
++, fetchzip
++}:
++
++stdenv.mkDerivation rec {
++  pname = "synapse-admin";
++  version = "0.8.3";
++
++  src = fetchzip {
++    url = "https://github.com/Awesome-Technologies/synapse-admin/releases/download/${version}/synapse-admin-${version}.tar.gz";
++    hash = "sha256-LAdMxzUffnykiDHvQYu9uNxK4428Q9CxQY2q02AcUco=";
++  };
++
++  installPhase = ''
++    cp -r . $out
++  '';
++
++  meta = with lib; {
++    description = "Admin UI for Synapse Homeservers";
++    homepage = "https://github.com/Awesome-Technologies/synapse-admin";
++    license = licenses.apsl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ mkg20001 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 171e7f110b47..45937fbe7da5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9542,6 +9542,8 @@ with pkgs;
+ 
+   syntex = callPackage ../tools/graphics/syntex {};
+ 
++  synapse-admin = callPackage ../tools/admin/synapse-admin {};
++
+   sl = callPackage ../tools/misc/sl { stdenv = gccStdenv; };
+ 
+   socat = callPackage ../tools/networking/socat { };
