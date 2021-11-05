@@ -1,27 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/google-compute-config: fix module
-Date: Fri, 05 Nov 2021 17:52:14 +0000
-Message-ID: <144761.rc743869209@nixpkgs.nixlore.dev>
-In-Reply-To: <144761.rc743834008@nixpkgs.nixlore.dev>
-References: <144761@nixpkgs.nixlore.dev> <144761.rc743834008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: enable tests
+Date: Fri, 05 Nov 2021 17:53:41 +0000
+Message-ID: <144762.r799181324@nixpkgs.nixlore.dev>
+In-Reply-To: <144762@nixpkgs.nixlore.dev>
+References: <144762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144761#discussion_r743869209
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144762#pullrequestreview-799181324
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/google-compute-config.nix b/nixos/modules/virtualisation/google-compute-config.nix
-> @@ -2,13 +2,55 @@
-> [...]
-> +  environment.etc."default/instance_configs.cfg".text = ''
-> +[Accounts]
-> +deprovision_remove = false
-> +gpasswd_add_cmd = gpasswd -a {user} {group}
-> +gpasswd_remove_cmd = gpasswd -d {user} {group}
-> +groupadd_cmd = groupadd {group}
-> +useradd_cmd = useradd -m -s ${pkgs.bash}/bin/bash -p * {user}
-> +userdel_cmd = userdel -r {user}
+Approved.
 
-Fixed
+Tested on aarch64-darwin.
+
+Reviewed-by: andir <andir@users.noreply.github.com>
