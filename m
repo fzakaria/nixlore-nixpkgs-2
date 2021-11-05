@@ -1,56 +1,62 @@
-From: "Yuki Okushi" <jtitor@2k36.org>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-spellcheck: fix build on darwin
-Date: Fri, 05 Nov 2021 02:48:06 +0000
-Message-ID: <144692.patch.609c79f58614@nixpkgs.nixlore.dev>
-In-Reply-To: <144692@nixpkgs.nixlore.dev>
-References: <144692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libredirect: fix on darwin
+Date: Fri, 05 Nov 2021 02:49:56 +0000
+Message-ID: <144653.c961586855@nixpkgs.nixlore.dev>
+In-Reply-To: <144653@nixpkgs.nixlore.dev>
+References: <144653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144692/commits/609c79f5861472cbd1aefce5d34136fe9cc7f361
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144653#issuecomment-961586855
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-spellcheck/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix                          | 4 +++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 144653` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-spellcheck/default.nix b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-index 92863d76de9a..43571a26ab6f 100644
---- a/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-+++ b/pkgs/development/tools/rust/cargo-spellcheck/default.nix
-@@ -2,6 +2,8 @@
- , rustPlatform
- , fetchFromGitHub
- , libclang
-+, stdenv
-+, Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -17,6 +19,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1p4iirblk6idvfhn8954v8lbxlzj0gbd8fv4wq03hfrdqisjqcsn";
- 
-+  buildInputs = lib.optional stdenv.isDarwin Security;
-+
-   LIBCLANG_PATH = "${libclang.lib}/lib";
- 
-   checkFlags = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 171e7f110b47..1498a81f12f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12795,7 +12795,9 @@ with pkgs;
-   };
-   cargo-readme = callPackage ../development/tools/rust/cargo-readme {};
-   cargo-sort = callPackage ../development/tools/rust/cargo-sort { };
--  cargo-spellcheck = callPackage ../development/tools/rust/cargo-spellcheck { };
-+  cargo-spellcheck = callPackage ../development/tools/rust/cargo-spellcheck {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
-   cargo-supply-chain = callPackage ../development/tools/rust/cargo-supply-chain {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+  12 packages failed to build:
+
+- python38Packages.oslo-concurrency
+- python38Packages.oslo-log
+- python38Packages.python-manilaclient
+- python38Packages.subunit2sql
+- python38Packages.swift
+- python38Packages.tempest
+- python39Packages.oslo-concurrency
+- python39Packages.oslo-log
+- python39Packages.python-manilaclient
+- python39Packages.subunit2sql
+- python39Packages.swift
+- python39Packages.tempest
+
+  29 packages built:
+
+- libredirect
+- openstackclient (python39Packages.python-openstackclient)
+- python38Packages.keystoneauth1
+- python38Packages.openstacksdk
+- python38Packages.osc-lib
+- python38Packages.oslo-db
+- python38Packages.oslo-serialization
+- python38Packages.oslo-utils
+- python38Packages.python-cinderclient
+- python38Packages.python-glanceclient
+- python38Packages.python-heatclient
+- python38Packages.python-ironicclient
+- python38Packages.python-keystoneclient
+- python38Packages.python-novaclient
+- python38Packages.python-openstackclient
+- python38Packages.python-swiftclient
+- python39Packages.keystoneauth1
+- python39Packages.openstacksdk
+- python39Packages.osc-lib
+- python39Packages.oslo-db
+- python39Packages.oslo-serialization
+- python39Packages.oslo-utils
+- python39Packages.python-cinderclient
+- python39Packages.python-glanceclient
+- python39Packages.python-heatclient
+- python39Packages.python-ironicclient
+- python39Packages.python-keystoneclient
+- python39Packages.python-novaclient
+- swiftclient (python39Packages.python-swiftclient)
