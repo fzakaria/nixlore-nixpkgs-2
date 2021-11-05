@@ -1,31 +1,33 @@
 From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.pygit2: fix cross-compilation
-Date: Fri, 05 Nov 2021 10:31:35 +0000
-Message-ID: <144730.patch.4242f3f1979d@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.python-olm: fix cross-compilation
+Date: Fri, 05 Nov 2021 10:31:36 +0000
+Message-ID: <144730.patch.69e1dd893b1b@nixpkgs.nixlore.dev>
 In-Reply-To: <144730@nixpkgs.nixlore.dev>
 References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/4242f3f1979d5fd41186b7dc8ae186238964f073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730/commits/69e1dd893b1bb924c91a1ed74994b36e9d85178f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygit2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/python-olm/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index d0cd948bdcde..27bfcff16d81 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -21,6 +21,8 @@ buildPythonPackage rec {
-     cached-property
-   ] ++ lib.optional (!isPyPy) cffi;
+diff --git a/pkgs/development/python-modules/python-olm/default.nix b/pkgs/development/python-modules/python-olm/default.nix
+index 2a8295a65bf7..d38c33df8c81 100644
+--- a/pkgs/development/python-modules/python-olm/default.nix
++++ b/pkgs/development/python-modules/python-olm/default.nix
+@@ -17,6 +17,10 @@ buildPythonPackage {
+     future
+   ] ++ lib.optionals (!isPy3k) [ typing ];
  
-+  propagatedNativeBuildInputs = lib.optional (!isPyPy) cffi;
++  propagatedNativeBuildInputs = [
++    cffi
++  ];
 +
-   checkInputs = [ pytestCheckHook ];
- 
-   preCheck = ''
+   # Some required libraries for testing are not packaged yet.
+   doCheck = false;
+   pythonImportsCheck = [ "olm" ];
