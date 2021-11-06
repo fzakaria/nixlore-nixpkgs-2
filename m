@@ -1,19 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-aggregator: 1.8.1 -> 2.10, fix build
-Date: Sat, 06 Nov 2021 13:01:24 +0000
-Message-ID: <144808.c962448395@nixpkgs.nixlore.dev>
-In-Reply-To: <144808@nixpkgs.nixlore.dev>
-References: <144808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
+Date: Sat, 06 Nov 2021 13:02:23 +0000
+Message-ID: <144730.c962448514@nixpkgs.nixlore.dev>
+In-Reply-To: <144730@nixpkgs.nixlore.dev>
+References: <144730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144808#issuecomment-962448395
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730#issuecomment-962448514
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Actually, with `master` merge we know have 3 errors.
-> 
-> That's odd. What OS and arch are you running? I'm NixOS x86_64
+> Curl not updating to version 7.79.1?
 
-Same.
+If you look at the diff, the update is included. However, the github interface for this PR does not show the commit. I don't understand why.
