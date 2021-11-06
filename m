@@ -1,44 +1,56 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/neovim: fix withRuby, add with{Python3,NodeJs}
-Date: Sat, 06 Nov 2021 13:31:16 +0000
-Message-ID: <144880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/neovim: fix withRuby, add with{Python3,NodeJs}
+Date: Sat, 06 Nov 2021 13:31:17 +0000
+Message-ID: <144880.patch.d71b9cb178a6@nixpkgs.nixlore.dev>
+In-Reply-To: <144880@nixpkgs.nixlore.dev>
+References: <144880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144880/commits/d71b9cb178a6f266cd4faeb9134614f2a5c0886e
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`withRuby` was declared but not referenced before, this commit fixes this issue.
+`withRuby` was declared but not referenced before, this commit fixes
+this issue.
 
 It also adds support for `withPython3` and `withNodeJs`.
-
-Fix issue https://github.com/NixOS/nixpkgs/issues/144830.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144880
-base-commit: e50193b75067d2e9c2bd4a7ede64569c6b81db63
+ nixos/modules/programs/neovim.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+index 26d75caeb8de..4649662542de 100644
+--- a/nixos/modules/programs/neovim.nix
++++ b/nixos/modules/programs/neovim.nix
+@@ -41,7 +41,19 @@ in {
+     withRuby = mkOption {
+       type = types.bool;
+       default = true;
+-      description = "Enable ruby provider.";
++      description = "Enable Ruby provider.";
++    };
++
++    withPython3 = mkOption {
++      type = types.bool;
++      default = true;
++      description = "Enable Python 3 provider.";
++    };
++
++    withNodeJs = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Enable Node provider.";
+     };
+ 
+     configure = mkOption {
+@@ -142,7 +154,7 @@ in {
+     environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "nvim");
+ 
+     programs.neovim.finalPackage = pkgs.wrapNeovim cfg.package {
+-      inherit (cfg) viAlias vimAlias;
++      inherit (cfg) viAlias vimAlias withPython3 withNodeJs withRuby;
+       configure = cfg.configure // {
+ 
+         customRC = (cfg.configure.customRC or "") + ''
