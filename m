@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastecdsa: migrate to disabledTestPaths
-Date: Sat, 06 Nov 2021 23:17:36 +0000
-Message-ID: <144942.c962522584@nixpkgs.nixlore.dev>
-In-Reply-To: <144942@nixpkgs.nixlore.dev>
-References: <144942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
+Date: Sat, 06 Nov 2021 23:18:56 +0000
+Message-ID: <144939.r799482890@nixpkgs.nixlore.dev>
+In-Reply-To: <144939@nixpkgs.nixlore.dev>
+References: <144939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144942#issuecomment-962522584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#pullrequestreview-799482890
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Going to soft approve here since I think somebody else should also review the changes.
 
-- python38Packages.fastecdsa
-- python39Packages.fastecdsa
+In my eyes the changes are good. At least the user will have to take a conscious decision of using a software that depends on insecure versions of OpenSSL.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
