@@ -1,46 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl8814au: 2021-05-18 -> 2021-10-25
-Date: Sat, 06 Nov 2021 11:32:37 +0000
-Message-ID: <144864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl8814au: 2021-05-18 -> 2021-10-25
+Date: Sat, 06 Nov 2021 11:32:38 +0000
+Message-ID: <144864.patch.82c2e8a18417@nixpkgs.nixlore.dev>
+In-Reply-To: <144864@nixpkgs.nixlore.dev>
+References: <144864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144864/commits/82c2e8a18417dd8856e3ca74f984f9625b3180de
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes build with Linux 5.15.
-
-ZHF: #144627
-
-@NixOS/nixos-release-managers
-
-I can't test this because I don't have the hardware.
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144864
-base-commit: 65be52ba2ae75cd930227be00861a24dd344bec6
+ pkgs/os-specific/linux/rtl8814au/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index f8c74f9d22e2..f9ca60b1112b 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rtl8814au";
+-  version = "${kernel.version}-unstable-2021-05-18";
++  version = "${kernel.version}-unstable-2021-10-25";
+ 
+   src = fetchFromGitHub {
+     owner = "morrownr";
+     repo = "8814au";
+-    rev = "388786c864f9b1437fc4d934b1eccf6d7f1e1355";
+-    sha256 = "sha256-2EnheODPFWTGN/fz45LWRSOGeV6pTENEUrehahj+PJ4=";
++    rev = "d36c0874716b0776ac6c7dcd6110598ef0f6dd53";
++    sha256 = "0lk3ldff489ggbqmlfi4zvnp1cvxj1b06m0fhpzai82070klzzmj";
+   };
+ 
+   buildInputs = kernel.moduleBuildDependencies;
