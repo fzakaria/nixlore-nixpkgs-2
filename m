@@ -1,15 +1,15 @@
-From: "nphilou" <nphilou@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pydeck: init at 0.7.1
-Date: Sat, 06 Nov 2021 23:24:04 +0000
-Message-ID: <144854.c962523151@nixpkgs.nixlore.dev>
-In-Reply-To: <144854@nixpkgs.nixlore.dev>
-References: <144854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ananicy: init at unstable-2021-11-05
+Date: Sat, 06 Nov 2021 23:28:12 +0000
+Message-ID: <144933.c962523545@nixpkgs.nixlore.dev>
+In-Reply-To: <144933@nixpkgs.nixlore.dev>
+References: <144933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144854#issuecomment-962523151
-X-GitHub-Login: nphilou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933#issuecomment-962523545
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I think I just broke everything on my branch by trying to squash the commits
+To test https://nixos.wiki/wiki/Nixpkgs/Reviewing_changes#Modules
