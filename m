@@ -1,44 +1,67 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpe-ltfs: fix build
-Date: Sat, 06 Nov 2021 10:36:08 +0000
-Message-ID: <144855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpe-ltfs: fix build
+Date: Sat, 06 Nov 2021 10:36:09 +0000
+Message-ID: <144855.patch.4079374c6092@nixpkgs.nixlore.dev>
+In-Reply-To: <144855@nixpkgs.nixlore.dev>
+References: <144855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144855/commits/4079374c60921b4b903675ad990eedc132934634
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`hpe-ltfs` is broken on `master`. Lower the version of the `icu` library is part of the fix. The other part is removing the use of the deprecated `sys/sysctl.h` include file of glibc. It looks safe to remove because the `sysctl` call is only used for Apple builds, and this build only targets Linux.
-
-ZHF: #144627
-
-@NixOS/nixos-release-managers @redvers
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144855
-base-commit: 9c1dbfdd9c8242d9c339d88e01352a21a8e83019
+ pkgs/tools/backup/hpe-ltfs/default.nix         |  9 +++++++--
+ pkgs/tools/backup/hpe-ltfs/remove-sysctl.patch | 14 ++++++++++++++
+ 2 files changed, 21 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/tools/backup/hpe-ltfs/remove-sysctl.patch
+
+diff --git a/pkgs/tools/backup/hpe-ltfs/default.nix b/pkgs/tools/backup/hpe-ltfs/default.nix
+index ec8e6392e9cf..5ce6b287e932 100644
+--- a/pkgs/tools/backup/hpe-ltfs/default.nix
++++ b/pkgs/tools/backup/hpe-ltfs/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fuse, icu, pkg-config, libxml2, libuuid }:
++{ lib, stdenv, fetchFromGitHub, fuse, icu66, pkg-config, libxml2, libuuid }:
+ 
+ stdenv.mkDerivation rec {
+   version = "3.4.2_Z7550-02501";
+@@ -13,10 +13,15 @@ stdenv.mkDerivation rec {
+ 
+   sourceRoot = "source/ltfs";
+ 
++  # include sys/sysctl.h is deprecated in glibc. The sysctl calls are only used
++  # for Apple to determine the kernel version. Because this build only targets
++  # Linux is it safe to remove.
++  patches = [ ./remove-sysctl.patch ];
++
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+-    fuse icu libxml2 libuuid
++    fuse icu66 libxml2 libuuid
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/backup/hpe-ltfs/remove-sysctl.patch b/pkgs/tools/backup/hpe-ltfs/remove-sysctl.patch
+new file mode 100644
+index 000000000000..35b56522a5bb
+--- /dev/null
++++ b/pkgs/tools/backup/hpe-ltfs/remove-sysctl.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/libltfs/arch/arch_info.c b/src/libltfs/arch/arch_info.c
++index 179428f..114acf0 100644
++--- a/src/libltfs/arch/arch_info.c
+++++ b/src/libltfs/arch/arch_info.c
++@@ -47,9 +47,6 @@
++ */
++ 
++ #include "libltfs/ltfs.h"
++-#ifndef mingw_PLATFORM
++-#include <sys/sysctl.h>
++-#endif
++ #include <sys/types.h>
++ #include <sys/stat.h>
++ #include <unistd.h>
