@@ -1,15 +1,15 @@
-From: "oppiliappan" <oppiliappan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statix: 0.3.6 -> 0.4.0
-Date: Sat, 06 Nov 2021 15:14:58 +0000
-Message-ID: <144888.c962465974@nixpkgs.nixlore.dev>
-In-Reply-To: <144888@nixpkgs.nixlore.dev>
-References: <144888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.chromium: unblock
+Date: Sat, 06 Nov 2021 15:21:20 +0000
+Message-ID: <144872.merged.1636212080@nixpkgs.nixlore.dev>
+In-Reply-To: <144872@nixpkgs.nixlore.dev>
+References: <144872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144888#issuecomment-962465974
-X-GitHub-Login: oppiliappan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144872
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way we can have the bot trigger version update PRs?
+Merged into master as e62c9ce9328dfea2ca48d84ec40680f18a53d100.
