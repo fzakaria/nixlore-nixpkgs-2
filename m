@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: enable tests
-Date: Sat, 06 Nov 2021 18:34:53 +0000
-Message-ID: <140317.merged.1636223693@nixpkgs.nixlore.dev>
-In-Reply-To: <140317@nixpkgs.nixlore.dev>
-References: <140317@nixpkgs.nixlore.dev>
+Subject: Re: texlab 3.2.0 build failed
+Date: Sat, 06 Nov 2021 19:39:10 +0000
+Message-ID: <140369.c962500119@nixpkgs.nixlore.dev>
+In-Reply-To: <140369@nixpkgs.nixlore.dev>
+References: <140369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140317
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140369#issuecomment-962500119
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f96b3d468efe1496db623f1b106613c8fd6fc0ad.
+I'm not sure why, but I wasn't having this problem before and I'm able to reproduce it now. I tried running the failing command and got this:
+```
+rustc(24428,0x700009741000) malloc: *** error for object 0x600002b81000: pointer being freed was not allocated
+rustc(24428,0x700009741000) malloc: *** set a breakpoint in malloc_error_break to debug
+```
+
+This seems like a bug in the Rust compiler 😞 (or maybe a bug in the way malloc is implemented on macOS?)
