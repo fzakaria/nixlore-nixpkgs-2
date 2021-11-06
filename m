@@ -1,61 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.executing: 0.5.4 -> 0.8.2
-Date: Sat, 06 Nov 2021 12:58:32 +0000
-Message-ID: <144877.patch.ecd529b078aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.devtools: add missing dependencies
+Date: Sat, 06 Nov 2021 12:58:33 +0000
+Message-ID: <144877.patch.b688707a0634@nixpkgs.nixlore.dev>
 In-Reply-To: <144877@nixpkgs.nixlore.dev>
 References: <144877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144877/commits/ecd529b078aae11ca3351adb7e7ce40657893d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144877/commits/b688707a06342cbe7a11924cc2df10a3ae7c5370
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/executing/default.nix          | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../python-modules/devtools/default.nix       | 34 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/executing/default.nix b/pkgs/development/python-modules/executing/default.nix
-index 8ab6994ac415..1a6664df6712 100644
---- a/pkgs/development/python-modules/executing/default.nix
-+++ b/pkgs/development/python-modules/executing/default.nix
-@@ -1,19 +1,20 @@
- { lib
+diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
+index fdb240dde842..98f446315d91 100644
+--- a/pkgs/development/python-modules/devtools/default.nix
++++ b/pkgs/development/python-modules/devtools/default.nix
+@@ -1,9 +1,19 @@
+-{ buildPythonPackage, pythonOlder, fetchFromGitHub, lib, pygments
+-, pytestCheckHook, pytest-mock }:
++{ lib
 +, asttokens
- , buildPythonPackage
- , fetchFromGitHub
- , setuptools-scm
--, asttokens
- }:
++, buildPythonPackage
++, executing
++, fetchFromGitHub
++, pygments
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
++}:
  
  buildPythonPackage rec {
-   pname = "executing";
--  version = "0.5.4";
-+  version = "0.8.2";
+   pname = "devtools";
+   version = "0.8.0";
 +  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "alexmojaki";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1hqx94h6l2wg9sljiaajfay2nr62sqa819w3bxrz8cdki1abdygv";
-+    sha256 = "sha256-CDZQ9DONn7M+2/GtmM2G6nQPpI9dOd0ca+2F1PGRwO4=";
+@@ -13,11 +23,25 @@ buildPythonPackage rec {
+     sha256 = "0yavcbxzxi1nfa1k326gsl03y8sadi5z5acamwd8b1bsiv15p757";
    };
  
-   nativeBuildInputs = [
-@@ -26,7 +27,13 @@ buildPythonPackage rec {
- 
-   # Tests appear to run fine (Ran 22 tests in 4.076s) with setuptoolsCheckPhase
-   # but crash with pytestCheckHook
--  checkInputs = [ asttokens ];
-+  checkInputs = [
+-  propagatedBuildInputs = [ pygments ];
++  propagatedBuildInputs = [
 +    asttokens
++    executing
++    pygments
 +  ];
 +
++  checkInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-mock ];
++  disabledTests = [
++    # Test for Windows32
++    "test_print_subprocess"
++  ];
+ 
+-  pythonImportsCheck = [ "devtools" ];
 +  pythonImportsCheck = [
-+    "executing"
++    "devtools"
 +  ];
  
    meta = with lib; {
-     description = "Get information about what a frame is currently doing, particularly the AST node being executed";
+     description = "Python's missing debug print command and other development tools";
