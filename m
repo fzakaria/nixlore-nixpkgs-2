@@ -1,21 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rr-zen_workaround: mark x86_64-only
-Date: Sat, 06 Nov 2021 18:41:28 +0000
-Message-ID: <144853.r799467357@nixpkgs.nixlore.dev>
-In-Reply-To: <144853@nixpkgs.nixlore.dev>
-References: <144853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.1+tod1
+Date: Sat, 06 Nov 2021 18:42:51 +0000
+Message-ID: <144843.r799467444@nixpkgs.nixlore.dev>
+In-Reply-To: <144843@nixpkgs.nixlore.dev>
+References: <144843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144853#pullrequestreview-799467357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144843#pullrequestreview-799467444
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+looks like a regression in libfprint-2-tod1-vfs0090
 
-LGTM
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/144843
 
-Result of nixpkgs-review pr 144853 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+1 package failed to build:
+libfprint-2-tod1-vfs0090
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+3 packages built:
+fprintd-tod libfprint-2-tod1-goodix libfprint-tod
+````
