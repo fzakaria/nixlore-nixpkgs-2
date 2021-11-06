@@ -1,38 +1,64 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librepcb: 0.1.5 -> 0.1.6
-Date: Sat, 06 Nov 2021 16:37:07 +0000
-Message-ID: <144899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librepcb: 0.1.5 -> 0.1.6
+Date: Sat, 06 Nov 2021 16:37:08 +0000
+Message-ID: <144899.patch.7a51cf9c1dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <144899@nixpkgs.nixlore.dev>
+References: <144899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144899/commits/7a51cf9c1dcfd4e987c59ad3a93337000c2916ee
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144899
-base-commit: ecb6c3515fa67049de9e4c2534c151f4538773c2
+ .../science/electronics/librepcb/default.nix  | 23 ++++---------------
+ 1 file changed, 4 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
+index 53a67cea40bc..15b64938b256 100644
+--- a/pkgs/applications/science/electronics/librepcb/default.nix
++++ b/pkgs/applications/science/electronics/librepcb/default.nix
+@@ -1,37 +1,22 @@
+ { stdenv, lib, fetchFromGitHub
+-, qtbase, qttools, qmake, wrapQtAppsHook
++, qtbase, qttools, cmake, wrapQtAppsHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "librepcb";
+-  version = "0.1.5";
++  version = "0.1.6";
+ 
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = version;
+-    sha256 = "0ag8h3id2c1k9ds22rfrvyhf2vjhkv82xnrdrz4n1hnlr9566vcx";
++    sha256 = "0gzf3asdgdicpikb412134ybqnbbark948yrfhvba2w4i9cwbk2r";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ qmake qttools wrapQtAppsHook ];
++  nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
+   buildInputs = [ qtbase ];
+ 
+-  qmakeFlags = ["-r"];
+-
+-  # the build system tries to use 'git' at build time to find the HEAD hash.
+-  # that's a no-no, so replace it with a quick hack. NOTE: the # adds a comment
+-  # at the end of the line to remove the git call.
+-  postPatch = ''
+-    substituteInPlace ./libs/librepcb/common/common.pro \
+-      --replace 'GIT_COMMIT_SHA' 'GIT_COMMIT_SHA="\\\"${src.rev}\\\"" # '
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/share/librepcb/fontobene
+-    cp share/librepcb/fontobene/newstroke.bene $out/share/librepcb/fontobene/
+-  '';
+-
+   meta = with lib; {
+     description = "A free EDA software to develop printed circuit boards";
+     homepage    = "https://librepcb.org/";
