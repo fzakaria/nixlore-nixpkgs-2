@@ -1,19 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.flake8-future-import: fix build
-Date: Sat, 06 Nov 2021 18:33:14 +0000
-Message-ID: <144650.c962492149@nixpkgs.nixlore.dev>
-In-Reply-To: <144650@nixpkgs.nixlore.dev>
-References: <144650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slackclient: disable tests on darwin
+Date: Sat, 06 Nov 2021 18:36:01 +0000
+Message-ID: <144840.c962492505@nixpkgs.nixlore.dev>
+In-Reply-To: <144840@nixpkgs.nixlore.dev>
+References: <144840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650#issuecomment-962492149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144840#issuecomment-962492505
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> re-targeted to staging, should be backported after branch-off
-
-If it's fixing regressions which already exist, they should be merged.
-
-The "breaking changes to staging" block is to prevent new regressions from entering
+does this need `__darwinAllowLocalNetworking = true;`?
