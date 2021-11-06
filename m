@@ -1,96 +1,84 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ananicy: init at unstable-2021-11-05
-Date: Sat, 06 Nov 2021 21:45:45 +0000
-Message-ID: <144933.patch.e5b0c95514d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ananicy-cpp: init at unstable-2021-10-13
+Date: Sat, 06 Nov 2021 21:45:46 +0000
+Message-ID: <144933.patch.3914c5dba6a1@nixpkgs.nixlore.dev>
 In-Reply-To: <144933@nixpkgs.nixlore.dev>
 References: <144933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933/commits/e5b0c95514d00a12b39f70f99e42070437b5b85e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144933/commits/3914c5dba6a18b59b96b23910c12fa68c03c74c3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/ananicy/default.nix   | 58 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/misc/ananicy/default.nix
+ pkgs/misc/ananicy-cpp/default.nix | 46 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/misc/ananicy-cpp/default.nix
 
-diff --git a/pkgs/misc/ananicy/default.nix b/pkgs/misc/ananicy/default.nix
+diff --git a/pkgs/misc/ananicy-cpp/default.nix b/pkgs/misc/ananicy-cpp/default.nix
 new file mode 100644
-index 000000000000..3c2392df731d
+index 000000000000..25bcaec13267
 --- /dev/null
-+++ b/pkgs/misc/ananicy/default.nix
-@@ -0,0 +1,58 @@
-+{ lib, stdenv, python3, fetchFromGitHub, makeWrapper, schedtool, sysctl, util-linux, fetchpatch }:
++++ b/pkgs/misc/ananicy-cpp/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, gcc11Stdenv
++, fetchFromGitLab
++, makeWrapper
++, cmake
++, spdlog
++, nlohmann_json
++, systemd
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ananicy";
-+  version = "unstable-2021-11-05";
++gcc11Stdenv.mkDerivation rec {
++  pname = "ananicy-cpp";
++  version = "unstable-2021-10-13";
 +
-+  src = fetchFromGitHub {
-+    owner = "nefelim4ag";
-+    repo = "ananicy";
-+    rev = "b8968e9b32b0e4e6a01dc2314e43de8fee9da691";
-+    sha256 = "sha256-tlPY81xdUpZrDYdApXooZ0Mst0n7ARVHyUrmymqg0rk=";
++  src = fetchFromGitLab {
++    owner = "ananicy-cpp";
++    repo = "ananicy-cpp";
++    rev = "6a14fe7353221c89347eddbbcafb35cf5fee4758";
++    sha256 = "sha256-V0QPXC17ZD2c4MK3DAkzoPgKOU5V5BjfQKUk7I6f8WM=";
 +  };
 +
-+  patches = [
-+    # https://github.com/Nefelim4ag/Ananicy/pull/437
-+    # fix makefile destinations
-+    (fetchpatch {
-+      url = "https://github.com/Nefelim4ag/Ananicy/commit/dbda0f50670de3f249991706ef1cc107c5197a2f.patch";
-+      sha256 = "sha256-vMcJxekg2QUbm253CLAv3tmo5kedSlw+/PI/LamNWwc=";
-+      # only used for debian packaging. lets exclude it so the patch applies even when that file is changed
-+      excludes = [ "package.sh" ];
-+    })
-+    # https://github.com/Nefelim4ag/Ananicy/pull/439
-+    # fix syntax error
-+    (fetchpatch {
-+      url = "https://github.com/Nefelim4ag/Ananicy/commit/0f8b809298ccfd88d0e2ab952d6e4131865246da.patch";
-+      sha256 = "sha256-PWE4F0G97gecgc9HnG7ScA78+QVc8u8aF9u74qVChX0=";
-+    })
++  nativeBuildInputs = [
++    makeWrapper
++    cmake
 +  ];
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ python3 ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "SYSCONFDIR=${placeholder "out"}/etc"
++  buildInputs = [
++    spdlog
++    nlohmann_json
++    systemd
 +  ];
 +
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/ananicy \
-+      --prefix PATH : ${lib.makeBinPath [ schedtool util-linux ]}
-+
-+    substituteInPlace $out/lib/systemd/system/ananicy.service \
-+      --replace "/sbin/sysctl" "${sysctl}/bin/sysctl" \
-+      --replace "/usr/bin/ananicy" "$out/bin/ananicy"
-+  '';
++  cmakeFlags = [
++    "-DUSE_EXTERNAL_JSON=yON"
++    "-DUSE_EXTERNAL_SPDLOG=ON"
++    "-DUSE_EXTERNAL_FMTLIB=ON"
++  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Nefelim4ag/Ananicy";
-+    description = "Another auto nice daemon, with community rules support";
++    homepage = "https://gitlab.com/ananicy-cpp/ananicy-cpp";
++    description = "Rewrite of ananicy in c++ for lower cpu and memory usage";
 +    license = licenses.gpl3Only;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ artturin ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70346e33d185..d7ca799dc2e1 100644
+index d7ca799dc2e1..abb72c996b23 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22744,6 +22744,8 @@ with pkgs;
+@@ -22746,6 +22746,8 @@ with pkgs;
  
-   anarchism = callPackage ../data/documentation/anarchism { };
+   ananicy = callPackage ../misc/ananicy { };
  
-+  ananicy = callPackage ../misc/ananicy { };
++  ananicy-cpp = callPackage ../misc/ananicy-cpp { };
 +
    andagii = callPackage ../data/fonts/andagii { };
  
