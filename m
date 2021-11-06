@@ -1,17 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winetricks: remove wine dependency
-Date: Sat, 06 Nov 2021 14:13:20 +0000
-Message-ID: <144881.r799448454@nixpkgs.nixlore.dev>
-In-Reply-To: <144881@nixpkgs.nixlore.dev>
-References: <144881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipr: fix build
+Date: Sat, 06 Nov 2021 14:14:51 +0000
+Message-ID: <144884.c962457961@nixpkgs.nixlore.dev>
+In-Reply-To: <144884@nixpkgs.nixlore.dev>
+References: <144884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144881#pullrequestreview-799448454
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144884#issuecomment-962457961
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+I'm going to lose it, why do packages keep building on my machine, but not anywhere else
