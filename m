@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "J4NV5" <J4NV5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i686-linux bash segfaults in QEMU VM on x86_64 host
-Date: Fri, 05 Nov 2021 16:29:06 +0000
-Message-ID: <133608.c962038467@nixpkgs.nixlore.dev>
-In-Reply-To: <133608@nixpkgs.nixlore.dev>
-References: <133608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/73] nixos/sourcehut: updates, fixes, hardening
+Date: Sat, 06 Nov 2021 05:47:08 +0000
+Message-ID: <133984.c962399351@nixpkgs.nixlore.dev>
+In-Reply-To: <133984@nixpkgs.nixlore.dev>
+References: <133984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133608#issuecomment-962038467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133984#issuecomment-962399351
+X-GitHub-Login: J4NV5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc ZHF #144627
+Hi. After trying this update to nixpkgs i'm still getting a `ValueError: 'name' may not contain a dot '.' character.` from sourcehut.
+
+@ddevault provide some help, he stated it was because flask was updated but sourcehut was not
