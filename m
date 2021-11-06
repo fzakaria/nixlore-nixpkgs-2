@@ -1,21 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild is doing something bizarre if I run it from /run/opengl-driver/lib
-Date: Sat, 06 Nov 2021 00:22:22 +0000
-Message-ID: <144811.c962290744@nixpkgs.nixlore.dev>
-In-Reply-To: <144811@nixpkgs.nixlore.dev>
-References: <144811@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] R,rPackages: R 4.1.1 -> 4.1.2, rPackages BioC 3.13 -> 3.14
+Date: Sat, 06 Nov 2021 00:24:24 +0000
+Message-ID: <144820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144811#issuecomment-962290744
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144820
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-might be a bug with nix
-`nix build path:$HOME/.nixpkgs#hello --json --no-link` and `nix build ~/.nixpkgs#hello --json --no-link` are giving different results
+Healthy tree with 3.3% failing: https://hydra.nixos.org/jobset/nixpkgs/r-updates
 
-this line is causing the issue: https://github.com/NixOS/nixpkgs/blob/ea8596e4de61b1d97227569f1b8da89bd8ddde8c/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L224
+Confirmed functional Rstudio.
 
-similarly, `nix eval ~/.nixpkgs#lib.version` works, but `nix eval path:$HOME/.nixpkgs#lib.version`
-this is probably the most minimal example I can think of
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144820
+base-commit: ea8596e4de61b1d97227569f1b8da89bd8ddde8c
