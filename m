@@ -1,43 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cwltool: 3.1.20210628163208 -> 3.1.20211104071347
-Date: Sat, 06 Nov 2021 12:03:58 +0000
-Message-ID: <144870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.schema-salad: 8.2.20210918131710 -> 8.2.20211104054942
+Date: Sat, 06 Nov 2021 12:03:59 +0000
+Message-ID: <144870.patch.8e6a8f9cee64@nixpkgs.nixlore.dev>
+In-Reply-To: <144870@nixpkgs.nixlore.dev>
+References: <144870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144870/commits/8e6a8f9cee643679389aa1691467197b06e1ec00
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.1.20211104071347
-
-Change log: https://github.com/common-workflow-language/cwltool/releases/tag/3.1.20211104071347
-
-Fix failure detected in #144805
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144870
-base-commit: 4599a1f98eb4c033b2f30dbe45b9fd9d75ff3fb6
+ .../python-modules/schema-salad/default.nix   | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index 4e778054875e..a5fd59fb60fa 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, black
+ , buildPythonPackage
+ , fetchPypi
+ , cachecontrol
+@@ -8,15 +9,19 @@
+ , rdflib-jsonld
+ , ruamel_yaml
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "schema-salad";
+-  version = "8.2.20210918131710";
++  version = "8.2.20211104054942";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "464180407f49a3533cd5a5bc7db9254769bc77595ea00562bbe4a50493f7f445";
++    sha256 = "sha256-1crKyAON8iZBYxP6bhj0MxV3fSpnCh3Lqp8x91KLBT8=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -28,13 +33,20 @@ buildPythonPackage rec {
+     ruamel_yaml
+   ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    black
++    pytestCheckHook
++  ];
++
+   disabledTests = [
+     # setup for these tests requires network access
+     "test_secondaryFiles"
+     "test_outputBinding"
+   ];
+-  pythonImportsCheck = [ "schema_salad" ];
++
++  pythonImportsCheck = [
++    "schema_salad"
++  ];
+ 
+   meta = with lib; {
+     description = "Semantic Annotations for Linked Avro Data";
