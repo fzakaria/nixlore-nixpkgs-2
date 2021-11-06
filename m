@@ -1,50 +1,51 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-aggregator: 1.8.1 -> 2.10, fix build
-Date: Sat, 06 Nov 2021 05:19:30 +0000
-Message-ID: <144808.c962397158@nixpkgs.nixlore.dev>
-In-Reply-To: <144808@nixpkgs.nixlore.dev>
-References: <144808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gcc: reenable LTO on i686
+Date: Sat, 06 Nov 2021 05:28:25 +0000
+Message-ID: <144832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144808#issuecomment-962397158
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144832
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Probably not a bug in nix, but one difference that we have when building with `nixpkgs-review` vs `nix-build` is that on `nix-build` we are on a git repository (that is, nixpkgs), while `nixpkgs-review` we are on a non git repository.
-> 
-> So maybe this is the issue.
+This reverts https://github.com/NixOS/nixpkgs/commit/22284b07ef1ca082d14cde8205567b3af4fd27df, and cleans up the fallout from i686 not having LTO for a while.
 
-I tried this to validate my hypothesis:
+I've tested on the full matrix of 32/64-bit linux native/cross, i.e.
 
-```diff
-diff --git a/pkgs/development/tools/git-aggregator/default.nix b/pkgs/development/tools/git-aggregator/default.nix
-index 689a5019f73..fd9ce341485 100644
---- a/pkgs/development/tools/git-aggregator/default.nix
-+++ b/pkgs/development/tools/git-aggregator/default.nix
-@@ -1,12 +1,16 @@
--{ lib, git, python3Packages }:
-+{ lib, git, python3Packages, fetchFromGitHub }:
+* native 64-bit (pkgs)
+* native 32-bit (pkgsi686Linux)
+* 64 -> 32 cross (pkgsCross.gnu32)
+* 32 -> 64 cross (pkgsi686Linux.pkgsCross.gnu64)
 
- python3Packages.buildPythonApplication rec {
-   pname = "git-aggregator";
-   version = "2.1.0";
+All the packages which now have LTO enabled have been tested on at least pkgsi686Linux, and have been cross-compiled as well when they support it.
 
--  src = python3Packages.fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-79xNPzYP1j71sU5wZM5e2xTqQExqQEdxXPxbk4T/Scw=";
-+  src = fetchFromGitHub {
-+    owner = "acsone";
-+    repo = "git-aggregator";
-+    rev = version;
-+    sha256 = "sha256-AzqhZZixYrUNtM6ONO4y3RFBmxtiaJZfpqLagyAne4k=";
-+    leaveDotGit = true;
-   };
+###### Motivation for this change
 
-   nativeBuildInputs = with python3Packages; [
-```
+Closes https://github.com/NixOS/nixpkgs/issues/143901
 
-But sadly still doesn't work. At least the errors now are consistent.
+###### Things done
 
-I think we will really end up needing to disable the tests.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144832
+base-commit: 0d5b4445e33b1cd666b107bbdf5920884bbaeb1a
