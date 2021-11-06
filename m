@@ -1,27 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nassl: improve overridden openssl versions
-Date: Sat, 06 Nov 2021 23:17:27 +0000
-Message-ID: <144939.r799482821@nixpkgs.nixlore.dev>
-In-Reply-To: <144939@nixpkgs.nixlore.dev>
-References: <144939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastecdsa: migrate to disabledTestPaths
+Date: Sat, 06 Nov 2021 23:17:36 +0000
+Message-ID: <144942.c962522584@nixpkgs.nixlore.dev>
+In-Reply-To: <144942@nixpkgs.nixlore.dev>
+References: <144942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144939#pullrequestreview-799482821
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144942#issuecomment-962522584
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144939` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python39Packages.nassl
-- sslyze (python39Packages.sslyze)
+Result of `nixpkgs-review pr 144942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built:
 
-- python38Packages.nassl
-- python38Packages.sslyze
-
-Error log: http://ix.io/3Ef9
+- python38Packages.fastecdsa
+- python39Packages.fastecdsa
