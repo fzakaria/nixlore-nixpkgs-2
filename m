@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc cross-compiles from i686 don't support LTO? (efibootmgr fails to cross-compile from i686)
-Date: Sat, 06 Nov 2021 01:51:03 +0000
-Message-ID: <143901.c962368458@nixpkgs.nixlore.dev>
-In-Reply-To: <143901@nixpkgs.nixlore.dev>
-References: <143901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octofetch: init at 0.3.1
+Date: Sat, 06 Nov 2021 01:57:35 +0000
+Message-ID: <143831.rc744048758@nixpkgs.nixlore.dev>
+In-Reply-To: <143831.rc744032632@nixpkgs.nixlore.dev>
+References: <143831@nixpkgs.nixlore.dev> <143831.rc744032632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143901#issuecomment-962368458
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/143831#discussion_r744048758
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, so I was thinking I'd figure out the right host/target platform distinction for gcc and then expose whether it has LTO with e.g. `stdenv.cc.hasLTO`. But I'm unable to encounter any scenario where LTO doesn't work on i686, so I think we can reenable it fully, and I'll just remove the treewide i686-specific LTO workarounds if that sounds reasonable.
+> diff --git a/pkgs/tools/misc/octofetch/default.nix b/pkgs/tools/misc/octofetch/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  cargoSha256 = "sha256-Gzemm5HY6YwlxesQlil6R+34OtAeU2k7f/9+Lll3i8k=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ openssl ];
+> +
+> +  meta = with lib; {
+> +    description = "Github user information on terminal";
+
+Since it seems to be upstream's intent. I think this is fine. We can always change it if upstream changes it.
