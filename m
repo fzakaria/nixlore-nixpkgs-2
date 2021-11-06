@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tela-icon-theme: 2021-10-08 -> 2021-11-05
-Date: Sat, 06 Nov 2021 16:06:10 +0000
-Message-ID: <144738.merged.1636214770@nixpkgs.nixlore.dev>
-In-Reply-To: <144738@nixpkgs.nixlore.dev>
-References: <144738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
+Date: Sat, 06 Nov 2021 16:07:47 +0000
+Message-ID: <144841.r799456612@nixpkgs.nixlore.dev>
+In-Reply-To: <144841@nixpkgs.nixlore.dev>
+References: <144841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144738
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841#pullrequestreview-799456612
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6c29d5845a0f4691e019471b60033c26a5a6d53.
+Result of `nixpkgs-review pr 144841` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
