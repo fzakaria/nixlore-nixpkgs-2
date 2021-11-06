@@ -1,21 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pygls:_0.11.2_=E2=86=92_0.11.3?=
-Date: Sat, 06 Nov 2021 17:38:17 +0000
-Message-ID: <144910.c962484986@nixpkgs.nixlore.dev>
-In-Reply-To: <144910@nixpkgs.nixlore.dev>
-References: <144910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
+Date: Sat, 06 Nov 2021 17:43:48 +0000
+Message-ID: <144841.merged.1636220628@nixpkgs.nixlore.dev>
+In-Reply-To: <144841@nixpkgs.nixlore.dev>
+References: <144841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144910#issuecomment-962484986
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- cmake-language-server
-- python38Packages.pygls
-- python39Packages.pygls
+Merged into master as 669ea77ae8ef7616e1bfebd4c2dbec4bb0fda66d.
