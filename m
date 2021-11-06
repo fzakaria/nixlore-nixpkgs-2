@@ -1,43 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mirrors: various improvements
-Date: Sat, 06 Nov 2021 01:08:45 +0000
-Message-ID: <144822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup: tell libtool about library paths
+Date: Sat, 06 Nov 2021 01:08:46 +0000
+Message-ID: <144749.c962299570@nixpkgs.nixlore.dev>
+In-Reply-To: <144749@nixpkgs.nixlore.dev>
+References: <144749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144822
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144749#issuecomment-962299570
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- mirrors: update sunet base URLs
-- mirrors: remove inactive mirrors
-- mirrors: use HTTPS where available
-- mirrors: prioritize HTTPS
+> Not sure what's up with OfBorg — lib/tests/release.nix builds fine for me…
 
-###### Motivation for this change
+I just rebuilt this on the machine that the lib-tests failed on, and they succeeded this time... Maybe vcunat's assessment is correct? https://github.com/NixOS/nixpkgs/pull/142602#issuecomment-961787154
 
-###### Things done
+If you see this again, don't be afraid to ping me (or post in the ofborg room on Matrix, or even ping me there too).
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Anyways, let's have the bot try it again.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/144822
-base-commit: ea8596e4de61b1d97227569f1b8da89bd8ddde8c
+@ofborg eval
+
+EDIT: Guh, it's still happening......... I don't know why. Maybe if you rebase, something will change...? Sorry >.<
