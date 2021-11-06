@@ -1,39 +1,67 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodi.packages.iagl: init at 1101521-2
-Date: Sat, 06 Nov 2021 22:06:48 +0000
-Message-ID: <144936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kodi.packages.archive_tool: init at 2.0.3
+Date: Sat, 06 Nov 2021 22:06:49 +0000
+Message-ID: <144936.patch.d5b8ea84f0be@nixpkgs.nixlore.dev>
+In-Reply-To: <144936@nixpkgs.nixlore.dev>
+References: <144936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144936/commits/d5b8ea84f0bef3aa18e128c9f00a334d7baa20af
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-i recently found out this `kodi` addon exists
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144936
-base-commit: 57a04d9200208fd975987111bedf12467c0178d0
+ .../kodi-packages/archive_tool/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi-packages/archive_tool/default.nix
+
+diff --git a/pkgs/applications/video/kodi-packages/archive_tool/default.nix b/pkgs/applications/video/kodi-packages/archive_tool/default.nix
+new file mode 100644
+index 000000000000..4788556a8793
+--- /dev/null
++++ b/pkgs/applications/video/kodi-packages/archive_tool/default.nix
+@@ -0,0 +1,28 @@
++{ lib, buildKodiAddon, fetchFromGitHub, vfs-libarchive }:
++buildKodiAddon rec {
++  pname = "archive_tool";
++  namespace = "script.module.archive_tool";
++  version = "2.0.3";
++
++  src = fetchFromGitHub {
++    owner = "zach-morris";
++    repo = "script.module.archive_tool";
++    rev = version;
++    sha256 = "0hbkyk59xxfjv6vzfjplahmqxi5564qjlwyq6k8ijy6jjcwnd3p7";
++  };
++
++  propagatedBuildInputs = [
++    vfs-libarchive
++  ];
++
++  passthru = {
++    pythonPath = "lib";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/zach-morris/script.module.archive_tool";
++    description = "A set of common python functions to work with the Kodi archive virtual file system (vfs) binary addons";
++    license = licenses.gpl3Plus;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index e7c848ab5560..3eea231664ff 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -112,6 +112,8 @@ let self = rec {
+ 
+   # addon packages (dependencies)
+ 
++  archive_tool = callPackage ../applications/video/kodi-packages/archive_tool { };
++
+   certifi = callPackage ../applications/video/kodi-packages/certifi { };
+ 
+   chardet = callPackage ../applications/video/kodi-packages/chardet { };
