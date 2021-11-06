@@ -1,21 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flower: disable failing tests
-Date: Sat, 06 Nov 2021 17:31:44 +0000
-Message-ID: <144904.r799462519@nixpkgs.nixlore.dev>
-In-Reply-To: <144904@nixpkgs.nixlore.dev>
-References: <144904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pygls:_0.11.2_=E2=86=92_0.11.3?=
+Date: Sat, 06 Nov 2021 17:38:17 +0000
+Message-ID: <144910.c962484986@nixpkgs.nixlore.dev>
+In-Reply-To: <144910@nixpkgs.nixlore.dev>
+References: <144910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144904#pullrequestreview-799462519
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144910#issuecomment-962484986
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 144910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` happy macos 10.15 & nixos x86_64.
+  3 packages built:
 
-Good to note this is a truly trivial test - it's just unable to figure out the celery version for its internal bug reporting tool.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- cmake-language-server
+- python38Packages.pygls
+- python39Packages.pygls
