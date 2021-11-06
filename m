@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: Add routes from interfaces to [Route] section of .network file
-Date: Thu, 04 Nov 2021 18:47:41 +0000
-Message-ID: <93635.c961322879@nixpkgs.nixlore.dev>
-In-Reply-To: <93635@nixpkgs.nixlore.dev>
-References: <93635@nixpkgs.nixlore.dev>
+Subject: Re: A single bad generation prevents systemd-boot-builder.py from building later generations
+Date: Sat, 06 Nov 2021 03:13:10 +0000
+Message-ID: <93694.c962382269@nixpkgs.nixlore.dev>
+In-Reply-To: <93694@nixpkgs.nixlore.dev>
+References: <93694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93635#issuecomment-961322879
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93694#issuecomment-962382269
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I improved upon this PR in #144590.
+Still valid: https://github.com/NixOS/nixpkgs/issues/144811#issuecomment-962282531
