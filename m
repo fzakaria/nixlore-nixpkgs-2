@@ -1,40 +1,41 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests.plasma5: Fix after #142747
-Date: Sat, 06 Nov 2021 20:42:37 +0000
-Message-ID: <144924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests.plasma5: Fix after #142747
+Date: Sat, 06 Nov 2021 20:42:38 +0000
+Message-ID: <144924.patch.d64f7a76fb53@nixpkgs.nixlore.dev>
+In-Reply-To: <144924@nixpkgs.nixlore.dev>
+References: <144924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144924/commits/d64f7a76fb53a98f9f699f9d1c6b36053c486b6f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It hangs the nixos-unstable channel
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144924
-base-commit: c0814cef0bcdc20c082ff90f031f46611c0abd99
+ nixos/tests/plasma5.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index 7a5b7db94629..281c9843e901 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -42,15 +42,15 @@ import ./make-test-python.nix ({ pkgs, ...} :
+         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+ 
+     with subtest("Run Dolphin"):
+-        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin &'")
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin >&2 &'")
+         machine.wait_for_window(" Dolphin")
+ 
+     with subtest("Run Konsole"):
+-        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 konsole &'")
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 konsole >&2 &'")
+         machine.wait_for_window("Konsole")
+ 
+     with subtest("Run systemsettings"):
+-        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings5 &'")
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings5 >&2 &'")
+         machine.wait_for_window("Settings")
+ 
+     with subtest("Wait to get a screenshot"):
