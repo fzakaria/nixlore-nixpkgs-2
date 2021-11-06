@@ -1,58 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.solo-python: 0.0.30 -> 0.0.31
-Date: Sat, 06 Nov 2021 22:55:23 +0000
-Message-ID: <144945.patch.ca38dd2a47b1@nixpkgs.nixlore.dev>
-In-Reply-To: <144945@nixpkgs.nixlore.dev>
-References: <144945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: enable some basic tests
+Date: Sat, 06 Nov 2021 22:55:40 +0000
+Message-ID: <144946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144945/commits/ca38dd2a47b11a44f9961c90b17e9faaec1a6a98
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144946
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/solo-python/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Give us some extra certainty about the packages we're producing & allow breakages to be caught before a full `nixpkgs-review`.
 
-diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-index 88df4e50fbc4..4e4a807729cf 100644
---- a/pkgs/development/python-modules/solo-python/default.nix
-+++ b/pkgs/development/python-modules/solo-python/default.nix
-@@ -14,18 +14,18 @@
- 
-  buildPythonPackage rec {
-   pname = "solo-python";
--  version = "0.0.30";
-+  version = "0.0.31";
-   format = "flit";
--  disabled = pythonOlder "3.6"; # only python>=3.6 is supported
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "solokeys";
-     repo = pname;
-     rev = version;
--    sha256 = "1i9kybp08qfcdx6m4wl7ij40y1v17mvvhcdg7zglwfakblf69w41";
-+    sha256 = "sha256-OguAHeNpom+zthREzdhejy5HJUIumrtwB0WJAwUNiSA=";
-   };
- 
--  # replaced pinned fido, with unrestricted fido version
-   patchPhase = ''
-     sed -i '/fido2/c\"fido2",' pyproject.toml
-   '';
-@@ -41,12 +41,10 @@
-     requests
-   ];
- 
--  # allow for writable directory for darwin
-   preBuild = ''
-     export HOME=$TMPDIR
-   '';
- 
--  # repo doesn't contain tests, ensure imports aren't broken
-   pythonImportsCheck = [
-     "solo"
-     "solo.cli"
+Patching is deliberately performed in the `preCheck`  to avoid adding `socat` as a dependency if the tests are disabled.
+
+There are plenty more tests for qemu, but most of those are significantly harder to get working, especially in a restricted build environment. This is better than nothing.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144946
+base-commit: df68f3a71e458fb6b1c461d4278554acd8e32ec4
