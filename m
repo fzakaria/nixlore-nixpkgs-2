@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proj.x86_64-darwin build failing
-Date: Fri, 05 Nov 2021 23:06:06 +0000
-Message-ID: <142875.c962270102@nixpkgs.nixlore.dev>
-In-Reply-To: <142875@nixpkgs.nixlore.dev>
-References: <142875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mosquitto: restore checkPasswords=false from old module, add module doc chapter
+Date: Sat, 06 Nov 2021 10:08:44 +0000
+Message-ID: <142765.merged.1636193324@nixpkgs.nixlore.dev>
+In-Reply-To: <142765@nixpkgs.nixlore.dev>
+References: <142765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142875#issuecomment-962270102
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/142765
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the failure on macos 10.15
+Merged into master as 185aeb4ab8b0dffcf0092bc8d6440d91cadc8f0c.
