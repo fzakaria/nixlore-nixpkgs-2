@@ -1,58 +1,38 @@
-From: "Casey Marshall" <git@cmars.tech>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubebuilder: 3.1.0 -> 3.2.0
-Date: Sat, 06 Nov 2021 16:28:13 +0000
-Message-ID: <144898.patch.f3ee1060747b@nixpkgs.nixlore.dev>
-In-Reply-To: <144898@nixpkgs.nixlore.dev>
-References: <144898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepcb: 0.1.5 -> 0.1.6
+Date: Sat, 06 Nov 2021 16:37:07 +0000
+Message-ID: <144899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144898/commits/f3ee1060747b49902533568bf1ba2ecd4127fc76
-X-GitHub-Login: cmars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144899
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kubebuilder to 3.2.0.
+###### Motivation for this change
 
-kubebuilder create api now requires make in $PATH.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/cluster/kubebuilder/default.nix           | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubebuilder/default.nix b/pkgs/applications/networking/cluster/kubebuilder/default.nix
-index eb29cba7de88..02c1c834781a 100644
---- a/pkgs/applications/networking/cluster/kubebuilder/default.nix
-+++ b/pkgs/applications/networking/cluster/kubebuilder/default.nix
-@@ -4,19 +4,20 @@
- , makeWrapper
- , git
- , go
-+, gnumake
- }:
- 
- buildGoModule rec {
-   pname = "kubebuilder";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "kubebuilder";
-     rev = "v${version}";
--    sha256 = "0bl5ff2cplal6hg75800crhyviamk1ws85sq60h4zg21hzf21y68";
-+    sha256 = "sha256-V/g2RHnZPa/9hkVG5WVXmbx6hnJAwUEyyUX/Q3OR2DM=";
-   };
--  vendorSha256 = "0zxyd950ksjswja64rfri5v2yaalfg6qmq8215ildgrcavl9974n";
-+  vendorSha256 = "sha256-bTCLuAo5xXNoafjGpjKLKlKVKB29PEFwdPu9+qjvufs=";
- 
-   subPackages = ["cmd"];
- 
-@@ -33,7 +34,7 @@ buildGoModule rec {
-   postInstall = ''
-     mv $out/bin/cmd $out/bin/kubebuilder
-     wrapProgram $out/bin/kubebuilder \
--      --prefix PATH : ${lib.makeBinPath [ go ]}
-+      --prefix PATH : ${lib.makeBinPath [ go gnumake ]}
-   '';
- 
-   allowGoReference = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/144899
+base-commit: ecb6c3515fa67049de9e4c2534c151f4538773c2
