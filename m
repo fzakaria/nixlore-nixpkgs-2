@@ -1,43 +1,102 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu: enable some basic tests
-Date: Sat, 06 Nov 2021 22:55:40 +0000
-Message-ID: <144946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu: fixup basic tests, enable in passthru.tests
+Date: Sat, 06 Nov 2021 22:55:41 +0000
+Message-ID: <144946.patch.5adc3817a0d6@nixpkgs.nixlore.dev>
+In-Reply-To: <144946@nixpkgs.nixlore.dev>
+References: <144946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144946/commits/5adc3817a0d658252131b3fe3df08ca134551ebd
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Give us some extra certainty about the packages we're producing & allow breakages to be caught before a full `nixpkgs-review`.
-
-Patching is deliberately performed in the `preCheck`  to avoid adding `socat` as a dependency if the tests are disabled.
-
-There are plenty more tests for qemu, but most of those are significantly harder to get working, especially in a restricted build environment. This is better than nothing.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+these may not be reliable enough to enable by default, but enabling
+them as a passthru may allow us to get a feel for which platforms
+have trouble with them
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144946
-base-commit: df68f3a71e458fb6b1c461d4278554acd8e32ec4
+ .../virtualization/qemu/default.nix           | 42 ++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index c45c519f370c..6fc60629292c 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -2,7 +2,7 @@
+ , perl, pixman, vde2, alsa-lib, texinfo, flex
+ , bison, lzo, snappy, libaio, libtasn1, gnutls, nettle, curl, ninja, meson, sigtool
+ , makeWrapper, runtimeShell
+-, attr, libcap, libcap_ng
++, attr, libcap, libcap_ng, socat
+ , CoreServices, Cocoa, Hypervisor, rez, setfile
+ , numaSupport ? stdenv.isLinux && !stdenv.isAarch32, numactl
+ , seccompSupport ? stdenv.isLinux, libseccomp
+@@ -31,6 +31,8 @@
+                           ++ ["${stdenv.hostPlatform.qemuArch}-softmmu"])
+                     else null)
+ , nixosTestRunner ? false
++, doCheck ? false
++, qemu  # for passthru.tests
+ }:
+ 
+ let
+@@ -217,7 +219,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optional smbdSupport "--smbd=${samba}/bin/smbd"
+     ++ lib.optional uringSupport "--enable-linux-io-uring";
+ 
+-  doCheck = false; # tries to access /dev
+   dontWrapGApps = true;
+ 
+   # QEMU attaches entitlements with codesign and strip removes those,
+@@ -241,6 +242,40 @@ stdenv.mkDerivation rec {
+   '';
+   preBuild = "cd build";
+ 
++  # tests can still timeout on slower systems
++  inherit doCheck;
++  checkInputs = [ socat ];
++  preCheck = ''
++    # time limits are a little meagre for a build machine that's
++    # potentially under load.
++    substituteInPlace ../tests/unit/meson.build \
++      --replace 'timeout: slow_tests' 'timeout: 50 * slow_tests'
++    substituteInPlace ../tests/qtest/meson.build \
++      --replace 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
++    substituteInPlace ../tests/fp/meson.build \
++      --replace 'timeout: 90)' 'timeout: 300)'
++
++    # point tests towards correct binaries
++    substituteInPlace ../tests/unit/test-qga.c \
++      --replace '/bin/echo' "$(type -P echo)"
++    substituteInPlace ../tests/unit/test-io-channel-command.c \
++      --replace '/bin/socat' "$(type -P socat)"
++
++    # combined with a long package name, some temp socket paths
++    # can end up exceeding max socket name len
++    substituteInPlace ../tests/qtest/bios-tables-test.c \
++      --replace 'qemu-test_acpi_%s_tcg_%s' '%s_%s'
++
++    # get-fsinfo attempts to access block devices, disallowed by sandbox
++    sed -i -e '/\/qga\/get-fsinfo/d' -e '/\/qga\/blacklist/d' \
++      ../tests/unit/test-qga.c
++  '' + lib.optionalString stdenv.isDarwin ''
++    # skip test that stalls on darwin, perhaps due to subtle differences
++    # in fifo behaviour
++    substituteInPlace ../tests/unit/meson.build \
++      --replace "'test-io-channel-command'" "#'test-io-channel-command'"
++  '';
++
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   postInstall = ''
+     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
+@@ -248,6 +283,9 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     qemu-system-i386 = "bin/qemu-system-i386";
++    tests = {
++      qemu-tests = qemu.override { doCheck = true; };
++    };
+   };
+ 
+   # Builds in ~3h with 2 cores, and ~20m with a big-parallel builder.
