@@ -1,15 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
-Date: Sat, 06 Nov 2021 16:16:07 +0000
-Message-ID: <144841.c962474113@nixpkgs.nixlore.dev>
-In-Reply-To: <144841@nixpkgs.nixlore.dev>
-References: <144841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddclient password permission fixes
+Date: Sat, 06 Nov 2021 16:16:15 +0000
+Message-ID: <144895.r799457226@nixpkgs.nixlore.dev>
+In-Reply-To: <144895@nixpkgs.nixlore.dev>
+References: <144895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841#issuecomment-962474113
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144895#pullrequestreview-799457226
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just waiting the eval checks to pass.
+Approved.
+
+LGTM :+1:
+
+Thanks for the catch and fixup!
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
