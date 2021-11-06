@@ -1,31 +1,44 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixFlakes: nixUnstable -> nix_2_4
-Date: Sat, 06 Nov 2021 04:18:43 +0000
-Message-ID: <144831.patch.c37c7299aba0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nix_2_4: fix NIX_LDFLAGS
+Date: Sat, 06 Nov 2021 04:18:44 +0000
+Message-ID: <144831.patch.0d6fec737acb@nixpkgs.nixlore.dev>
 In-Reply-To: <144831@nixpkgs.nixlore.dev>
 References: <144831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144831/commits/c37c7299aba0269ce25757e9b433dfe42c1a452e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144831/commits/0d6fec737acbac2bc17205938459f5360c2de95f
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 388da7860a17..a320f6a29a29 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -590,7 +590,7 @@ mapAliases ({
-   nginxUnstable = nginxMainline; # added 2018-04-25
-   nilfs_utils = nilfs-utils; # added 2018-04-25
-   nix-review = nixpkgs-review; # added 2019-12-22
--  nixFlakes = nixUnstable; # added 2021-05-21
-+  nixFlakes = nix_2_4; # added 2021-05-21
-   nmap_graphical = nmap-graphical;  # added 2017-01-19
-   nmap-unfree = nmap; # added 2021-04-06
-   nologin = shadow; # added 2018-04-25
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 121187c7769c..af8b69b25ad1 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -77,17 +77,12 @@ common =
+ 
+       propagatedBuildInputs = [ boehmgc ];
+ 
+-      # Seems to be required when using std::atomic with 64-bit types
+-      NIX_LDFLAGS =
+-        # need to list libraries individually until
++      NIX_LDFLAGS = lib.optionals (!is24) [
+         # https://github.com/NixOS/nix/commit/3e85c57a6cbf46d5f0fe8a89b368a43abd26daba
+-        # is in a release
+-          lib.optionalString enableStatic "-lssl -lbrotlicommon -lssh2 -lz -lnghttp2 -lcrypto"
+-
+-        # need to detect it here until
++        (lib.optionalString enableStatic "-lssl -lbrotlicommon -lssh2 -lz -lnghttp2 -lcrypto")
+         # https://github.com/NixOS/nix/commits/74b4737d8f0e1922ef5314a158271acf81cd79f8
+-        # is in a release
+-        + lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic";
++        (lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic")
++      ];
+ 
+       preConfigure =
+         # Copy libboost_context so we don't get all of Boost in our closure.
