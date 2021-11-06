@@ -1,40 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.rdflib-jsonld: remove as deprecated
-Date: Sat, 06 Nov 2021 00:11:40 +0000
-Message-ID: <144818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.schema-salad: fix for rdflib 6
+Date: Sat, 06 Nov 2021 00:11:41 +0000
+Message-ID: <144818.patch.df371addaf8e@nixpkgs.nixlore.dev>
+In-Reply-To: <144818@nixpkgs.nixlore.dev>
+References: <144818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144818/commits/df371addaf8ebfbec1be049940d1bfad465d244f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-rdflib-jsonld's is now broken, but its functionality is implemented in rdflib 6
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/common-workflow-language/schema_salad/commit/3aa5aa153a00d8042e495c494ea1fd86cf572bfb
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144818
-base-commit: 2203c418821037b4321a01aa7ac052e4a0da6359
+ pkgs/development/python-modules/schema-salad/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index a1771466cea0..c3445c1d3ad9 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -6,7 +6,6 @@
+ , lockfile
+ , mistune
+ , rdflib
+-, rdflib-jsonld
+ , ruamel-yaml
+ , pytestCheckHook
+ , pythonOlder
+@@ -29,7 +28,6 @@ buildPythonPackage rec {
+     lockfile
+     mistune
+     rdflib
+-    rdflib-jsonld
+     ruamel-yaml
+   ];
+ 
