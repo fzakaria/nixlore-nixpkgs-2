@@ -1,17 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.11
-Date: Sat, 06 Nov 2021 18:17:21 +0000
-Message-ID: <144627.c962490158@nixpkgs.nixlore.dev>
-In-Reply-To: <144627@nixpkgs.nixlore.dev>
-References: <144627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagutil: fix build
+Date: Sat, 06 Nov 2021 18:24:16 +0000
+Message-ID: <144765.merged.1636223056@nixpkgs.nixlore.dev>
+In-Reply-To: <144765@nixpkgs.nixlore.dev>
+References: <144765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144627#issuecomment-962490158
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144765
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek can you add to the "guide" that it's possible to filter jobs by arch by typing the arch in the "search field" in an eval page?
-
-I had some more feedback on the previous ZHF effort [here](https://discourse.nixos.org/t/21-05-retrospective/13426/5).
+Merged into master as f7a4abe5c0594cfa60e6dc6bfef446fdbf2c7b17.
