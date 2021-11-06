@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] update cudatoolkit (11.3/11.4), cuddn and cutensor
-Date: Fri, 05 Nov 2021 23:28:03 +0000
-Message-ID: <137553.c962277263@nixpkgs.nixlore.dev>
-In-Reply-To: <137553@nixpkgs.nixlore.dev>
-References: <137553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-esr-78-unwrapped: 78.14.0esr -> 91.1.0esr
+Date: Sat, 06 Nov 2021 19:43:41 +0000
+Message-ID: <137402.c962500649@nixpkgs.nixlore.dev>
+In-Reply-To: <137402@nixpkgs.nixlore.dev>
+References: <137402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137553#issuecomment-962277263
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137402#issuecomment-962500649
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry this stalled out again, let's try to get this merged soon. This still LGTM so I'll test out some representative packages again and allow another day for comments, and if no one requests changes I'll merge this weekend. That way if anything breaks unexpectedly I'll be around to fix/revert.
+firefox-esr-78 was removed in master
