@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "picoscope: init at 6.14.44-4r5870"
-Date: Sat, 06 Nov 2021 09:20:42 +0000
-Message-ID: <144842.closed.1636190442@nixpkgs.nixlore.dev>
+Date: Sat, 06 Nov 2021 09:21:44 +0000
+Message-ID: <144842.reopened.1636190504@nixpkgs.nixlore.dev>
 In-Reply-To: <144842@nixpkgs.nixlore.dev>
 References: <144842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
