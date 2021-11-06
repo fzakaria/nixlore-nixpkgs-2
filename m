@@ -1,39 +1,52 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlogout: add gtk-layer-shell support
-Date: Sat, 06 Nov 2021 11:38:19 +0000
-Message-ID: <144866.patch.9538bee9b734@nixpkgs.nixlore.dev>
-In-Reply-To: <144866@nixpkgs.nixlore.dev>
-References: <144866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.rtl8821au: 2021-05-18 -> 2021-11-05
+Date: Sat, 06 Nov 2021 11:38:33 +0000
+Message-ID: <144867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144866/commits/9538bee9b734895c5f9c3183e68bb2c188fe559e
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144867
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enables transparency via wlogout -p layer-shell
----
- pkgs/tools/wayland/wlogout/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fixes build with Linux 5.15.
 
-diff --git a/pkgs/tools/wayland/wlogout/default.nix b/pkgs/tools/wayland/wlogout/default.nix
-index 2625405808cc..d9d442126010 100644
---- a/pkgs/tools/wayland/wlogout/default.nix
-+++ b/pkgs/tools/wayland/wlogout/default.nix
-@@ -9,6 +9,7 @@
- , libxkbcommon
- , wayland
- , wayland-protocols
-+, gtk-layer-shell
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,6 +29,7 @@ stdenv.mkDerivation rec {
-     libxkbcommon
-     wayland
-     wayland-protocols
-+    gtk-layer-shell
-   ];
- 
-   postPatch = ''
+ZHF: #144627
+
+@NixOS/nixos-release-managers
+
+I can't test this because I don't have the hardware.
+
+The repo name has changed.  The old repo has changed to just a README
+that tells you which versioned repository you should look at.  It's a
+bit strange.  I've left the old repo as the homepage, because that's
+the place to look while updating to see if there's a new code repo to
+use.
+
+###### Motivation for this change
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144867
+base-commit: 65be52ba2ae75cd930227be00861a24dd344bec6
