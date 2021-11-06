@@ -1,17 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next: 21.11 iteration 1
-Date: Sat, 06 Nov 2021 13:02:23 +0000
-Message-ID: <144730.c962448514@nixpkgs.nixlore.dev>
-In-Reply-To: <144730@nixpkgs.nixlore.dev>
-References: <144730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.devtools: add missing dependencies
+Date: Sat, 06 Nov 2021 13:02:30 +0000
+Message-ID: <144877.c962448528@nixpkgs.nixlore.dev>
+In-Reply-To: <144877@nixpkgs.nixlore.dev>
+References: <144877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144730#issuecomment-962448514
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144877#issuecomment-962448528
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Curl not updating to version 7.79.1?
+Result of `nixpkgs-review pr 144877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you look at the diff, the update is included. However, the github interface for this PR does not show the commit. I don't understand why.
+  8 packages built:
+
+- python38Packages.devtools
+- python38Packages.executing
+- python38Packages.icecream
+- python38Packages.stack-data
+- python39Packages.devtools
+- python39Packages.executing
+- python39Packages.icecream
+- python39Packages.stack-data
