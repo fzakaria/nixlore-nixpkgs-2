@@ -1,44 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 97.0.4682.3 -> 97.0.4688.2
-Date: Sat, 06 Nov 2021 16:47:40 +0000
-Message-ID: <144902.patch.00460bd6e2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <144902@nixpkgs.nixlore.dev>
-References: <144902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fscryptctl-experimental: remove the package
+Date: Sat, 06 Nov 2021 16:51:03 +0000
+Message-ID: <144885.c962478480@nixpkgs.nixlore.dev>
+In-Reply-To: <144885@nixpkgs.nixlore.dev>
+References: <144885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144902/commits/00460bd6e2c89f3b76dcb42032194e6eed0616d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144885#issuecomment-962478480
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index acc11144def9..5d5d61e62ff1 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "97.0.4682.3",
--    "sha256": "1z2d3r3d4g3ng1p73s243jllvvfkh085vvqz0vaa6pv7c9631pn4",
--    "sha256bin64": "0xravg4jjbwj7vifabz94mfammv0zx754hpa6kynjaqzvlxbax2a",
-+    "version": "97.0.4688.2",
-+    "sha256": "0a5i64gxb24z5mfvmf50g4fafvqqbj7k5077arnhwzp3xiznld88",
-+    "sha256bin64": "0l70qlna8x05rrlcfgv2xyl8g5nlmd42i8n0yc9dw3mwq8m4c4db",
-     "deps": {
-       "gn": {
--        "version": "2021-10-08",
-+        "version": "2021-10-30",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "693f9fb87e4febdd4299db9f73d8d2c958e63148",
--        "sha256": "1qfjj2mdpflry4f9fkagvb76zwfibys4nqz9lddy1zh5nnbd9mff"
-+        "rev": "8926696a4186279489cc2b8d768533e61bba73d7",
-+        "sha256": "1084lnyb0a1khbgjvak05fcx6jy973wqvsf77n0alxjys18sg2yk"
-       }
-     }
-   },
+I don't think an alias is the best idea in this case as it could create subtle breakage. Maybe something like `throw "The package fscryptctl-experimental was removed. Please switch to fscryptctl."`?
