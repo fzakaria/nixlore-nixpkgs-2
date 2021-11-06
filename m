@@ -1,17 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portmod: 2.0.3 -> 2.1.0
-Date: Sat, 06 Nov 2021 19:16:04 +0000
-Message-ID: <144847.c962497403@nixpkgs.nixlore.dev>
-In-Reply-To: <144847@nixpkgs.nixlore.dev>
-References: <144847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sarasa-gothic: Use TTC format instead of TTF
+Date: Sat, 06 Nov 2021 19:17:47 +0000
+Message-ID: <144835.r799469769@nixpkgs.nixlore.dev>
+In-Reply-To: <144835@nixpkgs.nixlore.dev>
+References: <144835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144847#issuecomment-962497403
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144835#pullrequestreview-799469769
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the eval was broken for a bit so all pr's made during that time got the eval error
+Approved.
 
-i've restarted the basic eval checks
+Sorry, my bad. I wrongly assumed that .ttf were preferable here. 
+LGTM. Thank you!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
