@@ -1,15 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "picoscope: init at 6.14.44-4r5870"
-Date: Sat, 06 Nov 2021 09:21:44 +0000
-Message-ID: <144842.reopened.1636190504@nixpkgs.nixlore.dev>
-In-Reply-To: <144842@nixpkgs.nixlore.dev>
-References: <144842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
+Date: Sat, 06 Nov 2021 09:22:06 +0000
+Message-ID: <144841.c962423851@nixpkgs.nixlore.dev>
+In-Reply-To: <144841@nixpkgs.nixlore.dev>
+References: <144841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144842
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841#issuecomment-962423851
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Result of `nixpkgs-review pr 144841` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
