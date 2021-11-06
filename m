@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.watermark: init at 2.2.0
-Date: Sat, 06 Nov 2021 17:57:14 +0000
-Message-ID: <144892.c962487612@nixpkgs.nixlore.dev>
-In-Reply-To: <144892@nixpkgs.nixlore.dev>
-References: <144892@nixpkgs.nixlore.dev>
+Subject: Re: mullvad-vpn: .desktop file doesn't work with rofi (no such file or directory)
+Date: Sat, 06 Nov 2021 17:58:40 +0000
+Message-ID: <144878.c962487800@nixpkgs.nixlore.dev>
+In-Reply-To: <144878@nixpkgs.nixlore.dev>
+References: <144878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144892#issuecomment-962487612
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144878#issuecomment-962487800
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please squash your two commits?
+@nicooo it got merged. You can close this issue now
