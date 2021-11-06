@@ -1,40 +1,60 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.elpi: use recent version of ppxlib
-Date: Sat, 06 Nov 2021 09:36:07 +0000
-Message-ID: <144846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.elpi: use recent version of ppxlib
+Date: Sat, 06 Nov 2021 09:36:08 +0000
+Message-ID: <144846.patch.bca0f69acf71@nixpkgs.nixlore.dev>
+In-Reply-To: <144846@nixpkgs.nixlore.dev>
+References: <144846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144846/commits/bca0f69acf71e8eb7d331971988bde13b9ea31ac
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Old ppxlib won’t work with recent versions of OCaml.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144846
-base-commit: 83fbb7e40d4b394811d8b44161b8d0ee4959df6c
+ pkgs/development/ocaml-modules/elpi/default.nix | 10 ++++++++--
+ pkgs/top-level/ocaml-packages.nix               |  4 ++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index f04c3b1fe253..4412f568508c 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -1,5 +1,7 @@
+ { stdenv, lib, fetchzip, buildDunePackage, camlp5
+-, ppxlib, ppx_deriving, re, perl, ncurses
++, re, perl, ncurses
++, ppxlib, ppx_deriving
++, ppxlib_0_15, ppx_deriving_0_15
+ , version ? "1.13.7"
+ }:
+ with lib;
+@@ -23,7 +25,11 @@ buildDunePackage rec {
+ 
+   buildInputs = [ perl ncurses ];
+ 
+-  propagatedBuildInputs = [ camlp5 ppxlib ppx_deriving re ];
++  propagatedBuildInputs = [ camlp5 re ]
++  ++ (if lib.versionAtLeast version "1.13"
++     then [ ppxlib ppx_deriving ]
++     else [ ppxlib_0_15 ppx_deriving_0_15 ]
++  );
+ 
+   meta = {
+     description = "Embeddable λProlog Interpreter";
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 8a4408260042..74691f1df2d2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -344,8 +344,8 @@ let
+         then ppxlib.override { version = "0.15.0"; }
+         else ppxlib; in
+       {
+-        ppx_deriving = ppx_deriving.override { ppxlib = ppxlib_0_15; };
+-        ppxlib = ppxlib_0_15;
++        ppx_deriving_0_15 = ppx_deriving.override { ppxlib = ppxlib_0_15; };
++        inherit ppxlib_0_15;
+       }
+     );
+ 
