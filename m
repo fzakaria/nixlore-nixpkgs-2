@@ -1,72 +1,69 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 6.20 -> 6.21
-Date: Sat, 06 Nov 2021 12:20:12 +0000
-Message-ID: <144845.c962443530@nixpkgs.nixlore.dev>
-In-Reply-To: <144845@nixpkgs.nixlore.dev>
-References: <144845@nixpkgs.nixlore.dev>
+Subject: nixosTest stdout blocking is hard to troubleshoot
+Date: Sat, 06 Nov 2021 12:34:13 +0000
+Message-ID: <144875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144845#issuecomment-962443530
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144875
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package failed to build:
+When a process detaches and holds on to stdout, the test runner has to "choose" between accepting partial stdout data or blocking. Since #142747, we are making the sensible, non-flaky choice.
+However, tests that block "for no apparent reason" aren't fun. For instance, `xclip -i` forks a process to retain the clipboard state. I would estimate that few people know about this behavior and even fewer are aware of the interplay with stdout. This must be very frustrating when you encounter it without knowing about the potential cause.
 
-- wineUnstable (winePackages.unstable)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Revert #144872 or write a test invoking `xclip -i` or some other command that detaches.
+2. Test suite hangs
 
-  19 packages built:
+### Expected behavior
 
-- grapejuice
-- lutris
-- lutris-free
-- lutris-unwrapped
-- pipelight
-- winbox
-- wineStaging (wine-staging)
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.unstable
-- wine64Packages.unstableFull
-- winePackages.staging
-- winePackages.unstableFull
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.unstable
-- wineWowPackages.unstableFull
-- yabridge
-- yabridgectl
+#### Solution: detect the scenario and warn
 
-    Hmm, unexpected compiler crash:
+We could detect this situation and warn about it.
+When the command returns its exit code, we could fork a thread that waits a couple of seconds and then prints a warning.
+As soon as we have a complete stdout, we kill the thread.
+
+#### Solution: improve the interface
+
+The test runner does as we say.
+Currently it can't do that because we don't say enough. We need to discern at least these two use cases:
+a. Run a command
+b. Read from a command
+
+A method for detaching a command would also be nice, but that's already covered with (a) and `$cmd >&2 &`
+
+We could create distinct methods for these purposes and change the tests to use the new method(s) as appropriate.
+
+Sadly mypy doesn't report unused return values yet (https://github.com/python/mypy/issues/2499)
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+Not sure exactly who, but perhaps @tfc @andir @dasJ
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
 ```
-[...]
-i686-w64-mingw32-gcc -c -o dlls/ddraw/device.cross.o dlls/ddraw/device.c -Idlls/ddraw -Iinclude -Iinclude/msvcrt -D__WINESRC__ \
-  -D_UCRT -D__WINE_PE_BUILD -Wall -fno-strict-aliasing -Wdeclaration-after-statement -Wempty-body \
-  -Wignored-qualifiers -Winit-self -Wno-packed-not-aligned -Wshift-overflow=2 -Wstrict-prototypes \
-  -Wtype-limits -Wunused-but-set-parameter -Wvla -Wwrite-strings -Wpointer-arith -Wlogical-op \
-  -Wabsolute-value -fno-omit-frame-pointer -gdwarf-2 -gstrict-dwarf -g -O2
-during RTL pass: final
-dlls/ddraw/device.c: In function 'd3d_device3_GetStats':
-dlls/ddraw/device.c:654:1: internal compiler error: Segmentation fault
-  654 | }
-      | ^
-0xb3750f crash_signal
-        ../../gcc-10.3.0/gcc/toplev.c:328
-0x83c593 NEXT_INSN(rtx_insn const*)
-        ../../gcc-10.3.0/gcc/rtl.h:1469
-0x83c593 final_1
-        ../../gcc-10.3.0/gcc/final.c:2034
-0x83cd24 rest_of_handle_final
-        ../../gcc-10.3.0/gcc/final.c:4658
-0x83cd24 execute
-        ../../gcc-10.3.0/gcc/final.c:4736
-Please submit a full bug report,
-with preprocessed source if appropriate.
-Please include the complete backtrace with any bug report.
-See <https://gcc.gnu.org/bugs/> for instructions.
-make: *** [Makefile:45713: dlls/ddraw/device.cross.o] Error 1
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-EDIT: It magically worked when building 'by hand' via `nix-build -A wineUnstable`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144875
