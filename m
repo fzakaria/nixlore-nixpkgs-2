@@ -1,41 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.asyncssh: 2.7.2 -> 2.8.0
-Date: Sat, 06 Nov 2021 23:48:53 +0000
-Message-ID: <144951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.asyncssh: 2.7.2 -> 2.8.0
+Date: Sat, 06 Nov 2021 23:48:54 +0000
+Message-ID: <144951.patch.918d4cdd4353@nixpkgs.nixlore.dev>
+In-Reply-To: <144951@nixpkgs.nixlore.dev>
+References: <144951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144951/commits/918d4cdd43530d83dca03cf9990183cec0f3919a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.8.0
-
-Change log: https://asyncssh.readthedocs.io/en/latest/changes.html#release-2-8-0-3-nov-2021
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144951
-base-commit: 50d250c7db4070963cb403ad616042220e6bb221
+ pkgs/development/python-modules/asyncssh/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncssh/default.nix b/pkgs/development/python-modules/asyncssh/default.nix
+index 8cf73ba5df64..f028fc33310c 100644
+--- a/pkgs/development/python-modules/asyncssh/default.nix
++++ b/pkgs/development/python-modules/asyncssh/default.nix
+@@ -18,12 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncssh";
+-  version = "2.7.2";
++  version = "2.8.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "96b09239c3cc134cfb66ae1138313fdb48cc390806f21f831dd44f8a1d8252a1";
++    sha256 = "sha256-VWXLBpShTp1MvJ9zhP58P9ZplVMetPUucq2II+2iG6M=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -62,9 +64,13 @@ buildPythonPackage rec {
+   disabledTests = [
+     # No PIN set
+     "TestSKAuthCTAP2"
++    # Requires network access
++    "test_connect_timeout_exceeded"
+   ];
+ 
+-  pythonImportsCheck = [ "asyncssh" ];
++  pythonImportsCheck = [
++    "asyncssh"
++  ];
+ 
+   meta = with lib; {
+     description = "Asynchronous SSHv2 Python client and server library";
