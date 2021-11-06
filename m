@@ -1,44 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rr-zen_workaround: mark x86_64-only
-Date: Sat, 06 Nov 2021 10:30:18 +0000
-Message-ID: <144853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rr-zen_workaround: mark x86_64-only
+Date: Sat, 06 Nov 2021 10:30:19 +0000
+Message-ID: <144853.patch.41c1992830bb@nixpkgs.nixlore.dev>
+In-Reply-To: <144853@nixpkgs.nixlore.dev>
+References: <144853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144853/commits/41c1992830bb7d78da21065d7db0329ed7feb03a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This will stop Hydra trying to build it for aarch64.
-
-ZHF: #144627
-
-@NixOS/nixos-release-managers
-
-###### Motivation for this change
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144853
-base-commit: 185aeb4ab8b0dffcf0092bc8d6440d91cadc8f0c
+ pkgs/development/tools/analysis/rr/zen_workaround.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/zen_workaround.nix b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+index a79c70821558..193e70d0d95d 100644
+--- a/pkgs/development/tools/analysis/rr/zen_workaround.nix
++++ b/pkgs/development/tools/analysis/rr/zen_workaround.nix
+@@ -2,7 +2,7 @@
+ 
+ /* The python script shouldn't be needed for users of this kernel module.
+   https://github.com/rr-debugger/rr/blob/master/scripts/zen_workaround.py
+-  The module itself is called "zen_workaround" (a bit generic unfortunatelly).
++  The module itself is called "zen_workaround" (a bit generic unfortunately).
+ */
+ stdenv.mkDerivation rec {
+   pname = "rr-zen_workaround";
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/rr-debugger/rr/wiki/Zen#kernel-module";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.vcunat ];
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     broken = versionOlder kernel.version "4.19"; # 4.14 breaks and 4.19 works
+   };
+ }
