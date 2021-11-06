@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ljsyscall: fix build
-Date: Sat, 06 Nov 2021 12:47:19 +0000
-Message-ID: <144836.merged.1636202839@nixpkgs.nixlore.dev>
-In-Reply-To: <144836@nixpkgs.nixlore.dev>
-References: <144836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-aggregator: 1.8.1 -> 2.10, fix build
+Date: Sat, 06 Nov 2021 12:48:41 +0000
+Message-ID: <144808.c962446909@nixpkgs.nixlore.dev>
+In-Reply-To: <144808@nixpkgs.nixlore.dev>
+References: <144808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144836
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144808#issuecomment-962446909
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 021410c0021749930a91278156057c0b2e8c2b77.
+> This is not going to solve the issue, but should make the log less spammy:
+> 
+> ```diff
+> diff --git a/pkgs/development/tools/git-aggregator/default.nix b/pkgs/development/tools/git-aggregator/default.nix
+> index e0e9d61001c..689a5019f73 100644
+> --- a/pkgs/development/tools/git-aggregator/default.nix
+> +++ b/pkgs/development/tools/git-aggregator/default.nix
+> @@ -26,9 +26,11 @@ python3Packages.buildPythonApplication rec {
+>    ];
+> 
+>    preCheck = ''
+> -    export HOME=`mktemp -d`
+> +    export HOME="$(mktemp -d)"
+>      git config --global user.name John
+>      git config --global user.email john@localhost
+> +    git config --global init.defaultBranch main
+> +    git config --global pull.rebase false
+>    '';
+> 
+>    meta = with lib; {
+> ```
+
+I think this might since the issue is that git 2.33.1 turned the warning into an error... https://github.com/git/git/commit/031e2f7ae195069d00d21cde906fce5b0318dbdd
