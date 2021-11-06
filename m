@@ -1,55 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Neovim's `withRuby` option seems to be a no-op
-Date: Sat, 06 Nov 2021 04:16:19 +0000
-Message-ID: <144830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nix_2_4: 2.4pre-rc1 -> 2.4
+Date: Sat, 06 Nov 2021 04:18:40 +0000
+Message-ID: <144831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144830
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144831
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Motivation for this change
+This is an offshoot of #144197 containing everything _except_ changing the
+default Nix to 2.4, since that turned out to be quite tricky and there are
+unresolved issues.
 
-On the `programs.neovim` module, `withRuby` seems to be a no-op (I didn't find any other reference of `withRuby` usage except where it is defined: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/neovim.nix#L41).
+This does all the groundwork, without doing the actual switch.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Ctrl+F here for `withRuby`: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/neovim.nix#L41
+###### Things done
 
-### Expected behavior
-There should be a usage somewhere of `withRuby` in this module besides its declaration.
-
-### Screenshots
-N/A
-
-### Additional context
-N/A
-
-### Notify maintainers
-
-@teto
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.13-xanmod1-cacule, NixOS, 21.05.20211101.372e59d (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20211006_53e4794`
- - channels(root): `"nixos-20.09.3124.2118cf551b9"`
- - nixpkgs: `/nix/store/w1kgp6j8n0w46q5d5a2d3zmas4g4xr28-source`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/144830
+GitHub: https://github.com/NixOS/nixpkgs/pull/144831
+base-commit: d42bb5839d057ac9bcadd1b4ce2fbe2b1fbc0147
