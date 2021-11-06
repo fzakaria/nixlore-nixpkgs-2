@@ -1,308 +1,529 @@
-From: "Ellie Hermaszewska" <git@monoid.al>
+From: "nasyxx" <nasyxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picoscope: 6.14.44 -> 7.0.83
-Date: Sat, 06 Nov 2021 05:35:54 +0000
-Message-ID: <144833.patch.03f9ced51242@nixpkgs.nixlore.dev>
-In-Reply-To: <144833@nixpkgs.nixlore.dev>
-References: <144833@nixpkgs.nixlore.dev>
+Subject: leveldb build failed on Apple Silicon on macOS Monterey.
+Date: Sat, 06 Nov 2021 05:40:27 +0000
+Message-ID: <144834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144833/commits/03f9ced5124287c9ed9d434a39a8b68f7f084252
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144834
+X-GitHub-Login: nasyxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/picoscope/default.nix |  27 +--
- .../electronics/picoscope/sources.json        | 159 +++++-------------
- .../science/electronics/picoscope/update.py   |   6 +-
- 3 files changed, 58 insertions(+), 134 deletions(-)
+### Describe the bug
+leveldb build failed on Apple Silicon on macOS Monterey.
+```
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -msse4.2 -DLEVELDB_PLATFORM_POSIX_SSE -c port/port_posix_sse.cc -o out-shared/port/port_posix_sse.o
+clang-11: warning: argument unused during compilation: '-msse4.2' [-Wunused-command-line-argument]
+In file included from port/port_posix_sse.cc:14:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+port/port_posix_sse.cc:58:3: error: use of undeclared identifier '__get_cpuid'
+  __get_cpuid(1, &eax, &ebx, &ecx, &edx);
+  ^
+port/port_posix_sse.cc:97:7: error: use of undeclared identifier '_mm_crc32_u8'
+      STEP1;
+      ^
+port/port_posix_sse.cc:83:9: note: expanded from macro 'STEP1'
+    l = _mm_crc32_u8(l, *p++);                  \
+        ^
+port/port_posix_sse.cc:113:7: error: use of undeclared identifier '_mm_crc32_u32'
+      STEP4;
+      ^
+port/port_posix_sse.cc:86:9: note: expanded from macro 'STEP4'
+    l = _mm_crc32_u32(l, LE_LOAD32(p));         \
+        ^
+port/port_posix_sse.cc:119:5: error: use of undeclared identifier '_mm_crc32_u8'
+    STEP1;
+    ^
+port/port_posix_sse.cc:83:9: note: expanded from macro 'STEP1'
+    l = _mm_crc32_u8(l, *p++);                  \
+        ^
+1 warning and 4 errors generated.
+make: *** [Makefile:424: out-shared/port/port_posix_sse.o] Error 1
+error: builder for '/nix/store/avbn9sfip7y49pipy6kjnn2fnlzz3x9a-leveldb-1.20.drv' failed with exit code 2
+```
+### Complete build log
+```
+> nix-shell -p leveldb
+this derivation will be built:
+  /nix/store/avbn9sfip7y49pipy6kjnn2fnlzz3x9a-leveldb-1.20.drv
+building '/nix/store/avbn9sfip7y49pipy6kjnn2fnlzz3x9a-leveldb-1.20.drv'...
+unpacking sources
+unpacking source archive /nix/store/q0fdlxjryhya2cmns6zqklwag4i5j89i-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/wbwcrf1g7ywmmw2lllc26r0zcdvassiq-bash-5.1-p8/bin/bash all
+mkdir out-shared
+mkdir out-shared/db
+mkdir out-shared/port
+mkdir out-shared/table
+mkdir out-shared/util
+mkdir -p out-shared/helpers/memenv
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/builder.cc -o out-shared/db/builder.o
+In file included from db/builder.cc:7:
+In file included from ./db/filename.h:14:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/c.cc -o out-shared/db/c.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/db_impl.cc -o out-shared/db/db_impl.o
+In file included from db/db_impl.cc:5:
+In file included from ./db/db_impl.h:10:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/db_iter.cc -o out-shared/db/db_iter.o
+In file included from db/db_iter.cc:5:
+In file included from ./db/db_iter.h:10:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/dbformat.cc -o out-shared/db/dbformat.o
+In file included from db/dbformat.cc:6:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/dumpfile.cc -o out-shared/db/dumpfile.o
+In file included from db/dumpfile.cc:6:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/filename.cc -o out-shared/db/filename.o
+In file included from db/filename.cc:7:
+In file included from ./db/filename.h:14:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/log_reader.cc -o out-shared/db/log_reader.o
+In file included from db/log_reader.cc:9:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/log_writer.cc -o out-shared/db/log_writer.o
+In file included from db/log_writer.cc:9:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/memtable.cc -o out-shared/db/memtable.o
+In file included from db/memtable.cc:5:
+In file included from ./db/memtable.h:10:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/repair.cc -o out-shared/db/repair.o
+In file included from db/repair.cc:28:
+In file included from ./db/db_impl.h:10:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/table_cache.cc -o out-shared/db/table_cache.o
+In file included from db/table_cache.cc:5:
+In file included from ./db/table_cache.h:12:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/version_edit.cc -o out-shared/db/version_edit.o
+In file included from db/version_edit.cc:5:
+In file included from ./db/version_edit.h:11:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/version_set.cc -o out-shared/db/version_set.o
+In file included from db/version_set.cc:5:
+In file included from ./db/version_set.h:21:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c db/write_batch.cc -o out-shared/db/write_batch.o
+In file included from db/write_batch.cc:19:
+In file included from ./db/dbformat.h:14:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/block.cc -o out-shared/table/block.o
+In file included from table/block.cc:13:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/block_builder.cc -o out-shared/table/block_builder.o
+In file included from table/block_builder.cc:35:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/filter_block.cc -o out-shared/table/filter_block.o
+In file included from table/filter_block.cc:8:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/format.cc -o out-shared/table/format.o
+In file included from table/format.cc:8:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/iterator.cc -o out-shared/table/iterator.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/merger.cc -o out-shared/table/merger.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/table.cc -o out-shared/table/table.o
+In file included from table/table.cc:16:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/table_builder.cc -o out-shared/table/table_builder.o
+In file included from table/table_builder.cc:15:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c table/two_level_iterator.cc -o out-shared/table/two_level_iterator.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/arena.cc -o out-shared/util/arena.o
+In file included from util/arena.cc:5:
+In file included from ./util/arena.h:12:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/bloom.cc -o out-shared/util/bloom.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/cache.cc -o out-shared/util/cache.o
+In file included from util/cache.cc:10:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/coding.cc -o out-shared/util/coding.o
+In file included from util/coding.cc:5:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/comparator.cc -o out-shared/util/comparator.o
+In file included from util/comparator.cc:9:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/crc32c.cc -o out-shared/util/crc32c.o
+In file included from util/crc32c.cc:12:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/env.cc -o out-shared/util/env.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/env_posix.cc -o out-shared/util/env_posix.o
+In file included from util/env_posix.cc:24:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/filter_policy.cc -o out-shared/util/filter_policy.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/hash.cc -o out-shared/util/hash.o
+In file included from util/hash.cc:6:
+In file included from ./util/coding.h:17:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/histogram.cc -o out-shared/util/histogram.o
+In file included from util/histogram.cc:7:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/logging.cc -o out-shared/util/logging.o
+In file included from util/logging.cc:5:
+In file included from ./util/logging.h:14:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/options.cc -o out-shared/util/options.o
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c util/status.cc -o out-shared/util/status.o
+In file included from util/status.cc:6:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -c port/port_posix.cc -o out-shared/port/port_posix.o
+In file included from port/port_posix.cc:5:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+1 warning generated.
+clang++ -I. -I./include -std=c++0x  -DOS_MACOSX -DLEVELDB_PLATFORM_POSIX -DLEVELDB_ATOMIC_PRESENT -DSNAPPY -O2 -DNDEBUG -fPIC -msse4.2 -DLEVELDB_PLATFORM_POSIX_SSE -c port/port_posix_sse.cc -o out-shared/port/port_posix_sse.o
+clang-11: warning: argument unused during compilation: '-msse4.2' [-Wunused-command-line-argument]
+In file included from port/port_posix_sse.cc:14:
+In file included from ./port/port.h:14:
+In file included from ./port/port_posix.h:47:
+./port/atomic_pointer.h:59:3: warning: 'OSMemoryBarrier' is deprecated: first deprecated in macOS 10.12 - Use std::atomic_thread_fence() from <atomic> instead [-Wdeprecated-declarations]
+  OSMemoryBarrier();
+  ^
+/nix/store/xw46q5j82fv7fg544bn7yclvfnlr3x27-libSystem-11.0.0/include/libkern/OSAtomicDeprecated.h:750:9: note: 'OSMemoryBarrier' has been explicitly marked deprecated here
+void    OSMemoryBarrier( void );
+        ^
+port/port_posix_sse.cc:58:3: error: use of undeclared identifier '__get_cpuid'
+  __get_cpuid(1, &eax, &ebx, &ecx, &edx);
+  ^
+port/port_posix_sse.cc:97:7: error: use of undeclared identifier '_mm_crc32_u8'
+      STEP1;
+      ^
+port/port_posix_sse.cc:83:9: note: expanded from macro 'STEP1'
+    l = _mm_crc32_u8(l, *p++);                  \
+        ^
+port/port_posix_sse.cc:113:7: error: use of undeclared identifier '_mm_crc32_u32'
+      STEP4;
+      ^
+port/port_posix_sse.cc:86:9: note: expanded from macro 'STEP4'
+    l = _mm_crc32_u32(l, LE_LOAD32(p));         \
+        ^
+port/port_posix_sse.cc:119:5: error: use of undeclared identifier '_mm_crc32_u8'
+    STEP1;
+    ^
+port/port_posix_sse.cc:83:9: note: expanded from macro 'STEP1'
+    l = _mm_crc32_u8(l, *p++);                  \
+        ^
+1 warning and 4 errors generated.
+make: *** [Makefile:424: out-shared/port/port_posix_sse.o] Error 1
+error: builder for '/nix/store/avbn9sfip7y49pipy6kjnn2fnlzz3x9a-leveldb-1.20.drv' failed with exit code 2
 
-diff --git a/pkgs/applications/science/electronics/picoscope/default.nix b/pkgs/applications/science/electronics/picoscope/default.nix
-index 038d98f4e0a8..344d54d10a6d 100644
---- a/pkgs/applications/science/electronics/picoscope/default.nix
-+++ b/pkgs/applications/science/electronics/picoscope/default.nix
-@@ -1,7 +1,7 @@
--{ stdenv, lib, fetchurl, dpkg, makeWrapper , mono, gtk-sharp-2_0
--, glib, libusb1 , zlib, gtk2-x11, gnome2, callPackage
-+{ stdenv, lib, fetchurl, dpkg, makeWrapper , mono, gtk-sharp-3_0
-+, glib, libusb1 , zlib, gtk3-x11, callPackage
- , scopes ? [
--  "pl1000"
-+  "picocv"
-   "ps2000"
-   "ps2000a"
-   "ps3000"
-@@ -12,7 +12,6 @@
-   "ps5000a"
-   "ps6000"
-   "ps6000a"
--  "usbdrdaq"
- ] }:
- 
- let
-@@ -20,7 +19,7 @@ let
-     with lib; {
-       homepage = "https://www.picotech.com/downloads/linux";
-       maintainers = with maintainers; [ expipiplus1 yorickvp wirew0rm ];
--      platforms = [ "x86_64-linux" "armv7l-linux" ];
-+      platforms = [ "x86_64-linux" ];
-       license = licenses.unfree;
-     };
- 
-@@ -45,8 +44,12 @@ let
-           description = "library for picotech oscilloscope software";
-         };
-     }) { };
-+
-+  # If we don't have a platform available, put a dummy version here, so at
-+  # least evaluation succeeds.
-   sources =
--    (builtins.fromJSON (builtins.readFile ./sources.json)).${stdenv.system};
-+    (lib.importJSON ./sources.json).${stdenv.system} or { picoscope.version = "unknown"; };
-+
-   scopePkg = name:
-     { url, version, sha256 }:
-     stdenv.mkDerivation rec {
-@@ -78,21 +81,19 @@ in stdenv.mkDerivation rec {
-   src = fetchurl { inherit (sources.picoscope) url sha256; };
- 
-   nativeBuildInputs = [ dpkg makeWrapper ];
--  buildInputs = [ gtk-sharp-2_0 mono glib libusb1 zlib ];
-+  buildInputs = [ gtk-sharp-3_0 mono glib libusb1 zlib ];
- 
-   unpackCmd = "dpkg-deb -x $src .";
-   sourceRoot = ".";
-   scopeLibs = lib.attrVals (map (x: "lib${x}") scopes) scopePkgs;
--  MONO_PATH = "${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:" + (lib.makeLibraryPath
-+  MONO_PATH = "${gtk-sharp-3_0}/lib/mono/gtk-sharp-3.0:" + (lib.makeLibraryPath
-     ([
-       glib
--      gtk2-x11
--      gnome2.libglade
--      gtk-sharp-2_0
--      libpicoipp
-+      gtk3-x11
-+      gtk-sharp-3_0
-       libusb1
-       zlib
--      stdenv.cc.cc.lib
-+      libpicoipp
-     ] ++ scopeLibs));
- 
-   installPhase = ''
-diff --git a/pkgs/applications/science/electronics/picoscope/sources.json b/pkgs/applications/science/electronics/picoscope/sources.json
-index d4116260c2d4..7404259b231e 100644
---- a/pkgs/applications/science/electronics/picoscope/sources.json
-+++ b/pkgs/applications/science/electronics/picoscope/sources.json
-@@ -1,146 +1,69 @@
- {
--  "armv7l-linux": {
--    "libpl1000": {
--      "sha256": "10827029023fb1fd8085f216fc75e09010acb081fdaa4a65f81cfd7436bed84b",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libpl1000/libpl1000_2.0.61-1r2597_armhf.deb",
--      "version": "2.0.61-1r2597"
--    },
--    "libps2000": {
--      "sha256": "21d09b8a792ad7c6cd90dc51ba073c21c7dbd17ec6e5c88752b7c2c5a15be73f",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps2000/libps2000_3.0.63-3r2621_armhf.deb",
--      "version": "3.0.63-3r2621"
--    },
--    "libps2000a": {
--      "sha256": "8293fe86d6d0f12dcefc67d3bf694ec7922dd28c80baab8aa6bc5a01a152e0a9",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps2000a/libps2000a_2.1.61-5r2597_armhf.deb",
--      "version": "2.1.61-5r2597"
--    },
--    "libps3000": {
--      "sha256": "3289ad3671767ab767f9308106d664a57a09578142a82fc62ec4b68df23e8ef1",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps3000/libps3000_4.0.63-3r2621_armhf.deb",
--      "version": "4.0.63-3r2621"
--    },
--    "libps3000a": {
--      "sha256": "e5c8c1dc94cc9924ec08a821fd92351c8ef05df8bb53bd2855e59d81358a33d6",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps3000a/libps3000a_2.1.61-6r2597_armhf.deb",
--      "version": "2.1.61-6r2597"
--    },
--    "libps4000": {
--      "sha256": "5c2abeb819964c2902e5a17b22ecf184d5fb78cd399cf56b3d0301428f7e4631",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps4000/libps4000_2.1.61-2r2597_armhf.deb",
--      "version": "2.1.61-2r2597"
--    },
--    "libps4000a": {
--      "sha256": "fd3a37c9d22137bed5c7a7013e0afc408e7dc9abac759b900ac23733fcd736e8",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps4000a/libps4000a_2.1.61-2r2597_armhf.deb",
--      "version": "2.1.61-2r2597"
--    },
--    "libps5000": {
--      "sha256": "5554829e24778b77da4a4ea30d074859bec30b56c1400aa4771429961050a7d6",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps5000/libps5000_2.1.61-3r2597_armhf.deb",
--      "version": "2.1.61-3r2597"
--    },
--    "libps5000a": {
--      "sha256": "ee88e0c5f4f1f398c62b9672c30a08a94b14e1402d4769b66ed90c3dd9368d38",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps5000a/libps5000a_2.1.61-5r2597_armhf.deb",
--      "version": "2.1.61-5r2597"
--    },
--    "libps6000": {
--      "sha256": "1470ca16d2b48141d0385e903d5aab883164fa6c9f29abd79713b52abc532442",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps6000/libps6000_2.1.61-6r2597_armhf.deb",
--      "version": "2.1.61-6r2597"
--    },
--    "libps6000a": {
--      "sha256": "7eb5668fe22c6f042a63a218e1b2eed983d8d9d92bfc525a98bd95a37f3de3ef",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps6000a/libps6000a_1.0.61-0r2608_armhf.deb",
--      "version": "1.0.61-0r2608"
--    },
--    "libusbdrdaq": {
--      "sha256": "3dc7c4ea506eb0384d2b81214c00f39951bfaf196988ccf373a3e3e2dd342c41",
--      "url": "https://labs.picotech.com/debian/pool/main/libu/libusbdrdaq/libusbdrdaq_2.0.61-1r2597_armhf.deb",
--      "version": "2.0.61-1r2597"
--    },
--    "picoscope": {
--      "sha256": "448cfebcb20b18e7b27c05b0af4f44779d087b2d6046ad99d98c773321fb3e17",
--      "url": "https://labs.picotech.com/debian/pool/main/p/picoscope/picoscope_6.14.44-4r5870_all.deb",
--      "version": "6.14.44-4r5870"
--    }
--  },
-   "x86_64-linux": {
--    "libpicoipp": {
--      "sha256": "c7c052d2214f1fc54c07dbe20b6cf650e9b1d658aa7b989acdaeb7c1639ba761",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libpicoipp/libpicoipp_1.3.0-4r78_amd64.deb",
--      "version": "1.3.0-4r78"
-+    "libpicocv": {
-+      "sha256": "c2e74c2b0679df0226993d063b38d0eda5b05ff59f29bbfa12ded5226df37024",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libpicocv/libpicocv_1.1.27-1r153_amd64.deb",
-+      "version": "1.1.27-1r153"
-     },
--    "libpl1000": {
--      "sha256": "c6b7bb916129a7cf821c2e28e42914b9ac1a23cc1521fb78dec5aa59283790ac",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libpl1000/libpl1000_2.0.61-1r2597_amd64.deb",
--      "version": "2.0.61-1r2597"
-+    "libpicoipp": {
-+      "sha256": "87ae49cd5e8dda4a73a835b95ea13e4c3fc4d1c4c9d6495c9affdf6fa6b1b4aa",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libpicoipp/libpicoipp_1.3.0-4r121_amd64.deb",
-+      "version": "1.3.0-4r121"
-     },
-     "libps2000": {
--      "sha256": "9b4af7a07f53d8cc056386e036ecd3731519d4ebf8f62a02def5c022509255ac",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps2000/libps2000_3.0.63-3r2621_amd64.deb",
--      "version": "3.0.63-3r2621"
-+      "sha256": "792e506c08cebbd617e833e1547d3e5a13a186f93cea3f84608b7ed9451fb077",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps2000/libps2000_3.0.75-3r2957_amd64.deb",
-+      "version": "3.0.75-3r2957"
-     },
-     "libps2000a": {
--      "sha256": "cfecbf6c04330a4439e8609c9973192f7a249a3b2853e6df1d63ab24a4d0ef89",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps2000a/libps2000a_2.1.61-5r2597_amd64.deb",
--      "version": "2.1.61-5r2597"
-+      "sha256": "f31b3a8e9c6af14a59e348e4b302f12f582cdb08a47a3c04d8a6a612b4630305",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps2000a/libps2000a_2.1.75-5r2957_amd64.deb",
-+      "version": "2.1.75-5r2957"
-     },
-     "libps3000": {
--      "sha256": "7052b872463e95c78f118f494d546c2b0758e1505297e9eaa3916dba5e24d85e",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps3000/libps3000_4.0.63-3r2621_amd64.deb",
--      "version": "4.0.63-3r2621"
-+      "sha256": "27dce3c924bb0169768a4964ce567b4a18ce74079537ca1fcba61e9234691580",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps3000/libps3000_4.0.75-3r2957_amd64.deb",
-+      "version": "4.0.75-3r2957"
-     },
-     "libps3000a": {
--      "sha256": "fbc64876731c6a8b7e1dc5b95113568819e7122acebc84dcabe102b900dfbb0d",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps3000a/libps3000a_2.1.61-6r2597_amd64.deb",
--      "version": "2.1.61-6r2597"
-+      "sha256": "31cf00ce136526af6e8b211a44a56b221d137de6eaec4d6fd7f31593b4245d62",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps3000a/libps3000a_2.1.75-6r2957_amd64.deb",
-+      "version": "2.1.75-6r2957"
-     },
-     "libps4000": {
--      "sha256": "84cc299e05d2ff73ef11d5f36e1f944e1cc8a93a19541a17db30d3cd45b383c1",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps4000/libps4000_2.1.61-2r2597_amd64.deb",
--      "version": "2.1.61-2r2597"
-+      "sha256": "c976f09647f1fd2c980aafd1efe7f557bfc7c283fb9c135725c38dd59cc297e9",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps4000/libps4000_2.1.75-2r2957_amd64.deb",
-+      "version": "2.1.75-2r2957"
-     },
-     "libps4000a": {
--      "sha256": "1839d654407dee76435f918c4df35d78edebcc45f442649fc964ee0470fcee30",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps4000a/libps4000a_2.1.61-2r2597_amd64.deb",
--      "version": "2.1.61-2r2597"
-+      "sha256": "727f24fa74759385902d41d52a26a4636b3e3f08a8743901d15cc49622207b97",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps4000a/libps4000a_2.1.75-2r2957_amd64.deb",
-+      "version": "2.1.75-2r2957"
-     },
-     "libps5000": {
--      "sha256": "ed2bd627f08fd98e93a22f824b8e81fc7ff7342dabd9fae748e12a10ec95d08a",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps5000/libps5000_2.1.61-3r2597_amd64.deb",
--      "version": "2.1.61-3r2597"
-+      "sha256": "3237c1dfdb384079b7039d2b4a8e0b0126e804830b29d60e89ae018182667edb",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps5000/libps5000_2.1.75-3r2957_amd64.deb",
-+      "version": "2.1.75-3r2957"
-     },
-     "libps5000a": {
--      "sha256": "78fd28bbc7817098f57ba886e847fe76e65e0321c1bf0880b0b3066499626c5e",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps5000a/libps5000a_2.1.61-5r2597_amd64.deb",
--      "version": "2.1.61-5r2597"
-+      "sha256": "27947f8461a16cf59d64cd23d7a78ddd27826e38dfe9fca3902e3b553591fb19",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps5000a/libps5000a_2.1.75-5r2957_amd64.deb",
-+      "version": "2.1.75-5r2957"
-     },
-     "libps6000": {
--      "sha256": "bb05cf15661b837bb4def618828214bc7aedd99f42737d3f4b77757a113f66ae",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps6000/libps6000_2.1.61-6r2597_amd64.deb",
--      "version": "2.1.61-6r2597"
-+      "sha256": "d65e923db969e306fb9f3f3892229a297d6187574d901dde44375270cc1e1404",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps6000/libps6000_2.1.75-6r2957_amd64.deb",
-+      "version": "2.1.75-6r2957"
-     },
-     "libps6000a": {
--      "sha256": "4fd31727e30c2f6833729e15ff7d88d8fa30876031707b5727752b4ce3582cc7",
--      "url": "https://labs.picotech.com/debian/pool/main/libp/libps6000a/libps6000a_1.0.61-0r2608_amd64.deb",
--      "version": "1.0.61-0r2608"
--    },
--    "libusbdrdaq": {
--      "sha256": "44badb6f876db1d47612bd1c37fdab8b27e95cc0ed4f2bd71dcec08adec74ce1",
--      "url": "https://labs.picotech.com/debian/pool/main/libu/libusbdrdaq/libusbdrdaq_2.0.61-1r2597_amd64.deb",
--      "version": "2.0.61-1r2597"
--    },
--    "picomono": {
--      "sha256": "2baf917e4e727ee8d6e395545a32b9ecb3820ffbc66cd28bc56e8aaeafbb0433",
--      "url": "https://labs.picotech.com/debian/pool/main/p/picomono/picomono_4.6.2.16-1r02_amd64.deb",
--      "version": "4.6.2.16-1r02"
-+      "sha256": "eff8644ad44f9cc1cf9052e27786a1480a4ab599766c1c01e370fef40a76b224",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/libp/libps6000a/libps6000a_1.0.75-0r2957_amd64.deb",
-+      "version": "1.0.75-0r2957"
-     },
-     "picoscope": {
--      "sha256": "448cfebcb20b18e7b27c05b0af4f44779d087b2d6046ad99d98c773321fb3e17",
--      "url": "https://labs.picotech.com/debian/pool/main/p/picoscope/picoscope_6.14.44-4r5870_all.deb",
--      "version": "6.14.44-4r5870"
-+      "sha256": "3d2a0e360c8143fc03c29b394c16bfc2387164e33099a46b6905af992cfab440",
-+      "url": "https://labs.picotech.com/rc/picoscope7/debian/pool/main/p/picoscope/picoscope_7.0.83-1r9320_amd64.deb",
-+      "version": "7.0.83-1r9320"
-     }
-   }
- }
-diff --git a/pkgs/applications/science/electronics/picoscope/update.py b/pkgs/applications/science/electronics/picoscope/update.py
-index 0a5e97978d54..ecbd2292030d 100755
---- a/pkgs/applications/science/electronics/picoscope/update.py
-+++ b/pkgs/applications/science/electronics/picoscope/update.py
-@@ -23,15 +23,15 @@ def generate_sources(packages):
-     sources_spec = {}
-     for pkg in pkgs:
-         sources_spec[pkg['Package']] = {
--            "url": "https://labs.picotech.com/debian/" + pkg["Filename"],
-+            "url": "https://labs.picotech.com/rc/picoscope7/debian/" + pkg["Filename"],
-             "sha256": pkg["SHA256"],
-             "version": pkg["Version"]
-         }
-     return sources_spec
- 
- out = {}
--for nix_system, release in {"x86_64-linux": "amd64", "armv7l-linux": "armhf"}.items():
--    resp = requests.get("https://labs.picotech.com/debian/dists/picoscope/main/binary-"+release+"/Packages")
-+for nix_system, release in {"x86_64-linux": "amd64"}.items():
-+    resp = requests.get("https://labs.picotech.com/rc/picoscope7/debian//dists/picoscope/main/binary-"+release+"/Packages")
-     if resp.status_code != 200:
-         print("error: could not fetch data for release {} (code {})".format(release, resp.code), file=sys.stderr)
-         sys.exit(1)
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p leveldb
+
+### Expected behavior
+Successfully build.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.1.0, macOS 12.0.1`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.5pre20211007_844dd90`
+ - channels(Nasy): `"home-manager, nasy-pynix, nixpkgs-21.11pre327990.4789953e5c1"`
+ - channels(root): `""`
+ - nixpkgs: `/Users/Nasy/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144834
