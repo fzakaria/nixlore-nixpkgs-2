@@ -1,26 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devtools: add missing dependencies
-Date: Sat, 06 Nov 2021 13:02:30 +0000
-Message-ID: <144877.c962448528@nixpkgs.nixlore.dev>
-In-Reply-To: <144877@nixpkgs.nixlore.dev>
-References: <144877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-aggregator: 1.8.1 -> 2.10, fix build
+Date: Sat, 06 Nov 2021 13:03:47 +0000
+Message-ID: <144808.c962448703@nixpkgs.nixlore.dev>
+In-Reply-To: <144808@nixpkgs.nixlore.dev>
+References: <144808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144877#issuecomment-962448528
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144808#issuecomment-962448703
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 144877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Found the issue. This works with rebased master at ea8596e4de61b1d97227569f1b8da89bd8ddde8c:
 
-  8 packages built:
+```diff
+diff --git a/pkgs/development/tools/git-aggregator/default.nix b/pkgs/development/tools/git-aggregator/default.nix
+index e0e9d61001c..9b2465366f6 100644
+--- a/pkgs/development/tools/git-aggregator/default.nix
++++ b/pkgs/development/tools/git-aggregator/default.nix
+@@ -26,9 +26,11 @@ python3Packages.buildPythonApplication rec {
+   ];
 
-- python38Packages.devtools
-- python38Packages.executing
-- python38Packages.icecream
-- python38Packages.stack-data
-- python39Packages.devtools
-- python39Packages.executing
-- python39Packages.icecream
-- python39Packages.stack-data
+   preCheck = ''
+-    export HOME=`mktemp -d`
++    export HOME="$(mktemp -d)"
+     git config --global user.name John
+     git config --global user.email john@localhost
++    git config --global init.defaultBranch master
++    git config --global pull.rebase false
+   '';
+
+   meta = with lib; {
+```
+The issue was the `defaultBranch` on my previous patch. It should be `master`.
