@@ -1,35 +1,36 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipr: fix build
-Date: Sat, 06 Nov 2021 14:04:51 +0000
-Message-ID: <144884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipr: fix build
+Date: Sat, 06 Nov 2021 14:04:52 +0000
+Message-ID: <144884.patch.d04fd6c03e61@nixpkgs.nixlore.dev>
+In-Reply-To: <144884@nixpkgs.nixlore.dev>
+References: <144884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144884/commits/d04fd6c03e61b4d314084dcfe8ce50ec92f1576c
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #144627
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/144884
-base-commit: 55544b90338f886b6135a018e8e604c085818a8e
+ pkgs/applications/misc/pipr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pipr/default.nix b/pkgs/applications/misc/pipr/default.nix
+index 96627f5cccb5..84e9797796b1 100644
+--- a/pkgs/applications/misc/pipr/default.nix
++++ b/pkgs/applications/misc/pipr/default.nix
+@@ -1,11 +1,11 @@
+ { lib
+ , fetchFromGitHub
+-, rustPlatform
++, rustPackages_1_45
+ , bubblewrap
+ , makeWrapper
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPackages_1_45.rustPlatform.buildRustPackage rec {
+   pname = "pipr";
+   version = "0.0.15";
+ 
