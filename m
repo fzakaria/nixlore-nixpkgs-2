@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.angr: 9.0.10339 -> 9.0.10409
-Date: Sat, 06 Nov 2021 09:39:53 +0000
-Message-ID: <144413.c962425610@nixpkgs.nixlore.dev>
-In-Reply-To: <144413@nixpkgs.nixlore.dev>
-References: <144413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemenu: fix build against upcoming ncurses-6.3
+Date: Sat, 06 Nov 2021 09:47:25 +0000
+Message-ID: <144307.c962426360@nixpkgs.nixlore.dev>
+In-Reply-To: <144307@nixpkgs.nixlore.dev>
+References: <144307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144413#issuecomment-962425610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144307#issuecomment-962426360
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python38Packages.angr python39Packages.angr
+@ofborg eval
