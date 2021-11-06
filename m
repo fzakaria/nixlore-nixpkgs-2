@@ -1,38 +1,21 @@
-From: "polygon" <polygon@wh2.tu-dresden.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entangle: Add missing zstd dependency
-Date: Sat, 06 Nov 2021 21:12:12 +0000
-Message-ID: <144928.patch.6b83b457d25c@nixpkgs.nixlore.dev>
-In-Reply-To: <144928@nixpkgs.nixlore.dev>
-References: <144928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smemstat: pull pending upstream inclusion fix for ncurses-6.3
+Date: Sat, 06 Nov 2021 21:15:45 +0000
+Message-ID: <144929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144928/commits/6b83b457d25cf670f83df84b2e3c9244a61eda68
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144929
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/entangle/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Without the fix build on ncurses-6.3 fails as:
 
-diff --git a/pkgs/applications/video/entangle/default.nix b/pkgs/applications/video/entangle/default.nix
-index 1575421175d3..6d8905d2c003 100644
---- a/pkgs/applications/video/entangle/default.nix
-+++ b/pkgs/applications/video/entangle/default.nix
-@@ -35,6 +35,7 @@
- , udev
- , util-linux
- , xorg
-+, zstd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -86,6 +87,7 @@ stdenv.mkDerivation rec {
-     pcre
-     udev
-     util-linux
-+    zstd
-   ] ++ (with xorg; [
-     libXdmcp
-     libXtst
+    smemstat.c:348:33: error: format not a string literal and no format arguments [-Werror=format-security]
+      348 |         (void)mvprintw(cury, 0, buf);
+          |                                 ^~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144929
+base-commit: 7016c7df1cbbb322f0bbe1a6ca326c74d55d2a1e
