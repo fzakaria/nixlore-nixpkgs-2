@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwltool: 3.1.20210628163208 -> 3.1.20211104071347
-Date: Sat, 06 Nov 2021 12:34:57 +0000
-Message-ID: <144870.c962445214@nixpkgs.nixlore.dev>
-In-Reply-To: <144870@nixpkgs.nixlore.dev>
-References: <144870@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.pt2-clone and others hang
+Date: Sat, 06 Nov 2021 12:35:07 +0000
+Message-ID: <144613.c962445225@nixpkgs.nixlore.dev>
+In-Reply-To: <144613@nixpkgs.nixlore.dev>
+References: <144613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144870#issuecomment-962445214
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144613#issuecomment-962445225
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cwltool python38Packages.schema-salad python39Packages.schema-salad
+Sensible but not great. See #144875
