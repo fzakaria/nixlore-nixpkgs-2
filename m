@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jitsi meet sometimes breaks after switch
-Date: Thu, 28 Oct 2021 15:41:53 +0000
-Message-ID: <117212.c953968953@nixpkgs.nixlore.dev>
-In-Reply-To: <117212@nixpkgs.nixlore.dev>
-References: <117212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: use unix socket for redis
+Date: Sat, 06 Nov 2021 07:59:52 +0000
+Message-ID: <117501.c962415034@nixpkgs.nixlore.dev>
+In-Reply-To: <117501@nixpkgs.nixlore.dev>
+References: <117501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117212#issuecomment-953968953
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117501#issuecomment-962415034
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still happening
+cc @erictapen
