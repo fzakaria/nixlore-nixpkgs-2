@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 2.3.0 -> 2.4.0
-Date: Sat, 06 Nov 2021 18:33:04 +0000
-Message-ID: <144883.c962492129@nixpkgs.nixlore.dev>
-In-Reply-To: <144883@nixpkgs.nixlore.dev>
-References: <144883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.flake8-future-import: fix build
+Date: Sat, 06 Nov 2021 18:33:14 +0000
+Message-ID: <144650.c962492149@nixpkgs.nixlore.dev>
+In-Reply-To: <144650@nixpkgs.nixlore.dev>
+References: <144650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144883#issuecomment-962492129
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144650#issuecomment-962492149
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually assume that people are busy and don't have time to look at things. I'll leave this open a until monday just in case. If you don't have time now but want to have a look at it later, just leave a message and I'll leave this open.
+> re-targeted to staging, should be backported after branch-off
+
+If it's fixing regressions which already exist, they should be merged.
+
+The "breaking changes to staging" block is to prevent new regressions from entering
