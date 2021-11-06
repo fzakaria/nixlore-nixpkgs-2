@@ -1,17 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix(cemu): add ltcg, build with gcc9Stdenv
-Date: Sat, 06 Nov 2021 15:45:21 +0000
-Message-ID: <144889.r799454917@nixpkgs.nixlore.dev>
-In-Reply-To: <144889@nixpkgs.nixlore.dev>
-References: <144889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fscryptctl-experimental: remove the package
+Date: Sat, 06 Nov 2021 15:46:47 +0000
+Message-ID: <144885.c962470119@nixpkgs.nixlore.dev>
+In-Reply-To: <144885@nixpkgs.nixlore.dev>
+References: <144885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144889#pullrequestreview-799454917
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144885#issuecomment-962470119
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luc65r <luc65r@users.noreply.github.com>
+👀 Shall we add an alias to `pkgs/top-level/aliases.nix`?
