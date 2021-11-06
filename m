@@ -1,53 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd: 4.19 -> 4.20
-Date: Sat, 06 Nov 2021 22:31:21 +0000
-Message-ID: <144940.patch.d946c455f025@nixpkgs.nixlore.dev>
-In-Reply-To: <144940@nixpkgs.nixlore.dev>
-References: <144940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] snappy: fix build on x86_64-darwin
+Date: Sat, 06 Nov 2021 22:31:45 +0000
+Message-ID: <144941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144940/commits/d946c455f02586ba62afb145976bbda3e6399ca5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144941
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lxd/default.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+Needs patch for compatibility with clang 7
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index e4d2b714610f..24e241f1b247 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -11,28 +11,15 @@
- 
- buildGoPackage rec {
-   pname = "lxd";
--  version = "4.19";
-+  version = "4.20";
- 
-   goPackagePath = "github.com/lxc/lxd";
- 
-   src = fetchurl {
-     url = "https://linuxcontainers.org/downloads/lxd/lxd-${version}.tar.gz";
--    sha256 = "0mxbzg8xra0qpd3g3z1b230f0519h56x4jnn09lbbqa92p5zck3f";
-+    sha256 = "1mcf4i4z9y4l895v50amx8nix6wnaxv9h44012vj8w6wwbr4wl1m";
-   };
- 
--  patches = [
--    # lxd/checkfeature: check whether the kernel supports core scheduling
--    (fetchpatch {
--      url = "https://github.com/lxc/lxd/commit/ba6be1043714458b29c4b37687d4f624ee421943.patch";
--      sha256 = "0716129n70c6i695fyi1j8q6cls7g62vkdpcrlfrr9i324y3w1dx";
--    })
--    # feat: add support for nixOS path
--    (fetchpatch {
--      url = "https://github.com/lxc/lxd/commit/eeace06b2e3151786e94811ada8c658cce479f6d.patch";
--      sha256 = "sha256-knXlvcSvMPDeR0KqHFgh6YQZc+CSJ8yEqGE/vQMciEk=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace shared/usbid/load.go \
-       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+###### Motivation for this change
+
+Fixup https://github.com/NixOS/nixpkgs/pull/143058
+For https://github.com/NixOS/nixpkgs/pull/144730
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144941
+base-commit: 1a9f8594c51aebbfecfae6fca760a2ec38ed2292
