@@ -1,40 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.22.0 -> 5.23.0
-Date: Sat, 06 Nov 2021 17:26:36 +0000
-Message-ID: <144911.patch.ed83ff9bccf7@nixpkgs.nixlore.dev>
-In-Reply-To: <144911@nixpkgs.nixlore.dev>
-References: <144911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pygls:_0.11.2_=E2=86=92_0.11.3?=
+Date: Sat, 06 Nov 2021 17:28:09 +0000
+Message-ID: <144910.c962483594@nixpkgs.nixlore.dev>
+In-Reply-To: <144910@nixpkgs.nixlore.dev>
+References: <144910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144911/commits/ed83ff9bccf795ba9ce5e885b950ee86d39c68af
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144910#issuecomment-962483594
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 144910` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 01a214bed233..70ada1d08d14 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -58,7 +58,7 @@ let
-   });
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.22.0"; # Please backport all updates to the stable channel.
-+  version = "5.23.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1y88qw57wk187fjb05zqvagv4pamc8171xwvznqb2k0vclsg82j8";
-+    sha256 = "0jan203zbrkb9scfdldwnvyvk4657a3pn0ws51xf53jhvvywhpg0";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- cmake-language-server
+- python38Packages.pygls
+- python39Packages.pygls
