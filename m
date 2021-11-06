@@ -1,48 +1,21 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slackclient: disable broken tests on darwin
-Date: Sat, 06 Nov 2021 08:55:02 +0000
-Message-ID: <144840.patch.f3e1b3194b09@nixpkgs.nixlore.dev>
-In-Reply-To: <144840@nixpkgs.nixlore.dev>
-References: <144840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: remove broken X11 autolaunch hack
+Date: Sat, 06 Nov 2021 09:00:07 +0000
+Message-ID: <144790.r799429554@nixpkgs.nixlore.dev>
+In-Reply-To: <144790@nixpkgs.nixlore.dev>
+References: <144790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144840/commits/f3e1b3194b09e604abba94c811e90321020263d9
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144790#pullrequestreview-799429554
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/slackclient/default.nix         | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/slackclient/default.nix b/pkgs/development/python-modules/slackclient/default.nix
-index c82eba66acae..1c02d592d679 100644
---- a/pkgs/development/python-modules/slackclient/default.nix
-+++ b/pkgs/development/python-modules/slackclient/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , aiohttp
- , buildPythonPackage
- , codecov
-@@ -51,7 +52,18 @@ buildPythonPackage rec {
- 
-   # Exclude tests that requires network features
-   pytestFlagsArray = [ "--ignore=integration_tests" ];
--  disabledTests = [ "test_start_raises_an_error_if_rtm_ws_url_is_not_returned" ];
-+
-+  disabledTests = [
-+    "test_start_raises_an_error_if_rtm_ws_url_is_not_returned"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # these fail with `ConnectionResetError: [Errno 54] Connection reset by peer`
-+    "test_issue_690_oauth_access"
-+    "test_issue_690_oauth_v2_access"
-+    "test_send"
-+    "test_send_attachments"
-+    "test_send_blocks"
-+    "test_send_dict"
-+  ];
- 
-   pythonImportsCheck = [ "slack" ];
- 
+LGTM, thanks.
+
+[`AC_PATH_XTRA`](https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/System-Services.html) will set `no_x=` when `--without-x` is not passed to `configure` script so https://github.com/freedesktop/dbus/blob/dbus-1.12.20/configure.ac#L1211 branch will be used, and later `enable_x11_autolaunch` [defaulting to auto](https://github.com/freedesktop/dbus/blob/dbus-1.12.20/configure.ac#L1195-L1196) will follow the [X setting](https://github.com/freedesktop/dbus/blob/dbus-1.12.20/configure.ac#L1222). Also confirmed this to be a no-op (mod store paths) using diffoscope.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
