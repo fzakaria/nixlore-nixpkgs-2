@@ -1,27 +1,41 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] haskellPackages: update stackage and hackage
-Date: Sat, 06 Nov 2021 16:55:23 +0000
-Message-ID: <144707.rc744145753@nixpkgs.nixlore.dev>
-In-Reply-To: <144707.patch.af0eedf53108@nixpkgs.nixlore.dev>
-References: <144707@nixpkgs.nixlore.dev> <144707.patch.af0eedf53108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flower: disable failing tests
+Date: Sat, 06 Nov 2021 16:56:29 +0000
+Message-ID: <144904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144707#discussion_r744145753
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-> @@ -218,9 +222,7 @@ self: super: {
-> [...]
->    # hlint 3.3 needs a ghc-lib-parser newer than the one from stackage
->    hlint = super.hlint_3_3_4.overrideScope (self: super: {
-> -    ghc-lib-parser = overrideCabal self.ghc-lib-parser_9_0_1_20210324 {
-> -      doHaddock = false;
-> -    };
-> -    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_0_0_4;
-> +    ghc-lib-parser = self.ghc-lib-parser_9_2_1_20211101;
-> +    ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_1;
+###### Motivation for this change
+Fix build (https://hydra.nixos.org/build/157272835)
 
-From my testing this doesn't compile this way, have you actually tested this change?
+ZHF: #144627
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144904
+base-commit: dc7c656444f0691c5ecd604cc1b4af4b02580645
