@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: include ldd and other scripts in cross-builds
-Date: Sat, 06 Nov 2021 12:40:40 +0000
-Message-ID: <144417.c962445859@nixpkgs.nixlore.dev>
-In-Reply-To: <144417@nixpkgs.nixlore.dev>
-References: <144417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2021.09 -> 2021.10.1
+Date: Sat, 06 Nov 2021 12:49:39 +0000
+Message-ID: <144372.merged.1636202979@nixpkgs.nixlore.dev>
+In-Reply-To: <144372@nixpkgs.nixlore.dev>
+References: <144372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144417#issuecomment-962445859
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144372
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One interesting improvement for the future could
-be to split these scripts into a separate derivation and properly patch
-their script interpreter (currently they are using impure /bin/sh).
-
-That's what I've done for `mtrace` already since it requires Perl: https://github.com/NixOS/nixpkgs/pull/142799 :)
+Merged into master as 887b213245a61148f356f8a97383f441dad65822.
