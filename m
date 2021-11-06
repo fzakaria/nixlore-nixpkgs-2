@@ -1,15 +1,19 @@
-From: "flexagoon" <flexagoon@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad-vpn: .desktop file doesn't work with rofi (no such file or directory)
-Date: Sat, 06 Nov 2021 17:58:40 +0000
-Message-ID: <144878.c962487800@nixpkgs.nixlore.dev>
-In-Reply-To: <144878@nixpkgs.nixlore.dev>
-References: <144878@nixpkgs.nixlore.dev>
+Subject: Re: Our MultiMC build doesn't have keys to log into a Microsoft Account
+Date: Sat, 06 Nov 2021 18:00:55 +0000
+Message-ID: <144912.c962488046@nixpkgs.nixlore.dev>
+In-Reply-To: <144912@nixpkgs.nixlore.dev>
+References: <144912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144878#issuecomment-962487800
-X-GitHub-Login: flexagoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144912#issuecomment-962488046
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nicooo it got merged. You can close this issue now
+You need to provide your own. 
+
+See:
+- https://nixos.wiki/wiki/MultiMC
+- https://github.com/NixOS/nixpkgs/pull/137147
