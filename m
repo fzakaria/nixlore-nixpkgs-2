@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nicobonada" <nicobonada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.systembridge: 2.2.0 -> 2.2.1
-Date: Sat, 06 Nov 2021 18:06:24 +0000
-Message-ID: <144908.merged.1636221984@nixpkgs.nixlore.dev>
-In-Reply-To: <144908@nixpkgs.nixlore.dev>
-References: <144908@nixpkgs.nixlore.dev>
+Subject: Re: mullvad-vpn: .desktop file doesn't work with rofi (no such file or directory)
+Date: Sat, 06 Nov 2021 18:06:49 +0000
+Message-ID: <144878.c962488812@nixpkgs.nixlore.dev>
+In-Reply-To: <144878@nixpkgs.nixlore.dev>
+References: <144878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144908
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144878#issuecomment-962488812
+X-GitHub-Login: nicobonada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 906e0b2db5cfe5da9601c0a9126100fd075a9571.
+Thanks
