@@ -1,15 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 97.0.4682.3 -> 97.0.4688.2
-Date: Sat, 06 Nov 2021 17:54:25 +0000
-Message-ID: <144902.merged.1636221265@nixpkgs.nixlore.dev>
-In-Reply-To: <144902@nixpkgs.nixlore.dev>
-References: <144902@nixpkgs.nixlore.dev>
+Subject: Our MultiMC build doesn't have keys to log into a Microsoft Account
+Date: Sat, 06 Nov 2021 17:56:54 +0000
+Message-ID: <144912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144902
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144912
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d63d3250f4ead4753181d00b5c8a6f4a5e3c6f07.
+### Describe the bug
+Our build of MultiMC cannot log in to any Microsoft (migrated) account due to lack of API keys from Azure. AFAIK we cannot provide the keys in our build safely since they are secrets and therefore will have to be public in Nix store.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch MultiMC
+2. Try to log in
+3. Observe the "Add Microsoft [account]" button grayed out
+
+### Expected behavior
+MultiMC from Nixpkgs can log in to Microsoft accounts.
+
+### Additional context
+We can package the official build of MultiMC which does contain API keys, by either patchelf-ing it or wrapping it in an FHS environment.
+
+### Notify maintainers
+@cleverca22 @starcraft66
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/144912
