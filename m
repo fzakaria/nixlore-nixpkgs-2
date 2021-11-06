@@ -1,98 +1,42 @@
-From: "Matej Urbas" <matej.urbas@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python39Packages.ansible-runner: 2.0.2 -> 2.0.3
-Date: Sat, 06 Nov 2021 09:17:05 +0000
-Message-ID: <144841.patch.392a7a3d7ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <144841@nixpkgs.nixlore.dev>
-References: <144841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "picoscope: init at 6.14.44-4r5870"
+Date: Sat, 06 Nov 2021 09:19:29 +0000
+Message-ID: <144842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144841/commits/392a7a3d7ebc07fc2950459bbf72a2837caa1157
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144842
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ansible-runner/default.nix | 50 +++++++++++++++----
- 1 file changed, 40 insertions(+), 10 deletions(-)
+This reverts commit 8c9a5a09f92f28e116723ba3d928af868f71474d.
 
-diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
-index 9dc8eadb7775..a23f668529d1 100644
---- a/pkgs/development/python-modules/ansible-runner/default.nix
-+++ b/pkgs/development/python-modules/ansible-runner/default.nix
-@@ -8,20 +8,33 @@
- , six
- , stdenv
- , ansible
--, pytest
- , mock
-+, openssh
-+, pytest-mock
-+, pytest-timeout
-+, pytest-xdist
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "ansible-runner";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c02b690803ec0be4453411c53743cd3fdca1dfc66dfa075794e14e717c5b61b3";
-+    sha256 = "15j0ljgw1rjxq4xiywxxxnxj4r6vwk8dwljkdsjmq3qmwgifcswg";
-   };
- 
--  checkInputs = [ pytest mock ];
-+  checkInputs = [
-+    ansible # required to place ansible CLI onto the PATH in tests
-+    pytestCheckHook
-+    pytest-mock
-+    pytest-timeout
-+    pytest-xdist
-+    mock
-+    openssh
-+  ];
-+
-   propagatedBuildInputs = [
-     ansible
-     psutil
-@@ -31,14 +44,31 @@ buildPythonPackage rec {
-     six
-   ];
- 
--  # test_process_isolation_settings is currently broken on Darwin Catalina
--  # https://github.com/ansible/ansible-runner/issues/413
--  checkPhase = ''
--    HOME=$TMPDIR pytest \
--      --ignore test/unit/test_runner.py \
--      -k "not prepare ${lib.optionalString stdenv.isDarwin "and not process_isolation_settings"}"
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-   '';
- 
-+  disabledTests = [
-+    "test_callback_plugin_task_args_leak" # requires internet
-+    "test_env_accuracy"
-+    "test_large_stdout_blob" # times out on slower hardware
-+  ]
-+    # test_process_isolation_settings is currently broken on Darwin Catalina
-+    # https://github.com/ansible/ansible-runner/issues/413
-+  ++ lib.optional stdenv.isDarwin "process_isolation_settings";
-+
-+  disabledTestPaths = [
-+    # these tests unset PATH and then run executables like `bash` (see https://github.com/ansible/ansible-runner/pull/918)
-+    "test/integration/test_runner.py"
-+    "test/unit/test_runner.py"
-+  ]
-+  ++ lib.optionals stdenv.isDarwin [
-+    # integration tests on Darwin are not regularly passing in ansible-runner's own CI
-+    "test/integration"
-+    # these tests write to `/tmp` which is not writable on Darwin
-+    "test/unit/config/test__base.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Helps when interfacing with Ansible";
-     homepage = "https://github.com/ansible/ansible-runner";
+###### Motivation for this change
+causing eval failures
+new pr: https://github.com/NixOS/nixpkgs/pull/144833
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/#sec-conf-file))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes (or backporting 21.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/144842
+base-commit: ea5c3d756e0f001f46560e99afb3cd3e954ae2cb
